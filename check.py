@@ -1,0 +1,64 @@
+"""Run the public numerical and combinatorial checks. No network access is needed."""
+
+import argparse
+import os
+import subprocess
+import sys
+from importlib.util import find_spec
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CHECKS = {
+    "windows": ("examples/windows/check.py",),
+    "classes": ("examples/parallel-classes/check.py",),
+    "parity": ("papers/petersen-parity/check_signs.py",),
+    "subgraphs": ("papers/potential-subgraphs/verify_note.py",),
+    "critical": ("papers/critical-group/check_profile.py",),
+    "ranks": (
+        "papers/rank-bounds/check_arithmetic.py",
+        "papers/rank-bounds/check_hoffman_singleton.py",
+        "papers/rank-bounds/check_quinary.py",
+    ),
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("group", nargs="?", choices=["all", *CHECKS], default="all")
+    parser.add_argument(
+        "-v", "--verbose", action="store_true", help="show the individual calculations"
+    )
+    args = parser.parse_args()
+    if sys.version_info < (3, 10):
+        parser.error("Use Python 3.10 or later.")
+    groups = list(CHECKS) if args.group == "all" else [args.group]
+    if {"subgraphs", "ranks"}.intersection(groups) and find_spec("numpy") is None:
+        parser.error("The subgraph and rank checks need NumPy. Run python3 -m pip install numpy.")
+    env = os.environ.copy()
+    env.pop("PYTHONOPTIMIZE", None)
+    env["PYTHONUTF8"] = "1"
+    env["OPENBLAS_NUM_THREADS"] = "1"
+    env["OMP_NUM_THREADS"] = "1"
+    count = 0
+    for group in groups:
+        for script in CHECKS[group]:
+            print(f"Checking {script}", flush=True)
+            result = subprocess.run(
+                [sys.executable, "-B", str(ROOT / script)],
+                cwd=ROOT,
+                env=env,
+                encoding="utf-8",
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                check=False,
+            )
+            if result.returncode or args.verbose:
+                print(result.stdout, end="")
+            if result.returncode:
+                raise SystemExit(f"Failed at {script}")
+            count += 1
+    print(f"Passed {count} of {count} checks.")
+
+
+if __name__ == "__main__":
+    main()

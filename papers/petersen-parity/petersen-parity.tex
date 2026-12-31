@@ -1,0 +1,735 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={The missing Moore graph is not built from Petersen graphs},pdfauthor={Jack Eames (project lead)},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 01}
+\fancyhead[R]{\small\sffamily\color{ink}Petersen subgraphs and parity}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}31 December 2026\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pf}{\operatorname{pf}}
+\newcommand{\cn}{\operatorname{cn}}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont The missing Moore graph is not\\built from Petersen graphs\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}\enspace\textcolor{accent}{\textperiodcentered\enspace Project lead}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this project.
+These working papers have not been externally peer reviewed. The existence question remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In the Petersen graph and the Hoffman--Singleton graph, every six-cycle lies in a Petersen subgraph. We prove that a Moore graph of diameter two and odd degree $k\ge 3$ with this property has $k\equiv 3\pmod 4$. A Moore graph of degree $57$, if one exists, therefore contains a six-cycle that lies in no Petersen subgraph; equivalently, it contains the Petersen graph minus an edge as an induced subgraph. The proof computes one sign on the edges of the graph in two ways. The first uses the composite of transports around a pentagram, which is a single transposition. The second uses the fact that a matching shared by two one-factorisations contributes its Pfaffian sign twice. A local version holds in every Moore graph of degree $57$. There each edge lies in at most $43{,}120$ Petersen subgraphs, and the edges attaining this number form a bipartite graph. A form of the pentagram identity that needs no involution shows more: these edges join the two classes of a two-colouring in which every vertex has an odd number of neighbours of the other colour. We deduce that at most $377$ of the $3250$ vertices have the property that every claw centred there lies in the maximum possible number, $28$, of Petersen subgraphs. Together with lower bounds for the deficiency of the other edges, this shows that the graph has at most $266{,}178{,}412$ Petersen subgraphs. The existence of a Moore graph of degree $57$ remains open.
+\end{abstract}
+
+
+\section{Introduction}
+
+A Moore graph of diameter two and degree $k$ is a $k$-regular graph on $k^2+1$ vertices with girth five. Equivalently, it is $k$-regular, adjacent vertices have no common neighbour, and distinct nonadjacent vertices have exactly one. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. The first three degrees are realised uniquely, by the pentagon, the Petersen graph and the Hoffman--Singleton graph. Whether a graph of degree $57$ exists is open; see the survey \cite{Dal19}.
+
+The Hoffman--Singleton graph is full of Petersen graphs: each of its six-cycles lies in one. Junker \cite[Remark~1]{Jun05} describes a Moore graph by permutations attached to a chosen edge. He calls the graph \emph{involutional} when these are involutions, and observes that this happens for every choice exactly when the graph is ``built up from Petersen graphs''. We use the word in the second sense. All known Moore graphs of diameter two are involutional. Junker excludes degree $57$ under the additional relations $\sigma_{ij}\sigma_{jk}=\sigma_{jk}\sigma_{ik}$ \cite[Remark~2]{Jun05}. When the permutations are involutions for every choice of edge, no further relation is needed.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a Moore graph of diameter two and odd degree $k\ge 3$ in which every six-cycle lies in a Petersen subgraph. Then $k\equiv 3\pmod 4$.
+\end{theorem}
+
+By \cite{HS60} the only case at issue is $k=57$, but the proof does not use the classification of degrees.
+
+\begin{corollary}\label{cor:57}
+A Moore graph of diameter two and degree $57$ contains a six-cycle lying in no Petersen subgraph, and contains the Petersen graph minus an edge as an induced subgraph.
+\end{corollary}
+
+\begin{remark}
+The second statement of Corollary~\ref{cor:57} appears in the survey \cite[Section~2]{Dal19}, where it is presented as a consequence of the fact that every path of length three lies in a unique pentagon. That fact holds in every Moore graph of diameter two. The Hoffman--Singleton graph has no induced Petersen graph minus an edge (Proposition~\ref{prop:equiv}), so the conclusion needs an argument that distinguishes degree $57$ from degree $7$. Here the distinction is the sign of a fixed-point-free involution on $k-1$ points, which is $(-1)^{(k-1)/2}$: it is $-1$ for $k=3$ and $7$, and $+1$ for $k=57$. We know of no earlier proof.
+\end{remark}
+
+Whether a Moore graph of degree $57$ must contain a Petersen graph at all is a problem of Godsil, listed in \cite{Mar}. Corollary~\ref{cor:57} does not address it.
+
+The method also gives information about every Moore graph of degree $57$. Such a graph has $92{,}625$ edges, and each edge lies in at most $43{,}120$ Petersen subgraphs (Section~\ref{sec:local}). Call an edge \emph{saturated} if it attains this number. Call a vertex $r$ \emph{good} if every claw centred at $r$ has an involutive return map (Definition~\ref{def:return}); equivalently, every edge at $r$ is saturated.
+
+\begin{theorem}\label{thm:local}
+Let $G$ be a Moore graph of diameter two and degree $57$.
+\begin{enumerate}
+\item The saturated edges form a bipartite graph. There are at most $52{,}800$ of them.
+\item The set $U$ of good vertices is independent or induces a star, and $|U|\le 377$. If $|U|=377$, then $U$ is an independent dominating set.
+\item $G$ has at most $266{,}178{,}412$ Petersen subgraphs, and at most $266{,}109{,}500$ if $|U|=377$. If every edge were saturated, this number would be $266{,}266{,}000$.
+\end{enumerate}
+\end{theorem}
+
+Sections~\ref{sec:claws}--\ref{sec:proof} prove Theorem~\ref{thm:main}. Section~\ref{sec:local} proves part~(1) of Theorem~\ref{thm:local}, together with the weaker bounds $|U|\le400$ and $266{,}218{,}210$. Section~\ref{sec:universal} proves the identity of Lemma~\ref{lem:pentagram} in every Moore graph of odd degree, without the involution hypothesis (Theorem~\ref{thm:pentagon}). At degree $57$ it gives the two-colouring of Section~\ref{sec:colouring}, from which Sections~\ref{sec:377} and~\ref{sec:negative} derive the bounds $377$ and $266{,}178{,}412$. The sign identities were also checked by computer on the Petersen and Hoffman--Singleton graphs (Appendix~\ref{app:check}); the proofs do not depend on this.
+
+\section{Claws, six-cycles and Petersen graphs}\label{sec:claws}
+
+Throughout, $G$ is a Moore graph of diameter two and odd degree $k\ge3$, and $m=k-1$, which is even. Write $N(v)$ for the neighbourhood of $v$, and $\cn(p,q)$ for the common neighbour of two distinct nonadjacent vertices. For a vertex $r$ and $a\in N(r)$ put $L_a=N(a)\setminus\{r\}$, so $|L_a|=m$. A vertex of $L_a$ has exactly one neighbour in $L_b$ for each $b\in N(r)\setminus\{a\}$, and none in $L_a$. A Petersen subgraph is automatically induced, because two nonadjacent vertices in it have a common neighbour in it.
+
+\begin{definition}\label{def:beta}
+For nonadjacent $p\ne q$ with $w=\cn(p,q)$, the \emph{transport} $\beta_{pq}\colon N(p)\to N(q)$ fixes $w$ and sends every other $x$ to $\cn(x,q)$.
+\end{definition}
+
+The transport is well defined: a vertex $x\in N(p)\setminus\{w\}$ is not adjacent to $q$. Moreover $\cn(x,q)\ne w$, since otherwise $x,p,w$ would be a triangle. The transport is a bijection with inverse $\beta_{qp}$, since $x$ is the unique neighbour of $p$ adjacent to $\cn(x,q)$. It restricts to the bijection $N(p)\setminus\{w\}\to N(q)\setminus\{w\}$ given by the perfect matching that the edges of $G$ form between these two sets.
+
+\begin{definition}\label{def:return}
+Let $a,b,c$ be distinct neighbours of $r$. The \emph{return map} of the claw $(r;a,b,c)$ is the restriction to $L_a$ of $\beta_{ca}\beta_{bc}\beta_{ab}$.
+\end{definition}
+
+Maps are composed from right to left. The composite in the definition fixes $r$, so it does permute $L_a$.
+
+A return map has no fixed point, since a fixed point would give a triangle. Reversing the order of $a,b,c$, or changing the starting point, inverts or conjugates it, so whether it is an involution depends only on the claw.
+
+\begin{lemma}\label{lem:twocycles}
+The two-cycles of the return map of a claw correspond bijectively to the Petersen subgraphs containing the claw.
+\end{lemma}
+
+\begin{proof}
+A two-cycle $(u\,u')$ gives a six-cycle $u,v,z,u',v',z'$ with $u,u'\in L_a$, $v,v'\in L_b$ and $z,z'\in L_c$. Together with $r,a,b,c$ it forms a Petersen graph. Conversely, in a Petersen graph containing the claw, the other six vertices form a six-cycle meeting each of $L_a,L_b,L_c$ in an opposite pair, and the return map exchanges the pair $u,u'$ in $L_a$. The two constructions are inverse to each other, because the Petersen graph meets $L_a$ in exactly $\{u,u'\}$ and its other vertices are determined by $u$ and $u'$.
+\end{proof}
+
+\begin{proposition}\label{prop:equiv}
+The following are equivalent.
+\begin{enumerate}
+\item The return map of every claw of $G$ is an involution.
+\item Every six-cycle of $G$ lies in a Petersen subgraph.
+\item $G$ has no induced subgraph isomorphic to the Petersen graph minus an edge.
+\end{enumerate}
+All three hold for the Petersen graph and the Hoffman--Singleton graph.
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $u,v,z,u',v',z'$ be a six-cycle. Opposite vertices are nonadjacent, since a chord joining them would give a quadrangle. Put $a=\cn(u,u')$ and $b=\cn(v,v')$. Neither lies on the six-cycle, since that would give a triangle. We have $a\ne b$, or $a,u,v$ would be a triangle, and $a\not\sim b$, or $a,u,v,b$ would be a quadrangle. Let $r=\cn(a,b)$. Then $r$ is none of $u,u',v,v'$; for example, $r=u$ would give the triangle $u,v,b$. So $u,u'\in L_a$ and $v,v'\in L_b$. If $z=r$, then $z,a,u'$ is a triangle, and if $z\sim r$, then $r,a,u',z$ is a quadrangle. So $z\in L_c$ for some $c\in N(r)$, and $c\ne a,b$ because $z$ has neighbours $u'\in L_a$ and $v\in L_b$. The return map of $(r;a,b,c)$ sends $u$ to $u'$. As it is an involution, it sends $u'$ to $u$, so the neighbour of $v'$ in $L_c$ is adjacent to $u$. It is therefore $\cn(v',u)=z'$, and the ten vertices form a Petersen graph by Lemma~\ref{lem:twocycles}.
+
+(2)$\Rightarrow$(3). Suppose $P$ is an induced subgraph isomorphic to the Petersen graph minus the edge $xy$. Let $y,y_1,y_2$ be the neighbours of $x$ in the Petersen graph, and let $C$ be the six-cycle formed by the six vertices outside $\{x,y,y_1,y_2\}$. All edges of $C$ and all edges between $C$ and $\{y,y_1,y_2\}$ are present in $P$, so $y,y_1,y_2$ are the common neighbours of the three opposite pairs of $C$. In a Petersen graph every six-cycle is the complement of a closed neighbourhood. So a Petersen subgraph containing $C$ would consist of $C$, the vertices $y,y_1,y_2$ and a common neighbour of these three. That vertex would be $\cn(y_1,y_2)=x$, but $x\not\sim y$.
+
+(3)$\Rightarrow$(1). Suppose the return map $\pi$ of $(r;a,b,c)$ is not an involution. Choose $u\in L_a$ with $\pi^2(u)\ne u$ and put $u'=\pi(u)\neq u$. Let $v,v'\in L_b$ be the neighbours of $u,u'$, and $z,z'\in L_c$ the neighbours of $v,v'$, so $z\sim u'$. The ten vertices $r,a,b,c,u,u',v,v',z,z'$ are distinct. They span the claw, the six edges from $a,b,c$ to the leaves, and the path $u,v,z,u',v',z'$, which together form the Petersen graph minus the edge $uz'$. The neighbour of $z'$ in $L_a$ is $\pi(u')\ne u$, so $z'\not\sim u$. There are no other edges: a further edge would lie inside some $L_a$, join a leaf to a second branch vertex or to $r$, join two of $a,b,c$, or give a leaf two neighbours in one leaf set.
+
+Property (3) is clear for the Petersen graph, and property (1) for the Hoffman--Singleton graph is recorded in \cite[Remark~1]{Jun05} (see also Appendix~\ref{app:check}).
+\end{proof}
+
+We call $G$ \emph{involutional} if the properties in Proposition~\ref{prop:equiv} hold. Put
+\[
+\eps=(-1)^{m/2}=(-1)^{(k-1)/2}.
+\]
+This is the sign of a fixed-point-free involution on $m$ points.
+
+\section{Signs of transports}\label{sec:signs}
+
+Let $G$ be any Moore graph as in Section~\ref{sec:claws}. Fix once and for all a linear order of every neighbourhood. This gives every bijection $N(p)\to N(q)$ a sign. For nonadjacent $p\neq q$ let $s(p,q)=\sgn\beta_{pq}$, so $s(p,q)=s(q,p)$. For a vertex $w$ and $p\in N(w)$ put
+\[
+g_w(p)=\prod_{x\in N(w)\setminus\{p\}}s(p,x),
+\]
+and for an edge $uv$ put
+\[
+c(u,v)=g_u(v)\,g_v(u).
+\]
+The hypotheses of the next two lemmas are stated for single vertices and edges, because Section~\ref{sec:local} needs them in that form.
+
+\begin{lemma}\label{lem:factor}
+Let $w$ be a vertex with a neighbour $i$ such that the return map of every claw with centre $w$ containing $i$ is an involution. Then
+\[
+s(p,q)=\eps\,g_w(p)\,g_w(q)\qquad\text{for all distinct }p,q\in N(w).
+\]
+\end{lemma}
+
+\begin{proof}
+For distinct $p,q\in N(w)\setminus\{i\}$, the composite $\beta_{qi}\beta_{pq}\beta_{ip}$ fixes $w$ and acts on $N(i)\setminus\{w\}$ as the return map of $(w;i,p,q)$. Hence $s(i,p)s(p,q)s(q,i)=\eps$. Put $f(i)=\eps$ and $f(p)=s(i,p)$ for $p\neq i$. Then $s(p,q)=\eps f(p)f(q)$ for all distinct $p,q\in N(w)$. Since $m$ is even,
+\[
+g_w(p)=\prod_{x\ne p}\eps f(p)f(x)=\prod_{x\neq p}f(x)=f(p)\prod_{x\in N(w)}f(x),
+\]
+so $g_w(p)g_w(q)=f(p)f(q)$.
+\end{proof}
+
+\begin{lemma}\label{lem:transposition}
+Let $r,a,u,v,b$ be a pentagon in cyclic order, and suppose that the return map of every claw with centre $r$ containing $a$ is an involution. Then the composite of transports along the pentagram
+\[
+r\to u\to b\to a\to v\to r
+\]
+is the transposition $(a\,b)$ of $N(r)$. In particular
+\[
+s(r,u)\,s(u,b)\,s(b,a)\,s(a,v)\,s(v,r)=-1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Here $u\in L_a$ and $v\in L_b$. Let $x\in N(r)\setminus\{a,b\}$. The return map of $(r;a,b,x)$ is an involution, so the edge $uv$ extends to a six-cycle $u,v,z,u',v',z'$ with $u'\in L_a$, $v'\in L_b$ and $z,z'\in L_x$. The successive images of $x$ are
+\[
+x\mapsto z'\mapsto v'\mapsto u'\mapsto z\mapsto x,
+\]
+so $x$ is fixed. The successive images of $a$ are $a,r,r,b,b$, and those of $b$ are $v,v,u,u,a$.
+\end{proof}
+
+\begin{lemma}\label{lem:pentagram}
+If $G$ is involutional, the product of $c$ over the edges of any pentagon is $-\eps$.
+\end{lemma}
+
+\begin{proof}
+The common neighbours of the five consecutive pairs of the pentagram in Lemma~\ref{lem:transposition} are $a,v,r,u,b$. By Lemma~\ref{lem:factor} the product of the five signs is $\eps^5$ times the product of $g_w(p)g_w(q)$ over the five vertices $w$ of the pentagon, where $p,q$ are the two neighbours of $w$ on it. That is $\eps\prod c$ over the edges of the pentagon. By Lemma~\ref{lem:transposition} it equals $-1$.
+\end{proof}
+
+\begin{proposition}\label{prop:first}
+If $G$ is involutional, there are signs $h_v$ with $c(u,v)=-\eps\,h_uh_v$ for every edge $uv$.
+\end{proposition}
+
+\begin{proof}
+Fix a vertex $r$ and take the breadth-first spanning tree rooted at $r$. An edge outside the tree joins two vertices at distance two from $r$ in different branches, so its fundamental cycle is a pentagon. By Lemma~\ref{lem:pentagram} the product of $-\eps c$ over it is $(-\eps)^5(-\eps)=1$. A $\pm1$-valued function on the edges with product $1$ around every fundamental cycle has the form $h_uh_v$.
+\end{proof}
+
+\section{Shared matchings}\label{sec:pfaffian}
+
+Let $F$ be a one-factorisation of the complete graph on a set $X$ of even size $m$. Define an $m\times m$ array $\Lambda_F$ with rows and columns indexed by $X$: the entry in position $(x,y)$ is the matching of $F$ containing $\{x,y\}$ if $x\ne y$, and an extra symbol $0$ if $x=y$. It is a symmetric Latin square. Let $\tau(F)$ be the product of the signs of its rows, relative to some order of $X$ and some order of the $m$ symbols. Changing either order multiplies this product by the $m$th power of a sign, so $\tau(F)$ is well defined.
+
+For a perfect matching $M$ on $X$ and a linear order of $X$, let $\pf(M)$ be the sign of the sequence of points obtained by listing the edges of $M$, the smaller endpoint of each first. The order in which the edges are listed is irrelevant.
+
+\begin{lemma}\label{lem:pfaffian}
+There is a sign $\kappa_m$ depending only on $m$ such that $\tau(F)=\kappa_m\prod_{M\in F}\pf(M)$ for every one-factorisation $F$ and every order of $X$.
+\end{lemma}
+
+\begin{proof}
+Number the matchings of $F$. Consider the following orders on the $m(m-1)$ ordered pairs $(x,y)$ with $x\neq y$.
+\begin{enumerate}
+\item By $x$, then by $y$.
+\item By $x$, then by the matching containing $\{x,y\}$.
+\item By the matching, then by $x$.
+\item By the matching; within a matching by its edges in some order; and within an edge the smaller $x$ first.
+\item By the unordered pairs $\{x,y\}$ in lexicographic order, then the smaller $x$ first.
+\end{enumerate}
+The permutation from (1) to (2) acts within rows, on row $x$ as the row of $\Lambda_F$ with the symbol $0$ deleted. Put $0$ first among the symbols. The deletion changes the sign of the row of the $j$th point by $(-1)^{j-1}$, so the total sign is $\tau(F)$ times a sign depending only on $m$. The change from (2) to (3) transposes an $m\times(m-1)$ array, and its sign depends only on $m$. The change from (3) to (4) has sign $\prod_{M}\pf(M)$. The change from (4) to (5) permutes blocks of size two, so it is even. The change from (5) to (1) does not involve $F$, and its sign depends only on $m$.
+\end{proof}
+
+Now let $uv$ be an edge of $G$ such that the return map of every claw with centre $u$ containing $v$ is an involution. Put $X=L_v=N(v)\setminus\{u\}$. For $j\in N(u)\setminus\{v\}$ write $L_j=N(j)\setminus\{u\}$. For distinct $j,l\in N(u)\setminus\{v\}$ let $M_{jl}$ be the return map of the claw at $u$, starting from $L_v$ and passing through $L_j$ and then $L_l$. It is a fixed-point-free involution on $X$, that is, a perfect matching.
+
+\begin{lemma}\label{lem:reciprocal}
+For each $j$, the $m-1$ matchings $M_{jl}$ form a one-factorisation $F_j$ of the complete graph on $X$. Moreover $M_{jl}=M_{lj}$, and hence
+\[
+\prod_{j\in N(u)\setminus\{v\}}\tau(F_j)=1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose $M_{jl}(x)=M_{jl'}(x)=y$ with $l\neq l'$. The neighbour of $x$ in $L_j$ then has common neighbours with $y$ in both $L_l$ and $L_{l'}$, a contradiction. So the $m-1$ matchings are pairwise disjoint and cover all pairs. Reversing the claw gives $M_{lj}=M_{jl}^{-1}=M_{jl}$. Fix one order of $X$ and multiply Lemma~\ref{lem:pfaffian} over the $m$ values of $j$. The constant contributes $\kappa_m^m=1$, and what remains is $\prod_{\{j,l\}}\pf(M_{jl})\pf(M_{lj})=1$, over the unordered pairs of distinct $j,l$.
+\end{proof}
+
+\begin{lemma}\label{lem:tau}
+$\displaystyle \tau(F_j)=\prod_{y\in L_j} s(v,y)\,s(u,y)$.
+\end{lemma}
+
+\begin{proof}
+Each vertex $y\in L_j$ is nonadjacent to $u$ and to $v$, so the right side is defined. The product $s(v,y)s(u,y)$ is the sign of $\gamma_y=\beta_{yu}\beta_{vy}\colon N(v)\to N(u)$. We have $\gamma_y(u)=j$, since $\cn(u,y)=j$. Let $x\in L_v$. If $x\sim y$, then $x$ is fixed by $\beta_{vy}$ and $\gamma_y(x)=v$. Otherwise $\cn(x,y)$ lies in some $L_l$ with $l\ne v,j$, and $\gamma_y(x)=l$.
+
+Let $x_y$ be the neighbour of $y$ in $L_v$. For $x\neq x_y$, the condition $\cn(x,y)\in L_l$ says exactly that $M_{jl}(x_y)=x$. So, with $v$ in the role of the symbol $0$ and $l$ in the role of the matching $M_{jl}$, the map $x\mapsto\gamma_y(x)$ is the row of $\Lambda_{F_j}$ indexed by $x_y$. Passing from $\gamma_y$ to this row deletes the point $u$ from the source and its image $j$ from the target, which changes the sign by a factor independent of $y$. As $y$ runs over $L_j$, the vertex $x_y$ runs over $X$. There are $m$ values of $y$ and $m$ is even, so the constant factors cancel.
+\end{proof}
+
+For a vertex $v$ let
+\[
+q_v=\prod_{z}s(v,z),
+\]
+the product over all vertices $z\ne v$ not adjacent to $v$.
+
+\begin{proposition}\label{prop:second}
+Let $uv$ be an edge such that the return map of every claw with centre $u$ containing $v$ is an involution. Then $c(u,v)=q_uq_v$.
+\end{proposition}
+
+\begin{proof}
+Let $Y$ be the union of the sets $L_j$ over $j\in N(u)\setminus\{v\}$. By Lemmas~\ref{lem:reciprocal} and~\ref{lem:tau},
+\[
+\prod_{y\in Y}s(v,y)\;\prod_{y\in Y}s(u,y)=1 .
+\]
+The vertices at distance two from $u$ are those of $Y$ and those of $L_v=N(v)\setminus\{u\}$. So the second product is $q_u\prod_{x\in N(v)\setminus\{u\}}s(u,x)=q_u\,g_v(u)$. The vertices at distance two from $v$ are those of $Y$ and those of $N(u)\setminus\{v\}$. So the first product is $q_v\,g_u(v)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+By Propositions~\ref{prop:first} and~\ref{prop:second}, $(q_uh_u)(q_vh_v)=-\eps$ for every edge $uv$. If $k\equiv1\pmod4$, then $\eps=1$, and the sign $q_vh_v$ changes along every edge. The graph would then be bipartite, but it contains pentagons. Hence $k\equiv3\pmod4$. Since $57\equiv1\pmod 4$, Corollary~\ref{cor:57} follows by Proposition~\ref{prop:equiv}.\qed
+
+\begin{remark}
+For $k=3$ and $k=7$ we have $\eps=-1$, and the two propositions say only that $q_vh_v$ is constant. Beyond the parity of $m$, the proof uses the degree only through $\eps$, and it places no restriction on the two known graphs.
+\end{remark}
+
+\section{Saturated edges}\label{sec:local}
+
+Now let $G$ be any Moore graph of diameter two and degree $57$, so $m=56$ and $\eps=1$. It has $n=3250$ vertices and $92{,}625$ edges.
+
+Let $uv$ be an edge. A Petersen subgraph containing $uv$ contains exactly one claw with centre $u$ that includes $v$. There are $\binom{56}{2}=1540$ claws of this kind, and by Lemma~\ref{lem:twocycles} each lies in at most $28$ Petersen subgraphs, with equality exactly when its return map is an involution. So $uv$ lies in at most $28\cdot1540=43{,}120$ Petersen subgraphs. Equality holds exactly when all these return maps are involutions, and by symmetry exactly when the return maps of all claws with centre $v$ containing $u$ are involutions. This is what it means for $uv$ to be saturated. In particular, a vertex is good if and only if all $57$ of its edges are saturated.
+
+Call a vertex $w$ \emph{balanced} if $s(p,q)=g_w(p)g_w(q)$ for all distinct $p,q\in N(w)$. By Lemma~\ref{lem:factor}, both ends of a saturated edge are balanced. For any vertex $w$ and distinct $p,q\in N(w)$ put
+\[
+\eta_w(p,q)=s(p,q)\,g_w(p)\,g_w(q),
+\]
+so $\eta_w=1$ if $w$ is balanced.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}\,\textup{(1)}, bipartiteness]
+Let $\Gamma$ be a cycle in $G$ whose edges are all saturated. We show that its length $|\Gamma|$ is even. All vertices of $\Gamma$ are balanced. Choose a vertex $r$ of $\Gamma$, and let $D$ be the breadth-first spanning tree of $G$ rooted at $r$. Let $xy$ be an edge of $\Gamma$ outside $D$. Then $x$ and $y$ are at distance two from $r$, and the fundamental cycle of $xy$ is a pentagon $C_{xy}=(r,p,x,y,t)$, where $p=\cn(r,x)$ and $t=\cn(r,y)$. It contains the saturated edge $xy$, so Lemma~\ref{lem:transposition}, applied with $x$ and $y$ in the places of $r$ and $a$, shows that the product of $s$ over the five nonadjacent pairs of the pentagon is $-1$. Substituting $s=\eta_w g_wg_w$ at the common neighbour $w$ of each pair, and using that $r,x,y$ are balanced, we get
+\begin{equation}\label{eq:pent}
+\prod_{f\in E(C_{xy})}c(f)=-\,\eta_p(r,x)\,\eta_t(r,y).
+\end{equation}
+
+Multiply \eqref{eq:pent} over all edges of $\Gamma$ outside $D$, and let $M$ be their number. Consider a vertex $x$ of $\Gamma$ at distance two from $r$, with $p=\cn(r,x)$. The only edge of $D$ at $x$ is $px$. If $px\notin\Gamma$, both edges of $\Gamma$ at $x$ are outside $D$, so $\eta_p(r,x)$ occurs twice. If $px\in\Gamma$, then $p$ is balanced and $\eta_p(r,x)=1$. So all the factors $\eta$ cancel. The symmetric difference of the cycles $C_{xy}$ is $\Gamma$, and hence
+\[
+\prod_{f\in E(\Gamma)}c(f)=(-1)^M .
+\]
+By Proposition~\ref{prop:second}, $c(u,v)=q_uq_v$ on every edge of $\Gamma$, so the left side is $1$ and $M$ is even. Since $\Gamma$ is the symmetric difference of $M$ cycles of length five, $|\Gamma|\equiv M\pmod2$. So $|\Gamma|$ is even.
+\end{proof}
+
+The adjacency matrix $A$ of $G$ satisfies $A^2+A=56I+J$, and its eigenvalues are $57$, $7$ and $-8$.
+
+\begin{lemma}\label{lem:cut}
+Every bipartite subgraph of $G$ has at most $52{,}800$ edges.
+\end{lemma}
+
+\begin{proof}
+It suffices to bound the number $C$ of edges between a vertex set and its complement. Let $x$ be the corresponding $\pm1$ vector and $\sigma$ the sum of its entries. Then $x^TAx=57n-4C$. Since the least eigenvalue is $-8$ and the all-one vector has eigenvalue $57$, we have $x^TAx\ge-8n+65\sigma^2/n$, that is,
+\[
+C\le 52{,}812\tfrac12-\frac{\sigma^2}{200}.
+\]
+Every entry of $(A+8I)x$ is an odd integer, being a sum of $57$ signs plus an even number. So $\|(A+8I)x\|^2\ge n$. Since $(A+8I)^2=120I+15A+J$, this gives $120n+15(57n-4C)+\sigma^2\ge n$, that is,
+\[
+C\le 52{,}758\tfrac13+\frac{\sigma^2}{60}.
+\]
+If $\sigma^2\ge2500$ the first bound is at most $52{,}800$, and if $\sigma^2\le2500$ the second is.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:local}\,(1).
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}\,\textup{(2)}, first part]
+Every edge with a good end is saturated, so by (1) no pentagon has the property that each of its edges has a good end. Suppose that $u,v\in U$ are adjacent, and let $w\in U$ be a third good vertex. If $w$ were adjacent to neither $u$ nor $v$, then $u,v,\cn(v,w),w,\cn(u,w)$ would be a pentagon, and each of its edges would contain $u$, $v$ or $w$. (The two common neighbours are distinct, since a vertex adjacent to both $u$ and $v$ would give a triangle.) So every good vertex other than $u,v$ is adjacent to exactly one of them, as $G$ has no triangle. If $a\in U\setminus\{v\}$ is adjacent to $u$ and $b\in U\setminus\{u\}$ is adjacent to $v$, then $a\ne b$ and $a\not\sim b$, since $G$ has no triangle or quadrangle, and $u,v,b,\cn(a,b),a$ is a pentagon each of whose edges contains one of $u,v,a,b$. This is impossible, so all good vertices other than $u$ and $v$ are adjacent to the same one of the two. Hence $G[U]$ is a star, with at most $58$ vertices.
+
+If $U$ is independent, Hoffman's bound gives $|U|\le3250\cdot 8/65=400$. Theorem~\ref{thm:377} improves this to $377$.
+\end{proof}
+
+For an edge $e$ let $\delta(e)\ge0$ be $43{,}120$ minus the number of Petersen subgraphs containing $e$.
+
+\begin{lemma}\label{lem:gap}
+If $e$ is not saturated, then $\delta(e)\ge12$. If moreover both ends of $e$ are balanced, then $\delta(e)\ge18$.
+\end{lemma}
+
+\begin{proof}
+Let $e=uv$, $I=N(u)\setminus\{v\}$ and $X=N(v)\setminus\{u\}$. For $a\in I$ and $x\in X$ write $(a,x)=\cn(a,x)$. These are $56^2$ distinct vertices. For distinct $a,b\in I$ let $M_{ab}$ be the return map of the claw $(u;v,a,b)$, a permutation of $X$. For distinct $x,y\in X$ let $R_{xy}$ be the return map of the claw $(v;u,x,y)$, a permutation of $I$. By definition, for $a\ne b$ in $I$ and $x\ne y$ in $X$,
+\[
+(a,x)\sim(b,y)\iff M_{ab}(x)=y\iff R_{xy}(a)=b .
+\]
+These permutations have no fixed points, $M_{ba}=M_{ab}^{-1}$, and for fixed $a$ and $x$ the points $M_{ab}(x)$, $b\in I\setminus\{a\}$, run once through $X\setminus\{x\}$.
+
+Call a cycle of a permutation \emph{long} if its length is at least three. Let $N_{ab}$ be the restriction of $M_{ab}$ to the points in its long cycles, regarded as a set of ordered pairs $(x,M_{ab}(x))$. Let $K$ be the graph on $I$ in which $a$ and $b$ are adjacent if $N_{ab}\ne\emptyset$, and give the edge $ab$ the weight $d_{ab}=28-c_2(M_{ab})$, where $c_2$ counts two-cycles. By Lemma~\ref{lem:twocycles},
+\[
+\delta(e)=\sum_{ab\in E(K)}d_{ab}.
+\]
+The number of points in long cycles of $M_{ab}$ is $2d_{ab}$. It is even, and if it is not zero it is at least four, so $d_{ab}\ge2$ on every edge of $K$. We use two facts.
+
+(i) Fix $a$. If $(x,y)\in N_{ab}$, then $(y,x)\notin N_{ab}$, while $(y,x)$ belongs to exactly one $M_{ac}$ with $c\ne b$, and then to $N_{ac}$, because $(x,y)\notin M_{ac}$. So every vertex of $K$ that is not isolated has degree at least two. If it has exactly two neighbours $b,c$, then $N_{ac}$ is the reverse of $N_{ab}$.
+
+(ii) If $(x,y)\in N_{ab}$, then $R_{xy}(a)=b$ and $R_{xy}(b)\ne a$. Conversely, if $R_{xy}(a)=b$ and $R_{xy}(b)\neq a$, then $(x,y)\in N_{ab}$. So the long cycles of $R_{xy}$ are disjoint cycles of $K$, together they have an even number of vertices, and every edge of $K$ lies on a long cycle of some $R_{xy}$.
+
+Suppose that $e$ is not saturated and $\delta(e)<12$. Then $K$ has between one and five edges, and its non-isolated vertices have degree at least two. So, apart from isolated vertices, $K$ is a triangle, a four-cycle, a five-cycle, or $K_4$ minus an edge.
+\begin{itemize}
+\item If $K$ is a triangle or a five-cycle, the long cycles of $R_{xy}$ in (ii) would have three or five vertices in total.
+\item If $K$ is $K_4$ minus an edge, the edge $ab$ joining the two vertices of degree three lies on no four-cycle. So a long cycle of some $R_{xy}$ is a triangle, and only one further vertex of $K$ is available. Again the total is odd.
+\item If $K$ is a four-cycle $a_0a_1a_2a_3$, then by (i) and $M_{ba}=M_{ab}^{-1}$ the maps $N_{a_ia_{i+1}}$, with indices modulo four, are all equal, to $N$ say. The four weights are equal, and their sum is less than $12$, so each is $2$ and $N$ is a single cycle of length four. For $x$ in it, the four vertices $(a_i,N^i(x))$, $0\le i\le3$, form a quadrangle in $G$.
+\end{itemize}
+All cases are impossible, so $\delta(e)\ge12$.
+
+Now suppose in addition that $u$ and $v$ are balanced. Then every $M_{ab}$ has sign $+1$ because $u$ is balanced, and every $R_{xy}$ has sign $+1$ because $v$ is balanced: in each case the product of the three signs $s$ around the claw is a product of squares. A fixed-point-free permutation of $56$ points with exactly four points in long cycles consists of a four-cycle and $26$ transpositions, and has sign $-1$. So the long cycles of $M_{ab}$, and those of $R_{xy}$, contain at least six points whenever there are any. Thus $d_{ab}\ge3$ on every edge of $K$. By (ii), some $R_{xy}$ has a long cycle, so its long cycles contain at least six vertices of $K$. By (i), the vertices of $K$ that are not isolated have degree at least two, so $K$ has at least six edges and $\delta(e)\ge18$.
+\end{proof}
+
+\begin{proof}[A first bound for the Petersen count]
+Let $Z$ be the set of vertices that are not balanced, and let $E_Z$ be the number of edges meeting $Z$. No such edge is saturated. By (1), the vertices outside $Z$ have a two-colouring in which the ends of every saturated edge differ. Let $B$ be the number of edges of $G-Z$ whose ends have different colours. Colour the vertices of $Z$ at random, independently and uniformly. The expected number of edges of $G$ whose ends differ is $B+E_Z/2$, so $B+E_Z/2\le52{,}800$ by Lemma~\ref{lem:cut}. The other edges of $G-Z$ are not saturated, and there are
+\[
+92{,}625-E_Z-B\ \ge\ 39{,}825-\tfrac12E_Z
+\]
+of them. By Lemma~\ref{lem:gap},
+\[
+\sum_e\delta(e)\ \ge\ 18\left(39{,}825-\tfrac12E_Z\right)+12E_Z\ \ge\ 716{,}850 .
+\]
+Let $P$ be the number of Petersen subgraphs. Each has $15$ edges, so $\sum_e\delta(e)=43{,}120\cdot92{,}625-15P=15\,(266{,}266{,}000-P)$. Hence $266{,}266{,}000-P\ge47{,}790$. Theorem~\ref{thm:deficit} improves this to $87{,}588$, which proves Theorem~\ref{thm:local}\,(3).
+\end{proof}
+
+\section{The pentagon identity without involutions}\label{sec:universal}
+
+In this section $G$ is again any Moore graph of diameter two and odd degree $k\ge3$, and $m=k-1$. No claw is assumed to have an involutive return map. A bijection between two ordered sets of the same size has a sign; a bijection and its inverse have the same sign, and the sign of a permutation of one set does not depend on the order chosen.
+
+\begin{lemma}\label{lem:latinparity}
+Let $\Lambda$ be a Latin square of order $t$ whose rows, columns and symbols are indexed by three ordered sets. Each row gives a bijection from the columns to the symbols, each column a bijection from the rows to the symbols, and each symbol a bijection from the rows to the columns. The product of the signs of these $3t$ bijections is $(-1)^{\binom t2}$.
+\end{lemma}
+
+\begin{proof}
+List the $t^2$ triples (row, column, symbol) of $\Lambda$ in six lexicographic orders: by row then column, by row then symbol, by symbol then row, by symbol then column, by column then symbol, and by column then row, and back to the first. The first, third and fifth steps reorder within blocks, and their signs are the products of the row, symbol and column signs. The other three steps transpose a $t\times t$ array, each with sign $(-1)^{\binom t2^{2}}=(-1)^{\binom t2}$. The composite of the six steps is the identity.
+\end{proof}
+
+\begin{lemma}\label{lem:chord}
+Let $p,q$ be nonadjacent and $w=\cn(p,q)$. Then
+\[
+\prod_{x\in N(p)\setminus\{w\}}s(q,x)\,s(w,x)\;\prod_{y\in N(q)\setminus\{w\}}s(p,y)\,s(w,y)\;\eta_w(p,q)=\eps .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the notation of Section~\ref{sec:claws} with root $w$, so that $L_p=N(p)\setminus\{w\}$ and $L_q=N(q)\setminus\{w\}$. Let $x\in L_p$ and $y\in L_q$. Put $\Lambda(x,y)=*$ if $x\sim y$. Otherwise $\cn(x,y)$ is not $w$, which is not adjacent to $x$; not $p$ or $q$, since $p\not\sim y$ and $q\not\sim x$; and not another neighbour of $w$, which would give a quadrangle through $x$, $p$ and $w$. So it is at distance two from $w$, and it lies in neither $L_p$ nor $L_q$, since it is adjacent to $x$ and to $y$. Hence it lies in $L_\ell$ for exactly one $\ell\in N(w)\setminus\{p,q\}$, and we put $\Lambda(x,y)=\ell$. For fixed $x$, the symbol $*$ occurs once, and $\ell$ occurs only at the neighbour in $L_q$ of the neighbour of $x$ in $L_\ell$. So $\Lambda$ is a Latin square of order $m$, with symbol set $\{*\}\cup N(w)\setminus\{p,q\}$.
+
+The bijection $\beta_{xw}\beta_{qx}\colon N(q)\to N(w)$ sends $w$ to $p$, the neighbour of $x$ in $L_q$ to $q$, and every other $y\in L_q$ to $\cn(\cn(x,y),w)=\Lambda(x,y)$. So if $*$ is identified with $q$, the row of $x$ is this bijection with $w\mapsto p$ deleted. The deletion changes the sign by a factor independent of $x$, and there are $m$ rows, an even number. Hence the product of the row signs is $\prod_{x\in L_p}s(q,x)s(x,w)$. In the same way the column of $y$ is $\beta_{yw}\beta_{py}$ with $w\mapsto q$ deleted and $*$ identified with $p$, and the product of the column signs is $\prod_{y\in L_q}s(p,y)s(y,w)$. The two identifications of $*$ order the symbols differently, but a change in the order of the symbols multiplies every row sign, or every column sign, by one fixed sign, which occurs an even number of times.
+
+The symbol $\ell$ gives the bijection $L_p\to L_q$ obtained from $\beta_{\ell q}\beta_{p\ell}$, which fixes $w$, by deleting $w$, and the symbol $*$ gives $\beta_{pq}$ with $w$ deleted. Again the deletions contribute an even number of equal factors. So the product of the symbol signs is
+\[
+s(p,q)\prod_{\ell\in N(w)\setminus\{p,q\}}s(p,\ell)\,s(\ell,q)=s(p,q)\,g_w(p)\,g_w(q)=\eta_w(p,q).
+\]
+Lemma~\ref{lem:latinparity} with $t=m$ gives the sign $(-1)^{\binom m2}=\eps$.
+\end{proof}
+
+\begin{theorem}\label{thm:pentagon}
+In every Moore graph of diameter two and odd degree $k\ge3$, the product of $c$ over the edges of any pentagon is $-\eps$. Consequently there are signs $h_v$ with $c(u,v)=-\eps\,h_uh_v$ for every edge $uv$.
+\end{theorem}
+
+\begin{proof}
+Write the pentagon as $i,a,a',j,r$ in cyclic order. Then $i\not\sim j$, $r=\cn(i,j)$, and $a'$ is the neighbour of $a$ in $N(j)\setminus\{r\}$. For $x\in N(i)\setminus\{r\}$ let $x'=\beta_{ij}(x)$ be its neighbour in $N(j)\setminus\{r\}$. Put $\Omega=N(i)\setminus\{r,a\}$, a set of $k-2$ vertices.
+
+For $z\in\Omega$ the vertices $a$ and $z'$ are distinct and nonadjacent; let $q_z=\cn(a,z')$. It is adjacent to neither $i$ nor $j$, since that would give a triangle $i,a,q_z$ or $j,z',q_z$. Different $z$ give different $q_z$, since $q_z$ has only one neighbour in $N(j)$. Each $q\in N(a)\setminus\{i,a'\}$ arises: $q\not\sim j$, and $\cn(q,j)$ is neither $r$ (quadrangle $q,a,i,r$) nor $a'$ (triangle $q,a,a'$). So $z\mapsto q_z$ is a bijection $\Omega\to N(a)\setminus\{i,a'\}$.
+
+\emph{Rows.} For $z\in\Omega$ let $\rho_z=\beta_{ji}\beta_{q_zj}\beta_{iq_z}$, a permutation of $N(i)$. It fixes $r$, $a$ and $z$: the successive images of $r$ are $\cn(r,q_z),r,r$; those of $a$ are $a,a',a$; and those of $z$ are $z',z',z$. For $z,b\in\Omega$ put $\Lambda(z,b)=\rho_z(b)$. The row of $z$ is $\rho_z$ restricted to $\Omega$, with sign $s(i,q_z)s(q_z,j)s(j,i)$.
+
+\emph{Columns.} For $b\in\Omega$ let $T_b=\beta_{bj}\beta_{ab}\beta_{ja}$, a permutation of $N(j)$. It fixes $r$ (images $i,i,r$) and $a'$ (images $a',\cn(a',b),a'$). For $z\in\Omega$, $\beta_{ja}(z')=q_z$ and $\beta_{ab}(q_z)=\cn(q_z,b)$, which is also $\beta_{iq_z}(b)$. If $b=z$ this vertex is $z'$, and both $\beta_{bj}$ and $\beta_{q_zj}$ fix it. Otherwise it is not $z'$, whose only neighbour in $N(i)$ is $z$, and not $b'$, which would give a quadrangle $q_z,z',j,b'$; so both maps send it to its common neighbour with $j$. So $T_b(z')=\Lambda(z,b)'$. Hence the column of $b$ is a permutation of $\Omega$, conjugate to $T_b$ restricted to $N(j)\setminus\{r,a'\}$, with sign $s(j,a)s(a,b)s(b,j)$. In particular $\Lambda$ is a Latin square on $\Omega$.
+
+\emph{Symbols.} For $c\in\Omega$ let $\psi_c(z)$ be the $b$ with $\Lambda(z,b)=c$, and let $F_c=\beta_{c'i}\beta_{ac'}\beta_{ja}\colon N(j)\to N(i)$. Then $F_c(r)=c$ (images $i,c,c$), $F_c(a')=r$ (images $a',j,r$) and $F_c(c')=a$ (images $q_c,q_c,a$). Let $z\in\Omega\setminus\{c\}$ and $q=q_z$. Then $q\ne q_c$, so $q\not\sim c'$. Let $u=\cn(q,c')$. It is not $c$, which would give a quadrangle $c,q,a,i$, so it is not adjacent to $i$, the only neighbour of $c'$ in $N(i)$ being $c$. Let $b=\cn(u,i)$. It is not $r$, $a$ or $c$, which would give a quadrangle $u,c',j,r$ or a triangle $u,q,a$ or $u,c',c$. Now $\beta_{iq}(b)=u$, $\beta_{qj}(u)=c'$ and $\beta_{ji}(c')=c$, so $\Lambda(z,b)=c$, while $F_c(z')=b$. So $F_c(z')=\psi_c(z)$. Let $\tau_c$ be the three-cycle $r\mapsto a\mapsto c\mapsto r$ of $N(i)$. Then $\beta_{ij}\tau_cF_c$ fixes $r$ and $a'$ and sends $z'$ to $\psi_c(z)'$ for every $z\in\Omega$, including $z=c$, where $\psi_c(c)=c$. As $\tau_c$ is even, $\psi_c$ has sign $s(i,j)s(j,a)s(a,c')s(c',i)$.
+
+Lemma~\ref{lem:latinparity} with $t=k-2$ gives the sign $(-1)^{\binom{k-2}2}=-\eps$. The signs $s(i,j)$ and $s(j,a)$ occur $2(k-2)$ times each. Writing $q$ for $q_z$, $b$ for the columns and $y$ for $c'$, we obtain
+\begin{equation}\label{eq:star}
+\prod_{q\in N(a)\setminus\{i,a'\}}s(i,q)\,s(q,j)\prod_{b\in N(i)\setminus\{r,a\}}s(a,b)\,s(b,j)\prod_{y\in N(j)\setminus\{r,a'\}}s(a,y)\,s(y,i)=-\eps .
+\end{equation}
+Multiply \eqref{eq:star} by Lemma~\ref{lem:chord} for the pair $a,j$, whose common neighbour is $a'$, and for the pair $i,j$, whose common neighbour is $r$. The right side remains $-\eps$. On the left, Lemma~\ref{lem:chord} for $a,j$ contributes
+\[
+s(j,i)\prod_{q}s(q,j)\cdot g_a(a')\cdot s(a,r)\prod_{y}s(a,y)\cdot g_j(a')\cdot s(a,j)\,g_{a'}(a)\,g_{a'}(j),
+\]
+and for $i,j$ it contributes
+\[
+s(j,a)\prod_{b}s(b,j)\cdot g_i(r)\cdot s(i,a')\prod_{y}s(i,y)\cdot g_j(r)\cdot s(i,j)\,g_r(i)\,g_r(j),
+\]
+with $q,b,y$ ranging as in \eqref{eq:star}. Every product over $q$, $b$ or $y$ in these two expressions also occurs in \eqref{eq:star}, and $s(i,j)$ and $s(a,j)$ occur twice. What remains is
+\[
+\Bigl(s(i,a')\prod_qs(i,q)\Bigr)\Bigl(s(a,r)\prod_bs(a,b)\Bigr)g_a(a')g_{a'}(a)\,g_j(a')g_{a'}(j)\,g_j(r)g_r(j)\,g_i(r)g_r(i).
+\]
+The two bracketed factors are $g_a(i)$ and $g_i(a)$, so this is $c(i,a)c(a,a')c(a',j)c(j,r)c(r,i)$. The second statement follows as in the proof of Proposition~\ref{prop:first}.
+\end{proof}
+
+\begin{remark}
+For involutional graphs Theorem~\ref{thm:pentagon} is Lemma~\ref{lem:pentagram}, so together with Proposition~\ref{prop:second} it gives a second proof of Theorem~\ref{thm:main}. The degree enters through the order $k-2$ of the Latin square in the proof, which is odd, through $(-1)^{\binom{k-2}2}=-\eps$.
+\end{remark}
+
+\section{A two-colouring at degree 57}\label{sec:colouring}
+
+From now on $k=57$, so $\eps=1$. For an edge $uv$ put
+\[
+S(u,v)=\prod_{z}s(u,z)\,s(v,z),
+\]
+the product over the $3136$ vertices $z$ adjacent to neither $u$ nor $v$. The nonneighbours of $u$ other than $u$ are these $z$ together with $N(v)\setminus\{u\}$, so $q_u=g_v(u)\prod_zs(u,z)$, and similarly for $v$. Hence
+\begin{equation}\label{eq:S}
+S(u,v)=q_u\,q_v\,c(u,v).
+\end{equation}
+The proof of Proposition~\ref{prop:second} shows that $S(u,v)=1$ when every claw with centre $u$ containing $v$ is an involution, and in particular when $uv$ is saturated. Call an edge \emph{positive} or \emph{negative} according to the value of $S$.
+
+Recall also that $w$ is balanced when $s(p,q)=g_w(p)g_w(q)$ for all distinct $p,q\in N(w)$. The argument of Lemma~\ref{lem:factor}, with $\eps$ replaced by $1$, shows that $w$ is balanced if and only if every claw centred at $w$ has an even return map, and also if and only if this holds for the claws centred at $w$ that contain one fixed neighbour.
+
+\begin{theorem}\label{thm:colouring}
+The vertices of a Moore graph of degree $57$ can be partitioned into two classes $V_0$ and $V_1$ such that
+\begin{enumerate}
+\item an edge is negative if and only if its ends are in the same class; in particular every saturated edge joins the two classes;
+\item every vertex has an even number of neighbours in its own class, and an odd number in the other;
+\item $|V_0|$ and $|V_1|$ are odd.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:pentagon}, $c(u,v)=-h_uh_v$. Since $\prod_{w\in N(v)}g_v(w)=1$, each $s(a,b)$ with $a,b\in N(v)$ occurring twice, and $\prod_{w\in N(v)}g_w(v)=q_v$, the sets $N(w)\setminus\{v\}$ with $w\in N(v)$ partitioning the vertices at distance two from $v$, we have
+\[
+q_v=\prod_{w\sim v}c(v,w)=-h_v\prod_{w\sim v}h_w .
+\]
+Put $\phi_v=q_vh_v=-\prod_{w\sim v}h_w$. By \eqref{eq:S}, $S(u,v)=-\phi_u\phi_v$, so (1) holds for the classes $V_0=\{\phi=1\}$ and $V_1=\{\phi=-1\}$. The product of $c$ over all edges is $\prod_v\prod_{u\sim v}g_v(u)=1$, and also $(-1)^{92625}\bigl(\prod_vh_v\bigr)^{57}$, so $\prod_vh_v=-1$. A vertex $x$ has $57$ common neighbours with $v$ if $x=v$, none if $x\sim v$, and one otherwise. Hence
+\[
+\prod_{w\sim v}\phi_w=-\prod_{w\sim v}\prod_{x\sim w}h_x=-h_v\prod_{x\notin N[v]}h_x=\prod_{x\sim v}h_x=-\phi_v .
+\]
+So $v$ has an odd number of neighbours $w$ with $\phi_w\ne\phi_v$, which is (2). For (3), let $f$ be the indicator vector of $V_0$ over $\mathbb F_2$. Then (2) says $Af=f+\mathbf 1$, where $\mathbf 1$ is the all-one vector. Hence $A^2f=Af+A\mathbf 1=f$. Since $A^2=56I+J-A\equiv A+J\pmod 2$, also $A^2f=f+\mathbf 1+|V_0|\mathbf 1$. So $|V_0|$ is odd, and so is $|V_1|=3250-|V_0|$.
+\end{proof}
+
+Part (1) gives a second proof of Theorem~\ref{thm:local}\,(1).
+
+\section{At most 377 good vertices}\label{sec:377}
+
+\begin{lemma}\label{lem:holes}
+Let $D$ be an independent set of $377$ good vertices. Then every vertex outside $D$ has a neighbour in $D$.
+\end{lemma}
+
+\begin{proof}
+Every edge at a good vertex is saturated, so by Theorem~\ref{thm:colouring}\,(1) it joins the two classes. Two vertices of $D$ have a common neighbour, which lies in the other class from both, so $D$ lies in one class, say $V_0$, and $N(D)\subseteq V_1$. Let $H=V\setminus(D\cup N(D))$, the set of \emph{holes}, and $h=|H|$. Then $V_0=D\cup J_0$ with $J_0\subseteq H$.
+
+Consider the integer vector $\nu=(A+8I)\mathbf 1_D-8\cdot\mathbf 1$. It is $0$ on $D$, $-8$ on $H$, and $d_D(x)-8$ at $x\in N(D)$, where $d_D(x)$ is the number of neighbours of $x$ in $D$. From $(A+8I)^2=120I+15A+J$, $(A+8I)\mathbf 1=65\cdot\mathbf 1$, $A(A+8I)=7(A+8I)+J$ and the independence of $D$,
+\[
+\|\nu\|^2=3289,\qquad \sum_x\nu_x=-1495,\qquad A\nu=7\nu-23\cdot\mathbf 1 .
+\]
+
+(a) \emph{At most $32$ holes.} Each $\nu_x(\nu_x+1)$ is a nonnegative integer, their sum is $3289-1495=1794$, and each hole contributes $56$. So $56h\le1794$.
+
+(b) \emph{Odd coordinates.} If $x\in N(D)$ has no neighbour in $H$, its neighbours in $V_0$ are in $D$, so $d_D(x)$ is odd by Theorem~\ref{thm:colouring}\,(2), and $\nu_x^2\ge1$.
+
+(c) \emph{At most five holes.} Suppose $h>0$, let $e$ be the number of edges of $G[H]$, $s_2=\sum_{w\in H}d_H(w)^2$, and $T=N(H)\setminus H\subseteq N(D)$. Summing $(A\nu)_w=-79$ over $w\in H$ gives
+\[
+\sum_{y\in T}d_H(y)\,\nu_y=-79h+16e .
+\]
+We have $\sum_{y\in T}d_H(y)=57h-2e$, so $|T|\le57h-2e$. Counting ordered pairs of holes with a common neighbour in $T$, and using that two nonadjacent vertices have exactly one common neighbour and adjacent ones none, gives $\sum_{y\in T}d_H(y)^2=h(56+h)-2e-s_2$. This is positive, because a hole and a vertex of $D$ have a common neighbour, which lies in $T$. By Cauchy--Schwarz, $\sum_{y\in T}\nu_y^2\ge(79h-16e)^2/(h(56+h)-2e-s_2)$. Splitting $\|\nu\|^2$ over $H$, $T$ and the remaining $3250-377-h-|T|$ vertices, which by (b) contribute at least one each, gives
+\begin{equation}\label{eq:holes}
+416\ \ge\ 6h+2e+\frac{(79h-16e)^2}{h(56+h)-2e-s_2}.
+\end{equation}
+Holes with a common neighbour in $H$ are nonadjacent, so $s_2-2e=\sum_wd_H(w)(d_H(w)-1)\le h(h-1)-2e$; with $(2e)^2\le hs_2$ this gives $2e\le h\sqrt{h-1}$.
+
+If $7\le h\le32$, put $t=\sqrt{h-1}\in[\tfrac{12}5,\tfrac{28}5]$. Drop $2e$, enlarge the denominator to $h(56+h)$, and use $16e\le8ht<79h$. Then \eqref{eq:holes} gives $416\ge(1+t^2)\bigl(6+(79-8t)^2/(57+t^2)\bigr)$, that is, $Q(t)\le0$ for
+\[
+Q(t)=70t^4-1264t^3+6237t^2-1264t-17129 .
+\]
+On $[\tfrac{12}5,\tfrac{28}5]$ the second derivative $840t^2-7584t+12474$ is convex with negative values $-\tfrac{4446}5$ and $-3654$ at the endpoints, so $Q$ is concave. Its endpoint values $\tfrac{76427}{125}$ and $\tfrac{2280971}{125}$ are positive, so $Q>0$, a contradiction. If $h=6$, then $e\le6$, and the same coarse bound gives $416\ge36+378^2/372=\tfrac{13023}{31}>416$. Hence $h\le5$.
+
+(d) \emph{No holes.} By Theorem~\ref{thm:colouring}\,(3) $|V_0|$ is odd, so $|J_0|$ is even, and $|J_0|\le4$. By Theorem~\ref{thm:colouring}\,(2) every vertex of $V_0$ has an even number of neighbours in $V_0$. A vertex of $J_0$ has no neighbour in $D$, so $G[J_0]$, a forest because it has at most four vertices and $G$ has girth five, has all its degrees even and therefore no edges. So $V_0$ is independent. By Theorem~\ref{thm:colouring}\,(2) every vertex outside $V_0$ has an odd number of neighbours in $V_0$, so
+\[
+\|A\mathbf 1_{V_0}\|^2=\sum_{x\notin V_0}d_{V_0}(x)^2\equiv3250-|V_0|\pmod8 .
+\]
+But $\|A\mathbf 1_{V_0}\|^2=\mathbf 1_{V_0}^TA^2\mathbf 1_{V_0}=56|V_0|+|V_0|^2\equiv1\pmod 8$, as $V_0$ is independent and $|V_0|$ is odd. So $|V_0|\equiv1\pmod8$. Of the possible sizes $377,379,381$ only $377$ qualifies, so $J_0=\emptyset$ and $V_0=D$. A hole would then lie in $V_1$ with no neighbour in $V_0$, contrary to Theorem~\ref{thm:colouring}\,(2). So $H=\emptyset$.
+\end{proof}
+
+\begin{theorem}\label{thm:377}
+A Moore graph of degree $57$ has at most $377$ good vertices. If it has exactly $377$, they form an independent dominating set, they form one of the classes of Theorem~\ref{thm:colouring}, every vertex is balanced, and the negative edges are exactly the $71{,}136$ edges with no good end.
+\end{theorem}
+
+\begin{proof}
+If $|U|\ge378$, then $U$ is independent by Theorem~\ref{thm:local}\,(2). Choose $D\subset U$ with $|D|=377$. By Lemma~\ref{lem:holes} a vertex of $U\setminus D$ has a neighbour in $D$, contradicting independence. So $|U|\le377$. If $|U|=377$, then $U$ is independent and, by Lemma~\ref{lem:holes} and its proof, dominating and equal to a class. Every vertex outside $U$ is the end of a saturated edge, and so is balanced by Lemma~\ref{lem:factor}; good vertices are balanced too. By Theorem~\ref{thm:colouring}\,(1) the negative edges are those inside the other class, that is, the $92{,}625-57\cdot377=71{,}136$ edges with no end in $U$.
+\end{proof}
+
+\section{The cost of a negative edge}\label{sec:negative}
+
+We return to the setting of Lemma~\ref{lem:gap}: an edge $e=uv$, the sets $I=N(u)\setminus\{v\}$ and $X=N(v)\setminus\{u\}$, the grid vertices $(a,x)$, the permutations $M_{ab}$ of $X$ and $R_{xy}$ of $I$, the sets $N_{ab}$, and the weighted graph $K$ on $I$. By the symmetry between $u$ and $v$ there is a weighted graph $K'$ on $X$, in which $xy$ is an edge of weight $d'_{xy}=28-c_2(R_{xy})$ when $R_{xy}$ is not an involution, and $\delta(e)=\sum_{xy\in E(K')}d'_{xy}$. The \emph{trace} of $R_{xy}$ is the union of its long cycles, a set of vertex-disjoint cycles in $K$ by fact~(ii) in the proof of Lemma~\ref{lem:gap}. The facts (i) and (ii) there also hold with rows and columns exchanged. We need two more.
+
+\begin{lemma}\label{lem:grid}
+\textup{(iii)} For an edge $ab$ of $K$, the $2d_{ab}$ pairs $\{x,M_{ab}(x)\}$ with $x$ in a long cycle of $M_{ab}$ are distinct, and they are exactly the edges $xy$ of $K'$ whose trace contains the edge $ab$. Hence, for every $a\in I$, $\sum_bd_{ab}$ is the number of edges $xy$ of $K'$ whose trace contains $a$. The same holds with rows and columns exchanged.
+
+\textup{(iv)} If $a$ has exactly two neighbours $b,c$ in $K$, then $d_{ab}=d_{ac}$, and the long cycles of $M_{ab}$ and $M_{ac}$ have the same lengths. In particular $M_{ab}$ and $M_{ac}$ have the same sign.
+\end{lemma}
+
+\begin{proof}
+(iii) By fact (ii), $(x,y)\in N_{ab}$ exactly when the trace of $R_{xy}$ contains the arc $a\to b$. As $R_{yx}=R_{xy}^{-1}$ and a trace cannot contain both $a\to b$ and $b\to a$, exactly one of $(x,y)$ and $(y,x)$ is in $N_{ab}$ when the trace of $R_{xy}$ contains the edge $ab$, and neither otherwise. The second statement follows by counting, for each edge $xy$ of $K'$, the two edges of its trace at $a$.
+
+(iv) By fact (i), $N_{ac}$ is the reverse of $N_{ab}$.
+\end{proof}
+
+A fixed-point-free permutation of $56$ points whose long cycles have $q$ points in $c$ cycles has sign $(-1)^{q/2-c}$. So if it is even and $0<q\le9$, its long cycles have one of the types $(6)$, $(4,4)$ and $(3,5)$, and if it is even and $q=10$, one of the types $(10)$ and $(3,3,4)$; if it is odd, then $q\ge4$.
+
+\begin{lemma}\label{lem:dart}
+Fix orders of $I$ and $X$. Let $P=\prod_{a<b}\sgn M_{ab}$, $Q=\prod_{x<y}\sgn R_{xy}$, and let $R$ be the number of edges of $G$ between grid vertices $(a,x)$ and $(b,y)$ with $a<b$ and $x>y$. Then $S(u,v)=PQ(-1)^R$.
+\end{lemma}
+
+\begin{proof}
+For a grid vertex $z=(a,x)$, the bijection $\beta_{zv}\beta_{uz}\colon N(u)\to N(v)$ sends $v$ to $x$, $a$ to $u$, and every other $l\in I$ to the column $\eta_{ax}(l)$ of the neighbour of $z$ in row $l$. Order $N(u)$ as $v$ followed by $I$, and $N(v)$ as $u$ followed by $X$; this changes every $s(u,z)s(v,z)$ by the same sign, which occurs $56^2$ times. Deleting the two exceptional points changes the sign by $(-1)^{a+x+1}$, if rows and columns are numbered from $0$, and these factors multiply to $1$ over the grid. Hence $S(u,v)=\prod_{a,x}\sgn\eta_{ax}$, where $\eta_{ax}$ is regarded as a bijection between the ordered sets $I\setminus\{a\}$ and $X\setminus\{x\}$.
+
+Now compare orders of the $56^2\cdot55$ ordered pairs (darts) of adjacent grid vertices. Order~1 lists them by the row of the tail, then its column, then the row of the head. Order~2 lists them by the column of the tail, then its row, then the column of the head. Going from order~1 to order~2 transposes a $56\times56$ array of blocks of odd size $55$, with sign $(-1)^{\binom{56}2}=1$, and reorders each block by $\eta_{ax}$; so its sign is $S(u,v)$.
+
+From order~1, first transpose, within each tail row, the $56\times55$ array indexed by the tail column and the head row; there are $56$ such transpositions, so the sign is $1$. The darts are now grouped by the ordered pair of rows $(a,b)$, in blocks of even size $56$. Rearrange the blocks so that the block $(b,a)$ follows $(a,b)$ when $a<b$; the sign is $1$. Inside the combined block, interleave the darts from row $a$, taken in order of their tail columns $x$, with the reverse darts from row $b$, taken in the order of the same $x$. The riffle has sign $(-1)^{\binom{56}2}=1$, and putting the darts from row $b$ in this order has sign $\sgn M_{ab}$. The result lists the edges in some order, each followed in the direction from its lower row. Rearranging these blocks of size two into a fixed order of all edges has sign $1$. So order~1 is carried to order~3, in which the edges are in the fixed order and each is directed from its lower row, by a permutation of sign $P$. In the same way order~2 is carried to order~4, with the same order of edges, each directed from its lower column, by a permutation of sign $Q$. Orders~3 and~4 differ exactly on the $R$ edges counted in the lemma. Comparing the two ways from order~1 to order~4 gives $S(u,v)\,Q=P(-1)^R$.
+\end{proof}
+
+For an edge $ab$ of $K$ let $\operatorname{dsc}(N_{ab})$ be the number of pairs $(x,y)\in N_{ab}$ with $y<x$, and put $\kappa_{ab}=(-1)^{d_{ab}+\operatorname{dsc}(N_{ab})}$. Since $N_{ba}$ is the reverse of $N_{ab}$ and has $2d_{ab}$ elements, $\kappa_{ba}=\kappa_{ab}$.
+
+\begin{corollary}\label{cor:kappa}
+If $u$ and $v$ are balanced, then $S(u,v)=\prod_{ab\in E(K)}\kappa_{ab}$, and $\prod_b\kappa_{ab}=1$ for every row $a$. In particular, if $K$ is bipartite then $S(u,v)=1$.
+\end{corollary}
+
+\begin{proof}
+As $u$ is balanced, every $M_{ab}$ is even, so $P=1$; similarly $Q=1$. A two-cycle contributes one descent, so $M_{ab}$ has $28-d_{ab}+\operatorname{dsc}(N_{ab})$ descents, and $(-1)^R=\prod_{a<b}(-1)^{28-d_{ab}+\operatorname{dsc}(N_{ab})}$, which is the first statement. Fix a row $a$. The sets $N_{ab}$, $b\ne a$, are disjoint, since each pair $(x,y)$ with $x\ne y$ lies in exactly one $M_{ab}$. By fact (i), their union is closed under reversal, and none of its elements is its own reverse. Hence exactly half of its $\sum_b2d_{ab}$ elements are descents, and $\prod_b\kappa_{ab}=1$. So the edges of $K$ with $\kappa=-1$ form a subgraph in which every degree is even. If $K$ is bipartite, the number of these edges is the sum of their degrees over one side, which is even.
+\end{proof}
+
+\begin{lemma}[Orientation lemma]\label{lem:orient}
+Let $C$ be a loopless multigraph in which every vertex has degree three. Suppose that three cycles $Z_1,Z_2,Z_3$, each passing through every vertex once, contain every edge exactly twice, and can be directed so that each edge is traversed once in each direction. Then $C$ is bipartite.
+\end{lemma}
+
+\begin{proof}
+At a vertex $w$ each $Z_t$ uses two of the three edges, and each edge lies in two of the cycles, so each edge at $w$ is missed by exactly one cycle; label it by that cycle. The label of an edge is the same at both ends. If $Z_1$ enters $w$ along the edge labelled $2$ and leaves along the edge labelled $3$, the opposite-direction condition forces $Z_2$ to enter along $3$ and leave along $1$, and $Z_3$ to enter along $1$ and leave along $2$. Call this pattern $+$, and the reversed pattern $-$. In pattern $+$, $Z_t$ leaves along the edge labelled $t-1$ and enters along $t+1$ (indices modulo $3$); in pattern $-$ the other way round. If $Z_t$ runs along an edge from $w$ to $w'$, the edge has one label $l\ne t$, and $Z_t$ leaves $w$ and enters $w'$ along it. Both patterns being $+$ would give $l=t-1=t+1$, and both $-$ would give $l=t+1=t-1$. So adjacent vertices have different patterns.
+\end{proof}
+
+\begin{lemma}\label{lem:cover}
+Let $Z_1,Z_2,Z_3$ be six-cycles in a simple graph whose $18$ arcs, for some choice of directions, are distinct and form a set closed under reversal, and let $K_0$ be their union. Then $K_0$ is $K_{3,3}$ or the graph $\Theta(3,3,3)$ consisting of three paths of length three between two vertices. Both are bipartite.
+\end{lemma}
+
+\begin{proof}
+The arcs come in $9$ reverse pairs, so $K_0$ has $9$ edges, and each lies on exactly two of the $Z_t$, traversed once in each direction, since a cycle traverses each of its edges once. At a vertex $w$ each $Z_t$ through $w$ uses two edges, and each edge at $w$ lies on two of the $Z_t$, so the degree of $w$ equals the number of $Z_t$ through it. Hence all degrees are $2$ or $3$, and the number $n_0$ of vertices satisfies $2n_0\le18\le3n_0$.
+
+If $n_0=6$, every degree is three and the $Z_t$ pass through every vertex, so $K_0$ is bipartite by Lemma~\ref{lem:orient}. A simple cubic bipartite graph on $6$ vertices is $K_{3,3}$.
+
+If $n_0=7$, the degrees are $3,3,3,3,2,2,2$, and each $Z_t$ passes through the four vertices of degree three. Every edge lies on some $Z_t$, so every component of $K_0$ contains a vertex of degree three and every vertex of degree two lies on a path between vertices of degree three. Replace each such path by a single edge. This gives a multigraph $C$ on the four vertices of degree three, with every degree three. A loop would come from a cycle of $K_0$ through only one vertex of degree three, and a $Z_t$ containing its edges would be that cycle, missing the other three. So $C$ is loopless, and the $Z_t$ become three cycles of $C$ through all four vertices, covering each edge twice in opposite directions. By Lemma~\ref{lem:orient}, $C$ is bipartite, with two vertices on each side, and the numbers of edges between the four pairs of vertices on opposite sides are $\alpha,3-\alpha,3-\alpha,\alpha$ for some $\alpha$. Since $Z_1$ passes through all four vertices, $\alpha\in\{1,2\}$, and $Z_1$, $Z_2$ and $Z_3$ each use all four pairs. A pair joined by a single edge then has that edge in all three cycles, a contradiction.
+
+If $n_0=8$, there are two vertices $p,q$ of degree three. Each component has an even number of vertices of odd degree, so $p$ and $q$ lie in one component, and the other components are cycles. A cycle component would be a $Z_t$, hence a six-cycle, leaving three edges for the component of $p$ and $q$, which is impossible in a simple graph. Every edge lies on a cycle, so there is no bridge, and $K_0$ consists of three internally disjoint paths between $p$ and $q$, of lengths $l_1,l_2,l_3$. Each $Z_t$ is the union of two of the paths, and each path lies on exactly two of the $Z_t$. If two of the $Z_t$ used the same two paths, the third path would lie on at most one $Z_t$. So the $Z_t$ use the three different pairs, $l_i+l_j=6$ for all $i\ne j$, and $l_1=l_2=l_3=3$.
+
+If $n_0=9$, every degree is two, so each component is a cycle and therefore one of the $Z_t$; but $9$ is not a multiple of $6$.
+
+In $K_{3,3}$ and $\Theta(3,3,3)$ every cycle has even length.
+\end{proof}
+
+\begin{lemma}\label{lem:gap30}
+If $u$ and $v$ are balanced and $S(u,v)=-1$, then $\delta(e)\ge30$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\delta(e)\le29$. By Corollary~\ref{cor:kappa}, $K$ is not bipartite. As $u,v$ are balanced, all weights $d_{ab}$ and $d'_{xy}$ are at least $3$ (proof of Lemma~\ref{lem:gap}), so $K$ has at most $9$ edges. Let $n$ be the number of non-isolated vertices of $K$; then $n\le|E(K)|$, as their degrees are at least two. Every edge of $K$ lies in a trace. A nonempty trace is the long part of an even permutation, so it has at least $6$ vertices, and if it has at most $9$ it is a six-cycle, two disjoint four-cycles, or a disjoint triangle and pentagon. So $n\ge6$. Two distinct six-cycles cannot share five edges, so their union has at least $8$ edges. If it has exactly $8$, their common part has $4$ edges and is a union of paths, so it has at least $5$ vertices, and the union has at most $7$.
+
+\emph{At most $7$ edges.} Then $n\le7$, every trace is a six-cycle, and since the union of two distinct six-cycles has at least $8$ edges, $K$ is a single six-cycle, which is bipartite.
+
+\emph{Exactly $8$ edges.} Then $\delta(e)\ge24$. If $n=8$, $K$ is a union of cycles, and as it is not bipartite it is a triangle and a pentagon. A trace meeting the triangle contains it and has even size, so it is all of $K$. By Lemma~\ref{lem:grid}\,(iii) all eight edges have the same set of $2d$ pairs, so all weights equal $d$, and $24\le8d\le29$ gives $d=3$. Each $N_{ab}$ is then the long part of an even permutation on $6$ points, a six-cycle, and these six-cycles all have the same undirected edges. So each is one six-cycle or its reverse, all $\kappa_{ab}$ are equal, and $S(u,v)=\kappa^8=1$, a contradiction. If $n=7$, every trace is a six-cycle, there are at least two, and any two of them make up $K$. Their common part has $4$ edges and $12-7=5$ vertices, so it is a path, and $K$ consists of three paths of lengths $4,2,2$ between two vertices. Its cycles have lengths $6,6,4$, so it is bipartite. If $n=6$, every trace is a six-cycle through all six vertices, so by Lemma~\ref{lem:grid}\,(iii) every non-isolated row $a$ has $\sum_bd_{ab}=|E(K')|$, and summing over rows gives $2\delta(e)=6|E(K')|$. Some row has three neighbours, so $|E(K')|\ge9$ and $\delta(e)=27$. Some row has two neighbours, and by Lemma~\ref{lem:grid}\,(iv) its two weights are equal, so $\sum_bd_{ab}$ is even there and cannot be $9$.
+
+\emph{Exactly $9$ edges.} Then $\delta(e)\ge27$.
+
+If $n=9$, then $K$ is a union of cycles with $9$ vertices: a nine-cycle, a triangle and a hexagon, a quadrangle and a pentagon, or three triangles. A trace is a union of some of these cycles of one of the three allowed types, and in each case some cycle lies in no such union.
+
+If $n=8$, suppose first that some trace has $8$ vertices. It is two quadrangles or a triangle and a pentagon, and the ninth edge $f$ joins the two cycles or is a chord of one of them. A trace through $f$ contains a cycle through $f$. If $f$ joins the two cycles, there is none. If $f$ is a chord of the pentagon, the cycles through $f$ have lengths three and four, and the only cycle disjoint from them is the triangle, which gives the forbidden types $(3)$, $(4)$, $(3,3)$ and $(3,4)$. If $f$ is a chord of a quadrangle, the cycles through $f$ are triangles, giving $(3)$ or $(3,4)$. In each case $f$ lies in no trace, which is impossible. So every trace is a six-cycle. Two distinct traces with only $8$ edges between them would span at most $7$ vertices, and the remaining vertex would have degree at most one. So two traces make up $K$, share three edges, and span $8$ vertices, so their common part is a path of three edges. Then $K$ consists of three paths of length three between two vertices, and is bipartite.
+
+If $n\le7$, every trace is a six-cycle, so every $d'_{xy}=3$ and $\delta(e)=3|E(K')|$. Hence $\delta(e)=27$, $|E(K')|=9$, and every $d_{ab}=3$. By Lemma~\ref{lem:grid}\,(iii), $3\deg_K(a)\le|E(K')|=9$ and $3\deg_{K'}(x)\le|E(K)|=9$, so both graphs have maximum degree three. Each $N_{ab}$ is the long part of an even permutation of $6$ points, hence a six-cycle, and by fact (ii) with rows and columns exchanged it is a cycle in $K'$; every edge of $K'$ lies on one. If $K'$ had no vertex of degree three, it would be a union of cycles each containing a six-cycle, hence a union of six-cycles, which is impossible with $9$ edges. So some column $x$ has three neighbours $y_1,y_2,y_3$ in $K'$. The traces $Z_1,Z_2,Z_3$ of $R_{xy_1},R_{xy_2},R_{xy_3}$ are six-cycles in $K$. Their $18$ arcs are distinct, because $R_{xy}(a)$ runs over $I\setminus\{a\}$ as $y$ varies, and by fact (i) with rows and columns exchanged the set of these arcs is closed under reversal. So they cover $9$ edges of $K$, that is all of them, and by Lemma~\ref{lem:cover} $K$ is $K_{3,3}$, which is bipartite, or $\Theta(3,3,3)$, which has $8$ vertices; in either case $K$ is bipartite, which is impossible.
+
+So $K$ has at least $10$ edges, and $\delta(e)\ge30$.
+\end{proof}
+
+\begin{lemma}\label{lem:gap33}
+If $u$ and $v$ are balanced and $S(u,v)=-1$, then $\delta(e)\ge33$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:gap30} we may suppose that $30\le\delta(e)\le32$. Write $m=|E(K)|$, $m'=|E(K')|$, and let $n$ be the number of non-isolated vertices of $K$. As before, $K$ is not bipartite, all weights are at least $3$, every edge of $K$ lies in a trace, and non-isolated vertices of $K$ have degree at least two. So $m\le10$ and $m'\le10$, and by Lemma~\ref{lem:grid}\,(iii) $3\deg_K(a)\le\sum_bd_{ab}\le m'$, so $K$, and likewise $K'$, has maximum degree three. Hence $2n\le2m\le3n$. A trace lies on the non-isolated vertices of $K$, and $n\le m\le10$, so it is the long part of an even permutation with at most $10$ points; so it is a six-cycle, of type $(4,4)$ or $(3,5)$ on $8$ vertices, or of type $(10)$ or $(3,3,4)$ on $10$ vertices. We use four observations.
+
+(A) If every trace is a six-cycle, then every $d'_{xy}=3$, so $\delta(e)=3m'$, and therefore $\delta(e)=30$ and $m'=10$.
+
+(B) If every trace contains a vertex $a$, then $\sum_bd_{ab}=m'$ by Lemma~\ref{lem:grid}\,(iii). If moreover every trace has $8$ vertices, then every $d'_{xy}=4$, so $m'=\delta(e)/4\le8$, and $a$ has degree at most two.
+
+(C) If two edges $ab$ and $a'b'$ of $K$ have the same set of $2d$ pairs and $d=3$, then $N_{ab}$ and $N_{a'b'}$ are six-cycles with the same undirected edges, so one is the other or its reverse, and $\kappa_{ab}=\kappa_{a'b'}$. The same holds for any $d$ if the common undirected edges form cycles of even length only, even though the two maps may orient each cycle independently, since reversing a cycle of length $l$ changes the number of descents by a number of the parity of $l$.
+
+(D) If every trace is a six-cycle and $m\ge9$, then some column $x$ has three neighbours $y_1,y_2,y_3$ in $K'$, and the traces $Z_t$ of $R_{xy_t}$ form a subgraph $K_0$ of $K$ that is $K_{3,3}$ or $\Theta(3,3,3)$. Indeed, by (A) $m'=10$. Each $N_{ab}$ is a union of disjoint cycles of $K'$ (fact (ii) with rows and columns exchanged), and every edge of $K'$ lies on one. If $K'$ had no vertex of degree three, it would be a union of cycles with $10$ edges: one ten-cycle, or cycles of lengths $3+7$, $4+6$, $5+5$ or $3+3+4$. Each $N_{ab}$ would be a union of some of these cycles, of one of the allowed types. With $3+7$ or $5+5$ there is no such union, and with $4+6$ the quadrangle lies in none. In the other two cases every $N_{ab}$ has $10$ points, so every $d_{ab}=5$ and $\delta(e)=5m\ge45$. So some column $x$ has three neighbours. As in the proof of Lemma~\ref{lem:gap30}, the $18$ arcs of $Z_1,Z_2,Z_3$ are distinct and closed under reversal, and Lemma~\ref{lem:cover} applies.
+
+\emph{At most $9$ edges.} The proof of Lemma~\ref{lem:gap30} did not use the bound on $\delta(e)$ when $m\le7$, when $m=8$ and $n=7$, and when $m=9$ and $n\in\{8,9\}$. If $m=8$ and $n=6$, every trace is a six-cycle through all six vertices, so by (B) every non-isolated row has $\sum_bd_{ab}=m'$, and summing over rows gives $2\delta(e)=6m'$. Hence $\delta(e)=30$ and $m'=10$. The degrees are $3,3,3,3,2,2$. A row of degree two has two equal weights by Lemma~\ref{lem:grid}\,(iv), each $5$, and a row of degree three has weights $3,3,4$. So the two rows of degree two are adjacent only to each other, which is impossible. If $m=8$ and $n=8$, then $K$ is a triangle and a pentagon, and as in the proof of Lemma~\ref{lem:gap30} every trace is all of $K$, all weights equal some $d$, and $\delta(e)=8d$, so $d=4$. Every $N_{ab}$ has the same $8$ undirected edges, namely the edges of $K'$, and is of type $(4,4)$ or $(3,5)$. In the first case (C) gives $S(u,v)=\kappa^8=1$. In the second case, let $a_0a_1a_2$ be the triangle of $K$. By fact (i), $N_{a_0a_2}$ is the reverse of $N_{a_0a_1}$, so $N_{a_2a_0}=N_{a_0a_1}$; in the same way $N_{a_1a_2}=N_{a_0a_1}$. Let $x$ lie in a three-cycle of $N=N_{a_0a_1}$. Then $(a_0,x)$, $(a_1,N(x))$, $(a_2,N^2(x))$ form a triangle in $G$, contrary to girth five. If $m=9$ and $n\le7$, every trace is a six-cycle, and by (D) $K$ contains, and so equals, $K_{3,3}$ or $\Theta(3,3,3)$; the first is bipartite and the second has $8$ vertices.
+
+\emph{Exactly $10$ edges.} Then $7\le n\le10$.
+
+If $n=7$, every trace is a six-cycle, so by (A) $m'=10$ and every $d_{ab}=3$. One row $a$ has degree two, with neighbours $b,c$, and the others have degree three. A trace misses exactly one of the seven vertices, and a trace missing $b$ also misses $a$. So every trace contains $b$, and by (B) $\sum_{b'}d_{bb'}=10$. But this sum is $9$.
+
+If $n=8$, four rows have degree three and four have degree two. Suppose first that every trace is a six-cycle. By (D), $K$ contains $K_0$ with $9$ edges, and $K_0$ is not $K_{3,3}$, as one further edge could not give two more vertices degree two. So $K_0=\Theta(3,3,3)$ on all eight vertices, and $K$ has one further edge $f$. Every cycle through $f$ consists of $f$ and a path in $K_0$. If $f$ joined two vertices on the same side of $K_0$, every such cycle would be odd, and $f$ would lie in no trace. So $f$ joins the two sides, and $K$ is bipartite.
+
+Otherwise some trace $F$ has $8$ vertices; it is two quadrangles, or a triangle and a pentagon, through all non-isolated vertices. The two other edges $e_1,e_2$ of $K$ have four distinct ends, the vertices of degree three. If neither joins the two cycles of $F$, every component of $K$ has at most five vertices, so there is no six-cycle in $K$, every trace has $8$ vertices and contains every vertex, and (B) is contradicted at a vertex of degree three. If exactly one joins the two cycles, it is a bridge and lies in no trace. So $e_1=p_1q_1$ and $e_2=p_2q_2$, with $p_1,p_2$ on one cycle $A$ of $F$ and $q_1,q_2$ on the other cycle $B$. The points $p_1,p_2$ cut $A$ into paths of lengths $\alpha_1,\alpha_2$, and $q_1,q_2$ cut $B$ into paths of lengths $\beta_1,\beta_2$. A cycle through $e_1$ also passes through $e_2$, and consists of them, a path of $A$ and a path of $B$, so it has length $2+\alpha_i+\beta_j$; it meets $A$, $B$ and every other cycle through $e_1$. So a trace through $e_1$ is a single such cycle of length six, and $\alpha_i+\beta_j=4$ for some $i,j$. If $A$ and $B$ are quadrangles, this forces $\{\alpha_1,\alpha_2\}$ and $\{\beta_1,\beta_2\}$ to be both $\{1,3\}$ or both $\{2,2\}$, and then every cycle has even length and $K$ is bipartite. If $A$ is a triangle and $B$ a pentagon, then $\{\alpha_1,\alpha_2\}=\{1,2\}$, and $\beta_1+\beta_2=5$ forces $\{\beta_1,\beta_2\}=\{2,3\}$. Let $A$ consist of the edge $p_1p_2$ and the path $p_1tp_2$, and $B$ of paths $P_2$ and $P_3$ of lengths $2$ and $3$. The traces are $F=A\cup B$, $C_1=p_1p_2\cup P_3\cup\{e_1,e_2\}$ and $C_2=p_1tp_2\cup P_2\cup\{e_1,e_2\}$. Let $k_0,k_1,k_2$ be the numbers of edges of $K'$ whose traces are $F$, $C_1$, $C_2$. By Lemma~\ref{lem:grid}\,(iii) the four edges of $p_1p_2\cup P_3$ have the same set of pairs, and weight $w_1=(k_0+k_1)/2$; the four edges of $p_1tp_2\cup P_2$ have weight $w_2=(k_0+k_2)/2$; and $e_1,e_2$ have weight $w_3=(k_1+k_2)/2$. So $\delta(e)=4w_1+4w_2+2w_3$, and since all three weights are at least $3$, $w_1=w_2=3$. By (C) the four edges of $p_1p_2\cup P_3$ have a common $\kappa$, and so do the four edges of $p_1tp_2\cup P_2$. By Corollary~\ref{cor:kappa} at $p_1$ and at $p_2$, $\kappa_{e_1}=\kappa_{p_1p_2}\kappa_{p_1t}=\kappa_{p_1p_2}\kappa_{tp_2}=\kappa_{e_2}$. Hence $S(u,v)=1$.
+
+If $n=9$, two rows have degree three and seven have degree two. If every trace is a six-cycle, (D) gives $K_0\subseteq K$ with $9$ edges and at most $8$ vertices, and the remaining edge cannot give the ninth vertex degree two. Otherwise some trace $F$ has $8$ vertices; it is two quadrangles, or a triangle and a pentagon, and the ninth vertex $w$ is joined by the two remaining edges to two vertices $p\ne q$ of $F$. If $p$ and $q$ were on different cycles of $F$, the edges $pw$ and $wq$ would be bridges. So they lie on one cycle of $F$, which they cut into paths of lengths $l_1,l_2$, and that cycle together with the path $pwq$ forms a theta graph $\Theta(l_1,l_2,2)$; the other cycle of $F$ is a separate component. We list the cases by the cycle of $F$ that carries $p$ and $q$, using that a trace is a union of disjoint cycles of one of the allowed types.
+\begin{itemize}
+\item Quadrangle, $\Theta(1,3,2)$: the cycles through $w$ have lengths $3$ and $5$, and the only cycle disjoint from them is the other quadrangle. So $pw$ lies in no trace.
+\item Quadrangle, $\Theta(2,2,2)$: the cycles of the theta graph are quadrangles through $p$ and $q$, and there is no six-cycle. Every trace is one of them with the other quadrangle, so every trace has $8$ vertices and contains $p$, contrary to (B).
+\item Triangle, $\Theta(1,2,2)$: there is no six-cycle, and the only allowed unions are a triangle through $p$ and $q$ with the pentagon. Again (B) is contradicted at $p$.
+\item Pentagon, $\Theta(2,3,2)$: there is no six-cycle, and the only allowed unions are a pentagon through $p$ and $q$ with the triangle. Again (B) is contradicted at $p$.
+\item Pentagon, $\Theta(1,4,2)$: the traces are the six-cycle formed by the paths of lengths $4$ and $2$, and the original pentagon with the triangle. Both contain $p$, so $\sum_bd_{pb}=m'\le10$ by (B). By Lemma~\ref{lem:grid}\,(iii) the weight of the path of length four is the sum of the weights of the edges $pq$ and $pw$, so $\sum_bd_{pb}\ge12$, a contradiction.
+\end{itemize}
+
+If $n=10$, then $K$ is a union of cycles with $10$ edges, and every trace is a union of some of them. With cycle lengths $3+7$ or $5+5$ there is no allowed union, with $4+6$ the quadrangle lies in none, and a ten-cycle is bipartite. With $3+3+4$, every trace is all of $K$, so all weights are equal and $\delta(e)=10d$, so $d=3$, and (C) gives $S(u,v)=\kappa^{10}=1$.
+
+So $\delta(e)\ge33$.
+\end{proof}
+
+For a vertex $w$ let $D(w)$ be the sum of $28-c_2$ over the $\binom{57}3$ claws centred at $w$, where $c_2$ is the number of two-cycles of the return map. Every claw at $w$ contains three edges at $w$, so $\sum_{e\ni w}\delta(e)=3D(w)$.
+
+\begin{lemma}\label{lem:pressure}
+If $w$ is not balanced, then $D(w)\ge432$.
+\end{lemma}
+
+\begin{proof}
+Call a claw at $w$ \emph{odd} if its return map is odd. An odd return map has at least four points in long cycles, so its claw has $28-c_2\ge2$. An even return map that is not an involution has at least six.
+
+\emph{Step 1.} Let $i\in N(w)$, and suppose exactly $t$ of the claws at $w$ containing $i$ are odd, with $1\le t\le3$. We show that $\delta(wi)\ge\ell_t$, where $\ell_1=20$, $\ell_2=16$ and $\ell_3=15$. Apply the setting of Lemma~\ref{lem:gap} with $u=w$ and $v=i$, so that the odd claws correspond to $t$ edges of $K$ with odd $M_{ab}$. The traces are sets of disjoint cycles of $K$ with an even total number of vertices; every edge of $K$ lies in a trace; and non-isolated vertices of $K$ have degree at least two. It suffices to show that $K$ has at least six edges, and at least seven if $t=1$; then $\delta(wi)\ge2t+3(6-t)$, and $\delta(wi)\ge2+3\cdot6$ when $t=1$.
+
+A graph with at most five edges whose non-isolated vertices have degree at least two is a triangle, a quadrangle, a pentagon, or $K_4$ minus an edge. In the first and third cases a trace through an edge would be the whole odd cycle. In $K_4$ minus an edge, the edge joining the two vertices of degree three lies only on triangles, which have odd size and leave one vertex. In a quadrangle all four vertices have degree two, so by Lemma~\ref{lem:grid}\,(iv) the four $M_{ab}$ have the same sign, and $t\in\{0,4\}$.
+
+A graph with six edges of this kind is two disjoint triangles, or connected with at most six vertices: a hexagon; $K_4$; two triangles with a common vertex; or a theta graph, consisting of three paths between two vertices, with lengths $1,2,3$ or $2,2,2$. In two triangles with a common vertex, a trace through an edge contains its triangle and nothing disjoint from it. In the theta graph with lengths $1,2,3$, the edges of the path of length two lie only on cycles of lengths three and five, with nothing disjoint from them. In the hexagon all $M_{ab}$ have the same sign, and in the theta graph with lengths $2,2,2$ the two edges of each path have the same sign, by Lemma~\ref{lem:grid}\,(iv). In $K_4$ every trace is a quadrangle, and a quadrangle contains an edge if and only if it contains the opposite edge; by Lemma~\ref{lem:grid}\,(iii) two opposite edges carry the same set of pairs, so their $M$'s have long cycles of the same lengths and the same sign. In two disjoint triangles every trace is the whole graph, and again all six $M_{ab}$ have the same sign. In every case $t$ is even.
+
+\emph{Step 2.} Let $T$ be the number of odd claws at $w$, and $m_i$ the number containing $i$. Then $D(w)\ge2T$, and $\delta(wi)\ge2m_i$ for every $i$. Every edge at $w$ is not saturated, since $w$ is not balanced, so $\delta(wi)\ge12$ by Lemma~\ref{lem:gap}. If $T\ge216$ we are done. Otherwise choose $i_0$ with $m_{i_0}$ least, so $\mu=m_{i_0}\le\lfloor3\cdot215/57\rfloor=11$, and $\mu\ge1$ because $w$ is not balanced. Let $O$ be the graph on $N(w)$ whose edges are the pairs $\{a,b\}$ with $(w;i_0,a,b)$ odd; it has $\mu$ edges, $i_0$ is isolated, and let $h$ be its number of non-isolated vertices. The sign of the claw $(w;a,b,c)$ is $s(a,b)s(b,c)s(c,a)$, which is the product of the signs of the claws $(w;i_0,a,b)$, $(w;i_0,b,c)$ and $(w;i_0,c,a)$ when $i_0\notin\{a,b,c\}$. So a claw is odd exactly when it contains an odd number of edges of $O$, and counting the claws with one or three edges of $O$ gives
+\[
+T=55\mu-2\sum_a\binom{\deg_O a}2+4t_3\ \ge\ \mu(56-\mu),
+\]
+where $t_3$ is the number of triangles of $O$. If $5\le\mu\le11$ this gives $T\ge255$, which is impossible. An isolated vertex $i$ of $O$ lies in exactly $\mu$ odd claws, so $\delta(wi)\ge\ell_\mu$, where now $\ell_4=12$. Hence
+\[
+3D(w)=\sum_i\delta(wi)\ \ge\ \sum_{i\text{ non-isolated}}2m_i+(57-h)\ell_\mu=6T+(57-h)(\ell_\mu-2\mu).
+\]
+If $\mu=1$, then $T=55$ and $h=2$, and $3D(w)\ge330+55\cdot18=1320$. If $\mu=2$, then $T=108$ and $h=3$, or $T=110$ and $h=4$, and in both cases $3D(w)\ge1296$. If $\mu=3$, then $T\ge159$ and $h\le6$, and $3D(w)\ge954+51\cdot9=1413$. If $\mu=4$, then $T\ge208$ and $h\le8$, and $3D(w)\ge1248+49\cdot4=1444$. In every case $D(w)\ge432$.
+\end{proof}
+
+\begin{theorem}\label{thm:deficit}
+A Moore graph of degree $57$ has at most $266{,}178{,}412$ Petersen subgraphs. If it has $377$ good vertices, it has at most $266{,}109{,}500$.
+\end{theorem}
+
+\begin{proof}
+Let $W=\sum_e\delta(e)=15(266{,}266{,}000-P)$, as in the proof of Theorem~\ref{thm:local}\,(3). Let $Z$ be the set of vertices that are not balanced, $z=|Z|$, let $M$ be the number of edges meeting $Z$, and let $G_1$ be the graph obtained by deleting $Z$, with $3250-z$ vertices and $92{,}625-M$ edges. No edge meeting $Z$ is saturated, so each has $\delta\ge12$. By Lemma~\ref{lem:pressure}, $\sum_{e\ni w}(\delta(e)-12)=3D(w)-684\ge612$ for $w\in Z$, and as each edge is counted at most twice,
+\[
+\sum_{e\cap Z\ne\emptyset}\delta(e)\ \ge\ 12M+306z .
+\]
+Let $y$ be the vector that is $1$ on $V_0\setminus Z$, $-1$ on $V_1\setminus Z$ and $0$ on $Z$, and let $n_1$ be the number of negative edges of $G_1$, that is, edges of $G_1$ inside a class. Then $y^TAy=4n_1-2(92{,}625-M)$, and $y^TAy\ge-8\|y\|^2=-8(3250-z)$, so $n_1\ge39{,}812\tfrac12-M/2+2z$. Each of these edges has two balanced ends, so by Lemma~\ref{lem:gap33} it has $\delta\ge33$. Using $M\le57z$,
+\[
+\begin{aligned}
+W &\ge 33\Bigl(39{,}812\tfrac12-\frac M2+2z\Bigr)+12M+306z \\
+  &= 1{,}313{,}812\tfrac12-\frac{9M}2+372z
+   \ \ge\ 1{,}313{,}812\tfrac12+\frac{231z}2 .
+\end{aligned}
+\]
+Hence $266{,}266{,}000-P\ge87{,}587\tfrac12$, and as $P$ is an integer, $266{,}266{,}000-P\ge87{,}588$. If there are $377$ good vertices, then by Theorem~\ref{thm:377} every vertex is balanced and there are $71{,}136$ negative edges, so $W\ge33\cdot71{,}136$, $266{,}266{,}000-P\ge156{,}499.2$, and so $266{,}266{,}000-P\ge156{,}500$.
+\end{proof}
+
+\section{Questions}
+
+\begin{question}
+Must a Moore graph of degree $57$ contain a Petersen subgraph? Godsil's problem \cite{Mar} asks for a proof that it does. Our results bound the number of Petersen subgraphs only from above.
+\end{question}
+
+\begin{question}
+Can a Moore graph of degree $57$ have a good vertex? Can it have $377$ good vertices? By Theorem~\ref{thm:377} they would form an independent dominating set in which every outside vertex has an odd number of neighbours.
+\end{question}
+
+\appendix
+\section{Computer checks}\label{app:check}
+
+The ancillary script \texttt{check\_signs.py} uses only the Python standard library. For the Petersen graph and the Hoffman--Singleton graph, with random orders of all neighbourhoods, it checks that every claw return map is a fixed-point-free involution, and it checks Lemmas~\ref{lem:factor}, \ref{lem:transposition}, \ref{lem:pentagram}, \ref{lem:reciprocal} and~\ref{lem:tau} and Proposition~\ref{prop:second} at every vertex, edge and pentagon. It also checks Lemma~\ref{lem:pfaffian} for all one-factorisations on $4$, $6$ and $8$ points, where $\kappa_m=(-1)^{m/2+\binom m4}$. For $m=8$ both values of $\tau$ occur. It also repeats the arithmetic of Section~\ref{sec:local}, including the list of possible graphs $K$ in Lemma~\ref{lem:gap}. For Sections~\ref{sec:universal}--\ref{sec:negative} it checks Lemma~\ref{lem:chord} at every nonadjacent pair, builds the Latin square of order $k-2$ in the proof of Theorem~\ref{thm:pentagon} for every choice of $i,j,a$ and checks its row, column and symbol signs, and checks Lemma~\ref{lem:dart} at every edge. Since the claws of these two graphs are involutions, it also checks Lemma~\ref{lem:dart} and the row products of Corollary~\ref{cor:kappa} on randomly generated arrays of order $4$ and $6$ with the same row and column structure, in some of which $S=-1$. Finally it repeats the arithmetic of Sections~\ref{sec:377} and~\ref{sec:negative}, and the count of odd claws in Lemma~\ref{lem:pressure} on random sign graphs. These checks guard against sign errors and play no part in the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Jun05} M.~Junker, The Hoffman--Singleton graph and outer automorphisms, note, April 2005, \url{https://home.mathematik.uni-freiburg.de/junker/preprints/mj-hs.pdf}.
+\bibitem{Mar} W.~J. Martin, Some open problems in algebraic combinatorics, \url{https://users.wpi.edu/~martin/RESEARCH/open.html}.
+\end{thebibliography}
+
+\end{document}

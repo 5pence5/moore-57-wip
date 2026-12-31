@@ -1,0 +1,54 @@
+# Reproducing the calculations
+
+[Back to the collection](README.md)
+
+Run these commands from a checkout of this repository with Python 3.10 or later. The scripts read local files and need no network connection. [The runner](check.py) stops on the first failure and prints the calculation that failed.
+
+## Quick check
+
+```sh
+python3 check.py windows -v
+```
+
+This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
+
+## All eight scripts
+
+Two of the scripts use NumPy. To run everything in a fresh environment on macOS or Linux, use
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy
+.venv/bin/python check.py -v
+```
+
+On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scripts\python.exe`. If NumPy is already available, `python3 check.py` runs the full set. Add `-v` to see all intermediate counts.
+
+| Run one group | What it checks | Expected result |
+|---|---|---|
+| `python3 check.py parity -v` | [Paper 1](papers/petersen-parity/check_signs.py) · Signs on the Petersen and Hoffman–Singleton graphs, seeded trials and arithmetic | All 6,240 labelled one-factorisations on eight points pass the sign test. |
+| `python3 check.py subgraphs -v` | [Paper 2](papers/potential-subgraphs/verify_note.py) · Rebuilds three graphs and counts transversals. Uses NumPy. | Four transversals through the chosen leaf of $X_{22}$, giving 224 in total. |
+| `python3 check.py critical -v` | [Paper 3](papers/critical-group/check_profile.py) · Matrix-tree arithmetic and the top multiplicity on the Hoffman–Singleton graph | Five-rank 21 and 19 factors of order 25 in that graph. |
+| `python3 check.py ranks -v` | Paper 4 · [Arithmetic](papers/rank-bounds/check_arithmetic.py), [matching inequalities](papers/rank-bounds/check_hoffman_singleton.py) and [quinary calculations](papers/rank-bounds/check_quinary.py). The last script uses NumPy. | At $d=428$ the lower bound 1,786 exceeds the upper bound 1,784. At $r=438$ the bounds are 1,873 and 1,540. |
+| `python3 check.py windows -v` | [Window data](examples/windows/check.py) · Permutations, route counts, pentagons, swaps and the two Petersen-free examples | Every required pair has a unique short route. |
+| `python3 check.py classes -v` | [Parallel classes](examples/parallel-classes/check.py) · Expanded row orbits and exact coverage by two weight systems | After 21 classes, each of the 34,104 remaining pairs has weight 1 in each system. |
+
+## What remains to check by hand
+
+- The small graphs test identities in known cases. They cannot validate every step of an argument at degree 57.
+- The estimate of the spectrum of $X_{22}$ uses floating point. Its obstruction by counting transversals uses exact integers.
+- The critical-group script checks the arithmetic and a smaller graph. The argument about the two vertex lattices is in the paper.
+- The windows specify only some matchings. The two weight systems for the parallel classes are separate relaxations of a single requirement.
+
+The papers and code are fully AI-generated work in progress. Successful execution does not constitute external peer review or formal verification.
+
+## Rebuilding a PDF
+
+The PDF and its self-contained LaTeX source sit together in each paper directory. Use a TeX distribution with `latexmk`, pdfLaTeX, the AMS packages and the standard Palatino and Helvetica font packages. For example, to build paper 2, run
+
+```sh
+cd papers/potential-subgraphs
+latexmk -pdf -interaction=nonstopmode -halt-on-error potential-subgraphs.tex
+```
+
+Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex) or [paper 4](papers/rank-bounds/rank-bounds.tex).

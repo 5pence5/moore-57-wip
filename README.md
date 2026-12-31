@@ -1,1 +1,44 @@
-# moore-57-wip
+# The degree-57 Moore graph problem
+
+Can a simple undirected graph have **3,250 vertices**, exactly **57 neighbours** at every vertex, and a path of at most two steps between any two vertices?
+
+**The question remains open.** This collection contains working papers, partial constructions and tests of proposed arguments. No paper here claims a solution.
+
+**Project lead · Jack Eames**
+
+AI generated all the research, proofs, code and writing in this collection. The drafts have not been externally peer reviewed. This edition is dated 31 December 2026.
+
+## Where to start
+
+[The problem in ten vertices](notes/first-steps.md) explains the counting argument using the Petersen graph. It then shows why the same question at degree 57 leads to a matrix with just three eigenvalues.
+
+For a concrete result, start with [paper 2](papers/potential-subgraphs/potential-subgraphs.pdf). A 22-branch example passes a numerical test on its eigenvalues. Yet there are just **224** ways to attach an outside leaf to all 22 branches. A full graph would need **at least 1,960**.
+
+## Working papers
+
+| Paper | Main question | Files |
+|---|---|---|
+| 1. Petersen subgraphs and parity | Could every six-cycle lie in a Petersen subgraph? | [PDF](papers/petersen-parity/petersen-parity.pdf) · [Source and checks](papers/petersen-parity/) |
+| 2. Potential subgraphs | Which local constructions can we rule out as pieces of a full graph? | [PDF](papers/potential-subgraphs/potential-subgraphs.pdf) · [Source and checks](papers/potential-subgraphs/) |
+| 3. The critical group | What would the Laplacian rank modulo five determine? | [PDF](papers/critical-group/critical-group.pdf) · [Source and checks](papers/critical-group/) |
+| 4. Rank bounds | How small could the ranks in characteristics three and five be? | [PDF](papers/rank-bounds/rank-bounds.pdf) · [Source and checks](papers/rank-bounds/) |
+
+## A question to work on
+
+Fix a root and follow all the matchings touching seven of its branches. **Can these matchings cover every required pair exactly once with at most 266 pentagons among the selected leaves?**
+
+- [Four exact examples](examples/windows/README.md) show how to count the pairs and pentagons. The seven-branch example has 504 pentagons.
+- [The 21-class example](examples/parallel-classes/README.md) shows why two simpler tests both pass on a pattern with zero pentagons. Its completion remains open.
+- [When a partial graph determines the rest](notes/completion.md) gives a proof for the case of 53 or more selected branches.
+
+## Check the results
+
+With Python 3.10 or later, run this from the repository root to check the four examples using only the standard library.
+
+```sh
+python3 check.py windows -v
+```
+
+[Reproduction instructions](CHECKS.md) cover all eight scripts, the NumPy dependency for two of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+
+Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.

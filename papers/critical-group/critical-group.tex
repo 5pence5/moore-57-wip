@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={The critical group of a degree-57 Moore graph from its five-rank},pdfauthor={Jack Eames (project lead)},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 03}
+\fancyhead[R]{\small\sffamily\color{ink}The critical group}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}31 December 2026\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont The critical group of a degree-57\\Moore graph from its five-rank\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}\enspace\textcolor{accent}{\textperiodcentered\enspace Project lead}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this project.
+These working papers have not been externally peer reviewed. The existence question remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Let \(\Gamma\) be a Moore graph of degree 57, if one exists, and let
+\(e\) be the rank of its Laplacian over \(\mathbb F_5\). We determine
+its full critical group in terms of \(e\), selecting the second of the
+two possibilities in Ducey's theorem. The proof uses two maps between
+the vertex lattice modulo constants and the augmentation lattice. More
+generally, for a connected strongly regular graph with integral nonzero
+Laplacian eigenvalues \(r,s\), a prime dividing both eigenvalues but not
+\(\mu\) has top elementary-divisor multiplicity \(e-2\), where \(e\) is
+the full Laplacian rank in that characteristic. Neither result
+determines the rank or decides the existence of the Moore graph.
+
+\end{abstract}
+
+\section{Main theorem}\label{main-theorem}
+
+For a finite connected graph, write \(L\) for its Laplacian and
+\(K(\Gamma)\) for its critical group, the torsion subgroup of
+\(\operatorname{coker}L\).
+
+\textbf{Theorem 1.} Suppose that \(\Gamma\) is a strongly regular graph
+with parameters \((3250,57,0,1)\). Set
+\(e=\operatorname{rank}_{\mathbb F_5}L\). Then
+
+\[
+\begin{aligned}
+K(\Gamma)\cong{}&
+(\mathbb Z/2\mathbb Z)^{1728}
+\oplus(\mathbb Z/13\mathbb Z)^{1519}\\
+&\oplus(\mathbb Z/5\mathbb Z)^{1521-e}
+\oplus(\mathbb Z/25\mathbb Z)^{1730-e}
+\oplus(\mathbb Z/125\mathbb Z)^{e-2}.
+\end{aligned}
+\tag{1}
+\]
+
+In particular, its full critical group is determined by its five-rank.
+Since \(L=57I-A\), the same \(e\) is the rank of \(A-2I\) over
+\(\mathbb F_5\). All exponents in (1) refer to an actual graph; no
+existence is asserted for arbitrary choices of \(e\).
+
+\section{The two vertex lattices}\label{the-two-vertex-lattices}
+
+Let \(\Gamma\) be a connected, noncomplete strongly regular graph with
+parameters \((v,k,\lambda,\mu)\), with two distinct nonzero
+\textbf{integral Laplacian} eigenvalues \(r,s\). These are not the
+restricted adjacency eigenvalues. Put \(V=\mathbb Z^v\), let
+\(\mathbf1\) be the all-one vector, and let
+\(J=\mathbf1\mathbf1^{\mathsf T}\). The strongly regular identity gives
+
+\[
+L^2-(r+s)L+rsI=\mu J,\qquad rs=\mu v.
+\tag{2}
+\]
+
+Define the free lattices of rank \(v-1\)
+
+\[
+X=V/\mathbb Z\mathbf1,\qquad
+Y=\{y\in V:\mathbf1^{\mathsf T}y=0\}.
+\]
+
+They must be kept distinct. The lattice \(Y\) is primitive in \(V\), and
+\(\mathbb Z\mathbf1\) is a primitive sublattice of \(V\), even when a
+prime divides \(v\).
+
+Because \(L\mathbf1=0\) and \(L(V)\subseteq Y\), the Laplacian induces
+an injective map
+
+\[
+\bar L:X\longrightarrow Y,\qquad [x]\longmapsto Lx.
+\]
+
+It is injective by connectedness, and
+\(\operatorname{coker}\bar L=Y/LV=K(\Gamma)\). Its Smith factors are
+exactly the \(v-1\) nonzero Smith factors of the full Laplacian. This
+last statement follows by choosing integral bases adapted to the two
+primitive lattices; no splitting of \(V\) into constants and \(Y\) is
+assumed.
+
+Let \(Q=(r+s)I-L\), and write \(\pi:V\to X\) for the quotient map. The
+second map is
+
+\[
+\bar Q:Y\longrightarrow X,\qquad y\longmapsto\pi(Qy).
+\]
+
+In particular, \(\bar Q\) is not the endomorphism \(Q|_Y\). Equation (2)
+implies
+
+\[
+\bar L\bar Q=rsI_Y,\qquad
+\bar Q\bar L=rsI_X.
+\tag{3}
+\]
+
+For the first identity use \(Jy=0\); for the second discard the constant
+vector \(\mu Jx\) in \(X\).
+
+\textbf{Lemma 2 (complementary Smith factors).} If
+\(d_1\mid\cdots\mid d_{v-1}\) are the Smith factors of \(\bar L\),
+including unit factors, then every \(d_i\) divides \(rs\), and the Smith
+factors of \(\bar Q\) are
+
+\[
+rs/d_{v-1}\mid\cdots\mid rs/d_1.
+\tag{4}
+\]
+
+\emph{Proof.} In Smith bases, \(\bar L\) is the diagonal matrix
+\(D=\operatorname{diag}(d_1,\ldots,d_{v-1})\). With the domain and
+codomain bases interchanged, (3) makes \(\bar Q=rsD^{-1}\). Its entries
+are integral, proving divisibility and (4). \(\square\)
+
+Thus \(rs\) annihilates the critical group. If \(a=\nu_p(rs)\), (4) also
+gives
+
+\[
+\#\{i:\nu_p(d_i)=a\}
+=\operatorname{rank}_{\mathbb F_p}(\bar Q\bmod p).
+\tag{5}
+\]
+
+\section{A top-multiplicity lemma}\label{a-top-multiplicity-lemma}
+
+\textbf{Lemma 3.} Under the hypotheses of Section 2, let \(p\) be a
+prime such that
+
+\[
+p\mid r,\qquad p\mid s,\qquad p\nmid\mu.
+\]
+
+Set \(e=\operatorname{rank}_{\mathbb F_p}L\) and \(a=\nu_p(rs)\). The
+multiplicity of \(\mathbb Z/p^a\mathbb Z\) in \(K(\Gamma)\) is exactly
+\(e-2\).
+
+\emph{Proof.} Work in \(V_p=\mathbb F_p^v\), and put
+\(Y_p=\{y:\mathbf1^{\mathsf T}y=0\}\). Reduction of (2) gives
+
+\[
+L^2=\mu J.
+\tag{6}
+\]
+
+Choose \(u\in V_p\) with coordinate sum one and set \(z=Lu\). Then
+\(z\in Y_p\) and \(Lz=\mu\mathbf1\ne0\). On the other hand,
+\(L^2(Y_p)=0\), so \(z\notin L(Y_p)\). Since
+\(V_p=Y_p\oplus\mathbb F_pu\),
+
+\[
+\dim L(Y_p)=e-1,\qquad \mathbf1\in L(Y_p).
+\tag{7}
+\]
+
+The reductions of \(X,Y\) are respectively
+\(V_p/\langle\mathbf1\rangle\) and \(Y_p\). Because \(r+s=0\) modulo
+\(p\), the reduced map \(\bar Q\) sends \(y\in Y_p\) to the class of
+\(-Ly\). Projecting \(L(Y_p)\) modulo \(\langle\mathbf1\rangle\) loses
+precisely one further dimension. Consequently
+
+\[
+\operatorname{rank}_{\mathbb F_p}(\bar Q\bmod p)=e-2.
+\tag{8}
+\]
+
+Apply (5). \(\square\)
+
+The two losses in (7)--(8) concern different operations: restricting the
+domain to \(Y_p\), then taking the target modulo constants. Replacing
+\(\bar L\) by \(L|_Y\), or identifying \(X\) with \(Y\) modulo \(p\),
+would discard this distinction. The hypotheses on both eigenvalues and
+on \(\mu\) are essential to the argument; no statement for primes
+dividing \(\mu\) is made.
+
+\section{Proof of Theorem 1}\label{proof-of-theorem-1}
+
+The adjacency identity \(A^2+A=56I+J\) gives the Laplacian spectrum
+
+\[
+0^1,\quad50^{1729},\quad65^{1520},
+\]
+
+and hence, by the matrix-tree theorem,
+
+\[
+|K(\Gamma)|=50^{1729}65^{1520}/3250
+=2^{1728}5^{4975}13^{1519}.
+\tag{9}
+\]
+
+Lemma 2 shows that every invariant factor divides
+\(50\cdot65=3250=2\cdot5^3\cdot13\). The 2- and 13-primary parts in (1)
+follow at once from (9).
+
+Let \(m_i\) be the multiplicity of \(5^i\), for \(i=1,2,3\). Lemma 3,
+with \((r,s,p,\mu)=(50,65,5,1)\), gives \(m_3=e-2\). Counting the
+nonzero Laplacian Smith entries and their five-adic valuations gives
+
+\[
+e+m_1+m_2+m_3=3249,\qquad
+m_1+2m_2+3m_3=4975.
+\]
+
+Solving yields \(m_1=1521-e\) and \(m_2=1730-e\), proving (1).
+\(\square\)
+
+\section{Relation to earlier work and
+scope}\label{relation-to-earlier-work-and-scope}
+
+Ducey \cite[Theorem~3.2]{Ducey} leaves two five-primary profiles for a fixed
+five-rank. Ducey et al.~\cite[Example~3.5]{DuceyEtAl} retain the same
+alternatives. Their first has multiplicities \((1520-e,1732-e,e-3)\);
+(1) selects their second. The discriminator here is the exact top
+multiplicity \(m_3=e-2\).
+
+Neither Smith-form inversion nor inverse-Laplacian and pairing
+techniques are claimed as new. The complementary-factor argument is
+standard integral linear algebra. Lorenzini's spectral annihilator is an
+established predecessor \cite{Lorenzini}; Hung and Yuen \cite{HungYuen} develop exponent
+and monodromy-pairing methods for strongly regular graphs. The present
+exposition isolates the two vertex lattices and their rank loss.
+Absolute priority of this specific discriminator has not been
+established.
+
+This is a conditional structural theorem about any graph with the given
+parameters. It does not determine \(e\), construct such a graph, or
+prove its nonexistence.
+
+\begin{thebibliography}{9}
+\bibitem{Ducey}
+  J. E. Ducey, \emph{On the critical group of the missing Moore graph},
+  Discrete Mathematics \textbf{340} (2017), 1104--1109.
+  \url{https://arxiv.org/abs/1509.00327}.
+\bibitem{DuceyEtAl}
+  J. E. Ducey, D. L. Duncan, W. J. Engelbrecht, J. V. Madan, E. Piato,
+  C. S. Shatford and A. Vichitbandha, \emph{Critical group structure
+  from the parameters of a strongly regular graph}, Journal of
+  Combinatorial Theory, Series A \textbf{180} (2021), 105424.
+  \url{https://arxiv.org/abs/1910.07686}.
+\bibitem{Lorenzini}
+  D. J. Lorenzini, \emph{A finite group attached to the Laplacian of a
+  graph}, Discrete Mathematics \textbf{91} (1991), 277--282.
+\bibitem{HungYuen}
+  K. Hung and C. H. Yuen, \emph{A note on the critical groups of
+  strongly regular graphs and their generalizations}, Innovations in
+  Incidence Geometry \textbf{19} (2022), 95--109.
+  \url{https://arxiv.org/abs/2203.11384}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={A note on potential subgraphs of the missing Moore graph},pdfauthor={Jack Eames (project lead)},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 02}
+\fancyhead[R]{\small\sffamily\color{ink}Potential subgraphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}31 December 2026\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont A note on potential subgraphs\\of the missing Moore graph\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}\enspace\textcolor{accent}{\textperiodcentered\enspace Project lead}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this project.
+These working papers have not been externally peer reviewed. The existence question remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Can a $t$-branch pattern meet the local requirements of a degree-$57$ Moore graph when $t\ge 21$? Under the definition of potential subgraphs given by Smith and Montemanni, a classical elliptic semiplane yields a $30$-branch example. This answers the local question and leaves open whether a full Moore graph exists. We compare two necessary tests for embedding these patterns as branches at a root. One uses eigenvalue interlacing and the other counts ways to attach an outside leaf. Both the semiplane example and an explicit $23$-branch example over $C_2^3\times C_7$ fail both tests. A $22$-branch example passes the numerical interlacing test, but exact enumeration gives just $224$ transversals where at least $1{,}960$ are required.
+\end{abstract}
+
+
+\section{Introduction}
+
+A Moore graph of diameter two and degree $k$ is a $k$-regular graph of girth five on $k^2+1$ vertices. Such a graph has $k\in\{2,3,7,57\}$ \cite{HS60}, and the case $k=57$ is open \cite{Dal19}. Let $w$ be a vertex of a Moore graph of degree $57$. Each neighbour $w_i$ of $w$ has $56$ further neighbours, its \emph{leaves}, and the edges between the leaf sets of two neighbours form a perfect matching. Smith and Montemanni study the subgraph spanned by $t$ of the $w_i$ and their leaves.
+
+\begin{definition}[{\cite[Definition 2]{SM24}}]\label{def:potential}
+A \emph{potential $t$-subgraph} (for $k=57$) is a graph of girth five with $t$ vertices of degree $56$, the \emph{centres}, each adjacent to its own set of $56$ vertices of degree $t$, the \emph{leaves}.
+\end{definition}
+
+The edges between two leaf sets of a potential subgraph again form a perfect matching, and there are none inside a leaf set. Smith and Montemanni found examples with $t\le20$ in which every matching is a cyclic shift \cite{SM24}. They conjectured that there are none with $t\ge21$ from the cyclic construction \cite[Conjecture~1]{SM26}, and more generally that there are none at all with $t\ge21$ \cite[Conjecture~2]{SM26}.
+
+A potential subgraph is a combinatorial object that need not lie in a Moore graph. With that reading, Conjecture~2 is false, and the counterexample is classical (Section~\ref{sec:semiplane}). Conjecture~1 is not affected by anything here. In \cite[Section~3]{SM26} the centres are given degree $k$ rather than $k-1$, which counts an edge to the root $w$. Adding a root adjacent to all centres of a potential subgraph preserves girth five, so the examples below are counterexamples under that convention too.
+
+\subsection*{What is and is not new}
+The geometry in Section~\ref{sec:semiplane} is standard; we only add the centres. A similar $30$-branch example has been attributed to the GitHub project \texttt{LING71671/moore57}. We could not verify the contents or date of that report. We make no priority claim for the $30$-branch construction. The interlacing bounds in Section~\ref{sec:tests} extend a lemma in Dalf\'o's survey \cite[Lemma~2.1]{Dal19} from regular to potential subgraphs, by the same argument. The attachment condition follows from the clique partitions of Smith and Montemanni \cite[Section~6]{SM24}. We present the examples $X_{23}$ and $X_{22}$ and the comparison of the two conditions on them. Smith and Montemanni have also proved that no Moore graph of degree $57$ arises when all matchings lie in a group of derangements \cite{SM26,SM26b}. Both $X_{23}$ and $X_{22}$ are of that type, but their theorems concern the full graph and do not restrict potential subgraphs.
+
+\section{A classical potential \texorpdfstring{$30$}{30}-subgraph}\label{sec:semiplane}
+
+Work in the plane $\F_{29}^2$. Take as leaves the $840$ nonzero vectors, called points, and the $840$ lines $\ell_a=\{x:a\cdot x=1\}$ with $a\neq0$, which are the lines not through the origin. Join a point to a line when they are incident. This is the incidence graph of an elliptic semiplane of type $L$; see \cite{AFLN10,AFLN13}. For each of the $30$ directions $d$ let the leaf set $L_d$ consist of the $28$ points that are multiples of $d$ and the $28$ lines $\ell_a$ with $a\cdot d=0$, which are parallel to $d$. Add a centre adjacent to all of $L_d$, for each $d$. Call the graph $X_{30}$.
+
+\begin{proposition}\label{prop:thirty}
+$X_{30}$ is a potential $30$-subgraph, with $1710$ vertices and $26040$ edges. For $3\le t\le30$, any $t$ of its branches form a potential $t$-subgraph. This contradicts \cite[Conjecture~2]{SM26} under the combinatorial reading above.
+\end{proposition}
+
+\begin{proof}
+A point $sd$ lies on $\ell_a$ exactly when $s(a\cdot d)=1$. So there are no edges inside $L_d$. If $d'$ is another direction, the lines of $L_{d'}$ are the $\ell_{ue}$ with $u\neq0$, for a fixed $e\ne 0$ with $e\cdot d'=0$. Then $e\cdot d\neq0$, and $sd$ lies on exactly one of them. By symmetry each leaf of $L_d$ has exactly one neighbour in $L_{d'}$, and leaves have degree $30$ including the centre.
+
+The incidence graph is bipartite, and two points lie on at most one common line, so it has no triangle or quadrangle. A centre lies on no triangle, since its leaves are pairwise nonadjacent, and on no quadrangle, since a leaf has at most one neighbour in each leaf set. Finally let $x\in L_1$, $y\in L_2$, $z\in L_3$, $x'\in L_1$ be a path in the incidence graph through three branches. Then $x$ and $x'$ are of different types, so $x\ne x'$, and the centre of $L_1$ closes a pentagon.
+\end{proof}
+
+\section{Two necessary conditions}\label{sec:tests}
+
+Let $M$ be the adjacency matrix of a Moore graph of degree $57$. Its eigenvalues are $57$, $7$ and $-8$, with multiplicities $1$, $1729$ and $1520$.
+
+\begin{lemma}\label{lem:induced}
+A potential $t$-subgraph contained in a graph of girth five is an induced subgraph of it.
+\end{lemma}
+
+\begin{proof}
+Any further edge between two of its vertices would close a triangle or a quadrangle. Two leaves with the same centre have a common neighbour, and so do a centre and a leaf of another branch. Two nonadjacent leaves $x,y$ of different branches are joined by the path from $x$ to its neighbour in the leaf set of $y$, then to the centre of $y$, then to $y$. Two centres are joined by a path of length three through a matching edge.
+\end{proof}
+
+\begin{proposition}\label{prop:interlacing}
+Let $X$ be a potential $t$-subgraph contained in a Moore graph of degree $57$. Every eigenvalue of $X$ other than the largest lies in $[-8,7]$. The eigenvalue $7$ has multiplicity at least $57t-1521$, and $-8$ has multiplicity at least $57t-1730$. Moreover $f^{\mathsf T}A_Xf\le7\|f\|^2$ for every vector $f$ with zero sum, and $f^{\mathsf T}A_Xf\ge-8\|f\|^2$ for every $f$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:induced}, $A_X$ is a principal submatrix of $M$, and Cauchy interlacing applies. For regular induced subgraphs the first two statements are \cite[Lemma~2.1]{Dal19}, and regularity plays no part in these bounds. For the last statement extend $f$ by zero.
+\end{proof}
+
+Every potential $t$-subgraph has $7$ and $-8$ as eigenvalues with multiplicity at least $t-1$, on vectors that are constant on each leaf set. So the multiplicity bounds say something new only for $t\ge28$ and $t\ge31$ respectively.
+
+\begin{definition}
+A \emph{transversal} of a potential $t$-subgraph $X$ is a set of $t$ leaves, one from each leaf set, that are pairwise nonadjacent and pairwise without a common neighbour in $X$.
+\end{definition}
+
+\begin{proposition}[after {\cite[Section~6]{SM24}}]\label{prop:count}
+Let $X$ be a potential $t$-subgraph, $2\le t<57$, consisting of $t$ branches at a vertex of a Moore graph of degree $57$. Then $X$ has at least $56(57-t)$ transversals, and every leaf of $X$ lies in at least $57-t$ of them.
+\end{proposition}
+
+\begin{proof}
+A leaf $c$ of one of the $57-t$ other branches has exactly one neighbour in each leaf set of $X$. These $t$ neighbours are pairwise nonadjacent, and their only common neighbour is $c$, so they form a transversal $T(c)$. If $T(c)=T(c')$ with $c\ne c'$, two of its elements would have two common neighbours. A leaf of $X$ has one neighbour in each of the $57-t$ other leaf sets, which gives the second statement.
+\end{proof}
+
+The same argument applies to one additional branch: if $X$ has no transversal, then it cannot be extended to a potential $(t+1)$-subgraph.
+
+\begin{proposition}\label{prop:thirtyfails}
+$X_{30}$ has an eigenvector with eigenvalue $-29$, and it has no transversal. So it lies in no Moore graph of degree $57$, by either condition, and it cannot be extended to a potential $31$-subgraph.
+\end{proposition}
+
+\begin{proof}
+The vector equal to $1$ on points, $-1$ on lines and $0$ on centres is an eigenvector with eigenvalue $-29$. Two points in different branches are linearly independent vectors $p,p'$, so $a\cdot p=a\cdot p'=1$ has a solution $a\ne0$, and $\ell_a$ is a common neighbour. Dually, two lines in different branches meet in a point other than the origin. So a transversal contains at most one point and at most one line, which is impossible for $30$ branches.
+\end{proof}
+
+The same vector shows that any $t\ge10$ branches of $X_{30}$ violate interlacing.
+
+\section{Two examples over \texorpdfstring{$C_2^3\times C_7$}{C2 x C2 x C2 x C7}}\label{sec:examples}
+
+Let $H=C_2^3\times C_7$. Encode its elements as $b+8c$ with $0\le b\le7$ and $0\le c\le6$, with the law $(b+8c)\oplus(d+8e)=(b\ \mathrm{XOR}\ d)+8(c+e\bmod7)$. In both examples each leaf set is a copy of $H$ and every matching is a translation of $H$. Hence $H$ acts by simultaneous translation, transitively on each leaf set, and the number of transversals is $56$ times the number containing a given leaf.
+
+\subsection{The graph \texorpdfstring{$X_{23}$}{X23}}
+Let $\F_8=\F_2[\alpha]$ with $\alpha^3=\alpha+1$, and encode $b_0+b_1\alpha+b_2\alpha^2$ as $b_0+2b_1+4b_2$. On $\F_8\times\Z_7\times\Z_7\times\Z_3$ define the group law
+\[
+(b,c,x,\kappa)(d,e,y,\lambda)=\bigl(b+\alpha^xd^{2^\kappa},\;c+2^\kappa e,\;x+2^\kappa y,\;\kappa+\lambda\bigr).
+\]
+This is a semidirect product of order $1176$. Let $S=S_0\cup S_0^{-1}$, where
+\begin{align*}
+S_0=\{&(0,0,1,0),(5,1,2,0),(6,5,3,0),(1,0,0,1),(4,1,1,1),\\
+&(2,3,2,1),(4,2,3,1),(4,5,4,1),(7,1,5,1),(5,2,6,1)\}.
+\end{align*}
+Identify $(b,c,x,\kappa)$ with the leaf $h=b+8c$ of branch $q=x+7\kappa$, for $0\le q\le20$, and join $g$ to $gs$ for all $s\in S$. Add branches $21$ and $22$ by joining leaf $h$ of branch $21$ to leaf $h\oplus A_q$ of branch $q\le20$, and leaf $h$ of branch $22$ to leaf $h\oplus B_q$ of branch $q\le21$, where
+\begin{align*}
+A&=(0,1,29,11,27,31,3,35,51,33,27,37,30,24,25,27,43,40,19,26,45),\\
+B&=(0,4,7,1,6,3,2,18,16,20,23,17,22,19,54,51,50,48,52,55,49,22).
+\end{align*}
+Finally add the $23$ centres.
+
+\begin{theorem}\label{thm:x23}
+$X_{23}$ is a potential $23$-subgraph with $1311$ vertices and $15456$ edges. It lies in no Moore graph of degree $57$, and it cannot be extended to a potential $24$-subgraph.
+\end{theorem}
+
+\begin{proof}
+The first statement is a finite check. For the second, let
+\[
+u=(-4,1,2,-5,-2,-2,-2,-1,-3,-2,-3,2,1,2,5,-3,4,3,1,3,5),
+\]
+let $f$ take the value $(-1)^{h}u_q$ on leaf $h$ of branch $q\le20$, and let $f=0$ elsewhere. Then
+\[
+\textstyle\sum f=0,\qquad \|f\|^2=10304,\qquad f^{\mathsf T}Af=72576=7\|f\|^2+448,
+\]
+contrary to Proposition~\ref{prop:interlacing}. For the third, an exhaustive search finds no transversal.
+\end{proof}
+
+The certificate is supported on the first $21$ branches, so they already lie in no Moore graph. The example is of a different kind from the restrictions of $X_{30}$. In $X_{30}$ any three leaf sets induce fourteen disjoint $12$-cycles. In $X_{23}$ the return map around three leaf sets is a translation of $H$, of order $2$, $7$ or $14$, so the cycles have length $6$, $21$ or $42$.
+
+\subsection{The graph \texorpdfstring{$X_{22}$}{X22}}
+The second example has $22$ branches. Its $231$ translations are listed in the ancillary file \texttt{x22.json}.
+
+\begin{theorem}\label{thm:x22}
+$X_{22}$ is a potential $22$-subgraph with $1254$ vertices and $14168$ edges. It has exactly $224$ transversals, so it lies in no Moore graph of degree $57$.
+\end{theorem}
+
+\begin{proof}
+The structure of the graph and the number of transversals, four through each leaf, are exact finite checks. A Moore graph would require at least $56\cdot35=1960$ transversals by Proposition~\ref{prop:count}.
+\end{proof}
+
+\paragraph{Numerical comparison.}
+For $X_{22}$ the numerical spectrum gives $7$ and $-8$ with multiplicity $21$ each. Apart from these and the largest eigenvalue, the computed eigenvalues lie in $[-7.884,\,6.985]$. This suggests that the interlacing test alone misses the obstruction at $t=22$. The exact count of transversals suffices for the non-embedding conclusion, independently of this computation.
+
+\begin{question}
+What is the largest $t$ for which a potential $t$-subgraph exists for $k=57$? Proposition~\ref{prop:thirty} gives $t\ge30$.
+\end{question}
+
+\begin{question}
+What is the largest $t$ for which a potential $t$-subgraph satisfies both Proposition~\ref{prop:interlacing} and Proposition~\ref{prop:count}?
+\end{question}
+
+\clearpage
+\section*{Comparison of the three examples}
+To embed an example as branches of a Moore graph, both tests must hold.
+The final column counts how many transversals would be needed in total.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+Graph & Vertices & Edges & Interlacing & Transversals & Needed \\
+\midrule
+$X_{30}$ & $1{,}710$ & $26{,}040$ & Fails at $-29$  & $0$ & $1{,}512$ \\
+$X_{23}$ & $1{,}311$ & $15{,}456$ & Fails above $7$ & $0$ & $1{,}904$ \\
+$X_{22}$ & $1{,}254$ & $14{,}168$ & Passes numerically & $224$ & $1{,}960$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $X_{22}$ the counts can also be compared at a single leaf. Fixing leaf zero leaves four choices, whereas each of the $35$ missing branches would require a distinct choice. Translation gives the same count at every leaf of that branch.
+
+\section*{Ancillary files}
+The script \texttt{verify\_note.py} rebuilds the three graphs from the descriptions above. It checks degrees and girth, the two quadratic forms for $X_{30}$ and $X_{23}$, and the counts of transversals through a fixed leaf for $X_{23}$ and $X_{22}$ using integer arithmetic. It also computes the spectrum of $X_{22}$ in floating point.
+
+Run \texttt{python3 verify\_note.py} in the directory with \texttt{x22.json}.
+The only dependency beyond the standard library is NumPy. The numerical
+calculation gives approximately $-7.8839$ and $6.9841$ for the two extremes
+after removing the principal eigenvalue and the two forced groups.
+
+\begin{thebibliography}{9}
+\bibitem{AFLN10} M.~Abreu, M.~Funk, D.~Labbate and V.~Napolitano, Deletions, extensions, and reductions of elliptic semiplanes, \emph{Innov. Incidence Geom.} 11 (2010), 139--155.
+\bibitem{AFLN13} M.~Abreu, M.~Funk, D.~Labbate and V.~Napolitano, On the ubiquity and utility of cyclic schemes, \emph{Australas. J. Combin.} 55 (2013), 95--120.
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{SM24} D.~H. Smith and R.~Montemanni, \href{https://doi.org/10.3390/sym16121563}{Potential subgraphs of the missing Moore graph}, \emph{Symmetry} 16 (2024), 1563.
+\bibitem{SM26} D.~H. Smith and R.~Montemanni, \href{https://doi.org/10.3390/axioms15050332}{The Moore graph of diameter 2 and degree 57 via cyclic derangements}, \emph{Axioms} 15 (2026), 332.
+\bibitem{SM26b} D.~H. Smith and R.~Montemanni, \href{https://doi.org/10.3390/math14234318}{A Moore graph of diameter 2 and degree 57 cannot be constructed using a group of derangements}, \emph{Mathematics} 14 (2026), 4318.
+\end{thebibliography}
+
+\end{document}
