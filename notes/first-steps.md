@@ -59,17 +59,17 @@ $$
 
 Here is a way to see how much of the graph is encoded by the spectrum. Suppose a real symmetric matrix $A$ has the three eigenvalues above with the stated multiplicities, and **all its entries are nonnegative**. We can recover the graph without assuming that the entries are integers.
 
-The trace of $A$ is zero, so every diagonal entry vanishes. The trace of $A^3$ is also zero. As each term $A_{uv}A_{vw}A_{wu}$ is nonnegative, all such products vanish. In particular $A_{uv}>0$ implies $(A^2)_{uv}=0$.
+The trace of $A$ is zero, so every diagonal entry vanishes. The trace of $A^3$ is also zero. As each term $A_{uv}A_{vw}A_{wu}$ is nonnegative, all such products vanish. In particular $A_{uv}\gt 0$ implies $(A^2)_{uv}=0$.
 
 Take a nonnegative unit eigenvector $w$ for 57 by Perron–Frobenius. Applying the polynomial $(x-7)(x+8)$ to $A$ gives
 
 $$
-A^2+A-56I=3250\,ww^{\mathsf T}.
+A^2+A-56I=3250ww^{\mathsf T}.
 $$
 
 Thus every positive entry is $A_{uv}=3250w_uw_v$. If $w_v=0$, its entire row vanishes, contradicting $(A^2)_{vv}=56+3250w_v^2$. Hence every $w_v$ is positive.
 
-At vertex $v$, the equation $Aw=57w$ now gives $\sum_{u:A_{uv}>0}w_u^2=57/3250$. Summing the squares of the row entries yields
+At vertex $v$, the equation $Aw=57w$ now gives $\sum_{u:A_{uv}\gt 0}w_u^2=57/3250$. Summing the squares of the row entries yields
 
 $$
 56+3250w_v^2=(A^2)_{vv}=3250\cdot57w_v^2.

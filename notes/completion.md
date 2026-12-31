@@ -56,8 +56,8 @@ For the third, expand $Y(J-Q^{\mathsf T}-PQ^{\mathsf T})$ using the first identi
 
 Call $u,v$ a **full pair** if $T_{uv}=t$. This means every inside neighbour of $v$ is missing from $u$.
 
-1. **There is a gap.** If a pair is not full, choose an inside neighbour $a$ of $v$ with $Y_{ua}=0$. The second identity gives $(TQ)_{ua}\le c^2$. This sum contains the nonnegative term $T_{uv}$, so $T_{uv}\le c^2$.
-2. **Every missing leaf has one full partner.** Suppose $Y_{ua}=1$. The $s$ terms $T_{uw}$ for outside neighbours $w$ of $a$ sum to a value between $t$ and $t+c^2$. With no full term the sum is at most $sc^2<t$. With two, it is at least $2t>t+c^2$.
+1. **There is a gap.** If a pair is not full, choose an inside neighbour $a$ of $v$ with $Y_{ua}=0$. The second identity bounds the sum over all outside neighbours of $a$. Since $v$ is one of them, $0\le T_{uv}\le\sum_{w\sim a}T_{uw}\le c^2$.
+2. **Every missing leaf has one full partner.** Suppose $Y_{ua}=1$. The $s$ terms $T_{uw}$ for outside neighbours $w$ of $a$ sum to a value between $t$ and $t+c^2$. With no full term the sum is at most $sc^2\lt t$. With two, it is at least $2t\gt t+c^2$.
 3. **Full pairs have the right degrees.** Let $F$ be the binary matrix of full pairs. It is symmetric with zero diagonal. Step 2 and the definition of a full pair give $FQ=Y$. The $tc$ missing leaves of $u$ are partitioned into sets of size $t$, so $F$ is $c$-regular. The third identity gives $T_{uv}\le c^2$ for distinct $u,v$ with $H_{uv}=0$. Hence $F$ has no edges within a fibre.
 
 ## Checking the completion
@@ -68,7 +68,7 @@ $$
 YP=FQP=F(J-Q-Y)=cJ-Y-F^2Q.
 $$
 
-The first identity therefore implies $GQ=0$. On the subspace of vectors with sum zero on each outside fibre, $QQ^{\mathsf T}=tI-H$ is invertible because $H$ is symmetric of degree $c^2<t$. This subspace is invariant under $H$ by the regularity of its blocks. Since $GQQ^{\mathsf T}=0$, each row of $G$ is constant on each fibre.
+The first identity therefore implies $GQ=0$. On the subspace of vectors with sum zero on each outside fibre, $QQ^{\mathsf T}=tI-H$ is invertible because $H$ is symmetric of degree $c^2\lt t$. This subspace is invariant under $H$ by the regularity of its blocks. Since $GQQ^{\mathsf T}=0$, each row of $G$ is constant on each fibre.
 
 The diagonal of $G$ vanishes, so $G$ vanishes within fibres. In particular two distinct leaves of the same fibre have no common $F$-neighbour. Each leaf therefore has exactly one $F$-neighbour in each of the $c$ other fibres. Over any other fibre the row sum of $G$ is $(c-1)+1-c=0$. Constancy on that fibre forces every entry to be zero.
 

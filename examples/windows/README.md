@@ -23,7 +23,7 @@ Run this at the repository root. The [checker](check.py) needs only Python 3.10 
 
 Each leaf has a fibre number and a label from 0 to 55. Inside fibres are numbered from 0 to $t-1$. The outside fibres are indexed locally by $o=0,\ldots,56-t$, so their global numbers are $t+o$.
 
-- `P["i,j"][x]` gives the label in inside fibre $j$ matched to label $x$ in inside fibre $i$, with $i<j$.
+- `P["i,j"][x]` gives the label in inside fibre $j$ matched to label $x$ in inside fibre $i$, with $i\lt j$.
 - `Q["o,i"][x]` gives the label in inside fibre $i$ matched to label $x$ in outside fibre $t+o$.
 - Each list is a permutation. Take its inverse to travel the other way.
 
@@ -42,9 +42,9 @@ Following three matchings around fibres $i,j,k$ gives a permutation of the 56 st
 For a set $S$ of $t$ fibres, let $I$ sum $w$ over triples in $S$, and let $M$ sum it over triples with exactly two members in $S$. All these matchings are visible. In a full graph at a fixed root, choose $S$ minimising $I$. Exchanging any $i$ in $S$ for any $b$ outside it cannot lower $I$. Thus
 
 $$
-\sum_{\{j,k\}\subseteq S\setminus\{i\}} w(j,k,b)
+\sum_{\lbrace j,k\rbrace\subseteq S\setminus\lbrace i\rbrace} w(j,k,b)
 \ge
-\sum_{\{j,k\}\subseteq S\setminus\{i\}} w(j,k,i).
+\sum_{\lbrace j,k\rbrace\subseteq S\setminus\lbrace i\rbrace} w(j,k,i).
 $$
 
 Adding the inequalities gives $(t-2)M\ge 3(57-t)I$. Each mixed triple occurs for $t-2$ departing choices. Each inside triple loses one of its three members for each outside choice.
