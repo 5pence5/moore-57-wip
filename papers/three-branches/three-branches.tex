@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Three branches of a Moore graph can be built for every degree from 7},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 12}
+\fancyhead[R]{\small\sffamily\color{ink}Three branches at every degree}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Three branches of a Moore graph\\can be built for every degree from 7\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. The existence of a Moore graph of degree 57 remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Fix a vertex of a Moore graph of diameter two and degree $k$, and look only at three of its $k$ branches and at all edges that touch them. This gives a partial graph in which any two leaves in different chosen branches have exactly one path of length at most two. We show that such a partial graph exists for $k=3$ and for every $k\ge7$, and for no other $k\ge3$. So three branches alone explain why degrees $4$, $5$ and $6$ are impossible, and they say nothing against any larger degree. The construction is explicit: $23$ starting arrays, and one recursion based on transversal designs.
+\end{abstract}
+
+\section{Introduction}
+
+A Moore graph of diameter two and degree $k$ is a $k$-regular graph on $k^2+1$ vertices with girth five. It exists for $k=2,3,7$, it may exist for $k=57$, and it exists for no other $k$ \cite{HS60}. One way to study the open case is to build part of the graph. Let $r$ be a vertex with neighbours $a_1,\dots,a_k$. The $k-1$ other neighbours of $a_i$ are the \emph{leaves} of branch $i$. Between any two branches the edges form a perfect matching.
+
+\begin{definition}\label{def:partial}
+A \emph{$t$-branch partial graph of degree $k$} consists of $k$ branches with $k-1$ leaves each, of which $t$ are \emph{chosen}, and a perfect matching between any two branches of which at least one is chosen. We require that two leaves in different chosen branches are joined by exactly one path of length one or two through leaves.
+\end{definition}
+
+Any $t$ branches of a Moore graph give such a partial graph. Smith and Montemanni \cite{SM24} study a weaker kind of partial graph for degree $57$, which has only the $t$ chosen branches and girth five. Here the edges to the other $k-t$ branches are included, and every pair of chosen leaves must already have its path. This note settles $t=3$. We know of no earlier statement of the result.
+
+\begin{theorem}\label{thm:main}
+A $3$-branch partial graph of degree $k\ge3$ exists if and only if $k=3$ or $k\ge7$.
+\end{theorem}
+
+Moore graphs themselves exist for none of the degrees $8,9,10,\dots$ except perhaps $57$. So any proof that excludes one of these degrees must use four or more branches, or conditions that are not visible from three.
+
+\section{Arrays}
+
+Put $m=k-1$. Identify the leaves of each chosen branch with a set $S$ of $m$ symbols. Each leaf $w$ of a branch that is not chosen has one neighbour in each chosen branch, and so gives a triple $(x,y,z)\in S^3$. The $m$ leaves of one such branch give $m$ triples in which every symbol occurs once in each coordinate. We call this a \emph{class}. There are $k-3=m-2$ classes.
+
+Name the leaves in the second and third branch so that the matchings between branches $1,2$ and $2,3$ are the identity. Let $\sigma$ be the permutation of $S$ for which $x$ in branch $1$ is matched to $\sigma(x)$ in branch $3$. Paths that stay inside the three chosen branches join $x$ and $y$ in any two of them exactly when $y=x$ or $y=\sigma(x)$. For example, $x$ in branch $1$ reaches $\sigma(x)$ in branch $2$ through branch $3$. We need $\sigma(x)\ne x$, since otherwise there are two such paths.
+
+So a $3$-branch partial graph of degree $k$ is the same as a set of $m-2$ classes, and a permutation $\sigma$ of $S$ with no fixed point, such that for any two coordinates $p<q$,
+\begin{equation}\label{eq:cover}
+\text{each pair $(a,b)\in S^2$ with $b\ne a,\sigma(a)$ occurs in coordinates $p,q$ of exactly one triple,}
+\end{equation}
+and pairs with $b=a$ or $b=\sigma(a)$ do not occur. We write $X(m)$ for such an array if in addition $\sigma$ exchanges two symbols $\infty_1$ and $\infty_2$. We call these the \emph{special} symbols. In graph terms, the special symbols in the three branches form a $6$-cycle.
+
+\begin{lemma}\label{lem:small}
+There is a $3$-branch partial graph of degree $3$, and none of degree $4$, $5$ or $6$.
+\end{lemma}
+\begin{proof}
+For $m=2$ there are no classes, and $\sigma$ exchanges the two symbols. Then \eqref{eq:cover} is empty. For $m=3,4,5$ it suffices to take one $\sigma$ of each cycle type without fixed points, namely $(3)$; $(4)$ and $(2,2)$; $(5)$ and $(3,2)$. A complete computer search over sets of $m-2$ classes finds no array.
+\end{proof}
+
+It remains to construct an $X(m)$ for every $m\ge6$.
+
+\section{Two ways to combine arrays}
+
+Our main tool is a transversal design. A $\mathrm{TD}(5,t)$ has five groups of $t$ points, and $t^2$ blocks that each have one point in every group, such that two points in different groups lie in exactly one common block. Write $t$ as a product of powers of distinct primes. If each of these powers is at least $4$, we call $t$ \emph{admissible}. This means that neither $2$ nor $3$ divides $t$ exactly once. For every admissible $t>1$ there is a $\mathrm{TD}(5,t)$. To see this, take a product $R$ of finite fields with $|R|=t$, and elements $e_1,\dots,e_4\in R$ whose differences are units. The blocks are $\{(0,a),(1,b+e_1a),\dots,(4,b+e_4a)\}$ for $a,b\in R$.
+
+\begin{proposition}\label{prop:rec}
+Let $t>1$ be admissible, and let $s=0$ or $4\le s\le t$. If $X(t+2)$ exists, and $X(s+2)$ exists or $s=0$, then $X(4t+s+2)$ exists.
+\end{proposition}
+\begin{proof}
+Delete $t-s$ points from the last group of a $\mathrm{TD}(5,t)$. Let $V$ be the set of the remaining $v=4t+s$ points. It is divided into groups $G_i$ of size $t$ or $s$, and every block now has $4$ or $5$ points.
+
+On a block $B$ with $n\in\{4,5\}$ points, identify $B$ with the field $F$ of $n$ elements and choose distinct $c_1,c_2,c_3,c_4\in F$. Take the $n(n-1)$ quadruples
+\[
+(u+c_1d,\;u+c_2d,\;u+c_3d,\;u+c_4d),\qquad u,d\in F,\ d\ne0 .
+\]
+Their entries are distinct, and in any two coordinates every ordered pair of distinct points of $B$ occurs exactly once. Let $Q$ be the set of all these quadruples, for all blocks. In any two coordinates, every ordered pair of points of $V$ from different groups occurs exactly once in $Q$, and no other pair occurs.
+
+For $w\in G_i$ let $P_w$ be the set of triples $(x,y,z)$ with $(x,y,z,w)\in Q$. In each coordinate of $P_w$, every point of $V\setminus G_i$ occurs once and no point of $G_i$ occurs.
+
+Add two new symbols $\infty_1,\infty_2$. For each nonempty group $G_i$ place a copy of $X(|G_i|+2)$ on $G_i\cup\{\infty_1,\infty_2\}$ with these special symbols. It has $|G_i|$ classes. Join them, in any order, to the partial classes $P_w$ with $w\in G_i$. This gives $v$ classes on the $v+2$ symbols $V\cup\{\infty_1,\infty_2\}$, which is the right number.
+
+Let $\sigma$ be the permutation that agrees on each $G_i$ with that of the array placed there, and exchanges $\infty_1$ and $\infty_2$. We check \eqref{eq:cover} for two coordinates. A pair of points in different groups occurs once, in $Q$. A pair in $G_i\cup\{\infty_1,\infty_2\}$ other than a pair of special symbols occurs only in the array on that set, and it occurs there once or not at all as $\sigma$ requires. A pair of special symbols never occurs, because $\sigma$ exchanges them in every array.
+\end{proof}
+
+\begin{proposition}\label{prop:odd}
+Let $m_0$ and $n$ be odd. If $X(m_0)$ exists then $X(m_0n)$ exists.
+\end{proposition}
+\begin{proof}
+Let $G$ be an abelian group of order $m_0n$ with a subgroup $K$ of order $m_0$. For $g\in G\setminus K$ take the class of all triples $(x,x+g,x+2g)$ with $x\in G$. The differences between two coordinates are $g$, $g$ and $2g$. Since $G$ and $G/K$ have odd order, $2g$ also runs once through $G\setminus K$. So these $m_0n-m_0$ classes contain each pair from different cosets of $K$ once, and no other pair. Place a copy of $X(m_0)$ on every coset, and unite the $j$th classes of all copies for $j=1,\dots,m_0-2$. The total is $m_0n-2$ classes, and the special symbols of one copy serve for the whole.
+\end{proof}
+
+\section{Starting arrays}\label{sec:start}
+
+\begin{lemma}\label{lem:start}
+$X(m)$ exists for the $23$ values
+\[
+6,7,\dots,17,\;19,\;20,\;23,\;24,\;25,\;28,\;29,\;31,\;32,\;48,\;68 .
+\]
+\end{lemma}
+\begin{proof}
+There are four types. Apart from $m=6,7,8,31$, the arrays are printed only in the script, which is part of the proof.
+
+\emph{Even $m\ne6$.} Let $h=m/2$ and $D=\mathbb Z_m\setminus\{0,h\}$. Suppose that $\theta$ is a permutation of $D$ for which $a\mapsto\theta(a)-a$ is also a permutation of $D$. The $m-2$ classes $\{(x,x+a,x+\theta(a)):x\in\mathbb Z_m\}$ with $a\in D$ form an array with $\sigma(x)=x+h$. For $m=8$ one can take
+\[
+\theta(a)=2,1,6,7,3,5
+\]
+for $a=1,2,3,5,6,7$.
+
+\emph{Odd $m\ne31$.} Let $q=m-2$ and $S=\mathbb Z_q\cup\{\infty_1,\infty_2\}$. We give one class $B$. The other classes are its translates $B+s$, where $s\in\mathbb Z_q$ and the $\infty_i$ are fixed. It is enough that the following holds for coordinates $1,2$, for $1,3$ and for $2,3$. The differences, later entry minus earlier entry, over the triples of $B$ with no special symbol in these two places are $2,3,\dots,q-1$, once each. We also need that no triple has two special symbols. Here $\sigma(x)=x+1$ on $\mathbb Z_q$. For $m=7$ one can take the class
+\[
+(4,\infty_1,1),\ (3,\infty_2,2),\ (1,0,4),\ (\infty_1,1,3),\ (\infty_2,2,0),\ (0,3,\infty_2),\ (2,4,\infty_1).
+\]
+
+\emph{$m=31$.} Let $q=29$. We use a class that is invariant under rotating the three coordinates, and contains $(0,0,0)$. The other symbols $1,\dots,28$ of $\mathbb Z_{29}$ are divided into eight triples $(x,y,z)$ and two pairs $(y_i,z_i)$. The differences $y-x$, $z-y$, $x-z$ of the triples and $z_i-y_i$ of the pairs are all elements of $\mathbb Z_{29}$ except $0,1,-2$, once each. The class consists of $(0,0,0)$ and all rotations of the triples and of $(\infty_i,y_i,z_i)$. The missing differences are $1,-2$ for coordinates $1,2$ and $2,3$, and $-1,2$ for $1,3$. Now replace $(x,y,z)$ by $(x,y-1,z-2)$, where $\infty_1,\infty_2$ stay fixed. The missing differences become $0,-3$ in all three cases, so the translates form an array with $\sigma(x)=x-3$ on $\mathbb Z_{29}$.
+The triples and pairs are
+\[
+\begin{gathered}
+(20,5,18),(15,4,25),(3,10,22),(12,11,16),(23,26,6),(19,13,8),(1,9,24),(27,14,7);\\
+(17,21),(2,28).
+\end{gathered}
+\]
+
+\emph{$m=6$.} The Hoffman--Singleton graph contains a Petersen graph. Take a vertex of it, and the three branches at its neighbours in the Petersen graph. The other six vertices of the Petersen graph form a $6$-cycle with two opposite vertices in each branch. So $\sigma$ exchanges two symbols.
+
+In each case the script checks \eqref{eq:cover} and the special symbols directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:small} we need $X(m)$ for all $m\ge6$. For $m\le81$ this follows from Lemma~\ref{lem:start} and the two propositions, as follows. Proposition~\ref{prop:odd} gives $21,27,33,49,69$ from $7,9,11,7,23$. Proposition~\ref{prop:rec} with $s=0$ or $4\le s\le t$ gives
+\begin{center}\small
+\begin{tabular}{@{}rl@{\qquad}rl@{\qquad}rl@{}}
+\toprule
+$t$ & $m$ & $t$ & $m$ & $t$ & $m$\\
+\midrule
+$4$ & $18,22$ & $8$ & $34$, $38$--$42$ & $13$ & $54$, $58$--$67$\\
+$5$ & $22$, $26$, $27$ & $9$ & $38$, $42$--$47$ & $16$ & $66$, $70$--$82$\\
+$7$ & $30$, $34$--$37$ & $11$ & $46$, $50$--$57$ & $17$ & $70$, $74$--$87$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with the starting values this is every $m$ from $6$ to $81$. In each use $t+2$ and $s+2$ are smaller than $m$ and at least $6$.
+
+Let $m\ge82$, and suppose that $X(m')$ exists for $6\le m'<m$. Every integer $t\ge19$ that is coprime to $6$ is admissible. With $4\le s\le t$ it gives all $m$ in the interval $[4t+6,5t+2]$. The first interval starts at $82$. Consecutive values of $t$ differ by at most $4$, and $4(t+4)+6\le5t+3$ for $t\ge19$. So these intervals cover all $m\ge82$.
+\end{proof}
+
+\begin{remark}
+Every set of $t$ branches contains sets of three, so the same definition with $t\ge4$ also excludes degrees $4$, $5$ and $6$. Complete computer searches in our project, not included here, found no four branches at degree $8$ or $9$. We do not know for which degrees four branches can be built.
+\end{remark}
+
+\section*{Ancillary files}
+The script \texttt{check\_three.py} uses only the Python standard library and runs in about a second. It lists the starting arrays, does the complete search for Lemma~\ref{lem:small}, builds $X(m)$ for every $m$ from $6$ to $120$ and checks each against \eqref{eq:cover}.
+
+\begin{thebibliography}{9}
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{SM24} D.~H. Smith and R.~Montemanni, \href{https://doi.org/10.3390/sym16121563}{Potential subgraphs of the missing Moore graph}, \emph{Symmetry} 16 (2024), 1563.
+\end{thebibliography}
+
+\end{document}
