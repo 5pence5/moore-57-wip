@@ -12,24 +12,24 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All sixteen scripts
+## All eighteen scripts
 
-Three of the scripts use NumPy. To run everything in a fresh environment on macOS or Linux, use
+Four of the scripts use NumPy, and one of them also needs NumPy 2 and SymPy. To run everything in a fresh environment on macOS or Linux, use
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install numpy
+.venv/bin/python -m pip install "numpy>=2" sympy
 .venv/bin/python check.py -v
 ```
 
-On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scripts\python.exe`. If NumPy is already available, `python3 check.py` runs the full set. Add `-v` to see all intermediate counts.
+On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scripts\python.exe`. If both are already available, `python3 check.py` runs the full set. Add `-v` to see all intermediate counts.
 
 | Run one group | What it checks | Expected result |
 |---|---|---|
 | `python3 check.py parity -v` | [Paper 1](papers/petersen-parity/check_signs.py) · Signs on the Petersen and Hoffman–Singleton graphs, seeded trials and arithmetic | All 6,240 labelled one-factorisations on eight points pass the sign test. |
 | `python3 check.py subgraphs -v` | [Paper 2](papers/potential-subgraphs/verify_note.py) · Rebuilds three graphs and counts transversals. Uses NumPy. | Four transversals through the chosen leaf of $X_{22}$, giving 224 in total. |
 | `python3 check.py critical -v` | [Paper 3](papers/critical-group/check_profile.py) · Matrix-tree arithmetic and the top multiplicity on the Hoffman–Singleton graph | Five-rank 21 and 19 factors of order 25 in that graph. |
-| `python3 check.py ranks -v` | Paper 4 · [Arithmetic](papers/rank-bounds/check_arithmetic.py), [matching inequalities](papers/rank-bounds/check_hoffman_singleton.py) and [quinary calculations](papers/rank-bounds/check_quinary.py). The last script uses NumPy. | At $d=428$ the lower bound 1,786 exceeds the upper bound 1,784. At $r=438$ the bounds are 1,873 and 1,540. |
+| `python3 check.py ranks -v` | Paper 4 · [Arithmetic](papers/rank-bounds/check_arithmetic.py), [matching inequalities](papers/rank-bounds/check_hoffman_singleton.py), [quinary calculations](papers/rank-bounds/check_quinary.py), [parity](papers/rank-bounds/check_parity.py) and the [joint bound](papers/rank-bounds/check_joint_bound.py). | At $d=428$ the lower bound 1,786 exceeds the upper bound 1,784. At $r=438$ the bounds are 1,873 and 1,540. At $r=439$ they are 2,391 and 2,359. The joint bound is $2^{2951.13}$. Needs NumPy 2 and SymPy, and takes under a minute. |
 | `python3 check.py swap -v` | [Paper 5](papers/planar-swap/check_swap.py) · The 27-pattern formula on eight graphs, the full swap, and cycles drawn with one crossing. Takes about half a minute. Tests planarity only if NetworkX is installed. | No failures, and 990 maps from the 6-cycle to the Petersen graph. |
 | `python3 check.py rigidity -v` | [Paper 6](papers/rigidity/check_rigidity.py) · 193 exact certificates, and the lemmas on relabelled Hoffman–Singleton graphs | Every certificate gives a bound above 2,130. The weakest is about 2,151, at $h=18$ heavy vertices. |
 | `python3 check.py obstacles -v` | [Paper 7](papers/ruling-out/check_obstacles.py) · The matrix models, numbers of relations, Krein parameters, counting rules on random patterns, and the sign construction on two smaller graphs | 3, 15 and 35 relations on the Hoffman–Singleton graph, and one result for each of 1,000 random patterns. |
