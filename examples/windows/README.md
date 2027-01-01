@@ -19,6 +19,12 @@ Run this at the repository root. The [checker](check.py) needs only Python 3.10 
 | [Six](six.json) | 6 | 51 | 47,040 | 144 | 300 of 306 |
 | [Seven](seven.json) | 7 | 50 | 65,856 | 504 | 350 of 350 |
 
+## Related partial graphs
+
+Smith and Montemanni study a different kind of partial graph in [Potential subgraphs of the missing Moore graph](https://doi.org/10.3390/sym16121563) (*Symmetry* 16, 2024, 1563). They construct examples on up to 20 fibres, using cyclic shifts for the matchings. Their graphs contain no triangles or squares, so two inside leaves have **at most** one short route between them. The matchings to the other fibres are not part of the data.
+
+The windows here use fewer fibres but include those outside matchings. Every inside leaf has all 57 neighbours, and each pair in the table has **exactly** one route. Neither kind of example shows that a Moore graph exists. [Paper 2](../../papers/potential-subgraphs/potential-subgraphs.pdf) discusses the first kind, including a classical example on 30 fibres.
+
 ## How to read the files
 
 Each leaf has a fibre number and a label from 0 to 55. Inside fibres are numbered from 0 to $t-1$. The outside fibres are indexed locally by $o=0,\ldots,56-t$, so their global numbers are $t+o$.

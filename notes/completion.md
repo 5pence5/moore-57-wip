@@ -6,6 +6,8 @@
 
 This gives a possible target for a construction. Finding even one such window would settle existence. The explicit windows in this collection reach seven fibres.
 
+**Related work.** The GitHub project [LING71671/moore57](https://github.com/LING71671/moore57) is reported to bound how many ways a large set of branches can be completed. We have not been able to check its contents or dates, so we do not know how far it overlaps with this claim. We make no claim of priority.
+
 ## The missing edges
 
 Let $t$ be the number of inside fibres, $s=57-t$ the number outside, and $c=s-1$. Every outside leaf needs $c$ new neighbours. When $s$ is zero or one all matchings are already present. In the remaining cases with $t\ge53$ we have
