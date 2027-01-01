@@ -291,14 +291,16 @@ By Kingman's theorem \cite{Kin78} every class has a limiting frequency. Let $Z$ 
 
 The idea of characterising homomorphism counts by positivity is that of Freedman, Lov\'asz and Schrijver \cite{FLS07}. By compactness, if no Moore graph of degree $57$ exists, then some finite part of this system of conditions is already infeasible. Theorem~\ref{thm:positive} gives no bound on its size.
 
-Nonnegativity can also be replaced by one more equation. Let $N=k^2+1$, and let \textup{(D)} say that $N+1$ labelled vertices are never all different.
+Nonnegativity can also be replaced by one more equation. Let $N=k^2+1$, and let \textup{(D)} say that $N+1$ labelled vertices are never all different: $\prod_{1\le i<j\le N+1}(1-e_{ij})=0$, where $e_{ij}$ is the pattern ``$i$ and $j$ coincide''.
 
 \begin{proposition}\label{prop:different}
 Let $k\ge2$ be an integer. If rules 1--4 and \textup{(D)}, with products of patterns allowed and labels forgotten afterwards, do not imply that the empty pattern has value $0$, then a Moore graph of degree $k$ exists.
 \end{proposition}
 
+The converse is clear: if $G$ is such a graph, then $F\mapsto\hom(F,G)$ satisfies all these equations and is $1$ on the empty pattern.
+
 \begin{proof}
-By assumption there is a linear function $f$ on patterns without labels that satisfies all these equations and has $f(\emptyset)=1$. For labels $i,j$ let $e_{ij}$ and $a_{ij}$ be the patterns ``$i$ and $j$ coincide'' and ``$i$ and $j$ are adjacent''. Both are idempotent. Put $D=\prod_{1\le i<j\le N}(1-e_{ij})$. Expanding and using rule 3 gives $f(D)=N(N-1)\cdots1=N!\ne0$. Since $D$ is the sum of the products
+By assumption there is a linear function $f$ with rational values on patterns without labels that satisfies all these equations and has $f(\emptyset)=1$. Let $a_{ij}$ be the pattern ``$i$ and $j$ are adjacent''. Both $e_{ij}$ and $a_{ij}$ are idempotent. Put $D=\prod_{1\le i<j\le N}(1-e_{ij})$. Expanding and using rule 3 gives $f(D)=N(N-1)\cdots1=N!\ne0$. Since $D$ is the sum of the products
 \[
 D_H=D\prod_{ij\in H}a_{ij}\prod_{ij\notin H}(1-a_{ij})
 \]
