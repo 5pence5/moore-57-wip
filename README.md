@@ -23,6 +23,7 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 3. The critical group | What would the Laplacian rank modulo five determine? | [PDF](papers/critical-group/critical-group.pdf) · [Source and checks](papers/critical-group/) |
 | 4. Rank bounds | How small could the ranks in characteristics three and five be? | [PDF](papers/rank-bounds/rank-bounds.pdf) · [Source and checks](papers/rank-bounds/) |
 | 5. A planar formula for the swap | How can counts of planar patterns give the counts of all patterns? | [PDF](papers/planar-swap/planar-swap.pdf) · [Source and checks](papers/planar-swap/) |
+| 6. Nearby Moore graphs | Could two nonisomorphic degree-57 graphs share almost all of their edges? | [PDF](papers/rigidity/rigidity.pdf) · [Source and checks](papers/rigidity/) |
 
 ## A question to work on
 
@@ -40,7 +41,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all nine scripts, the NumPy dependency for two of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all ten scripts, the NumPy dependency for two of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

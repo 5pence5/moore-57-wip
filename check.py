@@ -20,6 +20,7 @@ CHECKS = {
         "papers/rank-bounds/check_quinary.py",
     ),
     "swap": ("papers/planar-swap/check_swap.py",),
+    "rigidity": ("papers/rigidity/check_rigidity.py",),
 }
 
 
