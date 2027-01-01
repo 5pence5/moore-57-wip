@@ -12,7 +12,7 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All sixteen scripts
+## All eighteen scripts
 
 Four of the scripts use NumPy, and one of them also needs NumPy 2 and SymPy. To run everything in a fresh environment on macOS or Linux, use
 
