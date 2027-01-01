@@ -1,6 +1,7 @@
 # Lean proof of the main theorem of paper 1
 
-This directory proves Theorem 1.1, Corollary 1.2, Theorem 1.4 (1), Theorem 7.3, Theorem 8.1 and Proposition 8.2 of
+This directory proves Theorem 1.1, Corollary 1.2, Theorem 1.4 (1), Theorem 7.3, Theorem 8.1,
+Proposition 8.2 and the first statement of Theorem 9.2 of
 [The missing Moore graph is not built from Petersen graphs](../petersen-parity.pdf).
 
 Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it. There is no `sorry`, no added axiom and no unproved
@@ -24,6 +25,7 @@ hypothesis. `Check.lean` prints the axioms used, which are Lean's three standard
 | Theorem 7.3, second statement | `Moore.exists_h` | `Colouring.lean` |
 | Theorem 8.1, the two-colouring, any k ≡ 1 (mod 4) | `theorem_8_1` (signs: `Moore.exists_phi`) | `Colouring.lean` |
 | Theorem 1.4 (1) and Proposition 8.2, at most 52,681 saturated edges | `saturated_le` | `Cut.lean` |
+| Theorem 9.2, first statement, at most 377 good vertices | `good_le` | `Good.lean` |
 | The hypotheses can be met: the Petersen graph | `petersen_moore`, `petersen_six_cycles` | `Example.lean` |
 
 To trust the result, read the statements of `theorem_1_1` and `corollary_1_2` and the definitions `petersen`,
@@ -40,7 +42,7 @@ lake env lean Check.lean
 
 ## Not covered
 
-The rest of Section 6 (edge costs and the first Petersen count) and Sections 9 and 10 are not formalised. In
+The rest of Section 6 (edge costs and the first Petersen count), the case of equality in Theorem 9.2 and Section 10 are not formalised. In
 Lean, "saturated" means that every claw at `u` containing `v` has an involutive return map (`InvolutiveAt`). That this is
 the same as lying in 43,120 Petersen subgraphs is not formalised.
 

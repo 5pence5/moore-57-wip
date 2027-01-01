@@ -511,42 +511,32 @@ By Theorem~\ref{thm:colouring}\,(1) every saturated edge joins the two classes.
 \section{At most 377 good vertices}\label{sec:377}
 
 \begin{lemma}\label{lem:holes}
-Let $D$ be an independent set of $377$ good vertices. Then every vertex outside $D$ has a neighbour in $D$.
+Let $D$ be an independent set of $377$ or $378$ good vertices. Then $D$ is one of the two classes of Theorem~\ref{thm:colouring}. In particular $|D|=377$, and every vertex outside $D$ has a neighbour in $D$.
 \end{lemma}
 
 \begin{proof}
-Every edge at a good vertex is saturated, so by Theorem~\ref{thm:colouring}\,(1) it joins the two classes. Two vertices of $D$ have a common neighbour, which lies in the other class from both, so $D$ lies in one class, say $V_0$, and $N(D)\subseteq V_1$. Let $H=V\setminus(D\cup N(D))$, the set of \emph{holes}, and $h=|H|$. Then $V_0=D\cup J_0$ with $J_0\subseteq H$.
+Every edge at a good vertex is saturated, so by Theorem~\ref{thm:colouring}\,(1) it joins the two classes. Two vertices of $D$ have a common neighbour, which lies in the other class from both. So $D$ lies in one class, say $V_0$, and all neighbours of $D$ lie in $V_1$. Put $g=|D|$. Let $d(x)$ be the number of neighbours of $x$ in $D$. Let $H$ be the set of vertices outside $D$ with $d(x)=0$, the \emph{holes}, put $h=|H|$, and let $j(x)$ be the number of neighbours of $x$ in $H$. Then $V_0\setminus D\subseteq H$, and $d=j=0$ on $D$.
 
-Consider the integer vector $\nu=(A+8I)\mathbf 1_D-8\cdot\mathbf 1$. It is $0$ on $D$, $-8$ on $H$, and $d_D(x)-8$ at $x\in N(D)$, where $d_D(x)$ is the number of neighbours of $x$ in $D$. From $(A+8I)^2=120I+15A+J$, $(A+8I)\mathbf 1=65\cdot\mathbf 1$, $A(A+8I)=7(A+8I)+J$ and the independence of $D$,
+Let $\nu(x)=0$ for $x\in D$ and $\nu(x)=d(x)-8$ for $x\notin D$, so that $\nu=-8$ on $H$. If $x\notin D\cup H$ and $j(x)=0$, then $x\in V_1$ and its neighbours in $V_0$ all lie in $D$, so $d(x)$ is odd by Theorem~\ref{thm:colouring}\,(2), and $\nu(x)$ is odd. From $A^2=56I+J-A$ we get
+\begin{gather*}
+\sum_x\nu(x)=65g-26000,\qquad \sum_x\nu(x)^2=g^2-920g+208000,\qquad \sum_x j(x)=57h,\\
+\sum_x\nu(x)j(x)=(g-456)h,\qquad \sum_x j(x)^2=56h+h^2-\sum_{x\in H}j(x).
+\end{gather*}
+
+(a) \emph{At most $32$ holes.} Each $\nu(x)(\nu(x)+1)$ is a nonnegative integer, and it is $56$ on $H$. The sum is $1794$ for $g=377$ and $1694$ for $g=378$, so $h\le32$.
+
+(b) \emph{Few holes.} We have $(\nu+j)^2+j\ge1$ outside $D\cup H$, because $\nu$ is odd where $j=0$. On $H$ we have $(\nu+j)^2+2j=(j-8)^2+2j=(j-7)^2+15$. Adding these over all vertices outside $D$ and inserting the sums above gives
 \[
-\|\nu\|^2=3289,\qquad \sum_x\nu_x=-1495,\qquad A\nu=7\nu-23\cdot\mathbf 1 .
+\sum_{x\in H}(j(x)-7)^2\ \le\
+\begin{cases}h^2-59h+416&\text{if }g=377,\\ h^2-57h+252&\text{if }g=378.\end{cases}
 \]
+For $h\le32$ the right side is negative if $h\ge9$ in the first case, and if $h\ge5$ in the second. In the first case let $6\le h\le8$. Two holes have at most one common neighbour, and none if they are adjacent, so $\sum_{x\in H}j(x)^2\le h(h-1)$. Hence the mean of $j$ over $H$ is at most $\sqrt{h-1}\le\sqrt7$, and the left side is at least $h(7-\sqrt7)^2>18h\ge108$. The right side is $98$, $52$ and $8$ for $h=6,7,8$. So $h\le5$ if $g=377$, and $h\le4$ if $g=378$.
 
-(a) \emph{At most $32$ holes.} Each $\nu_x(\nu_x+1)$ is a nonnegative integer, their sum is $3289-1495=1794$, and each hole contributes $56$. So $56h\le1794$.
-
-(b) \emph{Odd coordinates.} If $x\in N(D)$ has no neighbour in $H$, its neighbours in $V_0$ are in $D$, so $d_D(x)$ is odd by Theorem~\ref{thm:colouring}\,(2), and $\nu_x^2\ge1$.
-
-(c) \emph{At most five holes.} Suppose $h>0$, let $e$ be the number of edges of $G[H]$, $s_2=\sum_{w\in H}d_H(w)^2$, and $T=N(H)\setminus H\subseteq N(D)$. Summing $(A\nu)_w=-79$ over $w\in H$ gives
+(c) \emph{No holes.} By Theorem~\ref{thm:colouring}\,(3) $|V_0|$ is odd. So $|V_0\setminus D|$ is even if $g=377$ and odd if $g=378$, and by (b) it is at most four. By Theorem~\ref{thm:colouring}\,(2) every vertex of $V_0$ has an even number of neighbours in $V_0$, and these lie in $V_0\setminus D$. A graph of girth at least five on at most four vertices is a forest, and a forest in which all degrees are even has no edges. So $V_0$ is independent. Every vertex outside $V_0$ has an odd number of neighbours in $V_0$, so
 \[
-\sum_{y\in T}d_H(y)\,\nu_y=-79h+16e .
+\|A\mathbf 1_{V_0}\|^2\equiv3250-|V_0|\pmod8 .
 \]
-We have $\sum_{y\in T}d_H(y)=57h-2e$, so $|T|\le57h-2e$. Counting ordered pairs of holes with a common neighbour in $T$, and using that two nonadjacent vertices have exactly one common neighbour and adjacent ones none, gives $\sum_{y\in T}d_H(y)^2=h(56+h)-2e-s_2$. This is positive, because a hole and a vertex of $D$ have a common neighbour, which lies in $T$. By Cauchy--Schwarz, $\sum_{y\in T}\nu_y^2\ge(79h-16e)^2/(h(56+h)-2e-s_2)$. Splitting $\|\nu\|^2$ over $H$, $T$ and the remaining $3250-377-h-|T|$ vertices, which by (b) contribute at least one each, gives
-\begin{equation}\label{eq:holes}
-416\ \ge\ 6h+2e+\frac{(79h-16e)^2}{h(56+h)-2e-s_2}.
-\end{equation}
-Holes with a common neighbour in $H$ are nonadjacent, so $s_2-2e=\sum_wd_H(w)(d_H(w)-1)\le h(h-1)-2e$; with $(2e)^2\le hs_2$ this gives $2e\le h\sqrt{h-1}$.
-
-If $7\le h\le32$, put $t=\sqrt{h-1}\in[\tfrac{12}5,\tfrac{28}5]$. Drop $2e$, enlarge the denominator to $h(56+h)$, and use $16e\le8ht<79h$. Then \eqref{eq:holes} gives $416\ge(1+t^2)\bigl(6+(79-8t)^2/(57+t^2)\bigr)$, that is, $Q(t)\le0$ for
-\[
-Q(t)=70t^4-1264t^3+6237t^2-1264t-17129 .
-\]
-On $[\tfrac{12}5,\tfrac{28}5]$ the second derivative $840t^2-7584t+12474$ is convex with negative values $-\tfrac{4446}5$ and $-3654$ at the endpoints, so $Q$ is concave. Its endpoint values $\tfrac{76427}{125}$ and $\tfrac{2280971}{125}$ are positive, so $Q>0$, a contradiction. If $h=6$, then $e\le6$, and the same coarse bound gives $416\ge36+378^2/372=\tfrac{13023}{31}>416$. Hence $h\le5$.
-
-(d) \emph{No holes.} By Theorem~\ref{thm:colouring}\,(3) $|V_0|$ is odd, so $|J_0|$ is even, and $|J_0|\le4$. By Theorem~\ref{thm:colouring}\,(2) every vertex of $V_0$ has an even number of neighbours in $V_0$. A vertex of $J_0$ has no neighbour in $D$, so $G[J_0]$, a forest because it has at most four vertices and $G$ has girth five, has all its degrees even and therefore no edges. So $V_0$ is independent. By Theorem~\ref{thm:colouring}\,(2) every vertex outside $V_0$ has an odd number of neighbours in $V_0$, so
-\[
-\|A\mathbf 1_{V_0}\|^2=\sum_{x\notin V_0}d_{V_0}(x)^2\equiv3250-|V_0|\pmod8 .
-\]
-But $\|A\mathbf 1_{V_0}\|^2=\mathbf 1_{V_0}^TA^2\mathbf 1_{V_0}=56|V_0|+|V_0|^2\equiv1\pmod 8$, as $V_0$ is independent and $|V_0|$ is odd. So $|V_0|\equiv1\pmod8$. Of the possible sizes $377,379,381$ only $377$ qualifies, so $J_0=\emptyset$ and $V_0=D$. A hole would then lie in $V_1$ with no neighbour in $V_0$, contrary to Theorem~\ref{thm:colouring}\,(2). So $H=\emptyset$.
+But $\|A\mathbf 1_{V_0}\|^2=\mathbf 1_{V_0}^TA^2\mathbf 1_{V_0}=56|V_0|+|V_0|^2\equiv1\pmod 8$. So $|V_0|\equiv1\pmod8$. As $377\le|V_0|\le382$, we get $|V_0|=377$ and $V_0=D$. By Theorem~\ref{thm:colouring}\,(2) every vertex of $V_1$ has a neighbour in $V_0=D$.
 \end{proof}
 
 \begin{theorem}\label{thm:377}
@@ -554,7 +544,7 @@ A Moore graph of degree $57$ has at most $377$ good vertices. If it has exactly 
 \end{theorem}
 
 \begin{proof}
-If $|U|\ge378$, then $U$ is independent by Theorem~\ref{thm:local}\,(2). Choose $D\subset U$ with $|D|=377$. By Lemma~\ref{lem:holes} a vertex of $U\setminus D$ has a neighbour in $D$, contradicting independence. So $|U|\le377$. If $|U|=377$, then $U$ is independent and, by Lemma~\ref{lem:holes} and its proof, dominating and equal to a class. Every vertex outside $U$ is the end of a saturated edge, and so is balanced by Lemma~\ref{lem:factor}; good vertices are balanced too. By Theorem~\ref{thm:colouring}\,(1) the negative edges are those inside the other class, that is, the $92{,}625-57\cdot377=71{,}136$ edges with no end in $U$.
+If $|U|\ge377$, then $U$ is independent by Theorem~\ref{thm:local}\,(2). If $|U|\ge378$, then any $378$ vertices of $U$ contradict Lemma~\ref{lem:holes}. So $|U|\le377$. If $|U|=377$, then $U$ is dominating and equal to a class by Lemma~\ref{lem:holes}. Every vertex outside $U$ is the end of a saturated edge, and so is balanced by Lemma~\ref{lem:factor}; good vertices are balanced too. By Theorem~\ref{thm:colouring}\,(1) the negative edges are those inside the other class, that is, the $92{,}625-57\cdot377=71{,}136$ edges with no end in $U$.
 \end{proof}
 
 \section{The cost of a negative edge}\label{sec:negative}
@@ -747,7 +737,7 @@ The ancillary script \texttt{check\_signs.py} uses only the Python standard libr
 
 \section{Proofs in Lean}\label{app:lean}
 
-The following have been proved in Lean~4 \cite{Lean} with its library Mathlib \cite{Mathlib}: Theorem~\ref{thm:main} and both parts of Corollary~\ref{cor:57}, starting from a $k$-regular graph on $k^2+1$ vertices of girth at least five; Theorem~\ref{thm:pentagon}; Theorem~\ref{thm:colouring}; and the bound $52{,}681$ of Proposition~\ref{prop:satcount}. The files are in the directory \texttt{lean} supplied with this paper. They contain no unproved statement, and use only the three standard axioms of Lean. In them, an edge $uv$ is called saturated when the return map of every claw with centre $u$ containing $v$ is an involution. That this agrees with the count $43{,}120$ of Section~\ref{sec:local} is not proved there. The files do not cover the other results of Section~\ref{sec:local}, or anything in Sections~\ref{sec:377} and~\ref{sec:negative}.
+The following have been proved in Lean~4 \cite{Lean} with its library Mathlib \cite{Mathlib}: Theorem~\ref{thm:main} and both parts of Corollary~\ref{cor:57}, starting from a $k$-regular graph on $k^2+1$ vertices of girth at least five; Theorem~\ref{thm:pentagon}; Theorem~\ref{thm:colouring}; the bound $52{,}681$ of Proposition~\ref{prop:satcount}; and the bound $377$ of Theorem~\ref{thm:377}. The files are in the directory \texttt{lean} supplied with this paper. They contain no unproved statement, and use only the three standard axioms of Lean. In them, an edge $uv$ is called saturated when the return map of every claw with centre $u$ containing $v$ is an involution. That this agrees with the count $43{,}120$ of Section~\ref{sec:local} is not proved there. The files do not cover the other results of Section~\ref{sec:local}, the case of equality in Theorem~\ref{thm:377}, or anything in Section~\ref{sec:negative}.
 
 \begin{thebibliography}{99}
 \bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
