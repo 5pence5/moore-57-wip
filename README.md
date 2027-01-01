@@ -43,3 +43,9 @@ python3 check.py windows -v
 [Reproduction instructions](CHECKS.md) cover all nine scripts, the NumPy dependency for two of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
+
+## Reuse and citation
+
+Everything here is free for anyone to use, for any purpose. Jack Eames has dedicated the papers, notes, data and code to the public domain under [CC0 1.0](LICENSE), as far as the law allows. You may copy, change, share or sell them without asking and without giving credit. The fonts embedded in the PDFs keep their own licences.
+
+If you would like to cite the collection, use [CITATION.cff](CITATION.cff) or GitHub's "Cite this repository" button. Citing is welcome but not required.

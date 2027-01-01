@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "You may use this collection without credit. If you would like to cite it, please use the details below and add the title of any single paper."
+title: "The degree-57 Moore graph problem: working papers and examples"
+abstract: >-
+  Working papers, partial constructions and checks on whether a Moore graph of
+  diameter two and degree 57 exists. The question remains open. AI generated
+  all the research, proofs, code and writing. The drafts have not been
+  externally peer reviewed.
+authors:
+  - family-names: Eames
+    given-names: Jack
+date-released: 2027-01-01
+license: CC0-1.0
+url: "https://github.com/5pence5/moore-57-wip"
+repository-code: "https://github.com/5pence5/moore-57-wip"
+keywords:
+  - Moore graph
+  - strongly regular graph
+  - graph theory
