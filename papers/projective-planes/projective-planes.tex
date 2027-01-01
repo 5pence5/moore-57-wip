@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Different projective planes differ in many incidences},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 10}
+\fancyhead[R]{\small\sffamily\color{ink}Distances between projective planes}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Different projective planes\\differ in many incidences\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Take two projective planes of order $n$ and label the points and the lines of both with the same labels. We show that if the planes are not isomorphic and $n$ is large, then their incidence matrices differ in at least $2(n^2-n)$ places, whatever the labelling. More is true. If no exchange of two labels brings the planes closer and they differ in at most $cn^{9/4}$ places, then the number of differences is close to a multiple of $2n^2$, and almost every line loses the same number of points. For square prime powers $n$ there are nonisomorphic planes at distance at most $(2+o(1))n^{5/2}$. We also show that two different symmetric $(v,k,\lambda)$ designs on the same labelled points and blocks differ in at least $4(k-\lambda)$ incidences, which is best possible for every such design.
+\end{abstract}
+
+\section{Introduction}
+
+How close can two different projective planes of the same order be? Let $A$ and $B$ be projective planes of order $n$ with the same $v=n^2+n+1$ points, and with lines named by the same $v$ labels. Let $T=T(A,B)$ be the number of incidences of $A$ that are missing from $B$. Both planes have $v(n+1)$ incidences, so $T$ is also the number of incidences of $B$ missing from $A$, and the incidence matrices differ in $2T$ entries.
+
+If $B$ is $A$ with two points exchanged, then $T=2n$. So the question is interesting only when $A$ and $B$ are not isomorphic, or when the labels are chosen well.
+
+\begin{theorem}\label{thm:main}
+There is a number $n_0$ with the following property. If $n\ge n_0$ and $T(A,B)<n^2-n$ for some labelling, then $A$ and $B$ are isomorphic.
+\end{theorem}
+
+So the incidence matrices of nonisomorphic planes of large order $n$ differ in at least $2(n^2-n)$ entries, however the points and lines are labelled. This follows from a statement about the structure of close pairs. Call a labelling \emph{stable} if exchanging two point labels of $B$, or two line labels of $B$, never makes $T$ smaller. A labelling with the least $T$ is stable. For a point or line $x$, let $f(x)$ be the number of incidences of $A$ at $x$ that are missing from $B$.
+
+\begin{theorem}\label{thm:structure}
+There are absolute constants $c>0$ and $n_0$ with the following property. Let $n\ge n_0$, let the labelling be stable, and suppose that $0<T\le cn^{9/4}$. Let $r$ be the largest value of $f$. Then $r\ge1$ and
+\[
+r\bigl((n+1-r)^2-n\bigr)\;\le\;T\;\le\;rv .
+\]
+Hence $f(x)=r$ for all but $O(r^2n)$ of the $2v$ points and lines $x$.
+\end{theorem}
+
+The bound $T\le cn^{9/4}$ gives $r=O(n^{1/4})$, so $T$ lies within $O(r^2n)$ below the multiple $rv$ of $v$. In the other direction, known planes of square order give an upper bound of order $n^{5/2}$.
+
+\begin{proposition}\label{prop:upper}
+Let $q>2$ be a prime power and $n=q^2$. There are nonisomorphic planes of order $n$ with a labelling for which $T\le q^2(q+1)(q^2+1)=(1+o(1))n^{5/2}$.
+\end{proposition}
+
+\begin{question}\label{q:gap}
+Is there a constant $c>0$ such that $T(A,B)\ge cn^{5/2}$ for all nonisomorphic planes $A$ and $B$ of order $n$?
+\end{question}
+
+The first open case of Question~\ref{q:gap} is $r=1$ in Theorem~\ref{thm:structure}: two planes in which every line loses at most one point and every point loses at most one line. Section~\ref{sec:small} gives small examples of this, in which the two planes are isomorphic.
+
+Results on completing partial planes have a related aim. Dow \cite{Dow83} showed that a partial plane of order $n$ in which every two lines meet, with more than $n^2-2\sqrt{n+3}+6$ lines, extends to a plane. Davies \cite{Comp26} showed that an incidence table of a plane of order $n$ with fewer than $n$ incidences deleted can be completed in only one way. Those results recover a plane from a part of it. Here the plane is found only up to isomorphism, which allows $T$ to be of order $n^2$. We found no earlier bound for the distance between nonisomorphic planes.
+
+Section~\ref{sec:designs} gives the corresponding exact result for symmetric designs when the labels are fixed.
+
+\section{The flow inequality}
+
+Write $k=n+1$, so that $v=k^2-n$. The $2v$ points and lines are the \emph{vertices}. Let $N_A(x)$ and $N_B(x)$ be the sets of vertices incident with $x$ in $A$ and in $B$. Both have size $k$. So
+\[
+f(x)=|N_A(x)\setminus N_B(x)|=|N_B(x)\setminus N_A(x)|,
+\]
+and $T$ is the sum of $f$ over the points, and also over the lines. We say that $y$ is \emph{lost} at $x$ if $y\in N_A(x)\setminus N_B(x)$, and \emph{gained} if $y\in N_B(x)\setminus N_A(x)$. Two vertices of the same kind have exactly one common neighbour in each plane.
+
+\begin{lemma}\label{lem:flow}
+For every labelling and every vertex $x$,
+\[
+\sum_{y\in N_A(x)}f(y)\ge f(x)\bigl(k-f(x)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The roles of $A$ and $B$ can be exchanged, so we prove the inequality for the sum over $N_B(x)$. Let $r=f(x)$. Each of the $r$ lost vertices $y$ at $x$ has $n$ other neighbours $w$ in $A$. These $rn$ vertices $w$ are distinct, since $x$ and $w$ have only one common neighbour in $A$. Let $y'$ be the common neighbour of $x$ and $w$ in $B$.
+
+If $w$ and $y'$ are not incident in $A$, then $w$ is gained at $y'$, and it contributes $1$ to $f(y')$. Suppose that they are incident in $A$. Since $y\notin N_B(x)$, we have $y'\ne y$. So $y'\notin N_A(x)$, as otherwise $x$ and $w$ would have two common neighbours in $A$. Thus $y'$ is one of the $r$ gained vertices at $x$, and $w$ is the common neighbour of $y$ and $y'$ in $A$. This happens for at most $r^2$ of the $w$.
+
+Finally, $x$ itself is gained at each of the $r$ vertices $y'$ that are gained at $x$. The total is at least $rn-r^2+r=r(k-r)$.
+\end{proof}
+
+\begin{lemma}\label{lem:max}
+For every labelling, let $r$ be the largest value of $f$. Then
+\[
+r\bigl((k-r)^2-n\bigr)\le T\le rv.
+\]
+\end{lemma}
+
+\begin{proof}
+The upper bound is clear. For the lower bound, let $f(x)=r$ and use Lemma~\ref{lem:flow} twice. Since $f(y)\le r$ for every $y$,
+\[
+\sum_{y\in N_A(x)}\sum_{u\in N_A(y)}f(u)\ge\sum_{y\in N_A(x)}f(y)(k-f(y))\ge(k-r)\sum_{y\in N_A(x)}f(y)\ge r(k-r)^2 .
+\]
+The double sum counts $x$ exactly $k$ times and every other vertex of the same kind once. So it equals $T+nf(x)=T+nr$.
+\end{proof}
+
+Lemma~\ref{lem:max} is useful when $f$ is small everywhere. In general it can be large at a few vertices, as it is when two labels are exchanged. The next section shows that this does not happen for a stable labelling with $T$ small.
+
+\section{No vertex loses many incidences}\label{sec:heavy}
+
+Fix $\varepsilon=1/10$. Call a vertex $x$ \emph{heavy} if $f(x)\ge\varepsilon k$, and \emph{light} otherwise. Let $h$ be the number of heavy vertices. In this section the labelling is stable and $T\le Cv$, where $C\ge1$. The constants $c_1,c_2,\dots$ and the constants in $O(\cdot)$ are absolute, and $n$ is large. We assume $C\le c_0n^{1/4}$ for a small absolute constant $c_0\le1$, which is chosen after the other constants. Since $\sum_xf(x)=2T$, we have
+\begin{equation}\label{eq:h}
+h\le\frac{2T}{\varepsilon k}=O(Cn).
+\end{equation}
+
+\begin{lemma}\label{lem:cost}
+Let $x$ be heavy, and let $S\subseteq N_A(x)$ with $|S|\ge(1-\varepsilon/4)k$. Then $\sum_{y\in S}f(y)\ge c_1k^{3/2}$.
+\end{lemma}
+
+\begin{proof}
+Let $u\ne x$ be a vertex of the same kind as $x$, and let $t=|N_A(x)\cap N_B(u)|$. Exchange the labels $x$ and $u$ in $B$. Before the exchange the two vertices keep $2k-f(x)-f(u)$ incidences of $A$, and afterwards they keep at least $t$. The labelling is stable, so $t\le 2k-f(x)-f(u)$. Also $N_A(u)$ contains only one vertex of $N_A(x)$, so $f(u)\ge t-1$. Together these give $2t\le2k+1-f(x)$, and so
+\[
+t\le(1-\varepsilon/2)k+\tfrac12 .
+\]
+For $u=x$ we have $|N_A(x)\cap N_B(x)|=k-f(x)\le(1-\varepsilon)k$.
+
+Let $s=|S|$. For each vertex $u$ of the same kind as $x$, let $t_u=|S\cap N_B(u)|$, and let $\tau=\max_ut_u$. By the bounds above, $s-\tau\ge\varepsilon k/4-\frac12$. The sets $S\cap N_B(u)$ cover each pair of elements of $S$ exactly once. If $u\ne x$, then at most one element of $S\cap N_B(u)$ is incident with $u$ in $A$, and $u$ is gained at each of the others. So
+\[
+\sum_{y\in S}f(y)\ge\sum_{u\ne x}(t_u-1)^+ .
+\]
+Suppose first that $\tau\ge\sqrt k$, and let $t_{u_0}=\tau$. For each $p\in S\cap N_B(u_0)$, the sets through $p$ other than that of $u_0$ partition $S\setminus N_B(u_0)$ when $p$ is removed from them. So they contribute $s-\tau$ to $\sum_u(t_u-1)^+$, and different $p$ use different $u$. Leaving out $u=x$ costs at most $\tau$. The sum is at least $\tau(s-\tau-1)\ge c_1k^{3/2}$.
+
+Now suppose that $\tau<\sqrt k$. Since $\sum_ut_u(t_u-1)=s(s-1)$, we have $\sum_u(t_u-1)^+\ge s(s-1)/\tau$. Leaving out $u=x$ costs at most $\tau$. The sum is again at least $c_1k^{3/2}$.
+\end{proof}
+
+We use the eigenvalues of the incidence graph of $A$. They are $\pm k$, each once, and $\pm\sqrt n$. An eigenvector for $\pm k$ is constant on the points and constant on the lines. So if $g$ is a function on the vertices with sum $a$ over the points and $b$ over the lines, then
+\begin{equation}\label{eq:spec}
+\sum_x g(x)\sum_{y\in N_A(x)}g(y)\le\frac{2kab}{v}+\sqrt n\sum_xg(x)^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:noheavy}
+If $c_0$ is small enough and $n$ is large, there are no heavy vertices.
+\end{lemma}
+
+\begin{proof}
+Suppose that $h>0$. For a vertex $y$ let $d(y)$ be the number of heavy vertices in $N_A(y)$, and let $F=\sum f(y)^2$ over the light vertices $y$.
+
+\emph{Step 1: $F\ge c_2hk^2/C$.} Apply \eqref{eq:spec} to the indicator function of the heavy vertices, and use \eqref{eq:h}. The average of $d$ over the heavy vertices is at most $kh/(2v)+\sqrt n=O(C+\sqrt n)$. This is less than $\varepsilon k/8$, so at least $h/2$ heavy vertices $x$ have $d(x)\le\varepsilon k/4$. Apply Lemma~\ref{lem:cost} to the light vertices in $N_A(x)$ for each of these. The result is
+\[
+\sum_{y\text{ light}}f(y)d(y)\ge\tfrac12c_1hk^{3/2}.
+\]
+Two vertices of the same kind have one common neighbour. So $\sum_yd(y)^2\le kh+h^2$, and this is $O(Chn)$ by \eqref{eq:h}. Now use the Cauchy--Schwarz inequality.
+
+\emph{Step 2: $F=O(C^2v)$ and $h=O(C^3)$.} Let $g=f$ on the light vertices and $g=0$ on the heavy ones. For light $y$, Lemma~\ref{lem:flow} gives
+\[
+(1-\varepsilon)kf(y)\le\sum_{u\in N_A(y)}f(u)\le\sum_{u\in N_A(y)}g(u)+kd(y).
+\]
+Multiply by $g(y)$ and add over all light $y$. By \eqref{eq:spec} and the Cauchy--Schwarz inequality,
+\[
+(1-\varepsilon)kF\le\frac{2kT^2}{v}+\sqrt n\,F+k\sqrt F\sqrt{\textstyle\sum_yd(y)^2}.
+\]
+By Step 1, $h=O(CF/k^2)$, so $\sum d(y)^2=O(Chn)=O(C^2F/n)$. The last term is therefore $O(Cn^{-1/2})kF$. For large $n$ this gives $F\le3T^2/v\le3C^2v$. Then Step 1 gives $h=O(C^3)$.
+
+\emph{Step 3: $h=O(C^2)$.} Since $C^3=O(n)$, we now have $\sum_yd(y)^2\le kh+h^2=O(hn)$. Using this in Step 1 in place of $O(Chn)$ gives $F\ge c_3hk^2$, and so $h=O(C^2)$.
+
+\emph{Step 4: $f(y)=O(C^2)$ for light $y$.} Let $y$ be light. By Lemma~\ref{lem:flow},
+\[
+(1-\varepsilon)kf(y)\le\sum_{\substack{u\in N_A(y)\\u\text{ light}}}f(u)+kh
+\quad\text{and}\quad
+(1-\varepsilon)kf(u)\le\sum_{w\in N_A(u)}f(w)
+\]
+for each light $u$. As in Lemma~\ref{lem:max}, the sum of the last expression over all $u\in N_A(y)$ is $T+nf(y)$. Hence
+\[
+(1-\varepsilon)^2k^2f(y)\le T+nf(y)+k^2h ,
+\]
+and so $f(y)=O(C+h)=O(C^2)$.
+
+\emph{Step 5.} Let $x$ be heavy. At most $h=O(C^2)\le\varepsilon k/4$ vertices of $N_A(x)$ are heavy, so Lemma~\ref{lem:cost} applies to the light ones. Their sum of $f$ is at least $c_1k^{3/2}$. By Step 4 it is at most $k\cdot O(C^2)=O(c_0^2k^{3/2})$. This is a contradiction if $c_0$ is small enough.
+\end{proof}
+
+\section{Proofs of the theorems}
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}]
+Let $T\le cn^{9/4}$ and $C=\max(1,T/v)$. If $c\le c_0$ then $C\le c_0n^{1/4}$ for large $n$, and Lemma~\ref{lem:noheavy} shows that there are no heavy vertices. So every vertex is light, and Step 4 of its proof with $h=0$ gives $((1-\varepsilon)^2k^2-n)f(y)\le T$ for every $y$. Thus $r\le2T/k^2$, which is $O(n^{1/4})$. Since $T>0$, we have $r\ge1$. The inequalities for $T$ are Lemma~\ref{lem:max}. They give
+\[
+0\le rv-T\le r\bigl(k^2-(k-r)^2\bigr)\le2kr^2 .
+\]
+Since $r-f(x)$ is a nonnegative integer, and its sum is $rv-T$ over the points and over the lines, at most $4kr^2$ vertices have $f(x)\ne r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Start with a labelling with $T<n^2-n$, and exchange pairs of labels of $B$ as long as this makes $T$ smaller. The result is a stable labelling with $T<n^2-n$. Suppose that $T>0$. For large $n$ Theorem~\ref{thm:structure} applies, and its proof gives $1\le r\le2T/k^2<2$. So $r=1$ and $T\ge(k-1)^2-n=n^2-n$, a contradiction. Hence $T=0$, and $B$ is a relabelling of $A$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:upper}]
+Let $A$ be the Desarguesian plane of order $q^2$. Fix a line $\ell_\infty$ and a Baer subline $D$ of it, which has $q+1$ points. The $q^2(q+1)$ lines other than $\ell_\infty$ that meet $\ell_\infty$ in $D$ can be replaced by as many Baer subplanes that contain $D$, each with $D$ deleted and one point of $D$ added. The added point is the same for all the new lines of one parallel class, and differs between classes. This is derivation, and the result is the Hall plane of order $q^2$, which is not Desarguesian for $q>2$ \cite{HP73}. All other lines are unchanged. Give the new lines the labels of the old ones in any order. Each of the $q^2(q+1)$ changed lines loses at most $q^2+1$ points.
+\end{proof}
+
+\section{Small examples with \texorpdfstring{$r=1$}{r=1}}\label{sec:small}
+
+Theorem~\ref{thm:main} does not need $A$ and $B$ to be nonisomorphic if the labelling is stable and $T>0$. With this weaker condition the value $r=1$ does occur for small orders. A computer search found stable labellings with $r=1$ for $n=3,4,5$, with
+\[
+(n,T)=(3,8),\ (3,9),\ (3,12),\ (4,16),\ (4,18),\ (5,24),\ (5,30) .
+\]
+There is only one plane of each of these orders, so here $B$ is isomorphic to $A$, although no single exchange of labels brings it closer. For $n=3$ and $n=4$ the search was complete, so no other values of $T$ occur with $r=1$. Lemma~\ref{lem:max} allows $T$ from $n^2-n$ to $n^2+n+1$.
+
+We do not know whether such pairs exist for large $n$. If they do not, then Theorem~\ref{thm:structure} gives $T\ge(2-o(1))n^2$ for nonisomorphic planes.
+
+\section{Symmetric designs with fixed labels}\label{sec:designs}
+
+A symmetric $(v,k,\lambda)$ design has $v$ points and $v$ blocks of size $k$, and any two blocks meet in $\lambda$ points. We take $v\ge2$ and $k>\lambda$. Its incidence matrix $N$, with rows for the blocks, satisfies $NN^{\mathsf T}=N^{\mathsf T}N=(k-\lambda)I+\lambda J$.
+
+\begin{theorem}\label{thm:designs}
+Two different symmetric $(v,k,\lambda)$ designs on the same labelled points and blocks differ in at least $4(k-\lambda)$ incidences. For every symmetric design there is another at exactly this distance.
+\end{theorem}
+
+\begin{proof}
+Let $N$ and $N'$ be the incidence matrices and $D=N'-N$. Write $N_i$ and $D_i$ for the rows. Let $R$ be the set of rows with $D_i\ne0$, let $\rho=|R|$, and let $s_i$ be the number of nonzero entries of $D_i$. All rows of $N$ and $N'$ have sum $k$, so $D_i$ has $s_i/2$ entries $1$ and $s_i/2$ entries $-1$.
+
+Let $i\in R$ and $c=D_iN^{\mathsf T}$, so that $c_j=D_i\cdot N_j$. If $j\notin R$ then $N_j=N'_j$ and $c_j=N'_i\cdot N'_j-N_i\cdot N_j=0$. The sum of the $c_j$ is $k$ times the sum of the entries of $D_i$, which is $0$. Also $|c_j|\le s_i/2$, and
+\[
+cN=D_iN^{\mathsf T}N=(k-\lambda)D_i .
+\]
+Choose a column $p$ with $D_{ip}\ne0$. Then $k-\lambda=\bigl|\sum_{j\in R}c_jN_{jp}\bigr|$. This is a sum of some of the numbers $c_j$, whose total is $0$, so it is at most $\frac12\sum_{j\in R}|c_j|\le\rho s_i/4$. Hence $s_i\ge4(k-\lambda)/\rho$ for each of the $\rho$ rows in $R$, and the sum of the $s_i$ is at least $4(k-\lambda)$.
+
+For equality, exchange two points. Exactly $2(k-\lambda)$ blocks contain one of them and not the other, and each of these changes in two places.
+\end{proof}
+
+For projective planes this is $4n$, which is $T=2n$. So if fewer than $2n$ incidences of a plane are deleted, the plane can be recovered in only one way. This is best possible.
+
+A change that turns one matrix of a given type into another is called a \emph{trade}. \'O Cath\'ain and Wanless \cite{OW15} studied trades in complex Hadamard matrices and asked for the smallest trade in a weighing matrix. Farrell \cite{Far26} recently answered this, and described the smallest trades. Theorem~\ref{thm:designs} is the analogue for symmetric designs. Its proof uses the same principle as these results: a changed row is a combination of the changed rows alone.
+
+\section{Computer checks}
+
+The proofs do not use a computer. The program \texttt{check\_planes.py}, supplied with this note, makes the following checks.
+\begin{itemize}
+\item The inequalities of Lemmas~\ref{lem:flow} and~\ref{lem:max} hold for relabellings of the Desarguesian planes of orders $2,3,4,5$ and $7$, both random ones and ones that move few labels, and for the Desarguesian and Hall planes of order $9$.
+\item The seven pairs in Section~\ref{sec:small} are pairs of projective planes with the stated values of $T$, every $f(x)\le1$, and stable labellings.
+\item A second program, \texttt{search\_small.py}, uses a SAT solver to find which $T$ occur with $r=1$ for $n=3$ and $n=4$.
+\item For the Fano plane, the least number of changes over all nontrivial relabellings is $8=4(3-1)$.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Comp26} J.~Davies, \href{https://hexagonmath.org/2612.04037}{Completing rectangle-free arrays to projective planes}, preprint, 2026.
+\bibitem{Dow83} S.~Dow, An improved bound for extending partial projective planes, \emph{Discrete Math.} 45 (1983), 199--207.
+\bibitem{Far26} P.~Farrell, \href{https://hexagonmath.org/2612.11583}{Minimum trades in Hadamard matrices}, preprint, 2026.
+\bibitem{HP73} D.~R. Hughes and F.~C. Piper, \emph{Projective Planes}, Springer, New York, 1973.
+\bibitem{OW15} P.~\'O Cath\'ain and I.~M. Wanless, \href{https://arxiv.org/abs/1502.02353}{Trades in complex Hadamard matrices}, in \emph{Algebraic Design Theory and Hadamard Matrices}, Springer, 2015, 213--221.
+\end{thebibliography}
+
+\end{document}

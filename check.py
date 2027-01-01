@@ -23,6 +23,7 @@ CHECKS = {
     "rigidity": ("papers/rigidity/check_rigidity.py",),
     "obstacles": ("papers/ruling-out/check_obstacles.py",),
     "latin": ("papers/latin-square-parity/check_parity.py",),
+    "planes": ("papers/projective-planes/check_planes.py",),
 }
 
 
@@ -36,8 +37,8 @@ def main():
     if sys.version_info < (3, 10):
         parser.error("Use Python 3.10 or later.")
     groups = list(CHECKS) if args.group == "all" else [args.group]
-    if {"subgraphs", "ranks"}.intersection(groups) and find_spec("numpy") is None:
-        parser.error("The subgraph and rank checks need NumPy. Run python3 -m pip install numpy.")
+    if {"subgraphs", "ranks", "planes"}.intersection(groups) and find_spec("numpy") is None:
+        parser.error("The subgraph, rank and plane checks need NumPy. Run python3 -m pip install numpy.")
     env = os.environ.copy()
     env.pop("PYTHONOPTIMIZE", None)
     env["PYTHONUTF8"] = "1"
