@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={The Hoffman-Singleton graph is not polygonal},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 14}
+\fancyhead[R]{\small\sffamily\color{ink}Five-cycles in the Hoffman--Singleton graph}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont The Hoffman--Singleton graph\\is not polygonal\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+A graph of girth $m$ is called polygonal if it has a set of $m$-cycles such that every path with two edges lies in exactly one of them. The Petersen graph is polygonal. We show that the Hoffman--Singleton graph is not, by counting modulo three. If every path with two edges lies in exactly $\lambda$ chosen $5$-cycles, then $3$ divides $\lambda$, and $\lambda=3$ occurs. If a Petersen subgraph is deleted from the Hoffman--Singleton graph, the remaining $6$-regular graph on $40$ vertices is polygonal. We have not been able to consult the main survey of polygonal graphs, so these results may already be known.
+\end{abstract}
+
+\section{Results}
+
+Throughout, a \emph{path} has two edges. It consists of a middle vertex and two of its neighbours. A graph of girth $m$ is \emph{polygonal} if there is a set of its $m$-cycles such that every path lies in exactly one of them. Perkel introduced these graphs \cite{Per79}. The dodecahedron, the Petersen graph and the Perkel graph on $57$ vertices are examples with $m=5$ \cite{Bro,Per79}.
+
+The Petersen graph and the Hoffman--Singleton graph are the Moore graphs of diameter two and degrees $3$ and $7$ \cite{HS60}. In such a graph two nonadjacent vertices have exactly one common neighbour, so a path is the same thing as a pair of nonadjacent vertices. The question is then whether the nonadjacent pairs can be divided into groups of five, each group coming from a $5$-cycle. For the Petersen graph they can, with six $5$-cycles.
+
+\begin{theorem}\label{thm:main}
+Let $\mathcal C$ be a collection of $5$-cycles of the Hoffman--Singleton graph, possibly with repeats, such that every path lies in exactly $\lambda$ members of $\mathcal C$. Then $3$ divides $\lambda$. In particular, the Hoffman--Singleton graph is not polygonal. The value $\lambda=3$ occurs.
+\end{theorem}
+
+\begin{corollary}\label{cor:petersen}
+The Hoffman--Singleton graph has no set of Petersen subgraphs such that every path lies in exactly one of them.
+\end{corollary}
+
+Such a set would have $35$ members, and at each vertex it would give a Fano plane on the seven neighbours.
+
+\begin{theorem}\label{thm:forty}
+Delete the vertices of a Petersen subgraph from the Hoffman--Singleton graph. The remaining graph has $40$ vertices and degree $6$, and it is polygonal.
+\end{theorem}
+
+Forty is the least number of vertices for a graph of degree $6$ and girth $5$ \cite{EJ}.
+
+\medskip\noindent\textbf{What we have not checked.} Theorem~\ref{thm:main} is short, and polygonal graphs have been studied since the 1970s. We found no mention of the Hoffman--Singleton graph or of the $40$-vertex graph among the examples in Perkel's paper \cite{Per79} or in Brouwer's list \cite{Bro}. We could not consult the survey by Seress \cite{Ser08}. Whether these results are new is therefore not settled, and we make no claim that they are. Corrections are welcome.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Robertson's construction of the Hoffman--Singleton graph divides the $50$ vertices into two halves of $25$. Each half induces five disjoint $5$-cycles. So every vertex has two neighbours in its own half and five in the other. Call a path \emph{crossing} if both of its edges join the two halves. Each vertex is the middle of $\binom52=10$ crossing paths, so there are $500$ in total.
+
+\begin{lemma}\label{lem:cross}
+Every $5$-cycle of the graph contains either no crossing path or exactly three.
+\end{lemma}
+\begin{proof}
+Let $C$ be a $5$-cycle. If $C$ lies in one half, it has no crossing path.
+
+Suppose that exactly one vertex $x$ of $C$ lies in its half. The other four vertices are consecutive on $C$ and lie in the other half, so they are consecutive on one of the $5$-cycles $D$ of that half. The two ends of this path of four vertices are both adjacent to $x$. They are also both adjacent to the fifth vertex of $D$. This gives a $4$-cycle, which is impossible.
+
+The remaining case is that $C$ has three vertices in one half and two in the other. If the two are adjacent, every vertex of $C$ has a neighbour on $C$ in its own half, so there is no crossing path. If they are not adjacent, the halves alternate along $C$ except for one edge, whose ends lie in the same half. The other three vertices are then the middles of crossing paths, and the two ends of that edge are not.
+\end{proof}
+
+Now count pairs consisting of a member of $\mathcal C$ and a crossing path in it. By the lemma the number is divisible by $3$. It is also $500\lambda$. Hence $3$ divides $\lambda$.
+
+For $\lambda=3$, the file \texttt{systems.json} lists $630$ different $5$-cycles, and the accompanying script verifies that every path lies in exactly three of them. \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:petersen}]
+In each Petersen subgraph of the set, choose six $5$-cycles of that subgraph which contain each of its paths once. Together they would contain each path of the Hoffman--Singleton graph exactly once, contradicting Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{The graph on 40 vertices}
+
+In a Petersen subgraph $P$ two nonadjacent vertices have their common neighbour inside $P$. So a vertex outside $P$ has at most one neighbour in $P$. Each vertex of $P$ has four neighbours outside, which gives $40$ edges to the $40$ outside vertices. Every outside vertex therefore has exactly one neighbour in $P$, and the remaining graph $H$ has degree $6$. The automorphism group of the Hoffman--Singleton graph is transitive on its Petersen subgraphs \cite{Haf03}, so $H$ does not depend on the choice of $P$.
+
+The graph $H$ has $40\cdot15=600$ paths, so a suitable set must consist of $120$ of its $5$-cycles. The file \texttt{systems.json} lists two such sets, and the script checks directly that every path lies in exactly one member. This proves Theorem~\ref{thm:forty}.
+
+\begin{proposition}[by computer]\label{prop:fourteen}
+The graph $H$ has exactly $14$ such sets. Its automorphism group has order $480$. Two of the sets have a symmetry group of order $240$, which is transitive on the vertices, on the edges and on the $120$ chosen $5$-cycles. The other $12$ have a symmetry group of order $40$, which is transitive on the vertices.
+\end{proposition}
+
+The script finds all $14$ sets by a complete search.
+
+\section{Degree 57}
+
+It is not known whether a Moore graph of diameter two and degree $57$ exists. The results here do not bear on that question. Nothing forces such a graph to be polygonal, so a proof that it is not would not exclude it.
+
+Nor does the count above carry over. In a graph of degree $57$ every path lies in exactly $56$ of the $5$-cycles. Divide the vertices into any two classes, let $T$ be the number of crossing paths, and suppose that an integer $m>1$ divides the number of crossing paths of every $5$-cycle. For any division into two classes that number is $0$, $1$ or $3$. So either it is always $0$, and then $T=0$, or $m=3$. In the second case the count over all $5$-cycles shows that $3$ divides $56\,T$, so $3$ divides $T$. In both cases $m$ divides $T$, and the count gives no restriction on $\lambda$. Counts that use more than two classes, or that give weights to the paths, are not covered by this remark.
+
+\begin{thebibliography}{9}
+\bibitem{Bro} A.~E. Brouwer, \href{https://aeb.win.tue.nl/graphs/polygonal.html}{Polygonal graphs}, web page, accessed 1 January 2027.
+\bibitem{EJ} G.~Exoo and R.~Jajcay, \href{https://doi.org/10.37236/37}{Dynamic cage survey}, \emph{Electron. J. Combin.}, Dynamic Survey DS16.
+\bibitem{Haf03} P.~R. Hafner, \href{https://www.math.auckland.ac.nz/~hafner/his.pdf}{On the graphs of Hoffman--Singleton and Higman--Sims}, \emph{Electron. J. Combin.} 11 (2004), R77.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Per79} M.~Perkel, \href{https://doi.org/10.4153/CJM-1979-108-0}{Bounding the valency of polygonal graphs with odd girth}, \emph{Canad. J. Math.} 31 (1979), 1307--1321.
+\bibitem{Ser08} \'A.~Seress, \href{https://doi.org/10.1007/978-3-540-77200-2_9}{Polygonal graphs}, in \emph{Horizons of Combinatorics}, Springer, 2008, 179--188. Not consulted.
+\end{thebibliography}
+
+\end{document}
