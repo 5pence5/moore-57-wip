@@ -67,7 +67,7 @@ In the Petersen graph and the Hoffman--Singleton graph, every six-cycle lies in 
 
 \section{Introduction}
 
-A Moore graph of diameter two and degree $k$ is a $k$-regular graph on $k^2+1$ vertices with girth five. Equivalently, it is $k$-regular, adjacent vertices have no common neighbour, and distinct nonadjacent vertices have exactly one. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. The first three degrees are realised uniquely, by the pentagon, the Petersen graph and the Hoffman--Singleton graph. Whether a graph of degree $57$ exists is open; see the survey \cite{Dal19}.
+A Moore graph of diameter two and degree $k$ is a $k$-regular graph on $k^2+1$ vertices with girth five. Equivalently, it is $k$-regular, adjacent vertices have no common neighbour, and distinct nonadjacent vertices have exactly one. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. The first three degrees are realised uniquely, by the pentagon, the Petersen graph and the Hoffman--Singleton graph. Whether a graph of degree $57$ exists is open; see the survey \cite{Dal19}. A proof of nonexistence was announced in \cite{Mak20}, but Faber and Keegan \cite{FK22} found that its argument seems not to be correct.
 
 The Hoffman--Singleton graph is full of Petersen graphs: each of its six-cycles lies in one. Junker \cite[Remark~1]{Jun05} describes a Moore graph by permutations attached to a chosen edge. He calls the graph \emph{involutional} when these are involutions, and observes that this happens for every choice exactly when the graph is ``built up from Petersen graphs''. We use the word in the second sense. All known Moore graphs of diameter two are involutional. Junker excludes degree $57$ under the additional relations $\sigma_{ij}\sigma_{jk}=\sigma_{jk}\sigma_{ik}$ \cite[Remark~2]{Jun05}. When the permutations are involutions for every choice of edge, no further relation is needed.
 
@@ -727,8 +727,10 @@ The ancillary script \texttt{check\_signs.py} uses only the Python standard libr
 
 \begin{thebibliography}{9}
 \bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{FK22} V.~Faber and J.~Keegan, \href{https://arxiv.org/abs/2210.09577}{Existence of a Moore graph of degree 57 is still open}, arXiv:2210.09577 (2022).
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
 \bibitem{Jun05} M.~Junker, The Hoffman--Singleton graph and outer automorphisms, note, April 2005, \url{https://home.mathematik.uni-freiburg.de/junker/preprints/mj-hs.pdf}.
+\bibitem{Mak20} A.~A. Makhnev, \href{https://arxiv.org/abs/2010.13443}{Moore graph with parameters $(3250,57,0,1)$ does not exist}, arXiv:2010.13443 (2020).
 \bibitem{Mar} W.~J. Martin, Some open problems in algebraic combinatorics, \url{https://users.wpi.edu/~martin/RESEARCH/open.html}.
 \end{thebibliography}
 
