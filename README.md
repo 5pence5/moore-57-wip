@@ -4,7 +4,7 @@ Can a simple undirected graph have **3,250 vertices**, exactly **57 neighbours**
 
 **The question remains open.** This collection contains working papers, partial constructions and tests of proposed arguments. No paper here claims a solution.
 
-**Project lead · Jack Eames**
+**Jack Eames**
 
 AI generated all the research, proofs, code and writing in this collection. The drafts have not been externally peer reviewed. This edition is dated 1 January 2027.
 
