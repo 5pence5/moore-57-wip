@@ -30,6 +30,7 @@ CHECKS = {
     "planar": ("papers/planar-planes/check_planar.py",),
     "three": ("papers/three-branches/check_three.py",),
     "distance": ("papers/close-graphs/check_distance.py",),
+    "pentagons": ("papers/pentagon-systems/check_pentagons.py",),
 }
 
 
