@@ -26,6 +26,14 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 6. Nearby Moore graphs | Could two nonisomorphic degree-57 graphs share almost all of their edges? | [PDF](papers/rigidity/rigidity.pdf) · [Source and checks](papers/rigidity/) |
 | 7. Why it is hard to rule out | Which kinds of argument cannot settle degree 57 on their own? | [PDF](papers/ruling-out/ruling-out.pdf) · [Source and checks](papers/ruling-out/) |
 
+## Related combinatorics
+
+Work in this section is not about the degree-57 graph.
+
+| Paper | Main question | Files |
+|---|---|---|
+| 8. Parities of orthogonal Latin squares | Does every combination of signs that the known rules allow occur? | [PDF](papers/latin-square-parity/latin-square-parity.pdf) · [Source and checks](papers/latin-square-parity/) |
+
 ## A question to work on
 
 Fix a root and follow all the matchings touching seven of its branches. **Can these matchings cover every required pair exactly once with at most 266 pentagons among the selected leaves?**
@@ -42,7 +50,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all eleven scripts, the NumPy dependency for two of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all twelve scripts, the NumPy dependency for two of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

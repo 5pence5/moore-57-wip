@@ -22,6 +22,7 @@ CHECKS = {
     "swap": ("papers/planar-swap/check_swap.py",),
     "rigidity": ("papers/rigidity/check_rigidity.py",),
     "obstacles": ("papers/ruling-out/check_obstacles.py",),
+    "latin": ("papers/latin-square-parity/check_parity.py",),
 }
 
 

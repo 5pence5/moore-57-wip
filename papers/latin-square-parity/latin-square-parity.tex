@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Every plausible parity of orthogonal Latin squares occurs},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 08}
+\fancyhead[R]{\small\sffamily\color{ink}Parities of orthogonal Latin squares}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\OA}{\operatorname{OA}}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Every plausible parity of\\orthogonal Latin squares occurs\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+A set of mutually orthogonal Latin squares has a parity, a list of signs that satisfies some simple rules. Franceti\'c, Herke and Wanless conjectured that, for a fixed number of squares and all large orders, every list allowed by these rules occurs. They proved this for at most three squares. We prove it for any number. The signs of a linear family of squares over a finite field are given by quadratic residues, and the conjecture follows because Paley graphs contain every small graph. A second, elementary argument needs much smaller orders. For infinitely many $N$ it gives every allowed parity for all sets of up to $(1-o(1))\sqrt N$ squares of order $N$.
+\end{abstract}
+
+\section{Introduction}
+
+An \emph{orthogonal array} $\OA(k,n)$ is an array with $n^2$ rows and $k$ columns on $n$ symbols in which any two columns contain each ordered pair of symbols exactly once. For $k\ge3$ it is the same thing as $k-2$ mutually orthogonal Latin squares of order $n$: two columns index the cells, and each other column lists the entries of one square.
+
+Index the rows by the $n^2$ ordered pairs of symbols. For distinct columns $i,j$, let $\sigma_{ij}$ be the permutation that sends a row to the pair of its entries in columns $i$ and $j$, and let $s_{ij}\in\F_2$ be its parity, with $s_{ij}=1$ if $\sigma_{ij}$ is odd. Glynn and Byatt \cite{GB12} introduced these parities for even $n$, and Franceti\'c, Herke and Wanless \cite{FHW18} studied them for all $n$. Exchanging columns $i$ and $j$ gives $s_{ji}=s_{ij}+\binom n2$. Reindexing the rows adds one constant to every $s_{ij}$. So the information is in the \emph{parity vector}
+\[
+s=(s_{ij})_{i<j}\in\F_2^{\binom k2},
+\]
+taken up to adding the all-ones vector.
+
+Franceti\'c, Herke and Wanless also defined a $\tau$-parity, which collects the usual row, column and symbol parities of the Latin squares. They listed the identities it must satisfy and called a list of signs \emph{plausible} if it satisfies them, and \emph{actual} if it comes from an array. They proved that plausible $\tau$-parities correspond exactly to parity vectors up to the all-ones vector \cite[Theorem~4.2]{FHW18}. So every plausible $\tau$-parity is actual for $(k,n)$ if and only if every vector of $\F_2^{\binom k2}$ is, up to the all-ones vector, the parity vector of some $\OA(k,n)$. They conjectured the following, and proved it for $k\le5$.
+
+\begin{theorem}[{\cite[Conjecture~4.9]{FHW18}}]\label{thm:conj}
+For any fixed $k\ge3$ and all sufficiently large $N$, every plausible $\tau$-parity is actual for $(k,N)$.
+\end{theorem}
+
+Their work reduces this to a single order. If all plausible $\tau$-parities are actual for one pair $(k,n)$, then they are actual for $(k,N)$ for all large $N$ \cite[Corollary~4.8]{FHW18}. Section~\ref{sec:paley} finds such an $n$. Section~\ref{sec:small} gives a second proof with explicit and much smaller orders.
+
+\begin{theorem}\label{thm:small}
+Let $k\ge2$, let $q\ge k+2$ be an odd prime power and let $m\ge k-1$ be a prime power. Then every vector of $\F_2^{\binom k2}$ is the parity vector of some $\OA(k,qm)$.
+\end{theorem}
+
+Taking $q$ and $m$ to be primes close to $k$ gives orders $N=(1+o(1))k^2$. So for infinitely many $N$ there is no further restriction on the parity for any $k\le(1-o(1))\sqrt N$. When $k=N+1$, the case of a projective plane, there are further restrictions \cite[Theorem~5.1]{FHW18}.
+
+\begin{question}
+For which functions $k(N)$ is every plausible parity actual for $(k(N),N)$ for infinitely many $N$? In particular, can $k(N)/\sqrt N$ be unbounded?
+\end{question}
+
+We searched the papers that cite \cite{FHW18}, and recent preprints, and found no earlier proof of the conjecture.
+
+\section{Linear arrays and quadratic residues}\label{sec:paley}
+
+Let $q$ be an odd prime power and let $\chi$ be the quadratic character of $\F_q$, so that $\chi(c)$ is $1$ for nonzero squares, $-1$ for nonsquares and $0$ for $c=0$.
+
+\begin{lemma}\label{lem:sign}
+An invertible linear map $g$ of $\F_q^2$ is an even permutation of the $q^2$ vectors if and only if $\chi(\det g)=1$.
+\end{lemma}
+
+\begin{proof}
+The map $g$ is a product of transvections and the map $(x,y)\mapsto(cx,y)$ with $c=\det g$. A transvection has odd order, so it is even. Let $c$ generate $\F_q^{*}$. Then $(x,y)\mapsto(cx,y)$ fixes the vectors with $x=0$ and permutes the others in $q$ cycles of length $q-1$. Here $q$ is odd and $q-1$ is even, so this map is odd. Its powers give the other values of $c$.
+\end{proof}
+
+Lemma~\ref{lem:sign} is a known extension of Zolotarev's lemma. Let $a_1,\dots,a_k$ be distinct elements of $\F_q$. The \emph{linear array} $L(a)$ has rows indexed by $(x,y)\in\F_q^2$ and entry $x+a_iy$ in column $i$. For $i\ne j$ the map $\sigma_{ij}\colon(x,y)\mapsto(x+a_iy,\,x+a_jy)$ is linear with determinant $a_j-a_i\neq0$. So $L(a)$ is an $\OA(k,q)$, and by Lemma~\ref{lem:sign}
+\begin{equation}\label{eq:sign}
+s_{ij}=\begin{cases}0&\text{if $a_j-a_i$ is a square,}\\1&\text{if $a_j-a_i$ is a nonsquare.}\end{cases}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj}]
+Let $q\equiv1\pmod4$. The \emph{Paley graph} on $\F_q$ joins two elements when their difference is a nonzero square. By \eqref{eq:sign}, $s_{ij}=0$ exactly when $a_i$ and $a_j$ are adjacent. If $q$ is large enough in terms of $k$, the Paley graph contains every graph on $k$ vertices as an induced subgraph \cite{BT81}. So for each vector $s$ we can choose $a_1,\dots,a_k$ with parity vector $s$. Every plausible $\tau$-parity is therefore actual for $(k,q)$, and the result follows from \cite[Corollary~4.8]{FHW18}.
+\end{proof}
+
+For $k=5$ the whole set already appears at $q=19$. There $\chi(-1)=-1$, and \eqref{eq:sign} describes a tournament in place of a graph.
+
+\section{Much smaller orders}\label{sec:small}
+
+For an injective map $a\colon\{1,\dots,k\}\to\F_q$, let $s(a)$ be the vector with entries \eqref{eq:sign} for $i<j$.
+
+\begin{lemma}\label{lem:span}
+Let $q\ge5$ be an odd prime power and let $2\le k\le q-2$. The differences $s(a)-s(a')$, over all injective $a$ and $a'$, span $\F_2^{\binom k2}$.
+\end{lemma}
+
+\begin{proof}
+If not, some nonzero linear functional vanishes on all the differences. Its support is the edge set of a graph $H$ on $\{1,\dots,k\}$ with at least one edge, and the product of $\chi(a_j-a_i)$ over the edges $ij$ of $H$ with $i<j$ is the same for every injective $a$.
+
+Let $i$ be a vertex of $H$ with a nonempty set $S$ of neighbours, and let $s=|S|\le k-1$. Change only the value $a_i$, from $x$ to an element $c$ that is not a value of $a$. The factors $\chi(-1)$ that come from the order of $i$ and its neighbours are the same before and after, so
+\[
+\prod_{b\in B}\chi(x-b)=\prod_{b\in B}\chi(c-b),\qquad B=\{a_j:j\in S\}.
+\]
+Since $k+1\le q$, this holds for every set $B$ of $s$ elements of $\F_q$ and all distinct $x,c\notin B$.
+
+Let $b,b',x,c$ be distinct elements of $\F_q$. Since $s-1\le q-4$, there is a set $C$ of $s-1$ elements that contains none of them. Use the last equation for $B=C\cup\{b\}$ and for $B=C\cup\{b'\}$, and multiply. The factors from $C$ cancel, which leaves
+\[
+\chi\bigl((x-b)(x-b')\bigr)=\chi\bigl((c-b)(c-b')\bigr).
+\]
+So $\chi((x-b)(x-b'))$ has one value for all $x\ne b,b'$, and its sum over $\F_q$ is $\pm(q-2)$. On the other hand, for $x\neq b'$ we have $\chi((x-b)(x-b'))=\chi\bigl(1-\tfrac{b-b'}{x-b'}\bigr)$, and $1-\frac{b-b'}{x-b'}$ runs once through $\F_q\setminus\{1\}$. So the sum is $-\chi(1)=-1$. Hence $q-2=1$, which contradicts $q\geq5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Since $m$ is a prime power and $k\le m+1$, there is an $\OA(k,m)$. Let $T$ be one. For each of its rows $t=(t_1,\dots,t_k)$ choose an injective map $a^{(t)}\colon\{1,\dots,k\}\to\F_q$. Form an array whose rows are indexed by the triples $(x,y,t)$, with entry $(x+a^{(t)}_iy,\;t_i)$ in column $i$. Its symbols are the $qm$ pairs in which the first member is in $\F_q$ and the second is a symbol of $T$.
+
+This is an $\OA(k,qm)$ for every choice of the maps $a^{(t)}$. Indeed, entries in columns $i$ and $j$ determine $t_i$ and $t_j$, hence $t$, and then they determine $(x,y)$ because $L(a^{(t)})$ is an orthogonal array.
+
+Keep the indexing of the rows fixed, and change $a^{(t)}$ from $a$ to $a'$ for one row $t$. This composes $\sigma_{ij}$ with a permutation of the pairs of symbols whose second members are $t_i$ and $t_j$, of parity $s_{ij}(a)+s_{ij}(a')$. So the parity vector changes by $s(a')-s(a)$, whatever the other maps are.
+
+Start with the same map $a$ for every $t$, and let $s^0$ be the parity vector. By Lemma~\ref{lem:span} the vectors $s(a')-s(a)$ with $a$ fixed also span $\F_2^{\binom k2}$, since $s(a')-s(a'')$ is the sum of two of them. Choose $\binom k2$ of them that form a basis. The array $T$ has $m^2\ge(k-1)^2\ge\binom k2$ rows, so each basis vector can be given its own row $t$. Changing the maps at a suitable set of these rows adds any chosen vector to $s^0$.
+\end{proof}
+
+Theorem~\ref{thm:small} together with \cite[Corollary~4.8]{FHW18} proves Theorem~\ref{thm:conj} again, without the result on Paley graphs.
+
+\section{Computer check}
+
+The proofs do not use a computer. The program \texttt{check\_parity.py}, supplied with this note, builds arrays and finds the parities by counting cycles.
+\begin{itemize}
+\item Formula \eqref{eq:sign} holds for all ordered pairs of distinct elements when $q=5,7,9,11,13$.
+\item For the same $q$ and every $k$ with $2\le k\le q-2$, the differences in Lemma~\ref{lem:span} have full rank.
+\item The construction in the proof of Theorem~\ref{thm:small} gives every parity vector for $(q,k,m)=(5,2,2)$, $(5,3,2)$, $(5,3,3)$, $(7,4,3)$ and $(9,4,3)$. It gives all $20$ randomly chosen vectors for each of $(7,5,5)$ and $(9,6,5)$.
+\item For $q=19$ the linear arrays alone give all $512$ parities with $k=5$.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{BT81} B.~Bollob\'as and A.~Thomason, Graphs which contain all small graphs, \emph{European J. Combin.} 2 (1981), 13--15.
+\bibitem{FHW18} N.~Franceti\'c, S.~Herke and I.~M. Wanless, \href{https://doi.org/10.1016/j.jcta.2017.10.006}{Parity of sets of mutually orthogonal Latin squares}, \emph{J. Combin. Theory Ser. A} 155 (2018), 67--99. Theorem numbers refer to \href{https://arxiv.org/abs/1703.04764}{arXiv:1703.04764}.
+\bibitem{GB12} D.~G. Glynn and D.~Byatt, \href{https://doi.org/10.1137/100809155}{Graphs for orthogonal arrays and projective planes of even order}, \emph{SIAM J. Discrete Math.} 26 (2012), 1076--1087.
+\end{thebibliography}
+
+\end{document}
