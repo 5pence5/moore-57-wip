@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[scaled=.91]{helvet}
+\usepackage{amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,graphicx}
+\usepackage[top=23mm,bottom=24mm,left=23mm,right=23mm,headheight=14pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{152D43}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{slate}{HTML}{465B70}
+\definecolor{tint}{HTML}{E9F4F2}
+\definecolor{rust}{HTML}{974827}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What Latin square parity can prove},pdfauthor={OpenAI, AI-generated working draft}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus .5pt minus .5pt}
+\setlength\emergencystretch{2em}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{4pt}
+\renewcommand\arraystretch{1.18}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OA}{\operatorname{OA}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\topline}[1]{{\sffamily\bfseries\small\color{teal}#1\par}\vspace{3pt}}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{24}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\parthead}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{ink}\fontsize{13}{15}\selectfont #1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\large\color{ink}#1\par}}
+\newcommand{\boxnote}[1]{\par\smallskip{\setlength\fboxsep{9pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-18pt}\color{ink}#1\end{minipage}}}\par\smallskip}
+\newcommand{\refs}[1]{{\sffamily\footnotesize\color{teal}[#1]}}
+\newcommand{\pg}[3]{\newpage\pdfbookmark[1]{#3}{part#1}\topline{#1\quad /\quad #2}\heading{#3}}
+\newcommand{\src}[3]{\par\hangindent=23pt \makebox[23pt][l]{\lab{#1}}\href{#2}{#3}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}LATIN SQUARES\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\small\color{slate}Companion to Paper 8\quad|\quad 1 January 2027}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}AI-generated research draft\quad /\quad Companion to Working Paper 8\quad /\quad No independent peer review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\raggedbottom
+\begin{document}\color{ink}
+\pdfbookmark[1]{The major questions}{map}
+\topline{01\quad /\quad THE MAJOR QUESTIONS}
+\heading{What Latin square parity can prove}
+\lead{Which open problems would yield if we could choose every sign independently, subject to the known identities?}
+A Latin square of order $n$ contains each of $n$ symbols once per row and column. Two squares are orthogonal if their superposition lists every ordered pair once. A transversal uses every row, column and symbol once. Here are the problems I would use to judge the method in \emph{Every plausible parity of orthogonal Latin squares occurs}. \refs{1}
+\par\smallskip
+{\small\setlength\tabcolsep{0pt}
+\begin{tabular}{@{}p{.435\linewidth}@{\hspace{.035\linewidth}}p{.53\linewidth}@{}}
+\toprule
+\lab{Question and current position} & \lab{What the method can deliver}\\
+\midrule
+\textbf{Daykin--H\"aggkvist.} Can every partial square with at most $n/4$ uses of each row, column and symbol be completed? A 2026 preprint reaches $0.231n$. \refs{3--5} &
+\textbf{Best prospect.} I give a proof that fixing every individual sign changes the worst-case completion threshold by at most a constant. The gap to $1/4$ remains. Pages 2--5.\\[6pt]
+\textbf{Three orthogonal squares of order 10.} Two exist. Can three be mutually orthogonal? For every $n>10$, four are now reported. \refs{2,6,7} &
+\textbf{No exclusion.} All 512 aggregate profiles pass every test that drops one column. A nontrivial proper subarray of the required width cannot fit. Page 7.\\[6pt]
+\textbf{Ryser and related matching problems.} Must every odd square have a transversal? Can every even square be partitioned into 2-plexes? \refs{8,9} &
+\textbf{Existence only.} One can build examples with prescribed signs and disjoint transversals. Even all individual signs fail to determine whether a mate exists. Page 6.\\[6pt]
+\textbf{Alon--Tarsi and random parity.} Is the signed total nonzero at every even order? How close to uniform are probabilities for individual sign patterns? \refs{10,11} &
+\textbf{A limited reduction.} Independent parity switches cancel inside the constructed families. A separate count at order six shows exactly what survives a natural cancellation. Page 6.\\[6pt]
+\textbf{Projective planes.} Must every order be a prime power? The first unsettled order is 12. How much of a plane's parity can be reconstructed? \refs{2,12} &
+\textbf{Partial reach.} The determinant formula counts the patterns from a field plane and recovers a missing part under an extra identity. It gives no obstruction at order 12. Page 9.\\
+\bottomrule
+\end{tabular}}
+\parthead{Where the paper can go further}
+I found no gap in the determinant, spanning or Wilson arguments in Sections 2--5. The supplied Python checks passed. The paper reports Lean checks for its main theorems. I have not rerun Lean. The extensions here are informal proofs.
+
+\textbf{The strongest direct upgrade is on pages 13--15.} At every sufficiently large order $N$, the proposed argument raises the guaranteed number of columns from $(N/9)^{1/29.6}$ to $N^{1/14.8}$. It matches Beth's exponent for ordinary existence. Pages 7--8 test the separate question of exceeding $\sqrt N$ on an infinite sequence.
+\boxnote{\lab{Recommendation.} Review the sieve and the composite-block construction first. Then develop the signed completion result. Its connection to unique completion is on page 16. Pages 10--12 give a proposed extension to Latin hypercubes.}
+{\small AI generated this research, code and text. The tests check finite instances. The general proofs and priority need independent review. Sources appear on page 17.}
+
+\pg{02}{MAIN RESULT}{The cost of prescribing every line sign}
+\lead{For one square the draft controls two independent aggregate bits. The proposed strengthening controls $3n-1$ independent bits, even after a partial square has been specified.}
+\parthead{Which prescriptions make sense?}
+Write signs as bits in $\F_2$, with 1 for odd. For a Latin square let $r_x,c_y,u_z$ be the signs of the permutations in row $x$, column $y$ and on the positions of symbol $z$ (row to column). The necessary condition is
+\[
+ \sum_x r_x+\sum_y c_y+\sum_z u_z=\binom n2\pmod 2.\tag{1}
+\]
+The 2026 theorem of Greenhill, Kopfov\'a, Kwan and Petrova already gives probability $2^{-3n+o(n)}$ for every such labelled pattern in an unrestricted random square. The issue here is \emph{keeping specified cells} and imposing signs across several orthogonal squares at once. \refs{11}
+
+An $\OA(k,n)$ has $n^2$ words of length $k$ on $n$ labels. Every pair of coordinates lists all ordered pairs once. Taking the first two as row and column yields $k-2$ mutually orthogonal Latin squares (MOLS). For $i\ne j$, let $s_{ij}$ be the sign bit of the permutation from the ordered words to their $(i,j)$-pairs, listed lexicographically. Then $s_{ji}=s_{ij}+\binom n2$. Reordering the words can flip all bits together.
+
+Fix $i$ and a reference $b_i\ne i$. On the $n$ words with $i=x$, define $p_{i,j}(x)$ as the sign bit of the map $b_i\to j$ for $j\notin\{i,b_i\}$. All other line signs follow by adding two bits. A prescription is \emph{compatible} if some $s$ as above satisfies
+\[
+ \sum_x p_{i,j}(x)=s_{i b_i}+s_{ij}.\tag{2}
+\]
+Indeed, composing the two pair maps gives a permutation acting separately on each $i$-fibre. Equation (1) is the case $k=3$. The edge bits have only the common flip as kernel, since the differences at every vertex determine all incident bits relative to one another. Thus the dimension is
+\[
+ D_k(n)=k(k-2)(n-1)+\binom{k}{2}-1.\tag{3}
+\]
+\parthead{Two finite thresholds}
+Let $d_k(n)$ be the largest $d$ for which every partial array of load at most $d$ extends. A partial array specifies complete words with no repeated pair, and load counts the maximum number using any one coordinate value. Let $d_k^{\rm sign}(n)$ require, in addition, every compatible prescription. The same comparison holds if both thresholds allow cells with just some symbols filled, with load defined on page 4.
+\boxnote{\lab{Proposition A.} For fixed $k\ge3$ and all sufficiently large $n$, a constant $C_k$ independent of $n$ satisfies
+\[
+ d_k(n)-C_k\ \le\ d_k^{\rm sign}(n)\ \le\ d_k(n)\ \le\ \lfloor n/(k+1)\rfloor .
+\]
+For one square the proof permits $C_3=264$. Consequently the two normalised thresholds have identical lower and upper limits.}
+
+\pg{03}{PROOF OF PROPOSITION A}{Two local changes suffice}
+A word is a clique with one vertex from each of $k$ parts, each part a set of $n$ labels. Each pair of vertices in different parts occurs exactly once. On sets $U_i$ of $h$ labels per part, an $\OA(k,h)$ uses every pair across these sets. Replacing it by another array on the same sets keeps all other words valid.
+\boxnote{\lab{Locality.} On a line $i=x$ inside a block, the old and new maps $b_i\to j$ agree off $U_{b_i}$ and both take $U_{b_i}$ onto $U_j$. Their sign difference is the local difference. Two blocks sharing no cross-part pair may share labels. Their changes still add, since their domains on any shared line are disjoint.}
+\parthead{1. Change an aggregate sign}
+Put $E=\binom{k}{2}$. Choose an odd prime $q\ge 2k-1$. The linear words $(x+a_i y)_i$ for distinct slopes have $s_{ij}$ given by the square class of $a_j-a_i$, by the draft's determinant calculation. \refs{1} Hold all slopes except $a_i$ fixed and change it from 0 to 1. Choose $a_j$ with $\chi(a_j(a_j-1))=-1$, and every other fixed slope with that character $+1$. There are $(q-1)/2$ negative and $(q-3)/2$ positive choices, from $\sum_z\chi(z(z-1))=-1$. This flips exactly the chosen edge $ij$.
+
+Reserve a separate block for each of $E-1$ edges. These changes span the aggregate profiles modulo the common flip. For $k=3$ there is a smaller option. Transpose two labels of one coordinate inside an order-three block. Its two incident edge signs flip, equivalent to the opposite edge modulo the common flip.
+\parthead{2. Change two individual signs with no aggregate effect}
+For a specified $i,j$ and two labels of $i$, we want to flip exactly those two values of $p_{i,j}$. Start with the product of two identical linear arrays over an odd prime $p\ge k$. A label is a coarse and a fine symbol. Each line map is affine on both factors. Its sign is constant as the fixed label varies, since translations have odd order.
+
+Inside the fine array of one coarse word transpose two fine labels of coordinate $j$. Now the vector of signs at $i$ takes two values differing only at $j$, according as the coarse $i$-label matches that word or does not. Pick one label of the first kind and two of the second. A 3-cycle of these labels moves the exceptional sign to one other position. It is even, so every sign with another fixed coordinate stays put. Relabel the block in advance to place the two changed positions wherever required.
+
+For $k=3$, the addition table of $\mathbb Z_4$ has two lines of either sign in every direction. The same 3-cycle works directly at order four.
+\parthead{3. Choose a basis before completing}
+For each of the $k(k-2)$ types, take successive pairs along a path through the $n$ labels. Their $n-1$ differences form a basis for even-weight vectors. After correcting (2), these changes correct every remaining error. The total number of binary choices is exactly (3).
+
+\pg{04}{PROOF OF PROPOSITION A}{Reserving space in a partial array}
+\parthead{Why the ordinary threshold has room}
+Put $E=\binom k2$ and partition each part into the same $k-1$ colours of nearly equal sizes $m_a$. For $d=\lfloor n/(k+1)\rfloor+1$, prescribe $d$ disjoint parallel classes within each colour. An $\OA(k+1,m_a)$ exists for all large $m_a$ by the complete-host case of \refs{3}. Fix its last coordinate in $d$ ways and delete it. Each class uses every vertex in its colour once, so the load is $d$.
+
+Every further word must repeat a colour. The remaining $n^2-nd$ words would therefore require at least that many unused same-colour pairs. Only $E(\sum_a m_a^2-nd)$ remain. Demand minus supply is
+\[
+ (E-1)n\left(d-\frac{n}{k+1}\right)-O_k(1)>0,
+\]
+since $\sum_a m_a^2=n^2/(k-1)+O_k(1)$. This adapts the space obstruction in \refs{3}, Proposition 3.1, with its deleted part already decomposed. It proves the upper bound in Proposition A.
+\parthead{Packing the blocks from page 3}
+Let $h$ be the largest local order used. Place the $D_k(n)=O_k(n)$ blocks one at a time. A block needs either no prescribed vertices or two prescribed vertices in the same part, called its anchors. Each vertex is an anchor at most $2(k-2)$ times. For the other slots, stop using vertices after $L$ unanchored appearances. Since at most $hD_k(n)$ appearances occur in each part, choosing a large constant $L$ excludes at most $\delta n$ vertices per part, for any fixed small $\delta>0$.
+
+Keep the graph of still unused cross-part pairs. Each vertex currently lacks at most $n/(k+1)+O_k(1)$ neighbours per other part, because reserved blocks cost at most $h(L+2(k-2))$ per vertex. With anchors fixed, choose one eligible vertex from each other part, then one extra vertex in the anchor part. At any step at most $k$ previous vertices constrain the choice. For $\delta<1/(k+1)$ this gives $\Omega_k(n^k)$ ordered cliques adjacent to the anchors wherever required.
+
+These cliques contain a complete $k$-partite grid of the fixed required sizes. Indeed, a positive-density set of tuples contains a fixed box. Count sets of $h$ extensions of each prefix using convexity, fix one such set with positively many prefixes, and induct on the number of coordinates. Add the anchors and trim the box. This proves the greedy step even when the two anchors are arbitrary.
+\parthead{Complete once, then switch}
+Set $C_k=h(L+2(k-2))$. For initial load at most $d_k(n)-C_k$, insert the default local arrays. Apply the definition of $d_k(n)$ and then switch. For $k=3$, $h=4$, $L=64$ excludes at most $12n/64$ per part, giving $C_3=264$. Known positive-density completion results ensure the lower bound is non-vacuous. \refs{3--5}
+
+{\small For partly filled MOLS, count a cell once per incident row and column, and once for each specified symbol in its own part. Require no repeated specified pair. Forbid every such pair in the packing. The same proof uses the ordinary threshold for this convention throughout.}
+
+\pg{05}{EVIDENCE AND CONSEQUENCES}{What can be built now}
+\lead{The reserved choices form a family with exactly one completion per compatible sign profile after the outside is fixed. This gives a testable prediction at finite orders.}
+\parthead{Consequences of the general proof}
+For a single square, the $0.231n$ completion guarantee alone gives the same result with all signs prescribed at load at most $\lfloor0.231n\rfloor-264$. The stronger strict fractional bound $\widehat\delta^*_{K_3}<0.769$ reported in \refs{4,5}, combined with \refs{3}, Corollary 1.6, absorbs the constant for sufficiently large $n$. The exact $0.231n$ conclusion uses that strict inequality. The proof of Proposition A is independent of this numerical input.
+
+For $k\ge4$, every fixed $c<1/(30k^2)$ works at load $cn$ for complete preassigned words and all large $n$. Their deletion leaves a balanced $k$-partite graph where each vertex has equal degrees into the other parts. Apply \refs{5}, Corollary 1.2, at an intermediate $c'$ between $c$ and $1/(30k^2)$, then Proposition A. For partially specified cells one can instead use the positive constant in \refs{3}, Theorem 1.4.
+
+\boxnote{\lab{An application to orthogonal mates.} Fix any number of squares. In every sufficiently large order, prescribe the signs of all individual rows, columns and symbols of each square separately, subject to (1) in each. They can be made mutually orthogonal. The triples $\{1,2,j\}$ share just edge 12. Normalise that edge in each, choose the other edges freely and extend the remaining lines using (2). Sparse fixed entries are allowed as above.}
+\parthead{An explicit finite check independent of the large-order argument}
+Use an outer array $w_i=x+iy$ over a prime field of order $m$, with $i=0,\ldots,k-1$. In each word put a block of order $h$ and use labels $hw_i+z_i$. The resulting order is $n=mh$. A fixed $y$ gives one slot per coarse value in every coordinate.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & $m$ & $h$ & $n$ & Fixed per line & Rank found & Required by (3)\\
+\midrule
+3 &23 &6 &138 &12 &413 &413\\
+4 &79 &9 &711 &27 &5,685 &5,685\\
+\bottomrule
+\end{tabular}
+\end{center}
+Assign one $y$ to each adjacent fine-label pair for each line type, then two more per aggregate edge. For each edge the two classes induce two matchings between coarse labels. They form a single cycle because their difference is a nonzero translation modulo $m$. The spare classes are fixed. The order-six blocks use the product of orders two and three. The order-nine blocks use the product of two threes and a separate linear construction over $\F_9$.
+
+\texttt{verify.py} computes the binary ranks from local permutations. It also solves for three targets per order, constructs the full arrays and checks every pair, every requested line sign and every fixed entry. Full rank and additivity cover all targets for these specific partial arrays. The finite examples give no uniform guarantee for arbitrary starts at these orders.
+
+\pg{06}{LIMITS}{What the signs forget}
+\parthead{Transversals and mates}
+The following rows give a directly checkable example. $A$ is addition modulo eight. $B$ has the same labelled row, column and symbol signs, respectively $01010101$, $01010101$, $10101010$. Yet $M$ is an orthogonal mate for $B$.
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{30pt}}c@{\hspace{30pt}}c@{}}
+\lab{$A$\quad No transversal} & \lab{$B$\quad 256 transversals} & \lab{$M$\quad Mate for $B$}\\
+\midrule
+$\begin{array}{c}01234567\\12345670\\23456701\\34567012\\45670123\\56701234\\67012345\\70123456\end{array}$ &
+$\begin{array}{c}45671032\\12304567\\67453210\\30126745\\54760123\\01235674\\76542301\\23017456\end{array}$ &
+$\begin{array}{c}01234567\\10325476\\32107654\\23016745\\67450231\\76543102\\54762013\\45671320\end{array}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A transversal of $A$ would give $28\equiv 56\pmod8$. For every odd $r$, take direct products with addition modulo $r$. The same contradiction survives projection to $\mathbb Z_8$, since $28r\not\equiv56r\pmod8$. Products preserve equality of all corresponding signs by the permutation product formula. $B$ keeps a mate using $x+2y$ on the odd factor. Thus this failure occurs at all orders $8r$ with $r$ odd.
+
+At order seven the checker finds identical labelled signs with 37 transversals and no mate versus 23 and a mate, by exhaustive search on the two examples. Both have transversals, so this leaves Ryser open. A mate partitions the square into transversals and pairing them yields 2-plexes, which meet every line twice. An arbitrary square need not have a mate. Montgomery's large-order $n-1$ result and recent counting refinements concern partial transversals. \refs{8,9}
+\parthead{Alon--Tarsi and the random model}
+The sign $(-1)^{\sum r_x+\sum c_y}$ is balanced on any family giving every compatible profile equally often. The families on page 5 therefore contribute zero at even order. To prove non-vanishing one must control the rest of the signed sum. For a random square the natural relative-error question is uniform approximation to $2^{-(3n-1)}$ per compatible pattern. There are $2^{3n-1}$ choices. This normalisation matters at relative precision. \refs{10,11}
+
+A sharper test pairs rows. If a paired relative permutation has an odd cycle, interchange the two rows on that cycle. The relative cycle reverses, the two row-sign changes cancel and an odd number of column signs flip. Choosing the first eligible pair and cycle by its column set makes this an involution. At order six, all 9,408 reduced squares times 15 row matchings give 141,120 cases. Of these, 61,920 positive and 27,360 negative cases survive. The reduced difference is $(61{,}920-27{,}360)/15=2{,}304$. Averaging over matchings permits reduction since row permutations permute the matchings and even-order sign is invariant. Both signs remain.
+\par{\small\lab{Takeaway.} A parity-switch proof of Alon--Tarsi would need a separate reason why these survivors do not cancel in general.}
+
+\pg{07}{GROWING NUMBERS OF SQUARES}{Where the square-root scale comes from}
+\lead{The draft asks whether $k/\sqrt n$ can be unbounded when all plausible parities occur. One can reach equality exactly on an infinite sequence. Any nontrivial proper subarray spanning all columns prevents an unbounded ratio.}
+\parthead{A size obstruction independent of linearity}
+If an $\OA(k,n)$ contains a proper $\OA(k,h)$ with $h>1$, fix a label outside the smaller alphabet in one coordinate. Among the $n$ words through it, each other coordinate uses a small label $h$ times. These sets of words are disjoint, since every small--small pair has already been used. Also $k\le h+1$ by counting other words agreeing with a fixed small word, since $k(h-1)\le h^2-1$. Hence
+\[
+                  n\ge (k-1)h\ge(k-1)^2 .
+\]
+This covers any method replacing a proper full-width subarray. For the single field-plane construction, selecting $k$ directions and relabelling symbols gives at most $(n+1)^k 2^{k-1}$ sign profiles. Comparison with $2^{\binom k2-1}$ forces $k\le 2\log_2(n+1)+3$. Neither bound applies to every conceivable construction.
+\parthead{An exact boundary case for the product}
+\lab{Proposition B.} For every odd prime power $q\equiv3\pmod4$, all aggregate parities occur for $k=q$, $n=q^2$. The draft's second proof uses $q\ge k+2$. This variant uses every slope and allows symbol relabellings.
+
+Use all $q$ finite slopes. Transposing two labels within one coordinate changes the incident star of edge bits, since $q$ is odd. Interchanging the slopes at $i,j$ changes the edge $ij$ and both edges to each vertex in a set $S$ of size $(q-1)/2$, by the character sum on page 3. Since $\chi(-1)=-1$, the edge $ij$ always flips. This change is a union modulo two of the triangles $ijx$ for $x\in S$, because $|S|$ is odd.
+
+The other slopes can be assigned in any order. Exchanging one member of $S$ for a non-member and adding the changes gives any pair of triangles sharing an edge. Such pairs span all even sums of triangles, since the graph of triangles meeting in an edge is connected. One odd sum therefore gives the whole cycle space. At $q=3$ the change is already a triangle. The stars supply all remaining dimensions, since for odd $q$ the only cut of even degree everywhere is zero. As in the draft, assign a basis of changes to different outer words. There are $q^2$ slots. The checker finds ranks $3,21,55$ at $q=3,7,11$. For $q=5,9,13$ the tested ranks are one short. In that family the total bit sum is invariant under the listed changes.\par At $q=7$, \texttt{boundary.py} builds 23 full order-49 arrays, including every unit vector. Thus five MOLS can realise all $2^{20}$ aggregate profiles at order 49.
+\parthead{Three MOLS of order ten}
+Here $k=5$, so a proper subarray would force $10\ge16$. By Table 3 of \refs{2}, all 32 aggregate patterns occur at $(4,10)$. Restricting the 512 formal five-column patterns to any four columns gives exactly 16 lifts per pattern. All 512 pass all five tests. The missing datum is whether the actual four-column arrays can share the same rows. The relation and SAT approaches in \refs{6} retain more incidence information.
+
+\pg{08}{BEYOND THE PRODUCT}{One edge past the square-root scale}
+\lead{At order 81 I can change just one edge sign in a 29-column array. The difficulty is combining enough changes. The next bound rules out a full basis of disjoint binary changes at this order.}
+\parthead{A change supported on three first-coordinate labels}
+Let $n=3^d$, $d\ge2$. Take words $(x,(y+a_jx)_j)$ over $\F_n$. Choose a nonzero $\F_3$-linear functional $\ell$. Take the $n/3$ slopes in its kernel and one further slope with $\ell(a_j)=1$. Thus $k=n/3+2$. Only on words with $x\in\F_3$, replace the first coordinate by
+\[
+                            x'=x+2\ell(y).
+\]
+At fixed $z=y+a_jx$, the change on these three labels is the affine permutation
+\[
+                   x\longmapsto (1-2\ell(a_j))x+2\ell(z).
+\]
+It is odd just for the extra slope. Since $n$ is odd, this flips just that pair sign. All pairs avoiding the first coordinate are unchanged. Exactly $2n$ words change. This gives a specified single-edge difference with $k/\sqrt n$ unbounded, by positioning the columns accordingly. It does not prescribe all signs at once. At $n=81$ the checker verifies all 406 pair permutations before and after the change.
+\parthead{How much does one useful change cost?}
+A trade replaces $b$ words by $b$ new words, preserving the sets of pairs and discarding any common words. A cut is a sum of incident stars. We work modulo cuts and the common flip, so even arbitrary symbol relabellings are free.
+\par\smallskip
+\lab{Claim.} For $k\ge12$, a trade with a nonzero effect in this quotient has $b\ge3(k-1)$.
+
+Suppose $b<3(k-1)$. Take a new word. For every old word in the trade, record the set of positions in which it agrees. Each pair of positions belongs to exactly one set. The sum $H$ of their sizes is at most $b+k-1<4(k-1)$, because each label has equal old and new multiplicity and any other new word agrees at most once.
+
+Let $r$ be the maximum set size. If $r\le4$, pair counting gives $H\ge k(k-1)/3$. If $5\le r\le k-3$, each position outside a largest set lies in at least $r$ sets, and each inside lies in at least two. Thus $H\ge r(k-r+2)\ge5(k-3)$. If $r=k-2$, the two outsiders can share a set meeting at most one insider, so $H\ge 2r+3r-1$. All contradict the bound. Hence $r=k-1$.
+
+The matching to old words agreeing in $k-1$ positions is injective, hence bijective. Each changed label occurs at least $k-1$ times, since its pairs with the unchanged positions require distinct opposite words. Any active coordinate therefore uses at least two such labels. Two active coordinates would require at least $4(k-1)-4$ words by counting two labels in each and allowing four overlaps. So only one coordinate changes, on just two labels. These are swapped equally often in each projection involving that coordinate. This gives a star or zero, proving the claim.
+
+\boxnote{For disjoint binary trades spanning all profiles the quotient requires at least $\binom k2-k$ choices. Hence $n^2\ge3(k-1)(\binom k2-k)$ and $k=O(n^{2/3})$. At $(29,81)$ the required 31,668 words exceed 6,561. Overlapping trades or many choices on one support remain open routes.}
+
+\pg{09}{PROJECTIVE PLANES}{Counting and recovering signs in a field plane}
+For $k=n+1$, extra constraints apply. Franceti\'c, Herke and Wanless ask how many permitted plane patterns arise and whether partial signs determine a completion. \refs{2}, Sections 5 and 7. Here are two answers restricted to the field construction.
+\parthead{The exact contribution of one field plane}
+Let $q=p^f$ be odd. Represent the $q+1$ projective directions by vectors $v_i$. Write $C_{ij}=\chi(\det(v_i,v_j))$ off the diagonal, and $C_{ii}=0$. With ordered pairs, $C^T=\chi(-1) C$. A coordinate relabelling acts by $C\mapsto DCD$ for a diagonal sign matrix $D$, and reversing word parity negates $C$. Count labelled aggregate profiles, identifying only global negation.
+\boxnote{\lab{Field-plane count.} Under arbitrary coordinate permutations and symbol relabellings, the number is
+\[
+ 2^q\,\frac{(q+1)!}{q(q^2-1)f}=2^q (q-2)!/f .
+\]
+For $q=3,5,7,9$ the respective numbers of labelled profiles are $8$, $192$, $15{,}360$ and $1{,}290{,}240$.}
+The diagonal operations give $2^q$ distinct profiles, as no cut is the complete graph. The permutation stabiliser up to switches and negation contains $\operatorname{P\Gamma L}(2,q)$ by determinants. Normalise any stabiliser element to fix $\infty,0,1$ using a projectivity. The constant entries against infinity force the finite diagonal signs to coincide. The pair $0,1$ fixes the global sign. The remaining permutation preserves every quadratic character of a difference, hence is Frobenius by Carlitz. \refs{13} This gives the stated stabiliser and count.
+\parthead{Reconstruction with missing directions}
+For this matrix $CC^T=qI$ by the quadratic character sum, including the infinity term. Suppose $r$ directions are hidden. After matching the visible block $A$ write
+\[
+ C=\begin{pmatrix}A&B\\ \eta B^T&D\end{pmatrix},\qquad
+ BB^T=qI-AA^T,\quad \eta AB+BD^T=0,\qquad \eta=\chi(-1).
+\]
+If $B$ has full column rank and the $\binom r2$ coordinatewise products of distinct columns are independent over $\mathbb R$, recovery is unique up to permuting and switching hidden directions. Indeed any other such factor is $BO$ with $O$ orthogonal. Squaring each entry of $Bo$ for a column $o$ of $O$ gives 1. Independence forces $o_i o_j=0$ for $i\ne j$. Thus $O$ is a signed permutation and the second identity fixes $D$.
+
+A sufficient range for $r\ge2$ is $q>(r-1)^2$ and $q-r>(\binom r2-1)(3\sqrt q+r)$. The first follows from $B^TB=qI-D^TD$ and $\|D\|\le r-1$. Put infinity among visible directions. On finite visible rows the product Gram matrix has diagonal $q-r$. Off-diagonal sums are bounded by $3\sqrt q+r$ by the quadratic or quartic character bound and removal of $r$ rows. \refs{14} Strict diagonal dominance suffices. All 455 and 680 normalised tests with five hidden directions pass at $q=17$ and $19$ respectively. Arbitrary planes have no assumed conference identity here.
+\pg{10}{RELATED DESIGNS}{Do the square-face conditions suffice?}
+An index-one array of strength $t$ has $n^t$ words in $k$ coordinates. Every $t$ coordinates list all $n^t$ tuples once. Fixing $t-1$ coordinates leaves $n$ words, so any two remaining coordinates give a permutation. For $k=t+1$ these arrays represent ordinary $t$-dimensional Latin hypercubes, treating the output as a coordinate too.
+\boxnote{\lab{Proposition C (working proof).} Fix $k>t\ge2$. For all sufficiently large $n$ every assignment of labelled line signs satisfying the following two conditions occurs.
+\par\smallskip
+\textbf{Line consistency.} At each fixed $(t-1)$-tuple, signs between remaining coordinates are symmetric, and sum to zero on every triangle.
+\par\smallskip
+\textbf{Face consistency.} Fix any $t-2$ coordinates and their values. For any three other coordinates, the resulting Latin square obeys (1).
+\par\smallskip
+One may also require inclusion of any valid partial set of complete words with maximum $(t-1)$-tuple load at most $c_{k,t} n$, for some $c_{k,t}>0$.}
+\parthead{How to recover all lower-level signs}
+Compare two sign systems by subtraction over $\F_2$. This removes the fixed constants from reordering projections. A baseline can be any completed array, including the one built on page 12. For $S\subseteq[k]$, $s=|S|<t$, let $J$ range over the $t$-sets containing $S$. For a fixed assignment $x$ to $S$, record in $v_S(x)$ the changes of sign of the projections onto $J\setminus S$ among the words through $x$. These are defined modulo adding a common bit at each $x$. When $s=t-1$, line consistency gives exactly this vector, as the signs are pairwise differences.
+
+For $i\notin S$ and $s<t-1$, the restriction of $v_S(x)$ to indices $J$ containing $i$ must equal
+\[
+                 \sum_{a=0}^{n-1} v_{S\cup\{i\}}(x,a)
+                 \quad\text{modulo a common bit}.\tag{4}
+\]
+Indeed, compare two projections containing $i$ by putting $i$ first. The comparison then acts independently on its $n$ fibres. The reordering signs in the two arrays cancel.
+\parthead{Why these restrictions agree}
+Descend from the lines. At fixed $S,x$ choose representatives $w_i$ for the right sides of (4). On the overlap of the $i$ and $j$ index sets, $w_i+w_j$ is a constant $c_{ij}$. For $t-s=2$ the overlap is a singleton. Otherwise this follows by summing the already established restrictions twice, in opposite orders.
+
+For $t-s\ge3$ every three index sets meet, so $c_{ij}+c_{j\ell}+c_{\ell i}=0$. For $t-s=2$ the same equality is precisely the difference of the two face conditions. Hence $c_{ij}=a_i+a_j$ for suitable bits $a_i$ (choose a reference vertex). Adding $a_i$ to $w_i$ makes the representatives agree. They glue to a unique class $v_S(x)$, as all pairs of index sets meet.
+
+\pg{11}{PROOF OF PROPOSITION C}{Changing one level at a time}
+Once a level is correct, all subsequent changes must have zero net effect on it. Suppose smaller sets than $S$ already agree. By (4) the residual $v_S$ has zero sum along each of its $s$ axes. The zero-sum vectors on one alphabet have the basis $e_i+e_{i+1}$ for $0\le i<n-1$. Their tensor products form a basis for these arrays, by extending the one-dimensional basis by a vector of sum one. On the projection side take the unit vectors $e_I$ for $t$-sets $I\supset S$, omitting one reference index.
+\boxnote{\lab{Degrees of freedom.} The line system has dimension
+\[
+ D_{k,t}(n)=\sum_{s=0}^{t-1}\binom ks(n-1)^s\left(\binom{k-s}{t-s}-1\right).
+\]
+The preceding argument gives an upper bound by successive kernels. The independent changes below give equality for large orders. In particular a Latin cube has $6n^2-4n+1$ free signs, with all four coordinates treated symmetrically.}
+\parthead{A linear pair differing on just one projection}
+For any $I$ there are two linear arrays over a sufficiently large odd prime $q$ whose ordered $t$-projection signs differ only at $I$. To see this, use columns $v_j\in\F_q^t$ with words $(z\cdot v_j)_j$. The sign of a nonsingular projection is the quadratic character of its determinant. The argument of \refs{1} extends unchanged, since a generator on one coordinate acts in $q^{t-1}$ cycles of length $q-1$ and transvections have odd order.
+
+Choose $i\in I$ and take the other $k-1$ columns on a Vandermonde curve, so any $t$ are independent. For the variable $v_i$, each determinant containing it is a linear form. Their kernels are distinct, since a common hyperplane would contain at least $t$ fixed columns. On a line $a+zb$ the $d=\binom{k-1}{t-1}$ forms can have nonzero slopes and distinct roots. Choose $b$ outside their kernels and $a$ outside the finitely many hyperplanes equating roots. For any prescribed nonzero character values, expansion of the product of the $d$ character indicators and the Weil bound \refs{14} give
+\[
+       q/2^d+O_d(\sqrt q)
+\]
+choices of $z$. Each nonempty product has distinct linear roots, and deleting roots costs at most $d$. Choose two patterns differing at $I$ alone.
+
+\parthead{Conditioning preserves the change}
+On fixing some coordinates $R$, compare two projections containing $R$ with those coordinates first. The remaining map is affine with determinant the ratio of the two full determinants up to a fixed reordering sign. Translations are even. Thus the conditional difference is $e_I$ restricted to projections containing $R$, modulo constants, for every assignment to $R$. It vanishes if $R\not\subset I$.
+
+\pg{12}{PROOF OF PROPOSITION C}{Localising changes and filling the rest}
+\parthead{A block whose first change is at $S$}
+Take a linear outer strength-$t$ array on an odd prime $m\ge k$ and insert a fine array of order $q$ into each word $w$, just as in the draft. This gives a block of order $h=mq$. Change to the second fine array on exactly those words with $w_i\in\{0,1\}$ for all $i\in S$. Fix coarse and fine values at $R$, $|R|<t$. If $R\not\subset I$, nothing changes in the conditional sign class. Otherwise count selected outer words using the bijective projection onto $I$.
+
+If any specified coarse value on $S\cap R$ is outside $\{0,1\}$, the count is zero. Otherwise the count is
+\[
+                    2^{|S\setminus R|}m^{t-|R\cup S|}.
+\]
+It is odd exactly when $S\subseteq R$. The summation is legitimate since each comparison permutation acts on separate coarse fibres and the local sign change is independent of the fine values. The first affected level is therefore $S$ alone, with change $e_I$ on a box of $2q$ labels in each of its parts.
+
+To obtain $e_i+e_{i+1}$ along one axis, use two $2q$-sets with the same $2q-1$ padding labels and respective last labels $i,i+1$. Tensoring costs $2^s$ blocks, toggled together. Use the next $2q-1$ labels cyclically for padding, skipping the selected two. Each label then occurs in a bounded number of such choices per axis. Later levels may change and are corrected in turn. Locality holds as on page 3. For any two projections through a fixed tuple, the affected domain and image are fixed products of label sets. Outside them the map is unchanged.
+\parthead{Why the blocks can coexist}
+Prescribe just these $2q$ labels as anchors in each part of $S$. At most $t-1$ parts are anchored. There are $O(n^{t-1})$ blocks. Any prescribed labels in $j$ distinct parts are simultaneously anchored in $O(n^{t-1-j})$ blocks, by bounded padding and the independent axis choices. Constants here depend only on $k,t$.
+
+Choose the remaining labels of each part uniformly without replacement, independently across parts. Resample the block until its cross-part $t$-tuples avoid the partial words and earlier blocks. Stop if any $(t-1)$-tuple lies in more than $\sqrt n$ accepted blocks. Before stopping, for any tested $t$-tuple at least one position is random. Exposing this label last gives collision probability at most $(c_{k,t}n+h\sqrt n)/(n-h)$. A union bound over $\binom kt h^t$ tests makes acceptance at least $1/2$ for small enough $c_{k,t}$.
+
+For a fixed $(t-1)$-tuple, sum the conditional probabilities of its inclusion over blocks. Those with $j$ of its labels anchored contribute $O(n^{t-1-j})\cdot O(n^{-(t-1-j)})$, including the factor two for resampling. The total is bounded. With zero increments after stopping, iterating $\mathbb E[2^X\mid\text{past}]=1+\Pr(X=1\mid\text{past})$ for binary increments bounds the exponential moment of its total by a constant. A union bound gives stopping probability $O(n^{t-1}2^{-\sqrt n})$.
+
+\textbf{Completion.} Remove the default words and the partial words from the complete partite $t$-graph. Each word deletes one full clique, so the remainder is balanced. Every cross-part $(t-1)$-tuple misses at most $c_{k,t}n+h\sqrt n$ neighbours per other part. Any bounded common neighbourhood thus has relative size $1-O_{k,t}(c_{k,t})-o(1)$, as does the product of its densities. Choose $c_{k,t}$ small enough for \refs{15}, Theorem 1.7. Complete the remainder and apply the switches in order.
+
+\pg{13}{ALL LARGE ORDERS}{Recovering the full Beth exponent}
+\lead{Section 5 of Working Paper 8 obtains every allowed aggregate profile for $k\le(N/9)^{1/29.6}$. The argument below uses the sieve inside the construction. It recovers the exponent $1/14.8$ of Beth's ordinary existence bound. \refs{1,16--18}}
+\boxnote{\lab{Proposition D (working proof).} For all sufficiently large $N$ and all $3\le k\le N^{1/14.8}$, every plausible aggregate parity occurs in an $\OA(k,N)$. For the individual line profiles of page 2 the same holds when $N$ is even, and for all orders when $k\le N^{1/15.8}$. No partial entries are imposed here. In square terminology the number is $k-2$.}
+\parthead{The ingredient that can be composite}
+Use $N=qt+u$, $0<u<t$ and a master $\OA(k+1,t)$. Its last coordinate $w$ splits the words into $t$ classes, each meeting every label once in each of the first $k$ positions. Select $u$ classes indexed by a set $U$. The new alphabet consists of $t$ groups of $q$ regular labels and $u$ exceptional labels.
+
+For a master word in an unselected class insert an $\OA(k,q)$ on its regular groups. For one in class $w\in U$, add label $w$ to every group, insert an $\OA(k,q+1)$ with constant word $(w,\ldots,w)$, then delete that word. Finally insert an $\OA(k,u)$ on the exceptional labels. Two regular groups determine the master word. For one exceptional label its class and the opposite regular group determine the master word. A pair of exceptional labels occurs only in the final array. This is the Wilson construction of \refs{1}, Section 4.
+
+Suppose $q=pr$ with $p\ge 2k$ an odd prime and $r=1$ or admitting an $\OA(k,r)$. In a regular slot take the product, then change the order-$p$ array inside a \emph{single} outer word by the edge switch on page 3. If $r=1$ just use the switch directly. Each edge is available individually even when $q$ is even. Repeating the change across an even number of outer words would lose it. For aggregate signs, $t(t-u)\ge\binom{k}2$ slots suffice.
+\parthead{The uniform sieve input}
+Put $z=2k$, $a=4.2666$ and $H=\lceil z^a\rceil$. In any $H$ consecutive integers one can avoid one prescribed residue modulo 2 and at most two prescribed residues modulo each odd prime $p<z$, for all large $z$. The residues may depend on the interval.
+
+To check uniformity, pad to two residues for each odd prime. Write $\rho(p)$ for the number forbidden, extended multiplicatively to squarefree $d$. The count hitting the forbidden classes for all $p\mid d$ is $H\rho(d)/d+O(\rho(d))$ by the Chinese remainder theorem. Equivalently sieve the product of the primes hit by each integer. The density product $V(z)=\prod_{p<z}(1-\rho(p)/p)$ is $\asymp(\log z)^{-2}$, with the dimension-two interval product bound by Mertens' theorem.
+
+Apply the Diamond--Halberstam--Richert lower sieve \refs{16,17} at $Y=z^{4.26655}$. Its main term is $HV(z)(f_2(4.26655)-o(1))$ with $f_2(4.26655)>0$ since $\beta_2\le4.2665$. The weighted error is $O(\sum_{d<Y}8^{\omega(d)})=O(Y(1+\log Y)^7)=o(HV(z))$ by comparison with the eight-fold divisor function. Here $\omega(d)$ counts distinct prime divisors. This proves the input with slack.\par
+{\small The numerical margin is deliberately small. Any valid dimension-two upper bound $b$ for the sifting limit gives this same construction with any exponent denominator above $2+3b$ for aggregate data, by taking $a>b$ sufficiently close to $b$.}
+
+\pg{14}{PROOF OF PROPOSITION D}{Two choices of integers}
+Call an integer rough if every prime factor is at least $z=2k$. Let $A$ be the least power of two at least $z$, so $z\le A<2z$. Every rough integer greater than one, and every product of it with $A$, admits an $\OA(k+1,\cdot)$ by taking products of finite-field arrays.
+\parthead{1. Choose two consecutive orders}
+Use the sieve on $H\le X<2H$. Select the row of the following table required for the conclusion.
+\begin{center}
+{\small\begin{tabular}{@{}llll@{}}
+\toprule
+\lab{Target} & \lab{Require rough} & \lab{Set $q$} & \lab{Set $t=Bv$ with}\\
+\midrule
+Even $N$, either profile & $X, AX-1$ & $AX-1$ & $B=1$\\
+Odd $N$, aggregate & $X, AX+1$ & $AX$ & $B=1$\\
+Odd $N$, individual & $X, AX-1$ & $AX-1$ & $B=A$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+For odd primes there are just two forbidden residues, and $X$ must be odd. Thus $q$ and $q+1$ both admit the needed arrays. In every case $q$ has an odd prime factor $p\ge2k$ and the complementary factor $r$ satisfies page 13. For individual profiles $q+1=AX$ is a product with a large even factor and a large odd factor.
+\parthead{2. Choose the master order and remainder}
+For $t=Bv$ and $u=N-qt$, restrict $v$ to
+\[
+    \frac{4N}{B(4q+1)}<v\le\frac{5N}{B(5q+1)}.
+\]
+This gives $t/5\le u<t/4$. The interval length is $N/[B(4q+1)(5q+1)]$. As $q<2AH$, a sufficient condition for at least $H$ consecutive integers is $N\ge160BA^2H^3$. Require $v$ and $N-qBv$ to be rough. For odd primes below $z$, $qB$ is invertible and there are at most two residues to forbid. At 2, choosing $v$ odd makes $u$ odd in all three cases. The same sieve therefore applies. This is why the two parities of $N$ are separated.
+
+We obtain the master and the exceptional array by products. Moreover $q\asymp k^{1+a}$ and $u\asymp t\gg k^{1+2a}$ at the stated lower bound for $N$. In particular $u\gg k^2q$ with ratio tending to infinity. This supplies the slots for the aggregate argument and for page 15.
+\boxnote{\lab{Exponent check.} For $B=1$ the sufficient bound is $O(k^{2+3a})=O(k^{14.7998})$. For $B=A$ it is $O(k^{3+3a})=O(k^{15.7998})$. The strict margins absorb fixed constants. The finitely many smaller $k$ are covered by Proposition A. Equivalently one can run the construction at a fixed larger width and restrict to fewer columns, extending compatible data by (2).}
+\parthead{Finite checks}
+At $(q,t,u)=(28,7,5)$ and $(43,7,5)$ the checker constructs eight complete four-column arrays each, testing every single-edge target as well as the constant targets. It also checks 360 arithmetic instances up to $k=500$. These small examples use the sufficient array conditions directly. They give no effective cut-off for the sieve theorem.
+
+\pg{15}{PROOF OF PROPOSITION D}{Prescribing individual signs at growing width}
+Put $L=k(k-2)$, $E=\binom k2$. We use $u\ge2L(q-1)$, $t\ge2L$ and $t/(E\log t)\to\infty$, available on page 14. Reserve all switches before evaluating the default profile. Each punctured block is the product of an order-$A$ array with an order-$X$ array, with one word removed. Use linear field factors and take zero as the exceptional label. Before any changes a line's sign is constant as its fixed label varies. Translations on the odd factors are even, as are translations of $\F_A$ since $4\mid A$.
+\parthead{Two operations on a punctured block}
+\textbf{Exceptional label.} For type $(i,j)$ pick a nonzero order-$A$ word through zero in coordinate $i$. All its other coordinates are nonzero. Transpose two fine labels of $j$ just in that word's order-$X$ array. Of the lines through exceptional labels, only $p_{i,j}(w)$ changes. Regular lines may also change. The deleted word is untouched.
+
+\textbf{Regular labels.} Use a coarse word with nonzero $i$-label, and transpose two fine labels of $j$ inside it, avoiding the exceptional label. Lines at $i$ with this coarse value differ from the original only in type $(i,j)$. Choose one such label and two regular ones with a different coarse value. The 3-cycle on page 3 flips exactly the desired pair of regular signs after relabelling regular labels. Both alternatives keep the deleted word. Local differences may be computed on the full product by putting that word back, since it is fixed.
+\parthead{Assigning slots without collisions}
+Give each type and each adjacent pair of fine positions among the $q$ regular labels two distinct classes from $U$, using $2L(q-1)$ classes in total. In every class reserve $L$ master words for the $L$ exceptional changes. In a paired set of classes for type $(i,j)$, choose these reservations on disjoint sets of $i$-groups, possible since $t\ge2L$. Thus each $i$-group has a free slot in at least one class of its pair. Use one such slot for its regular change. The exceptional choices can now fix every exceptional sign.
+\parthead{Correct the sums in each group}
+The residual on regular lines has aggregate changes given by symmetric edge bits $d_{ij}$ by (2). For every $i$, represent the group sums of residuals by differences $v_{ij}(c)+v_{i b_i}(c)$ at group $c$. Choose the reference bits to sum to $d_{i b_i}$, giving $\sum_c v_{ij}(c)=d_{ij}$ for every $j$.
+
+For each pair $ij$ the unselected master words give a $(t-u)$-regular bipartite graph on its two sets of groups. Assign each such word independently to a uniformly random pair. A cut with smaller side $s\le t$ has at least $s(t-u)-s^2/2\ge st/4$ crossing edges before assignment. The probability that some assigned graph is disconnected is at most
+$E\sum_{s=1}^t (2t)^s\exp(-st/(4E))=o(1)$. Fix a connected assignment.
+
+In each graph the two requested lists $v_{ij},v_{ji}$ have equal sums. Select edges with exactly these degree parities by removing leaves of a spanning tree. The corresponding single-edge changes on page 13 realise those sums. Finish with the reserved regular changes, since adjacent pairs span even vectors. \par\smallskip
+\lab{Finite rank check.} The checker uses $q=11$, $q+1=4\cdot 3$ and two unselected classes per pair on prime masters. These smaller parameters need only the local switches and connected graphs, checked directly. The ranks are $4{,}703$ and $32{,}365$ at $(k,N)=(3,1568),(4,4046)$.
+
+\pg{16}{DEFINING SETS}{How much can knowing the signs save?}
+\lead{If all the row, column and symbol signs are given for free, how many ordinary clues can they replace in a uniquely solvable Latin square?}
+Let $T=\lfloor n^2/4\rfloor$. Bean's 2026 preprint reports that fewer than $T$ clues always give an even number of completions, and that the cyclic square has a defining set of size $T$. \refs{19} Use this result as an input. It concerns the total number of clues, whereas Proposition A constrains the busiest line.
+\boxnote{\lab{Consequence.} Fix $m$ cells and $r$ binary linear conditions on individual signs. If at least one completion exists, the number of completions satisfying them is at least
+\[
+             2^{\max(0,T-m-2r)}.
+\]
+For the complete sign profile take $r=3n-1$. Thus the minimum number of ordinary clues needed to force a unique square with its signs supplied lies between $\max(0,T-6n+2)$ and $T$. The leading term stays $n^2/4$.}
+\parthead{A degree-two expression for one sign}
+Let $X_{ijk}$ indicate that cell $(i,j)$ contains symbol $k$. Work modulo two. The sign of row $i$ is the number of inversions modulo two,
+\[
+               r_i=\sum_{j<j'}\ \sum_{a>b} X_{ija}X_{ij'b}.
+\]
+The other signs have the same formula after exchanging coordinates. A linear condition on the signs therefore has an indicator of degree at most two. Multiply all $r$ indicators and the $m$ clue variables. If we multiply further by any monomial of degree less than $d=T-m-2r$ and sum over all Latin squares, every term vanishes. Indeed, a monomial fixes fewer than $T$ entries or is inconsistent. This uses precisely the even-count assertion of \refs{19}.
+\parthead{Why this gives exponentially many completions}
+The surviving family has zero sum modulo two against every monomial of degree below $d$. If $d>0$, testing the constant monomial gives even cardinality, so a nonempty family has two members differing in some variable $X$. Split on $X$. Both parts are nonempty and each has the same vanishing property below degree $d-1$, by multiplying tests by $X$ or $1+X$. Induction gives at least $2^d$ members. The upper bound on the minimum number of clues follows by taking a cyclic defining set and supplying its own signs.
+\parthead{Combining this with the switches}
+Under the $0.231n$ guarantee on page 5, $m\le0.231n^2$. Thus for large $n$ every compatible profile occurs at least $2^{0.019n^2-O(n)}$ times for the same clues. The lower bound alone allows zero. The switches supply existence for every profile.
+
+At order six, prescribing the six cyclic entries $i+j<2$ or $i+j\ge9$ (indices $0,\ldots,5$) leaves 12,160 completions. Only one has all the cyclic signs. At order five, the analogous four clues $i+j<1$ or $i+j\ge7$ leave 288 completions, eight with the cyclic signs. These are exhaustive checks of these specific clues. The gap of at most $6n-2$ in the box remains to be sharpened.
+
+\pg{17}{REFERENCES AND REPRODUCTION}{Sources and checks}
+{\small Links lead to the draft or the relevant paper. Numbering for Franceti\'c, Herke and Wanless follows the arXiv version. The results labelled A--D and the field-plane calculations are arguments developed in this review. No claim of publication priority is made.
+\setlength\parskip{3pt}
+\src{1}{https://github.com/5pence5/moore-57-wip/blob/7c59cb7c90733a890eb788c1c00fa14224b22eb1/papers/latin-square-parity/latin-square-parity.tex}{J. Eames, \emph{Every plausible parity of orthogonal Latin squares occurs}, Working Paper 8, 1 January 2027.} Sections 2--6. The draft explicitly credits AI for its research, proofs and text.
+\src{2}{https://arxiv.org/abs/1703.04764}{N. Franceti\'c, S. Herke and I. M. Wanless, \emph{Parity of sets of mutually orthogonal Latin squares}, JCTA 155 (2018), 67--99.} Table 3, Theorem 4.2, Corollary 4.8, Conjecture 4.9 and Sections 5--7.
+\src{3}{https://arxiv.org/abs/1603.01043}{B. Barber, D. K\"uhn, A. Lo, D. Osthus and A. Taylor, \emph{Clique decompositions of multipartite graphs and completion of Latin squares}.} Theorems 1.2 and 1.4, Corollary 1.6 and Proposition 3.1.
+\src{4}{https://arxiv.org/abs/2609.37877}{J. Allsop, C. Bowtell, T. Lesgourgues and K. Petrova, \emph{Improved bounds on completion of partial Latin squares} (2026).} The $0.231n$ statement is from the indexed abstract. For the strict fractional inequality see also [5], immediately before Corollary 1.2.
+\src{5}{https://arxiv.org/html/2611.08432v1}{S. Longbrake, M. Simkin, L. Yepremyan and M. Zheng, \emph{An improved minimum degree threshold for fractional clique decompositions in partite graphs} (2026).} Corollary 1.2.
+\src{6}{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p30}{C. Bright, A. Keita and B. Stevens, \emph{Myrvold's results on orthogonal triples of $10\times10$ Latin squares} (2026).} See also \href{https://arxiv.org/abs/2204.10996}{M. J. Gill and I. M. Wanless on relations at order ten}.
+\src{7}{https://arxiv.org/abs/2611.16299}{C. D. Rosin, \emph{Improved lower bounds for mutually orthogonal Latin squares (MOLS) at 33 orders} (2026).} The result at order 22 is the relevant case.
+\src{8}{https://arxiv.org/abs/2310.19779}{R. Montgomery, \emph{A proof of the Ryser--Brualdi--Stein conjecture for large even $n$}.} See also \href{https://arxiv.org/abs/2609.11006}{Y. Tang and Y. Zhao on counting near-spanning matchings} (2026).
+\src{9}{https://arxiv.org/abs/2612.50637}{N. J. Cavenagh and I. M. Wanless, \emph{Partitions of Latin squares into symmetric 2-plexes} (2026).} Introduction, distinguishing the general and symmetric questions.
+\src{10}{https://arxiv.org/abs/2509.13125}{M. Kwan, K. Petrova and M. Sawhney, \emph{Parities in random Latin squares} (2025).} Cameron's conjecture and the signed imbalance.
+\src{11}{https://arxiv.org/abs/2610.13487}{C. Greenhill, L. Kopfov\'a, M. Kwan and K. Petrova, \emph{On the probability that a random Latin square is all-even} (2026).} Theorem 1.2 and Section 1.2.
+\src{12}{https://arxiv.org/abs/2510.19804}{B. Alexeev and D. G. Mixon, \emph{Forbidden Sidon subsets of perfect difference sets, featuring a human-assisted proof}.} Section on projective planes and the order-12 problem.
+\src{13}{https://arxiv.org/abs/1702.00285}{G. A. Jones, \emph{Paley and the Paley graphs}, Theorem 9.2.} Carlitz's theorem on permutations preserving the quadratic character of differences.
+\src{14}{https://page.mi.fu-berlin.de/szabo/PDF/SubgraphsPNG.pdf}{Multiplicative Weil bound, Theorem 5, Section 5.1.1.} Equivalently R. Lidl and H. Niederreiter, \emph{Finite Fields}, Theorem 5.41.
+\src{15}{https://arxiv.org/abs/1802.05900}{P. Keevash, \emph{The existence of designs II}, Definition 1.6 and Theorem 1.7.} Use the complete $t$-graph on $k$ parts as the pattern.
+\src{16}{https://arxiv.org/pdf/1812.11280}{H. Diamond and H. Halberstam, \emph{A Higher-Dimensional Sieve Method}, Theorem 9.1.} Lower sieve as stated by C. S. Franze and P. H. Kao, Section 4, equation (20).
+\src{17}{https://ford126.web.illinois.edu/sieve2023.pdf}{K. Ford, \emph{Sieve Methods Lecture Notes}, Spring 2023, Table 1, p. 38.} Upper bound $4.2665$ on the dimension-two sifting limit.
+\src{18}{https://doi.org/10.1007/BF02941326}{T. Beth, \emph{Eine Bemerkung zur Abschätzung der Anzahl orthogonaler lateinischer Quadrate mittels Siebverfahren} (1983).} See also \href{https://arxiv.org/abs/2008.08788}{M. Bailey, C. del Valle and P. J. Dukes, Section 1.1} and \href{https://doi.org/10.1016/0012-365X(74)90148-4}{R. M. Wilson (1974)}.
+\src{19}{https://arxiv.org/abs/2610.18199}{R. Bean, \emph{A counting proof for the smallest critical set in a Latin square} (2026).} The input on page 16 is the even-count theorem as stated in the indexed abstract. See also the \href{https://richardbean.id.au/projects/}{author's project page}.
+}
+\boxnote{\small\lab{Reproduce locally.} Run the six Python scripts listed in the accompanying README with assertions enabled. They use the standard library only. The higher-strength check tests all 42,875 words of a five-column array of order 35. A level-two change affects exactly 196 profiles and leaves earlier levels intact.}
+\end{document}

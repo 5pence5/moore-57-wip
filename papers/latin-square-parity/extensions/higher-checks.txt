@@ -1,0 +1,16 @@
+k=3 t=2 n=6: 18 line bits, 17 free after all face equations
+k=4 t=2 n=7: 56 line bits, 53 free after all face equations
+k=5 t=2 n=5: 75 line bits, 69 free after all face equations
+k=4 t=3 n=3: 54 line bits, 43 free after all face equations
+k=4 t=3 n=5: 150 line bits, 131 free after all face equations
+k=5 t=3 n=4: 320 line bits, 264 free after all face equations
+k=6 t=3 n=5: 1125 line bits, 955 free after all face equations
+k=5 t=4 n=3: 270 line bits, 194 free after all face equations
+k=6 t=4 n=3: 1080 line bits, 742 free after all face equations
+k=7 t=5 n=3: 5670 line bits, 3492 free after all face equations
+Two strength-3 arrays over F_7: [(1, 0, 0), (1, 1, 1), (1, 2, 4), (1, 3, 2), (1, 0, 2)] and [(1, 0, 0), (1, 1, 1), (1, 2, 4), (1, 3, 2), (1, 2, 1)]
+Order 35, 42875 words, S=(): changed conditional profiles by level [1, 105, 3675]
+Order 35, 42875 words, S=(0,): changed conditional profiles by level [0, 14, 980]
+Order 35, 42875 words, S=(0, 1): changed conditional profiles by level [0, 0, 196]
+Tensor rank 1156 for zero line sums on a 35 by 35 grid
+Passed.

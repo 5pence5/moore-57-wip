@@ -1,0 +1,27 @@
+n=4: reduced +,- 4,0. Signed difference 4. Labelled difference 576
+  Reduced squares x matchings: 12, survivors +,- 12,0
+  (sign, number of surviving pairings): counts [((1, 3), 4)]
+n=6: reduced +,- 5856,3552. Signed difference 2304. Labelled difference 199065600
+  Reduced squares x matchings: 141120, survivors +,- 61920,27360
+  (sign, number of surviving pairings): counts [((-1, 0), 576), ((-1, 6), 1320), ((-1, 10), 1080), ((-1, 15), 576), ((1, 6), 780), ((1, 10), 3780), ((1, 15), 1296)]
+  q=7, missing=2, full rank for B and products in 1/1 normalised cases
+  q=7, missing=3, full rank for B and products in 5/5 normalised cases
+  q=7, missing=4, full rank for B and products in 0/10 normalised cases
+  q=7, missing=5, full rank for B and products in 0/10 normalised cases
+  q=11, missing=2, full rank for B and products in 1/1 normalised cases
+  q=11, missing=3, full rank for B and products in 9/9 normalised cases
+  q=11, missing=4, full rank for B and products in 12/36 normalised cases
+  q=11, missing=5, full rank for B and products in 0/84 normalised cases
+  q=13, missing=2, full rank for B and products in 1/1 normalised cases
+  q=13, missing=3, full rank for B and products in 11/11 normalised cases
+  q=13, missing=4, full rank for B and products in 40/55 normalised cases
+  q=13, missing=5, full rank for B and products in 0/165 normalised cases
+  q=17, missing=2, full rank for B and products in 1/1 normalised cases
+  q=17, missing=3, full rank for B and products in 15/15 normalised cases
+  q=17, missing=4, full rank for B and products in 105/105 normalised cases
+  q=17, missing=5, full rank for B and products in 455/455 normalised cases
+  q=19, missing=2, full rank for B and products in 1/1 normalised cases
+  q=19, missing=3, full rank for B and products in 17/17 normalised cases
+  q=19, missing=4, full rank for B and products in 136/136 normalised cases
+  q=19, missing=5, full rank for B and products in 680/680 normalised cases
+Passed.
