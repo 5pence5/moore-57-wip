@@ -12,7 +12,7 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All ten scripts
+## All eleven scripts
 
 Two of the scripts use NumPy. To run everything in a fresh environment on macOS or Linux, use
 
@@ -32,6 +32,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py ranks -v` | Paper 4 · [Arithmetic](papers/rank-bounds/check_arithmetic.py), [matching inequalities](papers/rank-bounds/check_hoffman_singleton.py) and [quinary calculations](papers/rank-bounds/check_quinary.py). The last script uses NumPy. | At $d=428$ the lower bound 1,786 exceeds the upper bound 1,784. At $r=438$ the bounds are 1,873 and 1,540. |
 | `python3 check.py swap -v` | [Paper 5](papers/planar-swap/check_swap.py) · The 27-pattern formula on eight graphs, the full swap, and cycles drawn with one crossing. Takes about half a minute. Tests planarity only if NetworkX is installed. | No failures, and 990 maps from the 6-cycle to the Petersen graph. |
 | `python3 check.py rigidity -v` | [Paper 6](papers/rigidity/check_rigidity.py) · 193 exact certificates, and the lemmas on relabelled Hoffman–Singleton graphs | Every certificate gives a bound above 2,130. The weakest is about 2,151, at $h=18$ heavy vertices. |
+| `python3 check.py obstacles -v` | [Paper 7](papers/ruling-out/check_obstacles.py) · The matrix models, numbers of relations, Krein parameters, counting rules on random patterns, and the sign construction on two smaller graphs | 3, 15 and 35 relations on the Hoffman–Singleton graph, and one result for each of 1,000 random patterns. |
 | `python3 check.py windows -v` | [Window data](examples/windows/check.py) · Permutations, route counts, pentagons, swaps and the two Petersen-free examples | Every required pair has a unique short route. |
 | `python3 check.py classes -v` | [Parallel classes](examples/parallel-classes/check.py) · Expanded row orbits and exact coverage by two weight systems | After 21 classes, each of the 34,104 remaining pairs has weight 1 in each system. |
 
@@ -53,4 +54,4 @@ cd papers/potential-subgraphs
 latexmk -pdf -interaction=nonstopmode -halt-on-error potential-subgraphs.tex
 ```
 
-Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex) or [paper 6](papers/rigidity/rigidity.tex).
+Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex), [paper 6](papers/rigidity/rigidity.tex) or [paper 7](papers/ruling-out/ruling-out.tex).

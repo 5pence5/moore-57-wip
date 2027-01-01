@@ -1,0 +1,527 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Why it is hard to rule out the missing Moore graph},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 07}
+\fancyhead[R]{\small\sffamily\color{ink}Why it is hard to rule out}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Why it is hard to rule out\\the missing Moore graph\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this project.
+These working papers have not been externally peer reviewed. The existence question remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Nobody knows whether a Moore graph of diameter two and degree $57$ exists. We ask which kinds of argument cannot prove that it does not. We take six kinds of information about such a graph, one at a time: its matrix equation over the reals and modulo an integer; spectra and intersection numbers, with at most an edge fixed; ranks modulo a prime on vectors of sum zero; counts of small subgraphs; the edges around a few neighbours of one vertex; and two identities for permutation signs. For each kind we either give an object that meets the same conditions, or show that the information is fixed by the degree and at most two further integers. Some of the objects were found by computer, and the one for signs is built from a hypothetical Moore graph. For example, the equation $A^2+A=56I+J$, the row sums and the spectrum can be satisfied together modulo every integer. The local rules for counting subgraphs are consistent at every degree. No combination of several kinds that we know of gives a contradiction, but we have no theorem that excludes such a combination. We mark throughout what is proved, what is computed and what is our judgement, and end with a test for new ideas.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A Moore graph of diameter two and degree $k$ is a $k$-regular graph of girth five on $k^2+1$ vertices. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. The first three degrees are realised once each, by the pentagon, the Petersen graph and the Hoffman--Singleton graph. Degree $57$ is open. A graph of that degree would have $3250$ vertices, and its adjacency matrix $A$ would satisfy
+\begin{equation}\label{eq:moore}
+A^2+A=56I+J,\qquad A\mathbf 1=57\cdot\mathbf 1,
+\end{equation}
+where $J$ is the all-one matrix. Its eigenvalues would be $57$, $7$ and $-8$, with multiplicities $1$, $1729$ and $1520$. Dalf\'o's survey \cite{Dal19} collects what is known. A nonexistence proof announced in 2020 \cite{Mak20} was examined by Faber and Keegan \cite{FK22}, who found that the argument seems not to be correct.
+
+Much is known about a hypothetical graph, and none of it is a contradiction. We explain part of the reason. We take the standard kinds of information one at a time and ask whether information of that kind alone could be contradictory.
+
+\subsection*{What a negative result says}
+
+Let $\Sigma$ be a list of conditions that every Moore graph of degree $57$ satisfies. If some object satisfies all of $\Sigma$, then no argument whose only premises are in $\Sigma$ proves nonexistence. We call such an object a \emph{stand-in} for $\Sigma$. It need not be a graph, and we do not claim that it comes from one.
+
+Sometimes we prove less: the information of a given kind is determined by $k$, or by $k$ and one or two unknown integers, and no test that we tried fails. In that case a new general theorem about data of that kind could still exclude degree $57$.
+
+A statement of either type restricts arguments and gives no evidence that the graph exists.
+
+\subsection*{Results and their status}
+
+Table~\ref{tab:main} lists the kinds of information. \emph{Proved} means that a proof is given here or in a cited source. \emph{Computed} means that the statement rests on a computer calculation. \emph{Judgement} marks an opinion based on what we have tried. Section~\ref{sec:combine} on combinations and Section~\ref{sec:left} on what remains are judgement, except where a proof is given.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.25\linewidth}p{.44\linewidth}p{.23\linewidth}@{}}
+\toprule
+Information used & Why it does not suffice & Status\\
+\midrule
+The equation \eqref{eq:moore} and the spectrum, over $\mathbb R$ or modulo $m$ (\S\ref{sec:equation}) & A stand-in exists over $\mathbb R$ and for every $m$ & Proved\\[3pt]
+Spectra and intersection numbers with at most a vertex or an edge fixed (\S\ref{sec:tables}) & Everything is determined by $k$ & Proved; the Krein test, for the whole graph only, is computed\\[3pt]
+Ranks modulo $p$ and Smith forms of polynomials in $A$, on vectors of sum zero (\S\ref{sec:ranks}) & Fixed by two integers, one for $p=3$ and one for $p=5$ & Proved\\[3pt]
+Counts of subgraphs (\S\ref{sec:counts}) & The local rules are consistent for every $k$; nonnegativity excludes nothing up to $14$ vertices & Proved; computed for $14$ vertices (program not included)\\[3pt]
+All edges meeting $t$ branches at one root (\S\ref{sec:windows}) & Explicit examples for $t\le7$; for fixed $t$, examples at every large degree & Computed for $t\le7$; proved for large degree using \cite{BKLOT}\\[3pt]
+Two identities for permutation signs (\S\ref{sec:signs}) & Another assignment of signs satisfies them & Proved, relative to a given Moore graph\\
+\bottomrule
+\end{tabular}
+\caption{Six kinds of information, taken one at a time.}\label{tab:main}
+\end{table}
+
+Section~\ref{sec:petersen} looks at a different obstacle. Every restriction we know on the number of Petersen subgraphs is an upper bound, and no positive lower bound is known.
+
+\subsection*{Related work}
+
+The observation that one technique is no stronger than another has precedents. Chv\'atal \cite{Chv09} proved that counting closed walks excludes no strongly regular parameters beyond those excluded by eigenvalue multiplicities. Garbe \cite[Section~6]{Gar26} remarks that his determinant method, which improves the Moore bound for girths seven and eleven, has no suitable polynomial for girth five. Smith and Montemanni \cite{SM26b} show that one natural family of constructions, in which all matchings come from a group of derangements, cannot give the graph. Ma\v{c}aj and \v{S}ir\'a\v{n} \cite{MS10} bound the order of the automorphism group by $375$, and Ishida \cite{Ish26} has announced that it contains no involution. Results on symmetry say nothing about a graph with trivial automorphism group, and we do not discuss them further.
+
+We use three companion papers from the same collection: \cite{WP1} on Petersen subgraphs and signs, \cite{WP4} on ranks, and \cite{WP5} on planar patterns. The facts about strongly regular graphs, lattices and homomorphism counts that we use are standard. We know of no earlier place where they are assembled for this purpose, but we have not established priority for the individual statements.
+
+\section{The matrix equation}\label{sec:equation}
+
+\begin{theorem}\label{thm:local}
+Let $n=3250$. For every integer $m\ge1$ there is a symmetric integer matrix $M$ of order $n$ with
+\[
+M^2+M\equiv56I+J,\quad M\mathbf1\equiv57\cdot\mathbf1,\quad \det(xI-M)\equiv(x-57)(x-7)^{1729}(x+8)^{1520}\ (\mathrm{mod}\ m).
+\]
+There is also a real symmetric matrix with zero diagonal that satisfies the three conditions exactly.
+\end{theorem}
+
+So no argument that uses only these conditions, over the reals or modulo an integer, proves nonexistence. Over the reals the zero diagonal may be used as well. What is missing from the list is that the entries of $A$ are $0$ and $1$ and, modulo $m$, that its diagonal is zero. The next statement shows how much the integers themselves add.
+
+\begin{proposition}\label{prop:integers}
+A symmetric integer matrix $M$ with $M^2+M=56I+J$ and $M\mathbf1=57\cdot\mathbf1$ is the adjacency matrix of a Moore graph.
+\end{proposition}
+
+\begin{proof}
+Compare the diagonal entry $\sum_jM_{ij}^2+M_{ii}=57$ with the row sum $\sum_jM_{ij}=57$. The difference is
+$\sum_{j\ne i}M_{ij}(M_{ij}-1)+M_{ii}^2=0$. Every term is a nonnegative integer, so $M_{ii}=0$ and $M_{ij}\in\{0,1\}$. The off-diagonal entries of the equation then say that adjacent vertices have no common neighbour and nonadjacent vertices have one.
+\end{proof}
+
+There is a real version: a symmetric matrix with the spectrum of a Moore graph and no negative entry is the adjacency matrix of a Moore graph. A short proof is in the notes of the collection \cite{WPnotes}. The difficulty is therefore to have true integers, or true signs, in all positions at once. Theorem~\ref{thm:local} says that it cannot be seen at one modulus, or over the reals without signs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+For the real matrix take $\frac{57}nJ+7E-8(I-\frac1nJ-E)$, where $E$ is an orthogonal projection of rank $1729$ with $E\mathbf1=0$. To obtain zero diagonal, let $E$ project to the span of the vectors $\bigl(\cos\frac{2\pi ai}{n}\bigr)_i$ and $\bigl(\sin\frac{2\pi ai}{n}\bigr)_i$ for $1\le a\le864$ and of $\bigl((-1)^i\bigr)_i$. Then $E$ is invariant under cyclic shifts, so the matrix has constant diagonal, and its trace is $57+7\cdot1729-8\cdot1520=0$.
+
+By the Chinese remainder theorem it suffices to find, for each prime $p$, a symmetric matrix over the $p$-adic integers $\mathbb Z_p$ that satisfies the three conditions exactly. A \emph{model} at $p$ consists of a $\mathbb Z_p$-lattice $\Lambda$ of rank $n$ with a symmetric bilinear form of determinant $1$, a vector $j\in\Lambda\setminus p\Lambda$ with $j\cdot j=n$, and a self-adjoint operator $A$ on $\Lambda$ with $Aj=57j$ and $(A-7)(A+8)x=(j\cdot x)j$ for all $x$, and with the required characteristic polynomial. If $p=2$ we also require $x\cdot x\equiv x\cdot j\pmod2$ for all $x$. We first show that a model can be moved to $\mathbb Z_p^n$, and then give models.
+
+\emph{Moving a model.} We claim that any two pairs $(\Lambda,j)$ as above are isometric. The pair $(\mathbb Z_p^n,\mathbf1)$ is one of them, so an isometry turns $A$ into the matrix we want. Since the form is unimodular and $j\notin p\Lambda$, there is $u\in\Lambda$ with $u\cdot j=1$.
+
+Let $p$ be odd. We choose $u$ with $u\cdot u=0$ as well. Modulo $p$ this asks for a zero of a quadratic polynomial on an affine hyperplane. Its quadratic part has rank at least $n-2$, so a nonsingular zero exists, and it lifts by Hensel's lemma. The plane $\langle j,u\rangle$ has a fixed Gram matrix of determinant $-1$. Its orthogonal complement is unimodular of fixed rank and determinant, and for odd $p$ these determine it.
+
+Let $p=2$. Then $u\cdot u\equiv u\cdot j=1$ is odd, so $\langle j,u\rangle$ has odd determinant $3250(u\cdot u)-1$. On its complement $K$ we have $x\cdot x\equiv x\cdot j=0\pmod 2$, so $K$ is even and unimodular. As its rank is large it contains a hyperbolic plane, and hence vectors of every even norm. Adding such a vector to $u$ we may assume $u\cdot u=1$. Now the plane is fixed, and $K$ is determined by its rank and determinant.
+
+\emph{A model for $p\ne5$.} Let $\Lambda=\mathbb Z^{10}\oplus E_8^{405}$, which has rank $3250$ and determinant $1$. In $\mathbb Z^{10}$ put $v=(7,-7,3,3,-3,1,-1,-1,-1,-1)$ and $e=(1,\dots,1)$, and let $j=5v$. Then $v\cdot v=130$, $v\cdot e=0$ and $j\cdot j=3250$. Let $A$ act on $\mathbb Z^{10}$ as
+\[
+-8I+\tfrac12\bigl(vv^{\mathsf T}+3ee^{\mathsf T}\bigr),
+\]
+which is integral because the entries of $v$ and $e$ are odd. It has eigenvalue $57$ on $v$, $7$ on $e$, and $-8$ on their complement, so $(A-7)(A+8)=jj^{\mathsf T}$ there. Let $A$ be $7$ on $216$ of the copies of $E_8$ and $-8$ on the other $189$. The multiplicities are $1+1728=1729$ and $8+1512=1520$. Since the entries of $j$ are odd and $E_8$ is even, the condition at $p=2$ holds.
+
+\emph{A model for $p=5$.} Here $5v$ is divisible by $p$, so we need another block. Let $H$ have basis $p_1,q_1,p_2,q_2$ with $p_i\cdot q_i=1$ and all other products $0$. Put
+\[
+j=p_1+1625q_1,\qquad w=-130q_1+p_2+2q_2,\qquad e=j+25w .
+\]
+Then $j\cdot j=3250$, $e\cdot j=0$ and $e\cdot e=-750$. Define
+\[
+Ax=-8x+\tfrac1{50}\bigl((j\cdot x)j-(e\cdot x)e\bigr)=-8x-\tfrac12\bigl((w\cdot x)j+(j\cdot x)w+25(w\cdot x)w\bigr).
+\]
+The second form is integral over $\mathbb Z_5$. The eigenvalues are $57$ on $j$, $7$ on $e$, and $-8$ twice, and $(A-7)(A+8)x=(j\cdot x)j$. Add an orthogonal $\mathbb Z_5^{3246}$ on which $A$ is diagonal with $1728$ entries $7$ and $1518$ entries $-8$.
+\end{proof}
+
+\begin{remark}
+The theorem does not cover an argument modulo $m$ that also uses the zero diagonal, or any argument that uses the size of the entries or a rule about which vertices are adjacent.
+\end{remark}
+
+\section{Spectra and intersection numbers}\label{sec:tables}
+
+Many standard tests read a graph through a \emph{coherent configuration}. This is a partition of the ordered pairs of vertices into relations with three properties: the pairs $(x,x)$ form a union of relations, reversing all pairs in a relation gives a relation, and the number of $z$ with $(x,z)$ in relation $i$ and $(z,y)$ in relation $j$ depends only on the relation of $(x,y)$. These numbers are the \emph{intersection numbers}. For a graph with some vertices fixed, its \emph{coherent closure} is the coarsest coherent configuration in which adjacency and each fixed vertex are unions of relations. Fixing more vertices gives finer information.
+
+\begin{theorem}\label{thm:tables}
+Let $G$ be a Moore graph of diameter two and degree $k\ge5$. Fix nothing, a vertex, or the two ends of an edge. The coherent closure has $3$, $15$ or $35$ relations respectively, and its intersection numbers are polynomials in $k$.
+\end{theorem}
+
+\begin{proof}
+With nothing fixed, the relations are equality, adjacency and nonadjacency, and the claim is \eqref{eq:moore} for general $k$.
+
+\emph{A vertex $r$.} The vertices split into $\{r\}$, $N(r)$ and the set $\Gamma$ of $k(k-1)$ vertices at distance two. The fibres are the sets $N(a)\setminus\{r\}$ with $a\in N(r)$. On $\Gamma$ let $F$ be the matrix of the relation ``same fibre'', including equality, $B$ that of adjacency, and $O=J-F-B$. A vertex of $\Gamma$ has no neighbour in its own fibre and exactly one in every other fibre. Hence
+\[
+F^2=(k-1)F,\qquad FB=BF=J-F,\qquad B^2=(k-1)I+O .
+\]
+So $I$, $F-I$, $B$, $O$ span an algebra closed under multiplication. This is the antipodal cover of the complete graph on $k$ vertices that Godsil and Hensel \cite{GH92} attach to a Moore graph. The remaining relations are equality at $r$, equality and inequality on $N(r)$, the pairs between $r$ and each of the other two sets, and incidence and nonincidence between $N(r)$ and $\Gamma$. This gives $1+2+2+2+4+4=15$ relations. Products that involve them only count fibres and their elements. All the relations lie in the closure, since each arises from $r$ and adjacency by products and differences.
+
+\emph{An edge $rs$.} Put $R=N(r)\setminus\{s\}$ and $S=N(s)\setminus\{r\}$. There are no edges between $R$ and $S$, since they would close a quadrangle. Each of the other $(k-1)^2$ vertices has one neighbour $a\in R$ and one $b\in S$, and every pair $(a,b)$ arises exactly once. So these vertices are the cells of a grid $C$ with rows $R$ and columns $S$. Two cells in one row or column are not adjacent. A cell $c$ has exactly one neighbour in every row other than its own, namely its common neighbour with the vertex $a'\in R$ of that row, and likewise for columns. Let $R_0$ and $S_0$ be the relations ``same row'' and ``same column'' for distinct cells, $B$ adjacency on $C$ and $O$ the remaining relation. Then
+\[
+R_0^2=(k-2)I+(k-3)R_0,\quad R_0S_0=B+O,\quad R_0B=S_0+O,\quad B^2=(k-2)I+O,
+\]
+and similarly with rows and columns exchanged. So $I,R_0,S_0,B,O$ span an algebra. The valencies are $1$, $k-2$, $k-2$, $k-2$ and $(k-2)(k-3)$. The products with the incidences between cells and $R\cup S$ only count cells in rows and columns. There are $5$ relations on $C$, $2$ on each of $R$ and $S$, $1$ on each of $\{r\}$ and $\{s\}$, and between different sets there are $2\cdot1$ for $\{r\},\{s\}$, $2\cdot 4$ between these points and $R,S$, $2\cdot2$ between these points and $C$, $2\cdot1$ between $R$ and $S$, and $2\cdot 2\cdot 2$ between $C$ and $R,S$. The total is $5+4+2+2+8+4+2+8=35$. Again all of them lie in the closure: the sets are given by $r$, $s$ and adjacency, ``same row'' means having a common neighbour in $R$, ``same column'' means having one in $S$, and the others are differences.
+\end{proof}
+
+Everything computed from these numbers is therefore determined by $k$. This includes the spectrum of $A$ and of the subgraphs on the sets above, interlacing derived from them, and the Terwilliger algebra at a vertex, which is generated by $A$ and the projections to $\{r\}$, $N(r)$ and $\Gamma$. At degree $57$ the standard tests can be carried out. The integrality of the multiplicities is the Hoffman--Singleton theorem, and it holds. Two further tests for strongly regular graphs are described in \cite{BCN89}. The Krein parameters, which must be nonnegative, are positive apart from those that vanish for every graph (computed in exact arithmetic; see Appendix~\ref{app:check}). The absolute bound $3250\le\frac12\cdot1520\cdot1523$ holds with room to spare. We have not carried out the analogous tests for the configurations with $15$ and $35$ relations.
+
+This is the weaker kind of negative result. A new necessary condition on coherent configurations might fail for these tables. It would be a theorem about configurations in general, and degree $57$ would be one case.
+
+Fixing two \emph{nonadjacent} vertices is different. If $u\not\sim v$ have common neighbour $w$, label the other neighbours of $u$ by rows, and those of $v$ by columns. Each row vertex and column vertex are adjacent or have a common neighbour, which lies in the fibre of another neighbour of $w$. This gives a Latin square of order $56$, and its isotopy class is not known to be determined by $k$.
+
+\section{Ranks and Smith forms}\label{sec:ranks}
+
+Reducing $A$ modulo a prime can give information that the real spectrum does not contain. For polynomials in $A$, acting on vectors of sum zero, we can say exactly how much. By the Smith form of a matrix over $\mathbb Z_p$ we mean its list of elementary divisors. Let $Y=\{x\in\mathbb Z^{3250}:\sum x_i=0\}$, a lattice of rank $3249$ preserved by $A$, and put $Y_p=Y\otimes\mathbb Z_p$. On $Y$ we have $(A-7)(A+8)=0$. For $p=3$ and $p=5$ let
+\[
+\gamma_p=\text{the rank of }A-7I\text{ on }Y/pY .
+\]
+
+\begin{theorem}\label{thm:module}
+Let $G$ be a Moore graph of degree $57$. Write $\mathbb Z_p(\lambda)$ for $\mathbb Z_p$ with $A$ acting as $\lambda$, and $R_p=\{(x,y)\in\mathbb Z_p^2:x\equiv y\bmod p\}$ with $A$ acting as $7$ on the first coordinate and $-8$ on the second. As a module over $\mathbb Z_p[A]$,
+\[
+Y_p\cong\begin{cases}
+\mathbb Z_p(7)^{1729}\oplus\mathbb Z_p(-8)^{1520}&\text{if }p\ne3,5,\\
+\mathbb Z_p(7)^{1729-\gamma_p}\oplus\mathbb Z_p(-8)^{1520-\gamma_p}\oplus R_p^{\gamma_p}&\text{if }p=3,5.
+\end{cases}
+\]
+Hence the $p$-rank and the Smith form on $Y_p$ of $h(A)$, for every integer polynomial $h$, are determined by $h$ if $p\ne3,5$, and by $h$ and $\gamma_p$ if $p=3,5$.
+\end{theorem}
+
+\begin{proof}
+If $p\ne3,5$, then $15=7-(-8)$ is invertible in $\mathbb Z_p$, and $(A+8)/15$ and $(7-A)/15$ are complementary projections of $Y_p$.
+
+Let $p$ be $3$ or $5$, so that $15$ is $p$ times a unit. Let $V_7$ and $V_{-8}$ be the eigenspaces in $Y\otimes\mathbb Q_p$, with projections $\pi_1,\pi_2$, and put $M_1=Y_p\cap V_7$ and $M_2=Y_p\cap V_{-8}$. For $y\in Y_p$ we have $(A+8)y=15\,\pi_1(y)\in M_1$, so $p\,\pi_1(Y_p)\subseteq M_1$, and similarly $p\,\pi_2(Y_p)\subseteq M_2$. By Goursat's lemma $Y_p$ consists of the pairs $(x,y)\in\pi_1(Y_p)\oplus\pi_2(Y_p)$ whose classes correspond under an isomorphism $\varphi\colon\pi_1(Y_p)/M_1\to\pi_2(Y_p)/M_2$ of vector spaces over $\mathbb F_p$. Let $\gamma$ be their dimension. Choose a basis $(x_i)$ of $\pi_1(Y_p)$ such that $px_1,\dots,px_\gamma,x_{\gamma+1},\dots$ is a basis of $M_1$, and a basis $(y_i)$ of $\pi_2(Y_p)$ with the same property for $M_2$ such that $y_i$ represents $\varphi(x_i)$ for $i\le\gamma$. Then $Y_p$ is the direct sum of the modules spanned by $x_i+y_i$ and $px_i$ for $i\le\gamma$, each isomorphic to $R_p$, and of the lines spanned by the other basis vectors. On $R_p$ the map $A-7$ has rank one modulo $p$, and on the lines it is $0$ modulo $p$. So $\gamma=\gamma_p$.
+
+The last statement follows, since $h(A)$ acts on each summand in a way that depends only on $h$.
+\end{proof}
+
+So the whole family of such invariants reduces to two integers. If $p$ does not divide $3250=2\cdot5^3\cdot13$, in particular if $p=3$, then $\mathbb Z_p^{3250}$ is the direct sum of $Y_p$ and the constant vectors, and the same holds for the whole space and for all polynomials in $A$ and $J$. For $p=2,5,13$ the constant vectors do not split off, and we make no claim about the whole space.
+
+Clearly $\gamma_p\le1520$. In the other direction \cite{WP4} proves $\gamma_3\ge430$ and $\gamma_5\ge438$, by an argument that uses the matchings of the graph and not only the algebra of $A$ and $J$. It also proves that $\gamma_3$ is even, by using the bilinear form on $Y$ as well as the module. The modules in Theorem~\ref{thm:module} exist for every $\gamma_p$ between $0$ and $1520$, so the module structure alone gives no contradiction. A lower bound above $1520$ would give one, and so would an upper bound below the known lower bounds. The critical group, the torsion of $\mathbb Z^{3250}/(57I-A)\mathbb Z^{3250}$, is closely related and is worked out in \cite{WP3}.
+
+\section{Counting subgraphs}\label{sec:counts}
+
+A third approach counts small configurations and looks for a count that is negative, not an integer, or determined in two incompatible ways. We show that the third cannot happen for the natural local rules, and then discuss the first. We do not study divisibility of the counts.
+
+\subsection{The local rules are consistent}
+
+A \emph{pattern} is a finite graph up to isomorphism, possibly with loops, some of whose vertices carry labels $1,\dots,m$; a vertex may carry several labels, and repeated edges count once. Vertices without labels are \emph{inner}. In a graph $G$ the value of a pattern $F$ is the number of maps from $F$ to $G$ that preserve adjacency and send the labelled vertices to prescribed vertices. Patterns with the same labels are multiplied by taking the disjoint union and merging vertices with the same label, and this multiplies values. We write $F/(a=b)$ for $F$ with $a$ and $b$ merged, $F-v$ for $F$ with $v$ deleted, and $F+ab$ for $F$ with the edge $ab$ added. Let $k$ be a number and $N=k^2+1$. In a Moore graph of degree $k$ the values satisfy these rules.
+\begin{enumerate}
+\item A pattern with a loop or a triangle has value $0$.
+\item If $a,b,c,d$ is a $4$-cycle in $F$, then $F=F/(a=c)+F/(b=d)-F/(a=c,\,b=d)$.
+\item Let $v$ be an inner vertex without a loop. If $v$ has no neighbour, $F=N(F-v)$. If it has one neighbour, $F=k(F-v)$.
+\item If an inner vertex $v$ without a loop has exactly two neighbours $a,b$, then $F=(k-1)(F-v)/(a=b)+(F-v)-(F-v+ab)$.
+\end{enumerate}
+Rules 3 and 4 express $A\mathbf1=k\mathbf1$, the number of vertices and $A^2+A=(k-1)I+J$. Rules 1 and 2 express girth five.
+
+\begin{theorem}\label{thm:confluent}
+For every number $k$, repeated use of rules 1--4 turns each pattern into a linear combination of irreducible patterns, and the result does not depend on the order in which the rules are used. In particular the irreducible patterns are linearly independent modulo the rules. Any values may be given to the connected irreducible patterns without labels; extended multiplicatively, they satisfy every linear consequence of the rules, with products of patterns allowed.
+\end{theorem}
+
+Here a pattern is irreducible if no rule applies to it. Its inner vertices then have degree at least three and it has girth at least five. The smallest irreducible pattern without labels, other than the empty one, is the Petersen graph. So as far as these rules are concerned, the number of Petersen graphs in a Moore graph of degree $57$ could be anything.
+
+\begin{proof}
+Each rule gives $0$ or patterns with fewer vertices, so the process stops. By Newman's lemma, in the form for linear combinations known as the diamond lemma \cite{Ber78}, it is enough to take two rules that apply to the same pattern $F$ and show that their results have a common reduction. Note that all rules remain valid identities after any merging of vertices: in rule 2, if $a$ and $c$ are already equal the two sides agree, and if two consecutive vertices of the cycle have been merged every term has a loop.
+
+\emph{Rules 1 and 2.} Write rule 2 as $(1-e_{ac})(1-e_{bd})F=0$, where $e_{xy}$ is the operation of merging. These operations commute. So for two $4$-cycles both orders give $(1-(1-e)(1-e'))(1-(1-f)(1-f'))F$ with the corresponding operations. A triangle remains a triangle or becomes a loop.
+
+\emph{Rules 3 or 4 at $v$, with a rule at a cycle that avoids $v$.} If the merging leaves the neighbours of $v$ distinct and nonadjacent, the two rules commute. Let $v$ have two neighbours $a,b$. If $a$ and $b$ become equal, the first order gives $k$ times the merged pattern without $v$, and the second gives $(k-1)+1$ times it, since the term with the edge $ab$ has a loop. If $a$ and $b$ are or become adjacent, then $v$ lies in a triangle and has value $0$, and rule 4 gives $0+(F-v)-(F-v)$.
+
+\emph{Rules 2 and 4 on a $4$-cycle $a,v,b,c$ through $v$.} Rule 2 gives $(F-v)+k(F-v)/(a=b)-(F-v)/(a=b)$. Rule 4 gives the same, because $F-v+ab$ contains the triangle $a,b,c$.
+
+\emph{Two inner vertices $u,v$ with rules 3 or 4.} If they are adjacent and have no other neighbours, both orders give $kN$. If $v$ has only the neighbour $u$, and $u$ has the one further neighbour $a$, let $H$ be the pattern without $u$ and $v$. Removing $v$ and then $u$ gives $k^2H$. Rule 4 at $u$ gives $(k-1)H+NH-kH=k^2H$. Next let $u,v$ be adjacent on a path $a,v,u,b$, with $H$ the pattern without them. Rule 4 at $v$ followed by reduction at $u$ gives
+\[
+\begin{aligned}
+&(k-1)(H+ab)+kH-\bigl((k-1)H/(a=b)+H-(H+ab)\bigr)\\
+&\qquad=k(H+ab)+(k-1)H-(k-1)H/(a=b),
+\end{aligned}
+\]
+which is symmetric in $a$ and $b$. If $a=b$, both sides are $0$. Finally, if $u$ and $v$ are not adjacent, the rules at $u$ and $v$ act on disjoint parts of the pattern, apart from the merging and joining of neighbours treated above, and they commute.
+
+This proves that the result is unique. For the last statement, define $f$ on irreducible patterns without labels by the chosen values on connected ones and by multiplication, and on all patterns without labels by reduction. The rules act on one component at a time or, when labels are forgotten after a product, on the product as a whole, so reduction is compatible with products and $f$ satisfies all their consequences.
+\end{proof}
+
+\begin{corollary}\label{cor:tw}
+If $F$ has treewidth at most two, the number of homomorphisms from $F$ to a Moore graph of degree $k$ is a polynomial in $k$.
+\end{corollary}
+
+\begin{proof}
+A graph has treewidth at most two if and only if it has no minor $K_4$, and then it has a vertex with at most two neighbours. The patterns produced by rules 3 and 4 are minors of $F$, so they also have treewidth at most two, and the rules can be applied until nothing is left.
+\end{proof}
+
+This agrees with the theorem of Dvo\v{r}\'ak \cite{Dvo10} and of Dell, Grohe and Rattan \cite{DGR18} that these counts are determined by the coherent closure with nothing fixed. 
+
+Theorem~\ref{thm:confluent} concerns the consequences of these four rules and nothing more. For example, $3251$ labelled vertices of a Moore graph of degree $57$ cannot all be different. Inclusion and exclusion over the pairs of labels that coincide turns this into an equation between patterns with $3251$ labels and no edges. These patterns are irreducible, so the rules do not imply it. Proposition~\ref{prop:different} shows that adding it to the rules gives a system equivalent to existence. The companion paper \cite{WP5} shows that the rules do have unexpected consequences: the count of every pattern can be expressed through counts of planar patterns. By Theorem~\ref{thm:confluent} no consequence of the rules alone is a contradiction. A consequence could still conflict with a further fact, such as nonnegativity or divisibility.
+
+\subsection{Nonnegativity}
+
+Counts are also nonnegative, and more generally certain matrices of counts are positive semidefinite. Used at all sizes, this condition is exactly as strong as existence.
+
+\begin{theorem}\label{thm:positive}
+Let $k\ge2$ be an integer and let $f$ assign a real number to every pattern without labels, with $f(\emptyset)=1$, so that rules 1--4 hold. Suppose that for every $m$ and all finite lists $F_1,\dots,F_s$ of patterns with labels $1,\dots,m$ the matrix $\bigl(f(F_iF_j)\bigr)$ is positive semidefinite, where labels are forgotten after multiplying. Then $f$ is an average of the functions $F\mapsto\hom(F,G)$ over Moore graphs $G$ of degree $k$. In particular such a graph exists.
+\end{theorem}
+
+\begin{proof}
+Consider the patterns with labels $1,\dots,m$ and no inner vertices. Modulo rule 1 they span a commutative algebra generated by the idempotents ``$i$ and $j$ coincide'' and ``$i$ and $j$ are adjacent''. By rule 3 the value of its identity is $N^m$, where $N=k^2+1$. So $f/N^m$ is a positive functional with value $1$ at the identity. It is therefore a probability distribution on the possible answers to the questions which labels coincide and which are adjacent. By rule 3 these distributions are compatible as $m$ grows, and they do not depend on the order of the labels. We obtain a random partition of $\{1,2,\dots\}$ with a random graph on its classes, whose law is invariant under finite permutations.
+
+By Kingman's theorem \cite{Kin78} every class has a limiting frequency. Let $Z$ be the frequency of the class of $1$. The labels $1,\dots,m$ coincide with probability $N/N^m$, so $\mathbb E Z^{m-1}=N^{-(m-1)}$ for every $m$. Hence $Z=1/N$ almost surely, and there are exactly $N$ classes, each of frequency $1/N$. Since the law is invariant under permutations, the labels $1,\dots,m$ may be replaced by $m$ random labels among $1,\dots,M$; letting $M\to\infty$ shows that, given the graph on the classes, the classes of the labels are independent and uniform. Let $D$ be the degree of the class of $1$. A star with $j$ leaves has value $Nk^j$ by rule 3, so $\mathbb E(D/N)^j=(k/N)^j$ for every $j$, and $D=k$ almost surely. By rule 1 there are no loops or triangles. By rule 2 the probability that four labels form a $4$-cycle with both pairs of opposite vertices different is $0$. So the graph on the classes is almost surely $k$-regular of girth at least five on $k^2+1$ vertices, that is, a Moore graph. Giving every vertex of a pattern $F$ its own label shows that $f(F)$ is $N^{|F|}$ times the probability that all edges of $F$ are present, which is $\mathbb E\hom(F,G)$.
+\end{proof}
+
+The idea of characterising homomorphism counts by positivity is that of Freedman, Lov\'asz and Schrijver \cite{FLS07}. By compactness, if no Moore graph of degree $57$ exists, then some finite part of this system of conditions is already infeasible. Theorem~\ref{thm:positive} gives no bound on its size.
+
+Nonnegativity can also be replaced by one more equation. Let $N=k^2+1$, and let \textup{(D)} say that $N+1$ labelled vertices are never all different.
+
+\begin{proposition}\label{prop:different}
+Let $k\ge2$ be an integer. If rules 1--4 and \textup{(D)}, with products of patterns allowed and labels forgotten afterwards, do not imply that the empty pattern has value $0$, then a Moore graph of degree $k$ exists.
+\end{proposition}
+
+\begin{proof}
+By assumption there is a linear function $f$ on patterns without labels that satisfies all these equations and has $f(\emptyset)=1$. For labels $i,j$ let $e_{ij}$ and $a_{ij}$ be the patterns ``$i$ and $j$ coincide'' and ``$i$ and $j$ are adjacent''. Both are idempotent. Put $D=\prod_{1\le i<j\le N}(1-e_{ij})$. Expanding and using rule 3 gives $f(D)=N(N-1)\cdots1=N!\ne0$. Since $D$ is the sum of the products
+\[
+D_H=D\prod_{ij\in H}a_{ij}\prod_{ij\notin H}(1-a_{ij})
+\]
+over all graphs $H$ on $\{1,\dots,N\}$, some $H$ has $f(D_H)\ne0$. If $v$ is one more label, then \textup{(D)} gives $D\prod_i(1-e_{vi})=0$, and $De_{vi}e_{vj}=0$ for $i\ne j$, so $D=D\sum_ie_{vi}$. Multiply $D_H$ by the edge $a_{iv}$ and forget the label $v$. By rule 3 the value is $kf(D_H)$, and by the last formula it is the degree of $i$ in $H$ times $f(D_H)$. So $H$ is $k$-regular. By rule 1 it has no triangle. If it had a $4$-cycle, rule 2 would express $D_H$ by terms in which two of the labels $1,\dots,N$ coincide, and these are $0$. So $H$ is $k$-regular of girth at least five on $k^2+1$ vertices.
+\end{proof}
+
+\begin{remark}
+The classical proof that excludes most degrees is part of the system in Theorem~\ref{thm:positive}. Let $E$ be the projection to an eigenspace of $A$ on vectors of sum zero, written as a polynomial in $A$ and $J$, and let $\mu$ be its trace as computed by the rules. The projection of $E^{\otimes j}$ to antisymmetric tensors has trace $\mu(\mu-1)\cdots(\mu-j+1)/j!$, and positivity requires this to be nonnegative for all $j$. That holds only if $\mu$ is an integer. For degree $4$ the smaller multiplicity is about $6.89$, and the condition first fails for $j=8$. For degree $57$ the multiplicities are the integers $1520$ and $1729$, and it never fails.
+\end{remark}
+
+What do small sizes give at degree $57$? We computed this for induced subgraphs with at most $14$ vertices. All their counts are combinations of $30$ unknown ones, the counts of the graphs with minimum degree at least three and girth at least five, which include the number $P$ of Petersen subgraphs. Requiring all $422{,}830$ counts to be nonnegative leaves
+\[
+0\le P\le266{,}266{,}000,
+\]
+and both ends are attained with every other unknown count equal to zero. The upper end is the trivial bound of Section~\ref{sec:petersen}. This is a computation, checked by two programs at the two end points. The program is not included with this paper. At degrees $4$, $5$, $6$ and $8$ the same test does give contradictions. In our judgement they occur because a small subgraph and its neighbours nearly fill a graph with so few vertices.
+
+\section{A few branches at one root}\label{sec:windows}
+
+The most detailed information in this paper is local. Fix a vertex $r$, the \emph{root}. Each neighbour $a$ of $r$ has, as in Section~\ref{sec:tables}, a fibre $L_a=N(a)\setminus\{r\}$ of $k-1$ \emph{leaves}. Between two fibres the edges form a perfect matching, and two nonadjacent leaves in different fibres have exactly one common neighbour. Choose $t$ of the $k$ fibres and call them \emph{inside}.
+
+\begin{definition}
+An \emph{exact window} $L(k,t)$ consists of $k$ fibres of $k-1$ leaves, $t$ of them inside, and a perfect matching between every two fibres of which at least one is inside, such that any two leaves in different inside fibres are joined by exactly one path of length one or two.
+\end{definition}
+
+Every Moore graph contains exact windows for every $t$, at every root. An exact window satisfies everything that the definition of a Moore graph says about pairs of inside leaves. Only the edges between the outside fibres are missing.
+
+\begin{proposition}[computed]\label{prop:windows}
+Exact windows $L(57,t)$ exist for $t\le7$.
+\end{proposition}
+
+Explicit examples with $5$, $6$ and $7$ inside fibres, and a program that checks them, are in the collection \cite{WPnotes}. Leaving out inside fibres of an exact window gives another one. So no argument that uses only the edges meeting seven branches at one root proves nonexistence, unless it also uses some condition by which the seven branches were chosen. Whether an $L(57,8)$ exists is open. An exact window with at least $53$ inside fibres extends to a Moore graph \cite{WPnotes}, so at that end the question is the original one.
+
+\subsection{Spectra and windows}
+
+One might combine a window with the spectrum of the whole graph. For few inside fibres this gives nothing.
+
+\begin{theorem}\label{thm:completion}
+Let an exact window $L(57,t)$ with $t\le26$ be given. Then there is a real symmetric matrix $A$ of order $3250$ that satisfies \eqref{eq:moore}, has trace $0$ and the spectrum of a Moore graph, and agrees with the window in all entries except those between two outside leaves.
+\end{theorem}
+
+\begin{proof}
+Let $s=57-t$. Let $P$ be the adjacency matrix of the inside leaves and $Q$ the matrix of adjacencies with rows indexed by outside leaves and columns by inside leaves. The entries of $A$ at the root, at its neighbours, and between inside and outside leaves are given. On vectors constant on each fibre we let the unknown block $B$ act as in a Moore graph, by the adjacency of the $s$ outside fibres. This part has eigenvalues $7$ and $-8$ with multiplicity $57$ each, besides $57$. What is left are the spaces $V$ and $W$ of vectors with sum zero on each inside, respectively outside, fibre. Their dimensions are $55t$ and $55s$, and $Q$ maps $V$ to $W$. We need a symmetric $B$ on $W$ with
+\begin{equation}\label{eq:blocks}
+P^2+P+Q^{\mathsf T}Q=56,\qquad QP+BQ+Q=0,\qquad QQ^{\mathsf T}+B^2+B=56 .
+\end{equation}
+The first equation holds because the window is exact. It implies that $Q^{\mathsf T}Q$ acts as $56-\theta-\theta^2=(7-\theta)(8+\theta)$ on the eigenspace $V_\theta$ of $P$. So $-8\le\theta\le7$, and $\ker Q\cap V=V_7\oplus V_{-8}$. Let $m_7$ and $m_{-8}$ be the dimensions of these two spaces. The spaces $QV_\theta$ for the other $\theta$ are pairwise orthogonal. Let $B$ act on $QV_\theta$ as $-(1+\theta)$. Then the second equation holds, and the third holds on $QV$, since $(1+\theta)^2-(1+\theta)=\theta^2+\theta$.
+
+The orthogonal complement of $QV$ in $W$ is the kernel of $Q^{\mathsf T}$. Its dimension is $55s-55t+m_7+m_{-8}$. There the third equation allows $B$ to have eigenvalues $7$ and $-8$. Since $1672=1729-57$ and $1463=1520-57$, we give them multiplicities $1672-55t+m_{-8}$ and $1463-55t+m_7$. For $t\le26$ these numbers are positive, and their sum is the dimension. For $x\in V_\theta$ with $\theta\ne7,-8$, the span of $x$ and $Qx$ contributes one eigenvalue $7$ and one $-8$, because its trace is $-1$. So on $V\oplus W$ the matrix has eigenvalue $7$ with multiplicity $(55t-m_7-m_{-8})+m_7+(1672-55t+m_{-8})=1672$, and $-8$ with multiplicity $1463$. These are the multiplicities in a Moore graph, so the whole spectrum is correct and the trace is $0$.
+\end{proof}
+
+The diagonal entries of $A$ at outside leaves have sum zero but need not vanish individually. An argument that uses this is not excluded.
+
+\subsection{Large degree}
+
+Perhaps the examples for $t\le7$ are accidents of degree $57$. The next result says that for a fixed number of branches examples exist at every large degree, even with prescribed short cycles and signs. It is proved from a theorem of Barber, K\"uhn, Lo, Osthus and Taylor \cite{BKLOT}.
+
+Number the inside fibres $1,\dots,t$ and order each of them. Then every inside matching has a sign. A cycle of inside leaves that passes through the fibres $i_1,\dots,i_\ell$ spells a cyclic word of length $\ell$, which we consider up to rotation and reversal. Any three cyclically consecutive letters are different. Words of length three and four would give triangles and quadrangles and do not occur.
+
+\begin{theorem}\label{thm:large}
+Fix $t\ge3$, $M$ and $b$. For every sufficiently large $k$ the following holds. Choose a number between $0$ and $b$ for each cyclic word of length $5,\dots,M$ of the above kind, and a sign for each of the $\binom t2$ inside matchings. Then some exact window $L(k,t)$ has exactly these numbers of inside cycles and these signs.
+\end{theorem}
+
+\begin{proof}
+Put $n=k-1$.
+
+\emph{Inside matchings.} Choose them independently and uniformly among all perfect matchings. The numbers of cycles that spell the finitely many words of length at most $M$, including lengths three and four, converge jointly to independent Poisson variables with positive means. This is the method of moments: the expected number of cycles that spell a given word converges to the inverse of the order of its symmetry group, and configurations of overlapping cycles have more edges than vertices, so their expected number tends to $0$. Exchanging the partners of two random leaves in one matching preserves the distribution, reverses that sign, and with probability $1-O(1/n)$ changes none of these cycles. So in the limit the signs are uniform and independent of the cycle numbers. Hence for large $n$ the prescribed numbers and signs, with no cycle of length three or four, occur with positive probability. Fix such matchings.
+
+\emph{Outside matchings.} Two inside leaves in different fibres are joined by at most one path of length one or two through inside leaves. Let $\mathcal G$ be the graph on the inside leaves that joins two leaves in different fibres when there is no such path. Each leaf has $n-1-(t-2)=n-t+1=:q$ neighbours in every other fibre. Add a set $W$ of $q$ new vertices, one for each outside fibre, joined to all leaves. We want to partition the edges of the resulting graph $\mathcal G^+$ into complete graphs $K_{t+1}$, each with one vertex in every fibre and one in $W$. For such a partition, the $n$ complete graphs that contain $w\in W$ meet each fibre in all its leaves. We let them be the leaves of the outside fibre $w$, each adjacent to its $t$ inside leaves, and obtain an exact window.
+
+Theorem~1.2 of \cite{BKLOT} gives such a partition for a $(t+1)$-partite graph if the parts have the same size $q$, every vertex has the same number of neighbours in every part other than its own, this number is at least $(1-c)q$ for a certain constant $c>0$ that depends only on $t$, and $q$ is large. Here $W$ is smaller than the fibres by $t-1$. We repair this as follows. Choose a set $S$ consisting of $t-1$ leaves from each fibre. For each edge of $\mathcal G$ inside $S$ choose a $K_{t+1}$ that contains it and whose other vertices lie outside $S$ and have not been used. Remove the edges of these complete graphs. Now take the vertices $x\in S$ one at a time. The remaining neighbours of $x$ lie outside $S$. They form $t$ sets of equal size, one in each other part, and this size is at least $q-t^2$. Each vertex outside $S$ has lost at most one edge to each part for every complete graph that contains it, and there are at most $|S|+1$ of these. So among the remaining neighbours of $x$ every vertex is joined to all but a bounded number of the vertices in each other part. By Hall's theorem, applied to one part after another, the neighbours of $x$ can be partitioned into complete graphs $K_t$. Together with $x$ they use all edges at $x$. Remove their edges and continue. At the end all edges at $S$ are used. Delete $S$. Every part now has size $q$, and at each vertex the numbers of edges to the other parts are still equal, since each $K_{t+1}$ used one of each. Each vertex misses a bounded number of vertices in every other part. So the cited theorem applies.
+\end{proof}
+
+No Moore graph has degree above $57$. So no argument that works for all large degrees can exclude them from the edges meeting a fixed number of branches, even if it also prescribes the numbers of short inside cycles and the signs of the inside matchings. Windows chosen by other properties are not covered. The theorem gives no value of $k$ from which it applies, and it says nothing about $57$ itself.
+
+\begin{remark}[heuristic]\label{rem:heuristic}
+How many branches might be needed? Put $n=k-1$ and choose all matchings of a window at random. For large $n$ and fixed $t$ there are about $(n!)^{n(t-1)}$ choices, up to relabelling the leaves within each outside fibre and to lower order in the exponent. For one pair of inside fibres the $n-1$ matchings through the other fibres, together with the direct matching, must cover each pair of leaves once, and a random choice does this with probability about $e^{-n^2}$. If the $\binom t2$ pairs were independent, the expected number of windows would change from large to small near $t=2(\ln n-1)$. For $k=57$ this is about $6.05$. Above that value windows should exist only for a structural reason. The known $L(57,7)$ is far from random: it contains a Hoffman--Singleton graph.
+\end{remark}
+
+\subsection{Chosen windows}
+
+Proposition~\ref{prop:windows} answers arguments that apply to \emph{every} choice of seven branches. An argument may also choose the branches well. By an averaging or an extremal argument, some window of every Moore graph has an additional property $E$. To answer such an argument one needs an exact window with property $E$, and for several natural properties none is known at $t=7$. We give two examples.
+
+The \emph{return map} of three inside fibres is the permutation of the first obtained by following the matchings to the second, to the third, and back. By \cite{WP1} every Moore graph of degree $57$ has a root with three fibres whose return map is not an involution. So it has an exact window with seven inside fibres that include these three. In the known $L(57,7)$ all $35$ return maps are involutions. The known $L(57,6)$ does contain return maps that are not. Hence if every exact $L(57,7)$ had only involutive return maps, no Moore graph of degree $57$ would exist. We have no reason to expect that.
+
+Similarly, in a Moore graph of degree $57$ every root has a set of seven fibres with at most $266$ pentagons among their leaves \cite{WPnotes}. The known $L(57,7)$ has $504$.
+
+\section{Signs of permutations}\label{sec:signs}
+
+Signs are not covered by the previous sections, because the sign of a permutation of $56$ points is not a count of bounded configurations. They give the strongest restriction in \cite{WP1}. We show that two identities proved there are also satisfied by signs that we can write down.
+
+Let $G$ be a Moore graph of degree $57$, and order every neighbourhood. For nonadjacent $p\ne q$ with common neighbour $w$, the \emph{transport} $N(p)\to N(q)$ fixes $w$ and sends every other $x$ to the common neighbour of $x$ and $q$. Let $X_{pq}\in\mathbb F_2$ be $0$ if it is even and $1$ if it is odd, with respect to the chosen orders. Put $X_{pq}=0$ if $p=q$ or $p\sim q$. Then $X$ is symmetric. For an edge $uv$ put $C_{uv}=(AX+XA)_{uv}$, and put $C_{uv}=0$ otherwise. All equations in this section are over $\mathbb F_2$. We consider two identities.
+\begin{enumerate}
+\item[(S1)] If $p\not\sim q$ have common neighbour $w$, then $(AX+XA+X)_{pq}=C_{wp}+C_{wq}$.
+\item[(S2)] The sum of $C$ over the edges of every pentagon is $1$.
+\end{enumerate}
+These are Lemma~7.2 and Theorem~7.3 of \cite{WP1} for $k=57$, in additive notation. The two-colouring of the vertices in that paper is a consequence of (S2).
+
+\begin{theorem}\label{thm:signs}
+Let $G$ be a Moore graph of degree $57$ and let $x\in\mathbb F_2^{3250}$ have an odd number of entries $1$. There is a symmetric matrix $X$ over $\mathbb F_2$, zero on the diagonal and on edges, that satisfies \textup{(S1)} and \textup{(S2)} and has $C_{uv}=1+x_u+x_v$ on every edge. Moreover $X_{pq}+X_{qs}+X_{sp}=0$ for any three neighbours $p,q,s$ of a vertex.
+\end{theorem}
+
+The last condition would say that every return map is even. So no combination of (S1) and (S2), over any set of pairs and pentagons, gives a contradiction, even together with that condition. The stand-in is conditional: it is a different assignment of signs on a hypothetical graph $G$. This is what is needed, since an argument by contradiction also starts from $G$.
+
+\begin{proof}
+Let $D$ be the diagonal matrix with entries $x_v$, and let $C=A+DA+AD$, so that $C_{uv}=1+x_u+x_v$ on edges and $C=0$ elsewhere. The sum of $C$ over the $92{,}625$ edges is $92625+57\sum x_v=0$.
+
+We first find a matrix $\Gamma$, zero outside the edges, with $\Gamma+\Gamma^{\mathsf T}=C$ and $\Gamma\mathbf1=0$. Start with any $\Gamma$ that satisfies the first condition. The sum of all its entries is the sum of $C$ over the edges, which is $0$, so an even number of rows have sum $1$. Join them in pairs by paths, and for each edge $uv$ of a path add $1$ to both $\Gamma_{uv}$ and $\Gamma_{vu}$. This keeps the first condition and corrects the two rows at the ends.
+
+Put $X=A\Gamma+\Gamma^{\mathsf T}A$. It is symmetric, with zero diagonal because $(A\Gamma)_{vv}=(\Gamma^{\mathsf T}A)_{vv}$. Since $G$ has no triangles it vanishes on edges. If $p\not\sim q$ have common neighbour $w$, then $X_{pq}=\Gamma_{wp}+\Gamma_{wq}$. This proves the last statement of the theorem.
+
+Modulo $2$ we have $A^2=A+J$ and $A\mathbf1=\mathbf1$, hence $A^3=A^2+AJ=A$. Put $g=\Gamma^{\mathsf T}\mathbf1=(\Gamma+\Gamma^{\mathsf T})\mathbf1=C\mathbf1=\mathbf1+x+Ax$. Then
+\[
+AX+XA=A^2\Gamma+\Gamma^{\mathsf T}A^2+A(\Gamma+\Gamma^{\mathsf T})A=X+\mathbf1g^{\mathsf T}+g\mathbf1^{\mathsf T}+ACA,
+\]
+and
+\[
+ACA=A^3+ADA^2+A^2DA=A+(Ax)\mathbf1^{\mathsf T}+\mathbf1(Ax)^{\mathsf T},
+\]
+since $ADJ=(Ax)\mathbf1^{\mathsf T}$ and the two terms $ADA$ cancel. Together these give, for all $p,q$,
+\begin{equation}\label{eq:sign}
+(AX+XA+X)_{pq}=A_{pq}+x_p+x_q .
+\end{equation}
+On an edge $X_{pq}=0$, so the left side of \eqref{eq:sign} is $(AX+XA)_{pq}$ and equals $1+x_p+x_q$. So the matrix $C$ computed from $X$ is the one we started with. If $p\not\sim q$ have common neighbour $w$, the right side is $x_p+x_q=C_{wp}+C_{wq}$, which is (S1). On a pentagon each $x_v$ occurs twice in the sum of $C$, which is therefore $5=1$. This is (S2).
+\end{proof}
+
+Theorem~\ref{thm:signs} concerns these two identities only. Signs are also tied to the graph in other ways. The cycle lengths of a return map determine its sign, and \cite{WP1} proves relations between signs and cycle lengths. We do not claim that the matrices $X$ respect them, and Section~\ref{sec:combine} gives a case in which they do not. A new identity for signs could fail for the matrices $X$ constructed here, and the theorem gives a quick way to test one.
+
+\section{Petersen subgraphs: bounds in one direction}\label{sec:petersen}
+
+Let $P$ be the number of Petersen subgraphs of a Moore graph of degree $57$. A \emph{claw} is a vertex with three of its neighbours. By \cite[Lemma~2.3]{WP1} the number of Petersen subgraphs that contain a claw is the number of $2$-cycles of its return map, a permutation of $56$ points without fixed points. So it is at most $28$. There are $3250\binom{57}3=95{,}095{,}000$ claws, and a Petersen graph contains ten, one for each vertex. Hence
+\[
+P\le\tfrac{28}{10}\cdot95{,}095{,}000=266{,}266{,}000 .
+\]
+The Hoffman--Singleton graph attains the corresponding bound. At degree $57$, \cite{WP1} proves $P\le266{,}178{,}412$.
+
+A contradiction could come from a lower bound for $P$ that exceeds this. We know of no positive lower bound. Whether $P>0$ is a problem of Godsil, listed in \cite{Mar}. The restrictions on $P$ that we know are all upper bounds, so they say nothing against a graph with few Petersen subgraphs. At $P=0$ the counts up to $14$ vertices are consistent (Section~\ref{sec:counts}), and there are exact windows $L(57,5)$ with no Petersen subgraph \cite{WPnotes}.
+
+A natural approach to a lower bound is to prove that every exact window with $t$ inside fibres contains at least $\rho$ Petersen subgraphs through the root and three inside branches, and then to average over windows. The next statement shows what this needs.
+
+\begin{proposition}\label{prop:average}
+Let $3\le t\le11$. Suppose that every exact window $L(57,t)$ contains at least $\rho$ Petersen subgraphs through the root and three inside branches, and that the lower bound for $P$ obtained by averaging $\rho$ over all windows exceeds $266{,}178{,}412$. Then in every exact window $L(57,t)$ the return map of any three inside fibres is an involution.
+\end{proposition}
+
+\begin{proof}
+Suppose some exact window has a return map that is not an involution. The cycles of this map of length at least three contain an even number of points, which is at least four. So it has at most $26$ cycles of length two, and $\rho$ is at most $28\binom t3-2$. Averaging $\rho$ over all windows in a Moore graph gives that the mean number of Petersen subgraphs per claw is at least $\rho/\binom t3$. This contradicts the upper bound only if
+\[
+28-\frac{\rho}{\binom t3}<\frac{10\,(266{,}266{,}000-266{,}178{,}412)}{95{,}095{,}000}<0.00922 .
+\]
+But $2/\binom t3\ge2/165>0.0121$ for $t\le11$.
+\end{proof}
+
+For $t\le6$ the known windows show that not all return maps are involutions. For $7\le t\le11$ the condition in Proposition~\ref{prop:average}, if it were true, would already contradict the existence of a claw whose return map is not an involution, and no averaging would be needed.
+
+\section{Combining several kinds of information}\label{sec:combine}
+
+Every result so far concerns one kind of information, apart from Theorem~\ref{thm:completion}, which combines windows with the spectrum, and Theorem~\ref{thm:large}, which combines windows with short cycles and signs. An argument may use several kinds together. \textbf{We have no theorem that excludes this}, and it is the main limitation of this paper.
+
+Separate stand-ins need not be compatible, and one pair is not. The largest value $P=266{,}266{,}000$ is consistent with the counts up to $14$ vertices, and it means that every return map is an involution. By \cite{WP1} the signs then satisfy
+\[
+(X\mathbf1)_u+(X\mathbf1)_v+C_{uv}=0
+\]
+on every edge $uv$. For the matrices of Theorem~\ref{thm:signs} we have $X\mathbf1=\mathbf1+x+Ax$, so the left side is $1+(Ax)_u+(Ax)_v$. If it were zero on every edge, then $Ax$ would be a proper two-colouring of $G$, but $G$ contains pentagons. This is how \cite{WP1} excludes the largest value. So a combination of counts and signs does prove something. What it gives is an upper bound for $P$ slightly below the trivial one, and by Section~\ref{sec:petersen} this is no contradiction.
+
+Our judgement is that the combinations considered here are unlikely to go much further. We know of no other relation that links two of the kinds and is violated by a pair of our stand-ins. But nobody has shown that the others can be made compatible. For example, a window also fixes some of the transports in Section~\ref{sec:signs}, and we have not shown that their signs extend to a solution of (S1) and (S2) on the remaining pairs. A reader who wants to find a gap should start here.
+
+\section{What is left}\label{sec:left}
+
+This section is judgement. By Theorem~\ref{thm:local} a proof must use more than the matrix equation and the spectrum modulo $m$ or over the reals. Proposition~\ref{prop:integers} shows that it is enough to know that the entries of $A$ are integers. The results above suggest where this could happen.
+
+\begin{enumerate}
+\item \emph{Eight or more branches at one root.} We know no $L(57,8)$. A proof that there is none would settle the question, but it would prove more than nonexistence of the graph. By Theorem~\ref{thm:completion} spectrum and trace alone do not give it.
+\item \emph{A well-chosen window with seven branches or fewer.} It would suffice to show that no exact window has some property that one window of every Moore graph must have.
+\item \emph{Many roots at once.} Every pair of nonadjacent vertices gives a Latin square of order $56$, and there are $5{,}187{,}000$ such pairs. The squares constrain each other through the whole graph. None of our stand-ins addresses an argument that uses all of them.
+\item \emph{A lower bound on the number of Petersen subgraphs}, if it is close to the maximum.
+\item \emph{A better bound on a rank.} A bound $\gamma_3>1520$ or $\gamma_5>1520$ would suffice, as would an upper bound below $430$ or $438$. The known bounds are far from this.
+\end{enumerate}
+
+Every item has to be handled by an argument that separates degree $57$ from degree $7$, where a graph exists. This excludes many attractive ideas at once. An argument valid for all $k$ would exclude the Hoffman--Singleton graph.
+
+\subsection*{A test for new ideas}
+
+Before developing an argument it is worth writing down exactly which properties of the graph it uses, and then asking the following.
+\begin{enumerate}
+\item Would it apply to the Petersen and Hoffman--Singleton graphs? If so, it is wrong.
+\item Would it apply if the edges were replaced by real weights, or by integers modulo some $m$? If so, compare it with Theorem~\ref{thm:local}.
+\item Does it use only quantities that are polynomials in $k$? If so, it is a new test for the tables in Theorem~\ref{thm:tables}, and can be evaluated at $57$ immediately.
+\item Does it use only relations between numbers of subgraphs that follow from rules 1--4? By Theorem~\ref{thm:confluent} it cannot succeed without a further fact about the counts.
+\item Does it look at no more than seven branches at one root? It can then be tried on the explicit windows.
+\item Does it give a bound on $P$ from above? By itself that contradicts nothing.
+\item Does it use only ranks or elementary divisors of polynomials in $A$? If so, compare it with Theorem~\ref{thm:module}.
+\item Does it use signs only through (S1) and (S2)? By Theorem~\ref{thm:signs} it cannot succeed.
+\end{enumerate}
+If the answer to every question is no, we know of no result in this paper that stands in the way.
+
+\appendix
+\section{Checks}\label{app:check}
+
+The script \texttt{check\_obstacles.py} accompanies this paper and uses only the Python standard library. It checks in exact arithmetic the two lattice models in the proof of Theorem~\ref{thm:local}; the numbers $3$, $15$ and $35$ and the displayed products in the proof of Theorem~\ref{thm:tables}, on the Hoffman--Singleton graph; the Krein parameters at degree $57$; the result of applying rules 1--4 in random orders to random patterns, for several $k$; the values of reduced patterns on the Petersen graph; equation \eqref{eq:sign}, (S1) and (S2) on the Petersen and Hoffman--Singleton graphs, where it holds because their degrees are also odd; and the arithmetic of Theorem~\ref{thm:completion} and Proposition~\ref{prop:average}. The proofs do not depend on these checks. The exact windows are checked by the program in \cite{WPnotes}. The computation with subgraphs of up to $14$ vertices is not part of the script.
+
+\begin{thebibliography}{99}
+\bibitem{BKLOT} B.~Barber, D.~K\"uhn, A.~Lo, D.~Osthus and A.~Taylor, \href{https://arxiv.org/abs/1603.01043}{Clique decompositions of multipartite graphs and completion of Latin squares}, \emph{J. Combin. Theory Ser. A} 151 (2017), 146--201.
+\bibitem{Ber78} G.~M. Bergman, The diamond lemma for ring theory, \emph{Adv. Math.} 29 (1978), 178--218.
+\bibitem{BCN89} A.~E. Brouwer, A.~M. Cohen and A.~Neumaier, \emph{Distance-Regular Graphs}, Springer, 1989.
+\bibitem{Chv09} V.~Chv\'atal, \href{https://arxiv.org/abs/0906.5389}{Comparison of two techniques for proving nonexistence of strongly regular graphs}, arXiv:0906.5389 (2009).
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{DGR18} H.~Dell, M.~Grohe and G.~Rattan, \href{https://doi.org/10.4230/LIPIcs.ICALP.2018.40}{Lov\'asz meets Weisfeiler and Leman}, in \emph{ICALP 2018}, LIPIcs 107, 40:1--40:14.
+\bibitem{Dvo10} Z.~Dvo\v{r}\'ak, On recognizing graphs by numbers of homomorphisms, \emph{J. Graph Theory} 64 (2010), 330--342.
+\bibitem{WP1} J.~Eames, The missing Moore graph is not built from Petersen graphs, working paper no.~1 in \cite{WPnotes}.
+\bibitem{WP3} J.~Eames, The critical group of a degree-57 Moore graph from its five-rank, working paper no.~3 in \cite{WPnotes}.
+\bibitem{WP4} J.~Eames, Rank bounds in characteristics three and five for the missing Moore graph, working paper no.~4 in \cite{WPnotes}.
+\bibitem{WP5} J.~Eames, An explicit planar formula for swapping two vertices of a Moore graph, working paper no.~5 in \cite{WPnotes}.
+\bibitem{WPnotes} J.~Eames, \emph{The degree-57 Moore graph problem}, collection of working papers, notes, data and programs, \url{https://github.com/5pence5/moore-57-wip}.
+\bibitem{FK22} V.~Faber and J.~Keegan, \href{https://arxiv.org/abs/2210.09577}{Existence of a Moore graph of degree 57 is still open}, arXiv:2210.09577 (2022).
+\bibitem{FLS07} M.~Freedman, L.~Lov\'asz and A.~Schrijver, \href{https://arxiv.org/abs/math/0404468}{Reflection positivity, rank connectivity, and homomorphism of graphs}, \emph{J. Amer. Math. Soc.} 20 (2007), 37--51.
+\bibitem{Gar26} F.~Garbe, \href{https://arxiv.org/abs/2611.26037}{An improved Moore bound for girths seven and eleven}, arXiv:2611.26037 (2026).
+\bibitem{GH92} C.~D. Godsil and A.~D. Hensel, Distance regular covers of the complete graph, \emph{J. Combin. Theory Ser. B} 56 (1992), 205--238.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Ish26} Y.~Ishida, \href{https://arxiv.org/abs/2606.29183}{No involutions in the missing Moore graph}, arXiv:2606.29183 (2026).
+\bibitem{Kin78} J.~F.~C. Kingman, The representation of partition structures, \emph{J. London Math. Soc. (2)} 18 (1978), 374--380.
+\bibitem{MS10} M.~Ma\v{c}aj and J.~\v{S}ir\'a\v{n}, Search for properties of the missing Moore graph, \emph{Linear Algebra Appl.} 432 (2010), 2381--2398.
+\bibitem{Mak20} A.~A. Makhnev, \href{https://arxiv.org/abs/2010.13443}{Moore graph with parameters $(3250,57,0,1)$ does not exist}, arXiv:2010.13443 (2020).
+\bibitem{Mar} W.~J. Martin, Some open problems in algebraic combinatorics, \url{https://users.wpi.edu/~martin/RESEARCH/open.html}.
+\bibitem{SM26b} D.~H. Smith and R.~Montemanni, \href{https://doi.org/10.3390/math14234318}{A Moore graph of diameter 2 and degree 57 cannot be constructed using a group of derangements}, \emph{Mathematics} 14 (2026), 4318.
+\end{thebibliography}
+
+\end{document}

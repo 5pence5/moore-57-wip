@@ -244,9 +244,9 @@ Theorem~\ref{thm:main} applies to graphs that are not Moore graphs. Suppose $G$ 
 
 \section{What the formula does not do}
 
-One could hope to use the formula against degree $57$. Resolving the crossings of a pattern in two different ways gives two planar expressions for the same number, and for a degree with no graph the two might disagree. They cannot disagree if they are compared only by the local rules for counting. These rules say that there are no loops or triangles, that two vertices have at most one common neighbour, and how to remove a vertex with at most two neighbours. We have a proof that the local rules are consistent for every value of $k$, including degrees for which there is no graph. It will appear in a separate working paper, now in preparation. Nothing else in this note depends on it.
+One could hope to use the formula against degree $57$. Resolving the crossings of a pattern in two different ways gives two planar expressions for the same number, and for a degree with no graph the two might disagree. They cannot disagree if they are compared only by the local rules for counting. These rules say that there are no loops or triangles, that two vertices have at most one common neighbour, and how to remove a vertex with at most two neighbours. The local rules are consistent for every value of $k$, including degrees for which there is no graph \cite[Theorem~5.1]{WP7}. Nothing else in this note depends on it.
 
-Consistency of the local rules should not be read as consistency of every equation that holds in a Moore graph. A graph on $k^2+1$ vertices also satisfies the equation saying that $k^2+2$ vertices cannot all be different. The same work shows that the local rules do not imply this equation, and that together with it they are equivalent to the existence of the graph. So the formula moves the existence question to planar graphs, and leaves it open.
+Consistency of the local rules should not be read as consistency of every equation that holds in a Moore graph. A graph on $k^2+1$ vertices also satisfies the equation saying that $k^2+2$ vertices cannot all be different. The same paper shows that the local rules do not imply this equation, and that together with it they are equivalent to the existence of the graph \cite[Proposition~5.4]{WP7}. So the formula moves the existence question to planar graphs, and leaves it open.
 
 \section{Computer check}\label{sec:check}
 
@@ -267,6 +267,7 @@ The proofs above do not use a computer. The program \texttt{check\_swap.py}, sup
 \bibitem{Ren19a} Y.~Ren, \href{https://arxiv.org/abs/1903.02012}{Universal skein theory for group actions}, \emph{Adv. Math.} 356 (2019), 106804. Theorem numbers refer to arXiv:1903.02012.
 \bibitem{Ren19b} Y.~Ren, \href{https://arxiv.org/abs/1910.09723}{A generating problem for subfactors}, arXiv:1910.09723 (2019).
 \bibitem{Sch20} S.~Schmidt, \href{https://arxiv.org/abs/1906.06537}{On the quantum symmetry of distance-transitive graphs}, \emph{Adv. Math.} 368 (2020), 107150. Theorem numbers refer to arXiv:1906.06537.
+\bibitem{WP7} J.~Eames, Why it is hard to rule out the missing Moore graph, working paper no.~7 in \emph{The degree-57 Moore graph problem}, \url{https://github.com/5pence5/moore-57-wip}.
 \end{thebibliography}
 
 \end{document}
