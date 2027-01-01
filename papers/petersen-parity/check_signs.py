@@ -410,18 +410,17 @@ def sections_8_9_arithmetic():
     from fractions import Fraction as Q
 
     n, edges, d = 3250, 92625, 377
-    norm = 120 * d + d * d - 16 * 65 * d + 64 * n
-    tot = 65 * d - 8 * n
-    assert (norm, tot, norm + tot) == (3289, -1495, 1794) and 56 * 32 <= 1794 < 56 * 33
-    assert norm - (n - d) == 416
-    Qt = lambda t: 70 * t**4 - 1264 * t**3 + 6237 * t**2 - 1264 * t - 17129
-    for t in (Q(1, 1), Q(3, 1), Q(7, 2)):  # Q(t) = (1+t^2)(6(57+t^2)+(79-8t)^2) - 416(57+t^2)
-        assert Qt(t) == (1 + t * t) * (6 * (57 + t * t) + (79 - 8 * t) ** 2) - 416 * (57 + t * t)
-    assert (Qt(Q(12, 5)), Qt(Q(28, 5))) == (Q(76427, 125), Q(2280971, 125))
-    Q2 = lambda t: 840 * t * t - 7584 * t + 12474
-    assert Q2(Q(12, 5)) == Q(-4446, 5) and Q2(Q(28, 5)) == -3654
-    assert Q(12, 5) ** 2 <= 6 and Q(28, 5) ** 2 >= 31 and 36 + Q(378**2, 372) == Q(13023, 31) > 416
-    assert 3249 % 8 == 1 and [b % 8 for b in (377, 379, 381)] == [1, 3, 5]
+    for g, t1, t2, c1, c0 in ((377, 1794, 3289, -59, 416), (378, 1694, 3124, -57, 252)):
+        nu1, nu2 = 65 * g - 8 * n, g * g - 920 * g + 64 * n
+        assert (nu1 + nu2, nu2) == (t1, t2) and t1 < 56 * 33
+        for h in range(0, 33):
+            # sum over V of (nu + j)^2 + j, plus the sum of j over H, minus the lower bound without (j - 7)^2
+            room = nu2 + 2 * (g - 456) * h + 56 * h + h * h + 57 * h - (n - g - h) - 15 * h
+            assert room == h * h + c1 * h + c0
+            # h(7 - sqrt 7)^2 > 18h
+            assert h <= (5 if g == 377 else 4) or room < 0 or (h <= 8 and room < 18 * h)
+    assert (56 - 18) ** 2 > 14**2 * 7
+    assert [a for a in range(377, 383) if (56 * a + a * a - n + a) % 8 == 0 and a % 2] == [377]
     assert edges - 57 * d == 71136
     # Lemma pressure
     assert 3 * 215 // 57 == 11 and 5 * 51 == 255
