@@ -25,6 +25,7 @@ CHECKS = {
     "latin": ("papers/latin-square-parity/check_parity.py",),
     "cycles": ("papers/cycle-lengths/check_cycles.py",),
     "planes": ("papers/projective-planes/check_planes.py",),
+    "planar": ("papers/planar-planes/check_planar.py",),
     "three": ("papers/three-branches/check_three.py",),
 }
 

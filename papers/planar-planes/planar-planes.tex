@@ -1,0 +1,298 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Planar graphs recognise the Desarguesian planes},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 11}
+\fancyhead[R]{\small\sffamily\color{ink}Planar counts and projective planes}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\hm}{\operatorname{hom}}
+\newcommand{\inj}{\operatorname{inj}}
+\newcommand{\CC}{C}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Planar graphs recognise\\the Desarguesian planes\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Two graphs are quantum isomorphic exactly when every planar graph has the same number of homomorphisms to both. We show that the incidence graph of $\PG(2,q)$ is determined up to isomorphism by these planar counts, so no other graph is quantum isomorphic to it. One planar graph with $32$ vertices is enough to separate it from the other planes of its order. In a plane of order $n$, the number of homomorphisms from this graph is a polynomial in $n$ plus twice the number of labelled Desargues configurations. The proof includes two exact computations with polynomials. The formula also shows that the three nonisomorphic incidence graphs of planes of order $9$ are pairwise not quantum isomorphic. We conjecture that this holds for all planes, and that $\PG(2,q)$ has quantum symmetry for every $q\ge3$. Tests in orders $3$, $4$ and $5$ support the second conjecture.
+\end{abstract}
+
+\section{Introduction}
+
+For graphs $F$ and $G$ let $\hm(F,G)$ be the number of maps from the vertices of $F$ to the vertices of $G$ that send edges to edges. Lov\'asz \cite{Lov67} proved that the numbers $\hm(F,G)$, for all graphs $F$, determine $G$ up to isomorphism. Man\v{c}inska and Roberson \cite{MR20} proved that the planar graphs $F$ determine $G$ up to \emph{quantum isomorphism}, a relation that comes from a two-player game \cite{AMRSSV19}. There are graphs that are quantum isomorphic but not isomorphic, so planar counts do not always determine a graph.
+
+A \emph{projective plane} of order $n$ has $n^2+n+1$ points and as many lines. Every line has $n+1$ points, every point is on $n+1$ lines, any two points are on exactly one line, and any two lines meet in exactly one point. Its \emph{incidence graph} has the points and lines as vertices, and a point is joined to the lines through it. All planes of order $n$ have incidence graphs with the same spectrum, and these graphs look alike in small pieces. The classical plane $\PG(2,q)$ is the one over the field $\F_q$. A plane is \emph{Desarguesian} if Desargues' theorem holds in it, and the finite Desarguesian planes are exactly the planes $\PG(2,q)$.
+
+\begin{theorem}\label{thm:main}
+If a graph $X$ is quantum isomorphic to the incidence graph of $\PG(2,q)$, then $X$ is isomorphic to it.
+\end{theorem}
+
+The theorem follows from a formula for one planar graph. Let $\CC$ be the \emph{chamfered cube} (Figure~\ref{fig:cc}). It is planar and $3$-regular, with $32$ vertices, $6$ square faces and $12$ hexagonal faces. Let $D$ be the incidence graph of the Desargues configuration, which has ten points and ten lines. A \emph{labelled Desargues configuration} in a plane $\Pi$ is an injective map from $D$ to the incidence graph of $\Pi$ that sends points to points, lines to lines and edges to edges. Let $\inj(D,\Pi)$ be the number of these. Further incidences are allowed, so the centre may lie on the axis.
+
+\begin{theorem}\label{thm:count}
+There is a polynomial $u$ with integer coefficients such that, for every projective plane $\Pi$ of order $n$ with incidence graph $G$,
+\[
+\hm(\CC,G)=u(n)+2\inj(D,\Pi).
+\]
+Moreover $\inj(D,\Pi)\le M(n)$, where
+\[
+M(n)=(n^2+n+1)(n+1)n^3(n-1)^2(n-2)(n^2-2n+2),
+\]
+with equality if and only if $\Pi$ is Desarguesian.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.78,every node/.style={inner sep=0pt}]
+\tikzset{pt/.style={circle,draw=ink,fill=ink,minimum size=4.4pt},ln/.style={circle,draw=ink,fill=white,minimum size=4.6pt}}
+\foreach \i in {0,1,2,3}{
+ \pgfmathsetmacro{\a}{45+90*\i}
+ \coordinate (s\i) at (\a:.62); \coordinate (v\i) at (\a:1.5);
+ \coordinate (w\i) at (\a:3.35); \coordinate (o\i) at (\a:4.25);
+ \pgfmathsetmacro{\b}{90+90*\i}
+ \coordinate (p\i) at ($(\b:1.55)+(\b-90:.42)$); \coordinate (q\i) at ($(\b:1.55)+(\b+90:.42)$);
+ \coordinate (r\i) at ($(\b:2.3)+(\b+90:.62)$); \coordinate (t\i) at ($(\b:2.3)+(\b-90:.62)$);}
+\foreach \i/\j in {0/1,1/2,2/3,3/0}{
+ \fill[accent!18] (p\i)--(q\i)--(r\i)--(t\i)--cycle;
+ \draw (s\i)--(s\j) (o\i)--(o\j) (s\i)--(v\i) (w\i)--(o\i);
+ \draw (p\i)--(q\i)--(r\i)--(t\i)--cycle (v\i)--(p\i) (v\j)--(q\i) (w\i)--(t\i) (w\j)--(r\i);}
+\fill[accent!18] (s0)--(s1)--(s2)--(s3)--cycle;
+\draw (s0)--(s1)--(s2)--(s3)--cycle;
+\foreach \i/\c/\d in {0/pt/ln,1/ln/pt,2/pt/ln,3/ln/pt}{
+ \node[\c] at (s\i){}; \node[\d] at (v\i){}; \node[\c] at (p\i){}; \node[\d] at (q\i){}; \node[\c] at (r\i){}; \node[\d] at (t\i){}; \node[\c] at (w\i){}; \node[\d] at (o\i){};}
+\begin{scope}[xshift=7.1cm,yshift=.9cm]
+ \coordinate (x) at (-.55,.55);\coordinate (l) at (.55,.55);\coordinate (y) at (.55,-.55);\coordinate (m) at (-.55,-.55);
+ \fill[accent!18] (x)--(l)--(y)--(m)--cycle; \draw (x)--(l)--(y)--(m)--cycle;
+ \draw (x)--(-1.15,1.15) (l)--(1.15,1.15) (y)--(1.15,-1.15) (m)--(-1.15,-1.15);
+ \node[pt,label={[label distance=3pt]left:$x$}] at (x){};\node[ln,label={[label distance=3pt]right:$l$}] at (l){};
+ \node[pt,label={[label distance=3pt]right:$y$}] at (y){};\node[ln,label={[label distance=3pt]left:$m$}] at (m){};
+\end{scope}
+\draw[->,accent,thick] (8.9,.9)--(9.7,.9);
+\begin{scope}[xshift=11.3cm,yshift=.9cm]
+ \coordinate (a) at (-.32,0);\coordinate (b) at (.32,0);
+ \draw (a)--(b) (a)--(-1.1,1.1) (b)--(1.1,1.1) (b)--(-1.1,-1.1) (a)--(1.1,-1.1);
+ \node[pt,label={[label distance=3pt]left:$x{=}y$}] at (a){};\node[ln,label={[label distance=3pt]right:$l{=}m$}] at (b){};
+\end{scope}
+\node[font=\small] at (9.2,-1.2) {the term with both equalities};
+\end{tikzpicture}
+\caption{Left: the chamfered cube $\CC$, with square faces shaded. The sixth square is the outer face. Right: when both pairs of opposite vertices of a square are identified, the result need not be planar. Doing this at all six squares of $\CC$ gives the Desargues graph $D$.}\label{fig:cc}
+\end{figure}
+
+There are four projective planes of order $9$ \cite{LKT91}: $\PG(2,9)$, the Hall plane, its dual, and the Hughes plane. A plane and its dual have the same incidence graph, so there are three graphs.
+
+\begin{corollary}\label{cor:nine}
+The three incidence graphs of projective planes of order $9$ are pairwise not quantum isomorphic.
+\end{corollary}
+
+\paragraph{Related work.}
+Schmidt \cite{Sch20} showed that the incidence graph of $\PG(2,2)$, the Heawood graph, has no quantum symmetry. Chan and Martin \cite{CM24} proved that all Hadamard graphs of a given order are quantum isomorphic, and the behaviour of projective planes is the opposite. Fomin and Pylyavskyy \cite{FP23} derive incidence theorems from tilings of closed surfaces, and the sphere with the tiling of a cube gives Desargues' theorem. Izosimov \cite{Izo26} explains why theorems from the sphere hold over all division rings, while Pappus' theorem comes from a torus and needs commutativity. Our graph $\CC$ is a planar form of the same tiling of the cube. We searched arXiv, OpenAlex, Zenodo and hexagonmath.org on 1 January 2027 and found no earlier result on quantum isomorphism of projective planes of order greater than $2$. We cannot rule one out.
+
+\section{Three reductions}
+
+Colour the vertices of a bipartite graph $F$ as \emph{point} vertices and \emph{line} vertices, with every edge joining the two colours. For a plane $\Pi$ let $h(F)=h(F,\Pi)$ be the number of homomorphisms from $F$ to the incidence graph that respect the colours. If $a$ and $b$ are vertices of one colour, $F/ab$ is the graph in which they are identified and repeated edges are replaced by one edge.
+
+\begin{lemma}\label{lem:red}
+Let $\Pi$ be a plane of order $n$.
+\begin{enumerate}
+\item[\textup{(a)}] If $v$ has degree $0$ or $1$ in $F$, then $h(F)=(n^2+n+1)\,h(F-v)$ or $h(F)=(n+1)\,h(F-v)$.
+\item[\textup{(b)}] If $v$ has exactly two neighbours $a\ne b$, then $h(F)=h(F-v)+n\,h\bigl((F-v)/ab\bigr)$.
+\item[\textup{(c)}] If $x,l,y,m$ is a $4$-cycle in $F$, then
+$h(F)=h(F/xy)+h(F/lm)-h\bigl((F/xy)/lm\bigr)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part (a) is clear. In (b), the images of $a$ and $b$ have one common neighbour if they differ and $n+1$ if they are equal. In (c), two different points cannot both lie on two different lines, so every homomorphism identifies $x$ with $y$ or $l$ with $m$. Inclusion and exclusion gives the formula.
+\end{proof}
+
+Each step has fewer vertices, so repeated use of the lemma writes $h(F)$ as a polynomial in $n$ plus a combination of counts $h(F_i)$, where every component of $F_i$ has minimum degree at least $3$ and no $4$-cycle.
+
+The last graph in (c) is the important one. If the $4$-cycle is a face of a planar graph, then $F/xy$ and $F/lm$ are planar, but $(F/xy)/lm$ need not be (Figure~\ref{fig:cc}, right). If it were always planar, then Euler's formula would show that all planar counts depend only on $n$, and all planes of one order would be quantum isomorphic. Desargues' theorem enters through this failure of planarity.
+
+\section{The chamfered cube and Desargues configurations}
+
+\begin{proposition}\label{prop:u}
+For every plane of order $n$,
+\[
+h(\CC)=u_1(n)+h(D),\qquad h(D)=u_2(n)+\inj(D,\Pi),
+\]
+where $u_1$ and $u_2$ are the polynomials in Table~\ref{tab:u}.
+\end{proposition}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lp{.82\linewidth}@{}}
+\toprule
+$u_1(n)$ & $2n^{18}+82n^{17}+1878n^{16}+28604n^{15}+234560n^{14}+1008188n^{13}+2544442n^{12}+4233350n^{11}+4972570n^{10}+4261418n^{9}+2714562n^{8}+1303640n^{7}+473934n^{6}+129066n^{5}+25632n^{4}+3520n^{3}+300n^{2}+12n$\\
+\addlinespace
+$u_2(n)$ & $2n^{12}+47n^{11}+527n^{10}+2640n^{9}+6725n^{8}+10334n^{7}+10489n^{6}+7134n^{5}+3205n^{4}+954n^{3}+180n^{2}+20n+1$\\
+\bottomrule
+\end{tabular}
+\caption{The two polynomials in Proposition~\ref{prop:u}. In Theorem~\ref{thm:count}, $u=2(u_1+u_2)$.}\label{tab:u}
+\end{table}
+
+\begin{proof}
+\emph{First formula.} Apply Lemma~\ref{lem:red} to $\CC$ until no rule applies, with coefficients kept as exact polynomials in $n$. One irreducible graph appears. It is $D$, with coefficient $1$, and it comes from using the last term of (c) at all six squares, with sign $(-1)^6$. This is the first computation.
+
+\emph{Second formula.} Write the Desargues configuration with centre $O$, lines $m_1,m_2,m_3$ through $O$, points $A_i,B_i$ on $m_i$, sides $a_k=A_iA_j$ and $b_k=B_iB_j$ for $\{i,j,k\}=\{1,2,3\}$, points $C_k$ on $a_k$ and $b_k$, and an axis through $C_1,C_2,C_3$. We claim that a homomorphism from $D$ that respects colours is injective if and only if the images are different for each of these fourteen pairs:
+\begin{equation}\label{eq:pairs}
+m_i,m_j\ (i<j);\qquad A_i,O;\quad B_i,O;\quad A_i,B_i\ (i=1,2,3);\qquad a_1,a_2;\qquad b_1,b_2.
+\end{equation}
+Suppose they are. We use the same letters for the images.
+\begin{itemize}
+\item The $A_i$ are on different lines through $O$ and are not $O$, so they are distinct and $a_k$ is the line $A_iA_j$. Since $a_1\neq a_2$, the $A_i$ are not collinear, and the three sides $a_k$ are distinct. The same holds for the $B_i$ and $b_k$.
+\item No side contains $O$. Indeed, if $O$ were on $a_k$, then $a_k$ would be $m_i$ and $m_j$. So no side is one of the lines $m_i$.
+\item No $a_k$ equals a $b_l$. If $k=l$, the line would contain $A_i$ and $B_i$ and be $m_i$. If $k\ne l$, both sides involve the third index $r$. The line would contain $A_r$ and $B_r$ and be $m_r$.
+\item $C_k\neq O$ by the second item. If $C_k=A_i$ with $i\ne k$, then $b_k$ contains $A_i$ and $B_i$ and equals $m_i$, which is impossible. If $C_k=A_k$, then the $A_i$ are collinear. The same holds for the $B_i$.
+\item If $C_i=C_j$, this point is on $a_i$ and $a_j$, so it is $A_k$, which was excluded. So the ten points are distinct.
+\item The axis is not $a_k$, since otherwise $C_i$ would be on $a_i$ and $a_k$ and equal $A_j$. It is not $b_k$ for the same reason. It is not $m_i$, since otherwise $C_j$ with $j\ne i$ would be on $a_j$ and $m_i$ and equal $A_i$. So the ten lines are distinct.
+\end{itemize}
+This proves the claim. By inclusion and exclusion,
+\[
+\inj(D,\Pi)=\sum_{T}(-1)^{|T|}\,h(D/T),
+\]
+where $T$ runs over the $2^{14}$ sets of pairs in \eqref{eq:pairs} and $D/T$ is the graph with these pairs identified. Collect the isomorphic copies that arise as the same labelled quotient, and apply Lemma~\ref{lem:red} to each quotient with nonzero coefficient. Every one of them except $D$ itself reduces to a polynomial in $n$, and the sum is $h(D)-u_2(n)$. This is the second computation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+The graph $\CC$ is connected, so every homomorphism to $G$ either respects the colours or exchanges them. The graph $\CC$ has an automorphism that exchanges its colours, so the two kinds are equally many, and $\hm(\CC,G)=2h(\CC)$. With Proposition~\ref{prop:u} this gives the formula.
+
+For the bound, call a choice of $O$, $m_i$, $A_i$ and $B_i$ a \emph{near-configuration} if the $m_i$ are distinct lines through $O$, the $A_i$ and $B_i$ are points of $m_i$ with $O$, $A_i$, $B_i$ distinct, and neither the $A_i$ nor the $B_i$ are collinear. It determines the sides and the points $C_k=a_k\cap b_k$, which are well defined by the third item above. By the claim, $\inj(D,\Pi)$ is the number of near-configurations in which $C_1,C_2,C_3$ are collinear.
+
+We count the near-configurations. There are $(n^2+n+1)(n+1)n(n-1)$ choices of $O$ and the ordered lines $m_i$. Then there are $n^3(n-1)^3$ choices of the points with $O,A_i,B_i$ distinct. In $n^2(n-1)^3$ of them the $A_i$ are collinear, because there are $n^2$ lines that miss $O$, and equally many have the $B_i$ collinear. Both triples are collinear when they lie on two lines that miss $O$ and meet outside the $m_i$. There are $n^2(n-2)(n-1)$ ordered pairs of such lines. The number of near-configurations is therefore
+\[
+(n^2+n+1)(n+1)n(n-1)\bigl[n^3(n-1)^3-2n^2(n-1)^3+n^2(n-1)(n-2)\bigr]=M(n).
+\]
+So $\inj(D,\Pi)\le M(n)$. Equality holds exactly when every near-configuration has $C_1,C_2,C_3$ collinear, which is Desargues' theorem for $\Pi$.
+\end{proof}
+
+\section{Quantum isomorphism}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $G$ be the incidence graph of $\PG(2,q)$ and let $X$ be quantum isomorphic to $G$. By \cite{MR20}, $\hm(F,X)=\hm(F,G)$ for every planar graph $F$. Taking one vertex, one edge and all cycles shows that $X$ and $G$ have the same number of vertices, the same number of edges and the same spectrum. The spectrum of $G$ consists of $\pm(q+1)$, each once, and $\pm\sqrt q$.
+
+The largest eigenvalue $q+1$ of $X$ equals the average degree, so $X$ is regular of degree $q+1$. It is a simple eigenvalue, so $X$ is connected. Since $-(q+1)$ is an eigenvalue, $X$ is bipartite. Its two classes have the same size $N=q^2+q+1$. Let $B$ be the $N\times N$ matrix of adjacencies between them. Then $BB^{\mathsf T}$ has the eigenvalue $(q+1)^2$ once, with the all-ones vector, and every other eigenvalue is $q$. Hence $BB^{\mathsf T}=qI+J$, where $J$ is the all-ones matrix, and likewise $B^{\mathsf T}B=qI+J$. So any two vertices in one class have exactly one common neighbour, and $X$ is the incidence graph of a projective plane $\Pi$ of order $q$.
+
+The chamfered cube is planar, so $\hm(\CC,X)=\hm(\CC,G)$. By Theorem~\ref{thm:count}, $\inj(D,\Pi)=M(q)$ and $\Pi$ is Desarguesian. A finite Desarguesian plane of order $q$ is $\PG(2,q)$, so $X$ is isomorphic to $G$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:nine}]
+At each point $O$ of a plane of order $9$ there are $35{,}380{,}800$ near-configurations if the lines $m_i$ are not ordered. We counted by computer those for which $C_1,C_2,C_3$ are collinear.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Plane & Closed near-configurations at a point & Total\\
+\midrule
+$\PG(2,9)$ & $35{,}380{,}800$ at all $91$ points & $3{,}219{,}652{,}800$\\
+Hall plane & $8{,}341{,}440$ at $81$ points, $11{,}835{,}072$ at $10$ points & $794{,}007{,}360$\\
+Hughes plane & $8{,}998{,}128$ at $13$ points, $7{,}808{,}832$ at $78$ points & $726{,}064{,}560$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The number $\inj(D,\Pi)$ is six times the total. The totals differ, so by Theorem~\ref{thm:count} the three graphs have different numbers of homomorphisms from the planar graph $\CC$.
+\end{proof}
+
+\begin{conjecture}\label{con:iso}
+If two projective planes have quantum isomorphic incidence graphs, then the graphs are isomorphic.
+\end{conjecture}
+
+Larger planar graphs give further invariants. The same reduction applied to them produces counts of other configurations.
+
+\section{Quantum symmetry}
+
+Let $G$ be a graph, and consider planar graphs $F$ drawn in a disc with four marked vertices on its boundary, in the cyclic order $x,y,z,w$. Repeated marks are allowed. Each such $F$ defines a \emph{planar pattern}, the function that gives the number of homomorphisms from $F$ to $G$ with prescribed images of the marked vertices. The \emph{swap} is the function that is $1$ when $x=z$ and $y=w$, and $0$ otherwise. By \cite[Theorem~6.8]{MR20}, $G$ has quantum symmetry if and only if the swap is not a linear combination of planar patterns.
+
+Moore graphs of diameter two have no quantum symmetry \cite{Sch20}, and neither does the incidence graph of $\PG(2,2)$. We expect the other classical planes to behave differently.
+
+\begin{conjecture}\label{con:sym}
+Let $q\ge3$, and let $\ell$ be a line of $\PG(2,q)$. Restricted to points of $\ell$, every planar pattern is a linear combination of the functions that record a noncrossing partition of $x,y,z,w$ into equal points.
+\end{conjecture}
+
+There are $15$ partitions of four marks, and the swap belongs to the only crossing one. On a set of at least four points the $15$ functions are linearly independent. So Conjecture~\ref{con:sym} implies that the incidence graph of $\PG(2,q)$ has quantum symmetry for every $q\ge3$. The line $\ell$ has only three points when $q=2$, and there the argument fails, in agreement with Schmidt's theorem.
+
+Conjecture~\ref{con:sym} also says that planar patterns cannot see the cross-ratio of four points on a line. For a pattern $f$ and distinct points $a,b,c,d$ of $\ell$ it implies
+\begin{equation}\label{eq:test}
+f(a,b,a,b)-f(a,b,a,d)-f(a,b,c,b)+f(a,b,c,d)=0 .
+\end{equation}
+For the swap the left side is $1$. So if \eqref{eq:test} holds for all planar patterns, the swap is not a combination of them, and the plane has quantum symmetry.
+
+We tested \eqref{eq:test} on random pieces of planar $3$-regular graphs with six square faces and hexagons otherwise, with $32$ to $48$ vertices before cutting. There were $924$ tests for $q=3$, $223$ for $q=4$ and $136$ for $q=5$, and no failure. For $q=4$ and $q=5$ we also varied the fourth of four distinct collinear points, and the value never changed. As a control, we exchanged two random edges in each pattern first, which allows nonplanar graphs. Then $113$ of $861$ tests failed for $q=3$. These tests are evidence and not a proof.
+
+\begin{question}
+Is $\hm(F,\PG(2,q))$ a polynomial in $q$ for every planar graph $F$?
+\end{question}
+
+This holds for the chamfered cube by Theorem~\ref{thm:count}, with $\inj(D,\PG(2,q))=M(q)$.
+
+\section{Computer checks}
+
+Three programs are supplied with this note.
+\begin{itemize}
+\item \texttt{check\_planar.py} performs the two computations in Proposition~\ref{prop:u} with integer polynomials. It also counts homomorphisms directly, without Lemma~\ref{lem:red}. For order $2$ it finds $h(\CC)=40{,}442{,}139{,}297$ and $h(D)=5{,}999{,}385$, and for order $3$ it finds $h(D)=168{,}889{,}084$. All three agree with the formulas.
+\item \texttt{count\_closed.cpp} produces the counts for order $9$ in Corollary~\ref{cor:nine}.
+\item \texttt{test\_patterns.py} runs the random tests of \eqref{eq:test}.
+\end{itemize}
+Proposition~\ref{prop:u} was also checked by a second program, written by a separate AI agent. That agent found the fourteen pairs in \eqref{eq:pairs}. Its direct count for order $3$ gave $h(\CC)=5{,}732{,}770{,}793{,}308$, which agrees with the formula.
+
+\begin{thebibliography}{99}
+\bibitem{AMRSSV19} A.~Atserias, L.~Man\v{c}inska, D.~E. Roberson, R.~\v{S}\'amal, S.~Severini and A.~Varvitsiotis, \href{https://arxiv.org/abs/1611.09837}{Quantum and non-signalling graph isomorphisms}, \emph{J. Combin. Theory Ser. B} 136 (2019), 289--328.
+\bibitem{CM24} A.~Chan and W.~J. Martin, \href{https://arxiv.org/abs/2209.04581}{Quantum isomorphism of graphs from association schemes}, \emph{J. Combin. Theory Ser. B} 164 (2024), 340--363.
+\bibitem{FP23} S.~Fomin and P.~Pylyavskyy, \href{https://arxiv.org/abs/2305.07728}{Incidences and tilings}, arXiv:2305.07728.
+\bibitem{Izo26} A.~Izosimov, \href{https://arxiv.org/abs/2603.00288}{Surface topology and incidence theorems over division rings}, arXiv:2603.00288.
+\bibitem{LKT91} C.~W.~H. Lam, G.~Kolesova and L.~Thiel, \href{https://doi.org/10.1016/0012-365X(91)90280-F}{A computer search for finite projective planes of order $9$}, \emph{Discrete Math.} 92 (1991), 187--195.
+\bibitem{Lov67} L.~Lov\'asz, Operations with structures, \emph{Acta Math. Acad. Sci. Hungar.} 18 (1967), 321--328.
+\bibitem{MR20} L.~Man\v{c}inska and D.~E. Roberson, Quantum isomorphism is equivalent to equality of homomorphism counts from planar graphs, \emph{2020 IEEE 61st Annual Symposium on Foundations of Computer Science (FOCS)}, 661--672. Theorem numbers refer to \href{https://arxiv.org/abs/1910.06958}{arXiv:1910.06958}.
+\bibitem{Sch20} S.~Schmidt, \href{https://arxiv.org/abs/1906.06537}{On the quantum symmetry of distance-transitive graphs}, \emph{Adv. Math.} 368 (2020), 107150.
+\end{thebibliography}
+
+\end{document}
