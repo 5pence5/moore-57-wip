@@ -60,14 +60,14 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A graph of girth $m$ is called polygonal if it has a set of $m$-cycles such that every path with two edges lies in exactly one of them. The Petersen graph is polygonal. We show that the Hoffman--Singleton graph is not, by counting modulo three. If every path with two edges lies in exactly $\lambda$ chosen $5$-cycles, then $3$ divides $\lambda$, and $\lambda=3$ occurs. If a Petersen subgraph is deleted from the Hoffman--Singleton graph, the remaining $6$-regular graph on $40$ vertices is polygonal. We have not been able to consult the main survey of polygonal graphs, so these results may already be known.
+A graph of girth $m$ is called polygonal if it has a set of $m$-cycles such that every path with two edges lies in exactly one of them. The Petersen graph is known to be polygonal. We show that the Hoffman--Singleton graph is not, by counting modulo three. If every path with two edges lies in exactly $\lambda$ chosen $5$-cycles, then $3$ divides $\lambda$, and $\lambda=3$ occurs. If a Petersen subgraph is deleted from the Hoffman--Singleton graph, the remaining $6$-regular graph on $40$ vertices is polygonal. We have seen only the first two pages of the main survey of polygonal graphs, so these results may already be known.
 \end{abstract}
 
 \section{Results}
 
 Throughout, a \emph{path} has two edges. It consists of a middle vertex and two of its neighbours. A graph of girth $m$ is \emph{polygonal} if there is a set of its $m$-cycles such that every path lies in exactly one of them. Perkel introduced these graphs \cite{Per79}. The dodecahedron, the Petersen graph and the Perkel graph on $57$ vertices are examples with $m=5$ \cite{Bro,Per79}.
 
-The Petersen graph and the Hoffman--Singleton graph are the Moore graphs of diameter two and degrees $3$ and $7$ \cite{HS60}. In such a graph two nonadjacent vertices have exactly one common neighbour, so a path is the same thing as a pair of nonadjacent vertices. The question is then whether the nonadjacent pairs can be divided into groups of five, each group coming from a $5$-cycle. For the Petersen graph they can, with six $5$-cycles.
+The Petersen graph and the Hoffman--Singleton graph are the Moore graphs of diameter two and degrees $3$ and $7$ \cite{HS60}. In such a graph two nonadjacent vertices have exactly one common neighbour, so a path is the same thing as a pair of nonadjacent vertices. The question is then whether the nonadjacent pairs can be divided into groups of five, each group coming from a $5$-cycle. For the Petersen graph this is known. The images of one $5$-cycle under a group of automorphisms isomorphic to $A_5$ form such a set of six \cite[p.~1312]{Per79}, \cite[p.~179]{Ser08}.
 
 \begin{theorem}\label{thm:main}
 Let $\mathcal C$ be a collection of $5$-cycles of the Hoffman--Singleton graph, possibly with repeats, such that every path lies in exactly $\lambda$ members of $\mathcal C$. Then $3$ divides $\lambda$. In particular, the Hoffman--Singleton graph is not polygonal. The value $\lambda=3$ occurs.
@@ -83,9 +83,9 @@ Such a set would have $35$ members, and at each vertex it would give a Fano plan
 Delete the vertices of a Petersen subgraph from the Hoffman--Singleton graph. The remaining graph has $40$ vertices and degree $6$, and it is polygonal.
 \end{theorem}
 
-Forty is the least number of vertices for a graph of degree $6$ and girth $5$ \cite{EJ}.
+Forty is the least number of vertices for a graph of degree $6$ and girth $5$ \cite{EJ}. Seress suggested determining the pairs $(r,m)$ for which an $r$-regular polygonal graph of girth $m$ exists \cite[p.~180]{Ser08}. The pair $(6,5)$ was already known to occur, through the Perkel graph on $57$ vertices. Theorem~\ref{thm:forty} gives an example of the least possible order. For the pair $(7,5)$ the smallest graph of degree $7$ and girth $5$ is the Hoffman--Singleton graph, and Theorem~\ref{thm:main} rules it out. We do not know whether a larger one exists.
 
-\medskip\noindent\textbf{What we have not checked.} Theorem~\ref{thm:main} is short, and polygonal graphs have been studied since the 1970s. We found no mention of the Hoffman--Singleton graph or of the $40$-vertex graph among the examples in Perkel's paper \cite{Per79} or in Brouwer's list \cite{Bro}. We could not consult the survey by Seress \cite{Ser08}. Whether these results are new is therefore not settled, and we make no claim that they are. Corrections are welcome.
+\medskip\noindent\textbf{What we have not checked.} Theorem~\ref{thm:main} is short, and polygonal graphs have been studied since the 1970s. We found no mention of the Hoffman--Singleton graph or of the $40$-vertex graph among the examples in Perkel's paper \cite{Per79} or in Brouwer's list \cite{Bro}. Of the survey by Seress \cite{Ser08}, which has ten pages, we have seen only the first two, pages 179 and 180. They do not mention either graph. Swartz's thesis \cite{Swa09} summarises the survey, including its table of examples built by one algebraic method, and neither graph appears there. The other eight pages of the survey could still contain these results. Whether they are new is therefore not settled, and we make no claim that they are. Corrections are welcome.
 
 \section{Proof of Theorem~\ref{thm:main}}
 
@@ -134,7 +134,8 @@ Nor does the count above carry over. In a graph of degree $57$ every path lies i
 \bibitem{Haf03} P.~R. Hafner, \href{https://www.math.auckland.ac.nz/~hafner/his.pdf}{On the graphs of Hoffman--Singleton and Higman--Sims}, \emph{Electron. J. Combin.} 11 (2004), R77.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
 \bibitem{Per79} M.~Perkel, \href{https://doi.org/10.4153/CJM-1979-108-0}{Bounding the valency of polygonal graphs with odd girth}, \emph{Canad. J. Math.} 31 (1979), 1307--1321.
-\bibitem{Ser08} \'A.~Seress, \href{https://doi.org/10.1007/978-3-540-77200-2_9}{Polygonal graphs}, in \emph{Horizons of Combinatorics}, Springer, 2008, 179--188. Not consulted.
+\bibitem{Ser08} \'A.~Seress, \href{https://doi.org/10.1007/978-3-540-77200-2_9}{Polygonal graphs}, in \emph{Horizons of Combinatorics}, Springer, 2008, 179--188. Only pages 179 and 180 seen.
+\bibitem{Swa09} E.~Swartz, \href{https://rave.ohiolink.edu/etdc/view?acc_num=osu1243923530}{2-arc transitive polygonal graphs of large girth and valency}, PhD thesis, Ohio State University, 2009.
 \end{thebibliography}
 
 \end{document}
