@@ -28,7 +28,7 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph.
+Work in this section is not about the degree-57 graph. AI generated all of paper 8, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
