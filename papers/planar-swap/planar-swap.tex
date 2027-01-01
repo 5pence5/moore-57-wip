@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={An explicit planar formula for swapping two vertices of a Moore graph},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 05}
+\fancyhead[R]{\small\sffamily\color{ink}A planar formula for the swap}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+\newcommand{\sw}{\sigma}
+\newcommand{\iv}[1]{[\,#1\,]}
+\newcommand{\hm}{\operatorname{hom}}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont An explicit planar formula for\\swapping two vertices of a Moore graph\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this project.
+These working papers have not been externally peer reviewed. The existence question remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Known theorems imply that, in a Moore graph of diameter two, the numbers of homomorphisms from planar graphs determine the numbers of homomorphisms from all graphs. We give an explicit formula for the step that makes this work, with an elementary proof. The function that swaps two vertices is a signed combination of $31$ planar patterns on at most $13$ vertices. The patterns are the same for every degree $k$, and the coefficients are $\pm1$ and $\pm1/(k-1)$. The main part of the formula holds in every graph without triangles or $4$-cycles, where it counts pentagons. As a consequence, a graph drawn in the plane with $c$ crossings has a homomorphism count equal to an explicit combination of at most $31^c$ planar counts, by one rule for all degrees. The formula does not decide whether a Moore graph of degree $57$ exists.
+\end{abstract}
+
+\section{Introduction}
+
+A Moore graph of diameter two and degree $k$ is a $k$-regular graph on $k^2+1$ vertices with no triangles and no $4$-cycles. In such a graph adjacent vertices have no common neighbour, and distinct nonadjacent vertices have exactly one. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. The first three degrees are realised by the pentagon, the Petersen graph and the Hoffman--Singleton graph, and each of these is unique. Whether a graph of degree $57$ exists is open \cite{Dal19}.
+
+For finite graphs $F$ and $G$, let $\hm(F,G)$ be the number of homomorphisms from $F$ to $G$, that is, maps of vertices that send edges to edges. Lov\'asz \cite{Lov67} proved that the numbers $\hm(F,G)$, over all $F$, determine $G$ up to isomorphism. If only planar graphs $F$ are allowed, the numbers determine less: there are nonisomorphic graphs with equal counts from every planar graph \cite{MR20}. Moore graphs of diameter two do not have this ambiguity. The reason is a statement about one function of four vertices,
+\[
+\sw(x,y,z,w)=\iv{x=z}\,\iv{y=w},
+\]
+where $\iv{\cdot}$ is $1$ if the statement inside holds and $0$ otherwise. We call $\sw$ the \emph{swap}. With $x,y,z,w$ in cyclic order round a disc, it joins opposite points by two lines that cross.
+
+\subsection*{What is known}
+
+Curtin \cite[Theorem~4.1]{Cur03} showed that, for any matrix $W$, the functions defined by planar patterns with edges weighted by $W$ span the functions defined by all patterns exactly when the planar ones span the swap. Jones observed the same independently, according to Ren \cite{Ren19b}. Schmidt \cite[Theorem~4.14]{Sch20} proved that a strongly regular graph of girth five has no quantum symmetry. These graphs are the Moore graphs of diameter two. Man\v{c}inska and Roberson \cite[Theorem~6.8]{MR20} described the intertwiners of the quantum automorphism group of a graph as the span of its planar patterns, and noted that this span contains the swap exactly when the graph has no quantum symmetry. Together these theorems show that \emph{in any Moore graph of diameter two the swap is a combination of planar patterns, so all homomorphism counts are combinations of planar ones}. We found no source that states this for Moore graphs, but it needs no new idea.
+
+Explicit combinations were known in some cases. Ren constructed the swap from planar patterns for the Petersen graph \cite[Theorem~5.5]{Ren19a} and for all Kneser graphs $K(n,2)$ with $n\ge5$ \cite{Ren19b}.
+
+\subsection*{What this note adds}
+
+The argument from quantum symmetry shows that a combination exists for each graph $G$. It does not display one, and it allows the patterns and the coefficients to depend on $G$. We give a combination that is the same for every Moore graph of diameter two, apart from a factor $1/(k-1)$. The proof is a short count of common neighbours. In particular it gives a second proof of Schmidt's theorem for these graphs. We have searched the literature and found no earlier formula of this kind, but we cannot rule one out.
+
+\section{Patterns}
+
+Let $G$ be a finite graph without loops, and write $A(p,q)=1$ if $p$ and $q$ are adjacent in $G$ and $A(p,q)=0$ otherwise. A \emph{pattern} is a finite graph $F$ in which some vertices carry labels $x,y,z,w$; one vertex may carry several labels. Its \emph{value} at vertices $x,y,z,w$ of $G$ is the number of homomorphisms from $F$ to $G$ that send each labelled vertex to the vertex of $G$ with that label. If two labels on one vertex stand for different vertices of $G$, the value is $0$. Repeated edges count once, and a pattern with a loop has value $0$.
+
+A pattern is \emph{planar} if it can be drawn without crossings in a closed disc, with points marked $x,y,z,w$ in this cyclic order on the boundary circle. In drawings we use two kinds of line. A thin line is an edge. A thick line joins two points that must be mapped to the same vertex of $G$; we call it a \emph{strand}. For example, a vertex with the labels $x$ and $z$ is drawn as a strand from $x$ to $z$. Contracting a strand that crosses nothing changes neither the value nor the planarity of a drawing.
+
+\begin{lemma}[Crossing of adjacent strands]\label{lem:cross}
+Let $G$ have no $4$-cycle. For all vertices $p,q,p',q'$ of $G$,
+\begin{multline*}
+A(p,q)\,\iv{p=p'}\,\iv{q=q'}=\iv{p=p'}\,A(p,q)A(p,q')+\iv{q=q'}\,A(p,q)A(q,p')\\
+-A(p,q)A(q,p')A(p',q')A(q',p).
+\end{multline*}
+Each term on the right is a planar pattern for the cyclic order $p,q,p',q'$.
+\end{lemma}
+
+\begin{proof}
+If $p\ne p'$ and $q\ne q'$, the first two terms on the right are $0$. The third is $0$ too, since otherwise $p,q,p',q'$ would be a $4$-cycle. If $p=p'$ and $q\ne q'$, the first and third terms cancel and the second is $0$; the case $p\neq p'$, $q=q'$ is the same. If $p=p'$ and $q=q'$, the right side is $A(p,q)(1+1-1)$. For planarity, the first pattern is a path from $q$ to $q'$ through the single point $p=p'$, the second is a path from $p$ to $p'$, and the third is a $4$-cycle round the boundary.
+\end{proof}
+
+Thus two strands may cross freely in a planar formula whenever the vertices they carry are adjacent. Everything below comes from arranging that only such crossings occur.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.82,strand/.style={line width=2.4pt,ink!75,line cap=round},edge/.style={line width=.6pt,ink},
+  pt/.style={circle,fill=ink,inner sep=1.5pt}]
+\draw[accent!60,dashed] (0,0) circle (3);
+\draw[edge] (0,1.75)--(0,1.1) (0,-1.3)--(0,-3) (-3,0)--(-1.3,0) (1.1,0)--(1.75,0);
+\draw[edge] (-3,0)--({2.35*cos(150)},{2.35*sin(150)}) (0,-3)--({2.35*cos(-60)},{2.35*sin(-60)});
+\draw[strand] (0,3)--(0,1.75) (3,0)--(1.75,0) (0,1.1)--(0,-1.3) (-1.3,0)--(1.1,0);
+\draw[strand] (150:2.35) arc (150:-60:2.35);
+\foreach \a/\l/\p in {180/x/left,90/y/above,0/z/right,-90/w/below} \node[pt,label=\p:$\l$] at (\a:3) {};
+\node[above left] at (135:2.2) {$m$};
+\node[right] at (0,-.75) {$b$};
+\node[above] at (-.8,0) {$f$};
+\foreach \q in {(0,0),(0,2.35),(2.35,0)} \draw[accent,line width=1pt] \q circle (.27);
+\begin{scope}[xshift=7.2cm,scale=.8]
+\node at (0,2.75) {\small crossing of $p$ and $q$};
+\draw[accent!60,dashed] (0,0) circle (1.4);
+\draw[strand] (-1.4,0)--(1.4,0) (0,1.4)--(0,-1.4);
+\draw[accent,line width=1pt] (0,0) circle (.27);
+\foreach \a/\l/\p in {180/p/left,90/q/above,0/p'/right,-90/q'/below} \node[pt,label=\p:\small$\l$] at (\a:1.4) {};
+\end{scope}
+\begin{scope}[xshift=7.2cm,yshift=0cm]
+\end{scope}
+\begin{scope}[xshift=5.4cm,yshift=-3.1cm,scale=.62]
+\draw[accent!60,dashed] (0,0) circle (1.4);
+\draw[strand] (-1.4,0)--(1.4,0); \draw[edge] (0,1.4)--(0,-1.4);
+\foreach \a in {0,90,180,270} \node[pt] at (\a:1.4) {};
+\node at (-2.1,0) {$=$}; \node at (2.1,0) {$+$};
+\begin{scope}[xshift=4.2cm]
+\draw[accent!60,dashed] (0,0) circle (1.4);
+\draw[edge] (-1.4,0)--(1.4,0); \draw[strand] (0,1.4)--(0,-1.4);
+\foreach \a in {0,90,180,270} \node[pt] at (\a:1.4) {};
+\node at (2.1,0) {$-$};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\draw[accent!60,dashed] (0,0) circle (1.4);
+\draw[edge] (-1.4,0)--(0,1.4)--(1.4,0)--(0,-1.4)--cycle;
+\foreach \a in {0,90,180,270} \node[pt] at (\a:1.4) {};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the pattern $W$ of Theorem~\ref{thm:main}. Thick lines are strands and thin lines are edges. A circled crossing also stands for an edge between the two vertices that cross. Right: Lemma~\ref{lem:cross}, which replaces a circled crossing by three planar patterns. In the first two of them, each half of the thin line is an edge ending on the strand.}
+\label{fig:W}
+\end{figure}
+
+\section{The formula}
+
+For vertices $x,y$ of a graph without triangles or $4$-cycles, let $\pi(x,y)$ be the number of $5$-cycles containing the path $x,m,y$, where $x$ and $y$ are distinct and nonadjacent and $m$ is their common neighbour. If there are no such $x,y,m$, put $\pi(x,y)=0$.
+
+\begin{theorem}\label{thm:main}
+There are $27$ planar patterns $W_1,\dots,W_{27}$ on at most $13$ vertices, and signs $\varepsilon_i\in\{1,-1\}$, such that for every finite graph $G$ without triangles or $4$-cycles and all vertices $x,y,z,w$ of $G$,
+\[
+\sum_{i=1}^{27}\varepsilon_i\,W_i(x,y,z,w)=\iv{x=z}\,\iv{y=w}\,\pi(x,y).
+\]
+If $G$ is a Moore graph of diameter two and degree $k$, then $\pi(x,y)=k-1$ for all distinct nonadjacent $x,y$.
+\end{theorem}
+
+\begin{proof}
+Let $W$ be the pattern with the four labelled vertices and three further vertices $m,b,f$, in which
+\begin{center}
+$m$ is adjacent to $x,y,z,w$;\qquad $b$ is adjacent to $y,w$;\qquad $f$ is adjacent to $x,b,z$.
+\end{center}
+
+\emph{Planar expansion.} Draw $W$ as in Figure~\ref{fig:W}. The strand $b$ runs from $y$ down to $w$, and the strand $f$ runs from $x$ across to $z$. The strand $m$ starts near $x$, passes over the top and the right, and ends near $w$. On the way it crosses the strand of $y$ and the strand of $z$. So there are three crossings: $m$ with $y$, $m$ with $z$, and $f$ with $b$. In each of them the two vertices are adjacent in $W$, and the crossing is drawn to stand for this edge. The other six edges, $mx$, $mw$, $by$, $bw$, $fx$ and $fz$, are drawn without crossings. Apply Lemma~\ref{lem:cross} in a small disc round each crossing. This gives $3^3=27$ planar patterns, with sign $-1$ for each use of the third term. The drawing has $13$ points besides the crossings: $x$ and $w$, two each for $y$, $z$, $b$ and $f$, and three for $m$. So no pattern has more than $13$ vertices.
+
+\emph{Value of $W$.} Consider $m,b,f$ that satisfy all the adjacencies. Both $m$ and $b$ are adjacent to $y$ and $w$. Since $G$ has no $4$-cycle, $b=m$ or $y=w$. Both $m$ and $f$ are adjacent to $x$ and $z$, so $f=m$ or $x=z$.
+\begin{itemize}
+\item Suppose $b=m$. Then $f\ne m$, because $f$ is adjacent to $b$. So $x=z$, and $x,m,f$ is a triangle, a contradiction.
+\item Suppose $b\ne m$ and $f=m$. Then $y=w$, and $y,m,b$ is a triangle, a contradiction.
+\item So $b\neq m$ and $f\neq m$, which gives $x=z$ and $y=w$.
+\end{itemize}
+Hence $W(x,y,z,w)=0$ unless $x=z$ and $y=w$. Assume both. If $x=y$, then $x,b,f$ is a triangle. If $x$ and $y$ are adjacent, then $x,y,m$ is a triangle. So $x$ and $y$ are distinct and nonadjacent, and $m$ is their unique common neighbour. The remaining conditions say that $x,m,y,b,f$ is a closed walk of length five with $b\ne m$ and $f\ne m$. Its vertices are distinct: $b\ne x$ and $f\neq y$ because $x$ and $y$ are not adjacent, and the other pairs are adjacent or already excluded. So the value of $W$ is $\pi(x,y)$.
+
+\emph{Moore graphs.} Let $x,y$ be distinct and nonadjacent with common neighbour $m$, and let $b$ be one of the other $k-1$ neighbours of $y$. Then $b\ne x$, and $b$ is not adjacent to $x$, since otherwise $b$ would be a second common neighbour of $x$ and $y$. So $b$ and $x$ have exactly one common neighbour $f$, and $f\ne m$ because $y,m,b$ is not a triangle. Thus $\pi(x,y)=k-1$.
+\end{proof}
+
+The patterns $W_i$ can be read off from Figure~\ref{fig:W} by making one of three choices at each circled crossing. The command \texttt{python3 check\_swap.py list} prints them (Section~\ref{sec:check}).
+
+\begin{corollary}\label{cor:swap}
+Let $G$ be a Moore graph of diameter two and degree $k$. For all vertices $x,y,z,w$,
+\begin{multline*}
+\sw(x,y,z,w)=\iv{x=y=z=w}+\iv{x=z}A(x,y)A(x,w)+\iv{y=w}A(x,y)A(y,z)\\
+-A(x,y)A(y,z)A(z,w)A(w,x)+\frac1{k-1}\sum_{i=1}^{27}\varepsilon_iW_i(x,y,z,w).
+\end{multline*}
+This is a combination of $31$ planar patterns on at most $13$ vertices. The patterns do not depend on $G$ or on $k$.
+\end{corollary}
+
+\begin{proof}
+Split $\sw$ into three parts according to whether $x=y$, or $x$ and $y$ are adjacent, or neither. The first part is $\iv{x=y=z=w}$. The second is given by Lemma~\ref{lem:cross} and the third by Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}\label{cor:count}
+Let $F$ be a graph with $n$ vertices, drawn in the plane with $c$ crossings. There are planar graphs $F_1,\dots,F_N$, with $N\le31^c$ and at most $n+11c$ vertices each, signs $\eta_i$, and exponents $0\le e_i\le c$, such that
+\[
+\hm(F,G)=\sum_{i=1}^N\eta_i\,(k-1)^{-e_i}\,\hm(F_i,G)
+\]
+for every $k$ and every Moore graph $G$ of diameter two and degree $k$.
+\end{corollary}
+
+\begin{proof}
+We may assume that only edges cross, two at a time and not at a vertex. Replace each edge $ab$ that has crossings by a strand that starts at $a$ and passes through all of them, followed by a single edge to $b$. All crossings are now between two strands. In a small disc round a crossing, the four boundary points carry the swap. Replace the disc by the right side of Corollary~\ref{cor:swap}. After all $c$ replacements no crossings remain, and there are at most $31^c$ terms. Contract the remaining strands. A term that acquires a loop has value $0$ and is dropped.
+
+Each replacement adds at most $9$ vertices inside the disc. Of the four boundary points, two lie on strands that arrive at the crossing and are contracted into earlier points. The other two may be new. This gives at most $11$ new vertices per crossing.
+\end{proof}
+
+For example, the Petersen graph can be drawn with two crossings. A homomorphism $\varphi$ from the Petersen graph to a graph $G$ without triangles or $4$-cycles is injective. Indeed, let $u,v$ be nonadjacent vertices of the Petersen graph, and let $u_1$ be a neighbour of $u$ other than their common neighbour. Then $u_1$ and $v$ have a common neighbour $v_1$, and if $\varphi(u)=\varphi(v)$, then $\varphi(u),\varphi(u_1),\varphi(v_1)$ would be a triangle. So $\hm(\text{Petersen},G)$ is $120$ times the number of Petersen subgraphs of $G$. By Corollary~\ref{cor:count} that number is one fixed combination of at most $961$ planar counts, with coefficients depending only on $k$.
+
+\begin{corollary}\label{cor:iso}
+Two Moore graphs of diameter two with the same degree and the same homomorphism counts from all planar graphs are isomorphic.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:count} they have the same homomorphism counts from all graphs, so they are isomorphic by Lov\'asz's theorem \cite{Lov67}.
+\end{proof}
+
+By uniqueness, Corollary~\ref{cor:iso} has content only in degree $57$. As explained in the introduction, it also follows from known theorems. The next statement is Schmidt's.
+
+\begin{corollary}[{\cite[Theorem~4.14]{Sch20}}]
+A Moore graph of diameter two has no quantum symmetry.
+\end{corollary}
+
+\begin{proof}
+Let $(u_{ij})$ be the matrix of generators of the algebra of functions on the quantum automorphism group of $G$. Every planar pattern defines an intertwiner between tensor powers of this matrix \cite[Theorem~6.8]{MR20}. By Corollary~\ref{cor:swap} the swap is an intertwiner from the second tensor power to itself, which says that the entries $u_{ij}$ commute.
+\end{proof}
+
+\begin{remark}
+The formula is an identity between integers after multiplication by $k-1$. So it holds over any field whose characteristic does not divide $k-1$; for $k=57$ the excluded characteristics are $2$ and $7$.
+\end{remark}
+
+\begin{remark}
+Theorem~\ref{thm:main} applies to graphs that are not Moore graphs. Suppose $G$ has no triangles or $4$-cycles and every path of length two lies in the same number $\pi>0$ of pentagons. Then the swap, restricted to pairs $x,y$ at distance at most two, is given by Corollary~\ref{cor:swap} with $k-1$ replaced by $\pi$. The dodecahedron is an example with $\pi=1$. The theorem says nothing about pairs at distance three or more, so for graphs of larger diameter it does not give the full swap.
+\end{remark}
+
+\section{What the formula does not do}
+
+One could hope to use the formula against degree $57$. Resolving the crossings of a pattern in two different ways gives two planar expressions for the same number, and for a degree with no graph the two might disagree. They cannot disagree if they are compared only by the local rules for counting. These rules say that there are no loops or triangles, that two vertices have at most one common neighbour, and how to remove a vertex with at most two neighbours. We have a proof that the local rules are consistent for every value of $k$, including degrees for which there is no graph. It will appear in a separate working paper, now in preparation. Nothing else in this note depends on it.
+
+Consistency of the local rules should not be read as consistency of every equation that holds in a Moore graph. A graph on $k^2+1$ vertices also satisfies the equation saying that $k^2+2$ vertices cannot all be different. The same work shows that the local rules do not imply this equation, and that together with it they are equivalent to the existence of the graph. So the formula moves the existence question to planar graphs, and leaves it open.
+
+\section{Computer check}\label{sec:check}
+
+The proofs above do not use a computer. The program \texttt{check\_swap.py}, supplied with this note, builds the $27$ patterns from the description in the proof and tests the statements by direct counting.
+\begin{itemize}
+\item The patterns are planar in the disc and have at most $13$ vertices.
+\item Theorem~\ref{thm:main} holds for all choices of $x,y,z,w$ in the pentagon, the heptagon and the Petersen graph. It holds for between $1500$ and $2500$ sampled choices in each of the dodecahedron, the Hoffman--Singleton graph and three random graphs without triangles or $4$-cycles.
+\item Corollary~\ref{cor:swap} holds for all choices in the pentagon and the Petersen graph.
+\item In the same two graphs, the method of Corollary~\ref{cor:count} gives the right number of homomorphisms from a $5$-cycle and a $6$-cycle drawn with one crossing.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Cur03} B.~Curtin, \href{https://doi.org/10.2140/pjm.2003.209.231}{Some planar algebras related to graphs}, \emph{Pacific J. Math.} 209 (2003), 231--248.
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Lov67} L.~Lov\'asz, Operations with structures, \emph{Acta Math. Acad. Sci. Hungar.} 18 (1967), 321--328.
+\bibitem{MR20} L.~Man\v{c}inska and D.~E. Roberson, Quantum isomorphism is equivalent to equality of homomorphism counts from planar graphs, \emph{2020 IEEE 61st Annual Symposium on Foundations of Computer Science (FOCS)}, 661--672. Theorem numbers refer to \href{https://arxiv.org/abs/1910.06958}{arXiv:1910.06958}.
+\bibitem{Ren19a} Y.~Ren, \href{https://arxiv.org/abs/1903.02012}{Universal skein theory for group actions}, \emph{Adv. Math.} 356 (2019), 106804. Theorem numbers refer to arXiv:1903.02012.
+\bibitem{Ren19b} Y.~Ren, \href{https://arxiv.org/abs/1910.09723}{A generating problem for subfactors}, arXiv:1910.09723 (2019).
+\bibitem{Sch20} S.~Schmidt, \href{https://arxiv.org/abs/1906.06537}{On the quantum symmetry of distance-transitive graphs}, \emph{Adv. Math.} 368 (2020), 107150. Theorem numbers refer to arXiv:1906.06537.
+\end{thebibliography}
+
+\end{document}

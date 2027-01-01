@@ -19,6 +19,7 @@ CHECKS = {
         "papers/rank-bounds/check_hoffman_singleton.py",
         "papers/rank-bounds/check_quinary.py",
     ),
+    "swap": ("papers/planar-swap/check_swap.py",),
 }
 
 
