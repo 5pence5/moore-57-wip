@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 01}
 \fancyhead[R]{\small\sffamily\color{ink}Petersen subgraphs and parity}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}31 December 2026\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -61,7 +61,7 @@ These working papers have not been externally peer reviewed. The existence quest
 \vspace{9pt}
 
 \begin{abstract}
-In the Petersen graph and the Hoffman--Singleton graph, every six-cycle lies in a Petersen subgraph. We prove that a Moore graph of diameter two and odd degree $k\ge 3$ with this property has $k\equiv 3\pmod 4$. A Moore graph of degree $57$, if one exists, therefore contains a six-cycle that lies in no Petersen subgraph; equivalently, it contains the Petersen graph minus an edge as an induced subgraph. The proof computes one sign on the edges of the graph in two ways. The first uses the composite of transports around a pentagram, which is a single transposition. The second uses the fact that a matching shared by two one-factorisations contributes its Pfaffian sign twice. A local version holds in every Moore graph of degree $57$. There each edge lies in at most $43{,}120$ Petersen subgraphs, and the edges attaining this number form a bipartite graph. A form of the pentagram identity that needs no involution shows more: these edges join the two classes of a two-colouring in which every vertex has an odd number of neighbours of the other colour. We deduce that at most $377$ of the $3250$ vertices have the property that every claw centred there lies in the maximum possible number, $28$, of Petersen subgraphs. Together with lower bounds for the deficiency of the other edges, this shows that the graph has at most $266{,}178{,}412$ Petersen subgraphs. The existence of a Moore graph of degree $57$ remains open.
+In the Petersen graph and the Hoffman--Singleton graph, every six-cycle lies in a Petersen subgraph. We prove that a Moore graph of diameter two and odd degree $k\ge 3$ with this property has $k\equiv 3\pmod 4$. A Moore graph of degree $57$, if one exists, therefore contains a six-cycle that lies in no Petersen subgraph; equivalently, it contains the Petersen graph minus an edge as an induced subgraph. The proof computes one sign on the edges of the graph in two ways. The first uses the composite of transports around a pentagram, which is a single transposition. The second uses the fact that a matching shared by two one-factorisations contributes its Pfaffian sign twice. Comparing the two around a single pentagon proves the theorem, and this proof has been checked in the proof assistant Lean. A local version holds in every Moore graph of degree $57$. There each edge lies in at most $43{,}120$ Petersen subgraphs, and the edges attaining this number form a bipartite graph. A form of the pentagram identity that needs no involution shows more: these edges join the two classes of a two-colouring in which every vertex has an odd number of neighbours of the other colour. We deduce that at most $377$ of the $3250$ vertices have the property that every claw centred there lies in the maximum possible number, $28$, of Petersen subgraphs. Together with lower bounds for the deficiency of the other edges, this shows that the graph has at most $266{,}178{,}412$ Petersen subgraphs. The existence of a Moore graph of degree $57$ remains open.
 \end{abstract}
 
 
@@ -92,13 +92,13 @@ The method also gives information about every Moore graph of degree $57$. Such a
 \begin{theorem}\label{thm:local}
 Let $G$ be a Moore graph of diameter two and degree $57$.
 \begin{enumerate}
-\item The saturated edges form a bipartite graph. There are at most $52{,}800$ of them.
+\item The saturated edges form a bipartite graph. There are at most $52{,}681$ of them.
 \item The set $U$ of good vertices is independent or induces a star, and $|U|\le 377$. If $|U|=377$, then $U$ is an independent dominating set.
 \item $G$ has at most $266{,}178{,}412$ Petersen subgraphs, and at most $266{,}109{,}500$ if $|U|=377$. If every edge were saturated, this number would be $266{,}266{,}000$.
 \end{enumerate}
 \end{theorem}
 
-Sections~\ref{sec:claws}--\ref{sec:proof} prove Theorem~\ref{thm:main}. Section~\ref{sec:local} proves part~(1) of Theorem~\ref{thm:local}, together with the weaker bounds $|U|\le400$ and $266{,}218{,}210$. Section~\ref{sec:universal} proves the identity of Lemma~\ref{lem:pentagram} in every Moore graph of odd degree, without the involution hypothesis (Theorem~\ref{thm:pentagon}). At degree $57$ it gives the two-colouring of Section~\ref{sec:colouring}, from which Sections~\ref{sec:377} and~\ref{sec:negative} derive the bounds $377$ and $266{,}178{,}412$. The sign identities were also checked by computer on the Petersen and Hoffman--Singleton graphs (Appendix~\ref{app:check}); the proofs do not depend on this.
+Sections~\ref{sec:claws}--\ref{sec:proof} prove Theorem~\ref{thm:main}. Section~\ref{sec:local} proves that the saturated edges form a bipartite graph, together with the weaker bounds $52{,}800$, $|U|\le400$ and $266{,}218{,}210$. Section~\ref{sec:universal} proves the identity of Lemma~\ref{lem:pentagram} in every Moore graph of odd degree, without the involution hypothesis (Theorem~\ref{thm:pentagon}). At degree $57$ it gives the two-colouring of Section~\ref{sec:colouring}, which also gives the bound $52{,}681$ in part~(1), and from which Sections~\ref{sec:377} and~\ref{sec:negative} derive the bounds $377$ and $266{,}178{,}412$. The sign identities were also checked by computer on the Petersen and Hoffman--Singleton graphs (Appendix~\ref{app:check}); the proofs do not depend on this. Theorem~\ref{thm:main}, Corollary~\ref{cor:57} and the two-colouring have also been proved in Lean (Appendix~\ref{app:lean}).
 
 \section{Claws, six-cycles and Petersen graphs}\label{sec:claws}
 
@@ -206,14 +206,6 @@ If $G$ is involutional, the product of $c$ over the edges of any pentagon is $-\
 The common neighbours of the five consecutive pairs of the pentagram in Lemma~\ref{lem:transposition} are $a,v,r,u,b$. By Lemma~\ref{lem:factor} the product of the five signs is $\eps^5$ times the product of $g_w(p)g_w(q)$ over the five vertices $w$ of the pentagon, where $p,q$ are the two neighbours of $w$ on it. That is $\eps\prod c$ over the edges of the pentagon. By Lemma~\ref{lem:transposition} it equals $-1$.
 \end{proof}
 
-\begin{proposition}\label{prop:first}
-If $G$ is involutional, there are signs $h_v$ with $c(u,v)=-\eps\,h_uh_v$ for every edge $uv$.
-\end{proposition}
-
-\begin{proof}
-Fix a vertex $r$ and take the breadth-first spanning tree rooted at $r$. An edge outside the tree joins two vertices at distance two from $r$ in different branches, so its fundamental cycle is a pentagon. By Lemma~\ref{lem:pentagram} the product of $-\eps c$ over it is $(-\eps)^5(-\eps)=1$. A $\pm1$-valued function on the edges with product $1$ around every fundamental cycle has the form $h_uh_v$.
-\end{proof}
-
 \section{Shared matchings}\label{sec:pfaffian}
 
 Let $F$ be a one-factorisation of the complete graph on a set $X$ of even size $m$. Define an $m\times m$ array $\Lambda_F$ with rows and columns indexed by $X$: the entry in position $(x,y)$ is the matching of $F$ containing $\{x,y\}$ if $x\ne y$, and an extra symbol $0$ if $x=y$. It is a symmetric Latin square. Let $\tau(F)$ be the product of the signs of its rows, relative to some order of $X$ and some order of the $m$ symbols. Changing either order multiplies this product by the $m$th power of a sign, so $\tau(F)$ is well defined.
@@ -225,15 +217,15 @@ There is a sign $\kappa_m$ depending only on $m$ such that $\tau(F)=\kappa_m\pro
 \end{lemma}
 
 \begin{proof}
-Number the matchings of $F$. Consider the following orders on the $m(m-1)$ ordered pairs $(x,y)$ with $x\neq y$.
-\begin{enumerate}
-\item By $x$, then by $y$.
-\item By $x$, then by the matching containing $\{x,y\}$.
-\item By the matching, then by $x$.
-\item By the matching; within a matching by its edges in some order; and within an edge the smaller $x$ first.
-\item By the unordered pairs $\{x,y\}$ in lexicographic order, then the smaller $x$ first.
-\end{enumerate}
-The permutation from (1) to (2) acts within rows, on row $x$ as the row of $\Lambda_F$ with the symbol $0$ deleted. Put $0$ first among the symbols. The deletion changes the sign of the row of the $j$th point by $(-1)^{j-1}$, so the total sign is $\tau(F)$ times a sign depending only on $m$. The change from (2) to (3) transposes an $m\times(m-1)$ array, and its sign depends only on $m$. The change from (3) to (4) has sign $\prod_{M}\pf(M)$. The change from (4) to (5) permutes blocks of size two, so it is even. The change from (5) to (1) does not involve $F$, and its sign depends only on $m$.
+Write $m=2n$. List a perfect matching $M$ as a bijection $b_M\colon\{1,\dots,n\}\times\{0,1\}\to X$ such that $b_M(i,0)<b_M(i,1)$ and $M$ consists of the edges $\{b_M(i,0),b_M(i,1)\}$. Relative to the order of $X$ and the lexicographic order of the source, $b_M$ has sign $\pf(M)$. Number the matchings of $F$ as $M_1,\dots,M_{m-1}$. Then
+\[
+E_F(i,e,l)=\bigl(b_{M_l}(i,e),\,b_{M_l}(i,1-e)\bigr)
+\]
+is a bijection from $\{1,\dots,n\}\times\{0,1\}\times\{1,\dots,m-1\}$ to the set of ordered pairs of distinct points of $X$.
+
+We compare $E_F$ with $E_{F'}$, for a second one-factorisation $F'$. The first point of $E_F(i,e,l)$ is the smaller one exactly when $e=0$, and changing $e$ exchanges the two points. The same holds for $F'$. So $E_F^{-1}E_{F'}$ sends $(i,e,l)$ to $(i',e,l')$, where $i'$ and $l'$ do not depend on $e$. It consists of two copies of one permutation, and is even. Hence the sign of $E_F$, relative to fixed orders, is the same for every $F$.
+
+On the other hand, $E_F$ is the composite of $(i,e,l)\mapsto(b_{M_l}(i,e),l)$, whose sign is $\prod_l\pf(M_l)$, and the map $(x,l)\mapsto(x,M_l(x))$, where $M_l$ is regarded as an involution. For fixed $x$ the second map is the inverse of the row $x$ of $\Lambda_F$ with the symbol $0$ deleted. If $0$ is put first among the symbols, the deletion changes the sign of the row of the $j$th point by $(-1)^{j-1}$. So the sign of the second map is $\tau(F)$ times a sign depending only on $m$, and $\tau(F)\prod_l\pf(M_l)$ is the same for every $F$. An order-preserving relabelling of $X$ carries any order to any other, and $\tau(F)$ does not depend on the order, so the common value is also the same for every order of $X$.
 \end{proof}
 
 Now let $uv$ be an edge of $G$ such that the return map of every claw with centre $u$ containing $v$ is an involution. Put $X=L_v=N(v)\setminus\{u\}$. For $j\in N(u)\setminus\{v\}$ write $L_j=N(j)\setminus\{u\}$. For distinct $j,l\in N(u)\setminus\{v\}$ let $M_{jl}$ be the return map of the claw at $u$, starting from $L_v$ and passing through $L_j$ and then $L_l$. It is a fixed-point-free involution on $X$, that is, a perfect matching.
@@ -279,10 +271,10 @@ The vertices at distance two from $u$ are those of $Y$ and those of $L_v=N(v)\se
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
 
-By Propositions~\ref{prop:first} and~\ref{prop:second}, $(q_uh_u)(q_vh_v)=-\eps$ for every edge $uv$. If $k\equiv1\pmod4$, then $\eps=1$, and the sign $q_vh_v$ changes along every edge. The graph would then be bipartite, but it contains pentagons. Hence $k\equiv3\pmod4$. Since $57\equiv1\pmod 4$, Corollary~\ref{cor:57} follows by Proposition~\ref{prop:equiv}.\qed
+Let $G$ be involutional. It contains a pentagon: take distinct neighbours $a,b$ of a vertex $r$, a neighbour $u\ne r$ of $a$, and $v=\cn(u,b)$. By Lemma~\ref{lem:pentagram} the product of $c$ over the five edges of this pentagon is $-\eps$. By Proposition~\ref{prop:second} the same product is the product of $q_xq_y$ over the edges $xy$ of the pentagon. Each vertex of the pentagon lies on two of its edges, so this is $1$. Hence $\eps=-1$, that is, $k\equiv3\pmod4$. Since $57\equiv1\pmod 4$, Corollary~\ref{cor:57} follows by Proposition~\ref{prop:equiv}.\qed
 
 \begin{remark}
-For $k=3$ and $k=7$ we have $\eps=-1$, and the two propositions say only that $q_vh_v$ is constant. Beyond the parity of $m$, the proof uses the degree only through $\eps$, and it places no restriction on the two known graphs.
+For $k=3$ and $k=7$ we have $\eps=-1$, and the two values of the product agree. Beyond the parity of $m$, the proof uses the degree only through $\eps$, and it places no restriction on the two known graphs. It uses only one pentagon, so if $k\equiv1\pmod4$, then no pentagon of a Moore graph of degree $k$ has the property that every claw centred at one of its vertices has an involutive return map.
 \end{remark}
 
 \section{Saturated edges}\label{sec:local}
@@ -328,7 +320,7 @@ C\le 52{,}758\tfrac13+\frac{\sigma^2}{60}.
 If $\sigma^2\ge2500$ the first bound is at most $52{,}800$, and if $\sigma^2\le2500$ the second is.
 \end{proof}
 
-This completes the proof of Theorem~\ref{thm:local}\,(1).
+This proves Theorem~\ref{thm:local}\,(1) with $52{,}800$ in place of $52{,}681$. Proposition~\ref{prop:satcount} gives the stated bound.
 
 \begin{proof}[Proof of Theorem~\ref{thm:local}\,\textup{(2)}, first part]
 Every edge with a good end is saturated, so by (1) no pentagon has the property that each of its edges has a good end. Suppose that $u,v\in U$ are adjacent, and let $w\in U$ be a third good vertex. If $w$ were adjacent to neither $u$ nor $v$, then $u,v,\cn(v,w),w,\cn(u,w)$ would be a pentagon, and each of its edges would contain $u$, $v$ or $w$. (The two common neighbours are distinct, since a vertex adjacent to both $u$ and $v$ would give a triangle.) So every good vertex other than $u,v$ is adjacent to exactly one of them, as $G$ has no triangle. If $a\in U\setminus\{v\}$ is adjacent to $u$ and $b\in U\setminus\{u\}$ is adjacent to $v$, then $a\ne b$ and $a\not\sim b$, since $G$ has no triangle or quadrangle, and $u,v,b,\cn(a,b),a$ is a pentagon each of whose edges contains one of $u,v,a,b$. This is impossible, so all good vertices other than $u$ and $v$ are adjacent to the same one of the two. Hence $G[U]$ is a star, with at most $58$ vertices.
@@ -391,7 +383,11 @@ Let $\Lambda$ be a Latin square of order $t$ whose rows, columns and symbols are
 \end{lemma}
 
 \begin{proof}
-List the $t^2$ triples (row, column, symbol) of $\Lambda$ in six lexicographic orders: by row then column, by row then symbol, by symbol then row, by symbol then column, by column then symbol, and by column then row, and back to the first. The first, third and fifth steps reorder within blocks, and their signs are the products of the row, symbol and column signs. The other three steps transpose a $t\times t$ array, each with sign $(-1)^{\binom t2^{2}}=(-1)^{\binom t2}$. The composite of the six steps is the identity.
+Identify the rows, the columns and the symbols with $\{1,\dots,t\}$ by their orders. Let $R$, $C$ and $S$ be the permutations of the set of pairs given by
+\[
+R(x,y)=(x,c),\qquad C(y,x)=(y,c),\qquad S(c,x)=(c,y),
+\]
+where $c$ is the symbol in row $x$ and column $y$. Their signs are the products of the row signs, of the column signs and of the symbol signs. Let $T$ exchange the two entries of a pair. Then $STR$ sends $(x,y)$ to $(x,c)$, $(c,x)$ and $(c,y)$ in turn, and $TCT$ sends it to $(y,x)$, $(y,c)$ and $(c,y)$. So $STR=TCT$, and $\sgn R\,\sgn C\,\sgn S=\sgn T=(-1)^{\binom t2}$.
 \end{proof}
 
 \begin{lemma}\label{lem:chord}
@@ -444,7 +440,9 @@ with $q,b,y$ ranging as in \eqref{eq:star}. Every product over $q$, $b$ or $y$ i
 \[
 \Bigl(s(i,a')\prod_qs(i,q)\Bigr)\Bigl(s(a,r)\prod_bs(a,b)\Bigr)g_a(a')g_{a'}(a)\,g_j(a')g_{a'}(j)\,g_j(r)g_r(j)\,g_i(r)g_r(i).
 \]
-The two bracketed factors are $g_a(i)$ and $g_i(a)$, so this is $c(i,a)c(a,a')c(a',j)c(j,r)c(r,i)$. The second statement follows as in the proof of Proposition~\ref{prop:first}.
+The two bracketed factors are $g_a(i)$ and $g_i(a)$, so this is $c(i,a)c(a,a')c(a',j)c(j,r)c(r,i)$. This proves the first statement.
+
+For the second, fix a vertex $r$ and take the breadth-first spanning tree rooted at $r$. An edge outside the tree joins two vertices at distance two from $r$ in different branches, so its fundamental cycle is a pentagon. The product of $-\eps c$ over it is $(-\eps)^5(-\eps)=1$. A $\pm1$-valued function on the edges with product $1$ around every fundamental cycle has the form $h_uh_v$.
 \end{proof}
 
 \begin{remark}
@@ -486,7 +484,29 @@ Put $\phi_v=q_vh_v=-\prod_{w\sim v}h_w$. By \eqref{eq:S}, $S(u,v)=-\phi_u\phi_v$
 So $v$ has an odd number of neighbours $w$ with $\phi_w\ne\phi_v$, which is (2). For (3), let $f$ be the indicator vector of $V_0$ over $\mathbb F_2$. Then (2) says $Af=f+\mathbf 1$, where $\mathbf 1$ is the all-one vector. Hence $A^2f=Af+A\mathbf 1=f$. Since $A^2=56I+J-A\equiv A+J\pmod 2$, also $A^2f=f+\mathbf 1+|V_0|\mathbf 1$. So $|V_0|$ is odd, and so is $|V_1|=3250-|V_0|$.
 \end{proof}
 
-Part (1) gives a second proof of Theorem~\ref{thm:local}\,(1).
+Part (1) gives a second proof that the saturated edges form a bipartite graph. Part (2) improves the bound on their number.
+
+\begin{proposition}\label{prop:satcount}
+At most $52{,}681$ edges join the two classes of Theorem~\ref{thm:colouring}. Hence a Moore graph of degree $57$ has at most $52{,}681$ saturated edges.
+\end{proposition}
+
+\begin{proof}
+Let $C$ be the number of edges joining $V_0$ and $V_1$, let $c_v$ be the number of neighbours of $v$ in the other class, and put $\sigma=|V_0|-|V_1|$. The sum of $c_v$ over either class is $C$. Let $x$ be the vector that is $1$ on $V_0$ and $-1$ on $V_1$. Then $(Ax)_v=x_v(57-2c_v)$, and $A^2=56I+J-A$ gives
+\[
+\sum_v(57-2c_v)^2=56\cdot3250+\sigma^2-(57\cdot3250-4C),\qquad\text{so}\qquad 4\sum_vc_v^2=460C-3250^2+\sigma^2 .
+\]
+Every $c_v$ is odd by Theorem~\ref{thm:colouring}\,(2). So $(c_v-31)(c_v-33)$ is four times a product of two consecutive integers. It is nonnegative and divisible by $8$. Similarly $(c_v-33)(c_v-35)\ge0$. We use three bounds.
+\begin{enumerate}
+\item[(a)] The sum of $(c_v-31)(c_v-33)$ over all $v$ is $8M$ with an integer $M\ge0$, that is, $2{,}736{,}500+\sigma^2-52C=32M$.
+\item[(b)] The sum of $(c_v-31)(c_v-33)$ over the larger class and of $(c_v-33)(c_v-35)$ over the smaller is nonnegative, which gives $68C\le3{,}594{,}500+\sigma^2-264|\sigma|$.
+\item[(c)] The first bound in the proof of Lemma~\ref{lem:cut} gives $200C\le10{,}562{,}500-\sigma^2$.
+\end{enumerate}
+By Theorem~\ref{thm:colouring}\,(3) the classes have odd size, so $\sigma=3250-2|V_1|$ is divisible by $4$, and $C$, the sum of an odd number of odd numbers $c_v$, is odd.
+
+If $|\sigma|\le52$, then (a) gives $C\le52{,}677$. If $|\sigma|=56$, then (a) gives $C\le52{,}685$, and for $C=52{,}685$ and $C=52{,}683$ the left side of (a) is $16$ and $120$, which are not divisible by $32$. So $C\le52{,}681$. If $60\le|\sigma|\le164$, the right side of (b) is largest at $|\sigma|=60$, and $C\le52{,}680$. If $|\sigma|\ge164$, then (c) gives $C\le52{,}678$.
+
+By Theorem~\ref{thm:colouring}\,(1) every saturated edge joins the two classes.
+\end{proof}
 
 \section{At most 377 good vertices}\label{sec:377}
 
@@ -725,12 +745,18 @@ Can a Moore graph of degree $57$ have a good vertex? Can it have $377$ good vert
 
 The ancillary script \texttt{check\_signs.py} uses only the Python standard library. For the Petersen graph and the Hoffman--Singleton graph, with random orders of all neighbourhoods, it checks that every claw return map is a fixed-point-free involution, and it checks Lemmas~\ref{lem:factor}, \ref{lem:transposition}, \ref{lem:pentagram}, \ref{lem:reciprocal} and~\ref{lem:tau} and Proposition~\ref{prop:second} at every vertex, edge and pentagon. It also checks Lemma~\ref{lem:pfaffian} for all one-factorisations on $4$, $6$ and $8$ points, where $\kappa_m=(-1)^{m/2+\binom m4}$. For $m=8$ both values of $\tau$ occur. It also repeats the arithmetic of Section~\ref{sec:local}, including the list of possible graphs $K$ in Lemma~\ref{lem:gap}. For Sections~\ref{sec:universal}--\ref{sec:negative} it checks Lemma~\ref{lem:chord} at every nonadjacent pair, builds the Latin square of order $k-2$ in the proof of Theorem~\ref{thm:pentagon} for every choice of $i,j,a$ and checks its row, column and symbol signs, and checks Lemma~\ref{lem:dart} at every edge. Since the claws of these two graphs are involutions, it also checks Lemma~\ref{lem:dart} and the row products of Corollary~\ref{cor:kappa} on randomly generated arrays of order $4$ and $6$ with the same row and column structure, in some of which $S=-1$. Finally it repeats the arithmetic of Sections~\ref{sec:377} and~\ref{sec:negative}, and the count of odd claws in Lemma~\ref{lem:pressure} on random sign graphs. These checks guard against sign errors and play no part in the proofs.
 
-\begin{thebibliography}{9}
+\section{Proofs in Lean}\label{app:lean}
+
+The following have been proved in Lean~4 \cite{Lean} with its library Mathlib \cite{Mathlib}: Theorem~\ref{thm:main} and both parts of Corollary~\ref{cor:57}, starting from a $k$-regular graph on $k^2+1$ vertices of girth at least five; Theorem~\ref{thm:pentagon}; Theorem~\ref{thm:colouring}; and the bound $52{,}681$ of Proposition~\ref{prop:satcount}. The files are in the directory \texttt{lean} supplied with this paper. They contain no unproved statement, and use only the three standard axioms of Lean. In them, an edge $uv$ is called saturated when the return map of every claw with centre $u$ containing $v$ is an involution. That this agrees with the count $43{,}120$ of Section~\ref{sec:local} is not proved there. The files do not cover the other results of Section~\ref{sec:local}, or anything in Sections~\ref{sec:377} and~\ref{sec:negative}.
+
+\begin{thebibliography}{99}
 \bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
 \bibitem{FK22} V.~Faber and J.~Keegan, \href{https://arxiv.org/abs/2210.09577}{Existence of a Moore graph of degree 57 is still open}, arXiv:2210.09577 (2022).
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
 \bibitem{Jun05} M.~Junker, The Hoffman--Singleton graph and outer automorphisms, note, April 2005, \url{https://home.mathematik.uni-freiburg.de/junker/preprints/mj-hs.pdf}.
 \bibitem{Mak20} A.~A. Makhnev, \href{https://arxiv.org/abs/2010.13443}{Moore graph with parameters $(3250,57,0,1)$ does not exist}, arXiv:2010.13443 (2020).
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
 \bibitem{Mar} W.~J. Martin, Some open problems in algebraic combinatorics, \url{https://users.wpi.edu/~martin/RESEARCH/open.html}.
 \end{thebibliography}
 
