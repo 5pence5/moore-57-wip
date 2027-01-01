@@ -32,13 +32,14 @@ AI generated all of papers 9 and 12, and Jack Eames claims no credit for the mat
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10 and 11, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11 and 13, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
 | 8. Parities of orthogonal Latin squares | Does every combination of signs that the known rules allow occur? | [PDF](papers/latin-square-parity/latin-square-parity.pdf) · [Source and checks](papers/latin-square-parity/) · [Lean proof](papers/latin-square-parity/lean/) |
 | 10. Distances between projective planes | How few incidences can change to turn one projective plane into a different one? | [PDF](papers/projective-planes/projective-planes.pdf) · [Source and checks](papers/projective-planes/) |
 | 11. Planar graphs and projective planes | Which projective planes can be recognised by counting maps from planar graphs? | [PDF](papers/planar-planes/planar-planes.pdf) · [Source and checks](papers/planar-planes/) |
+| 13. Close strongly regular graphs | How few edges can change to turn one strongly regular graph into another with the same parameters? | [PDF](papers/close-graphs/close-graphs.pdf) · [Source and checks](papers/close-graphs/) |
 
 ## A question to work on
 
@@ -56,7 +57,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all eighteen scripts, the NumPy or SymPy dependency for four of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all nineteen scripts, the NumPy or SymPy dependency for five of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

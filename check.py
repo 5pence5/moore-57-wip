@@ -29,6 +29,7 @@ CHECKS = {
     "planes": ("papers/projective-planes/check_planes.py",),
     "planar": ("papers/planar-planes/check_planar.py",),
     "three": ("papers/three-branches/check_three.py",),
+    "distance": ("papers/close-graphs/check_distance.py",),
 }
 
 
@@ -42,8 +43,8 @@ def main():
     if sys.version_info < (3, 10):
         parser.error("Use Python 3.10 or later.")
     groups = list(CHECKS) if args.group == "all" else [args.group]
-    if {"subgraphs", "ranks", "planes"}.intersection(groups) and find_spec("numpy") is None:
-        parser.error("The subgraph, rank and plane checks need NumPy. Run python3 -m pip install numpy.")
+    if {"subgraphs", "ranks", "planes", "distance"}.intersection(groups) and find_spec("numpy") is None:
+        parser.error("The subgraph, rank, plane and distance checks need NumPy. Run python3 -m pip install numpy.")
     if "ranks" in groups and find_spec("sympy") is None:
         parser.error("The rank checks also need SymPy. Run python3 -m pip install 'numpy>=2' sympy.")
     env = os.environ.copy()
