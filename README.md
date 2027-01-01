@@ -25,6 +25,9 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 5. A planar formula for the swap | How can counts of planar patterns give the counts of all patterns? | [PDF](papers/planar-swap/planar-swap.pdf) · [Source and checks](papers/planar-swap/) |
 | 6. Nearby Moore graphs | Could two nonisomorphic degree-57 graphs share almost all of their edges? | [PDF](papers/rigidity/rigidity.pdf) · [Source and checks](papers/rigidity/) |
 | 7. Why it is hard to rule out | Which kinds of argument cannot settle degree 57 on their own? | [PDF](papers/ruling-out/ruling-out.pdf) · [Source and checks](papers/ruling-out/) |
+| 9. Cycles of every length | If the graph exists, which cycle lengths must it contain? | [PDF](papers/cycle-lengths/cycle-lengths.pdf) · [Source and checks](papers/cycle-lengths/) |
+
+AI generated all of paper 9, and Jack Eames claims no credit for the mathematics.
 
 ## Related combinatorics
 
@@ -51,7 +54,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all thirteen scripts, the NumPy dependency for three of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all fourteen scripts, the NumPy dependency for three of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

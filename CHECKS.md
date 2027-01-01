@@ -12,7 +12,7 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All thirteen scripts
+## All fourteen scripts
 
 Three of the scripts use NumPy. To run everything in a fresh environment on macOS or Linux, use
 
@@ -34,6 +34,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py rigidity -v` | [Paper 6](papers/rigidity/check_rigidity.py) · 193 exact certificates, and the lemmas on relabelled Hoffman–Singleton graphs | Every certificate gives a bound above 2,130. The weakest is about 2,151, at $h=18$ heavy vertices. |
 | `python3 check.py obstacles -v` | [Paper 7](papers/ruling-out/check_obstacles.py) · The matrix models, numbers of relations, Krein parameters, counting rules on random patterns, and the sign construction on two smaller graphs | 3, 15 and 35 relations on the Hoffman–Singleton graph, and one result for each of 1,000 random patterns. |
 | `python3 check.py latin -v` | [Paper 8](papers/latin-square-parity/check_parity.py) · Signs of linear arrays, the span of their differences, and arrays with chosen parities | Every parity vector occurs in the five complete cases, and all 512 occur for five columns at order 19. |
+| `python3 check.py cycles -v` | [Paper 9](papers/cycle-lengths/check_cycles.py) · The table of bounds, the lengths covered for every list of laps, the constructions on artificial systems of matchings, and the Hoffman–Singleton graph. Takes about half a minute on four cores. | All 1,820 lengths from 1,431 to 3,250 are constructed, and all lengths from 5 to 50 occur in the Hoffman–Singleton graph. |
 | `python3 check.py planes -v` | [Paper 10](papers/projective-planes/check_planes.py) · The two inequalities on relabelled planes, seven pairs of planes that are close to each other, and the Fano plane. Uses NumPy. The separate [search](papers/projective-planes/search_small.py) needs `python-sat` and is not part of the full run. | All seven pairs are planes with at most one change at each point and line. |
 | `python3 check.py windows -v` | [Window data](examples/windows/check.py) · Permutations, route counts, pentagons, swaps and the two Petersen-free examples | Every required pair has a unique short route. |
 | `python3 check.py classes -v` | [Parallel classes](examples/parallel-classes/check.py) · Expanded row orbits and exact coverage by two weight systems | After 21 classes, each of the 34,104 remaining pairs has weight 1 in each system. |
@@ -56,4 +57,4 @@ cd papers/potential-subgraphs
 latexmk -pdf -interaction=nonstopmode -halt-on-error potential-subgraphs.tex
 ```
 
-Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex), [paper 6](papers/rigidity/rigidity.tex), [paper 7](papers/ruling-out/ruling-out.tex), [paper 8](papers/latin-square-parity/latin-square-parity.tex) or [paper 10](papers/projective-planes/projective-planes.tex).
+Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex), [paper 6](papers/rigidity/rigidity.tex), [paper 7](papers/ruling-out/ruling-out.tex), [paper 8](papers/latin-square-parity/latin-square-parity.tex), [paper 9](papers/cycle-lengths/cycle-lengths.tex) or [paper 10](papers/projective-planes/projective-planes.tex).
