@@ -18,6 +18,8 @@ CHECKS = {
         "papers/rank-bounds/check_arithmetic.py",
         "papers/rank-bounds/check_hoffman_singleton.py",
         "papers/rank-bounds/check_quinary.py",
+        "papers/rank-bounds/check_parity.py",
+        "papers/rank-bounds/check_joint_bound.py",
     ),
     "swap": ("papers/planar-swap/check_swap.py",),
     "rigidity": ("papers/rigidity/check_rigidity.py",),
@@ -42,6 +44,8 @@ def main():
     groups = list(CHECKS) if args.group == "all" else [args.group]
     if {"subgraphs", "ranks", "planes"}.intersection(groups) and find_spec("numpy") is None:
         parser.error("The subgraph, rank and plane checks need NumPy. Run python3 -m pip install numpy.")
+    if "ranks" in groups and find_spec("sympy") is None:
+        parser.error("The rank checks also need SymPy. Run python3 -m pip install 'numpy>=2' sympy.")
     env = os.environ.copy()
     env.pop("PYTHONOPTIMIZE", None)
     env["PYTHONUTF8"] = "1"

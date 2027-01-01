@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 04}
 \fancyhead[R]{\small\sffamily\color{ink}Rank bounds in characteristics three and five}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}31 December 2026\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027, revised\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -51,10 +51,13 @@ These working papers have not been externally peer reviewed. The existence quest
 
 \begin{abstract}
 Let $A$ be the adjacency matrix of a Moore graph of degree $57$, if one exists.
-We obtain $\operatorname{rank}_3(A-I)\ge431$ and $\operatorname{rank}_5(A-2I)\ge439$.
-The common step is to estimate the rank of a block matrix by adding input branches
-one at a time and retaining all output rows. The two proofs use different ambient spaces.
-These bounds constrain the graph without settling existence.
+We prove that $\operatorname{rank}_3(A-I)\ge431$ and that $\operatorname{rank}_5(A-2I)$ is odd and at least $441$.
+We also bound the two ranks together. Writing $r_3$ and $r_5$ for them, we show $r_3+r_5\ge1408$ and
+$\max(r_3,r_5)\ge755$.
+The separate bounds come from estimating the rank of a block matrix. The parity comes from a Gauss sum over the binary kernel
+of $A$, which the absence of four-cycles determines. The joint bound compares the determinant of the integral
+$-8$ eigenspace with an entropy, and uses a computer calculation in rational arithmetic.
+None of these results settles existence.
 \end{abstract}
 
 \pdfbookmark[1]{Part I. The ternary bound}{part.ternary}
@@ -282,6 +285,8 @@ The rank calculation uses necessary constraints valid at every root. The bound o
 r\ge439,\qquad \rho\ge437,\qquad q_5\le1291.
 \]
 
+This is a first step. Part III raises the bound to 441.
+
 The proof uses the column estimate in Sections 1 to 3 of Part I. The ambient construction changes. Symmetric products on edges have an invertible Gram matrix over \(\mathbb F_5\). Projecting away their span leaves room for three contributions. Two come from the pairs of neighbours and from a shifted root vector. The third comes from overlapping groups of branches.
 
 \section{The edge space}\label{the-edge-space}
@@ -404,9 +409,190 @@ These are exactly the internal and external kernel constraints used in the colum
 3f(\{1,\ldots,57\})\ge5356+29(r-429).
 \]
 
-At \(r=438\) this gives rank at least \textbf{1,873} whereas (10) allows at most \textbf{1,540}. For smaller \(r\) the gap only grows. Indeed \(D_5\ge0\) requires \(r\ge430\), and \(D_5-w\) grows by \(r\) on passing from \(r\) to \(r+1\). At \(r=439\) the lower and upper bounds are 1,882 and 1,978 respectively. This method leaves that value open.
+At \(r=438\) this gives rank at least \textbf{1,873} whereas (10) allows at most \textbf{1,540}. For smaller \(r\) the gap only grows. Indeed \(D_5\ge0\) requires \(r\ge430\), and \(D_5-w\) grows by \(r\) on passing from \(r\) to \(r+1\). At \(r=439\) the lower and upper bounds are 1,882 and 1,978 respectively. This method leaves that value open. Part III excludes it.
 
 Finally, \(\ker B\) lies in the balanced space by \(B^2=J\). Thus the reduction of \(A+8I\) on the balanced integral lattice has rank \(r-1\) modulo five. Its image is contained in the primitive 7-eigenlattice of rank 1,729 and contains 15 times that lattice. The quotient at five therefore has dimension \(1729-(r-1)=1730-r\), giving the stated bound.
+
+
+\pdfbookmark[1]{Part III. Parity and the bound 441}{part.parity}
+\section*{Part III. The quinary rank is odd and at least 441}
+\setcounter{section}{0}
+\renewcommand{\theHsection}{III.\arabic{section}}
+\textbf{Theorem.} Let \(A\) be the adjacency matrix of a 57-regular graph of girth five on 3,250 vertices. Then \(\operatorname{rank}_5(A-2I)\) is odd and at least \(441\). Equivalently \(q_5\) is odd and \(q_5\le1289\).
+
+Sections 1 to 4 prove the parity. Sections 5 and 6 exclude the rank 439. Since 440 is even, the theorem follows from these and Part II.
+
+\section{The Arf invariant as a characteristic coefficient}
+
+For a square matrix \(F\) let \(s_2(F)\) be the sum of its principal minors of order two, the coefficient of \(z^2\) in \(\det(I+zF)\).
+
+\textbf{Lemma.} Let \(\beta\) be a nondegenerate alternating form on a space of dimension \(2m\) over \(\mathbb F_2\), and let \(q\) be a quadratic form with polar form \(\beta\). If \(q(x)=\beta(x,Fx)\) for a linear map \(F\), then
+\[
+\operatorname{Arf}(q)=s_2(F)+\binom m2\pmod2.
+\]
+
+\emph{Proof.} Take a symplectic basis \(e_1,\ldots,e_m,f_1,\ldots,f_m\). The polar form of \(q\) is \(\beta(x,Fy)+\beta(y,Fx)\), and setting this equal to \(\beta(x,y)\) gives
+\[
+F=\begin{pmatrix}D&B\\ C&I+D^T\end{pmatrix},\qquad B=B^T,\quad C=C^T.
+\]
+Here \(q(e_i)=C_{ii}\) and \(q(f_i)=B_{ii}\). By symmetry \(\operatorname{tr}(BC)=\sum_i B_{ii}C_{ii}=\operatorname{Arf}(q)\). Expanding the principal minors,
+\[
+s_2(F)=s_2(D)+s_2(I+D^T)+\operatorname{tr}(D)\operatorname{tr}(I+D^T)+\operatorname{tr}(BC).
+\]
+Since \(s_2(I+D^T)=s_2(D)+(m-1)\operatorname{tr}D+\binom m2\) and \(\operatorname{tr}(D)(m+\operatorname{tr}D)=(m+1)\operatorname{tr}D\), the first three terms sum to \(\binom m2\). \(\square\)
+
+\section{Splitting the weight form}
+
+Work over \(\mathbb F_2\). The Moore identity gives \(A^2=A+J\) and \(A\mathbf1=\mathbf1\), and 3,250 is even, so \(A^3=A\). Put \(C=\operatorname{im}A\), \(K=\ker A\) and \(Q=I+A^2=I+A+J\). Then \(A^2\) and \(Q\) are complementary symmetric projections onto \(C\) and \(K\). The integral eigenvalues \(57,7,-8\) have multiplicities \(1,1729,1520\), and zero is a simple root of \(x^3-x=x(x+1)^2\) modulo two, so \(\dim K=1520\) and \(\dim C=1730\).
+
+Define \(q_0(x)=\binom{\operatorname{wt}(x)}2\bmod2\) on \(\mathbb F_2^{3250}\). Its polar form has matrix \(I+J\), which is invertible. Its Gauss sum is
+\[
+\sum_x(-1)^{q_0(x)}=\operatorname{Re}(1+i)^{3250}+\operatorname{Im}(1+i)^{3250}=2^{1625},
+\]
+since \(3250\equiv2\pmod 8\). So \(\operatorname{Arf}(q_0)=0\). Every vector of \(K\) is orthogonal to \(\mathbf1\in C\), hence even, and \(C\oplus K\) is orthogonal for the form \(I+J\) also. Therefore
+\[
+\operatorname{Arf}(q_0|_C)+\operatorname{Arf}(q_0|_K)=0.\tag{11}
+\]
+
+Order the vertices and let \(R\) be the strictly upper triangular part of \(A\), so \(A=R+R^T\). The quadratic forms \(q_0(x)+x^TRx\) and \(q_0(Qx)\) have the same polar matrix. For the first it is \(I+J+A=Q\). For the second it is \(Q(I+J)Q=Q\), because \(Q^2=Q\) and \(Q\mathbf1=0\). Both vanish on every coordinate vector. For the second, a column of \(Q\) has weight \(3250-58=3192\), a multiple of four. So the two forms agree. On \(C\) we have \(Qx=0\), and hence \(q_0(x)=x^TRx\) with polar matrix \(A\).
+
+The form \(x^TAy\) is nondegenerate on \(C\), and \(x^TA^2=x^T\) for \(x\in C\). Thus \(F=AR|_C\) satisfies \(q_0(x)=x^TAFx\). The map \(AR\) sends the whole space into \(C\), so \(s_2(F)=s_2(AR)\).
+
+\section{The four-cycle calculation}
+
+In characteristic two, \(s_2(X+Y)=s_2(X)+s_2(Y)+\operatorname{tr}X\operatorname{tr}Y+\operatorname{tr}(XY)\). Here \(AR=R^2+R^TR\), and \(R^2\) is strictly upper triangular, so
+\[
+s_2(AR)=s_2(R^TR)+\operatorname{tr}(R^2R^TR)=s_2(R^TR)+\operatorname{tr}(R^3R^T).
+\]
+The last trace counts increasing paths with three edges whose ends are adjacent. There are none, since the graph has no four-cycle.
+
+By the Cauchy--Binet formula \(s_2(R^TR)\) is the sum of the squares of the minors of \(R\) of order two. Over \(\mathbb F_2\) this is the sum of the corresponding permanents. Direct each edge from its smaller to its larger end. The sum counts, modulo two, the unordered pairs of edges with different tails and different heads. Two distinct edges cannot share both, so the number is
+\[
+\binom{92625}2-\sum_v\left(\binom{d^+(v)}2+\binom{d^-(v)}2\right).
+\]
+Since \(d^+(v)+d^-(v)=57\), each summand equals \(\binom{57}2-d^+(v)d^-(v)\). One of \(d^+(v),d^-(v)\) is even, and \(\binom{57}2=1596\) and \(\binom{92625}2\) are even. So \(s_2(F)=0\).
+
+Here \(m=865\) and \(\binom{865}2\) is even. The lemma gives \(\operatorname{Arf}(q_0|_C)=0\), and (11) gives \(\operatorname{Arf}(q_0|_K)=0\). Equivalently
+\[
+\sum_{x\in K}(-1)^{\operatorname{wt}(x)/2}=2^{760}.\tag{12}
+\]
+
+\section{Parity of the quinary rank}
+
+Let \(\Gamma\) be the integral \(-8\) eigenlattice of Part I, Section 6. It is even, its rank is 1,520, and its discriminant group is killed by 975. Its reduction modulo two is \(K\), by primitivity and equality of dimensions. On this reduction half the norm equals \(q_0\), because odd squares are 1 modulo four, so the norm of \(x\) is congruent to the weight of its reduction modulo four.
+
+An even unimodular lattice of rank \(2m\) over the 2-adic integers has determinant \((-1)^m5^{a}\) modulo eight, where \(a\) is the Arf invariant of half the norm modulo two. Indeed it splits into binary planes with Gram matrix \(\left(\begin{smallmatrix}2a'&b'\\ b'&2c'\end{smallmatrix}\right)\), \(b'\) odd. Such a plane has determinant \(4a'c'-1\) modulo eight and Arf invariant \(a'c'\). Here \(m=760\) and the Arf invariant is zero, so \(\det\Gamma\equiv1\pmod8\).
+
+Write \(r=\operatorname{rank}_5(A-2I)\). We show that
+\[
+\det\Gamma=13\cdot3^{d}\cdot5^{r},\qquad d=\operatorname{rank}_3(A-I)-1.\tag{13}
+\]
+The factor at three is in Part I, Section 6. At thirteen the group is killed by 13, and its dimension is the rank of \(13\pi_-\) modulo 13, which is one because \(13\pi_-\equiv J/75\). At five put \(P=\pi_-\), work over \(\mathbb Z_{(5)}\), and let \(Y\) be the lattice of vectors with coordinate sum zero. On \(Y\) we have \(5P=(7I-A)/3\). Since \((A-2I)^2=J\) modulo five, the kernel of \(A-2I\) lies in the space of vectors with sum zero. So \(5P\) has rank \(r-1\) on \(Y\) modulo five, and \(PY/\Gamma\) is elementary abelian of order \(5^{r-1}\). The quotient \(\Gamma^*/PY\) is cyclic, since \(\Gamma^*=P\mathbb Z_{(5)}^{3250}\) and \(\mathbb Z_{(5)}^{3250}/Y\) is cyclic. It is killed by five, because \((A+8I)e_i\) is sent to zero by \(P\) and has coordinate sum \(65\), which is \(5\) times a unit. It is not trivial, because \(5Pe_i\) is not integral whereas \(5PY\) is. This proves (13).
+
+Modulo four, (13) gives \(1\equiv3^{d}\), so \(d\) is even. Then \(3^{d}\equiv1\pmod8\) and \(13\equiv5\pmod 8\), so \(5^{r+1}\equiv1\pmod8\). Hence \(r\) is odd.
+
+\section{A rank inequality for block matrices}
+
+\textbf{Lemma.} Over any field, let \(N\) be an \(n\times n\) array of blocks of size \(a\times a\). Suppose the diagonal blocks are invertible and the other blocks have rank at most \(b\le a\). Then
+\[
+\operatorname{rank}N\ge\frac{na^2}{a+(n-1)b}.
+\]
+
+\emph{Proof.} Put \(\delta=(a+(n-1)b)/n\), an upper bound for the mean rank of a block. The blocks of \(N^{\otimes k}\) are indexed by pairs of words of length \(k\), and ranks multiply under tensor products. So two independent uniform words index a block of expected rank at most \(\delta^k\). Choose \(t\) independent uniform words and use the same list for block rows and block columns. Repeated rows or columns do not increase the rank. Replace every block strictly above the diagonal by zero. The result is block triangular with invertible diagonal blocks and has rank \(ta^k\), and each replacement changes the rank by at most the rank of that block. Taking expectations,
+\[
+(\operatorname{rank}N)^k\ge ta^k-\binom t2\delta^k.
+\]
+For \(t=\lceil(a/\delta)^k\rceil\) the right side is at least \(\tfrac12(a^2/\delta)^k\). Take \(k\)-th roots and let \(k\) grow. \(\square\)
+
+\section{Exclusion of rank 439}
+
+Suppose \(r=439\), and keep the notation of Part II. Now \(w=381\). Define a matrix \(N\) on \(W^{57}\) by
+\[
+N_{ii}=I,\qquad N_{mi}=Q_iQ_m\quad(m\ne i).
+\]
+Take inputs \(x_i\in U_i^\perp\), so that \(Q_ix_i=0\). By (9), pairing with the branch products \(b_my\) and the root products \(b_vy\) gives the vectors
+\[
+(Nx)_m+3Q_m\sum_ix_i,\qquad 2\sum_ix_i.
+\]
+So \(Nx\) is determined by these pairings, and by (10) the rank of \(N\) on \(\bigoplus_iU_i^\perp\) is at most
+\[
+\binom{440}2-92625-1596-381=1978.
+\]
+On the complementary inputs \(\bigoplus_iU_i\), the relations \(a_i^*a_m=P_{im}\) and \(a_m^*a_i=P_{mi}=P_{im}^{-1}\) give
+\[
+Q_iQ_ma_i=a_i(a_i^*a_m)(a_m^*a_i)=a_i\qquad(m\ne i).
+\]
+So \(N\) sends \((x_i)\) to the vector with all 57 entries equal to \(\sum_ix_i\), and its rank there is at most 381. Altogether \(\operatorname{rank}N\le2359\).
+
+The blocks off the diagonal have rank at most 55. The lemma with \(n=57\), \(a=381\), \(b=55\) gives
+\[
+\operatorname{rank}N\ge\frac{57\cdot381^2}{381+56\cdot55}=\frac{8274177}{3461}>2390,
+\]
+a contradiction. Part II excludes every rank below 439, and the parity excludes 440. This proves the theorem.
+
+\emph{Consequence.} Parts I to III and the critical group computed in working paper 3 show that the number of factors \(\mathbb Z/125\mathbb Z\) in the critical group is odd and at least 439.
+
+\pdfbookmark[1]{Part IV. A joint bound}{part.joint}
+\section*{Part IV. A bound on the two ranks together}
+\setcounter{section}{0}
+\renewcommand{\theHsection}{IV.\arabic{section}}
+\textbf{Theorem} (computer-assisted). Put \(r_3=\operatorname{rank}_3(A-I)\) and \(r_5=\operatorname{rank}_5(A-2I)\). Then
+\[
+13\cdot3^{\,r_3-1}\cdot5^{\,r_5}>2^{2951.13}.\tag{14}
+\]
+In particular \(\max(r_3,r_5)\ge755\) and \(r_3+r_5\ge1408\). If \(r_3=431\) then \(r_5\ge977\). If \(r_5=441\) then \(r_3\ge1215\).
+
+In terms of the quotients, \(\min(q_3,q_5)\le975\) and \(q_3+q_5\le2052\). The left side of (14) is \(\det\Gamma\) by (13). The stated consequences use (14), the bounds of Parts I and III and the fact that both ranks are odd.
+
+\section{The determinant and an entropy}
+
+Let \(P\) be the orthogonal projection onto the \(-8\) eigenspace, of rank \(m=1520\), and let \(U\) be an orthonormal column basis of this space. For a set \(S\) of \(m\) vertices put \(p_S=\det P[S]\). For a diagonal matrix \(X\) of variables, Cauchy--Binet gives
+\[
+\sum_{|S|=m}p_S\prod_{i\in S}(1+X_{ii})=\det(I+U^TXU)=\det(I+XP).
+\]
+So the \(p_S\) are the probabilities of a random set \(S\), and \(\Pr(T\subseteq S)=\det P[T]\) for every \(T\). This is a determinantal process.
+
+Let \(M\) be an integral basis of \(\Gamma\), written as columns. Then \(p_S=\det(M_S)^2/\det\Gamma\), where \(M_S\) is the square matrix of rows in \(S\). Every nonzero \(p_S\) is therefore at least \(1/\det\Gamma\), and
+\[
+\log_2\det\Gamma\ge H:=\mathbb E\bigl(-\log_2p_S\bigr)=\mathbb E\operatorname{tr}\bigl(-\log_2P[S]\bigr).\tag{15}
+\]
+
+\section{A lower bound from moments}
+
+Put \(m_j=\mathbb E\operatorname{tr}(P[S]^j)\). The entries of \(P\) are \(\tfrac{456}{975}\) on the diagonal, \(-\tfrac{64}{975}\) at edges and \(\tfrac1{975}\) at the other pairs. A direct count gives
+\[
+(m_0,m_1,m_2,m_3)=\left(1520,\tfrac{46208}{65},\tfrac{96207184}{190125},\tfrac{44937274528}{111223125}\right).
+\]
+
+Let \(t_1,\ldots,t_6\) be distinct positive numbers. The polynomial \(h\) of degree at most 11 which agrees with \(-\ln x\) to first order at each \(t_i\) satisfies \(h(x)\le-\ln x\) for all \(x>0\). Indeed the difference is \(f^{(12)}(\xi)\prod_i(x-t_i)^2/12!\) with \(f=-\ln\), and \(f^{(12)}>0\). Hence \(H\ln2\ge\mathbb E\operatorname{tr}h(P[S])\), which is a linear combination of \(m_0,\ldots,m_{11}\). We use the nodes
+\[
+(t_1,\ldots,t_6)=(167,\,1452,\,3669,\,6185,\,8399,\,9699)/10000.
+\]
+
+It remains to find \(m_j\) for \(1\le j\le11\). Expand \(\operatorname{tr}(P[S]^j)\) over closed words and group the words by the set of vertices they visit. This gives
+\[
+m_j=\sum_h\frac{N_h}{|\operatorname{Aut}h|}\,\det P[h]\;T_j(h),
+\]
+where \(h\) runs over the graphs of girth at least five on at most 11 vertices up to isomorphism, \(N_h\) is the number of induced embeddings of \(h\), and \(T_j(h)\) is the total weight of the closed words of length \(j\) that visit every vertex of \(h\). The entries of \(P\) depend only on adjacency, so \(P[h]\) is determined by \(h\).
+
+For 1 to 11 vertices the numbers of these graphs are \(1,2,3,6,11,23,48,114,293,869,2963\). The only one with minimum degree at least three is the Petersen graph. Indeed a vertex of degree four would force 13 vertices, and a cubic graph of girth five has an even number of vertices, at least 10, with equality only for the Petersen graph. Every other \(h\) has a vertex of degree \(\delta\le2\). Delete it to obtain \(g\), and let \(Z\) be its neighbourhood in \(g\). An induced copy of \(g\) has
+\[
+c_\delta-\#\{x\in V(g):Z\subseteq N_g(x)\},\qquad(c_0,c_1,c_2)=(3250,57,1),
+\]
+further vertices adjacent to all of \(Z\). Subtracting the copies in which the new vertex has a strictly larger neighbourhood gives \(N_h\). So every \(N_h\) is an explicit number plus a multiple of the number \(p\) of Petersen subgraphs.
+
+The lower bound for \(H\) is thus an affine function of \(p\), and it is enough to check the two ends of an interval containing \(p\). We have \(0\le p\le266266000\). For the upper bound, a nonadjacent pair is joined by 56 paths of length three with disjoint interiors. Two of these form a hexagon, which is counted for its three opposite pairs. A Petersen graph has ten hexagons, and a hexagon lies in at most one Petersen graph, because the common neighbours of its opposite pairs and then their common neighbour are determined. So \(p\le\tfrac1{30}\cdot\tfrac{3250\cdot3192}2\binom{56}2\).
+
+The program \texttt{check\_joint\_bound.py} carries this out in rational arithmetic, with \(-\ln t_i\) replaced by a partial sum from below and \(\ln2\) by an upper bound. The first replacement is valid because the coefficients of the values \(-\ln t_i\) are positive, which the program checks. At both ends it finds \(H>2951.13\). With (15) this proves (14).
+
+\section{The consequences}
+
+The logarithm of the left side of (14) is linear in the two ranks. At \((r_3,r_5)=(753,753)\) the left side of (14) is below \(2^{2945}\), so at least one rank exceeds 753 and, being odd, is at least 755. For a fixed sum the left side is largest when \(r_5\) is largest, and \(r_3\ge431\). At \((431,975)\) it is below \(2^{2950}\), and this excludes every pair with sum 1406 or less. The same calculation at \((431,975)\) and \((1213,441)\) gives the last two statements.
+
+This bound limits how small the ranks can be together. Existence would be excluded by showing that one of them exceeds 1521, and nothing here approaches that.
+
+\section*{Earlier work}
+The ranks of \(aA+bJ+cI\) modulo a prime are studied for general strongly regular graphs by Brouwer and van Eijl \cite{BrouwerVanEijl}. Ducey \cite{Ducey} showed that the critical group of a degree-57 Moore graph is determined by its parameters up to the rank at five and one binary choice, and did not bound that rank. Rank bounds for real and complex matrices whose entries are blocks are given by Dvir, Garg, Oliveira and Solymosi \cite{DGOS}. The inequality in Part III, Section 5, holds over every field under a different hypothesis. We did not find the parity of \(r_5\), the numerical bounds or the joint bound in the literature. Our search was limited and may have missed earlier statements.
 
 \section*{Reproducing the computations}
 The proof in Part I is an argument over $\mathbb F_3$. The small graph used for
@@ -420,5 +606,22 @@ the inequalities leading to (4) and (5) on the small graph.
 \item \texttt{check\_quinary.py} uses NumPy to check (9) and the two
 orthogonal summands on the small graph. It also compares the rank bounds
 for $430\le r\le439$ at degree $57$.
+\item \texttt{check\_parity.py} tests the formula \(\operatorname{Arf}(x^TRx|_C)=s_2(AR)+\binom m2\) from Part III,
+Sections 1 and 2, on all nonempty labelled graphs with six vertices that satisfy \(A^3=A\) modulo two, and on the Petersen and
+Hoffman--Singleton graphs. It tests the determinant rule modulo eight on the last two graphs. It also checks the arithmetic in
+Part III, Section 6, and Part IV, Section 3.
+\item \texttt{check\_joint\_bound.py} proves the numerical bound in Part IV in rational arithmetic. It takes about half a minute.
 \end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{BrouwerVanEijl}
+  A. E. Brouwer and C. A. van Eijl, \emph{On the \(p\)-rank of the adjacency matrices of strongly regular graphs},
+  Journal of Algebraic Combinatorics 1 (1992), 329--346.
+\bibitem{Ducey}
+  J. E. Ducey, \emph{On the critical group of the missing Moore graph},
+  Discrete Mathematics 340 (2017), 1104--1109. \url{https://arxiv.org/abs/1509.00327}
+\bibitem{DGOS}
+  Z. Dvir, A. Garg, R. Oliveira and J. Solymosi, \emph{Rank bounds for design matrices with block entries and geometric applications},
+  Discrete Analysis (2018). \url{https://arxiv.org/abs/1610.08923}
+\end{thebibliography}
 \end{document}
