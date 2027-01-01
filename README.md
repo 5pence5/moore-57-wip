@@ -18,7 +18,7 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 
 | Paper | Main question | Files |
 |---|---|---|
-| 1. Petersen subgraphs and parity | Could every six-cycle lie in a Petersen subgraph? | [PDF](papers/petersen-parity/petersen-parity.pdf) · [Source and checks](papers/petersen-parity/) |
+| 1. Petersen subgraphs and parity | Could every six-cycle lie in a Petersen subgraph? | [PDF](papers/petersen-parity/petersen-parity.pdf) · [Source and checks](papers/petersen-parity/) · [Lean proof](papers/petersen-parity/lean/) |
 | 2. Potential subgraphs | Which local constructions can we rule out as pieces of a full graph? | [PDF](papers/potential-subgraphs/potential-subgraphs.pdf) · [Source and checks](papers/potential-subgraphs/) |
 | 3. The critical group | What would the Laplacian rank modulo five determine? | [PDF](papers/critical-group/critical-group.pdf) · [Source and checks](papers/critical-group/) |
 | 4. Rank bounds | How small could the ranks in characteristics three and five be? | [PDF](papers/rank-bounds/rank-bounds.pdf) · [Source and checks](papers/rank-bounds/) |

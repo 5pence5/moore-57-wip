@@ -190,6 +190,17 @@ def degree57_arithmetic():
         for s in range(0, n + 1, 2)
     )
     assert (edges, cut) == (92625, 52800)
+    # the same bound from the two-colouring: c_v odd, classes of odd size
+    best = 0
+    for a in range(1, n, 2):
+        s2 = abs(2 * a - n)
+        top_c = min((3594500 + s2 * s2 - 264 * s2) // 68, (10562500 - s2 * s2) // 200)
+        for C in range(top_c, best, -1):
+            m = 2736500 + s2 * s2 - 52 * C
+            if C % 2 and m >= 0 and m % 32 == 0:
+                best = C
+                break
+    assert best <= 52681
     # graphs with 1..5 edges in which non-isolated vertices have degree >= 2
     shapes = set()
     pairs = list(itertools.combinations(range(5), 2))
