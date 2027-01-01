@@ -36,7 +36,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 
 | Paper | Main question | Files |
 |---|---|---|
-| 8. Parities of orthogonal Latin squares | Does every combination of signs that the known rules allow occur? | [PDF](papers/latin-square-parity/latin-square-parity.pdf) · [Source and checks](papers/latin-square-parity/) |
+| 8. Parities of orthogonal Latin squares | Does every combination of signs that the known rules allow occur? | [PDF](papers/latin-square-parity/latin-square-parity.pdf) · [Source and checks](papers/latin-square-parity/) · [Lean proof](papers/latin-square-parity/lean/) |
 | 10. Distances between projective planes | How few incidences can change to turn one projective plane into a different one? | [PDF](papers/projective-planes/projective-planes.pdf) · [Source and checks](papers/projective-planes/) |
 | 11. Planar graphs and projective planes | Which projective planes can be recognised by counting maps from planar graphs? | [PDF](papers/planar-planes/planar-planes.pdf) · [Source and checks](papers/planar-planes/) |
 

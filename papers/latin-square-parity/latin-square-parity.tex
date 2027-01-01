@@ -61,7 +61,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A set of mutually orthogonal Latin squares has a parity, a list of signs that satisfies some simple rules. Franceti\'c, Herke and Wanless conjectured that, for a fixed number of squares and all large orders, every list allowed by these rules occurs. They proved this for at most three squares. We prove it for any number. The signs of a linear family of squares over a finite field are given by quadratic residues, and the conjecture follows because Paley graphs contain every small graph. A second, elementary argument needs much smaller orders. For infinitely many $N$ it gives every allowed parity for all sets of up to $(1-o(1))\sqrt N$ squares of order $N$.
+A set of mutually orthogonal Latin squares has a parity, a list of signs that satisfies some simple rules. Franceti\'c, Herke and Wanless conjectured that, for a fixed number of squares and all large orders, every list allowed by these rules occurs. They proved this for at most three squares. We prove it for any number. Our arrays contain many separate copies of a linear array over a finite field. Changing one copy changes the signs in a way given by quadratic residues, and these changes produce every list. For infinitely many $N$ the same method gives every allowed parity for all sets of up to $(1-o(1))\sqrt N$ squares of order $N$. The two main theorems have been checked in the proof assistant Lean.
 \end{abstract}
 
 \section{Introduction}
@@ -80,7 +80,7 @@ Franceti\'c, Herke and Wanless also defined a $\tau$-parity, which collects the 
 For any fixed $k\ge3$ and all sufficiently large $N$, every plausible $\tau$-parity is actual for $(k,N)$.
 \end{theorem}
 
-Their work reduces this to a single order. If all plausible $\tau$-parities are actual for one pair $(k,n)$, then they are actual for $(k,N)$ for all large $N$ \cite[Corollary~4.8]{FHW18}. Section~\ref{sec:paley} finds such an $n$. Section~\ref{sec:small} gives a second proof with explicit and much smaller orders.
+The proof has two steps. The first gives every parity at some explicit orders, and the second extends its method to all large orders.
 
 \begin{theorem}\label{thm:small}
 Let $k\ge2$, let $q\ge k+2$ be an odd prime power and let $m\ge k-1$ be a prime power. Then every vector of $\F_2^{\binom k2}$ is the parity vector of some $\OA(k,qm)$.
@@ -92,9 +92,11 @@ Taking $q$ and $m$ to be primes close to $k$ gives orders $N=(1+o(1))k^2$. So fo
 For which functions $k(N)$ is every plausible parity actual for $(k(N),N)$ for infinitely many $N$? In particular, can $k(N)/\sqrt N$ be unbounded?
 \end{question}
 
+Section~\ref{sec:lean} describes a version of both proofs in the proof assistant Lean \cite{Lean,Mathlib}.
+
 We searched the papers that cite \cite{FHW18}, and recent preprints, and found no earlier proof of the conjecture.
 
-\section{Linear arrays and quadratic residues}\label{sec:paley}
+\section{Linear arrays and quadratic residues}\label{sec:linear}
 
 Let $q$ be an odd prime power and let $\chi$ be the quadratic character of $\F_q$, so that $\chi(c)$ is $1$ for nonzero squares, $-1$ for nonsquares and $0$ for $c=0$.
 
@@ -111,13 +113,7 @@ Lemma~\ref{lem:sign} is a known extension of Zolotarev's lemma. Let $a_1,\dots,a
 s_{ij}=\begin{cases}0&\text{if $a_j-a_i$ is a square,}\\1&\text{if $a_j-a_i$ is a nonsquare.}\end{cases}
 \end{equation}
 
-\begin{proof}[Proof of Theorem~\ref{thm:conj}]
-Let $q\equiv1\pmod4$. The \emph{Paley graph} on $\F_q$ joins two elements when their difference is a nonzero square. By \eqref{eq:sign}, $s_{ij}=0$ exactly when $a_i$ and $a_j$ are adjacent. If $q$ is large enough in terms of $k$, the Paley graph contains every graph on $k$ vertices as an induced subgraph \cite{BT81}. So for each vector $s$ we can choose $a_1,\dots,a_k$ with parity vector $s$. Every plausible $\tau$-parity is therefore actual for $(k,q)$, and the result follows from \cite[Corollary~4.8]{FHW18}.
-\end{proof}
-
-For $k=5$ the whole set already appears at $q=19$. There $\chi(-1)=-1$, and \eqref{eq:sign} describes a tournament in place of a graph.
-
-\section{Much smaller orders}\label{sec:small}
+\section{Explicit orders}\label{sec:small}
 
 For an injective map $a\colon\{1,\dots,k\}\to\F_q$, let $s(a)$ be the vector with entries \eqref{eq:sign} for $i<j$.
 
@@ -151,11 +147,55 @@ Keep the indexing of the rows fixed, and change $a^{(t)}$ from $a$ to $a'$ for o
 Start with the same map $a$ for every $t$, and let $s^0$ be the parity vector. By Lemma~\ref{lem:span} the vectors $s(a')-s(a)$ with $a$ fixed also span $\F_2^{\binom k2}$, since $s(a')-s(a'')$ is the sum of two of them. Choose $\binom k2$ of them that form a basis. The array $T$ has $m^2\ge(k-1)^2\ge\binom k2$ rows, so each basis vector can be given its own row $t$. Changing the maps at a suitable set of these rows adds any chosen vector to $s^0$.
 \end{proof}
 
-Theorem~\ref{thm:small} together with \cite[Corollary~4.8]{FHW18} proves Theorem~\ref{thm:conj} again, without the result on Paley graphs.
+\section{All large orders}\label{sec:large}
 
-\section{Computer check}
+Fix $k\ge3$ and put $K=k+1$. Call a positive integer $n$ \emph{good} if $p^K$ divides $n$ for every prime $p<K$ that divides $n$. Every prime power that exactly divides a good $n$ is then at least $K$. So there is an $\OA(K,n)$ for every good $n$, by MacNeish's product construction \cite{MN22}.
 
-The proofs do not use a computer. The program \texttt{check\_parity.py}, supplied with this note, builds arrays and finds the parities by counting cycles.
+\begin{lemma}\label{lem:orders}
+There is a prime $q>K+2$ such that, for every sufficiently large $N$, we can write $N=qt+u$ with $0<u<t$ and $t\ge\binom k2$, where $q+1$, $t$ and $u$ are all good.
+\end{lemma}
+
+\begin{proof}
+Let $Q=(K!)^K$, which is divisible by $p^K$ for every prime $p<K$. By Dirichlet's theorem there is a prime $q>K+2$ with $q\equiv-1\pmod Q$. Then $Q$ divides $q+1$, so $q+1$ is good.
+
+Let $d$ be the product of the primes $p<K$ that do not divide $N$. Then $d$ divides $K!$, so $d^K\le Q$. Let $t$ be the largest integer with $t\le N/q$ and $t\equiv d^K\pmod Q$, and let $u=N-qt$. Since $t>N/q-Q$, we have $0\le u<qQ$. So $u<t$ and $t\ge\binom k2$ once $N$ is large.
+
+Let $p<K$ be a prime. Since $p$ divides $Q$, it divides $t$ if and only if it divides $d$, which means that it does not divide $N$. If $p$ does divide $t$, then $p^K$ divides both $d^K$ and $Q$, and hence $t$. So $t$ is good.
+
+Finally, $p$ divides exactly one of $N$ and $t$, and $p\ne q$. So $p$ does not divide $u=N-qt$. Hence no prime below $K$ divides $u$. In particular $u\ne0$, and $u$ is good.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj}]
+Let $N=qt+u$ as in Lemma~\ref{lem:orders}. We use a construction of Wilson \cite{W74} to build an $\OA(k,N)$ with at least $\binom k2$ pieces that we can change separately.
+
+Take an $\OA(k+1,t)$, called $T$, and choose a set $U$ of $u$ of its symbols. Take an $\OA(k,q+1)$ on the symbols $\F_q\cup\{\infty\}$, with its symbols renamed in each column so that some row is $(\infty,\dots,\infty)$. Delete this row and call the result $D$. Take also an $\OA(k,u)$ on the symbols $U$. These arrays exist because $t$, $q+1$ and $u$ are good.
+
+The new array has as symbols the $qt$ pairs $(f,c)$, where $f\in\F_q$ and $c$ is a symbol of $T$, together with the $u$ elements of $U$. Its rows are as follows.
+\begin{itemize}
+\item For each row $(c_1,\dots,c_k,w)$ of $T$ with $w\notin U$, choose an injective map $a\colon\{1,\dots,k\}\to\F_q$. For every $(x,y)\in\F_q^2$ there is a row with entry $(x+a_iy,\;c_i)$ in column $i$.
+\item For each row $(c_1,\dots,c_k,w)$ of $T$ with $w\in U$ and each row $(f_1,\dots,f_k)$ of $D$, there is a row with entry $(f_i,c_i)$ in column $i$ if $f_i\ne\infty$, and entry $w$ if $f_i=\infty$.
+\item Every row of the $\OA(k,u)$ is a row.
+\end{itemize}
+
+This is an $\OA(k,N)$ for every choice of the maps $a$. To see this, fix two columns $i\ne j$ and a pair of symbols.
+\begin{itemize}
+\item For $(f,c)$ and $(f',c')$, the symbols $c$ and $c'$ determine a row of $T$. If its last entry is not in $U$, then $(x,y)$ is determined because $L(a)$ is an orthogonal array. Otherwise the row of $D$ is determined by $f$ and $f'$.
+\item For $(f,c)$ and $w\in U$, in either order, the row of $T$ is determined by $c$ and its last entry $w$. The row of $D$ is determined by $f$ and $\infty$.
+\item For two elements of $U$, only the rows of the third kind can contain them, since no row of $D$ contains $\infty$ twice. Exactly one of them does.
+\end{itemize}
+
+The number of rows of $T$ whose last entry is not in $U$ is $t(t-u)\ge t\ge\binom k2$. As in the proof of Theorem~\ref{thm:small}, changing the map at one of these rows from $a$ to $a'$ adds $s(a')-s(a)$ to the parity vector, whatever the other maps are. Since $q\ge k+2$, Lemma~\ref{lem:span} applies. So, as in that proof, suitable choices of the maps give every vector of $\F_2^{\binom k2}$. By \cite[Theorem~4.2]{FHW18}, every plausible $\tau$-parity is then actual for $(k,N)$.
+\end{proof}
+
+\begin{remark}
+A shorter proof uses two known results. Let $q\equiv1\pmod4$. The \emph{Paley graph} on $\F_q$ joins two elements when their difference is a nonzero square. By \eqref{eq:sign}, the linear array $L(a)$ has $s_{ij}=0$ exactly when $a_i$ and $a_j$ are adjacent. If $q$ is large enough in terms of $k$, the Paley graph contains every graph on $k$ vertices as an induced subgraph \cite{BT81}, so every plausible $\tau$-parity is actual for $(k,q)$. By \cite[Corollary~4.8]{FHW18}, which uses incomplete pairwise balanced designs, the same then holds for $(k,N)$ for all large $N$. Theorem~\ref{thm:small} can replace the result on Paley graphs here.
+\end{remark}
+
+\section{Formal and computer checks}\label{sec:lean}
+
+Theorems~\ref{thm:conj} and~\ref{thm:small}, and the lemmas they use, have been proved in Lean~4 with its library Mathlib. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The proof of Theorem~\ref{thm:conj} there follows Section~\ref{sec:large}, and includes the part of \cite[Theorem~4.2]{FHW18} that it needs. The files do not cover the remark above, or the comments after Theorem~\ref{thm:small}. A reader who trusts Lean has only to check that the definitions and the statements of the theorems say what they should.
+
+Separately, the program \texttt{check\_parity.py} builds arrays and finds the parities by counting cycles.
 \begin{itemize}
 \item Formula \eqref{eq:sign} holds for all ordered pairs of distinct elements when $q=5,7,9,11,13$.
 \item For the same $q$ and every $k$ with $2\le k\le q-2$, the differences in Lemma~\ref{lem:span} have full rank.
@@ -167,6 +207,10 @@ The proofs do not use a computer. The program \texttt{check\_parity.py}, supplie
 \bibitem{BT81} B.~Bollob\'as and A.~Thomason, Graphs which contain all small graphs, \emph{European J. Combin.} 2 (1981), 13--15.
 \bibitem{FHW18} N.~Franceti\'c, S.~Herke and I.~M. Wanless, \href{https://doi.org/10.1016/j.jcta.2017.10.006}{Parity of sets of mutually orthogonal Latin squares}, \emph{J. Combin. Theory Ser. A} 155 (2018), 67--99. Theorem numbers refer to \href{https://arxiv.org/abs/1703.04764}{arXiv:1703.04764}.
 \bibitem{GB12} D.~G. Glynn and D.~Byatt, \href{https://doi.org/10.1137/100809155}{Graphs for orthogonal arrays and projective planes of even order}, \emph{SIAM J. Discrete Math.} 26 (2012), 1076--1087.
+\bibitem{MN22} H.~F. MacNeish, \href{https://doi.org/10.2307/1967920}{Euler squares}, \emph{Ann. of Math.} 23 (1922), 221--227.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{W74} R.~M. Wilson, \href{https://doi.org/10.1016/0012-365X(74)90148-4}{Concerning the number of mutually orthogonal Latin squares}, \emph{Discrete Math.} 9 (1974), 181--198.
 \end{thebibliography}
 
 \end{document}

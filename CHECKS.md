@@ -48,7 +48,11 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 - The critical-group script checks the arithmetic and a smaller graph. The argument about the two vertex lattices is in the paper.
 - The windows specify only some matchings. The two weight systems for the parallel classes are separate relaxations of a single requirement.
 
-The papers and code are fully AI-generated work in progress. Successful execution does not constitute external peer review or formal verification.
+The papers and code are fully AI-generated work in progress. Running the scripts is no substitute for external peer review or formal verification.
+
+## Lean proof of paper 8
+
+The two theorems of paper 8 have a formal proof in Lean 4. [Its README](papers/latin-square-parity/lean/README.md) explains what is proved and how to check it. It is the only paper here with a formal proof, and `check.py` does not run it.
 
 ## Rebuilding a PDF
 
