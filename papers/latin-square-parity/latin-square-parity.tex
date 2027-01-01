@@ -61,7 +61,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A set of mutually orthogonal Latin squares has a parity, a list of signs that satisfies some simple rules. Franceti\'c, Herke and Wanless conjectured that, for a fixed number of squares and all large orders, every list allowed by these rules occurs. They proved this for at most three squares. We prove it for any number. Our arrays contain many separate copies of a linear array over a finite field. Changing one copy changes the signs in a way given by quadratic residues, and these changes produce every list. For infinitely many $N$ the same method gives every allowed parity for all sets of up to $(1-o(1))\sqrt N$ squares of order $N$. The two main theorems have been checked in the proof assistant Lean.
+A set of mutually orthogonal Latin squares has a parity, a list of signs that satisfies some simple rules. Franceti\'c, Herke and Wanless conjectured that, for a fixed number of squares and all large orders, every list allowed by these rules occurs. They proved this for at most three squares. We prove it for any number. Our arrays contain many separate copies of a linear array over a finite field. Changing one copy changes the signs in a way given by quadratic residues, and these changes produce every list. For infinitely many $N$ the same method gives every allowed parity for all sets of up to $(1-o(1))\sqrt N$ squares of order $N$. At every large order $N$ it gives the same for up to $(N/9)^{1/29.6}$ squares. The two main theorems have been checked in the proof assistant Lean.
 \end{abstract}
 
 \section{Introduction}
@@ -92,7 +92,7 @@ Taking $q$ and $m$ to be primes close to $k$ gives orders $N=(1+o(1))k^2$. So fo
 For which functions $k(N)$ is every plausible parity actual for $(k(N),N)$ for infinitely many $N$? In particular, can $k(N)/\sqrt N$ be unbounded?
 \end{question}
 
-Section~\ref{sec:lean} describes a version of both proofs in the proof assistant Lean \cite{Lean,Mathlib}.
+Section~\ref{sec:growing} lets $k$ grow like a power of $N$ at every large order (Theorem~\ref{thm:growing}). Section~\ref{sec:lean} describes a version of both proofs in the proof assistant Lean \cite{Lean,Mathlib}.
 
 We searched the papers that cite \cite{FHW18}, and recent preprints, and found no earlier proof of the conjecture.
 
@@ -191,9 +191,33 @@ The number of rows of $T$ whose last entry is not in $U$ is $t(t-u)\ge t\ge\bino
 A shorter proof uses two known results. Let $q\equiv1\pmod4$. The \emph{Paley graph} on $\F_q$ joins two elements when their difference is a nonzero square. By \eqref{eq:sign}, the linear array $L(a)$ has $s_{ij}=0$ exactly when $a_i$ and $a_j$ are adjacent. If $q$ is large enough in terms of $k$, the Paley graph contains every graph on $k$ vertices as an induced subgraph \cite{BT81}, so every plausible $\tau$-parity is actual for $(k,q)$. By \cite[Corollary~4.8]{FHW18}, which uses incomplete pairwise balanced designs, the same then holds for $(k,N)$ for all large $N$. Theorem~\ref{thm:small} can replace the result on Paley graphs here.
 \end{remark}
 
+\section{Many squares at every large order}\label{sec:growing}
+
+The proof of Theorem~\ref{thm:conj} in Section~\ref{sec:large} uses the goodness of $q+1$, $t$ and $u$ only to know that an $\OA(k,q+1)$, an $\OA(k+1,t)$ and an $\OA(k,u)$ exist. The rest of the argument needs only that $q\ge k+2$ is an odd prime, that $u<t$ and that $t\ge\binom k2$, and it does not ask $k$ to be fixed. Any other source of these three arrays therefore gives the same conclusion. Using the best known lower bound on the number of mutually orthogonal Latin squares lets $k$ grow with $N$, at every large order.
+
+Let $M(n)$ be the largest number of mutually orthogonal Latin squares of order $n$, so that an $\OA(m,n)$ exists whenever $m\ge3$ and $M(n)\ge m-2$. Beth \cite{Be83} proved that there is an $n_0$ with $M(n)\ge n^{1/14.8}$ for all $n\ge n_0$.
+
+\begin{theorem}\label{thm:growing}
+For every sufficiently large $N$ and every $k$ with $3\le k\le(N/9)^{1/29.6}$, every plausible $\tau$-parity is actual for $(k,N)$.
+\end{theorem}
+
+\begin{proof}
+Let $y=\max(n_0,k^{14.8})$. Since $k\ge3$, we have $y>10^7$. By Bertrand's postulate applied to $\lfloor y\rfloor$, there is a prime $q$ with $y<q\le2y$. Then $q$ is odd and $q>k^{14.8}\ge k+2$.
+
+Suppose that $N\ge9y^2$, which holds if $N\ge9n_0^2$ and $k\le(N/9)^{1/29.6}$. Let $t=\lfloor N/q\rfloor-1$ and $u=N-qt$, so that $q\le u<2q$. Then
+\[
+t\ge\frac Nq-2\ge\frac{9y^2}{2y}-2>4y\ge2q>u .
+\]
+Also $t>4y\ge n_0$ and $t>k^{14.8}\ge\binom k2$.
+
+The three arrays exist. Since $q+1$ and $u$ are at least $q>n_0$, we have $M(q+1)>y^{1/14.8}\ge k$ and $M(u)>k$, which gives an $\OA(k,q+1)$ and an $\OA(k,u)$. Since $t>n_0$, we have $M(t)\ge t^{1/14.8}>y^{1/14.8}\ge k$, which gives an $\OA(k+1,t)$. The construction in the proof of Theorem~\ref{thm:conj}, with these arrays, gives every vector of $\F_2^{\binom k2}$ as the parity vector of an $\OA(k,N)$, and \cite[Theorem~4.2]{FHW18} gives the statement for $\tau$-parities.
+\end{proof}
+
+Theorem~\ref{thm:small} reaches $k$ up to $(1-o(1))\sqrt N$, but only for orders of the special form $qm$. Theorem~\ref{thm:growing} holds at every large order, with a smaller power of $N$. The exponent is half of Beth's because both $q+1$ and $t$ must carry about $k$ squares. No argument of this kind can pass the exponent of the existence bound, since an $\OA(k,N)$ must exist in the first place. It also cannot pass $\sqrt N$ by itself, since a piece that is changed is an $\OA(k,q)$ with $q\ge k-1$. The question whether further restrictions appear when $k$ is comparable to $N$, which \cite{FHW18} call wide open, remains open.
+
 \section{Formal and computer checks}\label{sec:lean}
 
-Theorems~\ref{thm:conj} and~\ref{thm:small}, and the lemmas they use, have been proved in Lean~4 with its library Mathlib. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The proof of Theorem~\ref{thm:conj} there follows Section~\ref{sec:large}, and includes the part of \cite[Theorem~4.2]{FHW18} that it needs. The files do not cover the remark above, or the comments after Theorem~\ref{thm:small}. A reader who trusts Lean has only to check that the definitions and the statements of the theorems say what they should.
+Theorems~\ref{thm:conj} and~\ref{thm:small}, and the lemmas they use, have been proved in Lean~4 with its library Mathlib. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The proof of Theorem~\ref{thm:conj} there follows Section~\ref{sec:large}, and includes the part of \cite[Theorem~4.2]{FHW18} that it needs. The files do not cover the remark at the end of Section~\ref{sec:large}, or the comments after Theorem~\ref{thm:small}. For Theorem~\ref{thm:growing}, the Lean lemma \texttt{exists\_parityVector\_wilson} proves the construction step for every $k$, from the three arrays and the conditions on $q$, $t$ and $u$. Beth's bound and the inequalities in the proof of Theorem~\ref{thm:growing} are not in Lean. A reader who trusts Lean has only to check that the definitions and the statements of the theorems say what they should.
 
 Separately, the program \texttt{check\_parity.py} builds arrays and finds the parities by counting cycles.
 \begin{itemize}
@@ -204,6 +228,7 @@ Separately, the program \texttt{check\_parity.py} builds arrays and finds the pa
 \end{itemize}
 
 \begin{thebibliography}{9}
+\bibitem{Be83} T.~Beth, \href{https://doi.org/10.1007/BF02941326}{Eine Bemerkung zur Absch\"atzung der Anzahl orthogonaler lateinischer Quadrate mittels Siebverfahren}, \emph{Abh. Math. Sem. Univ. Hamburg} 53 (1983), 284--288.
 \bibitem{BT81} B.~Bollob\'as and A.~Thomason, Graphs which contain all small graphs, \emph{European J. Combin.} 2 (1981), 13--15.
 \bibitem{FHW18} N.~Franceti\'c, S.~Herke and I.~M. Wanless, \href{https://doi.org/10.1016/j.jcta.2017.10.006}{Parity of sets of mutually orthogonal Latin squares}, \emph{J. Combin. Theory Ser. A} 155 (2018), 67--99. Theorem numbers refer to \href{https://arxiv.org/abs/1703.04764}{arXiv:1703.04764}.
 \bibitem{GB12} D.~G. Glynn and D.~Byatt, \href{https://doi.org/10.1137/100809155}{Graphs for orthogonal arrays and projective planes of even order}, \emph{SIAM J. Discrete Math.} 26 (2012), 1076--1087.
