@@ -12,9 +12,9 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All eighteen scripts
+## All nineteen scripts
 
-Four of the scripts use NumPy, and one of them also needs NumPy 2 and SymPy. To run everything in a fresh environment on macOS or Linux, use
+Five of the scripts use NumPy, and one of them also needs NumPy 2 and SymPy. To run everything in a fresh environment on macOS or Linux, use
 
 ```sh
 python3 -m venv .venv
@@ -38,6 +38,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py planes -v` | [Paper 10](papers/projective-planes/check_planes.py) · The two inequalities on relabelled planes, seven pairs of planes that are close to each other, and the Fano plane. Uses NumPy. The separate [search](papers/projective-planes/search_small.py) needs `python-sat` and is not part of the full run. | All seven pairs are planes with at most one change at each point and line. |
 | `python3 check.py planar -v` | [Paper 11](papers/planar-planes/check_planar.py) · The two exact polynomial calculations, direct counts at orders 2 and 3, and the three stored planes of order 9. Takes about a minute and a half. The [order-9 counts](papers/planar-planes/count_closed.cpp) need a C++ compiler, and the [random tests](papers/planar-planes/test_patterns.py) need NumPy, NetworkX and `opt_einsum`. Neither is part of the full run. | 40,442,139,297 maps from the chamfered cube at order 2, matching the formula. |
 | `python3 check.py three -v` | [Paper 12](papers/three-branches/check_three.py) · The 23 starting arrays, a complete search at degrees 4, 5 and 6, and the recursion. Takes about a second. | No array at degrees 4 to 6, and a verified array at every degree from 7 to 121. |
+| `python3 check.py distance -v` | [Paper 13](papers/close-graphs/check_distance.py) · The closest relabellings of three small graphs, the two close graphs on 26 vertices, both switching counts, and the arithmetic for 99 vertices. Uses NumPy. Takes a few seconds. | The 26-vertex graphs differ in 8 edges each way, and no case is left at 99 vertices. |
 | `python3 check.py windows -v` | [Window data](examples/windows/check.py) · Permutations, route counts, pentagons, swaps and the two Petersen-free examples | Every required pair has a unique short route. |
 | `python3 check.py classes -v` | [Parallel classes](examples/parallel-classes/check.py) · Expanded row orbits and exact coverage by two weight systems | After 21 classes, each of the 34,104 remaining pairs has weight 1 in each system. |
 
@@ -63,4 +64,4 @@ cd papers/potential-subgraphs
 latexmk -pdf -interaction=nonstopmode -halt-on-error potential-subgraphs.tex
 ```
 
-Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex), [paper 6](papers/rigidity/rigidity.tex), [paper 7](papers/ruling-out/ruling-out.tex), [paper 8](papers/latin-square-parity/latin-square-parity.tex), [paper 9](papers/cycle-lengths/cycle-lengths.tex), [paper 10](papers/projective-planes/projective-planes.tex), [paper 11](papers/planar-planes/planar-planes.tex) or [paper 12](papers/three-branches/three-branches.tex).
+Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex), [paper 6](papers/rigidity/rigidity.tex), [paper 7](papers/ruling-out/ruling-out.tex), [paper 8](papers/latin-square-parity/latin-square-parity.tex), [paper 9](papers/cycle-lengths/cycle-lengths.tex), [paper 10](papers/projective-planes/projective-planes.tex), [paper 11](papers/planar-planes/planar-planes.tex), [paper 12](papers/three-branches/three-branches.tex) or [paper 13](papers/close-graphs/close-graphs.tex).

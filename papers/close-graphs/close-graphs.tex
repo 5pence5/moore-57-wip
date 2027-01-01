@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={How close can two strongly regular graphs be?},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 13}
+\fancyhead[R]{\small\sffamily\color{ink}Distances between strongly regular graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont How close can two\\strongly regular graphs be?\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Take two different strongly regular graphs with the same parameters $(v,k,\lambda,\mu)$ on the same labelled vertices, and let $L$ be the number of edges of the first that are missing from the second. Put $\Delta=\min(k-\mu,\,k-\lambda-1)$. Exchanging two vertices shows that $L$ can be as small as $2\Delta$. We prove that $L\ge\Delta+2$ whenever $|\lambda-\mu+1|\le1$, except for the pentagon. Equality holds for the Petersen graph, for the $3\times3$ rook graph, and for two nonisomorphic graphs with parameters $(26,10,3,4)$, which are closer to each other than any exchange of two vertices. For all other parameters we prove $L>\Delta/2$. We also show, by a short count that may already be known, that the number of vertices changed by the two usual switching operations is determined by the parameters of the graph and the degrees inside the switching set. As an application, a graph with parameters $(99,14,1,2)$, whose existence is a well-known open problem, admits no nontrivial Godsil--McKay switching with one switching set.
+\end{abstract}
+
+\section{Results}
+
+A \emph{strongly regular graph} with parameters $(v,k,\lambda,\mu)$ is a $k$-regular graph on $v$ vertices in which adjacent vertices have $\lambda$ common neighbours and distinct nonadjacent vertices have $\mu$. We assume $0<\mu<k$ and $\lambda<k-1$, which excludes only disjoint unions of complete graphs and their complements. Besides $k$, the adjacency matrix has two eigenvalues $r>0>s$, with
+\[
+r+s=\lambda-\mu=:c,\qquad -rs=k-\mu,\qquad (r+1)(-s-1)=k-\lambda-1 .
+\]
+
+Let $A$ and $B$ be different strongly regular graphs with the same parameters on the same vertex set. We identify a graph with its adjacency matrix. Let $L=L(A,B)$ be the number of edges of $A$ that are not edges of $B$; this is also the number of edges of $B$ that are not edges of $A$. Put
+\[
+\Delta=\min(k-\mu,\;k-\lambda-1).
+\]
+If $B$ is obtained from $A$ by exchanging two vertices, then $L=2(k-\mu)$ when they are nonadjacent and $L=2(k-\lambda-1)$ when they are adjacent. So the least possible $L$ is at most $2\Delta$.
+
+\begin{theorem}\label{thm:main}
+Let $A\ne B$ be strongly regular graphs with the same parameters on the same vertex set.
+\begin{enumerate}
+\item If $\lambda-\mu\in\{0,-1,-2\}$ and $A$ is not the pentagon, then $L\ge\Delta+2$.
+\item If $\lambda>\mu$, then $L>(k-\mu)/2$. If $\lambda<\mu-2$, then $L>(k-\lambda-1)/2$.
+\end{enumerate}
+\end{theorem}
+
+For the pentagon $\Delta=1$ and the least value is $L=2$. Part~(1) is attained by the Petersen graph, by the $3\times3$ rook graph (both have $\Delta=2$ and least value $L=4$, an exchange), and more interestingly as follows.
+
+\begin{proposition}\label{prop:26}
+There are two nonisomorphic strongly regular graphs with parameters $(26,10,3,4)$ and $L=8$.
+\end{proposition}
+Here $\Delta=6$, so $8=\Delta+2$ is least possible, while an exchange of two vertices changes at least $12$ edges.
+
+\begin{corollary}\label{cor:use}
+Let $A$ be a strongly regular graph and let $\ell$ be $\Delta+2$ in case~(1) of Theorem~\ref{thm:main}, $2$ for the pentagon, and $(k-\mu)/2$ or $(k-\lambda-1)/2$ in case~(2).
+\begin{enumerate}
+\item If fewer than $\ell$ pairs of vertices in $A$ are changed from adjacent to nonadjacent or back, then $A$ is the only strongly regular graph with its parameters that differs from the result in fewer than $\ell$ pairs.
+\item A permutation of the vertices that maps fewer than $\ell$ edges of $A$ to nonedges is an automorphism of $A$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Two graphs with a given $L$ differ in $2L$ pairs. If both were within fewer than $\ell$ pairs of the damaged graph, then $2L<2\ell$. For (2), apply the theorem to $A$ and its image.
+\end{proof}
+
+For example, two different labelled graphs with parameters $(99,14,1,2)$ would differ in at least $14$ edges each way. For two Moore graphs of degree $57$ the theorem gives $58$; there the exact least value, $112$, is already known from a longer argument \cite{Eam6}.
+
+For symmetric designs the corresponding least distance is exactly $4(k-\lambda)$ incidences \cite{Eam10}. For Hadamard and weighing matrices, least distances were studied by \'O Cath\'ain and Wanless \cite{OW15} and by Farrell \cite{Far26}. We use the same principle: a changed row is controlled by the changed rows alone. We have found no earlier bound of this kind for strongly regular graphs, but our search may have missed one.
+
+\section{The basic inequality}
+
+Write $N=r-s$, so $N^2=c^2+4(k-\mu)$. Both graphs satisfy $A^2=cA+(k-\mu)I+\mu J$. Let $D=A-B$. It is symmetric, its entries are $0,\pm1$, its diagonal is $0$ and its rows have sum $0$. Subtracting the two equations gives
+\begin{equation}\label{eq:comm}
+AD+DB=cD .
+\end{equation}
+Let $S$ be the set of vertices $x$ whose row $d_x$ of $D$ is nonzero, and let $m_x$ be the number of nonzero entries of $d_x$. Each $m_x$ with $x\in S$ is even and at least $2$. Put $m=\min_{x\in S}m_x$. Then
+\begin{equation}\label{eq:T}
+4L=\sum_{x\in S}m_x\ \ge\ |S|\,m .
+\end{equation}
+
+\begin{lemma}\label{lem:basic}
+Let $x\in S$, $d=d_x$ and $g=(A-\tfrac c2I)d$. Then $g$ is zero outside $S$, $|g|^2=\frac{N^2}4m_x$, and $|g_y|\le\frac{m_x}2$ if $d_y=0$, $|g_y|\le\frac12(m_x-1+|c+1|)$ if $d_y\ne0$. Consequently
+\begin{equation}\label{eq:basic}
+|S|\,m\ \ge\ N^2+m^2-(m-1+|c+1|)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:comm}, $(A-cI)d=-DBe_x$, which is zero outside $S$, and so is $d$. Since $d$ has sum $0$, the equation for $A^2$ gives $(A-\frac c2I)^2d=\frac{N^2}4d$. Also $g=(A-\frac12J-\frac c2I)d$. The off-diagonal entries of this matrix are $\pm\frac12$ and its diagonal entries are $-\frac{c+1}2$. This gives the bounds for $|g_y|$. Take $x$ with $m_x=m$. Of the vertices of $S$, exactly $m$ have $d_y\ne0$, so
+$\frac{N^2}4m\le(|S|-m)\frac{m^2}4+\frac m4(m-1+|c+1|)^2$.
+\end{proof}
+
+\section{Proof of part (1)}
+
+Passing to complements changes $D$ to $-D$, keeps $L$, replaces $c$ by $-c-2$, and exchanges $k-\mu$ with $k-\lambda-1$. So we may assume $c\in\{0,-1\}$.
+
+\subsection*{The case $c=0$}
+Here $N^2=4(k-\mu)$ and $\Delta=k-\lambda-1=k-\mu-1$. By \eqref{eq:T} and \eqref{eq:basic}, $4L\ge|S|m\ge4(k-\mu)$, so $L\ge\Delta+1$. Suppose equality holds. Then $m_x=m$ for all $x\in S$, and $|g_y|=m/2$ for all $x,y\in S$. Let $P_x$ and $Q_x$ be the sets where $d_x$ is $1$ and $-1$, and $U_x=P_x\cup Q_x$. Each set $P_x,Q_x$ has $m/2$ vertices. Now $|g_y|=m/2$ means that $y$ is adjacent in $A$ to all of one of $P_x,Q_x$ and to none of the other. As the situation is symmetric in $A$ and $B$, the same holds in $B$.
+
+Hence, for $x,y\in S$, the row $d_y$ restricted to $U_x$ is $0$ or $\pm d_x$. Since $|U_y|=|U_x|$, either $U_y\cap U_x=\emptyset$ or $d_y=\pm d_x$. So the distinct sets among the $U_x$ partition $S$. Call them $U_1,\dots,U_q$, and let $u_i$ be the vector that is $1$ on one half of $U_i$ and $-1$ on the other, as in the rows with support $U_i$. By symmetry of $D$, for each $i$ the vertices $y$ with $U_y=U_i$ form one of these sets, say $U_{i'}$. Here $i'\ne i$ because the diagonal of $D$ is $0$.
+
+By Lemma~\ref{lem:basic}, $Au_i$ is zero outside $S$. By the adjacency rule for $U_i$ and for $U_j$, each half of $U_i$ is completely joined to one half of $U_j$ and not joined to the other. So $Au_i=\frac m2\sum_jF_{ij}u_j$ with $F$ symmetric and all $F_{ij}=\pm1$. A vertex is not adjacent to itself, so it is adjacent to the half of its own $U_i$ that does not contain it, and $F_{ii}=-1$. For $i\ne l$, $A^2=(k-\mu)I+\mu J$ gives $\langle Au_i,Au_l\rangle=0$, so $\sum_jF_{ij}F_{lj}=0$, which is
+\[
+-2F_{il}+\sum_{j\ne i,l}F_{ij}F_{lj}=0 .
+\]
+The graph $B$ gives the same equation for a matrix $F'$ that differs from $F$ only in the entries $(i,i')$. For $l=i'$ the sum over $j\ne i,l$ is the same for both, but $F'_{il}=-F_{il}$. This is a contradiction, so $L\ge\Delta+2$.
+
+\subsection*{The case $c=-1$}
+Here $N^2=4(k-\mu)+1$ and $\Delta=k-\mu$. By \eqref{eq:T} and \eqref{eq:basic}, $4L\ge|S|m\ge N^2-1+2m\ge4\Delta+4$, so $L\ge\Delta+1$. Suppose equality holds. Then $m_x=2$ for all $x\in S$, and $|S|=2\Delta+2$. Let $x\in S$ and let $a,b$ be the two places where $d_x\neq0$. Equality in Lemma~\ref{lem:basic} says that each $y\in S\setminus\{a,b\}$ is adjacent in $A$ to exactly one of $a,b$, and the same is true in $B$. So $D_{ya}$ and $D_{yb}$ are both zero or both nonzero.
+
+If $D_{ab}\ne0$, then the nonzero places of $d_a$ are $x,b$ and those of $d_b$ are $x,a$. As rows have sum $0$, $D_{ax}=-D_{ab}=D_{bx}$, whereas $D_{xa}=-D_{xb}$, a contradiction. So $d_a$ is nonzero at $x$ and at one more vertex $y\ne b$, and then $d_b$ is nonzero at the same two vertices. Thus $S$ is partitioned into pairs, such as $\{a,b\}$ and $\{x,y\}$, matched in twos. In particular the number $q$ of pairs is even.
+
+Let $u_i$ be $1$ and $-1$ on the two vertices of the $i$th pair, and $A'=A+\frac12I$. Every vertex of $S$ outside a pair is adjacent to exactly one of its vertices, and $g$ vanishes outside $S$. So $A'u_i=\sum_jF_{ij}u_j$, with $F$ symmetric, $F_{ij}=\pm1$ for $i\ne j$, and $F_{ii}=\pm\frac12$. For $i\ne l$ we have $\langle A'u_i,A'u_l\rangle=\frac{N^2}4\langle u_i,u_l\rangle=0$, so
+\[
+F_{il}(F_{ii}+F_{ll})+\sum_{j\ne i,l}F_{ij}F_{lj}=0 .
+\]
+The sum has $q-2$ terms $\pm1$, so it is even. If $F_{ii}=F_{ll}$, the first term is $\pm1$, which is impossible. Hence the diagonal entries of $F$ are all different, so $q\le2$. Then $2\Delta+2=|S|=2q\le4$, so $\Delta=1$ and $\lambda=\mu-1=k-2$. Counting edges between the neighbours and nonneighbours of a vertex gives $k(k-\lambda-1)=(v-k-1)\mu$, that is $k=(v-k-1)(k-1)$. So $k=2$ and $v=5$, and $A$ is the pentagon. \qed
+
+\section{Proof of part (2)}
+
+By complementation we may assume $c\ge1$. Put $\sigma=-s$, so $c=r-\sigma$ and $k-\mu=r\sigma$. Let $T=4L$ and suppose that $T\le2r\sigma$. By \eqref{eq:T} and \eqref{eq:basic},
+\[
+T\ge|S|m\ge N^2-c^2-2mc=4r\sigma-2mc,\qquad\text{so}\qquad m\ge r\sigma/c .
+\]
+
+Let $K=\frac12(A+B)-\frac c2I$. The equations for $A$ and $B$ give
+\[
+KD+DK=0,\qquad K^2+\tfrac14D^2=\tfrac{N^2}4I+\mu J .
+\]
+Let $t\ne0$ be an eigenvalue of $D$ and $Dw=tw$. Then $w$ has sum $0$, and $DKw=-tKw$. If $Kw=0$ then $t^2=N^2$, and $T=\operatorname{tr}D^2\ge N^2>4r\sigma$, a contradiction. So $K$ is injective on the eigenspace of $t$ and maps it into that of $-t$. Hence $2t^2\le T$, and $t^2\le r\sigma$. On these eigenspaces $K^2=\kappa^2$, where $\kappa>0$ and
+\[
+4\kappa^2=N^2-t^2\ge(r+\sigma)^2-r\sigma>r^2 .
+\]
+The vector $f=w+\kappa^{-1}Kw$ is nonzero, and $Kf=\kappa f$. It lies in the image of $D$, so it has sum $0$ and is supported on $S$. It is an eigenvector of $\frac12(A+B)$ with eigenvalue $\theta=\kappa+\frac c2>\frac{r+c}2$.
+
+The entries of $\frac12(A+B)+I$ lie between $0$ and $1$. Scale $f$ to have length $1$, let $a$ be the sum of its positive entries, and let $p$ and $n$ be the numbers of its positive and negative entries. Then $\theta+1=f^{\mathsf T}(\frac12(A+B)+I)f\le2a^2$, and by the Cauchy--Schwarz inequality $a^2(\frac1p+\frac1n)\le1$. So $2a^2\le\frac{2pn}{p+n}\le\frac{|S|}2$, and $|S|\ge2\theta+2>r+c$. Therefore
+\[
+T\ge m|S|>\frac{r\sigma}c(r+c)>2r\sigma ,
+\]
+a contradiction. So $L>r\sigma/2=(k-\mu)/2$. \qed
+
+\section{How many vertices a switching changes}\label{sec:switch}
+
+Switching is the usual way to make new strongly regular graphs from old ones; see \cite{GM82,WQH19,Ihr20}. Its size is not free.
+
+\begin{proposition}\label{prop:two}
+Let $C_1,C_2$ be disjoint sets of $m$ vertices of a strongly regular graph $A$. Suppose that every vertex of $C_1\cup C_2$ has $e$ more neighbours in its own set than in the other, and that every vertex outside has equally many neighbours in both, or is adjacent to all of one and none of the other. Let $h$ be the number of outside vertices of the last kind. Then
+\[
+hm=2(r-e)(e-s),
+\]
+and half of these $h$ vertices are adjacent to $C_1$. So $m$ divides $(r-e)(e-s)$. Exchanging $C_1$ and $C_2$ in the neighbourhoods of these $h$ vertices gives a strongly regular graph with the same parameters and $L=2(r-e)(e-s)$.
+\end{proposition}
+\begin{proof}
+Let $u$ be $1$ on $C_1$ and $-1$ on $C_2$, and let $w$ be $1$ or $-1$ on the vertices adjacent to all of $C_1$ or all of $C_2$. Then $Au=eu+mw$. As $Au$ has sum $0$, so has $w$. Since $A^2u=cAu+(k-\mu)u$,
+\[
+e^2u+emw+mAw=ceu+cmw+(k-\mu)u .
+\]
+Take the inner product with $u$, using $\langle u,Aw\rangle=\langle Au,w\rangle=mh$ and $(k-\mu)+ce-e^2=(r-e)(e-s)$. This gives $m^2h=2m(r-e)(e-s)$. The new graph is $A-uw^{\mathsf T}-wu^{\mathsf T}$, and $L=hm$. The displayed equation also gives $Aw=\frac{(r-e)(e-s)}mu+(c-e)w$, and then a direct expansion shows that the new matrix satisfies the same quadratic equation and has the same row sums.
+\end{proof}
+The values $m=1$, $e=0,-1$ are the exchanges of two vertices. The switching is that of Wang, Qiu and Hu \cite{WQH19}.
+
+\begin{proposition}\label{prop:gm}
+Let $C$ be a set of $q$ vertices of a strongly regular graph that induces a $d$-regular graph, and suppose that every vertex outside $C$ has $0$, $q/2$ or $q$ neighbours in $C$. Then the number of outside vertices with $q/2$ neighbours in $C$ is
+\[
+h=\frac4q\bigl((q-1)(k-\mu)-(q+\lambda-\mu)d+d^2\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $n_y$ be the number of neighbours of $y$ in $C$. Then $\sum_yn_y=qk$ and $\sum_yn_y^2=q\bigl(k+d\lambda+(q-1-d)\mu\bigr)$, where $y$ runs over all vertices. Vertices of $C$ contribute $qd$ and $qd^2$. The sum of $n_y(q-n_y)$ over outside vertices is therefore
+$q^2(k-d)-q\bigl(k+d\lambda+(q-1-d)\mu-d^2\bigr)$, and it is also $hq^2/4$.
+\end{proof}
+These are the sets used in Godsil--McKay switching \cite{GM82} with one switching set. Both propositions are short counts and may be known to experts, but we have not seen them stated. They discard candidate sets before any search.
+
+\begin{corollary}\label{cor:99}
+A strongly regular graph with parameters $(99,14,1,2)$ has no set $C$ as in Proposition~\ref{prop:gm} with $q>2$ and $h>0$.
+\end{corollary}
+\begin{proof}
+Here $r=3$, $s=-4$ and $hq=4\bigl((q-1)(12-d)+d^2\bigr)$. If $h>0$ then $q$ is even, so $q\ge4$. Each of the $h$ vertices is a common neighbour of $\binom{q/2}2$ pairs in $C$, and a pair has at most two common neighbours, so $h\binom{q/2}2\le2\binom q2$. This gives
+\begin{equation}\label{eq:99}
+(q-1)(12-d)+d^2\le\frac{2q(q-1)}{q-2}=2q+2+\frac4{q-2}\le 2q+4 .
+\end{equation}
+For $q\le8$ we have $d\le q-1$, and \eqref{eq:99} fails by direct inspection. For $q\ge10$ and $d\le8$ we use $(q-1)(12-d)+d^2\ge4(q-1)>2q+4$, and for $d=9$ the left side is $3(q-1)+81>2q+4$. If $d=10$ it is $2q+98>2q+4$. If $d=11$ it is $q+120>2q+4$, as $q\le98$.
+
+The average degree of an induced subgraph on $q$ vertices is at most $r+(k-r)q/v$ \cite{Hae95}, so $d\le3+q/9$. If $d=12$, then $q\ge81$ and $h=576/q$, so $q=96$ and $h=6$, but only three vertices lie outside $C$. If $d=13$, then $q\ge90$ and $h=680/q-4$, but no divisor of $680$ lies between $90$ and $98$. If $d=14$, then $q=99$, which is odd.
+\end{proof}
+For $q=2$ the switching exchanges two vertices.
+
+\section{Closeness below an exchange}
+
+\begin{proof}[Proof of Proposition~\ref{prop:26}]
+The file \texttt{graph26.txt} supplied with this note contains a graph with parameters $(26,10,3,4)$ and a pair $C_1,C_2$ with $m=2$ and $e=-2$. Here $r=2$, $s=-3$, so $h=4$ and $L=8$ by Proposition~\ref{prop:two}. The two graphs have different numbers of complete subgraphs on four vertices at their vertices, so they are not isomorphic. The program \texttt{check\_distance.py} verifies this.
+\end{proof}
+
+Exchanges also fail to be closest in an infinite family. Let $n\ge3$, and join two different nonzero vectors of $\mathbb F_2^{2n}$ when they are orthogonal for a nondegenerate alternating form. This graph has $r=2^{n-1}-1$, $s=-2^{n-1}-1$ and $\Delta=k-\mu=4^{n-1}-1$. Let $W$ be a totally isotropic subspace of dimension $n-2$, and let $a,b\in W^\perp$ with $a$ not orthogonal to $b$. Take $C_1=a+W$ and $C_2=b+W$, so $m=2^{n-2}$. Each of $C_1,C_2$ is a clique, there are no edges between them, and $e=m-1$. A vector outside $W^\perp$ is orthogonal to exactly half of each set. A vector of $W^\perp$ is orthogonal to all or none of each set. So Proposition~\ref{prop:two} applies to those orthogonal to one set and not the other, and
+\[
+L=2(r-e)(e-s)=2(2^{2n-2}-2^{2n-4})=\tfrac32\,4^{\,n-1},
+\]
+whereas exchanges give $2(4^{n-1}-1)$.
+
+\begin{question}
+For $|\lambda-\mu+1|\le1$, is there an infinite family of pairs with $L/\Delta\to1$? By Proposition~\ref{prop:two} the numbers allow it: for $\lambda=\mu$, $e=-m$, $h=2(m+1)$ one needs $2m^2+m=r^2$, which has infinitely many solutions, starting with $m=4$, $r=6$ and $L=40$, $\Delta=35$; then $L/\Delta=2m/(2m-1)$.
+\end{question}
+\begin{question}
+What is the best constant in part~(2) of Theorem~\ref{thm:main}? In the few graphs we tried with $\lambda>\mu$ or $\lambda<\mu-2$ we found no pair with $L<2\Delta$.
+\end{question}
+
+\section{Computer checks}
+
+Apart from Proposition~\ref{prop:26}, the proofs do not use a computer. The supplied program \texttt{check\_distance.py} finds the least $L$ over all relabellings of the pentagon, the $3\times3$ rook graph and the Petersen graph, verifies Proposition~\ref{prop:26}, tests Proposition~\ref{prop:two} on $2{,}380$ switchings in five graphs and Proposition~\ref{prop:gm} on $1{,}078$ sets in three graphs, and repeats the arithmetic of Corollary~\ref{cor:99}.
+
+\begin{thebibliography}{9}
+\bibitem{Eam6} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/rigidity}{Moore graphs of degree 57 that share most of their edges}, Working Paper No.~6, 2027.
+\bibitem{Eam10} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/projective-planes}{Different projective planes differ in many incidences}, Working Paper No.~10, 2027.
+\bibitem{Far26} P.~Farrell, \href{https://hexagonmath.org/2612.11583}{Minimum trades in Hadamard matrices}, preprint, 2026.
+\bibitem{GM82} C.~D. Godsil and B.~D. McKay, Constructing cospectral graphs, \emph{Aequationes Math.} 25 (1982), 257--268.
+\bibitem{Hae95} W.~H. Haemers, Interlacing eigenvalues and graphs, \emph{Linear Algebra Appl.} 226--228 (1995), 593--616.
+\bibitem{Ihr20} F.~Ihringer, \href{https://arxiv.org/abs/2012.08390}{Switching for small strongly regular graphs}, \emph{Australas. J. Combin.} 84 (2022), 28--48.
+\bibitem{OW15} P.~\'O Cath\'ain and I.~M. Wanless, \href{https://arxiv.org/abs/1502.02353}{Trades in complex Hadamard matrices}, in \emph{Algebraic Design Theory and Hadamard Matrices}, Springer, 2015, 213--221.
+\bibitem{WQH19} W.~Wang, L.~Qiu and Y.~Hu, Cospectral graphs, GM-switching and regular rational orthogonal matrices of level $p$, \emph{Linear Algebra Appl.} 563 (2019), 154--177.
+\end{thebibliography}
+
+\end{document}
