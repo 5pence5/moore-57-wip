@@ -41,7 +41,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 and 54, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54 and 55, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -83,6 +83,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 52. Cops on one-way streets | In the game of cops and robbers on n places joined by one-way streets, how many cops can always catch the robber? About √n · ln n are enough whenever every place can be reached from every other. If n junctions are joined by roads of 1 to W steps, about √(nW) · ln(nW) are enough, however many roads there are. For each fixed W this is the size that Mohar conjectured, up to one logarithm. The method is that of [Siebertz and Wesolek](https://zenodo.org/records/25604552), who proved about √n · ln n for two-way streets on 24 December 2026. | [PDF](papers/one-way-streets/one-way-streets.pdf) · [Source](papers/one-way-streets/) · [Lean proof](papers/one-way-streets/lean/) |
 | 53. Latin squares in which almost all rows commute | Read the rows of a Latin square as permutations. If not all of them commute, how many pairs must fail? The exact number for every order, for example 96 of the 4,950 pairs at order 100. If more than 7/8 of ordered pairs commute, more than 3/4 of the rows lie in one abelian group. | [PDF](papers/commuting-rows/commuting-rows.pdf) · [Source and lists](papers/commuting-rows/) · [Lean proof](papers/commuting-rows/lean/) |
 | 54. How many blocks must change | Take two families of sets that contain every pair of points equally often. If only a few sets may differ at each point, how many must differ in all? Either none, or a large number that is exact in many cases. So up to 399 erased vertices of a Moore graph of degree 57 can be restored in only one way, if no two are joined and no other vertex is joined to more than 49 of them. | [PDF](papers/changed-blocks/changed-blocks.pdf) · [Source and checks](papers/changed-blocks/) · [Lean proof of the main results](papers/changed-blocks/lean/) |
+| 55. Powers of the distance | Form the matrix with entry x^d(u,v), where d is the distance in a graph. For which x is it positive semidefinite? The exact answer for Johnson, Grassmann, dual polar and other graphs with classical parameters, asked by Voit in 2022. The distance to a random vertex behaves like the number of heads in independent coin tosses. | [PDF](papers/distance-powers/distance-powers.pdf) · [Source](papers/distance-powers/) · [Lean proof](papers/distance-powers/lean/) |
 
 ## A question to work on
 
