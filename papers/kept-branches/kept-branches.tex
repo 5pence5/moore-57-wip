@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={How many branches determine a Moore graph},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 35}
+\fancyhead[R]{\small\sffamily\color{ink}Branches of a Moore graph}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont How many branches determine\\a Moore graph\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Take a vertex $r$ of a Moore graph of diameter two and degree $k$. A branch is a neighbour of $r$ together with its other neighbours. Erase $m$ whole branches and keep the graph on the other $t=k-m$. We prove that the kept graph determines the whole graph if $t\ge(m-1)^2$ and $t>m$. For a Moore graph of degree $57$, whose existence is open, any $49$ branches are enough. So $456$ erased vertices can be restored in at most one way, and every symmetry of the kept part that fixes $r$ extends to the whole graph. In the graph of degree $7$ four branches are enough and three are not. The bound $t>(m-1)^2$ is Bruck's bound for completing nets. In the case of equality nets can have two completions, and Moore graphs cannot. We also describe a test with integer vectors that finds erased vertices directly. The main theorem and the test are proved in Lean. They do not bear on whether a Moore graph of degree $57$ exists.
+\end{abstract}
+
+\section{Results}
+A \emph{Moore graph} of degree $k$ and diameter two is a $k$-regular graph on $k^2+1$ vertices in which adjacent vertices have no common neighbour and distinct nonadjacent vertices have exactly one. Hoffman and Singleton proved that $k\in\{2,3,7,57\}$ and that the graph is unique for $k=2,3,7$ \cite{HS60}. No graph of degree $57$ is known, and none has been ruled out \cite{Dal19}.
+
+Fix a vertex $r$, the \emph{root}. Each neighbour $a$ of $r$ gives a \emph{branch}, which consists of $a$ and its $k-1$ neighbours other than $r$. We call these $k-1$ vertices the \emph{leaves} of the branch. The $k$ branches and $r$ make up the whole graph. Two leaves of one branch are not adjacent, and a leaf has exactly one neighbour in each other branch, which is a leaf of that branch.
+
+\begin{theorem}\label{main}
+Let $G$ and $G'$ be Moore graphs of degree $k\ge2$ with roots $r$ and $r'$. Erase $m$ branches of each, and let $K$ and $K'$ be the induced subgraphs on the root and the other $t=k-m$ branches. Suppose that
+\[t\ge(m-1)^2\quad\text{and}\quad t>m.\]
+Then every isomorphism from $K$ to $K'$ that maps $r$ to $r'$ extends to an isomorphism from $G$ to $G'$.
+\end{theorem}
+
+The kept graph $K$ does not tell which of its leaves had a common neighbour among the erased leaves. If this is known as well, fewer branches are enough.
+
+\begin{corollary}\label{57}
+Suppose that $G$ is a Moore graph of degree $57$.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item The root and any $49$ branches, which are $2{,}794$ vertices, determine the other $456$ vertices up to their names.
+\item The symmetries of these $49$ branches that fix the root are exactly the restrictions of the symmetries of $G$ that fix the root and preserve the set of $49$ branches.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Here $m=8$ and $49=7^2$. Part (i) is the theorem. For part (ii) take $G'=G$. Two symmetries with the same restriction differ by one that fixes every kept vertex. It then fixes every erased leaf, because an erased leaf is determined by its kept neighbours.
+\end{proof}
+
+A group of symmetries of $G$ has at most $375$ elements \cite{MS10}. So the kept part has at most $375$ symmetries fixing the root.
+
+\begin{proposition}\label{seven}
+In the Moore graph of degree $7$, which has $50$ vertices, any $4$ branches determine the graph and no $3$ branches do. The kept part with $3$ branches has exactly two completions, up to the names of the erased vertices.
+\end{proposition}
+
+So the number of branches in the theorem is best possible for degree $7$. At degree $57$ we do not know whether $48$ branches are enough. Section~\ref{fewer} discusses this.
+
+\medskip
+\noindent\textbf{Nets.} A net of order $n$ and deficiency $d$ has $n^2$ points and $n+1-d$ parallel classes of $n$ lines, and lines of different classes meet in exactly one point. So it looks like an affine plane with $d$ classes missing. Bruck \cite{Bru63} proved that it can be completed to an affine plane in at most one way if $n>(d-1)^2$. Ostrom \cite{Ost64} proved that for $n=(d-1)^2$ there are at most two completions, and that they are related by derivation. Two completions do occur, for planes to which derivation applies. In our setting the erased branches play the part of the missing classes, and the first half of the proof is the same count. The kept graph has more structure than a net, as its leaves are also adjacent to each other. In the case of equality this structure excludes the second completion. Since $57=7^2+8$ and $7=2^2+3$, this is the case that matters for both degrees.
+
+For erased sets of any shape the numbers are smaller. Any $2k-3$ erased vertices can be restored in only one way, and for some sets of $2k-2$ there are two ways \cite{Eam27}. A quick search found no earlier statement of Theorem~\ref{main}, and we make no claim of priority.
+
+\section{Proof of Theorem \ref{main}}
+Identify $K$ with $K'$. We then have two \emph{completions} of one kept graph. The neighbour of $r$ in a kept branch is adjacent to all leaves of that branch. So the kept graph shows the branches. It has $t(k-1)$ leaves.
+
+Two kept leaves are \emph{joined} if they are distinct, not adjacent, and have no common neighbour in the kept graph. In either completion their common neighbour is then an erased leaf. The \emph{trace} of an erased leaf is the set of its kept neighbours. It has $t$ elements, one in each kept branch. The following facts hold in each completion.
+\begin{itemize}
+\item Two kept leaves are joined exactly when they lie in one trace.
+\item Two traces share at most one leaf, and traces from one erased branch are disjoint.
+\item Each kept leaf lies in $m$ traces, one from each erased branch.
+\end{itemize}
+Joined pairs are defined by the kept graph, so they are the same in both completions. Put $s=m-1$.
+
+\begin{lemma}\label{overlap}
+Let $b$ be a trace of the first completion that is not a trace of the second, and let $x$ be a trace of the second. Then $|b\cap x|\le s$.
+\end{lemma}
+\begin{proof}
+Some $w\in b$ is not in $x$. It is joined to every leaf of $b\cap x$. In the second completion these pairs lie in traces through $w$. They are different for different leaves of $b\cap x$, since a trace with two leaves of $x$ is $x$. One of the $m$ traces through $w$ comes from the branch of $x$ and is disjoint from $x$. So at most $m-1$ are left.
+\end{proof}
+
+\noindent\textbf{The traces are the same.} Suppose that there is a trace $b$ as in the lemma. Take $v\in b$. In the second completion the other $t-1$ leaves of $b$ lie in the $m$ traces $x$ through $v$, so
+\[t-1=\sum_{x\ni v}\bigl(|b\cap x|-1\bigr)\le m(m-2)=s^2-1.\]
+This is impossible if $t>s^2$. It remains to treat $t=s^2$. As $t>m$, we have $s\ge2$. Now every term in the sum is $s-1$. Hence
+\begin{equation}\label{zero}
+\text{every trace of the second completion meets $b$ in $0$ or exactly $s$ leaves.}
+\end{equation}
+At degree $57$ this is $0$ or $7$.
+
+Let $U$ be the set of kept leaves that are not in $b$ and are joined to no leaf of $b$. We count $U$ in the second completion. By (\ref{zero}) exactly $tm/s=s(s+1)$ traces meet $b$. Each has $s^2-s$ leaves outside $b$. No leaf $p\notin b$ lies in two of these traces. Otherwise $p$ would be joined to $2s$ leaves of $b$, as the two traces share only $p$. In the first completion, however, $p$ is joined to at most $s$ leaves of $b$, because each of the $m$ traces through $p$ has at most one leaf in $b$, and the one from the branch of $b$ has none. There are $t(k-2)=s^2(s^2+s-1)$ kept leaves outside $b$, so
+\[|U|=s^2(s^2+s-1)-s(s+1)(s^2-s)=s^3.\]
+This is $343$ at degree $57$.
+
+Now look at the first completion, where $b$ is a trace. Let $e$ be an erased branch other than that of $b$. The $t$ leaves of $b$ lie in $t$ different traces from $e$. So exactly $(k-1)-t=s$ traces from $e$ miss $b$. They are disjoint and have $s\cdot s^2=s^3$ leaves together. Every leaf of $U$ lies in one of them. Hence $U$ is their union. There are $s\ge2$ such branches $e$. Take two of them, and a trace $x$ from the first that misses $b$. Its $s^2$ leaves lie in $U$, so they lie in the $s$ traces from the second branch that miss $b$. Each of these shares at most one leaf with $x$. So $s^2\le s$, a contradiction.
+
+Therefore both completions have the same traces. As $t\ge2$, different erased leaves have different traces. So we can identify the erased leaves of the two completions by their traces.
+
+\medskip
+\noindent\textbf{The edges between erased leaves are the same.} Let $x$ and $y$ be adjacent erased leaves in the first completion. No leaf $p$ in the trace of $y$ has a kept common neighbour with $x$, since $y$ is already their common neighbour. Nor is $p$ adjacent to $x$. In the second completion $x$ and $p$ still have no kept common neighbour. So their common neighbour is one of the $m-1$ erased leaves adjacent to $x$ there. If $y$ is not one of these, then each of them has at most one leaf in the trace of $y$, and $t\le m-1$. This is false. So $x$ and $y$ are adjacent in the second completion. The converse is the same.
+
+\medskip
+\noindent\textbf{The branches are the same.} Two erased leaves are in one branch exactly when they are not adjacent and have no leaf as common neighbour. We have shown that this is the same in both completions. So the identification also matches the erased neighbours of the root, and it is an isomorphism that extends the given one.\qed
+
+\section{Finding erased vertices with integer vectors}
+Let $M$ be the matrix on the kept leaves with $m$ on the diagonal, $1$ at joined pairs and $0$ elsewhere. The kept graph shows $M$. In any completion $M=NN^{\mathsf T}$, where $N$ has a row for each kept leaf and a column for each erased leaf, with $1$ for adjacent pairs.
+
+\begin{proposition}\label{vector}
+Let $m\ge3$, and let $z$ be a vector of integers with $z^{\mathsf T}Mz=2$. Then $Mz$ has entries $1$, $-1$ and $0$. The places of the entries $1$ and of the entries $-1$ are the traces of two erased leaves from one branch, and these are traces in every completion.
+\end{proposition}
+\begin{proof}
+Put $y=N^{\mathsf T}z$. Then $|y|^2=2$, so $y$ has two nonzero entries, each $1$ or $-1$. Each kept leaf has one neighbour in each erased branch. So the entries of $y$ over an erased branch add up to the sum of the entries of $z$, which is the same for every branch. As $m\ge3$, some branch has only zeros, and the sum is $0$. Hence the two entries are $1$ and $-1$, in one branch. Now $Mz=Ny$ is the difference of two disjoint traces. This holds for the matrix $N$ of any completion.
+\end{proof}
+
+The condition $z^{\mathsf T}Mz=2$ can be checked without knowing a completion. Each such vector therefore reveals the kept neighbours of two erased vertices. If the vectors reveal all traces of one erased branch, then that branch can be added to the kept graph, and there is one branch fewer to restore. For example, this would be enough to go from $48$ branches to $49$ at degree $57$.
+
+The test has a limit. Table~\ref{tab} shows how many of the $15$ pairs of leaves in each erased branch are revealed in the graph of degree $7$. With $4$ branches the graph is determined, and yet the vectors reveal only $3$ pairs in each branch. So they can miss most of the erased vertices even where there is only one completion.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{cccc}
+\toprule
+Kept branches & Erased branches & Pairs revealed per branch & Completions\\
+\midrule
+$5$ & $2$ & $15$ of $15$ & $1$\\
+$4$ & $3$ & $3$ of $15$ & $1$\\
+$3$ & $4$ & $0$ of $15$ & $2$\\
+\bottomrule
+\end{tabular}
+\caption{The graph of degree $7$. In the first row $m=2$, and the pairs are those for which $y$ has one entry $1$ and one entry $-1$ in the same branch.}\label{tab}
+\end{table}
+
+\section{One branch fewer}\label{fewer}
+\noindent\textbf{Degree 7.} For $m=3$ and $t=4$ Theorem~\ref{main} applies. For $t=3$ a computer count shows that the kept part has $288$ symmetries that fix the root, and that $144$ of them extend to the whole graph. The symmetries of the graph that fix the root act on its $7$ branches as the full symmetric group. So any completion of the kept part is the image of the given one under a symmetry of the kept part that fixes the root. Hence there are exactly $288/144=2$ completions, which proves Proposition~\ref{seven}.
+
+The two completions have no trace in common. The $18$ kept leaves have $24$ traces of three leaves in each. A trace $b$ of one completion meets three traces of the other in two leaves, six in one leaf, and the remaining $15$ in none. In three erased branches of the other completion the sizes are $2,1,0,0,0,0$, and in the fourth they are $1,1,1,0,0,0$. The sets of the first three branches are the lines of an affine plane of order $2$ with one point removed, grouped into parallel classes.
+
+\medskip
+\noindent\textbf{Degree 57.} Both degrees have the form $k=q^2+q+1$, with $q=2$ and $q=7$. For $m=q+2$ we have $t=q^2-1$, which is $3$ at degree $7$ and $48$ at degree $57$. So one may ask whether the same pattern gives two completions with $48$ branches. Consider a trace $b$ of one completion such that
+\begin{itemize}
+\item the traces from $q+1$ erased branches of the other completion meet $b$ in the lines of an affine plane of order $q$ with one point removed, one parallel class for each branch;
+\item the traces from the last branch meet $b$ in at most one leaf each.
+\end{itemize}
+The sizes pass the simplest tests. For $q=7$ the two sums
+\[\sum_x|b\cap x|=mt=432\quad\text{and}\quad\sum_x|b\cap x|^2=t(t+m-1)=2{,}688\]
+over the traces of the other completion have the values they must have.
+
+\begin{proposition}\label{no}
+For degree $57$ and $48$ kept branches this pattern does not occur for any trace $b$.
+\end{proposition}
+\begin{proof}
+There are $48$ traces of the other completion that meet $b$ in $7$ leaves and $8$ that meet it in $6$. As in Section~2, a leaf outside $b$ is joined to at most $m-1=8$ leaves of $b$. Since $6+6>8$, no leaf outside $b$ lies in two of these $56$ traces. They cover $48\cdot41+8\cdot42=2{,}304$ leaves outside $b$. There are $48\cdot55=2{,}640$ such leaves. Each of the other $336$ is joined to at most one leaf of $b$, through the last branch.
+
+Now use the completion in which $b$ is a trace. A leaf $p\notin b$ lies in $8$ traces from erased branches other than that of $b$. If $p$ is joined to at most one leaf of $b$, then at least $7$ of these miss $b$. So each of the $336$ leaves lies in at least $7\cdot6=42$ ordered pairs of traces that miss $b$ and come from different branches. That is at least $14{,}112$ in total. On the other hand, each of the $8$ branches has $56-48=8$ traces that miss $b$. So there are $8\cdot7\cdot8^2=3{,}584$ such pairs of traces, and each pair shares at most one leaf. This is a contradiction.
+\end{proof}
+
+At degree $7$ the corresponding count gives no contradiction, and the pattern does occur there. Other patterns remain possible at degree $57$. We have neither a proof that $48$ branches are enough nor an argument that they are not.
+
+\begin{question}
+Do $48$ branches of a Moore graph of degree $57$ determine the graph?
+\end{question}
+
+\section{What has been checked}
+Theorem~\ref{main}, the statement on symmetries and Proposition~\ref{vector} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The theorem is \texttt{extends\_iso}, its case of degree $57$ is \texttt{extends\_57}, the extension of symmetries is \texttt{extends\_aut}, statement (\ref{zero}) is \texttt{overlap\_eq}, and Proposition~\ref{vector} is \texttt{short} and \texttt{forced}. In the case of equality the Lean proof ends differently from the proof above. It follows one leaf of a trace adjacent to $b$ in place of the set $U$. The statements about degree $7$ come from the program \texttt{check\_branches.py}, which is exact. Proposition~\ref{no} is proved only on paper, and the program repeats its arithmetic.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Bru63} R.~H. Bruck, \href{https://doi.org/10.2140/pjm.1963.13.421}{Finite nets II. Uniqueness and imbedding}, \emph{Pacific J. Math.} 13 (1963), 421--457.
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{Eam27} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/erased-vertices}{Restoring erased vertices of a Moore graph}, Working Paper No.~27, 2027.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{MS10} M.~Ma\v{c}aj and J.~\v{S}ir\'a\v{n}, \href{https://doi.org/10.1016/j.laa.2009.07.018}{Search for properties of the missing Moore graph}, \emph{Linear Algebra Appl.} 432 (2010), 2381--2398.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{Ost64} T.~G. Ostrom, \href{https://doi.org/10.2140/pjm.1964.14.1381}{Nets with critical deficiency}, \emph{Pacific J. Math.} 14 (1964), 1381--1387.
+\end{thebibliography}
+\end{document}
