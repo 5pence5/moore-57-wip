@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 60}
 \fancyhead[R]{\small\sffamily\color{ink}Cops who only need to get close}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 2\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -58,7 +58,9 @@ The upper bounds are checked in Lean from its library Mathlib alone. The note ha
 \vspace{9pt}
 
 \begin{abstract}
-In the game of cops and robbers, let the cops win as soon as one of them is within distance $k$ of the robber. In 2010 Bonato, Chiniforooshan and Pra{\l}at conjectured that the largest number of cops needed on a connected graph with $n$ vertices is of order $\sqrt{n/k}$, for all $k\ge1$. We prove that $O(\sqrt{n/k}\,\ln(2n/k))$ cops are enough for all $k<n$. This is the upper half of the conjecture up to one logarithm. The engine of the proofs is a method that Siebertz and Wesolek found in December 2026.
+In the game of cops and robbers, let the cops win as soon as one of them is within distance $k$ of the robber. In 2010 Bonato, Chiniforooshan and Pra{\l}at conjectured that the largest number of cops needed on a connected graph with $n$ vertices is of order $\sqrt{n/k}$, for all $k\ge1$. We prove that $O(\sqrt{n/k}\,\ln(2n/k))$ cops are enough for all $k<n$. This is the upper half of the conjecture up to one logarithm.
+We also show that for every connected graph with $n$ vertices some number of cops can win in so few rounds that the number of cops plus the number of rounds is $O(n^{2/3}\ln n)$. Graphs for which this sum has order at least $n^{2/3}$ were known.
+The engine of the proofs is a method that Siebertz and Wesolek found in December 2026.
 \end{abstract}
 
 \section{Results}
@@ -81,6 +83,13 @@ can get within distance $k$ of the robber.
 
 The logarithm is of $n/k$, not of $n$. Together with the lower bound in \eqref{eq:bcp} this settles the exponent of $n/k$. The constant is not optimised. For $k=0$ the theorem is a weaker form of the bound $\sqrt n\ln n+O(\ln^2n)$ of Siebertz and Wesolek \cite{SW}. The conjecture itself stays open, both the upper bound without the logarithm and the exact lower bound. Section~\ref{sec:log} explains why large $k$ does not make the last step easier.
 
+The second result is about time. The \emph{cop throttling number} $\mathrm{th}_c(G)$ is the least value of $s+t$ such that $s$ cops can always win within $t$ rounds. Breen et al.~\cite{Br} introduced it and asked whether it is always $O(\sqrt n)$. Bonato et al.~\cite{Bo} found connected graphs with $\mathrm{th}_c(G)=\Omega(n^{2/3})$. The best general upper bound that we found is $n/(\ln n)^{1/2-o(1)}$, also in \cite{Bo}.
+
+\begin{theorem}\label{thm:clock}
+Every connected graph $G$ with $n$ vertices satisfies $\mathrm{th}_c(G)\le10000\,n^{2/3}(1+\ln n)$.
+\end{theorem}
+
+So the largest cop throttling number has order $n^{2/3}$ up to one logarithm. Section~\ref{sec:clock} gives a more general trade-off between cops and rounds.
 
 On 2 January 2027 we searched arXiv, Zenodo, the Palomar Registry, Hexagon and the web, and found no earlier bound of this strength. We may have missed one.
 
@@ -161,15 +170,49 @@ So even this part of the conjecture contains Meyniel's conjecture for graphs wit
 
 \emph{Where the method loses the logarithm.} Let $K$ be the number of classes at the end. Roughly, every cop can promise each class help $1/\sqrt K$. So about $\sqrt K$ cops promise total help $1$ to every class. This is a cover with fractional weights. The cops must then make real moves, and a random choice leaves no class open only if the total help is about $\ln K$. The amounts of help alone do not allow more. Take $K$ random subsets of a set of $K$ points, where each point is in each subset with probability $1/\sqrt K$. Weights of sum about $\sqrt K$ give a fractional cover. But if $c<1/2$ and $K$ is large, then with high probability no $c\sqrt K\ln K$ of the subsets cover all points. So a proof without the logarithm must use the graph once more in the last rounds. We do not know how.
 
+\section{Cops against the clock}\label{sec:clock}
+
+\begin{theorem}\label{thm:trade}
+Let $G$ be a connected graph with $n$ vertices, let $R\ge1$ be a whole number and let $\beta\ge0$ with $(1+\beta)^R>n$. Put $S=n/(R+1)+1$. Then some number of cops that is at most
+\[
+\beta n+\sqrt{Sn}\,\ln n+S\bigl(544(1+\ln n)^2+1\bigr)
+\]
+can win the usual game on $G$ within $R+(2R+1)(34\ln n+2)$ rounds.
+\end{theorem}
+
+So about $n\ln n/\sqrt R$ cops win in about $R\ln n$ rounds, as long as the first term and the third are small.
+
+\begin{lemma}\label{lem:cut}
+Under these assumptions there is a set $B$ of at most $\beta n$ vertices such that the other vertices fall into cells with two properties. No edge joins two cells. And each cell $C$ has a vertex, its centre, from which every vertex of $C$ can be reached by at most $R$ steps inside $C$.
+\end{lemma}
+\begin{proof}
+Let $W$ be the set of vertices that are left, at first all of them. Take $v\in W$ and let $A_i$ be the set of vertices that can be reached from $v$ by at most $i$ steps inside $W$. If $|A_{i+1}|>(1+\beta)|A_i|$ for all $i<R$, then $|A_R|\ge(1+\beta)^R>n$, which is impossible. So $|A_{i+1}\setminus A_i|\le\beta|A_i|$ for some $i<R$. Put $A_{i+1}\setminus A_i$ into $B$, let $A_i$ be a cell with centre $v$, and go on with $W\setminus A_{i+1}$. All neighbours of $A_i$ in $W$ are in $A_{i+1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trade}]
+Put a standing cop on every vertex of $B$. Take a set of at most $S$ places as in Lemma~\ref{lem:centres} with $r=R$, and assign every cell to a place at distance at most $R$ from its centre. At each place put a team. Its size is the least whole number that is at least $\sqrt\mu\,\ln n+544(1+\ln n)^2$, where $\mu$ is the number of vertices of the largest cell assigned to the place, or $0$ if there is none. The largest cells of different places are disjoint. So the numbers $\mu$ add up to at most $n$, and by the inequality of Cauchy and Schwarz the numbers $\sqrt\mu$ add up to at most $\sqrt{Sn}$. This gives the number of cops.
+
+The robber must choose a vertex in some cell $C$, and he is caught if he ever leaves it, since every way out is into $B$. In the first $R$ rounds the team of the place of $C$ walks to the centre of $C$. Then it plays inside $C$. There every vertex can be reached from every vertex by exactly $2R$ moves, where staying put is a move. So Theorem~\ref{thm:tool} with $P=Q=C$, $d=2R$ and $M=n$ applies, and the team wins within $(2R+1)(34\ln n+2)$ more rounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clock}]
+Let $u=n^{1/3}$ and $l=1+\ln n$. If $u\le10000$, put a cop on every vertex: $n=u^3\le10000u^2$. Let $u>10000$. Take $R=\lceil u^2\rceil$ and $\beta=2l/R$. Then $\beta\le1$, so $1+\beta\ge e^{\beta/2}$ and $(1+\beta)^R\ge e^l>n$. We have $S\le2u$ and $l\le4u$. So the three terms for the number of cops are at most $2u^2l$, $2u^2l$ and $4400u^2l$, and the number of rounds is at most $200u^2l$.
+\end{proof}
 
 \section{What was checked, and what is left}
 
-Theorems \ref{thm:dist} and \ref{thm:tool}, with the lemmas and Proposition~\ref{prop:coarse}, are proved in Lean~4 \cite{Lean} from Mathlib \cite{Mathlib}. Nothing is assumed beyond Lean's three standard axioms. Proposition~\ref{prop:sparse}, the remark on random subsets and the lower bounds that we quote are not in Lean. We have not checked the proofs of the published results that we cite.
+Theorems \ref{thm:dist}, \ref{thm:clock}, \ref{thm:tool} and \ref{thm:trade}, with the lemmas and Proposition~\ref{prop:coarse}, are proved in Lean~4 \cite{Lean} from Mathlib \cite{Mathlib}. Nothing is assumed beyond Lean's three standard axioms. Proposition~\ref{prop:sparse}, the remark on random subsets and the lower bounds that we quote are not in Lean. We have not checked the proofs of the published results that we cite.
 
-One question stays open. Is $c_k(n)=O(\sqrt{n/k})$? By Section~\ref{sec:log} this is at least as hard as Meyniel's conjecture for cubic graphs.
+Two questions stay open.
+\begin{itemize}
+\item Is $c_k(n)=O(\sqrt{n/k})$? By Section~\ref{sec:log} this is at least as hard as Meyniel's conjecture for cubic graphs.
+\item Is the largest cop throttling number of order $n^{2/3}$, without the logarithm?
+\end{itemize}
 
 \begin{thebibliography}{99}
 \bibitem{BCP} A.~Bonato, E.~Chiniforooshan and P.~Pra{\l}at, \href{https://doi.org/10.1016/j.tcs.2010.07.003}{Cops and Robbers from a distance}, \emph{Theoret. Comput. Sci.} 411 (2010), 3834--3844.
+\bibitem{Bo} A.~Bonato, J.~Breen, B.~Brimkov, J.~Carlson, S.~English, J.~Geneson, L.~Hogben, K.~E. Perry and C.~Reinhart, \href{https://arxiv.org/abs/1903.10087}{Optimizing the trade-off between number of cops and capture time in Cops and Robbers}, \emph{J. Comb.} 13 (2022).
+\bibitem{Br} J.~Breen, B.~Brimkov, J.~Carlson, L.~Hogben, K.~E. Perry and C.~Reinhart, \href{https://arxiv.org/abs/1712.07728}{Throttling for the game of Cops and Robbers on graphs}, \emph{Discrete Math.} 341 (2018).
 \bibitem{P52} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/one-way-streets}{Cops on one-way streets}, working paper no.~52, AI-generated, 2 January 2027.
 \bibitem{SW} S.~Siebertz and A.~Wesolek, \href{https://zenodo.org/records/25604552}{Meyniel's conjecture up to a logarithmic factor}, preprint, 24 December 2026, with a \href{https://github.com/sebastian-siebertz/meyniel-deterministic}{Lean proof}.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
