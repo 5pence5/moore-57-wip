@@ -1,5 +1,6 @@
 """Checks for "Why it is hard to rule out the missing Moore graph". Standard library only."""
 import itertools
+import operator
 import random
 from fractions import Fraction as Q
 from math import comb
@@ -37,39 +38,55 @@ def is_moore(A):
         S[i][j] + A[i][j] == (k - 1) * (i == j) + 1 for i in range(n) for j in range(n))
 
 
-# --- Theorem 2.1: the two lattice models -------------------------------------------------
+# --- Theorem 2.1: the two explicit matrices ----------------------------------------------
 
-def lattice_model(G, j, A, sevens, unit):
-    """Gram matrix G, vector j, operator A on column vectors."""
-    n = len(G)
-    dot = [sum(G[i][t] * j[t] for t in range(n)) for i in range(n)]
-    assert sum(a * b for a, b in zip(j, dot)) == 3250
-    GA = mul(G, A)
-    assert GA == [list(c) for c in zip(*GA)]
-    shift = lambda c: [[A[i][t] + c * (i == t) for t in range(n)] for i in range(n)]
-    assert mul(shift(-7), shift(8)) == [[a * b for b in dot] for a in j]
-    assert [sum(a * b for a, b in zip(r, j)) for r in A] == [57 * x for x in j]
-    assert sum(A[i][i] for i in range(n)) == 57 + 7 * sevens - 8 * (n - 1 - sevens)
-    assert all(unit(Q(x).denominator) for r in A for x in r)
-    return sevens, n - 1 - sevens
-
-
-def check_lattices():
-    v = [7, -7, 3, 3, -3, 1, -1, -1, -1, -1]
-    assert sum(x * x for x in v) == 130 and sum(v) == 0
-    I10 = [[int(a == b) for b in range(10)] for a in range(10)]
-    A = [[Q(v[a] * v[b] + 3, 2) - 8 * (a == b) for b in range(10)] for a in range(10)]
-    p, m = lattice_model(I10, [5 * x for x in v], A, 1, lambda d: d == 1)
-    assert (p + 8 * 216, m + 8 * 189, 10 + 8 * 405) == (1729, 1520, 3250)
-    G = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
-    j, w = [1, 1625, 0, 0], [0, -130, 1, 2]
-    e = [a + 25 * b for a, b in zip(j, w)]
-    low = lambda x: [x[1], x[0], x[3], x[2]]
-    A = [[Q(j[a] * low(j)[b] - e[a] * low(e)[b], 50) - 8 * (a == b) for b in range(4)]
-         for a in range(4)]
-    p, m = lattice_model(G, j, A, 1, lambda d: d % 5 != 0)
-    assert (p + 1728, m + 1518, 4 + 1728 + 1518) == (1729, 1520, 3250)
-    print("Theorem 2.1: both lattice models have the required operator and multiplicities.")
+def check_matrices():
+    """N1 / 325 and N2 / 56: symmetric, zero diagonal, row sums 57, and M^2 + M = 56 I + J,
+    the last by applying both sides to random integer vectors. Trace 0 then gives the multiplicities."""
+    U = lambda d, a, b: d * (a == b) - 1
+    c5 = [(a, b, c) for a in range(5) for b in range(5) for c in range(5)]
+    P = [[U(5, a, x) * U(5, b, y) * U(5, c, z) + U(5, a, x) + U(5, b, y) for x, y, z in c5] for a, b, c in c5]
+    def n1():
+        for s in range(2):
+            for p in range(125):
+                for t in range(13):
+                    row = []
+                    for s2 in range(2):
+                        q = 3 * (s == s2) + 5
+                        for w in P[p]:
+                            e = [q - 3 * w * (s == s2)] * 13
+                            e[t] += 39 * w * (s == s2)
+                            row += e
+                    row[(s * 125 + p) * 13 + t] -= 2600
+                    yield row
+    def n2():
+        yield [0] + [56] * 57 + [0] * 3192
+        for f in range(57):
+            yield [56] + [0] * 57 + [56 * (i // 56 == f) for i in range(3192)]
+        for f in range(57):
+            for a in range(56):
+                row = [0] + [56 * (g == f) for g in range(57)]
+                for g in range(57):
+                    last = [5 * U(2, a // 7 % 2, b // 7 % 2) * (f % 19 == g % 19) for b in range(56)]
+                    if f != g:
+                        row += [1 + x for x in last]
+                    else:
+                        row += [8 + last[b] + 420 * U(2, a // 28, b // 28) * (a % 28 == b % 28)
+                                + 15 * U(2, a // 14 % 2, b // 14 % 2) - 448 * (a == b) for b in range(56)]
+                yield row
+    rng = random.Random(1)
+    for N, d in ((list(n1()), 325), (list(n2()), 56)):
+        n = len(N)
+        assert n == 3250 and all(N[i][i] == 0 and sum(N[i]) == 57 * d for i in range(n))
+        assert all(list(c) == r for c, r in zip(zip(*N), N))
+        for _ in range(3):
+            x = [rng.randrange(-10 ** 6, 10 ** 6) for _ in range(n)]
+            y = [sum(map(operator.mul, r, x)) for r in N]
+            z = [sum(map(operator.mul, r, y)) for r in N]
+            t = sum(x)
+            assert all(z[i] + d * y[i] == d * d * (56 * x[i] + t) for i in range(n))
+    assert 57 + 7 * 1729 - 8 * 1520 == 0 and 1 + 1729 + 1520 == 3250
+    print("Theorem 2.1: both matrices have zero diagonal and satisfy the matrix equation.")
 
 
 # --- Theorem 3.1: coherent closures and Krein parameters ---------------------------------
@@ -358,7 +375,7 @@ def check_arithmetic():
 if __name__ == "__main__":
     P, HS = petersen(), hoffman_singleton()
     assert is_moore(P) and is_moore(HS)
-    check_lattices()
+    check_matrices()
     check_tables(HS)
     check_rules(P)
     check_signs(P)
