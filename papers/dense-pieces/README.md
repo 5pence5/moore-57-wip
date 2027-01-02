@@ -1,6 +1,6 @@
 # Programs for paper 23
 
-[Small dense pieces in graphs near the Moore bound](dense-pieces.pdf). AI wrote all of the programs. [`lean/`](lean/) has formal proofs of everything except the bipartite Theorem 1.6, and of Theorem 1.3 from degree 16 on.
+[Small dense pieces in graphs near the Moore bound](dense-pieces.pdf). AI wrote all of the programs. [`lean/`](lean/) has formal proofs of all six theorems, with Theorem 1.3 from degree 16 on.
 
 | Program | What it does | Needs |
 |---|---|---|
