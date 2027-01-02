@@ -7,3 +7,5 @@ import OrderTwo.FixedCount
 import OrderTwo.FixedParity
 import OrderTwo.Graph162
 import OrderTwo.PrimeCount
+import OrderTwo.Coprime
+import OrderTwo.CoprimeGroups

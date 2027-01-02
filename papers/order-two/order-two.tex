@@ -57,7 +57,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Let $G$ be a strongly regular graph with parameters $(n,k,\lambda,\mu)$, where $0<\mu<k<n-1$. We prove that if $\lambda-\mu$ is odd, then every automorphism of order two fixes a vertex. So $G$ is not a Cayley graph of any group of even order. This was known for abelian groups. It settles seven cases left open in a recent list of Nelson and Swartz, with parameters $(216,90,39,36)$ and $(250,81,24,27)$. When there are fixed vertices, the same argument counts the vertices adjacent to their image in two ways. This gives a short proof of Ishida's theorem that a Moore graph of degree $57$ has no automorphism of order two. It also shows that a strongly regular graph with parameters $(162,21,0,3)$ has none. For a prime $p$ not dividing the difference of the two smaller eigenvalues, we find how many conjugates of an element of order $p$ lie in a regular partial difference set. In particular $p$ does not divide the order of the centre of the group. All the theorems have been proved in Lean.
+Let $G$ be a strongly regular graph with parameters $(n,k,\lambda,\mu)$, where $0<\mu<k<n-1$. We prove that if $\lambda-\mu$ is odd, then every automorphism of order two fixes a vertex. So $G$ is not a Cayley graph of any group of even order. This was known for abelian groups. It settles seven cases left open in a recent list of Nelson and Swartz, with parameters $(216,90,39,36)$ and $(250,81,24,27)$. When there are fixed vertices, the same argument counts the vertices adjacent to their image in two ways. This gives a short proof of Ishida's theorem that a Moore graph of degree $57$ has no automorphism of order two. It also shows that a strongly regular graph with parameters $(162,21,0,3)$ has none. For a prime $p$ not dividing the difference of the two smaller eigenvalues, we find how many conjugates of an element of order $p$ lie in a regular partial difference set. In particular $p$ does not divide the order of the centre of the group. If the order of the group is prime to that difference, the group must be a Frobenius or a $2$-Frobenius group, and the multiplicities of the eigenvalues count its elements of two kinds. All the theorems have been proved in Lean; the last one uses two known theorems on finite groups as assumptions.
 \end{abstract}
 
 \section{Introduction}
@@ -303,13 +303,71 @@ For abelian groups this is part of Ma's result quoted in Section~1. If $r$ and $
 
 We compared Corollary~\ref{cor:class} with Appendix~C of \cite{NS}. Of its $124$ lines, $112$ have a prime to which the corollary applies, and in each of them the listed intersection sizes contain the predicted ones. So the corollary explains many entries of that table, but excludes none of its lines.
 
+\section{When the order is prime to the eigenvalue gap}\label{sec:coprime}
+
+Let $H$, $D$ be as in Section~\ref{sec:primes}, with $0<\mu<k<n-1$ and integer eigenvalues $r,s$ of multiplicities $f_r,f_s$. Suppose that no prime dividing $n$ divides $r-s$. Ott \cite{Ott} studied this situation for generalised quadrangles, and Nelson and Swartz \cite[Section~3]{NS} extended his results to partial difference sets, working with the linear characters of $H$. It turns out that the type of the group is forced.
+
+By \eqref{eq:par}, every prime dividing $n$ divides exactly one of $k-r$ and $k-s$. Call it an \emph{$r$-prime} or an \emph{$s$-prime} accordingly.
+
+\begin{theorem}\label{thm:coprime}
+Under these conditions:
+\begin{enumerate}
+\item $n$ is odd, and $n$ has both $r$-primes and $s$-primes;
+\item no element of $H$ has order divisible by an $r$-prime and by an $s$-prime;
+\item exactly $f_r$ elements $h\neq1$ have order divisible by an $r$-prime, and exactly $f_s$ by an $s$-prime.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $n$ were even then $r-s$ and $\lambda-\mu=r+s$ would be odd, against Corollary~\ref{cor:cayley}.
+
+Suppose that every prime dividing $n$ is an $r$-prime. Then $n$ is prime to $k-s$, so $n$ divides $k-r$ and $k-s$ divides $\mu$. If $s<0$ then $k-s>k>\mu$, which is impossible. If $s>0$ then $r<0$, and $k-r\ge n\ge k+2$ gives $r\le-2$. So $2s\le-rs=k-\mu$, and $k-s>\mu$, again impossible. The same argument applies with $r$ and $s$ exchanged. ($rs=\mu-k\ne0$.) This proves (1).
+
+For $h\in H$ let $a(h)$ be the number of $x\in H$ with $xhx^{-1}\in D$. We claim that if the order $e$ of $h$ is divisible by an $r$-prime $p$, then $a(h)=k-r$. Let $M=(k-s)A-\mu J$ as in the proof of Theorem~\ref{thm:prime}, and for $\omega^e=1$ let $N_\omega$ be the matrix defined there, for the action of $h$. Its trace is $t(\omega)=\sum_{j=0}^{e-1}\omega^jT_j$. If $\zeta^p=1$, then $N_{\omega\zeta}\equiv N_\omega$ modulo a maximal ideal containing $p$, and the same argument gives $t(\omega\zeta)=t(\omega)$. Now $eT_1=\sum_\omega\omega^{-1}t(\omega)$. Replacing $\omega$ by $\omega\zeta$ multiplies this sum by $\zeta^{-1}$ and only permutes its terms. So $T_1=0$, which gives $a(h)=k-r$ as before. In the same way $a(h)=k-s$ if $e$ is divisible by an $s$-prime. Since $r\neq s$, this proves (2).
+
+Let $a$ and $b$ be the numbers of elements counted in (3) for $r$ and for $s$. Then $a+b=n-1$. Each $x\in H$ satisfies $xhx^{-1}\in D$ for exactly $k$ elements $h$, so $\sum_ha(h)=nk$, and therefore
+\[
+a(k-r)+b(k-s)=nk,\qquad\text{that is,}\qquad k+ar+bs=0 .
+\]
+The multiplicities satisfy the same two equations, because $A$ has trace $0$. As $r\ne s$, the equations have only one solution.
+\end{proof}
+
+A \emph{$2$-Frobenius group} is a group $ABC$ in which $A$ and $AB$ are normal, $C$ normalises $B$, and $AB$ and $BC$ are Frobenius groups with kernels $A$ and $B$.
+
+\begin{theorem}\label{thm:type}
+Under the same conditions, one of the following holds.
+\begin{enumerate}
+\item $H$ is a Frobenius group. If its kernel has order $m$ and its complement has order $c$, then the two multiplicities are $m-1$ and $m(c-1)$.
+\item $H=ABC$ is a $2$-Frobenius group, and one of the multiplicities is $|A|(|B|-1)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+As $n$ is odd, $H$ is solvable by the theorem of Feit and Thompson \cite{FT}. Join two primes dividing $n$ when $H$ has an element whose order is divisible by both. By Theorem~\ref{thm:coprime} this graph is disconnected. The theorem of Gruenberg and Kegel \cite{Wil} then says that a solvable group is a Frobenius or a $2$-Frobenius group, that the graph has exactly two components, and that these are the primes of the kernel and of the complement in the first case, and the primes of $|A||C|$ and of $|B|$ in the second. In the first case an element outside the kernel has nontrivial image in the complement, so its order is divisible by a prime of the second kind. So the elements of the first kind are the $m-1$ nonidentity elements of the kernel. In the second case the same reasoning shows that the elements belonging to $|B|$ are those of $AB$ outside $A$. Now use Theorem~\ref{thm:coprime}(3).
+\end{proof}
+
+So in case (1) the parameters alone fix the two orders: $m=f+1$ for one multiplicity $f$, and $c=n/m$. This is a strong condition, because $c$ must divide $q-1$ for every prime power $q$ that exactly divides $m$.
+
+\subsection*{Generalised quadrangles}
+Ott \cite{Ott} proved that a generalised quadrangle of order $(u,u)$ with $u$ even has no group acting regularly on its points. This also follows from Theorem~\ref{thm:type}. Here $n=(u+1)(u^2+1)$ is odd, $r-s=2u$ is prime to $n$, and the multiplicities are $f=u(u+1)^2/2$ and $f'=u(u^2+1)/2$. The factors $u+1$ and $u^2+1$ are coprime.
+
+In case (1), $f+1$ or $f'+1$ divides $n$. But $f+1$ is prime to $u+1$ and larger than $u^2+1$, and $f'+1$ is prime to $u^2+1$ and larger than $u+1$.
+
+In case (2), let $\alpha=|A|$ and $\beta=|B|$; these are coprime, and $\alpha\beta$ divides $n$. If $\alpha(\beta-1)=f$, then $\alpha$ divides $n$ and $f$, whose greatest common divisor is $u+1$. So $\beta=1+\frac u2(u+1)e$ with $e=(u+1)/\alpha$. This is prime to $u+1$, so it divides $u^2+1$, which gives $e=1$. But then $\beta<u^2+1<2\beta$, a contradiction. If $\alpha(\beta-1)=f'$, then $\alpha$ divides $u^2+1$ and $\beta=1+\frac u2e$ with $e=(u^2+1)/\alpha$. Now $\beta$ divides $(u+1)e$ and is prime to $e$, so it divides $u+1$. As $e$ is odd, $e=1$, and then $u+1=2\beta-1$ is not divisible by $\beta$.
+
+\subsection*{Comparison with the tables}
+Brouwer's tables \cite{Bro} have $406$ parameter sets with $n\le1300$, $k\le(n-1)/2$ and integer eigenvalues for which $n$ is prime to $r-s$. Theorem~\ref{thm:type} leaves $68$ of them, all in case (1). Appendix~C of \cite{NS} lists what survives the computations made there, group by group. Its $61$ lines with $n$ prime to $r-s$ are all among the $68$. The other seven are three with $k=(n-1)/2$ whose complements are in that list, and four for which no strongly regular graph exists. So the theorem explains this part of the list, but removes nothing from it.
+
+In case (2), $\beta=|B|$ is $1$ modulo $|C|$ and divides $|A|-1$, and $|A|$ is a $|C|$-th power \cite[Theorem~15.16]{Isa}. A search over all orders below $10^6$ (the program is supplied with this paper) leaves only the parameters $(27951,4030,533,589)$ and their complement, with $|A|=11^3$, $|B|=7$ and $|C|=3$. We do not know whether such a set exists.
+
+\subsection*{Related recent work}
+Two authors have recently settled other lines of Appendix~C of \cite{NS}. Kova\v{l} \cite{Kov} removes five lines, four of them by excluding automorphisms of certain prime orders with discriminants of eigenlattices and one by computer. Kumar \cite{Kum} decides $31$ more, finding four partial difference sets and announcing that there are none in the other $27$ cases. Most of these groups are Frobenius groups, as Theorem~\ref{thm:type} says they must be when $n$ is prime to $r-s$. None of these lines has order $216$ or $250$, so they do not overlap with Corollary~\ref{cor:seven}.
+
 \section{Limits and checks}
 
 If $\lambda-\mu$ is even, then $r$ and $s$ have the same parity, and neither count gives anything. For an automorphism of odd prime order Lemma~\ref{lem:parity} has no analogue, so Theorem~\ref{thm:prime} gives a number but no contradiction by itself. We also looked for other open parameter sets with $\lambda=0$ that would give way as $(162,21,0,3)$ does. For $(650,55,0,5)$ and $(1178,99,0,9)$ the same kind of counting leaves many possible values of $f$. For the parameters $(99,14,1,2)$, both counts give $a=14$ when one vertex is fixed, so there is no contradiction.
 
-We looked for an earlier version of Theorem~\ref{thm:main} in the papers cited here and by searching the web. We could not obtain the full text of Ma's papers \cite{Ma84,Ma94}, nor that of Behbahani and Lam \cite{BL11} on strongly regular graphs with automorphisms of prime order. So we do not claim that the theorem is new. We also found no later version of \cite{NS}, and no later paper, that settles the seven cases.
+We looked for an earlier version of Theorem~\ref{thm:main} in the papers cited here and by searching the web. We could not obtain the full text of Ma's papers \cite{Ma84,Ma94}, nor that of Behbahani and Lam \cite{BL11} on strongly regular graphs with automorphisms of prime order. So we do not claim that the theorem is new. We also found no later version of \cite{NS}, and no later paper, that settles the seven cases. We looked for Theorems~\ref{thm:coprime} and~\ref{thm:type} in the same way, and read \cite{NS,Kov}, the web page \cite{Kum} and a related paper of Swartz \cite{Swa} for them, without finding them. We know Ott's paper \cite{Ott} only through \cite{NS}.
 
-Every theorem and corollary in this paper has been proved in Lean~4 with Mathlib, using only Lean's three standard axioms. The proofs are supplied with this paper. For Corollary~\ref{cor:seven} this means the statement about parameters. The names and centres of the groups come from GAP. Theorem~\ref{thm:count} was also tested by computer on automorphisms of order two of eleven graphs, among them the Petersen and Hoffman--Singleton graphs, three triangular graphs, three lattice graphs and three Latin square graphs. The seven lines in Section~3 were read from the source file of \cite{NS} by a short program, which gives the same seven for that version as a reading of the printed table. A second AI reader went through the first version of this paper, which did not contain the proof of Theorem~\ref{thm:162} given here or Section~\ref{sec:primes}, and found no error in the proofs or the table.
+Every theorem and corollary in this paper has been proved in Lean~4 with Mathlib, using only Lean's three standard axioms. The one exception is Theorem~\ref{thm:type}. There the theorem of Feit and Thompson and the solvable case of the theorem of Gruenberg and Kegel are stated in Lean as hypotheses, and the rest is proved from them. The proofs are supplied with this paper. For Corollary~\ref{cor:seven} this means the statement about parameters. The names and centres of the groups come from GAP. Theorem~\ref{thm:count} was also tested by computer on automorphisms of order two of eleven graphs, among them the Petersen and Hoffman--Singleton graphs, three triangular graphs, three lattice graphs and three Latin square graphs. The seven lines in Section~3 were read from the source file of \cite{NS} by a short program, which gives the same seven for that version as a reading of the printed table. A second AI reader went through the first version of this paper, which did not contain the proof of Theorem~\ref{thm:162} given here or Sections~\ref{sec:primes} and~\ref{sec:coprime}, and found no error in the proofs or the table.
 
 {\small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
@@ -317,12 +375,19 @@ Every theorem and corollary in this paper has been proved in Lean~4 with Mathlib
 \bibitem{Bro} A.~E. Brouwer, \href{https://aeb.win.tue.nl/graphs/srg/srgtab.html}{Parameters of strongly regular graphs}, online table, consulted 2 January 2027.
 \bibitem{DWslides} S.~De~Winter, \href{https://www.math.colostate.edu/~betten/COCOA15/TALKS/Stefaan_De_Winter.pdf}{Partial difference sets in Abelian groups}, slides of a talk at COCOA 2015.
 \bibitem{DKW16} S.~De~Winter, E.~Kamischke and Z.~Wang, \href{https://arxiv.org/abs/1411.3429}{Automorphisms of strongly regular graphs with applications to partial difference sets}, \emph{Des. Codes Cryptogr.} 79 (2016), 471--485.
+\bibitem{FT} W.~Feit and J.~G. Thompson, Solvability of groups of odd order, \emph{Pacific J. Math.} 13 (1963), 775--1029.
+\bibitem{Isa} I.~M. Isaacs, \emph{Character theory of finite groups}, Academic Press, 1976.
 \bibitem{Ish26} Y.~Ishida, \href{https://arxiv.org/abs/2606.29183}{No involutions in the missing Moore graph}, preprint, 2026.
+\bibitem{Kov} A.~Kova\v{l}, \href{https://doi.org/10.5281/zenodo.24653414}{Prime-order automorphisms of strongly regular graphs: an isotypic eigenlattice discriminant obstruction}, and \href{https://doi.org/10.5281/zenodo.24658579}{Cayley conference graphs of nonsquare order have prime-power order}, preprints, Zenodo, November 2026.
+\bibitem{Kum} K.~Kumar, \href{https://generalised.si/research/partial-difference-sets-frobenius-groups}{Partial difference sets in Frobenius groups}, report GSI-R-0021, December 2026.
 \bibitem{Ma84} S.~L. Ma, Partial difference sets, \emph{Discrete Math.} 52 (1984), 75--89.
 \bibitem{Ma94} S.~L. Ma, A survey of partial difference sets, \emph{Des. Codes Cryptogr.} 4 (1994), 221--261.
 \bibitem{MN09} A.~A. Makhnev and V.~V. Nosov, \href{https://www.mathnet.ru/eng/aa1156}{On automorphisms of strongly regular graphs with $\lambda=0$ and $\mu=3$}, \emph{Algebra i Analiz} 21:5 (2009), 138--154; English translation in \emph{St. Petersburg Math. J.} 21 (2010), 779--790.
 \bibitem{NS} S.~R. Nelson and E.~Swartz, \href{https://arxiv.org/abs/2507.23039v3}{Character theoretic techniques for nonabelian partial difference sets}, preprint, version 3, 2026.
+\bibitem{Ott} U.~Ott, On generalized quadrangles with a group of automorphisms acting regularly on the point set, difference sets with $-1$ as multiplier and a conjecture of Ghinelli, \emph{European J. Combin.} (2023).
 \bibitem{ST21} E.~Swartz and G.~Tauscheck, \href{https://arxiv.org/abs/2006.00353}{Restrictions on parameters of partial difference sets in nonabelian groups}, \emph{J. Combin. Des.} 29 (2021), 38--51.
+\bibitem{Swa} E.~Swartz, \href{https://arxiv.org/abs/1710.09019}{On generalized quadrangles with a point regular group of automorphisms}, preprint, 2017.
+\bibitem{Wil} J.~S. Williams, Prime graph components of finite groups, \emph{J. Algebra} 69 (1981), 487--513.
 \end{thebibliography}}
 
 \end{document}
