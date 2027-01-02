@@ -59,7 +59,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A $k$-regular graph of girth at least five has at least $k^2+1$ vertices. We show that if it has fewer than $(10k^2-14k)/9$ vertices, then some set of at most $15$ vertices induces a subgraph of minimum degree at least $3$. In particular every Moore graph of diameter two and degree at least $7$ has such a set, and so would a Moore graph of degree $57$, whose existence is open. For those graphs we list five graphs, the Petersen graph and four on $15$ vertices, of which one must occur. A parity argument then shows that in such a graph of odd degree, and so at degree $57$, every edge lies in a Petersen graph or in one particular graph $U$ on $15$ vertices. The first proof is a short pigeonhole argument, and neither uses eigenvalues. We also show that $30$ vertices are enough in every graph of girth at least five with at most $Ck^2$ vertices, for every constant $C$, if its degrees lie between $k$ and a bounded multiple of $k$ and $k$ is large. Finally we give a version for every girth, with explicit sizes, and one for bipartite graphs. All of the theorems are proved in Lean~4.
+A $k$-regular graph of girth at least five has at least $k^2+1$ vertices. We show that if it has fewer than $(10k^2-14k)/9$ vertices, then some set of at most $15$ vertices induces a subgraph of minimum degree at least $3$. In particular every Moore graph of diameter two and degree at least $7$ has such a set, and so would a Moore graph of degree $57$, whose existence is open. For those graphs we list five graphs, the Petersen graph and four on $15$ vertices, of which one must occur. A parity argument then shows that in such a graph of odd degree, and so at degree $57$, every edge lies in a Petersen graph or in one particular graph $U$ on $15$ vertices, and counts these copies. The first proof is a short pigeonhole argument, and neither uses eigenvalues. We also show that $30$ vertices are enough in every graph of girth at least five with at most $Ck^2$ vertices, for every constant $C$, if its degrees lie between $k$ and a bounded multiple of $k$ and $k$ is large. Finally we give a version for every girth, with explicit sizes, and one for bipartite graphs. All of the theorems are proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -85,10 +85,15 @@ Every Moore graph of diameter two and degree $k\ge7$ contains, as an induced sub
 For odd degree, one graph on $15$ vertices is enough in place of four, and it can be found at every edge. Let $U$ be the path $0,1,2,3,4$ together with two disjoint pentagons $5,7,9,6,8$ and $a,c,e,b,d$, where vertex $i$ of the path is joined to the $i$-th of $5,6,7,8,9$ and to the $i$-th of $a,b,c,d,e$, counting from $0$. It has $24$ edges and minimum degree $3$, and it is $W_1$ with the edge $12$ added.
 
 \begin{theorem}\label{thm:edge}
-Let $G$ be a Moore graph of diameter two and odd degree $k\ge3$. Every edge of $G$ lies in a Petersen graph or is the edge $01$ of a copy of $U$. The copy is induced, except that one or both of the edges $5e$ and $9a$ may also be present.
+Let $G$ be a Moore graph of diameter two and odd degree $k\ge3$. Every edge of $G$ satisfies at least one of the following.
+\begin{enumerate}
+\item It is the edge $01$ of a copy of $U$. The copy is induced, except that one or both of the edges $5e$ and $9a$ may also be present.
+\item It lies in a pentagon that two Petersen graphs share, and these have no other common vertex.
+\item Every pentagon through it lies in exactly one Petersen graph.
+\end{enumerate}
 \end{theorem}
 
-So a Moore graph of degree $57$ contains the Petersen graph or $U$. It is not known whether it must contain the Petersen graph \cite{Kov15}. Allowing one more vertex gives a better constant.
+In particular every edge lies in a Petersen graph or in a copy of $U$, and a Moore graph of degree $57$ contains the Petersen graph or $U$. Section~\ref{sec:list} also counts these copies and describes how they can overlap. If (3) holds for every edge, then there are exactly $nk(k-1)^2/120$ Petersen graphs, which is $4{,}841{,}200$ at $k=57$. The Petersen graph itself is an example, with $k=3$. We do not know whether (3) can be excluded for $k=57$. It is not known whether a Moore graph of degree $57$ must contain the Petersen graph \cite{Kov15}. Allowing one more vertex gives a better constant.
 
 \begin{theorem}\label{thm:sixteen}
 For every $\varepsilon<11/60$ there is $k_0$ such that every $k$-regular graph of girth at least five on at most $(1+\varepsilon)k^2$ vertices with $k\ge k_0$ has a dense set of at most $16$ vertices.
@@ -212,19 +217,48 @@ $W_4$ & 25 & $W_1$ and 6c, 7b\\\bottomrule
 So at least $2c_0(k-6)+6p_0$ pairs give a graph in the list, which proves Theorem~\ref{thm:list}. In the Hoffman--Singleton graph $p_0=c_0$ and $N(Z)=2$ for every $Z$, so the inequality is an equality there.
 
 \subsection*{Every edge, for odd degree}
-\begin{proof}[Proof of Theorem~\ref{thm:edge}]
-Write $\cn(u,v)$ for the common neighbour of two vertices that are not adjacent. Let $x_0x_1$ be an edge that lies in no Petersen graph. For a path $Z=x_0x_1x_2x_3x_4$ with $x_0,x_4$ not adjacent, let $M(Z)$ be the number of pentagons $y_0y_2y_4y_1y_3$ with $y_i$ adjacent to $x_i$ for all $i$. Such a pentagon completes $Z$ to a Petersen graph without the edge $x_0x_4$.
+We prove Theorem~\ref{thm:edge} by counting. Write $\cn(u,v)$ for the common neighbour of two vertices that are not adjacent. Fix an edge $x_0x_1$ and put $C=(k-1)^2$. For a path $Z=x_0x_1x_2x_3x_4$ let $M(Z)$ be the number of pentagons $y_0y_2y_4y_1y_3$ with $y_i$ adjacent to $x_i$ for all $i$. Call $Z$ \emph{closed} if $x_0$ and $x_4$ are adjacent, and \emph{open} otherwise. A closed path is a pentagon through $x_0x_1$, and $M(Z)$ is the number of Petersen graphs that contain it. There are $C(k-1)$ paths, and $C$ of them are closed, since $x_4=\cn(x_0,x_3)$.
 
-\emph{An exact sum.} Fix $x_0,x_1,x_2,x_3$. The possible $x_4$ are the neighbours of $x_3$ other than $x_2$ and $\cn(x_0,x_3)$, so there are $k-2$ of them. We claim that the numbers $M(Z)$ for these $x_4$ add up to $k-2$. Choose $y_2$ among the $k-2$ neighbours of $x_2$ other than $x_1$ and $x_3$. The rest is then determined in turn:
+\begin{theorem}\label{thm:count}
+Let $G$ be a Moore graph of diameter two and odd degree $k\ge3$, and let $m$ be the average number of Petersen graphs on a pentagon through the edge $x_0x_1$. Then
+\[\sum_Z M(Z)(M(Z)-1)\ge(m-1)^2(k-1)^2\quad\text{and}\quad\sum_{Z\text{ open}}M(Z)(M(Z)-1)\ge(1-m)(k-1)^2 .\]
+\end{theorem}
+
+\begin{proof}
+\emph{An exact sum.} Fix $x_0,x_1,x_2,x_3$. We claim that the numbers $M(Z)$ for the $k-1$ possible $x_4$ add up to $k-2$. Choose $y_2$ among the $k-2$ neighbours of $x_2$ other than $x_1$ and $x_3$. The rest is then determined in turn:
 \[y_0=\cn(x_0,y_2),\quad y_3=\cn(y_0,x_3),\quad y_1=\cn(y_3,x_1),\quad y_4=\cn(y_1,y_2),\quad x_4=\cn(y_4,x_3).\]
-Girth five shows that in each step the two vertices are distinct and not adjacent, and that the ten vertices are distinct. If $x_0$ and $x_4$ were adjacent, they would form a Petersen graph that contains $x_0x_1$. So each $y_2$ gives one pentagon for one of the $x_4$.
+Girth five shows that in each step the two vertices are distinct and not adjacent, and that the ten vertices are distinct. So each $y_2$ gives one pentagon for one of the $x_4$. Hence $\sum_Z M(Z)=C(k-2)$, and
+\begin{equation}\label{eq:square}
+\sum_Z(M(Z)-1)^2=\sum_Z M(Z)(M(Z)-1)+C .
+\end{equation}
 
-\emph{An even sum.} Now fix $x_0,x_1,x_4$, with $x_4$ adjacent to neither of the others. The possible $x_3$ are the neighbours of $x_4$ other than $\cn(x_0,x_4)$ and $\cn(x_1,x_4)$, again $k-2$ of them, and $x_2=\cn(x_1,x_3)$. We claim that the numbers $M(Z)$ for these $x_3$ have an even sum. Take one $x_3$ and a pentagon $y_0y_2y_4y_1y_3$ for it. The path $x_0x_1y_1y_4x_4$ belongs to the choice of $y_4$ in place of $x_3$, and for it the vertices $y_0,x_2,y_3,y_2,x_3$, in the places of $y_0,y_1,y_2,y_3,y_4$, form such a pentagon. Doing this twice gives back the start, and $y_4\ne x_3$. So the pairs of an $x_3$ and a pentagon fall into twos.
+\emph{An even sum.} Now fix $x_0,x_1,x_4$, with $x_4$ adjacent to neither of the others. There are $k^2+1-2k=C$ such $x_4$. The possible $x_3$ are the neighbours of $x_4$ other than $\cn(x_0,x_4)$ and $\cn(x_1,x_4)$, so there are $k-2$ of them, and $x_2=\cn(x_1,x_3)$. We claim that the numbers $M(Z)$ for these $x_3$ have an even sum. Take one $x_3$ and a pentagon $y_0y_2y_4y_1y_3$ for it. The path $x_0x_1y_1y_4x_4$ belongs to the choice of $y_4$ in place of $x_3$, and for it the vertices $y_0,x_2,y_3,y_2,x_3$, in the places of $y_0,y_1,y_2,y_3,y_4$, form such a pentagon. Doing this twice gives back the start, and $y_4\ne x_3$. So the pairs of an $x_3$ and a pentagon fall into twos. Since $k-2$ is odd, $M(Z)\ne1$ for at least one of the $k-2$ paths. So the open paths contribute at least $C$ to the left side of \eqref{eq:square}.
 
-Since $k-2$ is odd, the even sum shows that $M(Z)\ne1$ for some $Z$ that starts with $x_0x_1$. By the exact sum the average of $M(Z)$ over the paths that start with $x_0x_1$ is $1$. So $M(Z)\ge2$ for some $Z$. Two pentagons on one $Z$ have no common vertex. Indeed, if they agree in one $y_i$, the others follow in turn, because $y_{i\pm2}$ is the common neighbour of $y_i$ and $x_{i\pm2}$, with indices modulo $5$. A vertex in two different places is adjacent to two vertices of $Z$, and this or the edges of the pentagons give a triangle or a $4$-cycle. So $Z$ and the two pentagons form a copy of $U$ in which $x_0x_1$ is the edge $01$. In $U$ any two vertices that are not adjacent, other than the pairs $04$, $5e$ and $9a$, are joined by a path of length two or three, so girth five excludes an edge between them. The pair $04$ is not an edge by the choice of $Z$.
+The $C$ closed paths have $\sum M(Z)=mC$, so they contribute at least $(m-1)^2C$. This proves the first inequality. On the $C(k-2)$ open paths the sum of $M(Z)$ is $C(k-2)-mC$. So there $\sum M(Z)(M(Z)-1)=\sum(M(Z)-1)^2+\sum(M(Z)-1)\ge C-mC$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:edge}]
+Suppose first that $M(Z)\ge2$ for some $Z$. Two pentagons on one $Z$ have no common vertex. Indeed, if they agree in one $y_i$, the others follow in turn, because $y_{i\pm2}$ is the common neighbour of $y_i$ and $x_{i\pm2}$, with indices modulo $5$. A vertex in two different places is adjacent to two vertices of $Z$, and this or the edges of the pentagons give a triangle or a $4$-cycle. If $Z$ is closed, this is (2). If $Z$ is open, then $Z$ and the two pentagons form a copy of $U$ in which $x_0x_1$ is the edge $01$. In $U$ any two vertices that are not adjacent, other than the pairs $04$, $5e$ and $9a$, are joined by a path of length two or three, so girth five excludes an edge between them. The pair $04$ is not an edge because $Z$ is open. This is (1).
+
+Otherwise $M(Z)\le1$ for all $Z$, and Theorem~\ref{thm:count} gives $m=1$. So $M(Z)=1$ for every closed $Z$, which is (3).
 \end{proof}
 
 The degree enters only through the parity of $k-2$, and for even $k$ the argument gives nothing.
+
+Each copy of $U$ in which $0$ and $4$ are not adjacent is counted $4$ times in the second sum of Theorem~\ref{thm:count}, over all $nk$ choices of $(x_0,x_1)$, because $U$ has $4$ automorphisms. The sum of $mC$ over these choices is $120$ times the number $P$ of Petersen graphs. So the number of these copies is at least
+\[\tfrac14nk(k-1)^2-30P,\]
+and the first term is $145{,}236{,}000$ at $k=57$.
+
+\begin{proposition}\label{prop:overlap}
+Two different Petersen graphs in a graph of girth at least five have at most five common vertices. If they have five, these form a pentagon.
+\end{proposition}
+
+\begin{proof}
+Any two vertices of a Petersen graph that are not adjacent have a common neighbour in it, and this is their only common neighbour in the whole graph. So the common part contains the common neighbour of any two of its vertices that are not adjacent. In the Petersen graph the sets with this property are the empty set, a vertex, an edge, a path on three vertices, a vertex with its three neighbours, a pentagon and the whole graph.
+\end{proof}
+
+By the exact sum, at most $k-2$ Petersen graphs share a pentagon. We also searched by computer for the ways in which a Petersen graph and an induced copy of $U$, or two such copies of $U$, can meet when the union has girth at least five. A Petersen graph and a copy of $U$ have at most $7$ common vertices. Two different copies of $U$ were found with $12$ common vertices, and not with more.
+
 
 \section{Sixteen vertices}
 
@@ -310,21 +344,23 @@ So this method does not find the Petersen graph, and we do not know whether $15$
 
 \section{Checks}
 
-The theorems of Section~1 are proved in Lean~4 with Mathlib, from the definitions and with no extra axioms.
+The theorems of Section~1, Theorem~\ref{thm:count} and, for regular graphs, Proposition~\ref{prop:overlap} are proved in Lean~4 with Mathlib, from the definitions and with no extra axioms.
 \begin{center}\small
 \begin{tabular}{lll}\toprule
 & Lean name & file \\\midrule
 Theorem~\ref{thm:gap} & \textsf{order\_bound} & \textsf{Crowding.lean}\\
 Theorem~\ref{thm:moore} & \textsf{dense\_piece} & \textsf{Crowding.lean}\\
 Theorem~\ref{thm:list} & \textsf{five\_graphs} & \textsf{FiveGraphs.lean}\\
-Theorem~\ref{thm:edge} & \textsf{edge\_petersen\_or\_U} & \textsf{OddRow.lean}\\
+Theorem~\ref{thm:edge} & \textsf{edge\_three} & \textsf{OddCount.lean}\\
+Theorem~\ref{thm:count} & \textsf{edge\_count} & \textsf{OddCount.lean}\\
+Proposition~\ref{prop:overlap} & \textsf{petersen\_overlap} & \textsf{OddCount.lean}\\
 Theorem~\ref{thm:sixteen} & \textsf{dense\_sixteen} & \textsf{Sixteen.lean}\\
 Theorem~\ref{thm:thirty} & \textsf{thirty} & \textsf{UniversalCores.lean}\\
 Theorem~\ref{thm:girth} & \textsf{exists\_small\_core} & \textsf{HookedCycles.lean}\\
 Theorem~\ref{thm:bip} & \textsf{bipartite\_odd}, \textsf{bipartite\_even}, \textsf{bipartite\_two} & \textsf{BipartiteCores.lean}\\\bottomrule
 \end{tabular}
 \end{center}
-The Lean proof of Theorem~\ref{thm:list} does not use the computer list. It follows Section~2 and keeps track of the further edges. Two separate programs also found the list. Corollary~\ref{cor:edges} and the comparisons with earlier results are not in Lean.
+The Lean proof of Theorem~\ref{thm:list} does not use the computer list. It follows Section~2 and keeps track of the further edges. Two separate programs also found the list. One program did the search for common vertices at the end of Section~3. This search, the count of copies of $U$ in the whole graph, Corollary~\ref{cor:edges} and the comparisons with earlier results are not in Lean.
 
 A program sampled sets $Z$ in polarity graphs, in incidence graphs of planes and in the quadrangles $W(q)$. The average number of hooked cycles rose with $q$ towards the predicted $60$, $6$ and $3$, reaching $46$ and $4.6$ at $q=31$ and $1.9$ at $q=13$. Every union of disjoint ones was a $D$-core.
 

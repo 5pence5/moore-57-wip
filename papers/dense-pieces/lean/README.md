@@ -9,14 +9,17 @@ Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames 
 | Theorem 1.1 | `order_bound` | `Crowding.lean` |
 | Theorem 1.2, and at degree 57 | `dense_piece`, `dense_piece_57` | `Crowding.lean` |
 | Theorem 1.3, and at degree 57 | `five_graphs`, `five_graphs_57` | `FiveGraphs.lean` |
-| Theorem 1.4, and the short form with only "contains", also at degree 57 | `edge_petersen_or_U`, `petersen_or_U`, `petersen_or_U_57` | `OddRow.lean` |
+| Theorem 1.4 | `edge_three` | `OddCount.lean` |
+| Theorem 3.1, for the completions at one edge | `edge_count` | `OddCount.lean` |
+| Proposition 3.2, for regular graphs | `petersen_overlap` | `OddCount.lean` |
+| The Petersen graph or `U`, at every edge and in the whole graph, also at degree 57 | `edge_petersen_or_U`, `petersen_or_U`, `petersen_or_U_57` | `OddRow.lean` |
 | Theorem 1.5 | `dense_sixteen` | `Sixteen.lean` |
 | Theorem 1.6, and with real constants | `UniversalCores.thirty`, `UniversalCores.thirty'` | `UniversalCores.lean` |
 | Theorem 1.8 | `HookedCycles.exists_small_core` | `HookedCycles.lean` |
 | Theorem 1.9 for odd D, even D and D = 2 | `HookedCycles.bipartite_odd`, `HookedCycles.bipartite_even`, `HookedCycles.bipartite_two` | `BipartiteCores.lean` |
 | First two rows of the table | `HookedCycles.girth_five`, `HookedCycles.girth_seven` | `HookedCycles.lean` |
 
-To trust the result, read these statements and the definitions `HasDense`, `FiveGraphs.HasListed` with the edge lists `petersen` and `W₁` to `W₄`, `OddRow.U` with `OddRow.edges`, `OddRow.U₁` and `OddRow.U₂` (one and two further edges), and `HookedCycles.IsCore`. Lean checks the rest.
+To trust the result, read these statements and the definitions `HasDense`, `FiveGraphs.HasListed` with the edge lists `petersen` and `W₁` to `W₄`, `OddRow.U` with `OddRow.edges`, `OddRow.U₁` and `OddRow.U₂` (one and two further edges), `OddCount.SharePentagon`, `OddCount.comps`, `closed`, `pairs` and `openPairs`, and `HookedCycles.IsCore`. Lean checks the rest.
 
 ## Where the Lean proof differs from the paper
 
