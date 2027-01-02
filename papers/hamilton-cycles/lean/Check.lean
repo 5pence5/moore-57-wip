@@ -1,4 +1,5 @@
 import HamiltonSRG.CommonNbrs
+import HamiltonSRG.Free
 import HamiltonSRG.TwoAll
 import HamiltonSRG.Paths
 import HamiltonSRG.Count
@@ -10,6 +11,7 @@ import HamiltonSRG.Count
 #print axioms HamSRG.many_cycles
 #print axioms HamSRG.many_cycles_sub
 #print axioms HamSRG.isHamiltonian_iff
+#print axioms HamSRG.isHamiltonian_of_connected_free
 #print axioms HamSRG.isHamiltonian_of_three_le
 #print axioms HamSRG.isHamiltonian_two
 #print axioms HamSRG.isHamiltonian_one

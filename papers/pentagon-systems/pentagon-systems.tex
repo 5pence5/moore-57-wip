@@ -112,6 +112,19 @@ The remaining case is that $C$ has three vertices in one half and two in the oth
 
 Now count pairs consisting of a member of $\mathcal C$ and a crossing path in it. By the lemma the number is divisible by $3$. It is also $500\lambda$. Hence $3$ divides $\lambda$.
 
+This uses little of the hypothesis. Only the $500$ crossing paths of one division into halves matter, and only modulo $3$. So we have the following.
+
+\begin{proposition}\label{prop:less}
+Let $\mathcal C$ be any collection of $5$-cycles of the Hoffman--Singleton graph, possibly with repeats.
+\begin{enumerate}
+\item[(a)] The numbers of members of $\mathcal C$ through the $500$ crossing paths add up to a multiple of $3$. In particular, if each of these numbers is congruent to $\lambda$ modulo $3$, then $3$ divides $\lambda$.
+\item[(b)] If no crossing path lies in two members of $\mathcal C$, then at least two crossing paths lie in none.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part (a) is the count above, and $500\equiv2\pmod3$. In (b) the number of crossing paths that lie in a member is a multiple of $3$, so it is at most $498$.
+\end{proof}
+
 For $\lambda=3$, the file \texttt{systems.json} lists $630$ different $5$-cycles, and the accompanying script verifies that every path lies in exactly three of them. \qed
 
 \begin{proof}[Proof of Corollary~\ref{cor:petersen}]
@@ -156,7 +169,7 @@ The script finds all $14$ sets by a complete search.
 
 \section{Lean proofs}
 
-The directory \texttt{lean} has a proof in Lean~4 with Mathlib of Theorem~\ref{thm:main}, in the form that a collection exists for $\lambda$ if and only if $3$ divides $\lambda$, of Corollary~\ref{cor:petersen}, of Theorem~\ref{thm:cover}, and of Theorem~\ref{thm:forty} for the Petersen subgraph and the formula above. Only Lean's three standard axioms are used. That all Petersen subgraphs are equivalent, that covers of every degree exist, and Proposition~\ref{prop:fourteen} are not in Lean. The first version of this note, of 1 January 2027, did not have Theorem~\ref{thm:cover} or the formula. Both were found during the formalisation.
+The directory \texttt{lean} has a proof in Lean~4 with Mathlib of Theorem~\ref{thm:main}, in the form that a collection exists for $\lambda$ if and only if $3$ divides $\lambda$, of Corollary~\ref{cor:petersen}, of Proposition~\ref{prop:less}, of Theorem~\ref{thm:cover}, and of Theorem~\ref{thm:forty} for the Petersen subgraph and the formula above. Only Lean's three standard axioms are used. That all Petersen subgraphs are equivalent, that covers of every degree exist, and Proposition~\ref{prop:fourteen} are not in Lean. The first version of this note, of 1 January 2027, did not have Theorem~\ref{thm:cover} or the formula. Both were found during the formalisation.
 
 \section{Degree 57}
 
