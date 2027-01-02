@@ -126,7 +126,7 @@ theorem follow (sys : System G D.total (D.whole R) L) (hC : C ∈ L) :
       (fun i hi => out i (List.mem_cons_of_mem _ hi))
 
 theorem number (sys : System G D.total (D.whole R) L) (hl : l ∈ orders (D.Jᶜ.erase D.q))
-    (few : #(D.returns l) ≤ 15) : L.length ≤ 35 := by
+    {t : ℕ} (few : #(D.returns l) ≤ t) : 2 * L.length ≤ 56 + t := by
   let A : Finset (Fin 56) := (D.returns l).image D.exit
   have inA : ∀ C ∈ L, #(level G r D.q C.S) = 1 → level G r D.q C.S ⊆ A := by
     intro C hC one a ha
@@ -148,7 +148,7 @@ theorem number (sys : System G D.total (D.whole R) L) (hl : l ∈ orders (D.Jᶜ
     rw [D.mem_returns,eq]
     exact adj
   have h1 := ones_le r D.q A sys.sep inA
-  have h2 : #(level G r D.q (cover L) ∩ A) ≤ 15 :=
+  have h2 : #(level G r D.q (cover L) ∩ A) ≤ t :=
     (card_le_card inter_subset_right).trans (card_image_le.trans few)
   have h3 := sum_level (G := G) (L := L) r D.q sys.sep
   have h4 : #(level G r D.q (cover L)) ≤ 56 := (card_le_univ _).trans (Fintype.card_fin _).le
@@ -173,13 +173,31 @@ theorem number (sys : System G D.total (D.whole R) L) (hl : l ∈ orders (D.Jᶜ
   rw [List.length_map] at this
   omega
 
-/-- The cycle through all remaining vertices. -/
-theorem hamilton (hr : r ∉ S) (hJ : #D.J ≤ 21) : ∃ C : Cycle G, C.S = Sᶜ := by
+/-- An edge that touches r or a centre, or is a step of the circuit. -/
+def Step (R : D.Rest l) (u v : V) : Prop :=
+  (u = r ∨ u ∈ G.N r ∨ v = r ∨ v ∈ G.N r) ∨ D.whole R u = v ∨ D.whole R v = u
+
+theorem Step.symm {u v : V} (h : Step R u v) : Step R v u := by
+  rcases h with (h|h|h|h)|h|h
+  · exact .inl (.inr (.inr (.inl h)))
+  · exact .inl (.inr (.inr (.inr h)))
+  · exact .inl (.inl h)
+  · exact .inl (.inr (.inl h))
+  · exact .inr (.inr h)
+  · exact .inr (.inl h)
+
+/-- The cycle through all remaining vertices, for any order of the other branches
+with few returns. Away from r and the centres it runs along the circuit. -/
+theorem hamilton_order (hr : r ∉ S) (hl : l ∈ orders (D.Jᶜ.erase D.q))
+    (few : #(D.returns l) ≤ 58 - 2 * #D.J) (hJ' : #D.J ≤ 29) (R : D.Rest l) :
+    ∃ C : Cycle G, C.S = Sᶜ ∧ ∀ u v, C.uses u v → Step R u v := by
   classical
-  obtain ⟨l,hl,few⟩ := D.exists_order hJ
-  obtain ⟨R⟩ := D.exists_rest hl (by omega)
   obtain ⟨L,sys⟩ := D.cycles R
   have len := number sys hl few
+  have along (C : Cycle G) (hC : C ∈ L) (u v : V) (h : C.uses u v) : Step R u v := by
+    rcases h with ⟨hu,h⟩|⟨hv,h⟩
+    · exact .inr (.inl ((sys.edges C hC u hu).symm.trans h))
+    · exact .inr (.inr ((sys.edges C hC v hv).symm.trans h))
   have size := R.size
   have li := G.leaf_injective r
   let X : ℕ → Finset V := fun i => (block (R.b i) univ).image (G.leaf r)
@@ -193,16 +211,16 @@ theorem hamilton (hr : r ∉ S) (hJ : #D.J ≤ 21) : ∃ C : Cycle G, C.S = Sᶜ
       exact ⟨a,rfl⟩
     · rintro ⟨a,rfl⟩
       exact mem_image_of_mem _ (mem_block.mpr ⟨rfl,mem_univ _⟩)
-  have W : Lane G (fun _ _ => True) r R.m (fun i => G.centre r (R.b i)) X (D.whole R) r :=
-    { symm := fun _ _ _ => trivial
+  have W : Lane G (Step R) r R.m (fun i => G.centre r (R.b i)) X (D.whole R) r :=
+    { symm := fun _ _ h => h.symm
       root := fun i _ => G.centre_mem r _
-      useRoot := fun _ _ => trivial
+      useRoot := fun _ _ => .inl (.inl rfl)
       inj := fun i hi j hj h => R.inj i hi j hj (G.centre_injective r h)
       adj := by
         intro i _ x hx
         obtain ⟨a,rfl⟩ := memX.mp hx
         exact (G.leaf_mem r _).2
-      use := fun _ _ _ _ _ => trivial
+      use := fun _ _ _ _ _ => .inl (.inr (.inl (G.centre_mem r _)))
       big := by
         intro i _
         rw [card_image_of_injective _ li]
@@ -266,7 +284,7 @@ theorem hamilton (hr : r ∉ S) (hJ : #D.J ≤ 21) : ∃ C : Cycle G, C.S = Sᶜ
   have mem (E : Cycle G) : E ∈ C::L.erase C ↔ E ∈ L := perm.symm.mem_iff
   have le := perm.length_eq
   rw [List.length_cons] at le
-  obtain ⟨E,_,mE⟩ := W.cycle (by omega) (C := C) (T := L.erase C) (by omega)
+  obtain ⟨E,aE,mE⟩ := W.cycle (by omega) (C := C) (T := L.erase C) (by omega)
     ((perm.pairwise_iff (fun h => h.symm)).mp sys.sep)
     (fun E hE => fol E ((mem E).mp hE))
     (fun E hE i _ x _ h => sys.edges E ((mem E).mp hE) x h)
@@ -274,11 +292,12 @@ theorem hamilton (hr : r ∉ S) (hJ : #D.J ≤ 21) : ∃ C : Cycle G, C.S = Sᶜ
       intro i hi x hx
       obtain ⟨E,hE,h⟩ := inX hi hx
       exact ⟨E,(mem E).mpr hE,h⟩)
-    x0 hxC (fun _ _ _ _ => trivial) (fun _ _ _ _ _ => trivial)
+    x0 hxC (fun u v h _ => along C hC u v h)
+    (fun D hD u v h => along D (List.mem_of_mem_erase hD) u v h)
     (by
       intro E hE h
       exact (fol E (List.mem_of_mem_erase hE)).noRoot h)
-  refine ⟨E,?_⟩
+  refine ⟨E,?_,aE⟩
   have clean (j) (h : j ∉ D.J ∨ j = D.p) := D.clean j h
   ext v
   rw [mE,mem_compl]
@@ -316,6 +335,13 @@ theorem hamilton (hr : r ∉ S) (hJ : #D.J ≤ 21) : ∃ C : Cycle G, C.S = Sᶜ
       by_cases hj : x.1 ∈ D.J
       · exact D.mem_total.mpr (.inl ((mem_region G r S D.p).mpr ⟨hv,.inl ⟨x,hj,rfl⟩⟩))
       · exact D.out_total hj
+
+/-- The cycle through all remaining vertices. -/
+theorem hamilton (hr : r ∉ S) (hJ : #D.J ≤ 21) : ∃ C : Cycle G, C.S = Sᶜ := by
+  obtain ⟨l,hl,few⟩ := D.exists_order hJ
+  obtain ⟨R⟩ := D.exists_rest hl (by omega)
+  obtain ⟨C,hC,_⟩ := hamilton_order hr hl (few.trans (by omega)) (by omega) R
+  exact ⟨C,hC⟩
 
 end Detour
 

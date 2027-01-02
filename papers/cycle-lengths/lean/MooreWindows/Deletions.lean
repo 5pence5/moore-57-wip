@@ -1,11 +1,14 @@
 import MooreWindows.VertexDeletion
 import MooreWindows.EdgeDeletion
 import MooreWindows.HamiltonHalf
+import MooreWindows.EdgeCount
+import MooreWindows.VertexCount
 
 /-!
 # Paper 9: deleting vertices and edges, and counting Hamilton cycles
 
-The three theorems in terms of lists of vertices of the original graph.
+The theorems on survival in terms of lists of vertices of the original graph, and
+the number of Hamilton cycles that survive.
 -/
 namespace MooreWindows.Short
 open Finset
@@ -64,6 +67,25 @@ theorem halfFactorial : ∃ H : Finset (V → V → Prop),
     (∀ E ∈ H, ∃ C : Cycle G, C.S = univ ∧ E = C.uses) ∧ Nat.factorial 57 ≤ 2 * #H := by
   obtain ⟨r,_⟩ := card_pos.mp (show 0 < #(univ : Finset V) by rw [card_univ,G.order]; omega)
   exact half_factorial G r
+
+/-- With e ≤ 28 deleted edges, at least (57!/2) (56-e)(55-e)/(56*55) Hamilton cycles avoid
+them. For e = 0 this is 57!/2. -/
+theorem countFewEdges (E : Finset (V × V)) (hE : #E ≤ 28) : ∃ H : Finset (V → V → Prop),
+    (∀ U ∈ H, ∃ C : Cycle G, C.S = univ ∧ (∀ p ∈ E, ¬ C.uses p.1 p.2) ∧ U = C.uses) ∧
+      Nat.factorial 57 * ((56 - #E) * (55 - #E)) ≤ 2 * (56 * 55) * #H :=
+  count_few_edges G E hE
+
+/-- With e deleted edges, 1 ≤ e ≤ 55, at least 54! (57-e)(56-e)/2 Hamilton cycles avoid them. -/
+theorem countEdges (E : Finset (V × V)) (hE : #E ≤ 55) (ne : E.Nonempty) :
+    ∃ H : Finset (V → V → Prop),
+      (∀ U ∈ H, ∃ C : Cycle G, C.S = univ ∧ (∀ p ∈ E, ¬ C.uses p.1 p.2) ∧ U = C.uses) ∧
+      Nat.factorial 54 * ((57 - #E) * (56 - #E)) ≤ 2 * #H :=
+  count_edges G E hE ne
+
+/-- With s ≤ 18 deleted vertices, the rest has at least (55-s)!/10 Hamilton cycles. -/
+theorem countVertices (S : Finset V) (hS : #S ≤ 18) : ∃ H : Finset (V → V → Prop),
+    (∀ U ∈ H, ∃ C : Cycle G, C.S = Sᶜ ∧ U = C.uses) ∧ Nat.factorial (55 - #S) ≤ 10 * #H :=
+  count_vertices G S hS
 
 end Moore
 end MooreWindows.Short
