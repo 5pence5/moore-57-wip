@@ -16,7 +16,6 @@ CHECKS = {
     "critical": ("papers/critical-group/check_profile.py",),
     "ranks": (
         "papers/rank-bounds/check_arithmetic.py",
-        "papers/rank-bounds/check_hoffman_singleton.py",
         "papers/rank-bounds/check_quinary.py",
         "papers/rank-bounds/check_parity.py",
         "papers/rank-bounds/check_joint_bound.py",

@@ -12,9 +12,9 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All twenty-seven scripts
+## All twenty-six scripts
 
-Eight of the scripts use NumPy. One of them needs NumPy 2 and SymPy, and another needs SymPy. A ninth script uses SymPy alone. To run everything in a fresh environment on macOS or Linux, use
+Eight of the scripts use NumPy. Two of them also need SymPy. A ninth script uses SymPy alone. To run everything in a fresh environment on macOS or Linux, use
 
 ```sh
 python3 -m venv .venv
@@ -29,7 +29,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py parity -v` | [Paper 1](papers/petersen-parity/check_signs.py) · Signs on the Petersen and Hoffman–Singleton graphs, seeded trials and arithmetic | All 6,240 labelled one-factorisations on eight points pass the sign test. |
 | `python3 check.py subgraphs -v` | [Paper 2](papers/potential-subgraphs/verify_note.py) · Rebuilds three graphs and counts transversals. Uses NumPy. | Four transversals through the chosen leaf of $X_{22}$, giving 224 in total. |
 | `python3 check.py critical -v` | [Paper 3](papers/critical-group/check_profile.py) · Matrix-tree arithmetic and the top multiplicity on the Hoffman–Singleton graph | Five-rank 21 and 19 factors of order 25 in that graph. |
-| `python3 check.py ranks -v` | Paper 4 · [Arithmetic](papers/rank-bounds/check_arithmetic.py), [matching inequalities](papers/rank-bounds/check_hoffman_singleton.py), [quinary calculations](papers/rank-bounds/check_quinary.py), [parity](papers/rank-bounds/check_parity.py) and the [joint bound](papers/rank-bounds/check_joint_bound.py). | At $d=428$ the lower bound 1,786 exceeds the upper bound 1,784. At $r=438$ the bounds are 1,873 and 1,540. At $r=439$ they are 2,391 and 2,359. The joint bound is $2^{2951.13}$. Needs NumPy 2 and SymPy, and takes under a minute. |
+| `python3 check.py ranks -v` | Paper 4 · [Arithmetic](papers/rank-bounds/check_arithmetic.py), [quinary calculations](papers/rank-bounds/check_quinary.py), [determinants modulo 8](papers/rank-bounds/check_parity.py) and the [joint bound](papers/rank-bounds/check_joint_bound.py). | At $d=428$ the lower bound 2,273.4 exceeds the upper bound 2,263. At $r=439$ the bounds are 2,390.7 and 2,359. The short joint bound is $2^{2335}$ and the computed one is $2^{2951.13}$. Needs NumPy and SymPy, and takes under a minute. |
 | `python3 check.py swap -v` | [Paper 5](papers/planar-swap/check_swap.py) · The 27-pattern formula on eight graphs, the full swap from 31 and from 20 patterns, and cycles drawn with one crossing. Takes about a minute. Tests planarity only if NetworkX is installed. | No failures, and 990 maps from the 6-cycle to the Petersen graph. |
 | `python3 check.py rigidity -v` | [Paper 6](papers/rigidity/check_rigidity.py) · The lemmas on relabelled Hoffman–Singleton graphs, and the arithmetic of the heavy case | Every bound in the heavy case is at least 3,185. |
 | `python3 check.py obstacles -v` | [Paper 7](papers/ruling-out/check_obstacles.py) · The matrix models, numbers of relations, Krein parameters, counting rules on random patterns, and the sign construction on two smaller graphs | 3, 15 and 35 relations on the Hoffman–Singleton graph, and one result for each of 1,000 random patterns. |
@@ -61,7 +61,7 @@ The papers and code are fully AI-generated work in progress. Running the scripts
 
 ## Lean proofs
 
-Papers 1, 5, 6, 8, 10, 13, 15, 16, 17, 18 and 19 come with formal proofs in Lean 4. The READMEs for [paper 1](papers/petersen-parity/lean/README.md), [paper 5](papers/planar-swap/lean/README.md), [paper 6](papers/rigidity/lean/README.md), [paper 8](papers/latin-square-parity/lean/README.md), [paper 10](papers/projective-planes/lean/README.md), [paper 13](papers/close-graphs/lean/README.md), [paper 15](papers/independent-sets/lean/README.md), [paper 16](papers/alternating-graphs/lean/README.md), [paper 17](papers/order-two/lean/README.md), [paper 18](papers/telling-apart/lean/README.md) and [paper 19](papers/small-graphs/lean/README.md) explain what is proved and how to check it. `check.py` does not run them.
+Papers 1, 4, 5, 6, 8, 10, 13, 15, 16, 17, 18 and 19 come with formal proofs in Lean 4. The READMEs for [paper 1](papers/petersen-parity/lean/README.md), [paper 4](papers/rank-bounds/lean/README.md), [paper 5](papers/planar-swap/lean/README.md), [paper 6](papers/rigidity/lean/README.md), [paper 8](papers/latin-square-parity/lean/README.md), [paper 10](papers/projective-planes/lean/README.md), [paper 13](papers/close-graphs/lean/README.md), [paper 15](papers/independent-sets/lean/README.md), [paper 16](papers/alternating-graphs/lean/README.md), [paper 17](papers/order-two/lean/README.md), [paper 18](papers/telling-apart/lean/README.md) and [paper 19](papers/small-graphs/lean/README.md) explain what is proved and how to check it. `check.py` does not run them.
 
 ## Rebuilding a PDF
 

@@ -1,9 +1,7 @@
-"""Check the quinary formulas on the Hoffman–Singleton graph and the degree-57 constants.
+"""Check the formulas of Section 4 on the Hoffman–Singleton graph.
 Requires Python 3 and NumPy. Run with assertions enabled."""
 
-from fractions import Fraction
 from itertools import combinations, product
-from math import ceil
 
 import numpy as np
 
@@ -143,8 +141,3 @@ print(
     r * (r + 1) // 2 - 175,
 )
 assert 21 + 13 + rank(h) <= 56
-for r in range(430, 440):
-    lower = ceil(Fraction(5356 + 29 * (r - 429), 3))
-    upper = r * (r + 1) // 2 - 92625 - 1596 - (r - 58)
-    print("Degree 57: r", r, "mixed lower", lower, "mixed upper", upper)
-    assert (lower > upper) == (r <= 438)
