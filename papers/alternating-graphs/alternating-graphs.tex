@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Graphs that take turns at the Moore condition},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 16}
+\fancyhead[R]{\small\sffamily\color{ink}Taking turns at the Moore condition}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Graphs that take turns\\at the Moore condition\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. The existence of a Moore graph of degree 57 remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The search in degree $6$ was done with one program and one solver. We also confirm a remark of the same authors on the possible numbers of vertices.
+\end{abstract}
+
+\section{Introduction}
+
+Let $A$ be the adjacency matrix of a $k$-regular graph on $n$ vertices, and put
+\[
+\Theta(A)=(k-1)I+J-AA^{\mathsf T},
+\]
+where $J$ is the all-ones matrix. Hoffman and Singleton \cite{HS60} studied $\Theta(A)=A$. Its solutions are the Moore graphs of diameter two. They have $k^2+1$ vertices and exist only for $k=2,3,7$ and perhaps $57$. Abreu, Funk, Labbate and Napolitano \cite{AFLN08,AFLN12} proposed the equation
+\begin{equation}\label{eq:main}
+\Theta^m(A)=A,\qquad A\in\{0,1\}^{n\times n}\text{ with all row and column sums }k\ge2,\quad n=k^2+1 .
+\end{equation}
+They proved that every solution is symmetric with zero diagonal and comes from a graph without $4$-cycles. They also found all solutions for $k\le4$. A solution is \emph{proper} if $\Theta(A)\ne A$. Up to isomorphism there is one proper solution with $k=3$, which has $m=3$, and one with $k=4$, which has $m=2$.
+
+In terms of graphs, \eqref{eq:main} says the following. There are $k$-regular graphs $N_0,N_1,\dots,N_{m-1}$ on the same vertices, with indices modulo $m$, and $N_{i+1}$ joins exactly the pairs of vertices that have no common neighbour in $N_i$. Any other pair has exactly one.
+
+\begin{theorem}\label{thm:deg}
+Let $k\ge2$, and suppose that \eqref{eq:main} has a proper solution.
+\begin{enumerate}
+\item[(a)] If $m=2$, then $k$ is even or $k=j^2+j+1$ for an integer $j\ge1$.
+\item[(b)] If $m=3$ and $k$ is odd, then $k=j^2+j+1$ with $j\ge1$ or $k=j^2+j+3$ with $j\ge0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:even}
+Let $k$ be even and let $N,M$ be the two graphs of a solution with $m=2$. Then $N$ and $M$ have the same spectrum: $k$ once, each root of $x^2+x=k-1$ with multiplicity $k(k+2)/4$, and each root of $x^2-x=k-2$ with multiplicity $k(k-2)/4$. Each graph has exactly $k(k-2)(4k-7)/24$ triangles, and they have exactly $5k(3k-2)/8$ edges in common.
+\end{theorem}
+
+\begin{theorem}[computer-assisted]\label{thm:comp}
+For $k=5$, equation \eqref{eq:main} has no solution for any $m$. For $k=6$ it has none with $m=2$.
+\end{theorem}
+
+We know of no solution with $k\ge5$ other than the Hoffman--Singleton graph. The papers that we found citing \cite{AFLN08,AFLN12} do not treat larger $k$. Van Dam and Omidi \cite{vDO13} mention the equation and set it aside as different from theirs. Our search of the literature was short.
+
+\section{The number of vertices}
+
+If $A$ has row sums $x$, then $\Theta$, with $k$ replaced by $x$ in its definition, gives row sums $d(x)=n-1-x(x-1)$. So a solution on $n$ vertices needs $d^m(k)=k$. The authors of \cite{AFLN12} remark that they expect only two families of integer solutions. This is right, and it is an instance of a standard fact about integer polynomials.
+
+\begin{proposition}\label{prop:n}
+Let $k,n,m$ be integers with $m\ge1$. Then $d^m(k)=k$ if and only if $n=k^2+1$, or $n=(k-1)^2+2$ and $m$ is even.
+\end{proposition}
+\begin{proof}
+Let $x_i=d^i(k)$. Since $x-y$ divides $d(x)-d(y)$, each difference $x_{i+1}-x_i$ divides the next. They repeat, so they all have the same absolute value, and they add up to $0$ round the cycle. If they are not all $0$, two consecutive ones have opposite signs, so $x_{i+2}=x_i$ for some $i$, and then for all $i$. If $d(k)=k$, then $n=k^2+1$. Otherwise $l=d(k)\ne k$ and $d(l)=k$. Subtracting gives $l-k=l(l-1)-k(k-1)$, so $k+l=2$ and $n=l+1+k(k-1)=(k-1)^2+2$. Both converses are direct.
+\end{proof}
+
+\section{Which degrees are possible}
+
+Let $W$ be the space of rational vectors with coordinate sum $0$. It has dimension $k^2$, and $A$ maps it to itself. On $W$ we have $\Theta(A)=c-A^2$ with $c=k-1$. All the graphs in a solution are polynomials in $A$ and $J$, so they commute, and they are symmetric. We use one fact: if $T$ is a linear map of an odd-dimensional rational space and $T^2=a\in\mathbb Q$, then $a$ is a square, since $(\det T)^2=a^{\dim}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:deg}]
+Let $k$ be odd, so $\dim W$ is odd. Let $W_1$ be the kernel of $A^2+A-c$ on $W$, and $W_2$ its orthogonal complement in $W$. Both are invariant under $A$. On $W_1$ we have $(2A+1)^2=4k-3$.
+
+(a) On an eigenvector in $W_2$, with eigenvalues $x$ for $N$ and $y$ for $M$, we have $x^2+y=y^2+x=c$. So $(x-y)(x+y-1)=0$. Here $x\ne y$, as otherwise $x^2+x=c$. So $y=1-x$ and $x^2-x=k-2$. Hence $(2A-1)^2=4k-7$ on $W_2$. As $k$ is odd, $4k-7\equiv5\pmod 8$ is not a square, so $\dim W_2$ is even. So $\dim W_1$ is odd, and $4k-3$ is a square $(2j+1)^2$. This gives $k=j^2+j+1$.
+
+(b) On an eigenvector in $W_2$ the three graphs have eigenvalues $x$, $y=c-x^2$, $z=c-y^2$ with $x=c-z^2$. If two of them were equal, then all would be, and $x^2+x=c$. So they are distinct. Put $s=x+y+z$. We claim that $s^2-s=k-3$. Subtracting the equations in pairs gives $x-y=(x-z)(x+z)$ and $z-y=(x-y)(x+y)$. So
+\[
+(x-z)(x+z)(x+y)=z-y=(x-y)-(x-z)=(x-z)(x+z-1),
+\]
+and $(x+z)(x+y)=x+z-1$. The two cyclic shifts of this hold in the same way. Adding all three gives $x^2+y^2+z^2+3(xy+yz+zx)=2s-3$. Also $x^2+y^2+z^2=3c-s$. Eliminating the products leaves $s^2-s=c-2=k-3$. So the sum $S$ of the three graphs satisfies $(2S-1)^2=4(k-3)+1=4k-11$ on $W_2$. One of $W_1,W_2$ has odd dimension. So $4k-3$ or $4k-11$ is the square of an odd number $2j+1$, which gives the two forms.
+\end{proof}
+
+\begin{remark}
+Parts (a) and (b) use only that $A$ is rational and symmetric with constant row sums. They do not use that its entries are $0$ and $1$. The eigenvalue dynamics is that of the map $x\mapsto k-1-x^2$. For $k=3$ this is a Chebyshev map, and the non-trivial part of the spectrum in the known solution consists of $1$, $-2$ and the numbers $2\cos(2\pi i/9)$ with $i=1,2,4$ up to sign.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:even}]
+Let $E=N-M$. As before, an eigenvector of $N$ and $M$ on which they differ has eigenvalues $x$ and $y=1-x$ with $x^2-x=k-2$, and then $(x-y)^2=4k-7$. So $E^3=(4k-7)E$ and $(N+M)E=E$, and $P=E^2/(4k-7)$ is a projection onto a subspace of $W$ that contains the image of $E$. We have $(N+M)P=P$. Also $(N-M)P=E$ has trace $0$. So $NP$ and $MP$ both have trace $\frac12\operatorname{tr}P$.
+
+On the kernel $W_1$ of $P$ in $W$ we have $N=M$ and $(2N+1)^2=4k-3$. Since $k$ is even and $j^2+j+1$ is odd, $4k-3$ is not a square. A rational map whose square is a non-square has trace $0$, because its trace is rational and also an integer multiple of an irrational square root. The trace of $N$ is $0$ on the whole space, $k$ on the all-ones vector and $\frac12\operatorname{tr}P$ on the image of $P$. So
+\[
+2\bigl(-k-\tfrac12\operatorname{tr}P\bigr)+\bigl(k^2-\operatorname{tr}P\bigr)=0,
+\]
+and $\operatorname{tr}P=k(k-2)/2$. In each of the two subspaces the two possible eigenvalues are equally frequent, as the trace of $2N+1$ is $0$ on the first and the trace of $2N-1$ is $0$ on the second. The same holds for $M$. This gives the multiplicities.
+
+An edge of $N$ lies in a triangle of $N$ exactly when its ends have a common neighbour in $N$, that is, when it is not an edge of $M$. Without $4$-cycles the triangles of $N$ have no common edges. So $N$ has $3t$ edges outside $M$, where $t$ is its number of triangles. Both graphs have $k(k^2+1)/2$ edges, so $M$ also has $3t$ edges outside $N$, and the sum of the squares of the entries of $N-M$ is $12t$. This is $\operatorname{tr}E^2=(4k-7)\operatorname{tr}P$. So $12t=(4k-7)k(k-2)/2$. The number of common edges is $k(k^2+1)/2-3t$.
+\end{proof}
+
+So $N$ and $M$ have a common part without triangles, and differ by replacing one set of edge-disjoint triangles by another. For large $k$ almost every edge is in a triangle: on average a vertex has fewer than $15/4$ edges in no triangle.
+
+\section{The solution of degree 4 as a grid}
+
+The known solution with $k=4$ has a simple description. Take the $9$ points of a $3\times3$ grid over $\mathbb Z_3$, the six lines $r+c=i$ and $r-c=i$, and two more vertices $u$ and $v$. Join each line to its three points, $u$ to the lines $r+c=i$, $v$ to the lines $r-c=i$, and $u$ to $v$. These are the $25$ common edges. The graph $N$ also joins points in the same row, and $M$ joins points in the same column instead. To see that this works, note that two points on a common line have that line as their common neighbour. Two points in the same row are in a triangle of $N$, and have no common neighbour in $M$, and similarly for columns. The other pairs are checked in the same way.
+
+A Petersen graph has the same shape with a $2\times2$ grid. We looked for larger examples of this shape in which a group acts on the grid, and found none for grids of side $4$, $6$ and $9$. That search was quick and we do not rely on it.
+
+\section{Degrees 5 and 6}
+
+Call a vertex a \emph{centre} if it is in no triangle. Its edges are then common to $N$ and $\Theta(N)$, so it is a centre of every graph in the solution, with the same neighbours. So either all graphs of a solution have a centre, or none has. The searches use a pair $N$, $M=\Theta(N)$ of $4$-cycle-free graphs. For $k=5$ nothing more is assumed, so the result holds for every $m$. For $k=6$ we also require $\Theta(M)=N$.
+
+\emph{With a centre $z$.} Each of the $k(k-1)$ vertices not adjacent to $z$ is adjacent to one neighbour of $z$, which gives $k$ branches. Such a vertex has $k-1$ further neighbours and at most one in each branch, as there are no $4$-cycles. So it misses exactly one branch, possibly its own. If every vertex misses its own branch, any two branches are joined by a perfect matching. Otherwise two vertices of one branch are adjacent, and they miss the same other branch or different ones. This gives three starting positions.
+
+\emph{Without a centre.} The next lemma is used to root the search at a vertex in two or more triangles.
+
+\begin{lemma}\label{lem:far}
+Let $N$ be a $4$-cycle-free $k$-regular graph on $k^2+1$ vertices for which $M=\Theta(N)$ has no $4$-cycle either. Let $x$ be in exactly $r$ triangles of $N$. Then $2r$ vertices are different from $x$, not adjacent to it, and have no common neighbour with it, and they span at most $k/2$ edges of $N$. If $\Theta(M)=N$, they span none, and $M$ has $r$ triangles at $x$ that pair them up.
+\end{lemma}
+\begin{proof}
+Call the vertices in question \emph{far}. They are the neighbours of $x$ in $M$ that are not neighbours in $N$. Of the $k$ edges of $N$ at $x$, the $2r$ in triangles are not in $M$, and the other $k-2r$ are. So there are $2r$ far vertices.
+
+Let $a$ be far. The matrices $N$ and $M$ commute, so the entries of $MN$ and $NM$ at $(x,a)$ are equal. The first counts the vertices $y$ with $xy\in M$ and $ya\in N$. Such a $y$ is not a neighbour of $x$ in $N$, since $x$ and $a$ have no common neighbour there, so $y$ is far. The second counts the neighbours $i$ of $x$ in $N$ with $ia\in M$. So the number of far neighbours of $a$ in $N$ is the number of these $i$. Now fix $i$. All far $a$ with $ia\in M$ are common neighbours of $i$ and $x$ in $M$, so there is at most one. Summing over $a$ gives at most $k$, so the far vertices span at most $k/2$ edges of $N$. If $\Theta(M)=N$, then $i$ and $x$ are adjacent in $\Theta(M)$ and have no common neighbour in $M$, so the sum is $0$. In that case the edge $xa$ of $M$ is not in $N=\Theta(M)$, so it is in a triangle of $M$. Its third vertex is not a neighbour of $x$ in $N$, by what we just showed, so it is far.
+\end{proof}
+
+If $N$ has no centre, every vertex is in at least one triangle. Since $3$ divides neither $26$ nor $37$, not every vertex is in exactly one. For $k=5$ we root at a vertex in two triangles. For $k=6$ we root at one in three triangles, or at one in two if there is none in three. The search is split by the number of edges inside each branch and by the graph on the far vertices. This gives $48$ cases for $k=5$, and $56$ and $63$ cases for $k=6$.
+
+All cases were given to a SAT solver and are unsatisfiable, which proves Theorem~\ref{thm:comp} up to the correctness of the programs. For $k=5$ two solvers, CaDiCaL and Glucose, agree, and so does a second program with a separately written encoding. The result for $k=6$ is less certain. It rests on one program and one solver, CaDiCaL, and has not been confirmed independently. We did not store certificates of unsatisfiability. The same programs, with the same case split, find the known solutions for $k=3$ and $k=4$.
+
+\begin{question}
+Is there a proper solution of \eqref{eq:main} with $k\ge6$? For two graphs, the first open degrees are $7$ and $8$.
+\end{question}
+
+Theorem~\ref{thm:deg} allows $k=57$, so these results give no information about a Moore graph of that degree.
+
+\section*{Ancillary files}
+The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}. Proposition~\ref{prop:n}, Theorems~\ref{thm:deg} and~\ref{thm:even} and Lemma~\ref{lem:far} have also been checked in Lean. The folder \texttt{lean} has these proofs. The computations behind Theorem~\ref{thm:comp} are not formalised.
+
+\begin{thebibliography}{9}
+\bibitem{AFLN08} M.~Abreu, M.~Funk, D.~Labbate and V.~Napolitano, Configuration graphs of neighbourhood geometries, \emph{Contrib. Discrete Math.} 3 (2008), no.~1, 109--122.
+\bibitem{AFLN12} M.~Abreu, M.~J. Funk, D.~Labbate and V.~Napolitano, \href{https://doi.org/10.1016/j.laa.2012.05.029}{Invariant adjacency matrices of configuration graphs}, \emph{Linear Algebra Appl.} (2012). Preprint: \href{https://arxiv.org/abs/1002.1032}{arXiv:1002.1032}, \emph{Adjacency matrices of configuration graphs}, 2010.
+\bibitem{vDO13} E.~R. van Dam and G.~R. Omidi, \href{https://doi.org/10.1016/j.jcta.2013.01.006}{Strongly walk-regular graphs}, \emph{J. Combin. Theory Ser. A} (2013). \href{https://arxiv.org/abs/1208.3067}{arXiv:1208.3067}.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\end{thebibliography}
+
+\end{document}

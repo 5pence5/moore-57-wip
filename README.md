@@ -6,7 +6,7 @@ Can a simple undirected graph have **3,250 vertices**, exactly **57 neighbours**
 
 **Jack Eames**
 
-AI generated all the research, proofs, code and writing in this collection. The drafts have not been externally peer reviewed. This edition is dated 1 January 2027.
+AI generated all the research, proofs, code and writing in this collection. The drafts have not been externally peer reviewed. This edition is dated 2 January 2027.
 
 ## Where to start
 
@@ -32,7 +32,7 @@ AI generated all of papers 9 and 12, and Jack Eames claims no credit for the mat
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14 and 15, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15 and 16, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -42,6 +42,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 13. Close strongly regular graphs | How few edges can change to turn one strongly regular graph into another with the same parameters? | [PDF](papers/close-graphs/close-graphs.pdf) · [Source and checks](papers/close-graphs/) · [Lean proof](papers/close-graphs/lean/) |
 | 14. Five-cycles in the Hoffman–Singleton graph | Can some of its 5-cycles use every two-edge path exactly once? We have not settled whether the answer is already known. | [PDF](papers/pentagon-systems/pentagon-systems.pdf) · [Source and checks](papers/pentagon-systems/) |
 | 15. Independent sets just below the Hoffman bound | When must the largest independent set in a strongly regular graph be smaller than the standard limits allow? | [PDF](papers/independent-sets/independent-sets.pdf) · [Source and checks](papers/independent-sets/) · [Lean proof](papers/independent-sets/lean/) |
+| 16. Graphs that take turns | What if several graphs take turns, each joining the pairs with no common neighbour in the one before? | [PDF](papers/alternating-graphs/alternating-graphs.pdf) · [Source and checks](papers/alternating-graphs/) · [Lean proof](papers/alternating-graphs/lean/) |
 
 ## A question to work on
 
@@ -59,7 +60,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all twenty-two scripts, the NumPy or SymPy dependency for six of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all twenty-three scripts, the NumPy or SymPy dependency for seven of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 
