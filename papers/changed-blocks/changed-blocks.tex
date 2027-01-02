@@ -61,7 +61,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Two families of sets contain every pair of points equally often. How many sets must differ, if only a few may differ at each point? Two ends of this question are known. If very few may differ at a point, nothing can differ. If there is no limit, about twice the block size is enough. We show what happens in between. Just above the first end the number jumps. If blocks have $q^2+q+1$ points and share at most one, and at most $q^2$ blocks change at each point, then nothing changes or at least $(q+1)(q^2+1)$ blocks do. The points and planes of a projective space of dimension three show that this is best possible. We apply this to Moore graphs, where a vertex and its neighbours play the part of a block. Fewer than $400$ unlinked vertices of a Moore graph of degree $57$ can be restored in only one way, if no other vertex has more than $49$ neighbours among them. We also show that every second family of blocks gives a second Moore graph, so a graph of degree $57$ with the geometry $\mathrm{PG}(3,7)$ inside it would come as one of a pair. Whether any Moore graph of degree $57$ exists remains open. The main results are proved in Lean.
+Two families of sets contain every pair of points equally often. How many sets must differ, if only a few may differ at each point? Two ends of this question are known. If very few may differ at a point, nothing can differ. If there is no limit, about twice the block size is enough. We show what happens in between. Just above the first end the number jumps. If blocks have $q^2+q+1$ points and share at most one, and at most $q^2$ blocks change at each point, then nothing changes or at least $(q+1)(q^2+1)$ blocks do. The points and planes of a projective space of dimension three show that this is best possible. We apply this to Moore graphs, where a vertex and its neighbours play the part of a block. Fewer than $400$ unlinked vertices of a Moore graph of degree $57$ can be restored in only one way, if no other vertex has more than $49$ neighbours among them. We also show that every second family of blocks gives a second Moore graph, so a graph of degree $57$ with the geometry $\mathrm{PG}(3,7)$ inside it would come as one of a pair. Suppose that ten of the $57$ branches at a vertex are erased. Here we use the edges between erased vertices as well. If $117$ of the $560$ erased neighbourhoods are known to be right, the whole graph is determined. Whether any Moore graph of degree $57$ exists remains open. The main results are proved in Lean.
 \end{abstract}
 
 \section{Results}
@@ -155,10 +155,22 @@ So for such sets $S$ the ways to restore the graph correspond exactly to the fam
 Let $r$ be a vertex of a Moore graph of degree $57$. The \emph{branch} of a neighbour $c$ of $r$ consists of $c$ and its $56$ other neighbours, the \emph{leaves}. If at least $48$ of the $57$ branches are kept, they determine the graph \cite{Eam35}. For $47$ this is open.
 
 \begin{theorem}\label{thm:47}
-Suppose that two Moore graphs of degree $57$ have the root and $47$ of its branches in common, with the same edges between them, and that no isomorphism of the graphs fixes this common part. Then at least $322$ of the $560$ erased leaves of each graph have a set of kept neighbours that does not occur in the other graph.
+Suppose that two Moore graphs of degree $57$ have the root and $47$ of its branches in common, with the same edges between them, and that no isomorphism of the graphs fixes this common part. Then at least $444$ of the $560$ erased leaves of each graph have a set of kept neighbours that does not occur in the other graph.
 \end{theorem}
 
-So if $239$ of these sets are known to be right, on whatever branches, the whole graph is determined. This uses only the bound of Proposition~\ref{prop:curve}. That bound gives no contradiction for $48$ or $49$ kept branches. The theorems in \cite{Eam35} need one more fact, which is about the edges between erased vertices. So they are not contained in this note.
+So if $117$ of these sets are known to be right, on whatever branches, the whole graph is determined. The proof has three stages.
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+What is used&sets that change, at least&known sets that suffice\\
+\midrule
+the curve alone&$322$&$239$\\
+and the edges between erased vertices&$432$&$129$\\
+and an integer certificate, checked in Lean&$444$&$117$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last number seems to be the limit of this method. With $116$ known sets, all the conditions that we use can be met together, according to a computation in floating point. We have not proved this. The method also says nothing about a second graph in which all $560$ sets change. So the question for $47$ branches is still open. The theorems for $48$ and $49$ branches in \cite{Eam35} are not contained in this note.
 
 \subsection*{What was known}
 
@@ -171,7 +183,7 @@ No.~26, sets from pair counts \cite{Eam26}&For $M=1$ its bound $2n-2$ is the rig
 No.~27, erased vertices \cite{Eam27}&The bound $111$ is contained for pairwise nonadjacent vertices. With edges between them it needs the proof given there.\\
 No.~40, strongly regular graphs \cite{Eam40}&Theorem~\ref{thm:srg} allows $q^2$ erased neighbours instead of about $q$, at the price of a bound on $|S|$. The bounds of No.~40 for small sets are not contained.\\
 No.~44, limits at each point \cite{Eam44}&For $M=1$ its bound is the left end of the curve. Its description of the case of equality is used here for Theorem~\ref{thm:400}.\\
-No.~35, kept branches \cite{Eam35}&Not contained. Theorem~\ref{thm:47} adds a statement for $47$ branches.\\
+No.~35, kept branches \cite{Eam35}&Not contained. Theorem~\ref{thm:47} adds a statement for $47$ branches, and uses two of its tools, the eigenvalue bound and a count of sets that miss a given one.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -250,12 +262,101 @@ Suppose that there is a second way. The families of neighbourhoods of the vertic
 Conversely, let $S$ carry $\mathrm{PG}(3,7)$. Replace each neighbourhood, which is the set of lines on a point, by the set of lines in a plane. By the example in Section~\ref{sec:proof} the pair counts are the same, so Theorem~\ref{thm:swap} applies. The lines in a plane do not all pass through one point. So no permutation of $S$ turns one graph into the other.
 \end{proof}
 
+\section{Proof for 47 kept branches}
+
+Let the points be the $47\cdot56=2632$ kept leaves. The \emph{trace} of an erased leaf is its set of kept neighbours. The blocks are the $560$ traces. Each has $47$ points, one in each kept branch, two share at most one, and each kept leaf lies on exactly $10$, one from each erased branch. Two kept leaves have an erased common neighbour exactly when they are not adjacent and have no kept common neighbour. So the kept part determines the pair counts.
+
+As before, a trace is changed if the other graph does not have it. Otherwise it is \emph{common}. Let $\tau$ be the number of changed traces and $C=560-\tau$ the number of common ones. They are the same for both graphs. Let $f(p)$ be the number of changed traces on the kept leaf $p$, again the same for both.
+
+Fix a changed trace $b$ of the first graph. The \emph{size} of a trace $x$ of the second graph is $|b\cap x|$. A common trace has size $0$ or $1$. Let $y(b)$ be the number of common traces of size $1$.
+
+\subsubsection*{The sum of $f$ over $b$}
+
+\begin{lemma}\label{lem:375}
+We have $\sum_{p\in b}f(p)=470-y(b)\ge375$, and $f(p)$ is $0$ or at least $6$ for every kept leaf $p$.
+\end{lemma}
+\begin{proof}
+The ten traces on each of the $47$ leaves of $b$ give $470$ incidences, and $y(b)$ of them belong to common traces. This is the equality.
+
+Let $c$ be the largest size, attained by $x$, and $L=b\cap x$. By (1) and (2) in Section~\ref{sec:proof}, $f\ge46/(c-1)$ on $b$ and $f\ge c$ on $b\setminus L$. Since $f\le10$, this gives $6\le c\le10$, and so $f\ge6$ on $b$. Every leaf with $f>0$ lies on some changed trace $b$.
+
+For $c=6$ and $c=7$ we get $f\ge10$ and $f\ge8$, so the sum is at least $376$. For $c=9$ and $c=10$ it is at least $9\cdot6+38\cdot9=396$ and $10\cdot6+37\cdot10=430$. Let $c=8$. Then $f\ge7$ on $b$. Suppose that $f(p)=7$. The seven changed traces on $p$ have sizes at most $8$, and the sizes minus one add up to $46$. So at least four of them have size $8$. Let $q\in b$ be another leaf with $f(q)=7$. By (2), applied to each of these four traces, $q$ lies on all of them. But two traces share at most one leaf. So $f=7$ for at most one leaf of $b$, and the sum is at least $7+46\cdot8=375$.
+\end{proof}
+
+\subsubsection*{The edges between erased vertices}
+
+\begin{lemma}\label{lem:eig}
+Let $z_x$ be a real number for each trace $x$ of one of the graphs. Then
+\[
+448\sum_p\Bigl(\sum_{x\ni p}z_x\Bigr)^2\ \le\ 25200\sum_xz_x^2+331\Bigl(\sum_xz_x\Bigr)^2 .
+\]
+\end{lemma}
+\begin{proof}
+This is the eigenvalue bound of \cite{Eam35} for ten erased branches. Let $Z=\sum_xz_x$, and let $Z_e$ be the part of this sum from the erased branch $e$. For an erased leaf $w$ let $a_w$ be the sum of $z$ over the erased leaves adjacent to $w$. We evaluate $z^T(A^2+A)z$ with $A^2+A=56I+J$, where $z$ is extended by $0$. This gives
+\[
+\sum_p\Bigl(\sum_{x\ni p}z_x\Bigr)^2+\sum_eZ_e^2+\sum_wa_w^2+\sum_wz_wa_w=56\sum_xz_x^2+Z^2 .
+\]
+An erased leaf has exactly one neighbour among the leaves of each other erased branch, and none in its own. So the sum of $a_w$ over the $56$ leaves $w$ of $e$ is $Z-Z_e$, and the sum of $2a_w+z_w$ is $2Z-Z_e$. By the inequality of Cauchy and Schwarz,
+\[
+\sum_w(2a_w+z_w)^2\ \ge\ \frac1{56}\sum_e(2Z-Z_e)^2=\frac1{56}\Bigl(36Z^2+\sum_eZ_e^2\Bigr).
+\]
+Here $4(a_w^2+z_wa_w)=(2a_w+z_w)^2-z_w^2$. We insert this, multiply by $224$, and use $\sum_eZ_e^2\ge Z^2/10$. Twice the result is the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:average}
+If $\tau>0$, then some changed trace $b$ of the first graph has $448\,y(b)\ge331\,C$. Hence $C\le128$ and $\tau\ge432$.
+\end{proposition}
+\begin{proof}
+Add Lemma~\ref{lem:375} over all changed $b$. Each leaf $p$ is counted $f(p)$ times with the value $f(p)$, so $\sum_b(470-y(b))=\sum_pf(p)^2$. By Lemma~\ref{lem:eig} with $z_x=1$ for changed and $z_x=0$ for common traces, $448\sum_pf(p)^2\le25200\,\tau+331\,\tau^2$. So the average of $448\,y(b)$ is at least
+\[
+448\cdot470-25200-331\,\tau=331\cdot560-331\,\tau=331\,C .
+\]
+By Lemma~\ref{lem:375}, $y(b)\le95$. So $C\le448\cdot95/331<129$.
+\end{proof}
+
+\subsubsection*{Traces that miss $b$}
+
+\begin{lemma}\label{lem:miss}
+For a kept leaf $p\notin b$ let $h(p)$ be the sum of the sizes of the ten traces on $p$ in the second graph. Then $h(p)\le9$, and $\sum_{p\notin b}(9-h(p))(8-h(p))\le4916$.
+\end{lemma}
+\begin{proof}
+The number $h(p)$ counts the leaves of $b$ that have an erased common neighbour with $p$. So it can be computed in the first graph, where it is the number of traces on $p$ that meet $b$. Let $b$ be the trace of the erased leaf $\beta$. One of the ten traces on $p$ belongs to the branch of $\beta$ and misses $b$. So $h(p)\le9$, and $9-h(p)$ is the number of traces on $p$ from the set $K$ of erased leaves outside the branch of $\beta$ whose traces miss $b$. Therefore the sum counts the ordered pairs in $K$ that have a common kept leaf.
+
+There are $47\cdot9=423$ erased leaves outside the branch of $\beta$ whose traces meet $b$. So $|K|=560-56-423=81$. It consists of the nine erased neighbours of $\beta$ and their $72$ other erased neighbours, and it has nine elements in each of nine branches. So $81\cdot72=5832$ ordered pairs in $K$ come from different branches. Exactly one of three things holds for such a pair: it has a common kept leaf, or it is adjacent, or it has an erased leaf as common neighbour. Let $n_w$ be the number of neighbours of the erased leaf $w$ in $K$. Then the sum equals
+\[
+5832-\sum_{w\in K}n_w-\sum_wn_w(n_w-1).
+\]
+The sum of all $n_w$ is $81\cdot9=729$. We go through the erased leaves $w$.
+\begin{itemize}
+\item For $\beta$ we have $n_\beta=9$. This contributes $72$.
+\item The nine neighbours of $\beta$ have $n_w=8$. They contribute $9(8+56)=576$.
+\item The $55$ other leaves in the branch of $\beta$ have $72$ neighbours in $K$ together, since each of the $72$ other elements of $K$ has exactly one neighbour in this branch. As $n(n-1)\ge2n-2$, they contribute at least $144-110=34$.
+\item The remaining $729-9-72-72=576$ incidences belong to the $72$ other elements of $K$ and the $423$ leaves outside. An element of $K$ contributes $n_w^2\ge2n_w-1$, and a leaf outside $n_w(n_w-1)\ge2n_w-2$. Together this is at least $1152-72-846=234$.
+\end{itemize}
+The total is at least $916$, and $5832-916=4916$.
+\end{proof}
+
+\subsubsection*{The certificate}
+
 \begin{proof}[Proof of Theorem~\ref{thm:47}]
-Let the points be the $47\cdot56$ kept leaves. The blocks are the sets of kept neighbours of the $560$ erased leaves. Each has $47$ points, one in each kept branch, two share at most one, and each kept leaf lies on exactly $10$. Two kept leaves have an erased common neighbour exactly when they are not adjacent and have no kept common neighbour, so the kept part determines the pair counts. We show that $\sum_Dt\ge368$ in the notation of Section~\ref{sec:proof}, where $n'=47$ and $M=1$. Then (3) gives $N\ge1+368-47=322$.
+Suppose first that $\tau>0$ and $C\ge117$. Choose $b$ as in Proposition~\ref{prop:average}. Then $y(b)\ge331\cdot117/448>86$, so $y(b)\ge87$. The number of common traces that miss $b$ is $C-y(b)\le\frac{117}{331}\,y(b)$. If some trace had size $9$ or $10$, the proof of Lemma~\ref{lem:375} would give $y(b)\le470-396=74$. So all sizes are at most $8$.
 
-By (1), $t\ge46/(c-1)$ on $D$, and $t\le10$ gives $c\ge6$. By (2), $c\leq10$. For $c=6$ and $c=7$ we get $t\ge10$ and $t\ge8$, so the sum is at least $376$. For $c=8$ we have $t\ge7$ on $L$ and $t\ge8$ elsewhere, which gives $56+39\cdot8=368$. For $c=9$ and $c=10$ we have $t\ge6$ on $L$ and $t\ge c$ elsewhere. This gives $54+38\cdot9=396$ and $60+37\cdot10=430$.
+We sort the traces of the second graph into eleven classes: the changed traces of size $0,\dots,8$, and the common ones of size $0$ and $1$. Let $x_i$ be the number of traces in class $i$, let $s_i$ be their size, and let $v_i(p)$ be the number of those on the leaf $p$. Then
+\[
+\sum_ix_i=560,\qquad\sum_is_ix_i=470,\qquad\sum_is_i^2x_i=47\cdot56=2632 .
+\]
+The last equation holds because the sizes of the ten traces on a leaf of $b$ add up to $47+9$. So the vector $v(p)$ has one of finitely many values for $p\in b$. For $p\notin b$ the sizes add up to $h(p)\le9$, and by Lemma~\ref{lem:375} the number of common traces on $p$ is at most $4$ or equal to $10$. So there are again finitely many values.
 
-Equal sizes give the same number for both families. If instead no block changes, the erased leaves of the two graphs can be matched so that they have the same kept neighbours. The last part of the proof in \cite{Eam35} then shows that the edges between erased leaves and the erased branches also agree. It only needs more kept than erased branches. So the given agreement extends to an isomorphism, which we excluded.
+The certificate consists of eleven integer vectors $g_j$, two integer vectors $\alpha$ and $\gamma$, and integers $\alpha_0$, $\gamma_0$ and $\mu\ge0$. All possible values satisfy
+\begin{align*}
+\alpha\cdot v(p)+\alpha_0-\mu\,(9-h(p))(8-h(p))&\ \le\ 448\sum_j(g_j\cdot v(p))^2&&(p\notin b),\\
+\gamma\cdot v(p)+\gamma_0&\ \le\ 448\sum_j(g_j\cdot v(p))^2&&(p\in b).
+\end{align*}
+We add these inequalities over all kept leaves. Since $\sum_{p\in b}v_i(p)=s_ix_i$ and $\sum_{p\notin b}v_i(p)=(47-s_i)x_i$, the left side becomes a linear function of $x$, with Lemma~\ref{lem:miss} for the term with $\mu$. Lemma~\ref{lem:eig} for the weights given by $g_j$ bounds the right side by a quadratic function of $x$. The result is an inequality $Q(x)\ge0$ for an explicit quadratic polynomial $Q$.
+
+The rest of the certificate shows that $Q(x)<0$. It adds to $Q$ squares, products of forms that are not negative, namely $x_i$, $y(b)-87$ and $117\,y(b)-331\,(C-y(b))$, with positive coefficients, and multiples of the three equations above. What remains is a polynomial with tiny coefficients, which is negative for $0\le x_i\le560$. This is a contradiction. The numbers were found with a numerical program and rounded. Lean checks all inequalities for the integers, so nothing depends on how they were found. They are in the file \texttt{Cert117.lean}.
+
+So $C\le116$ and $\tau\ge444$, unless $\tau=0$. In that case the erased leaves of the two graphs can be matched so that they have the same kept neighbours. The last part of the proof for $49$ branches in \cite{Eam35} then shows that the edges between erased leaves and the erased branches also agree. It only needs more kept than erased branches. So the given agreement extends to an isomorphism, which we excluded.
 \end{proof}
 
 \section{Questions}
@@ -272,11 +373,11 @@ Theorem~\ref{thm:400} is about pairwise nonadjacent vertices. Can a set of $400$
 Do $47$ branches determine a Moore graph of degree $57$?
 \end{question}
 
-Theorem~\ref{thm:swap} shows that for nonadjacent vertices the graph gives no information beyond the pair counts. In the setting of the last question there are edges between erased vertices, and a proof has to use them.
+Theorem~\ref{thm:swap} shows that for nonadjacent vertices the graph gives no information beyond the pair counts. In the setting of the last question there are edges between erased vertices, and a proof has to use them. Our proof of Theorem~\ref{thm:47} uses them only on average, through Lemma~\ref{lem:eig} and Lemma~\ref{lem:miss}. It restricts a second graph only through the sets that do not change.
 
 \section{Lean}
 
-The following are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, without unproved assumptions and with only the three standard axioms: the bound of Theorem~\ref{thm:main} (\texttt{few}), Theorem~\ref{thm:srg} (\texttt{restore\_few}), Corollary~\ref{cor:57} (\texttt{moore57\_independent}, \texttt{moore57\_any}), Theorem~\ref{thm:swap} (\texttt{swap}), and Theorem~\ref{thm:47} (\texttt{changed322}, \texttt{extends\_239}). Proposition~\ref{prop:curve} in general, the example in Theorem~\ref{thm:main} and Theorem~\ref{thm:400} are proved by hand, and no person has checked them. A short program computes the numbers $F_M(n,m)$, and another carries out the exchange in the Hoffman--Singleton graph and checks the result.
+The following are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, without unproved assumptions and with only the three standard axioms: the bound of Theorem~\ref{thm:main} (\texttt{few}), Theorem~\ref{thm:srg} (\texttt{restore\_few}), Corollary~\ref{cor:57} (\texttt{moore57\_independent}, \texttt{moore57\_any}), Theorem~\ref{thm:swap} (\texttt{swap}), and Theorem~\ref{thm:47} (\texttt{changed444}, \texttt{extends\_117}), with its earlier stages (\texttt{changed322}, \texttt{extends\_239}, \texttt{changed432}, \texttt{extends\_129}). Proposition~\ref{prop:curve} in general, the example in Theorem~\ref{thm:main} and Theorem~\ref{thm:400} are proved by hand, and no person has checked them. A short program computes the numbers $F_M(n,m)$, and another carries out the exchange in the Hoffman--Singleton graph and checks the result.
 
 \begin{thebibliography}{99}
 \footnotesize\setlength{\itemsep}{1pt}

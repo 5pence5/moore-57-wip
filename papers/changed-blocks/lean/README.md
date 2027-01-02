@@ -12,7 +12,11 @@ and no unproved hypothesis. The theorems depend only on Lean's three standard ax
 | Theorem 1.3 | `restore_few` | `Graph.lean` |
 | Corollary 1.4 | `moore57_independent`, `moore57_any` | `Graph.lean` |
 | Theorem 1.6 | `swap` | `Swap.lean` |
-| Theorem 1.7 | `changed322`, `extends_239` | `Kept47.lean` |
+| Theorem 1.7 (444 and 117) | `changed444`, `extends_117` | `Kept117.lean` |
+| Its first stage (322 and 239) | `changed322`, `extends_239` | `Kept47.lean` |
+| Its second stage (432 and 129) | `changed432`, `extends_129` | `Kept129.lean` |
+
+The third stage uses the eigenvalue bound in `Spectral.lean`, the count of traces that miss one (`Miss47.lean`) and the certificate in `Cert117.lean`. The kernel checks the certificate in about 80 seconds.
 
 Proposition 1.2, the example in Theorem 1.1 and Theorem 1.5 are not in Lean.
 
