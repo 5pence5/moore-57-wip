@@ -275,22 +275,21 @@ def Stage (G H : SimpleGraph V) (h s : ℕ) (O : ℕ → SimpleGraph V) (v : ℕ
   (∀ X, Closed H X → ¬ Closed K X → ∃ i < s, 2 * h * v i ≤ bd (O i) X) ∧
   ∀ X, Closed K X → X.Nonempty → 2 ^ s ≤ #X
 
-theorem stages [Nonempty V] (hG : G.Connected)
+theorem stages' [Nonempty V]
     (trans : ∀ x y, ∃ σ ∈ Sym' G H, σ x = y) (h : ℕ)
     (hh : ∀ X, Closed H X → X.Nonempty → h ≤ #X) :
     ∃ (s : ℕ) (O : ℕ → SimpleGraph V) (v : ℕ → ℕ), 2 ^ s ≤ Fintype.card V ∧
       (∀ i < s, O i ≤ G ∧ (∀ x, #{y | (O i).Adj x y} = v i) ∧ 1 ≤ v i ∧
         ∀ x y, (O i).Adj x y → ¬ H.Reachable x y) ∧
-      ∀ X, Closed H X → X.Nonempty → X ≠ univ → ∃ i < s, 2 * h * v i ≤ bd (O i) X := by
+      ∀ X, Closed H X → ¬ Closed G X → ∃ i < s, 2 * h * v i ≤ bd (O i) X := by
   suffices key : ∀ s, (∃ t O v K, Stage G H h t O v K ∧
-      ∀ X, Closed K X → X.Nonempty → X = univ) ∨ ∃ O v K, Stage G H h s O v K by
+      ∀ X, Closed K X → Closed G X) ∨ ∃ O v K, Stage G H h s O v K by
     have fin : ∀ s O v K, Stage G H h s O v K → 2 ^ s ≤ Fintype.card V := by
       intro s O v K hS
       have := hS.2.2.2.2 univ (fun _ _ _ _ => mem_univ _) univ_nonempty
       rwa [card_univ] at this
     rcases key (Fintype.card V) with ⟨t, O, v, K, hS, hc⟩ | ⟨O, v, K, hS⟩
-    · refine ⟨t, O, v, fin _ _ _ _ hS, hS.1, fun X h1 h2 h3 => hS.2.2.2.1 X h1 fun h4 =>
-        h3 (hc X h4 h2)⟩
+    · exact ⟨t, O, v, fin _ _ _ _ hS, hS.1, fun X h1 h2 => hS.2.2.2.1 X h1 fun h4 => h2 (hc X h4)⟩
     · have := fin _ _ _ _ hS
       have := (Nat.lt_two_pow_self (n := Fintype.card V)); omega
   intro s
@@ -301,15 +300,13 @@ theorem stages [Nonempty V] (hG : G.Connected)
   | succ s ih =>
     rcases ih with ih | ⟨O, v, K, hS⟩
     · exact Or.inl ih
-    by_cases hc : ∀ X, Closed K X → X.Nonempty → X = univ
+    by_cases hc : ∀ X, Closed K X → Closed G X
     · exact Or.inl ⟨s, O, v, K, hS, hc⟩
     refine Or.inr ?_
     push Not at hc
-    obtain ⟨X, hXK, ⟨x₀, hx₀⟩, hXu⟩ := hc
+    obtain ⟨X, hXK, hXG⟩ := hc
     obtain ⟨a, ha, b, hab, hb⟩ : ∃ a ∈ X, ∃ b, G.Adj a b ∧ b ∉ X := by
-      by_contra hcon
-      push Not at hcon
-      exact hXu (eq_univ_iff_forall.2 fun y => closed_reach hcon hx₀ (hG.preconnected x₀ y))
+      unfold Closed at hXG; push Not at hXG; exact hXG
     obtain ⟨s1, s2, s3, s4, s5⟩ := hS
     set N := orbG G H a b hab.ne with hN
     have hNinv : Inv (Sym' G H) N := orbG_inv _
@@ -375,6 +372,17 @@ theorem stages [Nonempty V] (hG : G.Connected)
       have := card_le_card k3
       rw [card_union_of_disjoint hd] at this
       rw [pow_succ]; omega
+
+theorem stages [Nonempty V] (hG : G.Connected)
+    (trans : ∀ x y, ∃ σ ∈ Sym' G H, σ x = y) (h : ℕ)
+    (hh : ∀ X, Closed H X → X.Nonempty → h ≤ #X) :
+    ∃ (s : ℕ) (O : ℕ → SimpleGraph V) (v : ℕ → ℕ), 2 ^ s ≤ Fintype.card V ∧
+      (∀ i < s, O i ≤ G ∧ (∀ x, #{y | (O i).Adj x y} = v i) ∧ 1 ≤ v i ∧
+        ∀ x y, (O i).Adj x y → ¬ H.Reachable x y) ∧
+      ∀ X, Closed H X → X.Nonempty → X ≠ univ → ∃ i < s, 2 * h * v i ≤ bd (O i) X := by
+  obtain ⟨s, O, v, h1, h2, h3⟩ := stages' trans h hh
+  refine ⟨s, O, v, h1, h2, fun X hX ⟨x, hx⟩ hu => h3 X hX fun hc => hu ?_⟩
+  exact eq_univ_iff_forall.2 fun y => closed_reach hc hx (hG.preconnected x y)
 
 end stages
 

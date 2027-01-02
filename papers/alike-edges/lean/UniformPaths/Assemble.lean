@@ -22,6 +22,8 @@ lemma assemble (π : V → Q) (L : ℕ) (hLpos : 0 < L) (B : ℕ → Q) (x y : �
     (paths : ∀ (q : Q) (ι : Type) [Fintype ι] [Nonempty ι] (s e : ι → {v // π v = q}),
       Function.Injective s → Function.Injective e → (∀ i j, s i ≠ e j) →
       Fintype.card ι ≤ #{j ∈ range L | B j = q} →
+      (∀ f : V → ℕ, ∑ i, f (s i) = ∑ j ∈ range L with B (j + 1) = q, f (y j) ∧
+        ∑ i, f (e i) = ∑ j ∈ range L with B j = q, f (x j)) →
       ∃ P, Covers (H.comap (Subtype.val : {v // π v = q} → V)) s e P) : G.IsHamiltonian := by
   let pr : ℕ → ℕ := fun j => if j = 0 then L - 1 else j - 1
   have pr_lt : ∀ j, j < L → pr j < L := by intro j hj; simp only [pr]; split_ifs <;> omega
@@ -61,6 +63,27 @@ lemma assemble (π : V → Q) (L : ℕ) (hLpos : 0 < L) (B : ℕ → Q) (x y : �
           simp only [coe_filter, Set.mem_ofPred_eq, mem_range]
           exact ⟨j.1.2, j.2⟩
         · intro i _ j _ h; exact Subtype.ext (Fin.ext h)
+      · intro f
+        constructor
+        · refine sum_bij (fun j _ => pr j.1) ?_ ?_ ?_ (fun _ _ => rfl)
+          · intro j _
+            exact mem_filter.2 ⟨mem_range.2 (pr_lt _ j.1.2), (pr_B _ j.1.2).trans j.2⟩
+          · intro i _ j _ h
+            exact Subtype.ext (Fin.ext (pr_inj _ _ i.1.2 j.1.2 h))
+          · intro k hk
+            obtain ⟨h1, h2⟩ := mem_filter.1 hk
+            have h1 := mem_range.1 h1
+            by_cases hk1 : k + 1 = L
+            · refine ⟨⟨⟨0, hLpos⟩, ?_⟩, mem_univ _, ?_⟩
+              · rw [← hBL, ← hk1]; exact h2
+              · simp only [pr, ite_true]; omega
+            · exact ⟨⟨⟨k + 1, by omega⟩, h2⟩, mem_univ _, by simp [pr]⟩
+        · refine sum_bij (fun j _ => j.1.1) ?_ ?_ ?_ (fun _ _ => rfl)
+          · intro j _; exact mem_filter.2 ⟨mem_range.2 j.1.2, j.2⟩
+          · intro i _ j _ h; exact Subtype.ext (Fin.ext h)
+          · intro k hk
+            obtain ⟨h1, h2⟩ := mem_filter.1 hk
+            exact ⟨⟨⟨k, mem_range.1 h1⟩, h2⟩, mem_univ _, rfl⟩
     obtain ⟨P, hP⟩ := main
     exact ⟨P, fun _ => hP⟩
   choose P hP using hq
@@ -123,6 +146,8 @@ lemma assemble_trail {E X : Type*} (π : V → Q) (x y : E → V) (lab : V → X
     (hK : ∀ q, ∃ S : Finset X, #S ≤ K ∧ ∀ v, π v = q → lab v ∈ S)
     (paths : ∀ (q : Q) (ι : Type) [Fintype ι] [Nonempty ι] (s e : ι → {v // π v = q}),
       Function.Injective s → Function.Injective e → (∀ i j, s i ≠ e j) → Fintype.card ι ≤ K →
+      (∀ f : V → ℕ, ∑ i, f (s i) + ∑ i, f (e i) = (l.map fun d =>
+        (if π (x d.1) = q then f (x d.1) else 0) + if π (y d.1) = q then f (y d.1) else 0).sum) →
       ∃ P, Covers (H.comap (Subtype.val : {v // π v = q} → V)) s e P) : G.IsHamiltonian := by
   set L := l.length with hL
   have hLpos : 0 < L := List.length_pos_iff.2 hl
@@ -215,8 +240,18 @@ lemma assemble_trail {E X : Type*} (π : V → Q) (x y : E → V) (lab : V → X
     obtain ⟨j, hj, rfl⟩ := List.getElem_of_mem hc
     refine ⟨j, hj, ?_⟩
     rw [hB j hj, hsv, hd j hj]; exact e
-  · intro q ι _ _ s e hs he hse hc
-    refine paths q ι s e hs he hse (hc.trans ?_)
+  · intro q ι _ _ s e hs he hse hc hf
+    refine paths q ι s e hs he hse (hc.trans ?_) ?_
+    swap
+    · intro f
+      rw [(hf f).1, (hf f).2, sum_filter, sum_filter, ← sum_add_distrib,
+        ← Fin.sum_univ_fun_getElem, ← Fin.sum_univ_eq_sum_range
+          (fun j => (if B (j + 1) = q then f (tv (d j)) else 0) +
+            if B j = q then f (sv (d j)) else 0) L]
+      refine sum_congr rfl fun j _ => ?_
+      rw [hBs j j.2, hB j j.2, hd j j.2]
+      simp only [sv, tv, Fin.getElem_fin]
+      split_ifs <;> first | rfl | exact add_comm _ _ | simp_all
     obtain ⟨S, hS, hS'⟩ := hK q
     refine le_trans ?_ hS
     refine card_le_card_of_injOn (fun j => lab (sv (d j))) ?_ ?_

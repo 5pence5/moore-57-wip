@@ -1,4 +1,4 @@
-"""Checks for section 8 of the paper: the constants, the comparators, the router, and the table of sizes."""
+"""Checks for section 9 of the paper: the constants, the comparators, the router, and the table of sizes."""
 import itertools, math
 
 # ---- 1. constants.  Densities are sizes divided by the number N of vertices of a side.
