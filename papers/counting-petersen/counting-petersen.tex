@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={The Petersen graph is not countable},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 42}
+\fancyhead[R]{\small\sffamily\color{ink}The Petersen graph is not countable}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont The Petersen graph\\is not countable\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+
+\begin{abstract}
+Conlon, Fox, Sudakov and Zhao call a graph $F$ \emph{countable} if every graph without $4$-cycles contains at least about as many copies of $F$ as its edge densities predict. They asked whether the Petersen graph and the dodecahedron are countable. We show that the Petersen graph is not, and neither is any graph that contains it. The reason is a theorem of plane geometry: in a graph built from points and lines, $14$ edges of a Petersen graph force the last one. We change the rule for that one edge, and no copy is left. The theorems of Pappus and Desargues give two more graphs that are not countable, and the Fano plane gives a third, the Heawood graph. All of these results have been proved in the proof assistant Lean. The question for the dodecahedron remains open.
+\end{abstract}
+
+\section{The question}
+
+Graphs on $n$ vertices without $4$-cycles have at most about $\frac12n^{3/2}$ edges. When such a graph $G$ has a positive fraction of this number, how many copies of a fixed graph $F$ must it contain? To make this precise, compare $G$ with a dense weighted graph $H$ that has the same distribution of edges. Conlon, Fox, Sudakov and Zhao \cite[Definition 1.3]{CFSZ} give the following definition.
+
+For a graph $G$ and a symmetric matrix $H$ with entries in $[0,1]$, both on the vertex set $V$, let $e_G(A,B)$ be the number of pairs $(x,y)\in A\times B$ with $xy\in E(G)$, and let $e_H(A,B)=\sum_{x\in A,\,y\in B}H(x,y)$.
+
+\begin{definition}\label{def}
+A graph $F$ is \emph{countable} if for every $\varepsilon>0$ there is $\delta>0$ with the following property. Let $G$ be a graph without $4$-cycles on a set $V$ of $n$ vertices, and let $H\in[0,1]^{V\times V}$ be symmetric with
+\begin{equation}\label{close}
+\Bigl|\frac{e_G(A,B)}{n^{3/2}}-\frac{e_H(A,B)}{n^2}\Bigr|\le\delta\qquad\text{for all }A,B\subseteq V.
+\end{equation}
+Then for all sets $A_v\subseteq V$, one for each vertex $v$ of $F$,
+\begin{equation}\label{count}
+\frac{\hom_A(F,G)}{n^{|V(F)|-|E(F)|/2}}\ \ge\ \frac{\hom_A(F,H)}{n^{|V(F)|}}-\varepsilon .
+\end{equation}
+Here $\hom_A(F,G)$ is the number of homomorphisms from $F$ to $G$ that send each $v$ into $A_v$, and $\hom_A(F,H)=\sum\prod_{uv\in E(F)}H(x_u,x_v)$, where the sum is over all choices of $x_v\in A_v$.
+\end{definition}
+
+The $5$-cycle is countable, and so are many graphs built from it \cite{CFS5,CFSZ}. A countable graph has no cycle of length $3$ or $4$ \cite[Remark 1.6]{CFSZ}. The authors also expect that $|E(F')|\le2|V(F')|-4$ has to hold for subgraphs $F'$ of $F$ (with at least two edges). They ask whether the Petersen graph and the dodecahedron are countable \cite[Open Problem 2.17]{CFSZ}. Both satisfy these conditions. A survey from August 2026 still lists the question \cite[Problem 4.6]{survey}, and we found no answer in a short search.
+
+\begin{theorem}\label{main}
+The Petersen graph is not countable, and neither is any graph that contains it.
+\end{theorem}
+
+The same argument works whenever all edges but one determine whether the last one is there.
+
+\begin{theorem}\label{general}
+Let $F$ be a graph without $4$-cycles, and let $st$ be an edge of $F$. Suppose that for every large prime $p$ there is $\sigma\in\mathbb Z/p$ for which the following system has no solution with distinct $a_v$: the unknowns are $a_v,b_v\in\mathbb Z/p$ for $v\in V(F)$, and the equations are
+\begin{equation}\label{system}
+b_u+b_v=a_ua_v\quad(uv\in E(F),\ uv\ne st),\qquad b_s+b_t=a_sa_t+\sigma .
+\end{equation}
+Then $F$ is not countable, and neither is any graph that contains $F$.
+\end{theorem}
+
+The \emph{incidence graph} of a configuration of points and lines has a vertex for each point and each line, and joins a point to the lines through it. The Heawood graph is the incidence graph of the Fano plane, with $7$ points and $7$ lines. The configurations of Pappus and Desargues have $9$ and $10$ points, and as many lines.
+
+\begin{theorem}\label{others}
+The Heawood graph and the incidence graphs of the configurations of Pappus and Desargues are not countable.
+\end{theorem}
+
+\section{The example}
+
+Fix $F$, $st$ and $p$ as in Theorem~\ref{general}, and let $h=|V(F)|$. Divide $\mathbb Z/p$ into $h$ classes $C_v$, one for each vertex $v$ of $F$, with at least $\lfloor p/h\rfloor$ elements each. Put $\sigma_{st}=\sigma$ and $\sigma_{uv}=0$ for all other edges. The vertices of $G$ are the $n=p^2$ pairs $(a,b)$ with $a,b\in\mathbb Z/p$. Let $A_v$ be the set of pairs with $a\in C_v$. Join $(a,b)\in A_u$ to $(a',b')\in A_v$ if
+\[uv\in E(F)\quad\text{and}\quad b+b'=aa'+\sigma_{uv}.\]
+
+\begin{lemma}\label{nofour}
+$G$ has no $4$-cycle.
+\end{lemma}
+\begin{proof}
+Let $x\ne y$ have the common neighbours $z$ and $w$. Write $a_x$ for the first entry of $x$, and so on. Since $F$ has no $4$-cycle, $x$ and $y$ are in the same set $A_u$, or $z$ and $w$ are. So in the equation of $xz$ minus that of $yz$ minus that of $xw$ plus that of $yw$, the terms $\sigma$ cancel, and
+\[0=(a_x-a_y)(a_z-a_w).\]
+If $a_x=a_y$, then $x$ and $y$ are in the same set $A_u$, and the equations of $xz$ and $yz$ give $b_x=b_y$. This contradicts $x\ne y$. So $a_z=a_w$, and $z=w$ in the same way.
+\end{proof}
+
+Let $H(x,y)=1$ if $x\in A_u$ and $y\in A_v$ for some edge $uv$ of $F$, and $H(x,y)=0$ otherwise.
+
+\begin{lemma}\label{spread}
+For all $A,B\subseteq V(G)$ we have $\bigl|e_G(A,B)-\frac1pe_H(A,B)\bigr|\le h^2p^{5/2}$.
+\end{lemma}
+\begin{proof}
+Fix $\sigma$ and let $M(x,y)=1$ if $b_x+b_y=a_xa_y+\sigma$, and $0$ otherwise. Every row of $M$ has $p$ ones. Two different rows have at most one common one. So the rows of $M-\frac1p$ have inner products at most $0$ for different rows, and at most $p$ for a row with itself. For $S,T\subseteq V(G)$ the inequality of Cauchy and Schwarz gives
+\[\Bigl(\sum_{x\in S,\,y\in T}\bigl(M(x,y)-\tfrac1p\bigr)\Bigr)^2\le|T|\sum_{y}\Bigl(\sum_{x\in S}\bigl(M(x,y)-\tfrac1p\bigr)\Bigr)^2\le|T|\,|S|\,p\le p^5 .\]
+Apply this to $S=A\cap A_u$ and $T=B\cap A_v$ for each of the at most $h^2$ ordered pairs with $uv\in E(F)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{general}]
+Since $n^{3/2}=p^3$, Lemma~\ref{spread} gives \eqref{close} with $\delta=h^2p^{-1/2}$, which tends to $0$. The sets $A_v$ have at least $p\lfloor p/h\rfloor\ge n/2h$ elements when $p\ge2h$, so $\hom_A(F,H)\ge(n/2h)^h$. A homomorphism from $F$ to $G$ that sends each $v$ into $A_v$ is a solution of \eqref{system}, and its values $a_v$ are distinct because they lie in different classes. So there is none, and $\hom_A(F,G)=0$. For $\varepsilon<(2h)^{-h}$ the inequality \eqref{count} fails for all large $p$.
+
+Now let $F^+$ contain $F$. If $F^+$ has a $4$-cycle, it is not countable by \cite[Remark 1.6]{CFSZ}. If not, $F^+$ and the edge $st$ satisfy the hypothesis as well, since a solution for $F^+$ contains one for $F$.
+\end{proof}
+
+\section{The Petersen graph}
+
+\begin{lemma}\label{closing}
+Let $K$ be a field. If $a_v,b_v\in K$ satisfy $b_u+b_v=a_ua_v$ for $14$ edges of the Petersen graph, and the $a_v$ are distinct, then the equation holds for the last edge too.
+\end{lemma}
+\begin{proof}
+For $x=(a,b)$ and $x'=(a',b')$ in $K^2$ put $X=(a,b,1)$ and $X'=(a',b',1)$. Then $b+b'=aa'$ says that $\langle X,X'\rangle=0$ for the symmetric bilinear form $\langle X,X'\rangle=aa'-b-b'$, extended to $K^3$. Call $X$ and $X'$ orthogonal in this case. The form is nondegenerate. Let $S$ be its matrix, and define $X\times Y$ as $S^{-1}$ times the usual cross product of $X$ and $Y$. Then $X\times Y$ is orthogonal to $X$ and $Y$. It is not $0$ if $X$ and $Y$ are independent, and then every vector orthogonal to both is a multiple of it. A short calculation with the double cross product gives
+\[X\times(Y\times Z)=\tfrac1{\det S}\bigl(\langle X,Z\rangle Y-\langle X,Y\rangle Z\bigr),\]
+so the Jacobi identity $X\times(Y\times Z)+Y\times(Z\times X)+Z\times(X\times Y)=0$ holds.
+
+Name the vertices of the Petersen graph so that it has the $6$-cycle $u_1w_3u_2w_1u_3w_2$, the vertices $x_i$ joined to $u_i$ and $w_i$ for $i=1,2,3$, and the vertex $r$ joined to $x_1,x_2,x_3$. All edges look alike, so let the last edge be $rx_1$. Two vertices with different $a_v$ have independent vectors. Since $w_3$ is joined to $u_1$ and $u_2$, its vector is a nonzero multiple of $U_1\times U_2$. In the same way $W_1$ is a multiple of $U_2\times U_3$, and $W_2$ of $U_3\times U_1$. Since $x_1$ is joined to $u_1$ and $w_1$, its vector is a nonzero multiple of $U_1\times(U_2\times U_3)$. The same holds for $x_2$ and $x_3$ with the indices shifted. By the Jacobi identity, suitable nonzero multiples of $X_1$, $X_2$ and $X_3$ add to $0$. The vector of $r$ is orthogonal to $X_2$ and $X_3$, so it is orthogonal to $X_1$.
+\end{proof}
+
+This is the theorem of Chasles that a triangle and its polar triangle are in perspective. We used it in \cite[Section 10]{E19} to show that the Petersen graph without an edge is never an induced subgraph of a polarity graph.
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Take $\sigma=1$ in Theorem~\ref{general}. In a solution of \eqref{system} with distinct $a_v$, Lemma~\ref{closing} gives $b_s+b_t=a_sa_t$, while the last equation says $b_s+b_t=a_sa_t+1$.
+\end{proof}
+
+For $F$ the Petersen graph, the graph $G$ contains no Petersen graph at all. A copy in $G$ gives a homomorphism from the Petersen graph to itself, by sending a vertex of $A_v$ to $v$. Every such homomorphism is an automorphism, so after renaming the copy has one vertex in each $A_v$. Hence \eqref{count} fails also if all $A_v$ are the whole vertex set.
+
+\section{Three graphs from incidence theorems}
+
+Let $F$ be the incidence graph of a configuration. Read the equations \eqref{system} as follows. A point $v$ of the configuration becomes the point $P_v=(a_v,b_v)$ of the plane over $\mathbb Z/p$, and a line $v$ becomes the line $\ell_v$ given by $y=a_vx-b_v$. Then $b_u+b_v=a_ua_v$ says that $P_u$ lies on $\ell_v$. If the $a_v$ are distinct, the points are distinct and so are the lines. An incidence graph has no $4$-cycle, since two points lie on at most one common line.
+
+\begin{proof}[Proof of Theorem \ref{others}]
+\emph{Pappus.} The configuration has points $A_1,A_2,A_3$ on a line, points $B_1,B_2,B_3$ on another line, and the points $C_1=A_2B_3\cap A_3B_2$, $C_2=A_1B_3\cap A_3B_1$ and $C_3=A_1B_2\cap A_2B_1$ on a ninth line. Suppose that all incidences but the one of $C_3$ with the ninth line hold. No $A_i$ is on the line of the $B_j$. Otherwise this line and a line $A_iB_j$ share two different points, and so they are equal. So the theorem of Pappus applies, and $C_3$ is on the line through $C_1$ and $C_2$, which is the ninth line. Take $\sigma=1$.
+
+\emph{Desargues.} Here there are two triangles $A_1A_2A_3$ and $B_1B_2B_3$, a centre on the three lines $A_iB_i$, and a tenth line that contains the three points where corresponding sides meet. Suppose that all incidences but one on the tenth line hold. Since the lines are distinct, the triangles are not degenerate and the lines $A_iB_i$ are distinct. So the theorem of Desargues gives the last incidence. Take $\sigma=1$.
+
+\emph{Fano.} Take $\sigma=0$. A solution of \eqref{system} would be a Fano plane inside the projective plane over $\mathbb Z/p$. For $p\ne2$ there is none, since the three diagonal points of a quadrangle are then not on a line.
+\end{proof}
+
+The Lean proofs do not quote these theorems. They check the polynomial identities behind them.
+
+\begin{remark}
+The Heawood graph fails in a stronger way. If $F$ is countable, then a removal lemma holds for $F$ \cite[Corollary 1.2]{CFSZ}. For bipartite $F$ it says that a graph without $4$-cycles on $n$ vertices with $o(n^{|V(F)|-|E(F)|/2})$ copies of $F$ has $o(n^{3/2})$ edges. This is false for the Heawood graph. For an odd prime $p$, take the points $(x,y)$ and the lines $y=mx-k$ over $\mathbb Z/p$, and join a point to the lines through it. The graph has $n=2p^2$ vertices, $p^3=(n/2)^{3/2}$ edges and no $4$-cycle. It contains no Heawood graph, as a copy would be a Fano plane. (This remark is not in our Lean proof.) We do not know whether the removal lemma holds for the Petersen graph, or for the other two graphs of Theorem~\ref{others}.
+\end{remark}
+
+\section{What remains open}
+
+\textbf{The dodecahedron.} The example does not decide whether it is countable. At the solutions of $b_u+b_v=a_ua_v$ that we computed for the dodecahedron, the $30$ equations are independent. So no $29$ of its edges force the last one there, and a shift does not remove the copies.
+
+\textbf{Evenly spread edges.} In our examples the matrix $H$ follows the pattern of $F$. Suppose instead that $H$ is constant, so that the edges of $G$ are spread evenly over the whole graph. We do not know whether such a graph must contain the Petersen graph about as often as a random graph, or more.
+
+\section{The Lean proof}
+
+Theorems~\ref{main} and~\ref{others} have been proved in Lean~4 \cite{Lean} with its library Mathlib \cite{Mathlib}, from Definition~\ref{def} as it stands, for graphs $F^+\supseteq F$ without $4$-cycles. So has the method of Theorem~\ref{general}. The case of a $4$-cycle in $F^+$ is quoted from \cite{CFSZ}. There are no added assumptions beyond Lean's three standard axioms. As a check of the definition, the Lean files also prove that a single edge is countable.
+
+\begin{thebibliography}{9}\small
+\bibitem{CFS5} D.~Conlon, J.~Fox, B.~Sudakov and Y.~Zhao, \href{https://arxiv.org/abs/2004.10180}{The regularity method for graphs with few 4-cycles}, \emph{J. London Math. Soc.} 104 (2021), 2376--2401.
+\bibitem{CFSZ} D.~Conlon, J.~Fox, B.~Sudakov and Y.~Zhao, \href{https://arxiv.org/abs/2106.03261}{Which graphs can be counted in $C_4$-free graphs?}, arXiv:2106.03261 (2021).
+\bibitem{survey} D.~Conlon, \href{https://arxiv.org/abs/2608.01525}{Combinatorial theorems relative to sparse sets}, arXiv:2608.01525 (2026).
+\bibitem{E19} J.~Eames, Small graphs that a Moore graph of degree 57 must contain, Moore-57 working paper 19 (2027), \url{https://github.com/5pence5/moore-57-wip}.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+\end{document}
