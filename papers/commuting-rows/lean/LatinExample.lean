@@ -1,4 +1,4 @@
-import LatinSmall
+import NearMost
 /-! # Squares that attain the least number -/
 open Finset Equiv
 set_option linter.unusedSectionVars false
@@ -252,17 +252,10 @@ theorem least_noncommuting (m : ℕ) (h6 : 6 ≤ m) (np1 : ¬ m.Prime) :
       (¬ ∀ u ∈ S, ∀ v ∈ S, Commute u v) → 2 * least m ≤ np S := by
     intro S h hc hn
     have hX : S.card = Fintype.card (ZMod m) := by rw [ZMod.card, hc]
-    have cases : (m = 6 ∨ m = 9 ∨ m = 10 ∨ m = 14 ∨ m = 15 ∨ m = 25) ∨
-        ((m = 8 ∨ m = 12 ∨ 16 ≤ m) ∧ 2 ∣ m) ∨ ((m = 21 ∨ 27 ≤ m) ∧ ¬ 2 ∣ m) := by
-      have : m ≠ 7 ∧ m ≠ 11 ∧ m ≠ 13 ∧ m ≠ 17 ∧ m ≠ 19 ∧ m ≠ 23 := by
-        refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> (rintro rfl; norm_num at np1)
-      omega
-    rcases cases with h1 | ⟨h1, h2⟩ | ⟨h1, h2⟩
+    by_cases h9 : m = 9 ∨ m = 15
     · have := semi_lower h hX (by rwa [hc]) hn
       rwa [hc] at this
-    · have := even_lower h hX (by rwa [hc]) (by rwa [hc]) hn
-      rwa [hc] at this
-    · have := odd_lower h hX (by rwa [hc]) (by rwa [hc]) (by rwa [hc]) hn
+    · have := comp_lower h hX (by rwa [hc]) (by rw [hc]; omega) (by rw [hc]; omega) (by rwa [hc]) hn
       rwa [hc] at this
   have up : ∃ S : Finset (Perm (ZMod m)), Sharp S ∧ 1 ∈ S ∧ S.card = m ∧
       (¬ ∀ u ∈ S, ∀ v ∈ S, Commute u v) ∧ np S ≤ 2 * least m := by

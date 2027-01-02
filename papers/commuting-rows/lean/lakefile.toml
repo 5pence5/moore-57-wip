@@ -1,5 +1,5 @@
 name = "CommutingRows"
-defaultTargets = ["NearGroup", "LatinPrime", "LatinLower", "LatinSmall", "LatinExample", "LatinPrimeExample"]
+defaultTargets = ["NearGroup", "LatinPrime", "LatinLower", "LatinSmall", "NearMost", "LatinExample", "LatinPrimeExample"]
 
 [[require]]
 name = "mathlib"
@@ -17,6 +17,9 @@ name = "LatinLower"
 
 [[lean_lib]]
 name = "LatinSmall"
+
+[[lean_lib]]
+name = "NearMost"
 
 [[lean_lib]]
 name = "LatinExample"
