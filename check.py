@@ -42,6 +42,7 @@ CHECKS = {
     "order-two": ("papers/order-two/check_order_two.py",),
     "apart": ("papers/telling-apart/check_apart.py",),
     "many": ("papers/many-branches/check_many.py",),
+    "robber": ("papers/moving-robber/check_robber.py",),
     "hamilton": ("papers/hamilton-cycles/check_cycles.py",),
 }
 
