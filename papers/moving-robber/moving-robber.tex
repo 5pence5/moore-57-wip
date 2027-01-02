@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Finding a moving robber in a graph without 4-cycles},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 22}
+\fancyhead[R]{\small\sffamily\color{ink}Localization in graphs without 4-cycles}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Finding a moving robber\\in a graph without 4-cycles\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In the localization game a robber moves on a graph. In each round we choose $m$ vertices and learn the distance from the robber to each. The localization number is the least $m$ with which the robber can always be found. We prove that it is $k-1$ for every Moore graph of diameter two and degree $k\ge5$. So it is $6$ for the Hoffman--Singleton graph, where $6$ or $7$ was known, and it would be $56$ for a Moore graph of degree $57$. For a polarity graph of a projective plane of order $q\ge6$ we prove that it is at most $q+1$ and at least $q+2-2\lceil\sqrt q\,\rceil$. The known bounds were $(2q-5)/3$ and $2q-1$. Both theorems have been proved in the proof assistant Lean.
+\end{abstract}
+
+\section{Results}
+
+The \emph{localization game} is played on a finite connected graph $G$. A robber is at an unknown vertex. In each round we choose a set $P$ of at most $m$ vertices, called \emph{probes}, and learn the distance from the robber to each of them. If the answers so far determine the robber's position, we win. If not, the robber stays or moves to a neighbour, and the next round begins. The \emph{localization number} $\zeta(G)$ is the least $m$ for which we can always win after finitely many rounds.
+
+Bonato, Huggan and Marbach \cite{BHM} studied this number for graphs of diameter two without $4$-cycles. Apart from graphs with a vertex adjacent to all others, these are the Moore graphs of diameter two and the polarity graphs of projective planes, by a theorem of Bondy, Erd\H os and Fajtlowicz \cite{BEF}.
+
+A Moore graph of diameter two and degree $k$ has $k^2+1$ vertices. Adjacent vertices have no common neighbour, and nonadjacent ones have exactly one. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. Whether degree $57$ occurs is not known.
+
+\begin{theorem}\label{thm:moore}
+A Moore graph of diameter two and degree $k\ge5$ has localization number $k-1$.
+\end{theorem}
+
+By \cite[Theorem~12]{BHM} the value was $k-1$ or $k$.
+
+A \emph{polarity} of a projective plane is a map $\pi$ from points to lines such that $x\in\pi(y)$ exactly when $y\in\pi(x)$. The \emph{polarity graph} joins different points $x,y$ with $x\in\pi(y)$.
+
+\begin{theorem}\label{thm:polarity}
+Let $G$ be a polarity graph of a projective plane of order $q$. Then $\zeta(G)\ge q+2-2\lceil\sqrt q\,\rceil$, and $\zeta(G)\le q+1$ if $q\ge6$.
+\end{theorem}
+
+By \cite[Theorem~14]{BHM}, $(2q-5)/3\le\zeta(G)\le2q-1$. Theorem~\ref{thm:polarity} gives $\zeta(G)=q-O(\sqrt q)$. By computer we found $\zeta(G)=2,3,4,4$ for one polarity of the plane of order $q=2,3,4,5$, and also $4$ for a second polarity with $q=4$. So $\zeta(G)$ can be less than $q$. We do not know its exact value in general.
+
+\section{States}
+
+Just after a round, let $A$ be the set of places where the robber can still be. In the next round the robber is in the set $\overline A$ of places that are in $A$ or adjacent to a member of $A$. We call $A$ \emph{good} if $|A|\le1$, or if we can win from there with the given number of probes. A subset of a good set is good. To prove that $A$ is good it is enough to give probes for which every set of places in $\overline A$ with the same answers is good.
+
+In a graph of diameter two, a place that is not itself probed has distance $1$ to the probes adjacent to it and distance $2$ to the others. We call the set of probes adjacent to it its \emph{code}. So the places left after a round either consist of one probed place or have the same code and are not probed.
+
+\section{Moore graphs}
+
+Let $G$ be a Moore graph of diameter two and degree $k\ge5$. We write $N(v)$ for the set of neighbours of $v$.
+
+\subsection{The lower bound}
+
+This is the argument of \cite{BHM}. Suppose that the robber may be at any vertex of $N(a)$, and that there are at most $k-2$ probes. A probe $p\ne a$ is equal or adjacent to at most one neighbour of $a$. So at least two neighbours of $a$ are at distance $2$ from every probe other than $a$, and at distance $1$ from $a$. They give the same answers. Let $a'$ be one of them. In the next round the robber may be at any vertex of $N(a')$.
+
+\subsection{Counting}
+
+\begin{lemma}\label{lem:few}
+Let $B$ be a set of vertices and $q\notin B$. At most $|B|$ neighbours of $q$ are in $\overline B$.
+\end{lemma}
+\begin{proof}
+Each $x\in B$ is equal or adjacent to at most one neighbour of $q$. Otherwise there would be a triangle or a $4$-cycle.
+\end{proof}
+
+\begin{lemma}\label{lem:hub}
+Let $y$ and $c$ be adjacent. Use the $k-1$ vertices of $N(y)\setminus\{c\}$ as probes. Suppose that more than one place is left after the round. Then the places left are neighbours of one vertex $q\in N(y)\setminus\{c\}$ and different from $y$, or they are $c$ or neighbours of $c$ different from $y$.
+\end{lemma}
+\begin{proof}
+The vertex $y$ is the only one adjacent to two probes. A vertex $z\ne y$ that is not adjacent to $y$ has one common neighbour $q$ with $y$. If $q\ne c$, the code of $z$ is $\{q\}$. If $q=c$, the code is empty. The vertex $c$ also has an empty code.
+\end{proof}
+
+\subsection{The strategy}
+
+We prove three statements. In the first two, $r$ is an integer with $0\le r\le k-1$.
+\begin{itemize}
+\item[$S_r$:] Let $A=L\cup U$, where $L\subset N(c)$ for a vertex $c$ and $U$ has at most one element. Suppose $|L|+|U|\le r$, and if $U=\{u\}$ suppose that $u$ is not equal or adjacent to $c$ and not adjacent to a member of $L$. Then $A$ is good.
+\item[$C_r$:] If $X\subset N(p)$ and $|X|\le r$, then $\{p\}\cup X$ is good.
+\item[$D$:] If $a$ and $b$ are at distance two, then $\{a,b\}$ is good.
+\end{itemize}
+
+\begin{proof}[Proof of $D$]
+Let $w$ be the common neighbour of $a$ and $b$. Each $x\in N(a)\setminus\{w\}$ has exactly one common neighbour with $b$. This matches $N(a)\setminus\{w\}$ with $N(b)\setminus\{w\}$. Take as probes one end of each of the $k-1$ matching edges, with at least two on each side. The probes on the side of $a$ form the code of $a$, and the same holds for $b$. The code of $w$ is empty. Every other unprobed place of $\overline{\{a,b\}}$ has as its code the one probe matched with it. All codes are different.
+\end{proof}
+
+\begin{proof}[$S_r$ and $C_r$ imply $S_{r+1}$]
+We may assume that there is a vertex $y\in L$. Use the probes of Lemma~\ref{lem:hub}. Let $q\in N(y)$. No neighbour of $q$ other than $y$ is equal or adjacent to $y$. So by Lemma~\ref{lem:few}, applied to $B=A\setminus\{y\}$, at most $r$ neighbours of $q$ other than $y$ are in $\overline A$. Here $q\notin B$: if $q=c$ this is clear, a member of $L$ is not adjacent to $y$, and neither is $u$. So the places left are good by $S_r$ if $q\ne c$, and by $C_r$ if $q=c$.
+\end{proof}
+
+\begin{proof}[$S_r$ and $D$ imply $C_r$, for $r\le k-1$]
+Let $x\in X$. Choose $u\in N(p)\setminus X$ and $w\in N(u)\setminus\{p\}$. The vertices $w$ and $x$ are at distance two, since otherwise $w,u,p,x$ would form a $4$-cycle. Let $q_1$ be their common neighbour. The probes are $x$ and the $k-2$ vertices of $N(w)\setminus\{u,q_1\}$.
+
+The vertex $w$ is not in $\overline A$, where $A=\{p\}\cup X$. A place $z\in\overline A$ that is adjacent to $u$ is adjacent to $x$. Indeed $z=p$, since any other neighbour of $u$ that is equal or adjacent to a member of $A$ would give a triangle or a $4$-cycle.
+
+Consider the unprobed places $z$ with a given code.
+\begin{itemize}
+\item \emph{The code contains $q\in N(w)$ and $x$.} There is only one such $z$.
+\item \emph{The code contains $q\in N(w)$ but not $x$.} These $z$ are neighbours of $q$ and in $\overline{A\setminus\{x\}}$. We have $q\notin A$, because $q\neq u$. By Lemma~\ref{lem:few} there are at most $r$ of them, and they are good by $S_r$.
+\item \emph{The code is $\{x\}$.} Then $z=q_1$, or $z$ is adjacent to $u$ or $q_1$ and to $x$. So $z\in\{p,q_1\}$. These two are at distance two, and the set is good by $D$.
+\item \emph{The code is empty.} Then $z=u$, or $z$ is adjacent to $q_1$, since a place adjacent to $u$ is adjacent to $x$. The neighbours of $q_1$ among these places are in $\overline{X\setminus\{x\}}$, because $x$ is the only common neighbour of $p$ and $q_1$. So there are at most $r-1$ of them. The vertex $u$ is at distance two from $q_1$, through $w$, and it is not adjacent to the other places left. So the set is good by $S_r$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moore}, upper bound]
+$S_0$ is trivial. So $S_r$ and $C_r$ hold for all $r\le k-1$ by induction. In the first round use the probes of Lemma~\ref{lem:hub} for any edge $yc$. The places left are at most $k-1$ neighbours of some $q$, or $c$ and at most $k-1$ of its neighbours.
+\end{proof}
+
+\section{Polarity graphs: the upper bound}
+
+Let $\pi$ be a polarity of a plane of order $q\ge6$. Two different lines meet in one point, so the map that sends a point $z\neq y$ to the common point of $\pi(z)$ and $\pi(y)$ is defined everywhere. We call it the \emph{foot} of $z$ on $\pi(y)$. There are $q+1$ probes.
+
+\begin{lemma}\label{lem:line}
+Let $A\subset\pi(c)$ with $|A|\le q$, and suppose that $\pi(c)$ contains a point $m\ne c$ that is not in $A$. Then $A$ is good.
+\end{lemma}
+\begin{proof}
+We use induction on $|A|$. If $|A|\le q-1$ there is always such a point $m$. So by induction all sets of fewer than $|A|$ points on a line are good. Let $|A|\ge2$ and $x_1\in A$.
+
+Choose $y\in\pi(m)$ outside $\pi(c)$ and different from $c$. Then $\pi(y)$ meets $\pi(c)$ only in $m$. In particular $c$ and the points of $A$ are not on $\pi(y)$. Choose $d\in\pi(y)$ with $d\ne m,y$. If $|A|=2$ and $c\notin\pi(c)$, choose $d$ so that moreover no point of $\overline A\cap\pi(c)$ lies on $\pi(d)$. This is possible: there are at most four such points, each lies on $\pi(d)$ for only one $d\in\pi(y)$, and $q+1>6$. The probes are $c$, $x_1$ and the $q-1$ points of $\pi(y)\setminus\{m,d\}$.
+
+The point $y$, if unprobed, is the only place with its code. Let $z\in\overline A$ be another unprobed place, and let $t$ be its foot on $\pi(y)$. Two different lines have one common point, so $z$ is determined by $t$ together with $x_1$ or $c$ if $z$ is on the line of $x_1$ or $c$.
+
+\emph{Places with the same foot $t\ne m$, not on $\pi(c)$ or $\pi(x_1)$.} Each of them is on $\pi(x)$ for some $x\in A\setminus\{x_1\}$, and on $\pi(t)$. Since $t\ne x$, there is at most one for each $x$. So there are at most $|A|-1$ of them, all on the line $\pi(t)$, and they form a good set.
+
+\emph{Places with foot $m$ that are not on $\pi(c)$.} There are none. Such a place would be on $\pi(x)\cap\pi(m)$ for some $x\in A$, but this is the probed point $c$.
+
+If $t\neq m,d$, the probe $t$ is in the code, and the places left are good by what we have shown. Suppose $t\in\{m,d\}$. If $z$ is not on $\pi(c)$ then $t=d$, and again the places left are good. Suppose finally that the places left are on $\pi(c)$. At most one has foot $m$ and at most one has foot $d$. If $|A|\ge3$ they are good by induction. If $c\in\pi(c)$, the one with foot $m$ would be $c$, which is probed. If $|A|=2$ and $c\notin\pi(c)$, there is none with foot $d$ by the choice of $d$. So at most one place is left.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polarity}, upper bound]
+In the first round let $y$ be any point and probe all $q+1$ points of $\pi(y)$. If more than one place is left, then they are unprobed points different from $y$ with the same foot $t$. So they are on $\pi(t)\setminus\{y\}$, and $t\ne y$ because the points of $\pi(y)$ were probed. Lemma~\ref{lem:line} applies with $c=t$ and $m=y$.
+\end{proof}
+
+\section{Polarity graphs: the lower bound}
+
+Let $\pi$ be a polarity of a plane of order $q\ge2$.
+
+\begin{lemma}\label{lem:spread}
+Let $A$ be a set of $a\ge1$ points. At least $(q+1)^2a/(a+q)$ points lie on the lines $\pi(x)$ with $x\in A$.
+\end{lemma}
+\begin{proof}
+For a point $v$ let $n(v)=|\pi(v)\cap A|$. Counting incidences and ordered pairs gives $\sum n(v)=(q+1)a$ and $\sum n(v)^2=a^2+qa$. Let $M$ be the number of $v$ with $n(v)\ne0$. By the Cauchy--Schwarz inequality $(q+1)^2a^2\le M(a^2+qa)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polarity}, lower bound]
+Suppose that $a\ge2$ and
+\begin{equation}\label{eq:robber}
+m(q+2)+a\le\frac{(q+1)^2a}{a+q} .
+\end{equation}
+We show that $m$ probes are not enough. Suppose that the robber may be at any point on the lines $\pi(x)$, $x\in A$, where $|A|=a$. This holds at the start for any $A$; and $a\le q^2+q+1$ by \eqref{eq:robber}. Each probe is equal or adjacent to at most $q+2$ points, counting itself. By Lemma~\ref{lem:spread} and \eqref{eq:robber}, at least $a$ of the places are not equal or adjacent to a probe. They all have distance $2$ to every probe, so they give the same answers. In the next round the robber may be at any point on the lines of these $a$ places.
+
+Let $w=\lceil\sqrt q\,\rceil$ and $a=(q+1)w-q$. Since $q\le w^2$, the right side of \eqref{eq:robber} is
+\[
+\frac{(q+1)\bigl((q+1)w-q\bigr)}w\ \ge\ (q+1)(q+1-w) .
+\]
+For $m\le q+1-2w$ the left side is at most $(q+2)(q+1-2w)+(q+1)w-q=(q+1)(q+1-w)+1-2w$. So \eqref{eq:robber} holds.
+\end{proof}
+
+\section{Formal and computer checks}
+
+Theorems~\ref{thm:moore} and~\ref{thm:polarity} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, in the files \texttt{Probe.lean} and \texttt{ProbePolar.lean} of the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean.
+
+The strategy of Section~3 was also played by the program \texttt{check\_robber.py} on the Hoffman--Singleton graph. The program follows every possible answer and makes the free choices at random. The robber was always found within $11$ rounds. The values for the polarity graphs of order at most $5$ were found by computer only, with \texttt{small\_orders.cpp} and \texttt{order\_five.cpp}. The programs have not been checked by a second method.
+
+We made two searches for earlier work and found no result beyond \cite{BHM} on these graphs. We may have missed some.
+
+\begin{thebibliography}{9}
+\bibitem{BHM} A.~Bonato, M.~A. Huggan and T.~G. Marbach, \href{https://arxiv.org/abs/2008.04896}{The localization number and metric dimension of graphs of diameter 2}, \emph{Contrib. Discrete Math.} 18 (2023), 29--52.
+\bibitem{BEF} J.~A. Bondy, P.~Erd\H os and S.~Fajtlowicz, Graphs of diameter two with no 4-circuits, \emph{Discrete Math.} 200 (1999), 21--25.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+
+\end{document}
