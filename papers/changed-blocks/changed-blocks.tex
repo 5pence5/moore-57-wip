@@ -1,0 +1,298 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={How many blocks must change},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 54}
+\fancyhead[R]{\small\sffamily\color{ink}How many blocks must change}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont How many blocks must change\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Two families of sets contain every pair of points equally often. How many sets must differ, if only a few may differ at each point? Two ends of this question are known. If very few may differ at a point, nothing can differ. If there is no limit, about twice the block size is enough. We show what happens in between. Just above the first end the number jumps. If blocks have $q^2+q+1$ points and share at most one, and at most $q^2$ blocks change at each point, then nothing changes or at least $(q+1)(q^2+1)$ blocks do. The points and planes of a projective space of dimension three show that this is best possible. We apply this to Moore graphs, where a vertex and its neighbours play the part of a block. Fewer than $400$ unlinked vertices of a Moore graph of degree $57$ can be restored in only one way, if no other vertex has more than $49$ neighbours among them. We also show that every second family of blocks gives a second Moore graph, so a graph of degree $57$ with the geometry $\mathrm{PG}(3,7)$ inside it would come as one of a pair. Whether any Moore graph of degree $57$ exists remains open. The main results are proved in Lean.
+\end{abstract}
+
+\section{Results}
+
+Several earlier notes in this series ask how little of a structure determines the rest \cite{Eam26,Eam27,Eam35,Eam40,Eam44}. This note puts several of their bounds on one curve, and the new part is the middle of that curve.
+
+Let $\mathcal T$ and $\mathcal T'$ be finite families of finite sets, called \emph{blocks}. We say that they have \emph{the same pair counts} if any two points, equal or not, lie together in as many blocks of $\mathcal T$ as of $\mathcal T'$. A block is \emph{changed} if it belongs to only one of the two families.
+
+\begin{theorem}\label{thm:main}
+Let $q\ge3$ and $M\ge1$ be integers. Let $\mathcal T$ and $\mathcal T'$ have the same pair counts, and suppose that in each family two different blocks share at most $M$ points. Suppose that the blocks of $\mathcal T$ have at least $M(q^2+q+1)$ points, and that no point lies on more than $q^2$ changed blocks of $\mathcal T$. Then $\mathcal T=\mathcal T'$, or one of the families has at least
+\[
+(q+1)(q^2+1)
+\]
+changed blocks. If $q$ is a prime power, this number is attained for every $M$.
+\end{theorem}
+
+With at most $q$ changed blocks at a point nothing can change. So the number of changed blocks jumps from $0$ to $(q+1)(q^2+1)$ when $q+1$ changes at a point are allowed, and for blocks of $q^2+q+1$ points and $M=1$ it stays exactly there as long as at most $q^2$ are allowed, if $q$ is a prime power.
+
+\subsection*{The whole curve}
+
+The proof gives a bound for every block size. For $2\le c\le n-1$ let
+\[
+u=\Bigl\lceil\frac{n-1}{c-1}\Bigr\rceil ,\qquad \ell(c)=c\,u+(n-c)\max\bigl(u,\lceil c/M\rceil\bigr).
+\]
+
+\begin{proposition}\label{prop:curve}
+Let $\mathcal T\neq\mathcal T'$ have the same pair counts. Suppose that all blocks have $n$ points, that two blocks of the same family share at most $M$ points, and that no point lies on more than $m$ changed blocks of $\mathcal T$. Then each family has at least
+\[
+F_M(n,m)=\min_c\ 1+\Bigl\lceil\frac{\ell(c)-n}M\Bigr\rceil
+\]
+changed blocks, where $c$ runs over the numbers with $2\le c\le\min(Mm,n-1)$ and $u\le m$. If there is no such $c$, then $\mathcal T=\mathcal T'$ after all.
+\end{proposition}
+
+For $M=1$ both ends of the curve are known.
+\begin{itemize}
+\item \textbf{Left end.} If $n>m^2-m+1$, there is no such $c$, and nothing changes. This is a theorem of Deza \cite{Dez74} in other words. For larger $M$ the sharp condition is $n>M(m^2-m+1)$, which follows from work of F\"uredi \cite{Fur81} and was proved directly in \cite{Eam44}. Our argument is weaker there.
+\item \textbf{Right end.} Without a limit at the points, $F_1(n,m)=2n-2$. This is the smallest volume of a Steiner trade, found by Gray and Ramsay \cite{GR00}, and it is also the case $M=1$ of \cite{Eam26}. All possible numbers of changed blocks are known in that case \cite{GR00,KH98}.
+\end{itemize}
+
+For $n=57$ and $M=1$ the curve reads as follows.
+\begin{center}\small
+\begin{tabular}{lcccccccc}
+\toprule
+changes allowed at a point&$\le7$&$8$ to $49$&$50$&$51$&$52$&$54$&$55$&$\ge56$\\
+\midrule
+changed blocks, at least&--&$400$&$394$&$352$&$308$&$214$&$164$&$112$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The curve is exact at both ends and at $(q+1)(q^2+1)$. We do not know whether it is exact elsewhere. For $n=q^2$, $m=q+1$ and $M=1$ it gives $q^3-q$. The derivation of an affine plane of order $q^2$ changes $q^3+q^2$ lines, $q+1$ at each point \cite{Ost64}.
+
+\subsection*{Graphs}
+
+Let $A$ be a graph and $S$ a set of its vertices. Erase all edges that meet $S$. We say that $A$ is \emph{restored in only one way on $S$} if for every graph $B$ on the same vertices, strongly regular with the same parameters and with the same edges outside $S$, some permutation that fixes each vertex outside $S$ is an isomorphism from $A$ to $B$.
+
+\begin{theorem}\label{thm:srg}
+Let $q\ge3$, and let $A$ be a strongly regular graph with parameters $(v,k,\lambda,\mu)$ and $M=\max(\lambda,\mu)\ge1$. Suppose that each vertex outside $S$ has at most $q^2$ neighbours in $S$ and each vertex of $S$ has at most $d$, where
+\[
+M(q^2+q+1)+d\le k\qquad\text{and}\qquad d<q^2+q+1 .
+\]
+If $|S|<(q+1)(q^2+1)$, then $A$ is restored in only one way on $S$.
+\end{theorem}
+
+A \emph{Moore graph} of degree $k$ and diameter two is strongly regular with $\lambda=0$ and $\mu=1$, and has $k^2+1$ vertices. By Hoffman and Singleton \cite{HS60} the degree is $2$, $3$, $7$ or $57$, and existence is open only for $57$. Any $111$ erased vertices of such a graph are restored in only one way, and for some sets of $112$ this can fail \cite{Eam27}. If the erased vertices are not crowded, many more are allowed.
+
+\begin{corollary}\label{cor:57}
+Let $A$ be a Moore graph of degree $57$.
+\begin{enumerate}
+\item[\textup{(a)}] Let $S$ be a set of fewer than $400$ pairwise nonadjacent vertices. If no other vertex has more than $49$ neighbours in $S$, then $A$ is restored in only one way on $S$.
+\item[\textup{(b)}] Let $|S|\le258$. If each vertex outside $S$ has at most $36$ neighbours in $S$ and each vertex in $S$ has at most $14$, then $A$ is restored in only one way on $S$.
+\end{enumerate}
+\end{corollary}
+
+A set of pairwise nonadjacent vertices of this graph has at most $400$ elements. So (a) stops just before the largest possible size. At that size a second way needs a special geometry. We say that $S$ \emph{carries} $\mathrm{PG}(3,q)$ if the vertices of $S$ can be named by the points of this space such that the sets of neighbours in $S$ of the other vertices are exactly its lines, each once.
+
+\begin{theorem}\label{thm:400}
+Let $S$ be a set of $400$ pairwise nonadjacent vertices of a Moore graph of degree $57$. The graph can be restored in more than one way on $S$ if and only if $S$ carries $\mathrm{PG}(3,7)$.
+\end{theorem}
+
+The second graph is obtained by taking the planes of the space instead of its points. That this always gives a Moore graph follows from a more general fact.
+
+\begin{theorem}\label{thm:swap}
+Let $A$ be a Moore graph of degree $k$ and diameter two, and $S$ a set of pairwise nonadjacent vertices. Replace the neighbourhoods of the vertices of $S$ by any sets of $k$ vertices outside $S$, one for each vertex of $S$, such that the old and the new sets have the same pair counts. The result is again a Moore graph.
+\end{theorem}
+
+So for such sets $S$ the ways to restore the graph correspond exactly to the families of $|S|$ sets of size $k$ with the given pair counts. No further condition comes from the graph. In the Hoffman--Singleton graph, where $k=7$, there are sets of $15$ vertices that carry $\mathrm{PG}(3,2)$, a classical description \cite{Bro}. The exchange of points and planes then gives a second graph on the same $35$ other vertices. It is isomorphic to the first, since the graph of degree $7$ is unique \cite{HS60}, but not by a map that fixes those $35$ vertices. We do not know whether a Moore graph of degree $57$ could contain such a set. The degrees $3$, $7$ and $57$ are all of the form $q^2+q+1$, with $q=1,2,7$.
+
+\subsection*{Kept branches}
+
+Let $r$ be a vertex of a Moore graph of degree $57$. The \emph{branch} of a neighbour $c$ of $r$ consists of $c$ and its $56$ other neighbours, the \emph{leaves}. If at least $48$ of the $57$ branches are kept, they determine the graph \cite{Eam35}. For $47$ this is open.
+
+\begin{theorem}\label{thm:47}
+Suppose that two Moore graphs of degree $57$ have the root and $47$ of its branches in common, with the same edges between them, and that no isomorphism of the graphs fixes this common part. Then at least $322$ of the $560$ erased leaves of each graph have a set of kept neighbours that does not occur in the other graph.
+\end{theorem}
+
+So if $239$ of these sets are known to be right, on whatever branches, the whole graph is determined. This uses only the bound of Proposition~\ref{prop:curve}. That bound gives no contradiction for $48$ or $49$ kept branches. The theorems in \cite{Eam35} need one more fact, which is about the edges between erased vertices. So they are not contained in this note.
+
+\subsection*{What was known}
+
+\begin{center}\small
+\begin{tabular}{p{.27\linewidth}p{.66\linewidth}}
+\toprule
+Earlier note&Relation to this one\\
+\midrule
+No.~26, sets from pair counts \cite{Eam26}&For $M=1$ its bound $2n-2$ is the right end of the curve. Its bound for $M>1$ is not contained.\\
+No.~27, erased vertices \cite{Eam27}&The bound $111$ is contained for pairwise nonadjacent vertices. With edges between them it needs the proof given there.\\
+No.~40, strongly regular graphs \cite{Eam40}&Theorem~\ref{thm:srg} allows $q^2$ erased neighbours instead of about $q$, at the price of a bound on $|S|$. The bounds of No.~40 for small sets are not contained.\\
+No.~44, limits at each point \cite{Eam44}&For $M=1$ its bound is the left end of the curve. Its description of the case of equality is used here for Theorem~\ref{thm:400}.\\
+No.~35, kept branches \cite{Eam35}&Not contained. Theorem~\ref{thm:47} adds a statement for $47$ branches.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We searched arXiv, several other archives and the web on 2 January 2027 for bounds on trades with a limit at each point, and found no earlier version of Theorem~\ref{thm:main}. We make no claim of priority. We have not seen the full text of \cite{Dez74,GR00,Ost64}, and rely on abstracts and on quotations by others.
+
+\section{Proof of the bounds}\label{sec:proof}
+
+Let $\mathcal T\ne\mathcal T'$ be as in Theorem~\ref{thm:main}, or as in Proposition~\ref{prop:curve}. Remove the common blocks from both families. The pair counts are still the same. So each point $z$ lies on the same number $t(z)$ of changed blocks of $\mathcal T$ and of $\mathcal T'$.
+
+Let $D$ be a changed block of largest size in the two families together. Then $D$ is not contained in a changed block of the other family. Let $n'=|D|$, and let $N$ be the number of changed blocks in the family of $D$. In Theorem~\ref{thm:main} the blocks of $\mathcal T'$ may be smaller than those of $\mathcal T$. But there is a changed block of $\mathcal T$, since otherwise $t=0$ everywhere, and so $n'\ge M(q^2+q+1)$.
+
+Let $L$ be a largest set of the form $D\cap E$, where $E$ is a changed block of the other family, and $c=|L|$. So $c<n'$. The argument has three steps.
+
+\begin{enumerate}
+\item[(1)] \emph{For $z\in D$ we have $n'-1\le t(z)(c-1)$.} Each other point of $D$ lies with $z$ in $D$, and so also in a changed block of the other family. There are $t(z)$ of these on $z$, and each contains at most $c-1$ other points of $D$.
+\item[(2)] \emph{For $z\in D\setminus L$ we have $c\le M\,t(z)$.} The same $t(z)$ blocks contain all points of $L$. None of them is $E$, so each shares at most $M$ points with $E$.
+\item[(3)] \emph{We have $\sum_{z\in D}(t(z)-1)\le M(N-1)$.} The left side counts the points that $D$ shares with the other changed blocks of its own family.
+\end{enumerate}
+
+\begin{proof}[Proof of Proposition~\ref{prop:curve}]
+Here $n'=n$. Equal sizes give both families the same number of changed blocks, since $\sum_zt(z)=nN$. By (1), $c\ge2$ and $t(z)\ge u$ for all $z\in D$, so $u\le m$. By (2), $t(z)\ge\lceil c/M\rceil$ on the nonempty set $D\setminus L$, so $c\le Mm$. Adding up gives $\sum_Dt\ge\ell(c)$, and (3) gives the bound.
+\end{proof}
+
+\begin{proof}[The two ends for $M=1$]
+If a suitable $c$ exists, then $n-1\le m(c-1)\le m(m-1)$. This is the left end. For the right end, $c=2$ gives $n(n-1)-n+1=(n-1)^2\geq 2n-2$ for $n\ge3$. For $c\ge3$ we have $u\ge2$, so the bound is at least $2c+(n-c)c-n+1$. This is a concave function of $c$ with the value $2n-2$ at $c=3$ and at $c=n-1$. For $c=n-1\ge3$ it equals the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $R=q^2+q+1$ and $\Sigma=\sum_{z\in D}(t(z)-1)$. By (3) it is enough to show that $\Sigma\ge MqR=M(q^3+q^2+q)$, because then $N\ge1+qR=(q+1)(q^2+1)$. We know that $n'\ge MR$.
+
+\emph{Case 1: $c\le M(q+1)$.} If $t(z)\le q$ for some $z\in D$, then (1) gives $n'-1\le q(Mq+M-1)$, so $n'\le M(q^2+q)-q+1<MR$, which is false. So $t\ge q+1$ on $D$, and $\Sigma\ge qn'\ge MqR$.
+
+\emph{Case 2: $c>M(q+1)$.} Let $s=\lceil c/M\rceil$. Then $s\ge q+2$, and by (2) $s\le t(z)\le q^2$ for $z\in D\setminus L$. So
+\[
+\Sigma\ \ge\ \sum_{z\in L}(t(z)-1)+(n'-c)(s-1),\qquad n'-c\ge M(R-s).
+\]
+By (1), $t(z)-1\ge(n'-c)/(c-1)$ for $z\in L$, and hence $\sum_L(t-1)\ge n'-c$. So $\Sigma\ge(n'-c)s\ge Ms(R-s)$. For $q+2\le s\le q^2-1$ the product $s(R-s)$ is smallest at the two ends, where it is
+\[
+(q+2)(q^2-1)=q^3+2q^2-q-2\ \ge\ q^3+q^2+q ,
+\]
+because $q^2-2q-2\ge0$ for $q\ge3$. There remains $s=q^2$. By (1) and $c<n'$ we have $t\ge2$ on $L$, so $\Sigma\ge c+(n'-c)(q^2-1)$. This is smallest for $n'=MR$ and $c=Mq^2$, and
+\[
+\Sigma\ \ge\ Mq^2+M(q+1)(q^2-1)=M(q^3+2q^2-q-1)\ \ge\ M(q^3+q^2+q),
+\]
+because $q^2-2q-1\ge0$.
+
+\emph{The example.} Take the lines of $\mathrm{PG}(3,q)$ as points. Let $\mathcal T$ consist of the sets of all lines through a point, and $\mathcal T'$ of the sets of all lines in a plane. Two lines meet if and only if they are coplanar, and then the point and the plane are unique. Each line has $q+1$ points and lies in $q+1$ planes. So the pair counts agree. All blocks have $q^2+q+1$ lines, two of the same family share one, and each family has $(q+1)(q^2+1)$ blocks. Since $q+1\le q^2$, all assumptions hold for $M=1$. For larger $M$ replace each line by $M$ copies.
+\end{proof}
+
+\section{Proofs for graphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:srg}]
+Let $B$ be a second graph. For $a\in S$ let $A_a$ and $B_a$ be the sets of neighbours of $a$ outside $S$ in the two graphs. Two vertices outside $S$, equal or not, have equally many common neighbours in $A$ and in $B$, and equally many outside $S$. So the families of the sets $A_a$ and $B_a$ have the same pair counts. In each family two of the sets share at most $M$ vertices. We have $|A_a|\ge k-d\ge M(q^2+q+1)>M$, so the sets $A_a$ are all different. Each family has at most $|S|<(q+1)(q^2+1)$ changed blocks. By Theorem~\ref{thm:main} there are none.
+
+So every $A_a$ is some $B_b$. The $|S|$ sets $A_a$ are different, so each of them is $B_b$ for exactly one $b$. After a permutation of $S$ we may assume that $A_a=B_a$ for all $a$. Then $a$ has the same number of neighbours in $S$ in both graphs, at most $d$. Suppose that $a,s\in S$ are adjacent in $A$ and not in $B$. Let $x\in A_s$. The vertices $a$ and $x$ have the same neighbours outside $S$ in both graphs, and the same status as a pair. So they have equally many common neighbours in $S$. In $A$ one of them is $s$, which is not one in $B$. Hence some $b\ne s$ in $S$ is adjacent to $a$ in $B$, with $x\in B_b=A_b$. So the sets $A_b$ for at most $d$ vertices $b\ne s$ cover $A_s$, and $M(q^2+q+1)\le|A_s|\le Md$. This contradicts $d<q^2+q+1$. So $A$ and $B$ have equally many edges in $S$ at each vertex and every edge of $A$ is one of $B$, which gives $A=B$.
+\end{proof}
+
+Corollary~\ref{cor:57} is the case $M=1$ with $q=7$, $d=0$ for (a) and $q=6$, $d=14$ for (b), where $43+14=57$ and $7\cdot37=259$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:swap}]
+Let $B$ be the new graph. For $a\in S$ let $D_a$ be its new set of neighbours. By assumption, two vertices outside $S$ have equally many common neighbours in $B$ as in $A$, and each vertex has degree $k$ in $B$. So we only have to look at pairs that contain some $a\in S$.
+
+Let $u,v\in D_a$ be different. They lie together in a new set, so also in an old one. So their only common neighbour in $A$ is in $S$, and they are not adjacent. This has three consequences. No vertex of $D_a$ is adjacent to another one. A vertex $x\notin S$ has at most one neighbour in $D_a$. And two different sets $D_a$, $D_b$ share at most one vertex, since $u$ and $v$ lie together in only one old set. So in $B$ the vertex $a$ has no common neighbour with any $x\in D_a$, and at most one with every other vertex $x\ne a$.
+
+Now count the paths of length two that start at $a$ in $B$. There are $k(k-1)$. They end at the vertices that are neither $a$ nor adjacent to $a$, and there are $k^2+1-1-k=k(k-1)$ of these. Each is reached at most once, so each is reached exactly once.
+\end{proof}
+
+Conversely, let $B$ be any Moore graph with the same edges as $A$ outside $S$. Each vertex outside $S$ has as many neighbours in $S$ in $B$ as in $A$. So $k|S|$ edges of $B$ join $S$ to the rest, and $B$ has no edge inside $S$. Hence $B$ arises as in the theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:400}]
+The eigenvalues of the graph are $57$, $7$ and $-8$. Hoffman's bound for sets of pairwise nonadjacent vertices is $3250\cdot8/65=400$. In the case of equality every vertex outside $S$ has exactly $8$ neighbours in $S$.
+
+Suppose that there is a second way. The families of neighbourhoods of the vertices of $S$ have the same pair counts, all sets have $57=8^2-8+1$ elements, two share one, and each vertex outside $S$ lies in $8$ of them. Remove the common sets. The rest is not empty. By the theorem on the case of equality in \cite{Eam44}, with $m=8$, it is a disjoint union of exchanges of points and planes of $\mathrm{PG}(3,7)$. Each of them has $400$ points. So there is exactly one, no set was common, and $S$ carries $\mathrm{PG}(3,7)$. There is one vertex outside $S$ for each line, since there are $2850=(7^2+1)(7^2+7+1)$ of both.
+
+Conversely, let $S$ carry $\mathrm{PG}(3,7)$. Replace each neighbourhood, which is the set of lines on a point, by the set of lines in a plane. By the example in Section~\ref{sec:proof} the pair counts are the same, so Theorem~\ref{thm:swap} applies. The lines in a plane do not all pass through one point. So no permutation of $S$ turns one graph into the other.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:47}]
+Let the points be the $47\cdot56$ kept leaves. The blocks are the sets of kept neighbours of the $560$ erased leaves. Each has $47$ points, one in each kept branch, two share at most one, and each kept leaf lies on exactly $10$. Two kept leaves have an erased common neighbour exactly when they are not adjacent and have no kept common neighbour, so the kept part determines the pair counts. We show that $\sum_Dt\ge368$ in the notation of Section~\ref{sec:proof}, where $n'=47$ and $M=1$. Then (3) gives $N\ge1+368-47=322$.
+
+By (1), $t\ge46/(c-1)$ on $D$, and $t\le10$ gives $c\ge6$. By (2), $c\leq10$. For $c=6$ and $c=7$ we get $t\ge10$ and $t\ge8$, so the sum is at least $376$. For $c=8$ we have $t\ge7$ on $L$ and $t\ge8$ elsewhere, which gives $56+39\cdot8=368$. For $c=9$ and $c=10$ we have $t\ge6$ on $L$ and $t\ge c$ elsewhere. This gives $54+38\cdot9=396$ and $60+37\cdot10=430$.
+
+Equal sizes give the same number for both families. If instead no block changes, the erased leaves of the two graphs can be matched so that they have the same kept neighbours. The last part of the proof in \cite{Eam35} then shows that the edges between erased leaves and the erased branches also agree. It only needs more kept than erased branches. So the given agreement extends to an isomorphism, which we excluded.
+\end{proof}
+
+\section{Questions}
+
+\begin{question}
+What is the smallest number of changed blocks when $n=57$, $M=1$, and between $50$ and $55$ changes are allowed at each point?
+\end{question}
+
+\begin{question}
+Theorem~\ref{thm:400} is about pairwise nonadjacent vertices. Can a set of $400$ vertices with edges inside be restored in two ways, if no other vertex has more than $8$ neighbours in it?
+\end{question}
+
+\begin{question}
+Do $47$ branches determine a Moore graph of degree $57$?
+\end{question}
+
+Theorem~\ref{thm:swap} shows that for nonadjacent vertices the graph gives no information beyond the pair counts. In the setting of the last question there are edges between erased vertices, and a proof has to use them.
+
+\section{Lean}
+
+The following are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, without unproved assumptions and with only the three standard axioms: the bound of Theorem~\ref{thm:main} (\texttt{few}), Theorem~\ref{thm:srg} (\texttt{restore\_few}), Corollary~\ref{cor:57} (\texttt{moore57\_independent}, \texttt{moore57\_any}), Theorem~\ref{thm:swap} (\texttt{swap}), and Theorem~\ref{thm:47} (\texttt{changed322}, \texttt{extends\_239}). Proposition~\ref{prop:curve} in general, the example in Theorem~\ref{thm:main} and Theorem~\ref{thm:400} are proved by hand, and no person has checked them. A short program computes the numbers $F_M(n,m)$, and another carries out the exchange in the Hoffman--Singleton graph and checks the result.
+
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{Bro} A.~E. Brouwer, \href{https://aeb.win.tue.nl/graphs/Hoffman-Singleton.html}{Hoffman--Singleton graph}, web page.
+\bibitem{Dez74} M.~Deza, Solution d'un probl\`eme de Erd\H{o}s--Lov\'asz, \emph{J. Combin. Theory Ser. B} 16 (1974), 166--167.
+\bibitem{Eam26} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/recovering-sets}{Sets determined by their pair counts}, Working Paper No.~26, 2027.
+\bibitem{Eam27} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/erased-vertices}{Restoring erased vertices of a Moore graph}, Working Paper No.~27, 2027.
+\bibitem{Eam35} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/kept-branches}{How many branches determine a Moore graph}, Working Paper No.~35, 2027.
+\bibitem{Eam40} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/strongly-regular-erased}{Erased vertices of strongly regular graphs}, Working Paper No.~40, 2027.
+\bibitem{Eam44} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/forced-structure}{How much of a structure determines the rest}, Working Paper No.~44, 2027.
+\bibitem{Fur81} Z.~F\"uredi, \href{https://doi.org/10.1007/BF02579271}{Maximum degree and fractional matchings in uniform hypergraphs}, \emph{Combinatorica} 1 (1981), 155--162.
+\bibitem{GR00} B.~D. Gray and C.~Ramsay, \href{https://combinatorialpress.com/jcmcc-articles/volume-034/on-the-spectrum-of-steiner-vkt-trades-1/}{On the spectrum of Steiner $(v,k,t)$ trades (I)}, \emph{J. Combin. Math. Combin. Comput.} 34 (2000), 133--158.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{KH98} A.~Khodkar and D.~G. Hoffman, \href{https://ajc.maths.uq.edu.au/pdf/18/ocr-ajc-v18-p303.pdf}{On the non-existence of Steiner $(v,k,2)$ trades with certain volumes}, \emph{Australas. J. Combin.} 18 (1998), 303--311.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Ost64} T.~G. Ostrom, \href{https://doi.org/10.2140/pjm.1964.14.1381}{Nets with critical deficiency}, \emph{Pacific J. Math.} 14 (1964), 1381--1387.
+\end{thebibliography}
+\end{document}
