@@ -94,6 +94,7 @@ CHECKS = {
     "central": ("papers/central-vertices/check_central.py",),
     "almost": ("papers/almost-planes/search_small.py",),
     "one-at-a-time": ("papers/one-at-a-time/check_example.py",),
+    "completing": ("papers/completing/check_completing.py",),
 }
 
 
