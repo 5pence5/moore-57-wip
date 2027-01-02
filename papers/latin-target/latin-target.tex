@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Finding a moving target in a Latin square},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 26}
+\fancyhead[R]{\small\sffamily\color{ink}Localization in Latin square graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Finding a moving target\\in a Latin square\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this paper.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In the localization game a target moves on a graph. In each round we choose $m$ vertices and learn the distance from the target to each. The localization number is the least $m$ with which the target can always be found. For the graph of a Latin square of order $n$, Ahirwar et al.\ proved that it lies between $2(n-1)/3$ and $n+O(\log n/\log\log n)$. We prove that it is $(1+o(1))n$ for almost every Latin square, and for the multiplication tables of the groups $PSL(2,q)$. The main step is a lower bound for every Latin square without large sparse boxes. It has been proved in the proof assistant Lean.
+\end{abstract}
+
+\section{Results}
+
+Let $L$ be a Latin square of order $n$. Its \emph{graph} $G(L)$ has the $n^2$ cells as vertices, and two different cells are adjacent if they share a row, a column or a symbol. The \emph{localization game} is played in rounds. A target is at an unknown vertex. In each round we choose at most $m$ vertices, called \emph{probes}, and learn the distance from the target to each. If the answers so far determine the position, we win. If not, the target stays or moves to a neighbour. The \emph{localization number} $\zeta(G)$ is the least $m$ for which we can always win after finitely many rounds.
+
+Ahirwar, Bonato, Gittins, Huang, Marbach and Zaidman \cite{ABGHMZ} proved
+\begin{equation}\label{eq:known}
+\frac{2(n-1)}3\ \le\ \zeta(G(L))\ \le\ n+O\Bigl(\frac{\log n}{\log\log n}\Bigr)
+\end{equation}
+for every Latin square of order $n$. We show that the upper bound is asymptotically right for most of them.
+
+For sets $R,C,S$ of rows, columns and symbols, the \emph{box} $(R,C,S)$ is the set of cells that have their row in $R$, their column in $C$ and their symbol in $S$.
+
+\begin{theorem}\label{thm:main}
+Let $L$ be a Latin square of order $n$ and let $2\le a\le n$ and $t\ge1$ be integers. Suppose that every box with one side of size $a$ and the other two of size at least $t$, in any order, has more than $a(a-1)$ cells. Then $\zeta(G(L))\ge n-t+1$.
+\end{theorem}
+
+On average a box has $|R||C||S|/n$ cells, which is $at^2/n$ here. So we may hope to take $a$ close to $t^2/(2n)$, and the condition then says that no such box has less than about half the average.
+
+\begin{corollary}\label{cor:random}
+There is a constant $K$ such that, with probability tending to $1$ as $n\to\infty$, a uniformly random Latin square $L$ of order $n$ satisfies
+\[
+\zeta(G(L))\ \ge\ n-K\,n^{3/4}\sqrt{\log n}.
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:group}
+Let $L$ be the multiplication table of a group of order $n$ whose nontrivial complex representations all have degree at least $d$. Then $\zeta(G(L))\ge n-2n/d^{1/4}$.
+\end{corollary}
+
+For $PSL(2,q)$ with $q\geq5$ an odd prime power we have $d\ge(q-1)/2$ and $n<q^3/2$, so the localization number is $n-O(n^{11/12})$ at least. With \eqref{eq:known} it is $(1+o(1))n$ in both cases.
+
+\begin{question}
+Is $\zeta(G(L))=(1+o(1))n$ for every Latin square? In the table of $(\mathbb Z/3)^k$ there are empty boxes with all sides $n/3$, so there the theorem cannot give more than about $2n/3$, which is the known bound.
+\end{question}
+
+\section{Proof of the theorem}
+
+The square treats rows, columns and symbols alike, and we call them the three \emph{directions}. A \emph{line} is the set of $n$ cells with a given row, column or symbol. Two lines in different directions share exactly one cell. Two cells that are not adjacent are at distance two.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $m\le n-t$. We show that $m$ probes are not enough. Suppose that before a round the target may be at any cell of $a$ lines in one direction. At the start this is true for any $a$ lines. By symmetry let the lines be columns, and let $J$ be the set of these $a$ columns.
+
+The probes lie in at most $m$ rows. Let $R$ be the set of rows without a probe and $S$ the set of symbols without a probe. Both have at least $n-m\ge t$ members. By assumption the box $(R,J,S)$ has more than $a(a-1)$ cells, so some column $j\in J$ contains at least $a$ of them. None of these is a probe, and a probe is adjacent to such a cell exactly when it lies in column $j$. So these $a$ cells give the same answers: distance $1$ to the probes in column $j$ and distance $2$ to all others. As $a\ge2$, the target is not found.
+
+The $a$ cells lie in one column, so they are in $a$ different rows. In the next round the target may be at any cell of these $a$ rows. So we are in the same situation as before.
+\end{proof}
+
+\section{Proofs of the corollaries}
+
+Both follow by taking $a=\lfloor t^2/(2n)\rfloor$. Then $a(a-1)<at^2/(2n)$, so it is enough that every box with sides $a,t,t$ has at least $at^2/(2n)$ cells. Larger boxes contain such a box.
+
+\begin{proof}[Proof of Corollary~\ref{cor:random}]
+Kwan and Sudakov \cite[Theorem~2]{KS} proved that for some constant $c$, with probability tending to $1$, every box of volume $v=|R||C||S|$ has $v/n$ cells up to an error of at most $c\,(\sqrt v\log n+n\log^2n)$. Let $t=\lceil Kn^{3/4}\sqrt{\log n}\,\rceil$ and $v=at^2$. We may assume $t\le n$. For large $n$ we have $2\le a\le n$ and $a\ge t^2/(4n)$, so
+\[
+v\ \ge\ \frac{t^4}{4n}\ \ge\ \frac{K^4}4\,n^2\log^2n .
+\]
+If $K$ is large enough, both $c\sqrt v\log n$ and $cn\log^2n$ are at most $v/(4n)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:group}]
+The number of pairs $(x,y)\in X\times Y$ with $xy\in Z$ differs from $|X||Y||Z|/n$ by at most $\sqrt{n|X||Y||Z|/d}$. This is the theorem of Gowers \cite{Gow}, in the form of Babai, Nikolov and Pyber \cite{BNP}. Let $t=\lfloor2n/d^{1/4}\rfloor+1$. We may assume $t\le n$. Since $d\le n$ we have $t^2>4n^2/\sqrt d\ge4n$, so $a\ge2$ and $a\ge t^2/(4n)$. Hence
+\[
+at^2\ \ge\ \frac{t^4}{4n}\ >\ \frac{4n^3}d ,
+\]
+which is the same as $\sqrt{n\,at^2/d}<at^2/(2n)$. So every box with sides $a,t,t$ has more than $at^2/(2n)$ cells, and $\zeta(G(L))\ge n-t+1\geq n-2n/d^{1/4}$.
+\end{proof}
+
+\section{Checks}
+
+Theorem~\ref{thm:main} has been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, as \texttt{latin\_lower} in the file \texttt{ProbeLatin.lean} supplied with working paper~18. The proof assumes no unproved statement and uses only the three standard axioms of Lean. The two corollaries use the cited theorems and are not in Lean. No separate reader has checked them.
+
+We searched for later work on the localization number of Latin square graphs and found no improvement of \eqref{eq:known}. We may have missed some.
+
+\begin{thebibliography}{9}
+\bibitem{ABGHMZ} S.~Ahirwar, A.~Bonato, L.~Gittins, A.~Huang, T.~G. Marbach and T.~Zaidman, \href{https://arxiv.org/abs/2109.14669}{Pursuit-evasion games on Latin square graphs}, preprint, 2021.
+\bibitem{BNP} L.~Babai, N.~Nikolov and L.~Pyber, Product growth and mixing in finite groups, \emph{Proc. 19th Annual ACM--SIAM Symposium on Discrete Algorithms} (2008), 248--257.
+\bibitem{Gow} W.~T. Gowers, \href{https://doi.org/10.1017/S0963548307008826}{Quasirandom groups}, \emph{Combin. Probab. Comput.} 17 (2008), 363--387.
+\bibitem{KS} M.~Kwan and B.~Sudakov, \href{https://arxiv.org/abs/1607.04981}{Intercalates and discrepancy in random Latin squares}, \emph{Random Structures Algorithms} 52 (2018), 181--196.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+\end{document}
