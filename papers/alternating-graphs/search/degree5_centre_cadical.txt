@@ -1,0 +1,5 @@
+5 2 A2 0 UNSAT 12.3
+5 2 A1 0 UNSAT 14.8
+5 3 A2 0 UNSAT 18.4
+5 3 A1 0 UNSAT 41.1
+5 2 B 0 UNSAT (rerun by the separate reader)
