@@ -1,4 +1,5 @@
 name = "metricdimension"
+allowNonModules = true
 defaultTargets = ["MetricDimension"]
 
 [[require]]

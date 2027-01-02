@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Planar graphs, projective planes and projective spaces},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 45}
+\fancyhead[R]{\small\sffamily\color{ink}Planar counts, planes and spaces}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\hm}{\operatorname{hom}}
+\newcommand{\fail}{\operatorname{fail}}
+\newcommand{\CC}{C}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Planar graphs tell projective planes\\apart, but not projective spaces\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We prove that two finite projective planes whose incidence graphs receive equally many homomorphisms from every planar graph are isomorphic or dual to each other. We also prove that the incidence graph of a finite projective plane never has quantum symmetry. The proof is short and uses no classification. It has been checked in Lean~4 for all finite projective planes. In higher dimensions the first statement fails. For every even $q$ and every $d\ge3$ we give a symmetric design that is not isomorphic to the design of points and hyperplanes of $\PG(d,q)$, but whose incidence graph has the same number of homomorphisms from every planar graph. The smallest example has $15$ points, and this case has been checked in Lean.
+\end{abstract}
+
+\section{Results}
+
+For graphs $F$ and $G$ let $\hm(F,G)$ be the number of maps from $F$ to $G$ that send edges to edges. We call the numbers $\hm(F,G)$ for all planar $F$ the \emph{planar counts} of $G$. A \emph{magic unitary} is a matrix of projections $u(x,x')$ in a unital $C^*$-algebra $A\neq0$ in which every row and every column has sum $1$. Man\v{c}inska and Roberson \cite{MR20} proved that $G$ and $G'$ have the same planar counts if and only if they are \emph{quantum isomorphic}, which means that there is a magic unitary $u$ with rows indexed by $G$, columns indexed by $G'$ and $A_Gu=uA_{G'}$, where $A_G$ and $A_{G'}$ are the adjacency matrices. A graph $G$ has \emph{no quantum symmetry} if, for $G'=G$, the entries of every such $u$ commute.
+
+The incidence graph of a projective plane has the points and lines as vertices, and a point is joined to the lines through it. A plane and its dual have the same incidence graph.
+
+\begin{theorem}\label{thm:plane}
+If two finite projective planes have quantum isomorphic incidence graphs, then these graphs are isomorphic.
+\end{theorem}
+
+\begin{theorem}\label{thm:sym}
+The incidence graph of a finite projective plane has no quantum symmetry.
+\end{theorem}
+
+It follows that planar counts determine every finite projective plane up to duality. The other graph need not be assumed to come from a plane: \cite{E11} shows that a graph with the planar counts of a plane of order $n$ is the incidence graph of a plane of order $n$. Before this, we knew Theorem~\ref{thm:plane} only when one of the planes is Desarguesian \cite{E11}, and Theorem~\ref{thm:sym} only for the plane of order $2$, by Schmidt \cite{Sch20}.
+
+\begin{theorem}\label{thm:space}
+Let $q$ be even and $d\ge3$. There is a symmetric design with the same parameters as the points and hyperplanes of $\PG(d,q)$ whose incidence graph is quantum isomorphic, but not isomorphic, to that of $\PG(d,q)$.
+\end{theorem}
+
+So planar counts do not determine the graph of points and hyperplanes of a projective space. The example for $\PG(3,2)$ uses matrices of size $4$. They come from the nine products of Pauli matrices in the Mermin--Peres magic square.
+
+Not all designs with equal parameters have equal planar counts. For example, the graph of a cube has a different number of homomorphisms to the designs on $31$ points that come from $\PG(4,2)$ and from the squares modulo $31$, where point $p$ lies in block $b$ if $b-p$ is a non-zero square. The numbers are $364248450$ and $364307970$. We do not know whether $\PG(d,q)$ with $q$ odd and $d\ge3$ is determined by its planar counts.
+
+Chan and Martin \cite{CM24} proved that all Hadamard graphs of one order are quantum isomorphic. Musto, Reutter and Verdon \cite{MRV19} showed how the graphs that are quantum isomorphic to $G$ come from subgroups of the automorphism group of $G$, when $G$ has no quantum symmetry. We found Theorem~\ref{thm:space} in this way, but the proof below is direct.
+
+\section{Basic facts}
+
+Let $u$ be a magic unitary that intertwines the adjacency matrices of the incidence graphs $G$, $G'$ of two finite projective planes. We write $x\sim y$ for adjacency. Two vertices have the same \emph{type} if both are points or both are lines. Different entries in a row or column have product $0$. The relation $A_Gu=uA_{G'}$, and the same relation for the squares of the adjacency matrices, give the following well-known fact.
+
+\emph{If $u(x,x')u(y,y')\ne0$, then $x=y$ if and only if $x'=y'$, $x\sim y$ if and only if $x'\sim y'$, and $x,y$ have the same type if and only if $x',y'$ do.}\hfill$(*)$
+
+Two different vertices $v,x$ of the same type have exactly one common neighbour $c$. If $c'$ is the common neighbour of $v'\neq x'$, then
+\begin{equation}\label{eq:ins}
+u(v,v')u(x,x')=u(v,v')u(c,c')u(x,x'),
+\end{equation}
+since we may insert $1=\sum_wu(c,w)$ and use $(*)$. We say that we \emph{insert} or \emph{delete} $c$.
+
+\begin{lemma}[Schmidt \cite{Sch20}]\label{lem:flag}
+If $x\sim v$ and $x'\sim v'$, then $u(x,x')$ and $u(v,v')$ commute.
+\end{lemma}
+\begin{proof}
+Let $y'\sim v'$ and $y'\ne x'$. The only common neighbour of $x'$ and $y'$ is $v'$, so by $(*)$ we have $u(x,x')u(v,v')u(x,y')=u(x,x')\bigl[\sum_wu(v,w)\bigr]u(x,y')=0$. If $y'\not\sim v'$, then $u(v,v')u(x,y')=0$. Summing over all $y'$ gives $u(x,x')u(v,v')=u(x,x')u(v,v')u(x,x')$, which is self-adjoint.
+\end{proof}
+
+\section{Perspectivities}
+
+Suppose that $v'$ and $o'$ have different types and are not adjacent. Then each neighbour $y$ of $v'$ has exactly one common neighbour $m$ with $o'$. The map $y\mapsto m$ from the neighbours of $v'$ to those of $o'$ is a \emph{perspectivity}. For neighbours $y_1,\dots,y_4$ of $v'$ let
+\[
+\Gamma(v';y_1,\dots,y_4)=\sum_w\ \sum_{c,d\sim w}u(w,v')\,u(c,y_1)u(d,y_2)u(c,y_3)u(d,y_4),
+\]
+where $w$ runs over all vertices of $G$.
+
+\begin{lemma}\label{lem:inv}
+If the perspectivity from $v'$ to $o'$ sends $y_i$ to $m_i$, then $\Gamma(v';y_1,\dots,y_4)=\Gamma(o';m_1,\dots,m_4)$.
+\end{lemma}
+\begin{proof}
+Multiply the left side by $\sum_ou(o,o')=1$ on the right, and the right side by $\sum_wu(w,v')=1$ on the left. We compare the terms for fixed $w$ and $o$. If $w$ and $o$ are adjacent or have the same type, then $u(w,v')u(o,o')=0$, and both terms are $0$, because $u(w,v')$ commutes with the four other factors on the left side.
+
+Otherwise let $\tilde c$ be the common neighbour of $c$ and $o$, for $c\sim w$. The map $c\mapsto\tilde c$ is a bijection from the neighbours of $w$ to those of $o$. Insert $\tilde c$ between $c$ and $o$, delete $c$ between $w$ and $\tilde c$, and use Lemma~\ref{lem:flag}. This gives
+\[
+u(w,v')u(c,y_i)u(o,o')=u(w,v')u(o,o')u(\tilde c,m_i).
+\]
+Since $u(w,v')$ commutes with all $u(c,y_i)$ and $u(d,y_i)$, we can use this four times, from the last factor to the first. So the term for $(w,o,c,d)$ on the left equals the term for $(w,o,\tilde c,\tilde d)$ on the right.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+Let $i\ne m$ be neighbours of $v'$, and let $j,j'$ be neighbours of $v'$ outside $\{i,m\}$. A chain of four perspectivities from $v'$ back to $v'$ fixes $i$ and $m$ and sends $j$ to $j'$.
+\end{lemma}
+\begin{proof}
+This is classical. By duality let $v'$ be a line. Let $k\ne v'$ be a line through $i$. Take points $a\neq i$ on $v'$ and $b\neq i$ on $k$, and a third point $o$ on the line $ab$. Then $o$ is on neither $v'$ nor $k$. Projection from $o$ takes $i,m,j$ to points $i,n,r$ of $k$. Let $o'$ be the point where the lines $om$ and $rj'$ meet. Projection of $k$ from $o'$ takes $i,n,r$ to $i,m,j'$. It remains to check three things.
+\begin{itemize}
+\item The lines $om$ and $rj'$ are different. Otherwise this line contains $m$ and $j'$, so it is $v'$ and contains $o$.
+\item The point $o'$ is not on $v'$. Otherwise $o'=m$, so $rj'$ contains $m$ and $j'$ and is $v'$. Then $r=i$, so the line $oj$ contains $i$ and $j$ and is $v'$.
+\item The point $o'$ is not on $k$. Otherwise $o'=r$, which is not $o$. Then $om=oj$ contains $m$ and $j$ and is $v'$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorems \ref{thm:plane} and \ref{thm:sym}}
+
+\begin{proposition}\label{prop:pencil}
+If $a,b\sim v$ and $i,m\sim v'$, then $u(v,v')u(a,i)$ and $u(v,v')u(b,m)$ commute.
+\end{proposition}
+\begin{proof}
+We may assume that $a\ne b$ and $i\neq m$. Let $e=u(v,v')$, and for $i\sim v'$ let $A_i=e\,u(a,i)$ and $B_i=e\,u(b,i)$. These are projections by Lemma~\ref{lem:flag}. Let $N\ge3$ be the number of neighbours of $v'$. Then $\sum A_i=\sum B_i=e$, $A_iA_j=0$ for $i\ne j$, and $A_iB_i=B_iA_i=0$.
+
+Multiply $\Gamma(v';y_1,\dots,y_4)$ by $e\,u(a,y_1)$ on the left and by $u(b,y_4)$ on the right. Only the term with $w=v$, $c=a$, $d=b$ is left, which is $A_{y_1}B_{y_2}A_{y_3}B_{y_4}$. Lemmas~\ref{lem:inv} and~\ref{lem:three} for $(i,j,m,i)$ and $(i,j,i,m)$ show that
+\begin{equation}\label{eq:const}
+A_iB_jA_mB_i\quad\text{and}\quad A_iB_jA_iB_m\quad\text{do not depend on } j\notin\{i,m\}.
+\end{equation}
+
+\emph{Step 1.} We have $A_iB_jA_mB_i=0$ for different $i,j,m$. Indeed $\sum_jA_iB_jA_mB_i=A_iA_mB_i=0$. The terms $j=i$ and $j=m$ are $0$, and the other $N-2$ terms are equal.
+
+\emph{Step 2.} Fix $s$, and let $S_j=A_sB_jA_s$ for $j\ne s$. Sum $A_sB_jA_sB_mA_s$ over $j$. For $j\neq m$ this gives
+\begin{equation}\label{eq:SS}
+(N-2)S_jS_m=S_m-S_m^2 .
+\end{equation}
+The right side is self-adjoint, so $S_jS_m=S_mS_j$.
+
+\emph{Step 3.} Let $i\ne j$ and $X=S_iS_j$. We show that $X=0$. By \eqref{eq:SS}, $X=S_kS_j$ for all $k\notin\{s,j\}$. So $A_kB_jX=(A_kB_jA_sB_k)A_sS_j=0$ by Step~1, and also $A_jB_jX=0$. Hence $B_jX=\sum_kA_kB_jX=A_sB_jX$. Since $A_sX=X$, we get $S_jX=A_sB_jX$ and $S_j^2X=A_sB_jA_sB_jX=A_sB_jB_jX=S_jX$. Multiply \eqref{eq:SS}, for the pair $(i,j)$, by $X$ on the right. This gives $(N-2)X^2=0$. Since $X$ is self-adjoint, $X=0$.
+
+\emph{Step 4.} By \eqref{eq:SS}, $S_m=S_m^2$ for all $m\ne s$. Let $T=A_sB_m-A_sB_mA_s$. Then $TT^*=S_m-S_m^2=0$, so $A_sB_m=A_sB_mA_s$ is self-adjoint, and $A_s$ and $B_m$ commute.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:plane} and~\ref{thm:sym}]
+We show that all entries of $u$ commute. Let $x\neq y$ have the same type, and $x'\ne y'$ the same type, with common neighbours $v$ and $v'$. By \eqref{eq:ins} and Lemma~\ref{lem:flag}, $u(x,x')u(y,y')=[e\,u(x,x')][e\,u(y,y')]$ with $e=u(v,v')$. By Proposition~\ref{prop:pencil} this equals $u(y,y')u(x,x')$. In the other cases for $x,y$ of the same type both products are $0$ or the entries are equal.
+
+Now let $x$ and $l$ have different types. Choose two neighbours $y\neq z$ of $l$. Then $u(l,l')=\sum u(y,y')u(l,l')u(z,z')=\sum u(y,y')u(z,z')$, where $y'\neq z'$ run over the neighbours of $l'$. Since $u(x,x')$ commutes with every $u(y,y')$ and $u(z,z')$, it commutes with $u(l,l')$.
+
+If $G=G'$, this is Theorem~\ref{thm:sym}. In general the entries generate a commutative $C^*$-algebra that is not $0$. It has a character, which sends $u$ to a permutation matrix $p$ with $A_Gp=pA_{G'}$. This is an isomorphism.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:space}}
+
+Let $q$ be even and $d\ge3$. Write the vector space of dimension $d+1$ over $\F_q$ as $U\oplus W\oplus X$, where $\dim U$ and $\dim W$ are even and at least $2$. Points are vectors $(u,w,x)\neq0$ and hyperplanes are triples of linear forms $(\varphi,\psi,\xi)\ne0$, both up to scalars. Let $q_1$ be the quadratic form $a_1b_1+a_2b_2+\cdots$ on the dual $U^*$ and $q_2$ the same form on $W$, and let $\alpha,\beta$ be their polar forms. So $\beta(w,w')=q_2(w+w')+q_2(w)+q_2(w')$. In $\F_q$ every element has one square root, and $\sqrt{s+t}=\sqrt s+\sqrt t$. Let
+\[
+c(\varphi,w)=\sqrt{q_1(\varphi)q_2(w)} .
+\]
+Then $c(\lambda\varphi,\mu w)=\lambda\mu\,c(\varphi,w)$. Let $G$ be the incidence graph of $\PG(d,q)$, where incidence means $\varphi(u)+\psi(w)+\xi(x)=0$. Let $G'$ have the same vertices, and the incidence
+\[
+\varphi(u)+\psi(w)+\xi(x)+c(\varphi,w)=0 .
+\]
+For $\PG(3,2)$ we have $c(\varphi,w)=\varphi_1\varphi_2w_1w_2$.
+
+We use the character $\chi(t)=(-1)^{\tr t}$ of $\F_q$, where $\tr$ is the trace to $\F_2$. Note that $\tr\sqrt t=\tr t$.
+
+\subsection{The graph $G'$ comes from a symmetric design}
+Let $(u_1,w_1,x_1)$ and $(u_2,w_2,x_2)$ be linearly independent. We show that exactly $q^{d-1}$ triples $(\varphi,\psi,\xi)$ satisfy both equations, as in $G$. It is enough that each combination of the two left sides with coefficients $(\lambda_1,\lambda_2)\neq0$ takes every value equally often. If $\lambda_1w_1+\lambda_2w_2\ne0$, this is seen by varying $\psi$. If this vector is $0$ and $\lambda_1x_1+\lambda_2x_2\neq0$, vary $\xi$. Otherwise $\lambda_1u_1+\lambda_2u_2\ne0$, and the two terms $c(\varphi,\lambda_iw_i)$ are equal and cancel, so we may vary $\varphi$. In the same way each point is on as many hyperplanes as in $G$.
+
+\subsection{The graphs are not isomorphic}
+In $\PG(d,q)$ and in its dual, any two points have a third point that lies on all their common hyperplanes. We show that this fails in $G'$ for $(u_1,w_1,0)$ and $(u_2,w_2,0)$ when $\beta(w_1,w_2)\ne0$. Suppose that $(u_3,w_3,x_3)$ is such a third point. Write $f_i$ for the left side of the equation for the $i$-th point, as a function of $h=(\varphi,\psi,\xi)$. For $\lambda\in\F_q^3$ let $s(\lambda)=\sum_h\chi\bigl(\sum_i\lambda_if_i(h)\bigr)$. The number of $h$ with $f_1=f_2=0$ is $q^{-2}\sum_{\lambda_3=0}s(\lambda)$, and with $f_1=f_2=f_3=0$ it is $q^{-3}\sum_\lambda s(\lambda)$. If they are equal, then for each $\lambda_3$ the sum of $s(\lambda)$ over $\lambda_1,\lambda_2$ equals its value for $\lambda_3=0$, which is $q^{d+1}$ by the previous paragraph. Take $\lambda_3=1$. Then $s(\lambda)\ne0$ needs $\sum\lambda_iw_i=0$, and since $w_1,w_2$ are independent this holds for at most one pair $(\lambda_1,\lambda_2)$. For this pair $s(\lambda)=q^{d+1}$, so $\chi(\sum\lambda_if_i(h))=1$ for all $h$. So $x_3=0$ and, with $u=\sum\lambda_iu_i$,
+\[
+\tr\bigl(\varphi(u)+\textstyle\sum_ic(\varphi,\lambda_iw_i)\bigr)=0\quad\text{for all }\varphi .
+\]
+Since $w_3=\lambda_1w_1+\lambda_2w_2$, the sum of the three terms $c$ is $\sqrt{q_1(\varphi)\lambda_1\lambda_2\beta(w_1,w_2)}$. If $\lambda_1\lambda_2\neq0$, its trace is a quadratic form in $\varphi$ over $\F_2$ that is not linear, a contradiction. If $\lambda_1\lambda_2=0$, then $\tr\varphi(u)=0$ for all $\varphi$, so $u=0$ and the third point is the first or the second.
+
+\subsection{The magic unitary}
+Write $\varphi=(\varphi_1,\varphi_2)$ so that $q_1(\varphi)=\varphi_1\cdot\varphi_2$, where $\varphi_1,\varphi_2\in\F_q^k$ and $2k=\dim U$. On the functions on $W^k$ let $P(\varphi,w)$ be the shift by $(\varphi_{1,r}w)_{r\le k}$, followed by multiplication with the function $(z_r)\mapsto\chi\bigl(\sum_r\varphi_{2,r}\beta(w,z_r)\bigr)$. These are real matrices with one entry $\pm1$ in each row. Moving a shift past a sign function gives
+\[
+P(\varphi,w)P(\varphi',w')=\chi\bigl(\varphi_1\cdot\varphi'_2\,\beta(w',w)\bigr)\,P',
+\]
+where $P'$ is the shift by $(\varphi_{1,r}w+\varphi'_{1,r}w')_r$ followed by the product of the two sign functions. Since $\beta(w,w)=0$, we get
+\begin{equation}\label{eq:P1}
+P(\varphi,w)P(\varphi',w)=P(\varphi+\varphi',w),\qquad P(\varphi,w)P(\varphi,w')=\chi\bigl(q_1(\varphi)\beta(w,w')\bigr)P(\varphi,w+w').
+\end{equation}
+Let $\hat P(\varphi,w)=\chi(c(\varphi,w))P(\varphi,w)=\chi(q_1(\varphi)q_2(w))P(\varphi,w)$. Then \eqref{eq:P1} gives $\hat P(\varphi,w)\hat P(\varphi,w')=\hat P(\varphi,w+w')$. All these matrices have square $1$, so they are symmetric. Hence
+\[
+E^w_s=\frac1{|U|}\sum_{\varphi\in U^*}\chi(\varphi(s))P(\varphi,w)\quad(s\in U),\qquad
+F^\varphi_t=\frac1{|W|}\sum_{w\in W}\chi(t(w))\hat P(\varphi,w)\quad(t\in W^*)
+\]
+are, for each $w$ and each $\varphi$, projections with sum $1$. Define
+\[
+\begin{aligned}
+u\bigl((u,w,x),(u',w',x')\bigr)&=E^w_{u+u'}&&\text{if } w=w',\ x=x',\\
+u\bigl((\varphi,\psi,\xi),(\varphi',\psi',\xi')\bigr)&=F^\varphi_{\psi+\psi'}&&\text{if } \varphi=\varphi',\ \xi=\xi',
+\end{aligned}
+\]
+and $0$ otherwise. Since $P(\lambda\varphi,w)=P(\varphi,\lambda w)$, these entries do not change when both vectors are multiplied by the same scalar. For $w=0$ we have $P(\varphi,0)=1$, so $E^0_s$ is $1$ for $s=0$ and $0$ otherwise, and the same holds for $F^0_t$. So we get a magic unitary on points and one on hyperplanes: for a fixed vector for $x$, add the entries over the multiples of a vector for $x'$.
+
+Finally suppose that $E^w_sF^\varphi_t\neq0$. For every $\mu\in\F_q$ we have $P(\mu\varphi,w)E^w_s=\chi(\mu\varphi(s))E^w_s$ and $\hat P(\varphi,\mu w)F^\varphi_t=\chi(\mu t(w))F^\varphi_t$. Also $\hat P(\varphi,\mu w)=\chi(\mu c(\varphi,w))P(\mu\varphi,w)$. So $\chi\bigl(\mu(\varphi(s)+t(w)+c(\varphi,w))\bigr)=1$ for all $\mu$, and therefore
+\[
+\varphi(s)+t(w)+c(\varphi,w)=0 .
+\]
+For $s=u+u'$ and $t=\psi+\psi'$ this says $\varphi(u)+\psi(w)=\varphi(u')+\psi'(w)+c(\varphi,w)$. So the product of an entry for points and an entry for hyperplanes is $0$ unless the point and the hyperplane are incident in $G$ exactly when their images are incident in $G'$. Together with the row and column sums, this gives $A_Gu=uA_{G'}$. \hfill\qedsymbol
+
+\section{What has been checked}
+
+Theorems~\ref{thm:plane} and~\ref{thm:sym} have been proved in Lean~4 with Mathlib, for all finite projective planes and with the definitions of Section~1. Theorem~\ref{thm:space} has been proved in Lean for $\PG(3,2)$. These proofs use only the three standard axioms. The general case of Theorem~\ref{thm:space} is a proof by hand. The program \texttt{check\_spaces.py} confirms it in whole numbers for $\PG(3,2)$ and $\PG(3,4)$. The theorem of Man\v{c}inska and Roberson is not in Lean. The program \texttt{check\_cube.py} finds the two counts for the cube graph in Section~1.
+
+\begin{thebibliography}{99}
+\bibitem{CM24} A.~Chan and W.~J. Martin, \href{https://arxiv.org/abs/2209.04581}{Quantum isomorphism of graphs from association schemes}, arXiv:2209.04581.
+\bibitem{E11} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/planar-planes}{Planar graphs recognise the Desarguesian planes}, Working Paper No.~11 in this series.
+\bibitem{MR20} L.~Man\v{c}inska and D.~E. Roberson, \href{https://arxiv.org/abs/1910.06958}{Quantum isomorphism is equivalent to equality of homomorphism counts from planar graphs}, arXiv:1910.06958.
+\bibitem{MRV19} B.~Musto, D.~Reutter and D.~Verdon, \href{https://arxiv.org/abs/1801.09705}{The Morita theory of quantum graph isomorphisms}, \emph{Comm. Math. Phys.} (2018), arXiv:1801.09705.
+\bibitem{Sch20} S.~Schmidt, \href{https://arxiv.org/abs/1906.06537}{On the quantum symmetry of distance-transitive graphs}, \emph{Adv. Math.} 368 (2020), 107150.
+\end{thebibliography}
+\end{document}

@@ -57,7 +57,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 
 
 \begin{abstract}
-Conlon, Fox, Sudakov and Zhao call a graph $F$ \emph{countable} if every graph without $4$-cycles contains at least about as many copies of $F$ as its edge densities predict. They asked whether the Petersen graph and the dodecahedron are countable. We show that the Petersen graph is not, and neither is any graph that contains it. The reason is a theorem of plane geometry: in a graph built from points and lines, $14$ edges of a Petersen graph force the last one. We change the rule for that one edge, and no copy is left. The theorems of Pappus and Desargues give two more graphs that are not countable, and the Fano plane gives a third, the Heawood graph. All of these results have been proved in the proof assistant Lean. The question for the dodecahedron remains open.
+Conlon, Fox, Sudakov and Zhao call a graph $F$ \emph{countable} if every graph without $4$-cycles contains at least about as many copies of $F$ as its edge densities predict. They asked whether the Petersen graph and the dodecahedron are countable. We show that the Petersen graph is not, and neither is any graph that contains it. The reason is a theorem of plane geometry: in a graph built from points and lines, $14$ edges of a Petersen graph force the last one. We change the rule for that one edge, and no copy is left. The theorems of Pappus and Desargues give two more graphs that are not countable, and the Fano plane gives a third, the Heawood graph. A general rule builds many more from four-sided tiles on surfaces, and the M\"obius--Kantor graph is one more. All of these results have been proved in the proof assistant Lean. The question for the dodecahedron remains open.
 \end{abstract}
 
 \section{The question}
@@ -87,7 +87,7 @@ The Petersen graph is not countable, and neither is any graph that contains it.
 The same argument works whenever all edges but one determine whether the last one is there.
 
 \begin{theorem}\label{general}
-Let $F$ be a graph without $4$-cycles, and let $st$ be an edge of $F$. Suppose that for every large prime $p$ there is $\sigma\in\mathbb Z/p$ for which the following system has no solution with distinct $a_v$: the unknowns are $a_v,b_v\in\mathbb Z/p$ for $v\in V(F)$, and the equations are
+Let $F$ be a graph without $4$-cycles, and let $st$ be an edge of $F$. Suppose that for infinitely many primes $p$ there is $\sigma\in\mathbb Z/p$ for which the following system has no solution with distinct $a_v$: the unknowns are $a_v,b_v\in\mathbb Z/p$ for $v\in V(F)$, and the equations are
 \begin{equation}\label{system}
 b_u+b_v=a_ua_v\quad(uv\in E(F),\ uv\ne st),\qquad b_s+b_t=a_sa_t+\sigma .
 \end{equation}
@@ -98,6 +98,18 @@ The \emph{incidence graph} of a configuration of points and lines has a vertex f
 
 \begin{theorem}\label{others}
 The Heawood graph and the incidence graphs of the configurations of Pappus and Desargues are not countable.
+\end{theorem}
+
+\textbf{Tiles.} Take a finite, nonempty set of tiles. Each tile $t$ has four different corners $c_0,c_1,c_2,c_3$ in this order, taken from a common set of corners. Put two new vertices $P_t,Q_t$ into each tile. Join $P_t$ to $c_0$ and $c_2$, join $Q_t$ to $c_1$ and $c_3$, and join $P_t$ to $Q_t$. This gives a graph on the corners and the new vertices. Call the tiles \emph{balanced} if the sides $c_0c_1$ and $c_2c_3$ of all tiles are the same pairs, with the same multiplicities, as the sides $c_1c_2$ and $c_3c_0$ of all tiles.
+
+\begin{theorem}\label{tiles}
+If balanced tiles give a graph without $4$-cycles, then this graph is not countable, and neither is any graph that contains it.
+\end{theorem}
+
+The \emph{M\"obius--Kantor graph} has the vertices $0,\dots,7$ and $\ell_0,\dots,\ell_7$, where $\ell_i$ is joined to $i$, $i+1$ and $i+3$ modulo $8$.
+
+\begin{theorem}\label{mk}
+The M\"obius--Kantor graph is not countable.
 \end{theorem}
 
 \section{The example}
@@ -126,7 +138,7 @@ Apply this to $S=A\cap A_u$ and $T=B\cap A_v$ for each of the at most $h^2$ orde
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{general}]
-Since $n^{3/2}=p^3$, Lemma~\ref{spread} gives \eqref{close} with $\delta=h^2p^{-1/2}$, which tends to $0$. The sets $A_v$ have at least $p\lfloor p/h\rfloor\ge n/2h$ elements when $p\ge2h$, so $\hom_A(F,H)\ge(n/2h)^h$. A homomorphism from $F$ to $G$ that sends each $v$ into $A_v$ is a solution of \eqref{system}, and its values $a_v$ are distinct because they lie in different classes. So there is none, and $\hom_A(F,G)=0$. For $\varepsilon<(2h)^{-h}$ the inequality \eqref{count} fails for all large $p$.
+Since $n^{3/2}=p^3$, Lemma~\ref{spread} gives \eqref{close} with $\delta=h^2p^{-1/2}$, which tends to $0$. The sets $A_v$ have at least $p\lfloor p/h\rfloor\ge n/2h$ elements when $p\ge2h$, so $\hom_A(F,H)\ge(n/2h)^h$. A homomorphism from $F$ to $G$ that sends each $v$ into $A_v$ is a solution of \eqref{system}, and its values $a_v$ are distinct because they lie in different classes. So there is none, and $\hom_A(F,G)=0$. For $\varepsilon<(2h)^{-h}$ the inequality \eqref{count} fails for all large $p$ of this kind.
 
 Now let $F^+$ contain $F$. If $F^+$ has a $4$-cycle, it is not countable by \cite[Remark 1.6]{CFSZ}. If not, $F^+$ and the edge $st$ satisfy the hypothesis as well, since a solution for $F^+$ contains one for $F$.
 \end{proof}
@@ -167,8 +179,37 @@ Let $F$ be the incidence graph of a configuration. Read the equations \eqref{sys
 The Lean proofs do not quote these theorems. They check the polynomial identities behind them.
 
 \begin{remark}
-The Heawood graph fails in a stronger way. If $F$ is countable, then a removal lemma holds for $F$ \cite[Corollary 1.2]{CFSZ}. For bipartite $F$ it says that a graph without $4$-cycles on $n$ vertices with $o(n^{|V(F)|-|E(F)|/2})$ copies of $F$ has $o(n^{3/2})$ edges. This is false for the Heawood graph. For an odd prime $p$, take the points $(x,y)$ and the lines $y=mx-k$ over $\mathbb Z/p$, and join a point to the lines through it. The graph has $n=2p^2$ vertices, $p^3=(n/2)^{3/2}$ edges and no $4$-cycle. It contains no Heawood graph, as a copy would be a Fano plane. (This remark is not in our Lean proof.) We do not know whether the removal lemma holds for the Petersen graph, or for the other two graphs of Theorem~\ref{others}.
+The Heawood graph fails in a stronger way. If $F$ is countable, then a removal lemma holds for $F$ \cite[Corollary 1.2]{CFSZ}. For bipartite $F$ it says that a graph without $4$-cycles on $n$ vertices with $o(n^{|V(F)|-|E(F)|/2})$ copies of $F$ has $o(n^{3/2})$ edges. This is false for the Heawood graph. For an odd prime $p$, take the points $(x,y)$ and the lines $y=mx-k$ over $\mathbb Z/p$, and join a point to the lines through it. The graph has $n=2p^2$ vertices, $p^3=(n/2)^{3/2}$ edges and no $4$-cycle. It contains no Heawood graph, as a copy would be a Fano plane. (This remark is not in our Lean proof.) We do not know whether the removal lemma holds for the Petersen graph, or for the graphs of Pappus and Desargues in Theorem~\ref{others}.
 \end{remark}
+
+\section{Graphs from tiles}
+
+\begin{proof}[Proof of Theorem \ref{tiles}]
+Let $p$ be a prime, let $o$ be one of the tiles, and take the edge $P_oQ_o$ as $st$ and $\sigma=1$ in Theorem~\ref{general}. Suppose that \eqref{system} has a solution with distinct $a_v$. Write $\langle u,v\rangle=b_u+b_v-a_ua_v$, so that $\langle u,v\rangle=\langle v,u\rangle$. In a tile with corners $c_0,\dots,c_3$ and new vertices $P,Q$, substitute $b_{c_i}=a_Pa_{c_i}-b_P$ for $i=0,2$ and $b_{c_i}=a_Qa_{c_i}-b_Q$ for $i=1,3$. This gives
+\begin{equation}\label{tile}
+\langle c_0,c_1\rangle\langle c_2,c_3\rangle-\langle c_1,c_2\rangle\langle c_3,c_0\rangle=(a_{c_0}-a_{c_2})(a_{c_1}-a_{c_3})\langle P,Q\rangle .
+\end{equation}
+In every tile except $o$ we have $\langle P,Q\rangle=0$, so the two products on the left are equal. They are not $0$: since $c_i$ and $c_{i+1}$ are joined to different ends of $PQ$, a short calculation gives, for example, $\langle c_0,c_1\rangle=-(a_Q-a_{c_0})(a_P-a_{c_1})\ne0$.
+
+Now multiply over all tiles. The tiles are balanced, so the product of all $\langle c_0,c_1\rangle\langle c_2,c_3\rangle$ equals the product of all $\langle c_1,c_2\rangle\langle c_3,c_0\rangle$. We cancel the equal factors of the tiles other than $o$. So the left side of \eqref{tile} is $0$ for $o$ as well. But the right side is a product of nonzero differences and $\langle P_o,Q_o\rangle=1$, a contradiction.
+\end{proof}
+
+Suppose that a closed surface is cut into four-sided tiles so that a closed walk along the sides has odd length exactly when it reverses the orientation. Then the corners of each tile can be numbered so that the tiles are balanced. Here are three examples.
+\begin{itemize}
+\item The projective plane can be cut into three tiles with four corners in total, such as $1234$, $1342$ and $1423$. They give the Petersen graph.
+\item The surface of a cube has six tiles. They give the incidence graph of the configuration of Desargues.
+\item Take a grid of $m\times n$ squares that wraps around in both directions, where $m,n\ge4$ are even. This cuts a torus into $mn$ tiles. They give a graph with $3mn$ vertices, $5mn$ edges and no $4$-cycle. For $m=n=4$ it has $48$ vertices and $80$ edges. It is bipartite, so it does not contain the Petersen graph. By a computer search it does not contain the Heawood graph, the M\"obius--Kantor graph or the incidence graphs of the configurations of Pappus and Desargues either. So it is not one of the earlier examples in disguise.
+\end{itemize}
+
+\section{The M\"obius--Kantor graph}
+
+\begin{proof}[Proof of Theorem \ref{mk}]
+There are infinitely many primes $p$ with $p\equiv2\pmod3$. Let $p$ be one of them. Take $\sigma=0$ in Theorem~\ref{general}. As before, a solution of \eqref{system} with distinct $a_v$ gives different points $0,\dots,7$ and different lines $\ell_i$ in the plane over $\mathbb Z/p$, where $\ell_i$ contains $i$, $i+1$ and $i+3$ modulo $8$.
+
+No three of the points $0,1,2,5$ are on a line, since any three of them include a point that is joined to the other two by two different lines $\ell_i$. So we can choose projective coordinates with
+\[0=(1,0,0),\quad1=(0,1,0),\quad2=(0,0,1),\quad5=(1,1,1).\]
+The lines $\ell_0$ and $\ell_2$ give $3=(1,1,0)$. By $\ell_1$, $\ell_5$ and $\ell_7$ we can write $4=(0,t,1)$, $6=(y,1,1)$ and $7=(x,0,1)$. Then $\ell_6$, through $6,7,1$, gives $y=x$. Next, $\ell_3$, through $3,4,6$, gives $t=1-x$. Finally $\ell_4$, through $4,5,7$, gives $tx-t-x=0$, which is $x^2-x+1=0$. So $(-x)^3=1$. Since $p\ne3$, we have $-x\ne1$, so $-x$ has order $3$ in the multiplicative group of $\mathbb Z/p$. Then $3$ divides $p-1$, a contradiction.
+\end{proof}
 
 \section{What remains open}
 
@@ -178,7 +219,7 @@ The Heawood graph fails in a stronger way. If $F$ is countable, then a removal l
 
 \section{The Lean proof}
 
-Theorems~\ref{main} and~\ref{others} have been proved in Lean~4 \cite{Lean} with its library Mathlib \cite{Mathlib}, from Definition~\ref{def} as it stands, for graphs $F^+\supseteq F$ without $4$-cycles. So has the method of Theorem~\ref{general}. The case of a $4$-cycle in $F^+$ is quoted from \cite{CFSZ}. There are no added assumptions beyond Lean's three standard axioms. As a check of the definition, the Lean files also prove that a single edge is countable.
+Theorems~\ref{main}, \ref{others}, \ref{tiles} and~\ref{mk} have been proved in Lean~4 \cite{Lean} with its library Mathlib \cite{Mathlib}, from Definition~\ref{def} as it stands, for graphs $F^+\supseteq F$ without $4$-cycles. So has the method of Theorem~\ref{general}. The Lean files also contain the torus graph with $48$ vertices. They do not contain the statement about surfaces or the computer search. The case of a $4$-cycle in $F^+$ is quoted from \cite{CFSZ}. There are no added assumptions beyond Lean's three standard axioms. As a check of the definition, the Lean files also prove that a single edge is countable.
 
 \begin{thebibliography}{9}\small
 \bibitem{CFS5} D.~Conlon, J.~Fox, B.~Sudakov and Y.~Zhao, \href{https://arxiv.org/abs/2004.10180}{The regularity method for graphs with few 4-cycles}, \emph{J. London Math. Soc.} 104 (2021), 2376--2401.

@@ -62,7 +62,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-The metric dimension of a graph is the smallest number of vertices whose distances to a vertex always determine it. Babai proved in 1981 that it is less than $4\sqrt v\ln v$ for every primitive distance-regular graph with $v$ vertices. We show that the power of $v$ falls as the diameter $D$ grows: the metric dimension is less than $2D(1+v^{1/m})\ln v+1$ with $m=\lfloor(D+1)/2\rfloor$. For diameter four we prove the power $1/3$ by a separate argument, so the cube root holds for every diameter from four on. We also show that Babai's method is best possible up to the factor $2D\ln v$. So for diameter three the question is exactly whether the vertices at distance two can outnumber all others too heavily. We show that the usual conditions on the parameters cannot rule this out, by an infinite family that satisfies them all. We also show that no graph belongs to this family, so the question stays open. All theorems have been proved in full in the proof assistant Lean.
+The metric dimension of a graph is the smallest number of vertices whose distances to a vertex always determine it. Babai proved in 1981 that it is less than $4\sqrt v\ln v$ for every primitive distance-regular graph with $v$ vertices. We show that the power of $v$ falls as the diameter $D$ grows: the metric dimension is less than $2D(1+v^{1/m})\ln v+1$ with $m=\lfloor(D+1)/2\rfloor$. For diameter four we prove the power $1/3$ by a separate argument, so the cube root holds for every diameter from four on. We also show that Babai's method is best possible up to the factor $2D\ln v$. For diameter three we prove the power $0.49$. So every primitive distance-regular graph of diameter at least three has a power below Babai's $1/2$. Whether the cube root holds for diameter three stays open. We show that the usual conditions on the parameters cannot prove it, by an infinite family that satisfies them all, and that no graph belongs to this family. All theorems have been proved in full in the proof assistant Lean.
 \end{abstract}
 
 \section{Results}
@@ -88,13 +88,24 @@ Let $G$ be a primitive distance-regular graph with $v$ vertices and diameter $D\
 \]
 \end{theorem}
 
-The second theorem is new only for $D=4$. Examples show that the power cannot fall below $1/D$ for a fixed $D$. In the Johnson graph $J(n,D)$ the vertices are the $D$-subsets of $n$ points. If a set misses two points $x,y$ completely, it does not tell $A\cup\{x\}$ from $A\cup\{y\}$. So a resolving set has at least $(n-1)/D$ members, which is of order $v^{1/D}$.
+Theorem~\ref{thm:cube} is new only for $D=4$. Examples show that the power cannot fall below $1/D$ for a fixed $D$. In the Johnson graph $J(n,D)$ the vertices are the $D$-subsets of $n$ points. If a set misses two points $x,y$ completely, it does not tell $A\cup\{x\}$ from $A\cup\{y\}$. So a resolving set has at least $(n-1)/D$ members, which is of order $v^{1/D}$.
 
 The second bound in \eqref{eq:babai} is nearly exact.
 
 \begin{theorem}\label{thm:lower}
 In every distance-regular graph, $\beta(G)\ge\dfrac{v-1}{v-M}$.
 \end{theorem}
+
+For diameter three Theorem~\ref{thm:diam} gives only the square root. A longer argument goes below it.
+
+\begin{theorem}\label{thm:half}
+Let $G$ be a primitive distance-regular graph with $v$ vertices and diameter three. Then
+\[
+\beta(G)<42\,v^{0.49}\ln v+1 .
+\]
+\end{theorem}
+
+The constant is crude: we only know that this beats the bound of Theorem~\ref{thm:diam} once $v\ge7^{100}$. What matters is that the power is below $1/2$.
 
 \section{Babai's bound and its converse}
 
@@ -190,7 +201,9 @@ If $c_2P>k$, then $kb_3\le2c_2P\le2c_2k_4$. So $2c_2k_3\ge k^2$, the easy case.
 
 \section{Diameter three}
 
-For $D=3$ Theorem~\ref{thm:diam} gives only the square root. If $k_3$ is a largest class, its proof gives the cube root. So let $k_2$ be the largest. By \eqref{eq:b} and Theorem~\ref{thm:lower}, the question is the same as the following one, up to a factor of order $\ln v$.
+\subsection{The cube root}
+
+Let $D=3$. If $k_3$ is a largest class, the proof of Theorem~\ref{thm:diam} gives the cube root. So let $k_2$ be the largest. By \eqref{eq:b} and Theorem~\ref{thm:lower}, the question is the same as the following one, up to a factor of order $\ln v$.
 
 \begin{question}
 Is there a constant $C$ such that $k_2^{2/3}\le C(k+k_3)$ for every primitive distance-regular graph of diameter three?
@@ -278,11 +291,104 @@ and $1-\sigma+\tau>0$, which is a contradiction.
 
 Metsch \cite{Met} proved an earlier theorem on lines of this kind. Parameters of the shape $\{a(p+1),cp,a+1;1,c,ap\}$, to which \eqref{eq:family} belongs, were studied by Juri\v si\'c and Vidali \cite{JV}. We have not been able to read that paper in full.
 
+\subsection{Below the square root}
+
+We now prove Theorem~\ref{thm:half}. In this subsection we write
+\[
+l=a_1,\quad s=b_2,\quad c=c_2,\quad a=a_3,\quad L=v-k_2 .
+\]
+A graph of diameter three that is not primitive because distance zero or three is an equivalence relation is called an \emph{antipodal cover}. This happens exactly when $s=1$ and $a=0$.
+
+\begin{proposition}\label{prop:half}
+Let $G$ be a distance-regular graph of diameter three that is not an antipodal cover. Then $v^{51}\le2^{271}L^{100}$. So $L$ is at least a constant times $v^{0.51}$.
+\end{proposition}
+
+If $k_2$ is the largest class, this and \eqref{eq:b} give Theorem~\ref{thm:half}, as $2^{2.71}<7$. Otherwise the cube root holds.
+
+We outline the proof of the proposition. Every step is in the Lean proof. We may assume $k_2\ge v/2$. Let $X=\lfloor4L^2/v\rfloor+2$. Then $c\le X$, $s\le X$, $k^2\le Xv$ and $v\le2k_2\le2k^2$. We show
+\begin{equation}\label{eq:25}
+k\le2^{60}X^{25}.
+\end{equation}
+Then $v\le2^{121}X^{50}$. As $Xv\le8L^2$, this gives $v^{51}\le2^{121}(8L^2)^{50}=2^{271}L^{100}$. Below, $C$ stands for constants, and we may assume that $k$ is larger than any of the bounds in $X$ that we reach.
+
+Put $y=a-s$. The eigenvalues other than $k$ are the roots of
+\[
+\bigl(x^2-(l-c)x-(k-c)\bigr)(x-y)-sc(x+1).
+\]
+They are real and different. We use two facts. First, $k-a$ divides $sT$ with $T=a^2-la-k$, because $ck_3$ is whole. So $T=0$ or $|T|\ge(k-a)/s$. Second, the multiplicities are whole and have known first and second moments. Roots that are not whole come in groups with equal multiplicity. If no root is whole, all three multiplicities are $(v-1)/3$, and this number divides $k$, which is impossible. So one root at least is whole.
+
+\emph{Case 1: $-1$ is a root.} Then $a=s-1$, and $s\ge2$ because $G$ is not an antipodal cover. If the other two roots are not whole, their sum is a divisor of $2c(s-1)$ and $k\le CX^2$. If they are whole, call them $h$ and $-t$. The multiplicities show that $h+t$, $k+1+s(c-1)$ or $h+1$ divides a polynomial in $s$, $c$ and $t$ that is not zero, according to whether $l=s-2$ and $c=1$, or $l=s-2$ and $c\ge2$, or $l\ne s-2$. In the last case the first fact gives $t\le4X^2$. This yields $k\le CX^{16}$.
+
+\emph{Case 2: one root $-t$ is whole, two are not, and $T\ne0$.} Put $x=t+y$ and $r=l-c+t$. Then $k=tr+c-g$ with $gx=sc(t-1)$. Eliminating the multiplicities gives $|x(r-y)|\le16X^2R$ with $R=|r|+|y|+2|t|$, so $k\le CX^3R$ by the first fact. Hence $|t|$ or $|r|$ is at most $CX^3$. The sign of $\sum m_ix_i=-k$ leaves only $t\ge2$ with $t\le CX^3$. Then $r$ is much larger than $t$ and $y$, the same equation gives $|x|\le57X$, and $t\le x+s\le58X$. Now $k$ is a root of a polynomial of degree three whose coefficients are polynomials in $s,c,t,x$. If its first two coefficients vanish, then
+\[
+cs(t-1)=tx^2,\qquad x(4t^2-2t-1)+c=2t^2(t-1),
+\]
+which contradicts $s\ge t-x$. So $k\le CX^9$.
+
+\emph{Case 3: one root is whole, two are not, and $T=0$.} The whole root is $a$. Comparing the multiplicities gives $a-l\le CX^2$, and then $k\le CX^4$.
+
+\emph{Case 4: all roots are whole and $T=0$.} Put $b=a-l$, so $k=ab$. One root is $a$. The others are $a-s-p$ and $-(b+c-p)$ with
+\begin{equation}\label{eq:bp}
+p(b-1)=d\,(a+1-s-p),\qquad d=c-p .
+\end{equation}
+Here $1\le p<c\le2p$, and $p^3_{33}\ge0$ gives $p\le s$. Put
+\begin{align*}
+D_1&=ca-cs+c+ps, & R_1&=p^3\,d\,s\,(c+s)(c-sd)(cd+sd-c)\,P_1,\\
+D_2&=ca-cs+c-p^2, & R_2&=p^2\,d\,(cs+p^2)(cs-c+p^2)(d^2-c)\,P_2,
+\end{align*}
+with
+\[
+P_1=s^2d^2+csd(d-1)-c^2(c+s),\qquad P_2=(cs+p^2)(d^2-c)-c^2d .
+\]
+The multiplicity of $a$ shows that $D_1$ divides $R_1$, and that of $a-s-p$ shows that $D_2$ divides $R_2$. Not both of $R_1$ and $R_2$ are zero. If $R_2\ne0$, then $a\le CX^{12}$ and $k\le a^2\le CX^{24}$. If $R_2=0$, then $d^2\le2c$. In that case $a\le p^2dU$ with $U\le CX^{10}$, and $pk\le pa+da^2$ by \eqref{eq:bp}. As $d^3\le d^4\le4c^2$, this gives $k\le CX^{25}$.
+
+\emph{Case 5: all roots are whole, $T\ne0$, and $-1$ is not a root.} Some root is $-t$ with $t\ge2$. The differences between $y$ and the three roots are whole numbers, not zero, and the absolute value of their product is $sc|y+1|$. Also $t+y$ divides $sc(t-1)$. With the first fact this gives $t\le32X^5$, and then $k\le CX^{14}$.
+
+\subsection{Where this method stalls}\label{sec:stall}
+
+Two more lists of parameters satisfy the usual conditions and lie below the cube root.
+
+\begin{proposition}\label{prop:lists}
+Let $s=2a+1$. The parameters $\{k,\,k+1-s,\,s;\ 1,\,1,\,k+1-s\}$ satisfy the conditions of Theorem~\ref{thm:family} in both of these cases.
+\begin{enumerate}
+\item[\textup{(a)}] $k=a^2(a^2+1)$ with $a\ge2$. Here $v-k_2$ grows like $v^{5/8}$.
+\item[\textup{(b)}] $k=(a^2+1)\bigl((a^2+1)(a+1)^2-1\bigr)$ with $a\ge2$ even. Here $v-k_2$ grows like $v^{7/12}$.
+\end{enumerate}
+Only finitely many members of each list can belong to a graph.
+\end{proposition}
+\begin{proof}
+The program checks the conditions for all $a$ as identities and signs of polynomials. For the last claim note that $a_1=s-2$ and $c_2=1$. So every edge lies in exactly one clique of $s$ vertices, and the number of these cliques is $vk/(s(s-1))$. This is whole only if $s$ divides $2205$ in (a) and $4455$ in (b).
+\end{proof}
+
+In this proposition $a$ is a free number and not $a_3$. We do not know whether the remaining members exist.
+
+The power $0.49$ comes from Case 4 alone. The others would allow $1/2-1/64$. In Case 4 the usual conditions permit very large degrees. The next table has $s=c$ and $p=c-1$, so the parameters are $\{ab,\,(a+1)(b-1),\,c;\ 1,\,c,\,a(b-1)\}$ with $b$ from \eqref{eq:bp}. All rows satisfy the conditions of Theorem~\ref{thm:family}. The last column is $\ln(v-k_2)/\ln v$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$c$ & $a$ & $b$ & $v$ & exponent\\
+\midrule
+$5$ & $24{,}804$ & $6{,}200$ & $4.7\cdot10^{15}$ & $0.5415$\\
+$10$ & $2{,}534{,}904$ & $281{,}655$ & $5.1\cdot10^{22}$ & $0.5353$\\
+$15$ & $33{,}661{,}054$ & $2{,}404{,}360$ & $4.4\cdot10^{26}$ & $0.5334$\\
+$30$ & $2{,}508{,}093{,}304$ & $86{,}485{,}975$ & $1.6\cdot10^{33}$ & $0.5313$\\
+$75$ & $670{,}381{,}119{,}754$ & $9{,}059{,}204{,}320$ & $4.9\cdot10^{41}$ & $0.5297$\\
+$123$ & $1{,}894{,}284{,}931{,}252$ & $15{,}526{,}925{,}665$ & $7.0\cdot10^{42}$ & $0.5314$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $c\le130$ there are $53$ such parameters with exponent below $5/9$. We do not know whether there are infinitely many, or whether any belongs to a graph. In the rows shown with $c\le75$ we have
+\[
+D_2=(c-1)^2(2c-1)(2c^2-2c+1)(c^2-c+1),
+\]
+and for $c\le2000$ this choice works only if $c$ divides $150$ (we tried $c\ge3$). If such parameters went on without end and with this growth, the conditions used here could not prove a power below $10/21$. A power such as $2/5$ seems to need a new idea about graphs with $k=a_3(a_3-a_1)$.
+
+
 It is also open whether the power $1/D$ is right for every diameter. The first open case after diameter three is diameter four, between $1/4$ and $1/3$.
 
 \section{What has been checked}
 
-Theorems~\ref{thm:diam}, \ref{thm:cube}, \ref{thm:lower}, \ref{thm:family} and~\ref{thm:none}, Proposition~\ref{prop:lines} and the bound \eqref{eq:b} have been proved in full in Lean \cite{Lean} with the library mathlib \cite{Mathlib}. The definitions of distance-regular and primitive are stated there with the distance function of the library, and the proofs use only Lean's three standard axioms. The files are in the \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/metric-dimension/lean}{\texttt{lean}} directory next to this paper. The search for diameter three used floating-point arithmetic and one program, \texttt{search3.cpp} in the same place.
+Theorems~\ref{thm:diam}, \ref{thm:cube}, \ref{thm:lower}, \ref{thm:half}, \ref{thm:family} and~\ref{thm:none}, Propositions~\ref{prop:lines} and~\ref{prop:half} and the bound \eqref{eq:b} have been proved in full in Lean \cite{Lean} with the library mathlib \cite{Mathlib}. The definitions of distance-regular and primitive are stated there with the distance function of the library, and the proofs use only Lean's three standard axioms. The files are in the \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/metric-dimension/lean}{\texttt{lean}} directory next to this paper. Three programs are in the same place. The search for diameter three, \texttt{search3.cpp}, used floating-point arithmetic. Proposition~\ref{prop:lists} was checked with exact algebra in \texttt{two\_lists.py}, and the table in Section~\ref{sec:stall} with exact fractions in \texttt{product\_case.py}. These two are not in Lean.
 
 We searched for earlier work on 2 January 2027 and found no bound for general primitive distance-regular graphs with a smaller power than Babai's. Related results of Kivva \cite{Kiv} and of Pyber and Skresanov \cite{PS} bound the number of vertices that a symmetry must move. We may have missed some. Working paper 37 \cite{P37} treats imprimitive graphs of diameter three.
 

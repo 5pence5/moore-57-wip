@@ -57,7 +57,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-In the game of cops and robbers, Wagner showed in 2013 that $\sqrt{2n}$ cops can catch the robber on every connected graph with $n$ vertices that has diameter two, or is bipartite of diameter three, and conjectured $\sqrt n$ for diameter two. We prove his conjecture up to a factor $1+o(1)$ when any two vertices have a bounded number of common neighbours, and for all strongly regular graphs. Under the same condition $(1+o(1))\sqrt{n/2}$ cops are enough on bipartite graphs of diameter three, which is best possible. Without any condition we show that $(2/\sqrt e+o(1))\sqrt n$ cops are enough in both cases, so $1.4143$ becomes $1.2131$. All of this except the statement on strongly regular graphs has been proved in the proof assistant Lean.
+In the game of cops and robbers, Wagner showed in 2013 that $\sqrt{2n}$ cops can catch the robber on every connected graph with $n$ vertices that has diameter two, or is bipartite of diameter three, and conjectured $\sqrt n$ for diameter two. We prove his conjecture up to a factor $1+o(1)$ when any two vertices have a bounded number of common neighbours, when all degrees are equal and any two vertices have at most $\sqrt n/(\ln n)^2$ common neighbours, and for all strongly regular graphs. For bipartite graphs of diameter three in which any two vertices have a bounded number of common neighbours, $(1+o(1))\sqrt{n/2}$ cops are enough, which is best possible. Without any condition we show that $(2/\sqrt e+o(1))\sqrt n$ cops are enough in both cases, so $1.4143$ becomes $1.2131$. All of this has been proved in the proof assistant Lean.
 \end{abstract}
 
 \section{Results}
@@ -82,6 +82,10 @@ For all $L$ and $\eta>0$ there is an $n_0$ such that the following holds for eve
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}\label{thm:reg}
+For every $\eta>0$ there is an $n_0$ such that $c(G)\le(1+\eta)\sqrt n$ for every connected regular graph $G$ with $n\ge n_0$ vertices and diameter at most two in which any two different vertices have at most $\sqrt n/(\ln n)^2$ common neighbours.
+\end{theorem}
+
 \begin{theorem}\label{thm:srg}
 Every connected strongly regular graph $G$ with $n$ vertices has $c(G)\le(1+o(1))\sqrt n$.
 \end{theorem}
@@ -91,7 +95,9 @@ Here $2/\sqrt e=1.2130\ldots$ From below, the polarity graphs of projective plan
 \subsection{The ideas}
 For Theorem~\ref{thm:few}, let $v$ be a vertex with the fewest neighbours. If it has at most $\sqrt n$, put cops on all of them. They win at once, since every vertex is within distance two of $v$. So let every vertex have at least $\sqrt n$ neighbours. Give each vertex the weight $1/\sqrt n$. The total is $\sqrt n$, and every neighbourhood has weight at least $1$. So $\sqrt n$ cops dominate the graph \emph{fractionally}. We cannot replace the weights by actual cops for the whole graph. But we only need to dominate the neighbours of the robber's place $r$, and we choose after seeing $r$. Each cop stands at a random vertex and can go to any neighbour $q$. There it watches the few vertices that $q$ and $r$ have as common neighbours. By a theorem of Kahn \cite{K1,K2}, which extends one of Pippenger and Spencer \cite{PS}, the cops can choose places so that these small sets are nearly disjoint and cover nearly all neighbours of $r$.
 
-If there are many common neighbours, the sets are not small, and this fails. For Theorem~\ref{thm:main} we use a different argument. Put some cops on random vertices for good. Let the others, the guards, each move next to one of the robber's options. At diameter two a cop can always do this in one move. Suppose every vertex has $d$ neighbours and there are $s$ random cops. A given option is free of random cops with probability about $e^{-sd/n}$. So about $de^{-sd/n}\le n/(es)$ options need a guard, and $s+n/(es)$ is least at $s=\sqrt{n/e}$, where it is $2\sqrt{n/e}$.
+If there are many common neighbours, the sets are not small, and this fails. But in a regular graph only few vertices $q$ can share many neighbours with $r$. For Theorem~\ref{thm:reg} we put two cops at each of about $\frac12\sqrt n$ random places. One of the two goes to a vertex that shares few neighbours with $r$, as before. The other is free to guard an option that was missed, unless it is needed to go to a vertex $q$ that shares many. This seldom happens, so it can be done with twice the usual probability, and nearly all second cops are still left as guards.
+
+Theorem~\ref{thm:main} needs a different argument. Put some cops on random vertices for good. Let the others, the guards, each move next to one of the robber's options. At diameter two a cop can always do this in one move. Suppose every vertex has $d$ neighbours and there are $s$ random cops. A given option is free of random cops with probability about $e^{-sd/n}$. So about $de^{-sd/n}\le n/(es)$ options need a guard, and $s+n/(es)$ is least at $s=\sqrt{n/e}$, where it is $2\sqrt{n/e}$.
 
 This only bounds the average number of free options. When neighbourhoods overlap a lot, the true number at some vertex can be much larger than the average, and the robber will go there. So we do not look at one position. We count robber walks of length about $(\ln n)^2$, and choose the cops one by one so that few walks escape all of them. The guards then take the options through which most of these walks go. Erde \cite{E} also fixes cops one by one against all robber walks, and we take that idea from there. In that proof the cops must stop every walk, which costs a logarithm. Here they stop enough of them for the guards to finish.
 
@@ -152,17 +158,60 @@ But vertices of $A$ may have many more neighbours, and some vertices of $B$ may 
 
 Choose $q$ uniformly in $B^*$ and then $p$ uniformly in $N(q)\subseteq A\setminus H$. Define $\pi$ and $K$ as before. Now $K(p,q)$ is at most $\ell^2/\sqrt b$ times a constant. Put $k=\lceil|B^*|/\sqrt b\,\rceil\le\sqrt b+1$ cops at random places with distribution $\pi$. They wait until the robber is in $B$ when it is their turn. Then they move as in Proposition~\ref{prop:main}, and nearly all vertices of $N(r)\setminus H$ are covered. The estimates are the same, with powers of $\ell$ in place of constants. For those that are missed we use $o(\sqrt b)$ further cops from $A$. Now the robber cannot leave $r$ without being caught, and the spare cop comes to $r$.\qed
 
+\section{Regular graphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reg}]
+Let every vertex have $d=x\sqrt n$ neighbours, and put $\ell=\ln n$. If $x\le1$, cops on the neighbours of one vertex win. If $x\ge\ell^2$, then some $3n\ell/d\le3\sqrt n/\ell$ vertices dominate the graph. So let $1<x<\ell^2$. We often use that for each $u$
+\begin{equation}\label{eq:walks}
+\sum_{p\ne u}\lambda(p,u)=d(d-1).
+\end{equation}
+
+\emph{Case 1: $x>4$.} Let $\eta>0$ be small. Put $k=\lceil(2+\eta)(\sqrt n/x)\ln x\rceil$ cops at independent random vertices $p_1,\dots,p_k$. When the robber is at $r$, each cop moves to a random neighbour. If $p_i\ne u$, cop $i$ is then next to $u$ with probability $\lambda(p_i,u)/d$. Let $h(u)$ be the sum of these probabilities. By \eqref{eq:walks} its mean is $k(d-1)/n=(2+\eta-o(1))\ln x$, and each $i$ contributes at most $1/(x\ell^2)$. So by a Chernoff bound we can choose the places so that $h(u)\ge2\ln x$ for all $u$. Then the expected number of $u\in N(r)$ with no cop next to them is at most $de^{-2\ln x}=\sqrt n/x$. That many more cops, and one for $r$ itself, finish the game as in Proposition~\ref{prop:main}. In total there are at most $\bigl((1+(2+\eta)\ln x)/x+o(1)\bigr)\sqrt n\le0.97\sqrt n$ cops.
+
+\emph{Case 2: $1<x\le4$.} Let $\varepsilon>0$ be small and $L$ large, and put $k=\lceil\frac12\sqrt n\,\rceil$. For different vertices $r$ and $q$ call $q$ \emph{heavy} for $r$ if $\lambda(r,q)>L$, and \emph{light} otherwise. By \eqref{eq:walks} at most $d^2/L=x^2n/L$ vertices are heavy for $r$.
+
+\emph{Places.} Choose $k$ independent random vertices $p_1,\dots,p_k$, and put two cops at each. By Chernoff bounds we can choose them so that the following holds for all vertices.
+
+(i) The sum of $\lambda(p_i,u)/d$ over all $i$ with $p_i\ne u$ is at least $\frac12(x-\varepsilon)$. Its mean is $k(d-1)/n$, and each $i$ contributes at most $1/\ell^2$.
+
+(ii) At most $C\ell$ of the $p_i$ are in $N(q)$, where $C$ is a constant.
+
+(iii) The sum over $i$ of the share of $N(p_i)$ that is heavy for $r$ is at most $C\sqrt n/L+C\ell$. Its mean is at most $kx^2/L$.
+
+\emph{The turn.} Let the robber be at $r$. Call the place $p_i$ \emph{good} if at most half of $N(p_i)$ is heavy for $r$. Both cops at a place that is not good move to independent random neighbours. The second cop at a good place goes to each heavy $q\in N(p_i)$ with probability $2/d$, and otherwise it will be a guard. By (iii), the expected number of second cops that are not guards is at most $2(C\sqrt n/L+C\ell)$.
+
+The first cops at good places only go to light vertices. For $u\in N(r)$ let $b(u)$ be the sum over all good $p_i\ne u$ of the number of light vertices in $N(p_i)\cap N(u)$, divided by $d$. Let $a(u)$ be the expected number of cops moved so far that are next to $u$, where we do not count cops that started at $u$ or went to $r$. Each vertex of $N(p_i)\cap N(u)$ other than $r$ counts $2/d$ in $a(u)$, except for the light ones at good places, which count $1/d$ in $b(u)$. So (i) and (ii) give
+\begin{equation}\label{eq:ab}
+a(u)+2b(u)\ge x-2\varepsilon .
+\end{equation}
+Let $X$ be the set of $u\in N(r)$ that have no cop next to them after these moves. Then $u$ is in $X$ with probability at most $e^{-a(u)}$.
+
+Now take the hypergraph with vertex set $\{1,\dots,k\}\cup X$ in which each good $p_i$ and each light $q\in N(p_i)$ give the edge $\{i\}\cup(N(q)\cap X\setminus\{p_i\})$ of weight $1/d$. Edges have at most $L+1$ vertices. The edges through $i$ and $u$ have weight at most $1/\ell^2$, and those through $u$ and $u'$ have weight at most $\lambda(u,u')\,C\ell/d\le C/\ell$. As before, we take $u$ out of some edges if $b(u)>1$. By Lemma~\ref{lem:kahn} the first cops can move so that the number of vertices of $X$ that are missed is at most
+\[
+\sum_{u\in X}\max(0,1-b(u))+2\varepsilon d .
+\]
+By \eqref{eq:ab} the expected value of this sum is at most
+\[
+\sum_{u\in N(r)}e^{2\varepsilon-x}\,e^{2b(u)}\max(0,1-b(u))\le d\,e^{2\varepsilon-x}\cdot\frac e2=\tfrac12e^{2\varepsilon}\,xe^{1-x}\sqrt n\le\tfrac12e^{2\varepsilon}\sqrt n ,
+\]
+because $e^{2b}(1-b)$ is largest at $b=\frac12$, and $xe^{1-x}\le1$. So for some choice of the moves, the number of missed vertices plus the number of second cops that are not guards is at most $\frac12\sqrt n+C'(\varepsilon+1/L)\sqrt n$, where $C'$ is a constant and $n$ is large. There are $k\ge\frac12\sqrt n$ second cops. So with $C'(\varepsilon+1/L)\sqrt n+2$ further cops, there is a guard for each missed vertex and for $r$. The guards move next to them, and the robber is caught in the next turn. The number of cops is $(1+O(\varepsilon+1/L)+o(1))\sqrt n$.
+\end{proof}
+
+The two cops at one place are what makes this work. With $\sqrt n$ different places, a vertex $u$ that is only reached through heavy vertices would be missed with probability $e^{-x}$, and there would be no guards.
+
 \section{Strongly regular graphs}
 
 \begin{proof}[Proof of Theorem~\ref{thm:srg}]
-Let $G$ have parameters $(n,k,\lambda,\mu)$, so that $k(k-\lambda-1)=\mu(n-k-1)$, and put $\ell=\ln n$. If $k\le\sqrt n$, use $k$ cops. If $k\ge\sqrt n\,\ell^2$, then some $3n\ell/k\le3\sqrt n/\ell$ vertices dominate the graph. Now let $\sqrt n<k<\sqrt n\,\ell^2$. Then $\mu\le2\ell^4$ for large $n$.
+Let $G$ have parameters $(n,k,\lambda,\mu)$, so that $k(k-\lambda-1)=\mu(n-k-1)$, and put $\ell=\ln n$. If $\mu=0$ then $G$ is complete, and one cop wins. So let $\mu\ge1$. Then $G$ has diameter two. As before we may assume $\sqrt n<k<\sqrt n\,\ell^2$. Let $n$ be large. Then $2(k+1)\le n$ and $\mu\le2k^2/n\le2\ell^4$. If also $\lambda\le\sqrt n/\ell^2$, use Theorem~\ref{thm:reg}.
 
-\emph{Case 1: $\lambda\le\sqrt n/\ell^2$ and $k\le4\sqrt n$.} Then $\mu\le17$. Use Proposition~\ref{prop:main} with $C=4$ and $L=17$. Only the neighbours $q$ of $r$ can have $\lambda(r,q)>L$, and the sum over them is at most $k\lambda\le4n/\ell^2$.
-
-\emph{Case 2: $\lambda\le\sqrt n/\ell^2$ and $k=x\sqrt n$ with $x>4$.} Put $s=\lceil2(n/k)\ln x\rceil$ cops at random vertices for good. The expected number of vertices of $N(r)$ with no such cop next to them is at most $k/x^2=\sqrt n/x$. A cop at $q$ changes this number by at most $\mu$ if $q$ is not adjacent to $r$, and by at most $\lambda+1$ if it is. A cop at $r$ only lowers it. The variances of the steps add up to at most $s\bigl(\mu^2+(k/n)(\lambda+1)^2\bigr)\le4n/\ell^3$. So by Freedman's inequality \cite{F} the number is at most $\sqrt n/x+o(\sqrt n)$ for all $r$ together, with positive probability. That many more cops, and one for $r$ itself, finish the game as before. In total there are $\bigl((1+2\ln x)/x+o(1)\bigr)\sqrt n\le0.95\sqrt n$ cops.
-
-\emph{Case 3: $\lambda>\sqrt n/\ell^2$.} The eigenvalues other than $k$ are integers $\vartheta\ge0$ and $-m$, as $k<(n-1)/2$. We have $\vartheta-m=\lambda-\mu$ and $\vartheta m=k-\mu$. So $\vartheta\ge\sqrt n/(2\ell^2)$ and $m\le2\ell^4$. Also $m\ge2$, as $G$ is connected and not complete. Neumaier \cite{N} showed that $\vartheta\le\frac12m(m-1)(\mu+1)-1$, unless $G$ is complete multipartite, a Latin square graph on $m$ families of lines, or the block graph of a Steiner system in which blocks have $m$ points. The inequality is false for large $n$. Two cops win on a complete multipartite graph. In the other two cases each vertex $r$ is in $m$ cliques that contain all of its neighbours, and $m$ cops win: each goes to one of these cliques. In a Latin square graph, a cop's vertex is on a line of another family, which meets the given line. In a block graph, the clique belongs to a point $z$ of the block $r$. If $z$ is not on the cop's block, the cop moves to the block through $z$ and a point of its own.
+So let $\lambda>\sqrt n/\ell^2$. Now about $\ell^5$ cops are enough. Put $s$ cops at independent random vertices. When the robber is at $r$, each cop at distance two from $r$ moves to a random one of the $\mu$ common neighbours of its vertex and $r$. There it is next to $\lambda$ of the $k$ options of the robber. Fix $r$ and $u\in N(r)$. Each of the $\lambda$ common neighbours $q$ of $r$ and $u$ has $k-1-\lambda$ neighbours at distance two from $r$. So a single cop is next to $u$ after its move with probability at least
+\[
+\frac{\lambda(k-1-\lambda)}{n\mu}=\frac{\lambda(n-k-1)}{nk}\ge\frac{\lambda}{2k}\ge\frac1{2\ell^4}.
+\]
+If $n^2(1-1/(2\ell^4))^s<1$, then we can choose the places so that for every $r$ the expected number of $u\in N(r)$ with no cop next to them is less than $1$. Then some choice of the moves leaves none, and one more cop goes next to $r$.
 \end{proof}
+
+The second part shows how shared neighbours can help the cops. It includes the Latin square graphs and the block graphs of Steiner systems with few lines or points, where adjacent vertices share very many neighbours.
 
 \section{Diameter two without conditions}
 
@@ -241,11 +290,11 @@ The same proof works with small changes. Two vertices on one side are at distanc
 
 \section{What was checked}
 
-Theorems~\ref{thm:main} and~\ref{thm:few} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, from the rules of the game to the limit. This includes a form of Lemma~\ref{lem:kahn}. The proofs assume no unproved statement and use only the three standard axioms of Lean. Theorem~\ref{thm:srg} is not in Lean.
+Theorems~\ref{thm:main}, \ref{thm:few}, \ref{thm:reg} and~\ref{thm:srg} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, from the rules of the game to the limit. This includes a form of Lemma~\ref{lem:kahn}. In Lean, Theorem~\ref{thm:srg} does not go through Theorem~\ref{thm:reg}. Small $\lambda$ is done there directly. The proofs assume no unproved statement and use only the three standard axioms of Lean.
 
 \section{Open questions}
 
-Wagner's conjecture $c(G)\le\sqrt n$ for diameter two remains open, also up to a factor $1+o(1)$. What is left are graphs with a vertex $r$ such that many walks $r,u,q$ end at vertices $q$ that share many neighbours with $r$. Then nearly disjoint sets may not exist, and one has to use earlier moves of the robber as well. The proof of Theorem~\ref{thm:main} does this, but it does not use that a guard can often watch more than one option. Can the two arguments be joined?
+Wagner's conjecture $c(G)\le\sqrt n$ for diameter two remains open, also up to a factor $1+o(1)$. Two kinds of graphs are left. In the first, some vertices share more than $\sqrt n/(\ln n)^2$ neighbours. In the second, the degrees differ and many walks $r,u,q$ end at vertices $q$ that share many neighbours with $r$. Our proof of Theorem~\ref{thm:reg} needs about $\frac12\sum_{u\in N(r)}e^{1-d(u)/\sqrt n}$ guards when the robber is at $r$. This is too many if $r$ has many more than $\sqrt n$ neighbours and most of them have only about $\sqrt n$. The robber can go back and forth between vertices of large and small degree, and the cops need two turns to be ready again. The proof of Theorem~\ref{thm:main} counts over many turns. Can the two arguments be joined?
 
 We do not know infinitely many graphs of diameter two that need more than about $\frac12\sqrt n$ cops. Is the constant $1$ right for large $n$?
 
@@ -253,14 +302,12 @@ We do not know infinitely many graphs of diameter two that need more than about 
 \bibitem{AF} M.~Aigner and M.~Fromme, A game of cops and robbers, \emph{Discrete Appl. Math.} 8 (1984), 1--12.
 \bibitem{BB} A.~Bonato and A.~Burgess, Cops and robbers on graphs based on designs, \emph{J. Combin. Des.} 21 (2013), 404--418.
 \bibitem{E} J.~Erde, \href{https://arxiv.org/abs/2611.36721}{A proof of the weak Meyniel conjecture}, preprint, 2026.
-\bibitem{F} D.~A. Freedman, On tail probabilities for martingales, \emph{Ann. Probab.} 3 (1975), 100--118.
 \bibitem{G} J.~Geneson, \href{https://github.com/jgeneson/weak-meyniel}{The weak Meyniel conjecture and a two-thirds exponent for the cop number}, Lean proof, Palomar Registry, 2026.
 \bibitem{K1} J.~Kahn, Asymptotically good list-colorings, \emph{J. Combin. Theory Ser. A} 73 (1996), 1--59.
 \bibitem{K2} J.~Kahn, A linear programming perspective on the Frankl--R\"odl--Pippenger theorem, \emph{Random Structures Algorithms} 8 (1996), 149--157.
 \bibitem{LP} L.~Lu and X.~Peng, On Meyniel's conjecture of the cop number, \emph{J. Graph Theory} 71 (2012), 192--205.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
-\bibitem{N} A.~Neumaier, Strongly regular graphs with smallest eigenvalue $-m$, \emph{Arch. Math. (Basel)} 33 (1979), 392--400.
 \bibitem{NW} R.~Nowakowski and P.~Winkler, Vertex-to-vertex pursuit in a graph, \emph{Discrete Math.} 43 (1983), 235--239.
 \bibitem{PS} N.~Pippenger and J.~Spencer, Asymptotic behavior of the chromatic index for hypergraphs, \emph{J. Combin. Theory Ser. A} 51 (1989), 24--42.
 \bibitem{Q} A.~Quilliot, Jeux et pointes fixes sur les graphes, Th\`ese de 3\`eme cycle, Universit\'e de Paris VI, 1978.

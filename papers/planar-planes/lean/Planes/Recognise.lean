@@ -20,14 +20,17 @@ def inc (P L : Type*) [Membership P L] : SimpleGraph (P ⊕ L) where
   symm := ⟨by rintro (p | l) (q | k) h <;> exact h⟩
   loopless := ⟨by rintro (p | l) h <;> exact h⟩
 
-/-- The chamfered cube as a graph. -/
-def cubeG : SimpleGraph (Fin 16 ⊕ Fin 16) where
+/-- The graph of a pattern. -/
+def patG (E : Pattern) : SimpleGraph (Fin 16 ⊕ Fin 16) where
   Adj x y := match x, y with
-    | .inl i, .inr j => ((i : ℕ), (j : ℕ)) ∈ cube
-    | .inr j, .inl i => ((i : ℕ), (j : ℕ)) ∈ cube
+    | .inl i, .inr j => ((i : ℕ), (j : ℕ)) ∈ E
+    | .inr j, .inl i => ((i : ℕ), (j : ℕ)) ∈ E
     | _, _ => False
   symm := ⟨by rintro (p | l) (q | k) h <;> exact h⟩
   loopless := ⟨by rintro (p | l) h <;> exact h⟩
+
+/-- The chamfered cube as a graph. -/
+abbrev cubeG : SimpleGraph (Fin 16 ⊕ Fin 16) := patG cube
 
 section
 variable {P L : Type u} [Membership P L] [ProjectivePlane P L] [Fintype P] [Fintype L]
@@ -354,12 +357,14 @@ omit [Membership P L] in
 theorem cnt_eq_card (Q : Asg P L → Prop) : cnt P L Q = Nat.card {s : Asg P L // Q s} := by
   rw [cnt, Finset.sum_boole, Nat.card_eq_fintype_card, Fintype.card_subtype]
 
-/-- Every homomorphism of the chamfered cube keeps the colours or swaps them. -/
-theorem homs_cube : (homs cubeG (inc P L) : ℤ) = count P L cube + count (Dual L) (Dual P) cube := by
+/-- Every homomorphism of a connected pattern keeps the colours or swaps them. -/
+theorem homs_pat {E : Pattern} (side : ∀ b c : Fin 16 → Bool, (∀ i j : Fin 16, ((i : ℕ), (j : ℕ)) ∈ E → c j = !b i) →
+    (∀ i, b i = b 0) ∧ ∀ j, c j = !b 0) :
+    (homs (patG E) (inc P L) : ℤ) = count P L E + count (Dual L) (Dual P) E := by
   rw [count, count, cnt_eq_card, cnt_eq_card, ← Nat.cast_add, ← Nat.card_sum, homs]
   refine congrArg _ (Nat.card_congr (Equiv.ofBijective (Sum.elim
-    (fun s => (⟨Sum.elim (fun i => .inl (s.1.1 i)) (fun j => .inr (s.1.2 j)), ?_⟩ : cubeG →g inc P L))
-    (fun s => (⟨Sum.elim (fun i => .inr (s.1.1 i)) (fun j => .inl (s.1.2 j)), ?_⟩ : cubeG →g inc P L))) ?_)).symm
+    (fun s => (⟨Sum.elim (fun i => .inl (s.1.1 i)) (fun j => .inr (s.1.2 j)), ?_⟩ : patG E →g inc P L))
+    (fun s => (⟨Sum.elim (fun i => .inr (s.1.1 i)) (fun j => .inl (s.1.2 j)), ?_⟩ : patG E →g inc P L))) ?_)).symm
   · rintro (i | j) (i' | j') hij
     · exact hij.elim
     · exact s.2 _ _ hij
@@ -384,9 +389,9 @@ theorem homs_cube : (homs cubeG (inc P L) : ℤ) = count P L cube + count (Dual 
     have flip : ∀ x y, (inc P L).Adj x y → y.isLeft = !x.isLeft := by
       rintro (p | l) (q | k) h
       exacts [h.elim, rfl, rfl, h.elim]
-    obtain ⟨h1, h2⟩ := cube_side (fun i => (f (.inl i)).isLeft) (fun j => (f (.inr j)).isLeft)
+    obtain ⟨h1, h2⟩ := side (fun i => (f (.inl i)).isLeft) (fun j => (f (.inr j)).isLeft)
       fun i j hij => flip _ _ (f.map_rel (a := .inl i) (b := .inr j) hij)
-    have hadj : ∀ i j : Fin 16, ((i : ℕ), (j : ℕ)) ∈ cube → (inc P L).Adj (f (.inl i)) (f (.inr j)) :=
+    have hadj : ∀ i j : Fin 16, ((i : ℕ), (j : ℕ)) ∈ E → (inc P L).Adj (f (.inl i)) (f (.inr j)) :=
       fun i j hij => f.map_rel (a := .inl i) (b := .inr j) hij
     rcases h0 : (f (.inl 0)).isLeft with _ | _
     · simp only [h0] at h1 h2
@@ -407,6 +412,8 @@ theorem homs_cube : (homs cubeG (inc P L) : ℤ) = count P L cube + count (Dual 
       · have := hadj i j hij; rw [ha, hb] at this; exact this
       · ext x; rcases x with i | j
         exacts [(ha i).symm, (hb j).symm]
+
+theorem homs_cube : (homs cubeG (inc P L) : ℤ) = count P L cube + count (Dual L) (Dual P) cube := homs_pat cube_side
 end
 
 /-- **The main formula for graphs.** For two planes of one order, the number of homomorphisms from the chamfered

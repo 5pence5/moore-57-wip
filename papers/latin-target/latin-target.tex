@@ -60,7 +60,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-In the localization game a target moves on a graph. In each round we choose $m$ vertices and learn the distance from the target to each. The localization number is the least $m$ with which the target can always be found. For the graph of a Latin square of order $n$, Ahirwar et al.\ proved that it lies between $2(n-1)/3$ and $n+O(\log n/\log\log n)$. We prove that it is $(1+o(1))n$ for almost every Latin square, and for the multiplication tables of the groups $PSL(2,q)$. For the addition table of $(\mathbb Z/3)^k$ it is at most $2n/3+2$. So both known bounds are asymptotically tight. For group tables we find the rule: along a sequence of groups the number is $(1+o(1))n$ exactly when the smallest degree of a nontrivial representation tends to infinity. For cyclic groups, and all groups with a large cyclic quotient, it is $(\frac23+o(1))n$. The general lower bound and the results for $(\mathbb Z/3)^k$ and for cyclic groups have been proved in full in the proof assistant Lean. So has the bound for squares with a large empty box, with a published matching theorem as a hypothesis.
+In the localization game a target moves on a graph. In each round we choose $m$ vertices and learn the distance from the target to each. The localization number is the least $m$ with which the target can always be found. For the graph of a Latin square of order $n$, Ahirwar et al.\ proved that it lies between $2(n-1)/3$ and $n+O(\log n/\log\log n)$. We prove that it is $(1+o(1))n$ for almost every Latin square, and for the multiplication tables of the groups $PSL(2,q)$. For the addition table of $(\mathbb Z/3)^k$ it is at most $2n/3+2$. So both known bounds are asymptotically tight. For group tables we find the rule: along a sequence of groups the number is $(1+o(1))n$ exactly when the smallest degree of a nontrivial representation tends to infinity. For all large abelian groups it is $(\frac23+o(1))n$, and for the symmetric groups it is $(\frac34+o(1))n$. The general lower bound, the result for $(\mathbb Z/3)^k$, the bound for squares with a large empty box, and the results for abelian groups and for symmetric groups have been proved in full in the proof assistant Lean.
 \end{abstract}
 
 \section{Results}
@@ -131,7 +131,22 @@ For every $\varepsilon>0$ there is an $m_0$ such that the table $L$ of every gro
 In particular $\zeta(G(L))=(\frac23+o(1))n$ for the addition table of $\mathbb Z/n$. The target can be found within four rounds.
 \end{theorem}
 
-So along groups $\zeta/n$ has limit $1$ for quasirandom groups and limit $\frac23$ for cyclic groups. We do not know the value for $(\mathbb Z/p)^k$ with a fixed prime $p\ne3$.
+So along groups $\zeta/n$ has limit $1$ for quasirandom groups and limit $\frac23$ for cyclic groups. The second limit holds for all large abelian groups.
+
+\begin{theorem}\label{thm:abelian}
+Let $G_1,G_2,\dots$ be finite groups of orders $n_i$ with $|G_i/G_i'|\to\infty$, where $G_i'$ is the commutator subgroup. Then the localization number for the table of $G_i$ is $(\frac23+o(1))n_i$. In particular this holds for all sequences of abelian groups whose orders tend to infinity.
+\end{theorem}
+
+Values strictly between $\frac23$ and $1$ also occur.
+
+\begin{theorem}\label{thm:signs}
+Fix $r\ge0$. Let $G_1,G_2,\dots$ be finite groups of orders $n_i$ with exactly $2^r$ homomorphisms to $\{1,-1\}$ each, such that the smallest degree of all other irreducible complex representations of $G_i$ tends to infinity. Then the localization number for the table of $G_i$ is
+\[
+\Bigl(\frac23+\frac1{3\cdot4^{\lceil r/2\rceil}}+o(1)\Bigr)n_i .
+\]
+\end{theorem}
+
+For $r=1$ the limit is $\frac34$. This is the case of the symmetric groups, since for $n\ge7$ all representations of $S_n$ except the trivial one and the sign have degree at least $n-1$, and of $PGL(2,q)$ with $q$ odd. For $r=0$ it is $1$, as in Corollary~\ref{cor:rule}. We do not know the value for groups with $|G/G'|$ bounded and a small nonabelian quotient.
 
 
 \section{Proof of the theorem}
@@ -325,9 +340,163 @@ For a cyclic group of order $n$ the probes can be given explicitly, without the 
 For (F4), let $b=7^k$ and colour a residue $i\not\equiv0$ modulo $b$ by its last nonzero digit $c$ in base $7$: colour $1$ for $c\in\{1,6\}$, colour $2$ for $c\in\{2,5\}$ and colour $3$ for $c\in\{3,4\}$. If $i$ has colour $1$ then $2i$ has colour $2$ and $3i$ has colour $3$. The at most six cells left lie on lines with at most eighteen different coordinates. By Dirichlet's theorem there is a bounded multiplier $e\ge1$ such that $ev$ is near a multiple of $n$ for each of these coordinates $v$. Put $q=2eb$, and give a coordinate $v$ the colour of the integer $i$ nearest to $qv/n$; leave out the few $v$ for which $qv/n$ is close to the middle between two integers. The cells with indices near $(i,2i)$, for $i$ of colour $1$, have lines of the three colours, and cells of this kind give $M_1$. Cells with indices near $(2i,-3i)$ give $M_2$. For each of the eighteen coordinates, $qv/n$ is near a multiple of $b$. So on these lines the other two coordinates of a cell have the same colour. The argument above then applies.
 \end{remark}
 
+\section{Other groups}\label{sec:groups}
+
+Here we prove Theorems~\ref{thm:abelian} and~\ref{thm:signs}. We measure numbers of probes as shares of $n$, and $o(1)$ is for $n\to\infty$ with the quotient under consideration fixed. Let $\pi:G\to Q$ be a homomorphism onto a finite abelian group, written additively. A line has the \emph{class} $\pi(x)$, $\pi(y)$ or $\pi(xy)$ in $Q$, and the \emph{type} of a cell is the triple of classes of its row, column and symbol. Each class has $n/|Q|$ lines in each direction. We may apply automorphisms of $Q$ and add constants to the classes of rows and columns. We may also replace the class of a symbol by its negative. Then types are the triples with a given sum.
+
+\subsection*{Placing probes} A \emph{weighting} gives each cell a weight $w\ge0$ with $w=O(1/n)$ such that the weights on each line add up to at most $1$. We get one by giving weights to types. A line on which the sum is $1$ is \emph{full}.
+
+\begin{lemma}\label{lem:place}
+For every $\varepsilon>0$ and every weighting of a large Latin square, and for any bounded set of lines, there is a set of at most $\sum w+\varepsilon n$ probes and a set of at most $\varepsilon n$ lines, called heavy, which contains the given ones, such that every heavy line has at least three probes, no other line has more than one, every other full line has one, and a probe on a line that is not heavy has positive weight.
+\end{lemma}
+
+\begin{proof}
+Lines and cells form a $3$-uniform hypergraph with weights at the edges. The theorem on matchings gives a set $M$ of at most $\sum w+o(n)$ cells of positive weight, no two on a line, that misses only $o(n)$ full lines. For a small $\gamma$ choose each line with probability $\gamma$. With positive probability at most $4\gamma n$ lines of each direction are chosen and every line has at least three cells whose other two lines are chosen. Let the chosen and the given lines be heavy, and also the full lines missed by $M$, and remove from $M$ all cells on a chosen or given line and let their lines be heavy. Then add for each heavy line three cells whose other lines are chosen.
+\end{proof}
+
+We also use it if half of the lines in a class, chosen at random, get a different weight. Then the sums on the lines are within $o(1)$ of the intended values, which changes nothing.
+
+A line with a probe is \emph{hit}. If the target is on a heavy line, the three probes there show it. If exactly one line of the target is hit, we know this line if it is heavy, and otherwise the one probe $p$ on it, and then it is one of the three lines of $p$. In the next round we make these lines heavy, and call them \emph{named}. If two probes answer that are not on a common line, there are at most six cells left.
+
+\subsection*{Two cells on a line}
+\begin{lemma}\label{lem:pair}
+If the target is in a set of two cells on a common line, $(\frac23+\varepsilon)n$ probes find it after its next move, in every large group.
+\end{lemma}
+\begin{proof}
+By symmetry let the cells be $(1,1,1)$ and $(1,g,g)$. We colour $G$ with three colours so that $f(x)=f(x^{-1})=f(xg)$ for all but $o(n)$ elements $x$. In the graph with edges $\{x,x^{-1}\}$ and $\{x,xg\}$ a ball of radius $r$ has $O(r^2)$ elements. So we can cut it into bounded pieces by removing $o(n)$ edges, and we colour the pieces at random. Give the row $x$, the column $x$ and the symbol $x$ the colour $f(x)$. The five lines through the two cells are row $1$, columns $1$ and $g$, symbols $1$ and $g$. On each of them the other two lines of a cell have the same colour, up to $o(n)$ cells: the cells are $(1,y,y)$, $(x,1,x)$, $(x,g,xg)$, $(x,x^{-1},1)$ and $(x,x^{-1}g,g)$. Now the argument for the last round in Section~6 works without change.
+\end{proof}
+
+So we win if the target is on a known line and another probe answers, since this leaves at most two cells of the line. We write $S(\ell,Y)$ for the state where the target is on the known line $\ell$ and its second line is in the set $Y$ of lines.
+
+\begin{lemma}\label{lem:sixcells}
+Let $p$ be a prime, and let $G$ have the quotient $(\mathbb Z/p)^k$ with $k$ large. If the target is in a set of at most six cells, $(\frac23+\varepsilon)n$ probes find it after its next move.
+\end{lemma}
+\begin{proof}
+Let $F$ be the subgroup generated by the classes of the lines through the six cells. It is bounded. Colour the classes $v\notin F$ at random by a function of $\{v,-v\}$ modulo $F$. The classes of a cell, with the sign for symbols changed, have sum zero. So on each of the special lines the other two lines of a cell have the same colour. Continue as in Section~6.
+\end{proof}
+
+\subsection*{Quotient $\mathbb Z/3$} Let the classes have sum $0$. Then they are all equal or all different. We use the three types $(r+j,c+j,s+j)$ with $j=1,2$ at weight $\frac13$ each, where $r+c+s=0$. So the classes $r,c,s$ are left out, and the share is $\frac23$.
+
+\emph{Rounds one and two.} Leave out $(0,0,0)$. A cell with two unhit lines has three. So two lines are hit, or the target has the type $(0,0,0)$. In the second case leave out $(1,1,1)$ next, and two lines are hit.
+
+\emph{Two probes.} Let them have types $(i,i,i)$ and $(j,j,j)$. If $i=j$, all lines of the cells left have class $i$. Leave out another class. Then each target is on a named line and one more probe answers. If $i\ne j$, leave out the third class. We win on named lines of class $i$ or $j$, and otherwise we get $S(\ell,Y)$ with $Y$ one class.
+
+\emph{From $S(\ell,Y)$.} Let all classes be $0$. Leave out $(1,1,1)$. The target can have the type $(0,0,0)$ and is seen by three probes of this type, which is the case $i=j$. Or it has the type $(1,0,2)$, $(2,0,1)$, $(1,2,0)$ or $(2,1,0)$, and is seen by one probe of type $(0,0,0)$ and one of type $(2,2,2)$. Then no named row has class $0$. Now leave out all rows of class $0$, half of the columns of each of the classes $0$ and $1$, and half of the symbols of each of the classes $0$ and $2$. This is the average of two patterns $(r,c,s)$. On each named line we win or get $S(\ell,Y)$ with $Y$ at most half of a class. Then play the previous round again, with no weight on cells of type $(0,0,0)$ that have both their column in $Y$ and their symbol in the set that belongs to $Y$. Now the probe of type $(0,0,0)$ that answers tells us its line, and we win.
+
+\subsection*{Quotient $(\mathbb Z/p)^k$ with $p\ge5$} Fix a subgroup of index $p$, and let the classes be in $\mathbb Z/p$. By Lemma~\ref{lem:sixcells} we win when two probes answer. Write $p=3m+\rho$ with $\rho\in\{1,2\}$. In each round an interval $[a_i,a_i+m]$ of classes may be unhit in direction $i$, all other classes are full, and the total weight is $\frac23$. We show below that there are such weights. Some lines in the intervals are hit as well. This can only help, as long as we know which line is hit.
+
+\emph{Round one.} Let the sum of the classes be $-1$, and leave out $[0,m]$ in each direction. Three unhit lines have a sum in $[0,3m]$. For $\rho=2$ this is impossible. For $\rho=1$ they all have class $m$. In this case we use, inside the cells of type $(m,m,m)$, the same weighting again for a subgroup of the kernel, and so on up to a bounded depth. So some line is hit. If only one is hit, the other two are in $[0,m]$.
+
+\emph{Round two.} Now the target is on a named line or has a line in $[0,m]$. Leave out $[h_i,h_i+m]$, where $(h_1,h_2,h_3)$ is a permutation of $(\frac{p+1}2,\frac{p+1}2,\frac{p-1}2)$ for $\rho=2$ and of $(\frac{p-1}2,\frac{p-1}2,\frac{p+1}2)$ for $\rho=1$. We call the direction of the third entry \emph{odd}. These intervals do not meet $[0,m]$.
+
+Suppose first that the target has a line in $[0,m]$, and that its other two lines are unhit. The sum of these two is in $[h_i+h_j,h_i+h_j+2m]$ with $h_i+h_j\in\{p-1,p,p+1\}$. Comparing with the sum $-1$, we see that the class of the hit line is $0$ in the odd direction, or is $m$ in one of the other directions if $\rho=1$, and that no other case is possible. In each case both unhit classes are at ends of their intervals, so each is one class. For $\rho=2$ we know the direction. For $\rho=1$ we know it from the probe that answers, unless this probe has the type $(m,m,m)$, or has the class $m$ in one of the directions that are not odd and $0$ in the odd one. The first type will get no weight. In the second the remaining class is $2m$, which is strictly inside an unhit interval, and our weights do not use it. So we get $S(\ell,Y)$ where $Y$ is one class.
+
+On a named line of direction $i$ and class $x$ we win, or get $S(\ell,Y)$ where $Y$ is an interval of $m+1-|x-x_i|$ classes, with $x_i=-m-1-(h_j+h_k-p)$. If $\rho=1$ we want at most $m$ classes. So no named line may have $x=x_i$. We choose the odd direction accordingly. This is possible unless the classes of the three named lines are $-m-1$, $-m-1$ and $-m$ in some order, and such types will get no weight in round one.
+
+\emph{Rounds three and four.} Let $\ell$ have class $0$, let the sum be $0$ and $Y\subseteq[0,d-1]$. Leave out the intervals that start at the following classes, for $\ell$'s direction and the two others.
+\begin{center}
+\begin{tabular}{l|ccc}
+$\rho=2$, $d=m$ & $-m-1$ & $2m+1$ & $m+2$\\
+$\rho=2$, $d=m+1$ & $-m$ & $2m+1$ & $m+1$\\
+$\rho=1$, $d=m-1$ & $-m$ & $2m$ & $m+2$\\
+$\rho=1$, $d=m$ & $-m$ & $2m$ & $m+1$
+\end{tabular}
+\end{center}
+All lines in $Y$, and all third lines that belong to $Y$, are hit. Adding up the intervals shows that a target on one of these lines, but not on $\ell$, has a second hit line. If the target is on $\ell$, then in the first and third row the other two lines cannot both be unhit. So we win. In the second and fourth row they can be unhit for one class only, and we get $S(\ell,Y)$ with one class. Since $m\ge1$, and $m\ge2$ if $\rho=1$, we then use the first or the third row.
+
+\emph{Weights.} Let the hit classes be $1,\dots,L$ in each direction, with $L=2m+\rho-1$, after a shift, and let $s$ be the sum modulo $p$.
+
+\begin{lemma}\label{lem:hexagon}
+For $c\ge1$ there are random variables $X,Y,Z$ with $X+Y+Z=3c+1$ such that $X$ is uniform on $\{0,\dots,2c\}$ and $Y$ and $Z$ are uniform on $\{1,\dots,2c\}$.
+\end{lemma}
+\begin{proof}
+We want a nonnegative $2c\times2c$ matrix $(a_{ij})$ that vanishes for $|i-j|>c$, with sum $2c+1$ in each row and column and sum $2c$ on each diagonal $i-j=d$ with $|d|\le c$. Then we choose $(i,j)$ with probability proportional to $a_{ij}$, and put $X=c-i+j$, $Y=i$ and $Z=2c+1-j$. For $c=1$ let $a_{ij}=1$ for $i=j$ and $2$ for $i\ne j$. For $c\ge2$ put $a_{ii}=1$, and for $i\ne j$ with $|i-j|\le c$
+\[
+a_{ij}=\frac{2(k-1)}{c-1},\qquad k=\max\bigl(|i-j|,\ i-c,\ c+1-i,\ j-c,\ c+1-j\bigr).
+\]
+The places with a given $k$ form a hexagon around the centre of the matrix. It meets the diagonals with $0<|d|<k$ in two places each and those with $|d|=k$ in $k$ places. So the sum on a diagonal with $|d|=e>0$ is $\frac2{c-1}\bigl(e(e-1)+\sum_{k=e+1}^{c}2(k-1)\bigr)=2c$. The sum on the main diagonal is $2c$. The rows $c+e$ and $c+1-e$ with $1\le e\le c$ meet the hexagons in the same way outside the main diagonal, which gives $2c$ again, and the diagonal entry is $1$.
+\end{proof}
+
+Averaging over the three directions, we get a weighting of triples with sum $3c+1$ that fills the classes $1,\dots,2c$ and gives the class $0$ the weight $\frac c{3c+1}$. By reflection there is one for the sum $3c+2$ with $2c+1$ in place of $0$. For the sum $3c$ the triples $(i+1,\,i+c,\,2c-1-2i)$ with $0\le i<c$ and $(i+1,\,i+1-c,\,4c-2-2i)$ with $c\le i\le2c-2$ cover $1,\dots,2c-1$ once.
+
+Choose $S\equiv s$ with $0\le S\le p+\rho$, fill the classes from $1$ upwards with triples of sum $S$, and those from $L$ downwards with triples of sum $p+S$. Measured from above, the second sum is $S'=p+\rho-S$. If $\rho=1$ and $S=3c+1$, then $S'=3(m-c)+1$, all classes are full, and the unhit ones get less than $\frac23$. If $\rho=2$ and $S=3c$, then $S'=3(m+1-c)+1$, and the same holds with $\frac13$. If $\rho=1$ and $S=3c$, then $S'=3c'+2$ with $c'=m-c$, and the class $g=2c$ has the weight $\frac{c'}{3c'+1}$ and lacks $\mu=\frac{2c'+1}{3c'+1}$. We add the three types with entries $g,g,-c$, with weight $\frac\mu2$ each. The total is $L+\frac\mu2\le2m+\frac23$. If $\rho=2$ and $S=3c+2$, then $S'=3(m-c)+2$, and the class $g=2c+1$ lacks $\mu\le\frac12$ if $1\le c\le m-1$. We proceed in the same way, and the total is at most $2m+1+\frac14$. The remaining cases are symmetric, except for $\rho=2$ and $s\in\{0,2\}$, which do not occur above. In all cases the total is at most $\frac{2p}3$, in units of $n/p$.
+
+In round one with $\rho=1$ we have $s=0$. We use Lemma~\ref{lem:hexagon} with $c=m$ and give the type $(m,m,m)$ the weight $\frac23-\frac m{3m+1}$.
+
+It remains to remove the excluded types for $\rho=1$. In the construction they are the cells with $Y=c$ and $Z=c+1$ and their images, where $c=m$ in round one and $c=\frac m2$ in round two. Write cells as differences of $(Y,Z)$ from this one. Moving weight $1$ from $(0,0),(c-1,-c),(-1,1-c)$ to $(0,-c),(c-1,1-c),(-1,0)$ changes no class and empties $(0,0)$. This needs $c\ge2$, and $c\ge3$ if two cells are to be emptied as in round one. So it works for $p\ge13$. For $p=7$ a linear programme gives weights for suitable intervals. \hfill$\qed$
+
+\subsection*{Quotient $(\mathbb Z/2)^{2m}$} Identify the quotient with $\mathbb F_4^m$, where $\mathbb F_4=\{0,1,\omega,\omega^2\}$, and change the classes so that the types are the triples with $x+\omega y+\omega^2z=0$. Then the three classes are equal or all different, and two of them with their directions give the third. Probes of types $(v,v,v)$ can leave out every set $U$ of classes, the same in each direction, at the cost $1-4^{-m}|U|$. We reach $|U|=\frac{4^m-1}3$ in every round.
+
+Let $X_0=\emptyset$, and let $X_j\subset\mathbb F_4^j$ be the union of a full coset of a subspace of index four and a copy of $X_{j-1}$ in another coset. It has $\frac{4^j-1}3$ elements. We call a set $U$ \emph{transversal about} $c$ if $U-c$ contains at most one element of each set $\{v,\omega v,\omega^2v\}$ with $v\neq0$, and not $0$. Then no cell with one line of class $c$ has both other lines in $U$. By induction $X_j$ is transversal about some $c$, which lies in the coset of $X_{j-1}$.
+
+If all lines on which the target can be have classes in a subspace $V$, we leave out a transversal set of cosets of $V$ outside, and then a cell with exactly one line in $V$ has a second hit line. Inside $V$ we may leave out $\frac{|V|-1}3$ classes, and the sizes add up. So we describe the moves inside $V=\mathbb F_4^j$. We leave out a full coset $f$ and a copy of $X_{j-1}$ in a coset $g$. Suppose that one line is hit and two are unhit. Then these two are in $f,g$, in $g,f$ or in $g,g$, and the coset of the hit line decides which. The states are as follows.
+\begin{itemize}
+\item[$\Omega_j$:] The target has a line in $X_j$ or is on a named line. After the first round we are in $\Omega_m$, $\Omega_{m-1}$ or $\Sigma_m$. Let $f,g$ be the two cosets that do not meet $X_j$, with $f$ not the coset of the named line. We get $\Sigma_j$ or $S_{j-1}$.
+\item[$\Sigma_j$:] The target is on a named line, or has a line in $E$, which consists of copies of $X_{j-1}$ in the same two cosets in each direction, neither of them the coset of the named line. Let $f$ be the fourth coset and $g$ that of the named line. In the two cosets of $E$ use the types $(c+v,c+\omega v,c+\omega^2v)$ with $c$ as above, so that each probe has at most one line in $E$ and we know the direction of the hit line. We get $S_{j-1}$.
+\item[$S_j$:] This is $S(\ell,Y)$ with $Y$ a set $X_j$. Let $\ell$ have class $0$, let $Y$ be the coset $0$ with a part of $\omega^2$, and the third set the coset $0$ with a part of $\omega$. Let $f=1$ and $g=\omega$, with the copy in $g$ disjoint from the third set. We get $S_{j-1}$ or $\Sigma_j$.
+\end{itemize}
+So we come to $S_1$, where $Y$ is one class, unless two probes $p,q$ answer before.
+
+\emph{Two probes.} Let $p$ have the type $0$. We can choose the identification with $\mathbb F_4^m$ such that the twelve named lines have classes in one line $\Lambda=\{0,1,\omega,\omega^2\}$ over $\mathbb F_4$. Outside leave out a transversal set of cosets, and inside one class $r,c,s$ for each direction with $r+\omega c+\omega^2s=0$. On a named line of these classes we get $S_1$, and on all others we win. In particular we win if no named line has these classes.
+
+\emph{The state $S_1$.} Let $\ell$ and $Y$ have class $0$. In $\Lambda$ leave out the class $1$ and use the types $t_1=(0,\omega^2,\omega)$, $t_2=(\omega,0,\omega^2)$ and $t_3=(\omega^2,\omega,0)$. The direction and the class of a hit line give the type of the probe on it. These are the possible types of a target in $\Lambda$, and the types of the probes on its lines:
+\begin{center}
+\begin{tabular}{c|ccc}
+target & row & column & symbol\\\hline
+$(0,0,0)$ & $t_1$ & $t_2$ & $t_3$\\
+$(1,0,\omega)$ & -- & $t_2$ & $t_1$\\
+$(1,\omega^2,0)$ & -- & $t_1$ & $t_3$\\
+$(\omega^2,0,1)$ & $t_3$ & $t_2$ & --\\
+$(\omega,1,0)$ & $t_2$ & -- & $t_3$\\
+$(\omega,0,\omega^2)$ & $t_2$ & $t_2$ & $t_2$\\
+$(\omega^2,\omega,0)$ & $t_3$ & $t_3$ & $t_3$
+\end{tabular}
+\end{center}
+If we see probes of types $t_2$ and $t_3$ only, one of each, two cells are left, and we win with $(r,c,s)=(0,\omega^2,\omega)$. If all are of one type, we win with $(1,1,1)$. In the other cases one cell is left. If the target has a line outside $\Lambda$, the probe of type $t_2$ or $t_3$ on its line of class $0$ tells us this line, and another probe answers. \hfill$\qed$
+
+\subsection*{One character to $\{1,-1\}$} Suppose that $G$ has exactly one homomorphism onto $\mathbb Z/2$ and that all other nontrivial irreducible representations have degree at least $D$, where $D\to\infty$. We show that the share $\frac34$ is enough. The types are $o=(0,0,0)$, $e=(0,1,1)$, $a=(1,0,1)$ and $b=(1,1,0)$. The weights below are shares of $n$.
+
+\emph{Rounds one and two.} Use only type $o$, with weight $\frac12$, so that all lines of class $0$ are full. Three probes answer, or one line of class $0$ is hit, and we name its probe's lines. In the second case use $e,a,b$ with weight $\frac14$ each, such that the lines of class $1$ are full and a random half of the lines of class $0$ is left out. Then two probes answer, or we get $S(\ell,Y)$ where $Y$ is a random quarter of a class.
+
+\emph{Two or three probes.} Name all lines of the cells left and leave out a random half of class $0$ in each direction. We win or get $S(\ell,Y)$ with $Y$ a quarter of a class. We use this unless one of the better ways below applies.
+
+\emph{From $S(\ell,Y)$.} Let $\ell$ be a row, let it and $Y$ have class $0$, and let $Y$ be at most half of a class. Use $a$, $b$ and $o$ with weight $\frac14$ each. Rows of class $1$ are hit by $a$ or $b$. Half of the rows of class $0$ are hit by $o$. Half of the columns of class $0$, among them $Y$, are hit by $a$, and the others by $o$. Half of the symbols of class $0$, among them those that belong to $Y$, are hit by $b$, and the others by $o$. Half of the columns of class $1$ are hit by $b$, and half of the symbols of class $1$ by $a$, such that exactly one of the two is hit for each cell of $\ell$. Then no possible target has two unhit lines. If the probes that answer have the types $a,o$ or $a,o,o$, the first one hits a column of $Y$, so we know this line and win. The same holds for $b,o$ and $b,o,o$. For $a,a,b$ we know the row of $b$, and for $a,b,b$ the row of $a$. For $a,b,o$ one cell is left. There remain the sets with only one type, and $a,b$.
+
+\emph{Only one type.} By symmetry let all cells left have the type $(1,0,1)$. There are at most three named lines in each direction. Leave out half of the rows of class $0$, half of the columns of class $0$ and a quarter of each class of symbols. Two unhit lines can meet on a named line only for a row and a symbol of class $0$ on a named column, or a column of class $0$ and a symbol of class $1$ on a named row. These pairs form two graphs with degrees at most three. In the first choose each row with probability $s$, where $(1-s)^3=\frac34$. Leave out the symbols that are joined to a chosen row, and the rows that are joined to none of these symbols. A symbol with three neighbours is left out with probability $\frac14$, and we add others if it has fewer. A row is left out with probability at least $(1-s)^7=(\frac34)^{7/3}>\frac12$. Do the same in the second graph. The weights of $o,e,a,b$ are $\frac1{16},\frac3{16},\frac3{16},\frac5{16}$. Now every target has two hit lines, one of them named, and we win.
+
+\emph{One $a$ and one $b$.} There are three cells left. They have one row $x_0$, one column and one symbol of class $0$. Leave out half of the lines of class $0$ in each direction. Join two lines of class $0$ if they meet on one of these three lines. If we go from a row to a column, to a symbol and back to a row, we get from $x$ to $x_0x^{-1}x_0$. Doing this twice gives $x$ again. So the graph consists of hexagons and of triangles, the latter for $(x_0^{-1}x)^2=1$. In each hexagon leave out every second line, in one of the two ways at random. The number of solutions of $x^2=1$ is at most the sum of the degrees of the irreducible representations, which is at most $2+n/D$. So there are few triangles, and we put probes on their lines. We win. \hfill$\qed$
+
+\subsection*{An odd number of sign characters} Let the quotient be $(\mathbb Z/2)^{2m-1}$ with $m\ge2$, let $V$ be a subgroup of order two, and identify the quotient by $V$ with $\mathbb F_4^{m-1}$. We play as for $(\mathbb Z/2)^{2m}$, but $X_0$ is now half of a class in a coset of $V$ instead of the empty set. The unhit share is $\frac13(1-4^{1-m})+\frac14\,4^{1-m}=\frac13(1-4^{-m})$. The moves are the same. For $\Sigma$ and $\Omega$ at the lowest level, $E$ is half of a class in each direction. We use $e,a,b$ for the three directions if the sum of these classes is $0$, and $a,b,e$ if it is $1$, so that each probe has at most one line in $E$. If two probes answer, the named lines have classes in a subgroup of rank three. Inside it leave out a full coset of $V$ and half of a class in another coset, and a transversal set outside. We win or get $S(\ell,Y)$ of level at most one. At the lowest level, where $Y$ is half of a class, use the step for one character inside $V$ and a transversal set of cosets outside. For a target outside $V$ the $a$ or $b$ that answers tells us its line. The two special cases of that step stay inside $V$. There are at most $2^{2m-1}+n/D$ solutions of $x^2=1$. \hfill$\qed$
+
+\subsection*{The lower bound} Let $G$ have exactly $N=2^r$ homomorphisms to $\{1,-1\}$, and let all other irreducible representations have degree at least $D$. The classes are in $(\mathbb Z/2)^r$. For sets $X$, $Y$ and $Z$ of rows, columns and symbols in the classes $u$, $v$ and $u+v$, the number of cells in the box $(X,Y,Z)$ is
+\begin{equation}\label{eq:mix}
+\frac{N|X||Y||Z|}n+O\Bigl(\sqrt{n|X||Y||Z|/D}\Bigr).
+\end{equation}
+This follows from \cite{BNP} if we subtract from the indicator functions their averages over the classes. Suppose that at most $(1-\alpha)n$ probes are used in each round, where $\alpha$ is fixed and $2\alpha+\lceil\alpha N\rceil/N>1$. We show that they do not suffice. Choose a small $\delta>0$, and then $\eta>0$ small in terms of $\delta$. Suppose that before a round the target may be at $\eta n$ cells of some line $\ell$ whose lines in one other direction have the same class. Let $\ell$ be a row, let $Y$ be the set of columns of these cells and $v$ their class. Let $A,B,C$ be the sets of unhit rows, columns and symbols, and let $A^*$ be the set of classes with at least $\delta n$ rows of $A$. Then $|A^*|\ge\lceil\alpha N\rceil$ if $\delta$ is small.
+
+If $C$ has at least $\delta n$ symbols in the class $u+v$ for some $u\in A^*$, then by \eqref{eq:mix} some column in $Y$ has at least $\frac N2\delta^2n$ cells whose row is in $A$ and of class $u$ and whose symbol is in $C$. They give the same answers, and we have the same situation with this column. If the same is true for $B$ and the symbols of our cells, we argue in the same way. Otherwise all but $2N\delta n$ of the cells of $\ell$ that have an unhit column or an unhit symbol avoid $|A^*|$ classes. So at least $(2\alpha-2N\delta-1+|A^*|/N)n$ cells of $\ell$ have both unhit. They give the same answers, and we take a class that contains the most of them. So in all cases the target is not found.
+
+The largest $\alpha$ with $2\alpha+\lceil\alpha N\rceil/N\le1$ is $\frac13-\frac13\,4^{-\lceil r/2\rceil}$. \hfill$\qed$
+
+\begin{proof}[Proof of Theorem~\ref{thm:abelian}]
+Let $A_i=G_i/G_i'$. If the orders of the largest cyclic quotients of $A_i$ tend to infinity, use Theorem~\ref{thm:cyclic}. If they are bounded on a subsequence, the exponent of $A_i$ is bounded there, so $A_i$ has a quotient $(\mathbb Z/p)^k$ with $p$ bounded and $k\to\infty$. For $p=2$ use the quotient $(\mathbb Z/2)^{2m}$ with $m$ large, where the share is $\frac23+\frac13\,4^{-m}$. For $p=3$ and for $p\ge5$ the strategies above give $\frac23+\varepsilon$.
+\end{proof}
+
 \section{Checks}
 
-Theorems~\ref{thm:main} and~\ref{thm:ternary} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, as \texttt{latin\_lower} and \texttt{ternary\_bounds} in the files supplied with working paper~18. This includes the lower bound in \eqref{eq:known}, for every Latin square. The proofs assume no unproved statement and use only the three standard axioms of Lean. The theorem of Ehard, Glock and Joos is not in Mathlib. Lean has a proof of Theorem~\ref{thm:empty}, as \texttt{empty\_box}, with that theorem as its only hypothesis, stated as \texttt{MatchingTheorem}. It includes Lemma~\ref{lem:cover}, and Lemma~\ref{lem:last} with $\frac1{700}$ in place of $\frac1{80}$, which is enough. Theorem~\ref{thm:cyclic} for the cyclic groups themselves is proved in Lean as \texttt{cyclic}, with no hypothesis: for every $\varepsilon>0$ and all large $n$, $\lfloor(\frac23+\varepsilon)n\rfloor$ probes are enough, and $m$ probes are not enough when $3m+2<2n$. This proof follows Remark~\ref{rem:explicit}. The step to other groups with a large cyclic quotient is not in Lean; \texttt{colour\_win} there has the strategy for every coloured Latin square, with the facts (F1) to (F4) as hypotheses. A program also played the strategy of Theorem~\ref{thm:ternary} for $n=27$ against every position, and for $n=81$ in the first two rounds and $15$ of the $1080$ cases of the last. A program checked Lemma~\ref{lem:colours} for $4\le m\le119$, and the argument for the last round of Theorem~\ref{thm:cyclic} in nine small cases. The corollaries, and the four facts for groups that are not cyclic, use the cited theorems and are not in Lean. No separate reader has checked them.
+Theorems~\ref{thm:main} and~\ref{thm:ternary} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, as \texttt{latin\_lower} and \texttt{ternary\_bounds} in the files supplied with working paper~18. This includes the lower bound in \eqref{eq:known}, for every Latin square. The proofs assume no unproved statement and use only the three standard axioms of Lean. Theorem~\ref{thm:empty} is proved in Lean as \texttt{empty\_box}, also with no hypothesis. In place of the theorem of Ehard, Glock and Joos, which is not in Mathlib, it uses a weaker matching theorem, \texttt{nibble}, which is proved there. It includes Lemma~\ref{lem:cover}, and Lemma~\ref{lem:last} with $\frac1{700}$ in place of $\frac1{80}$, which is enough. Theorem~\ref{thm:cyclic} for the cyclic groups themselves is proved in Lean as \texttt{cyclic}, with no hypothesis: for every $\varepsilon>0$ and all large $n$, $\lfloor(\frac23+\varepsilon)n\rfloor$ probes are enough, and $m$ probes are not enough when $3m+2<2n$. This proof follows Remark~\ref{rem:explicit}. The step to nonabelian groups with a large cyclic quotient is not in Lean; \texttt{colour\_win} there has the strategy for every coloured Latin square, with the facts (F1) to (F4) as hypotheses. A program also played the strategy of Theorem~\ref{thm:ternary} for $n=27$ against every position, and for $n=81$ in the first two rounds and $15$ of the $1080$ cases of the last. A program checked Lemma~\ref{lem:colours} for $4\le m\le119$, and the argument for the last round of Theorem~\ref{thm:cyclic} in nine small cases. The corollaries, and the four facts for groups that are not cyclic, use the cited theorems and are not in Lean in this form. No separate reader has checked them.
+
+From Section~\ref{sec:groups}, Lean has the following, all with no hypothesis.
+\begin{itemize}
+\item Theorem~\ref{thm:abelian} for all abelian groups, as \texttt{abelian\_number}: for every $\varepsilon>0$ and every abelian group of large order $n$, $\lfloor(\frac23+\varepsilon)n\rfloor$ probes are enough, and $m$ probes are not enough when $3m+2<2n$.
+\item The limit $\frac34$ for the symmetric groups, as \texttt{symmetric\_number}: for every $\varepsilon>0$ and all large $k$, the localization number for the table of $S_k$ is between $(\frac34-\varepsilon)k!$ and $(\frac34+\varepsilon)k!$.
+\item Lemmas~\ref{lem:place} and~\ref{lem:pair}, as \texttt{place} and \texttt{last\_pair}.
+\end{itemize}
+The two bounds for symmetric groups come from statements for every large group with a homomorphism onto $\{1,-1\}$. The upper bound, \texttt{sign\_upper}, assumes that few elements satisfy $x^2=1$. The lower bound, \texttt{sign\_lower}, assumes that every other space of functions on the group that is closed under right translations has large dimension. Lean proves both facts for symmetric groups.
+
+The proofs in Lean differ from ours in some steps. For abelian groups with a quotient $\mathbb Z/p$, where $p\ge3$ is a bounded prime, this one quotient is enough there. For one character they keep both random halves of the lines of class $0$ from one round to the next, and they avoid the triangles by making the lines with $x^2=1$ heavy. So they confirm the theorems, and not each step above.
+
+Not in Lean are Theorem~\ref{thm:abelian} for nonabelian groups and Theorem~\ref{thm:signs} for $r\ge2$. For the lower bound of Theorem~\ref{thm:signs} Lean has \texttt{group\_lower}, for every $r$, with a form of \eqref{eq:mix} as its hypothesis. Programs checked which cells are left after each round and the weights: for $(\mathbb Z/p)^k$ in exact arithmetic for $p=5$ and $11\le p\le43$ and numerically for $p=7$, for $(\mathbb Z/2)^{2m}$ with $m=2,3$, and for one and three sign characters. A second AI reader found no mistake in the lower bound, the two lemmas on cells, the case $p\ge5$ and the case of one character. The strategies for the quotients $\mathbb Z/3$ and $(\mathbb Z/2)^{r}$ with $r\ge2$ have had no separate reader.
 
 We searched for later work on the localization number of Latin square graphs and found no improvement of \eqref{eq:known}. We may have missed some.
 
