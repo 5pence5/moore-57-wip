@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Small graphs that a Moore graph of degree 57 must contain},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 19}
+\fancyhead[R]{\small\sffamily\color{ink}Small graphs that must occur}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+\newcommand{\cn}{\operatorname{cn}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Small graphs that a Moore graph\\of degree 57 must contain\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. The existence of a Moore graph of degree 57 remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We ask which small graphs occur as induced subgraphs in every Moore graph of diameter two and degree $57$, if there is one. Every graph of girth at least five on at most $11$ vertices occurs, except possibly the three that contain the Petersen graph. Call a graph $2$-degenerate if it has no subgraph of minimum degree $3$. All $12{,}056$ such graphs of girth at least five on $12$ vertices occur, and all but at most one of the $58{,}886$ on $13$ vertices. On $14$ vertices at most $37$ of $347{,}160$ are missing. We also show that some return map, which follows the matchings between three branches in turn, has a cycle of length at least four. The proofs combine exact counting, three arguments by hand and $67$ short case analyses by computer. None of this decides whether the graph exists.
+\end{abstract}
+
+\section{Introduction}
+
+A Moore graph $G$ of diameter two and degree $k$ is a $k$-regular graph on $n=k^2+1$ vertices with girth five. Distinct nonadjacent vertices $y,z$ have exactly one common neighbour, written $\cn(y,z)$, and adjacent vertices have none. Such graphs exist for $k=2,3,7$, one may exist for $k=57$, and there are no others \cite{HS60}. See \cite{Dal19} for a survey.
+
+We ask what such a graph of degree $57$ must contain. All graphs here have girth at least five, since no others can occur. \emph{Occurs} means occurs as an induced subgraph.
+
+\begin{theorem}\label{thm:small}
+Let $G$ be a Moore graph of diameter two and degree $57$.
+\begin{enumerate}
+\item Every graph of girth at least five on at most $11$ vertices occurs in $G$, except possibly the three that contain the Petersen graph.
+\item All $12{,}056$ $2$-degenerate graphs of girth at least five on $12$ vertices occur.
+\item Of the $58{,}886$ such graphs on $13$ vertices, all occur except possibly one, the graph $X$ of Section~\ref{sec:X}.
+\item Of the $347{,}160$ such graphs on $14$ vertices, at least $347{,}123$ occur.
+\end{enumerate}
+\end{theorem}
+
+Whether the Petersen graph itself occurs is a known open question \cite{Kov15}. The theorem is special to degree $57$. The Hoffman--Singleton graph, of degree $7$, has no induced Petersen graph minus an edge.
+
+Fix a vertex $r$ with neighbours $a,b,c$. The neighbours of $a$ other than $r$ are matched to those of $b$, those of $b$ to those of $c$, and those of $c$ to those of $a$. Following the three matchings gives a permutation of the neighbours of $a$ other than $r$, the \emph{return map} of $(r;a,b,c)$. It has no fixed points, since a fixed point would give a triangle.
+
+\begin{theorem}\label{thm:long}
+If some return map of a Moore graph is not an involution, then some return map has a cycle of length at least $4$. This holds at degree $57$.
+\end{theorem}
+
+In the Petersen and Hoffman--Singleton graphs every return map is an involution.
+
+\subsection*{Earlier work}
+Kov\'a\v{c}ikov\'a \cite{Kov15} showed by computer that the number of induced copies of any graph on at most $9$ vertices is determined at degree $57$, and that on $10$ vertices it depends only on the number of Petersen graphs. The thesis also gives the bound $266{,}266{,}000$ on that number. That at least one Petersen graph minus an edge occurs is stated in \cite{Dal19} and proved in \cite{E1}, by a parity argument. We know of no earlier work on which graphs on $11$ or more vertices must occur, or on long cycles of return maps. Our search of the literature was short.
+
+\subsection*{What was checked}
+Theorem~\ref{thm:long}, Proposition~\ref{prop:F1}, Proposition~\ref{prop:F2} and the parity theorem they use have been proved in Lean~4 with Mathlib. The files are in the repository \cite{E1}, next to this paper. The Lean proofs of the two propositions are different from, and shorter than, those below. The counting and the case analyses are not in Lean, so Theorem~\ref{thm:small} is not. It rests on computer programs, and nobody except the AI that wrote it has read the argument for parts 3 and 4. Section~\ref{sec:checks} says which checks were made.
+
+\section{Counting}\label{sec:count}
+
+\emph{Labelled copies} of $H$ are injective maps from the vertices of $H$ to those of $G$ that preserve adjacency and nonadjacency. Suppose $H$ has a vertex $v$ of degree at most $2$. Given a labelled copy of $H-v$, the number of outside vertices adjacent to the images of the neighbours of $v$ is fixed by $n$, by $k$, or by the rule that two nonadjacent vertices have one common neighbour. Some of these outside vertices have further neighbours in the copy. So the count of $H$ is an integer combination of the counts of $H-v$ and of graphs on $|H|$ vertices with more edges. Repeating this gives the following.
+
+\begin{lemma}\label{lem:affine}
+The count of every graph on at most $m$ vertices is an integer affine function of the counts of the graphs of minimum degree at least $3$ and girth at least five on at most $m$ vertices. There are $1,1,3,7,30$ of these for $m=10,11,12,13,14$.
+\end{lemma}
+
+Let $p$ be the count of the Petersen graph, and $f_1,f_2$ those of the two cubic graphs $F_1,F_2$ of girth five on $12$ vertices:
+\begin{align*}
+F_1&:\ 05,\,07,\,08,\,16,\,17,\,1\,11,\,26,\,28,\,2\,10,\,37,\,39,\,3\,10,\,48,\,49,\,4\,11,\,5\,10,\,5\,11,\,69;\\
+F_2&:\ 04,\,07,\,0\,10,\,15,\,17,\,18,\,26,\,28,\,2\,11,\,37,\,39,\,3\,11,\,48,\,49,\,5\,10,\,5\,11,\,69,\,6\,10.
+\end{align*}
+Put $c=nk(k-1)^2(k-2)$. Then the Petersen graph minus an edge has count $c-p$. The graphs $F_1-07$ and $F_1-05$ have count $c(k-4)+p-f_1$, and $F_1-17$ has count $c(k-3)-f_1$. The graph $F_2$ minus any edge has count $c(k-3)-f_2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}, parts 1 and 2]
+All counts are at least $0$. By \cite{E1} the number $c-p$ is positive, and $120$ divides both $c$ and $p$. So $(p,f_1,f_2)$ lies in the region $0\le p\le c-120$, $0\le f_1\le c(k-4)+p$, $0\le f_2\le c(k-3)$. An affine function is smallest at one of its eight corners. Evaluating every count there, in exact integers, leaves four $2$-degenerate graphs that are not positive at every corner: $F_1-07$, $F_1-05$ and the two types of $F_2$ minus an edge. Propositions~\ref{prop:F1} and~\ref{prop:F2} settle these.
+\end{proof}
+
+\section{Two cubic graphs minus an edge}
+
+For a vertex $r$, call the other neighbours of a neighbour of $r$ a \emph{branch}, and its vertices \emph{leaves}. The neighbour itself is the \emph{hub}. Two branches are joined by a perfect matching, and there are no edges inside a branch. Write $M_B(w)$ for the neighbour in branch $B$ of a leaf $w$.
+
+\begin{proposition}\label{prop:F1}
+Let $G$ be a Moore graph of degree $k\ge5$ in which the Petersen graph minus an edge occurs. Then $F_1-07$ and $F_1-05$ occur.
+\end{proposition}
+
+\begin{proof}
+They have the same count, so suppose that neither occurs. Let $r$ be a vertex, $x$ a leaf in branch $A$, and $u,v$ leaves adjacent to $x$ in branches $D,E$. There are $nk(k-1)(k-1)(k-2)=c$ choices of $(r,x,u,v)$. Let $R$ be the set of the other $k-3$ branches.
+
+For $B\in R$ the leaves $M_B(u)$ and $v$ are not adjacent. Their common neighbour is a leaf of some branch $\varphi(B)$, which is not $A$, $D$ or $E$. So $\varphi$ maps $R$ to $R$. It has no fixed points, and it is a permutation, because the neighbour of $v$ in $\varphi(B)$ is adjacent to $M_B(u)$.
+
+For a branch $C\ne A,D$ let $\alpha(C)=M_A(M_C(u))$. This is a bijection from the branches other than $A,D$ to $A\setminus\{x\}$, since each leaf of $A$ other than $x$ has one common neighbour with $u$. Define $\alpha'$ from $v$ in the same way, on the branches other than $A,E$, and put $\theta=\alpha'^{-1}\alpha$. Let $S=\{C\in R:\varphi^2(C)=C\}$.
+
+\emph{If $C\in R\setminus S$, then $\theta(C)=\varphi^{-1}(C)$.} Put $B=\varphi^{-1}(C)$, $\beta=M_B(u)$, $\gamma=M_C(v)$, $\beta'=M_B(v)$, $\gamma'=M_C(u)$ and $x'=\alpha(C)$. Then $\beta\sim\gamma$. The vertex $r$, the hubs of $A,B,C$ and the eight leaves $x,x',u,v,\beta,\beta',\gamma,\gamma'$ span $F_1$ minus an edge of the type $07$, and the missing edge is $\beta'x'$. Every nonadjacent pair except $\beta'x'$ and $\beta'\gamma'$ is at distance at most $3$, so it cannot be an edge. If $\beta'\sim\gamma'$ then $\varphi(C)=B$ and $C\in S$, which is excluded. As $F_1-07$ does not occur, $\beta'\sim x'$. So $\alpha'(B)=x'=\alpha(C)$.
+
+\emph{If $S$ is empty, then $r,x,u,v$ and the hubs of $A,D,E$ lie in a Petersen graph.} Here $\theta=\varphi^{-1}$ on $R$, so $\theta$ maps $R$ to $R$ and $\theta(E)=D$. Thus $M_E(u)$ and $M_D(v)$ have a common neighbour $x''$ in $A$. The six-cycle $x,u,M_E(u),x'',M_D(v),v$ meets each of $A,D,E$ at two opposite vertices. With $r$ and the three hubs it forms a Petersen graph.
+
+Now count. The quadruples $(r,x,u,v)$ in such a Petersen graph number $p$. So $S$ is nonempty for at least $c-p$ quadruples. It is a union of $2$-cycles of $\varphi$, so then $|S|\ge2$, and the sum of $|S|$ over all quadruples is at least $2(c-p)$. On the other hand, a quadruple with an element $C\in S$ is the same as a labelled copy of the Petersen graph minus the edge $rx$. So the sum is $c-p$. Hence $c-p=0$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:F2}
+Let $G$ be a Moore graph of degree $k\ge5$, and suppose $5$ does not divide $T=k(k-1)^2(k-2)(k-3)/10$. Then $F_2$ minus any edge occurs. At $k=57$ we have $T=53{,}089{,}344\equiv4\pmod5$.
+\end{proposition}
+
+\begin{proof}
+All these graphs have the same count, so suppose none occurs. Fix $r$. A pentagon of leaves meets five different branches.
+
+\emph{Step 1.} Let $t,x_1,y_1,z_1,s$ be a pentagon of leaves in branches $D,X,Y,Z,E$. Follow the matchings from $t$ to $Y$, then $Z$, then $X$, to $y_2,z_2,x_2$. Then $x_2\sim s$. Indeed $r$, the hubs of $X,Y,Z$ and the eight leaves are distinct and span $F_2$ minus the edge $x_2s$, and every other nonadjacent pair is at distance at most $3$. So whether the path from $t$ through $X,Y,Z$ to $s$ closes depends only on the cyclic order of $(X,Y,Z)$.
+
+\emph{Step 2.} Fix five branches, numbered $0$ to $4$. Their $12$ undirected cyclic orders form two classes of six, exchanged by odd permutations. Number the branches so that $0\,3\,2\,1\,4$ is in the chosen class. Every path of two edges of $K_5$ lies in one $5$-cycle of the class. Suppose a leaf pentagon has its order in this class, and let $K$ be the component containing it of the graph on the leaves of the five branches. By Step 1 and connectivity, every walk in $K$ whose branches run round a $5$-cycle of the class closes. Let $\Gamma$ be the fundamental group of $K_5$ with the six pentagons of the class attached. It has order $120$ (it is the binary icosahedral group). It acts transitively on the leaves of $K$ in branch $0$, so their number $m$ is $120/|\mathrm{Stab}|$.
+
+\emph{Step 3: $5$ divides $m$.} If not, $5$ divides the order of a stabiliser. The walk $w=0\,3\,2\,0\,3\,2\,0$ has order $5$ in $\Gamma$. Subgroups of order $5$ are Sylow subgroups, hence conjugate, so $w$ fixes some leaf $q_0$ of $K$ in branch $0$. This gives a closed walk $q_0q_3q_2q_0'q_3'q_2'$ with $q_0\ne q_0'$ and $q_3\ne q_3'$, where subscripts name branches. Three of its paths of two edges lie in pentagons of the class:
+\[q_2\sim e_4\sim j_1\sim q_3',\qquad q_3'\sim g_4\sim h_1\sim q_0,\qquad q_0\sim p_4\sim s_1\sim q_2.\]
+The leaves $e_4,g_4,p_4$ are distinct and so are $j_1,h_1,s_1$, since a coincidence gives a triangle or a second common neighbour. Then $q_0,q_2,q_3,q_3'$, these six leaves and the hubs of branches $1$ and $4$ span $F_2$ minus the edge $q_3q_3'$. All other nonadjacent pairs are at distance at most $3$, and $q_3,q_3'$ lie in one branch. So this copy is induced, a contradiction.
+
+\emph{Step 4.} Each leaf of $K$ is the middle of six paths of two edges, each in one pentagon of the class. So $K$ has $6m$ such pentagons, a multiple of $5$. Summing over components, classes and sets of five branches, the number of leaf pentagons at $r$ is a multiple of $5$. But that number is
+\[\frac{nk(k-1)^2}{10}-\frac{k(k-1)^2}{2}-\frac{(k-2)k(k-1)^2}{2}=T.\qedhere\]
+\end{proof}
+
+\section{A cycle of length at least four}
+
+\begin{proof}[Proof of Theorem~\ref{thm:long}]
+At degree $57$ some return map is not an involution, by \cite{E1}. Suppose that some return map is not an involution, and that all cycles of all return maps have length $2$ or $3$.
+
+A \emph{configuration} is a six-cycle $u\,\beta\,\gamma\,v\,\beta'\,\gamma'$, the vertices $x=\cn(u,v)$, $b=\cn(\beta,\beta')$, $c=\cn(\gamma,\gamma')$, and a vertex $r$ adjacent to $b$ and $c$ but not to $x$. This is the Petersen graph minus the edge $rx$. One exists, because a return map that is not an involution gives one \cite{E1}.
+
+\emph{Step 1. Let $d=\cn(r,u)$, $t=\cn(d,\gamma)$ and $y=\cn(x,b)$. Then $t\sim y$.} Consider the return map at $\beta$ with its neighbours $u,\gamma,b$. In the walk $x,v,\beta',\gamma',c,r,d,t$ each vertex is adjacent to the next, and they are neighbours of $u,\gamma,b,u,\gamma,b,u,\gamma$ in turn. So the map sends $x$ to $\gamma'$ and $\gamma'$ to $d$. As $d\sim r$ and $x\not\sim r$, we have $d\ne x$. So $x$ lies in a cycle of length $3$. The walk therefore continues from $t$ to a neighbour of $b$ that is adjacent to $x$. That vertex is $y$.
+
+\emph{Step 2.} Now $x\,u\,\beta\,\gamma\,t\,y$ is a six-cycle, whose opposite pairs have the common neighbours $v=\cn(x,\gamma)$, $d=\cn(u,t)$ and $b=\cn(\beta,y)$. The vertex $r$ is adjacent to $d$ and $b$, and not to $v$, as $r\,v\,\beta'\,b$ would be a four-cycle. So this is a configuration with $v$ in the role of $x$. Put $a=\cn(r,x)$. Step 1 for this configuration gives $\cn(a,\beta)\sim\cn(v,d)$.
+
+The first configuration has a symmetry that fixes $r,x,u,v$ and exchanges $b$ with $c$, $\beta$ with $\gamma'$ and $\gamma$ with $\beta'$. It fixes $a$ and $d$. So also $\cn(a,\gamma')\sim\cn(v,d)$. Both $\cn(a,\beta)$ and $\cn(a,\gamma')$ are common neighbours of $a$ and $\cn(v,d)$, and these two are distinct, since otherwise $a,d,r$ is a triangle. So $\cn(a,\beta)=\cn(a,\gamma')$. This vertex is adjacent to $\beta$ and $\gamma'$, so it is $u$. Then $a,x,u$ is a triangle, a contradiction.
+\end{proof}
+
+We do not know whether a cycle of length at least $5$ must occur.
+
+\section{Thirteen and fourteen vertices}\label{sec:cases}
+
+Let $f_3,\dots,f_6$ be the counts of the four graphs $F_3,\dots,F_6$ of minimum degree $3$ on $13$ vertices, with $21,20,20,20$ edges. $F_3$ consists of a $3$-cycle of a return map: a vertex, three neighbours and a nine-cycle of leaves. So Theorem~\ref{thm:long} says that $c-p-f_3>0$.
+
+Counting alone now leaves a short list of graphs. Each was then tried as follows. Let $H_1,\dots,H_j$ be graphs with the same count, the \emph{targets}, and suppose none occurs. Take a graph already known to occur, and add common neighbours of nonadjacent pairs, one at a time. Split into cases: the two vertices may be adjacent, and the common neighbour may be a vertex already present. Whenever a copy of a target appears with all its edges, two of its nonadjacent vertices, at distance more than $3$ in the target, must be adjacent in $G$, or the copy would be induced. Split again over that pair. An edge that closes a cycle of length $3$ or $4$ is impossible. If every case ends, the targets occur.
+
+On $13$ vertices this gives five positive counts (Table~\ref{tab:five}).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+count & targets & start & vertices added & final cases\\\midrule
+$c(k-4)+p-f_2+f_3$ & 4 & $L$ & 1 & 1\\
+$c(k-4)+p-f_6$ & 3 & $L$ & 1 & 1\\
+$c(k-3)-f_2-f_5$ & 2 & $L$ & 7 & 6\\
+$c(k-5)+2p+f_3-f_6$ & 1 & $L$ & 13 & 13\\
+$c(k-5)+2p-f_5$ & 1 & $F_1-05$ & 18 & 66\\\bottomrule
+\end{tabular}
+\caption{The five case analyses on $13$ vertices. $L$ is one of the two graphs with count $c-p-f_3$.}\label{tab:five}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}, parts 3 and 4]
+Nine counts are now known to be positive: $c-p$, those of Propositions~\ref{prop:F1} and~\ref{prop:F2} and Theorem~\ref{thm:long}, and the five in the table. Every other count is at least $0$. For each remaining $2$-degenerate graph on at most $13$ vertices except $X$, a computer wrote its count as a nonnegative rational combination of other counts plus a nonnegative constant, where the constant or the weight of a known positive count is positive, or bounded it below on a box. The identities were checked in exact arithmetic. This proves part 3.
+
+On $14$ vertices the counts are affine in $30$ unknowns. A further $62$ case analyses, with $1$ to $40$ added vertices, give more positive counts, and the same exact step then settles all but $37$ graphs.
+\end{proof}
+
+\section{The remaining graph on thirteen vertices}\label{sec:X}
+
+The graph $X$ has $13$ vertices and the $19$ edges
+\[06,16,27,37,08,28,48,19,29,59,4\,10,5\,10,6\,10,1\,11,3\,11,4\,11,0\,12,3\,12,5\,12.\]
+Its count is $c(k-4)+p-f_1-2f_4$. Adding $67$ or $7\,10$ gives $F_4$.
+
+If $X$ does not occur, the following holds for every edge $rb$. Let $y,y'$ be neighbours of $r$ and $q,q'$ neighbours of $b$, all distinct from $r$ and $b$. Suppose that $\cn(y,q)\not\sim\cn(y',q')$ and $\cn(y,q')\not\sim\cn(y',q)$, and let $z$ and $w$ be the common neighbours of these two pairs. Then $z\sim w$, or $\cn(z,w)$ is adjacent to $r$ or to $b$.
+
+The Hoffman--Singleton graph has this property, since $X$ does not occur there. The case analysis above, started from each graph known to occur and run to $125$ vertices, found no contradiction. Counting on $15$ vertices does not help either: in a floating-point linear program over all $2{,}878{,}523$ graphs of girth at least five on at most $15$ vertices, the count of $X$ can still be $0$ while $c-p$ is positive. So a proof that $X$ occurs may have to use the degree, as the proofs of Proposition~\ref{prop:F2} and of the parity theorem do.
+
+\begin{question}
+Does $X$ occur in every Moore graph of degree $57$?
+\end{question}
+
+Of the $37$ graphs left on $14$ vertices, $13$ have a count that is a positive multiple of that of $X$, so they occur exactly when $X$ does. The other $24$ are separate questions. Their searches were shorter.
+
+\section{Checks}\label{sec:checks}
+
+All programs are in the repository. The case analyses were found by a program that uses a SAT solver (\textsf{search/search.py}), and confirmed by a second program, a plain case analysis that shares no code with it (\textsf{check\_cases.py}). Started from subgraphs of the Hoffman--Singleton graph, with targets that do not occur there, the first program never reported a contradiction in $16$ trials. The count formulas at $k=7$ agree with direct counts in the Hoffman--Singleton graph for $136$ graphs on at most $12$ vertices and $120$ graphs on $13$ vertices. The counts up to $12$ vertices were recomputed by separate code. The finite steps of Propositions~\ref{prop:F1} and~\ref{prop:F2} were also checked by computer, and so were the adjacencies in the proof of Theorem~\ref{thm:long}. The $14$-vertex formulas have had no separate check. The linear program of Section~\ref{sec:X} is not exact, and its code is not in the repository.
+
+\begin{thebibliography}{9}\small
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{E1} J.~Eames, The missing Moore graph is not built from Petersen graphs, Moore-57 working paper 1 (2027), \url{https://github.com/5pence5/moore-57-wip}.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Kov15} K.~Kov\'a\v{c}ikov\'a, \href{https://arxiv.org/abs/1812.05353}{Induced subgraphs in strongly regular graphs}, dissertation, Comenius University, Bratislava (2015), arXiv:1812.05353.
+\end{thebibliography}
+\end{document}
