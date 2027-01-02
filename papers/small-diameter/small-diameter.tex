@@ -59,10 +59,16 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-In November 2026 Erde proved that $O(D\sqrt n\,\ln n\,\ln(\Delta+1))$ cops can catch the robber on every connected graph with $n$ vertices, diameter $D$ and largest degree $\Delta$. We replace the factor $\ln n$ by $\ln\ln n$. So for each fixed diameter $O(\sqrt n\,\ln n\,\ln\ln n)$ cops are enough, where $O(\sqrt n\,\ln^2n)$ was known. Meyniel's conjecture says $O(\sqrt n)$. The theorem has been proved in the proof assistant Lean, with the constant $500$.
+In November 2026 Erde proved that $O(D\sqrt n\,\ln n\,\ln(\Delta+1))$ cops can catch the robber on every connected graph with $n$ vertices, diameter $D$ and largest degree $\Delta$. We replace the factor $\ln n$ by $\ln\ln n$. So for each fixed diameter $O(\sqrt n\,\ln n\,\ln\ln n)$ cops are enough. This is not the best bound: on 24 December 2026, before this note appeared, Siebertz and Wesolek proved that $\sqrt n\,\ln n+O(\ln^2n)$ cops are enough on every connected graph. We did not know of their work when we wrote the first version. Meyniel's conjecture says $O(\sqrt n)$. The theorem has been proved in the proof assistant Lean, with the constant $500$.
 \end{abstract}
 
 \section{The result}
+
+\noindent\textbf{An earlier, stronger result.} The first version of this note (2 January 2027) said that the best earlier bound at a fixed diameter was $O(\sqrt n\,\ln^2n)$. That was wrong. Siebertz and Wesolek \cite{SW} had already proved
+\begin{equation}\label{eq:sw}
+c(G)\le\sqrt n\,\ln n+O(\ln^2n)
+\end{equation}
+for every connected graph, also with a Lean proof. Since $n\le(\Delta+1)^D$, we have $D\ln(\Delta+1)\ge\ln n$, so \eqref{eq:sw} is stronger than Theorem~\ref{thm:main} for all large $n$. We keep the note as a record, since its proof is correct.
 
 Cops and robbers is played on a connected graph $G$ with $n$ vertices. First each cop chooses a vertex, then the robber chooses one. The two sides then take turns, and the cops move first. In a turn each cop, or the robber, stays or moves to an adjacent vertex. Everybody sees everything. The cops win if a cop reaches the robber's vertex. The \emph{cop number} $c(G)$ is the least number of cops that can always win. Meyniel conjectured that $c(G)=O(\sqrt n)$; see the survey \cite{BB}.
 
@@ -70,7 +76,7 @@ For a fixed diameter at least three, the best bounds used to be powers of $n$ ab
 \begin{equation}\label{eq:erde}
 c(G)=O\bigl(D\sqrt n\,\ln n\,\ln(\Delta+1)\bigr)
 \end{equation}
-for diameter $D$ and largest degree $\Delta$. This gives $c(G)=O(n^{3/4}\ln n)$ for all connected graphs. Geneson independently found a bound of the same order, and then $c(G)\le n^{2/3+o(1)}$ \cite{G}.
+for diameter $D$ and largest degree $\Delta$. This gives $c(G)=O(n^{3/4}\ln n)$ for all connected graphs. Geneson independently found a bound of the same order, and then $c(G)\le n^{2/3+o(1)}$ \cite{G}. All of these are now surpassed by \eqref{eq:sw}.
 
 \begin{theorem}\label{thm:main}
 Let $G$ be a connected graph with $n\ge16$ vertices, diameter at most $D$ and largest degree at most $\Delta$. Then
@@ -85,7 +91,7 @@ For graphs of any fixed diameter, $c(G)=O(\sqrt n\,\ln n\,\ln\ln n)$. The same h
 
 The second part follows because such expanders have diameter $O(\ln n)$.
 
-At diameter two, and for bipartite graphs of diameter three, $O(\sqrt n)$ is known \cite{LP}; the constant is now about $1.213$ \cite{P}. For general graphs the theorem does not improve on \cite{G}.
+At diameter two, and for bipartite graphs of diameter three, $O(\sqrt n)$ is known \cite{LP}; the constant is now about $1.213$ \cite{P}. For every diameter from three on, and for general graphs, \eqref{eq:sw} is the best bound we know.
 
 \subsection{The idea}
 Erde plays one cop against a random robber walk whose law the cop knows. The cop guesses where the robber will be at a later time and goes there. Then it walks back along its guess of the robber's path, to meet the robber halfway. The chance of success is about $n^{-1/2}$. The proof averages over attempts that reach up to $D\ln n$ steps ahead, and each cop makes one attempt. This is where the factor $\ln n$ comes from.
@@ -179,11 +185,11 @@ Theorem~\ref{thm:main} has been proved in Lean~4 with its library Mathlib \cite{
 
 \section{What is left}
 
-Two factors above $\sqrt n$ remain at a fixed diameter.
+Theorem~\ref{thm:main} has two factors above $\sqrt n$ at a fixed diameter.
 
-The factor $\ln\ln n$ comes from Lemma~\ref{lem:lag}. If what is still unknown about the robber's position halves every $D$ steps, all lags up to $D\ln\ln n$ do about equally well, and the lemma cannot do better. We do not know whether a graph can force this.
+The factor $\ln\ln n$ is not needed, by \eqref{eq:sw}. In our proof it comes from Lemma~\ref{lem:lag}. If what is still unknown about the robber's position halves every $D$ steps, all lags up to $D\ln\ln n$ do about equally well, and the lemma cannot do better.
 
-The factor $\ln n$ comes from counting all walks. At diameter two it can be removed by cops that watch the robber's next options \cite{LP}. At a larger diameter a cop must set out for an option several turns early. Can such cops be added to this proof, already at diameter three?
+The factor $\ln n$ is also in \eqref{eq:sw}. In our proof it comes from counting all walks. At diameter two it can be removed by cops that watch the robber's next options \cite{LP}. At a larger diameter a cop must set out for an option several turns early. Can such cops be added to this proof, already at diameter three?
 
 \begin{thebibliography}{9}
 \bibitem{BB} W.~Baird and A.~Bonato, \href{https://arxiv.org/abs/1308.3385}{Meyniel's conjecture on the cop number: a survey}, \emph{J. Comb.} 3 (2012), 225--238.
@@ -192,6 +198,7 @@ The factor $\ln n$ comes from counting all walks. At diameter two it can be remo
 \bibitem{HKM} S.~A. Hosseini, F.~Knox and B.~Mohar, \href{https://arxiv.org/abs/1912.07203}{Cops and robbers on graphs of bounded diameter}, \emph{SIAM J. Discrete Math.} 34 (2020), 1375--1384.
 \bibitem{LP} L.~Lu and X.~Peng, On Meyniel's conjecture of the cop number, \emph{J. Graph Theory} 71 (2012), 192--205.
 \bibitem{P} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/blob/main/papers/fewer-cops/fewer-cops.pdf}{Fewer cops on graphs of diameter two}, working paper 38, 2027.
+\bibitem{SW} S.~Siebertz and A.~Wesolek, \href{https://zenodo.org/records/25604552}{Meyniel's conjecture up to a logarithmic factor}, preprint, 24 December 2026, with a \href{https://github.com/sebastian-siebertz/meyniel-deterministic}{Lean proof}.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
 \end{thebibliography}
