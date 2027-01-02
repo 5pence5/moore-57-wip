@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Telling vertices apart in distance-regular graphs},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 35}
+\fancyhead[R]{\small\sffamily\color{ink}Distances in distance-regular graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Telling vertices apart by distance\par}
+\vspace{4pt}
+\noindent{\sffamily\color{ink}\large A bound for distance-regular graphs that improves with the diameter\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this paper.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+The metric dimension of a graph is the smallest number of vertices whose distances to a vertex always determine it. Babai proved in 1981 that it is less than $4\sqrt v\ln v$ for every primitive distance-regular graph with $v$ vertices. We show that the power of $v$ falls as the diameter $D$ grows: the metric dimension is less than $2D(1+v^{1/m})\ln v+1$ with $m=\lfloor(D+1)/2\rfloor$. For diameter four we prove the power $1/3$ by a separate argument, so the cube root holds for every diameter from four on. We also show that Babai's method is best possible up to the factor $2D\ln v$. So for diameter three the question is exactly whether the vertices at distance two can outnumber all others too heavily. All theorems have been proved in full in the proof assistant Lean.
+\end{abstract}
+
+\section{Results}
+
+Let $G$ be a connected graph with $v$ vertices and diameter $D$. It is \emph{distance-regular} if the number of neighbours of $x$ at distance $i$ from $y$ depends only on $i$ and on the distance from $x$ to $y$. It is \emph{primitive} if, for each $i$ from $1$ to $D$, the graph that joins vertices at distance $i$ is connected. We write $k_i$ for the number of vertices at distance $i$ from a given vertex, and $M$ for the largest $k_i$.
+
+A set $S$ of vertices is \emph{resolving} if the distances from a vertex to the members of $S$ determine the vertex. The smallest size of a resolving set is the \emph{metric dimension} $\beta(G)$. Babai \cite{Bab81} proved the following for primitive distance-regular graphs; see \cite{BC,Bai16}.
+\begin{equation}\label{eq:babai}
+\beta(G)<4\sqrt v\ln v,\qquad \beta(G)<2D\,\frac v{v-M}\,\ln v .
+\end{equation}
+
+\begin{theorem}\label{thm:diam}
+Let $G$ be a primitive distance-regular graph with $v$ vertices and diameter $D$, and let $m=\lfloor(D+1)/2\rfloor$. Then
+\[
+\beta(G)<2D\,(1+v^{1/m})\ln v+1 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:cube}
+Let $G$ be a primitive distance-regular graph with $v$ vertices and diameter $D\ge4$. Then
+\[
+\beta(G)<2D\,(1+6v^{1/3})\ln v+1 .
+\]
+\end{theorem}
+
+The second theorem is new only for $D=4$. Examples show that the power cannot fall below $1/D$ for a fixed $D$. In the Johnson graph $J(n,D)$ the vertices are the $D$-subsets of $n$ points. If a set misses two points $x,y$ completely, it does not tell $A\cup\{x\}$ from $A\cup\{y\}$. So a resolving set has at least $(n-1)/D$ members, which is of order $v^{1/D}$.
+
+The second bound in \eqref{eq:babai} is nearly exact.
+
+\begin{theorem}\label{thm:lower}
+In every distance-regular graph, $\beta(G)\ge\dfrac{v-1}{v-M}$.
+\end{theorem}
+
+\section{Babai's bound and its converse}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Let $M=k_i$, and let $S$ be resolving. Each $s\in S$ has $v-M$ vertices that are not at distance $i$ from it. At most one vertex is at distance $i$ from all members of $S$. So $v-1\le|S|(v-M)$.
+\end{proof}
+
+We include Babai's proof of his second bound. Let $\Delta(x,y)$ be the number of vertices $z$ with different distances to $x$ and $y$. In a distance-regular graph the number of $z$ with given distances to $x$ and to $y$ depends only on the distance from $x$ to $y$. So $\Delta(x,y)$ does too. Fix $x$. Counting pairs $(y,z)$ gives
+\[
+\sum_y\Delta(x,y)=\sum_z\bigl(v-k_{d(x,z)}\bigr)\ge v(v-M),
+\]
+so $\Delta(x,y)\ge v-M$ for some $y$. Now let $u\ne w$ be any two vertices at distance $j$. By primitivity there is a shortest path from $x$ to $y$ in the graph that joins vertices at distance $j$. The distances in $G$ from $x$ to the vertices of this path are all different, because the distance along the path depends only on the distance in $G$. So the path has at most $D$ edges. As $\Delta$ satisfies the triangle inequality, $v-M\le\Delta(x,y)\le D\,\Delta(u,w)$. Hence every two vertices are told apart by a share of at least $(v-M)/(Dv)$ of all vertices. Choose $\lceil2D\frac v{v-M}\ln v\rceil$ vertices at random. The expected number of pairs that none of them tells apart is less than $v^2\cdot v^{-2}=1$. So
+\begin{equation}\label{eq:b}
+\beta(G)<2D\,\frac v{v-M}\ln v+1 .
+\end{equation}
+
+\section{The bound that improves with the diameter}
+
+Let $x,y$ be at distance $i$. Write $c_i$, $a_i$, $b_i$ for the numbers of neighbours of $x$ at distance $i-1$, $i$, $i+1$ from $y$, and $k=k_1$ for the degree. We use these standard facts \cite{BCN}.
+\begin{enumerate}
+\item[\textup{(i)}] $k_{i}c_{i}=k_{i-1}b_{i-1}$.
+\item[\textup{(ii)}] The $c_i$ do not decrease and the $b_i$ do not increase.
+\item[\textup{(iii)}] $c_i\le b_j$ if $i+j\le D$.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diam}]
+Put $q_i=k_i/k_{i-1}=b_{i-1}/c_i$. By (ii) the $q_i$ do not increase, so
+\[
+k_i=q_1q_2\cdots q_i\ge q_i^{\,i},\qquad\text{that is,}\qquad \frac{k_i}{k_{i-1}}\le k_i^{1/i}.
+\]
+By (iii), $q_i\ge1$ if $2i-1\le D$. So $k_0\le k_1\le\dots\le k_m$, and some $k_i$ with $i\ge m$ is a largest one. With $M=k_i$ we get $v-M\ge k_{i-1}$ and
+\[
+\frac v{v-M}=1+\frac M{v-M}\le1+\frac{k_i}{k_{i-1}}\le1+M^{1/i}\le1+v^{1/m}.
+\]
+Now use \eqref{eq:b}.
+\end{proof}
+
+\section{Diameter four}
+
+Let $D=4$. If some $k_i$ with $i\ge3$ is a largest one, the last proof gives $v/(v-M)\le1+v^{1/3}$. Otherwise $M=k_2$, as $k_1\le k_2$. Put $L=v-k_2$. We show
+\begin{equation}\label{eq:goal}
+k_2^2\le216\,L^3 .
+\end{equation}
+Then $v/(v-M)=1+k_2/L\le1+6k_2^{1/3}$, and \eqref{eq:b} gives Theorem~\ref{thm:cube}.
+
+Write $p^h_{ij}$ for the number of $z$ at distance $i$ from $x$ and $j$ from $y$, when $x,y$ are at distance $h$. Counting triples gives $k_hp^h_{ij}=k_ip^i_{hj}$. So
+\begin{equation}\label{eq:pos}
+\text{if }p^4_{i4}>0,\text{ then }k_i\le k_4\,p^4_{i4}\text{ and }p^4_{i4}\le k_4 .
+\end{equation}
+
+\begin{lemma}\label{lem:facts}
+Put $t=a_4$, so $c_4=k-t$, and $P=p^4_{24}$.
+\begin{enumerate}
+\item[\textup{(a)}] $3b_1\ge k+1$.
+\item[\textup{(b)}] $kt\le3c_2L$.
+\item[\textup{(c)}] $c_4b_3=k+a_1t-t^2+c_2P$.
+\item[\textup{(d)}] If $t>0$, then $k_4t\ge k$. If $P>0$, then $k_4P\ge k_2$ and $P\le k_4$. If $t=P=0$, then $k_3\le k_4^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $xy$ be an edge, and let $z$ be a neighbour of $x$ at distance two from $y$. The sets $N(x)\cap N(y)$ and $N(x)\cap N(z)$ have $a_1$ members each, lie in $N(x)\setminus\{y,z\}$, and share at most $c_2-1$ vertices, as $x$ is a common neighbour of $y$ and $z$. So $2a_1\le k-2+c_2-1$. By (iii), $c_2\le b_1=k-1-a_1$. So $3a_1\le2k-4$, and $3b_1=3(k-1-a_1)\ge k+1$.
+
+(b) Let $x,y$ be at distance four. There are $p^4_{22}\ge2k_2-v=k_2-L$ vertices at distance two from both. Counting the paths $x,w,z$ to these vertices $z$ shows $c_2p^4_{22}=c_3c_4$. So $c_2L\ge c_2k_2-c_3c_4=kb_1-c_3c_4$. By (iii), $c_3\le b_1$. So $c_2L\ge b_1(k-c_4)=b_1t\ge kt/3$.
+
+(c) Count the walks of two steps from $x$ to a vertex at distance four from $y$. Sorted by the first step there are $c_4b_3+t^2$. Sorted by the distance from $x$ to the end there are $k+a_1t+c_2P$.
+
+(d) The first two claims are \eqref{eq:pos} for $i=1$ and $i=2$, as $p^4_{14}=t$. Let $t=P=0$. If also $p^4_{34}=0$, then two vertices at distance four from a third are equal or at distance four from each other. Then the graph that joins vertices at distance four is not connected, against primitivity. So $p^4_{34}>0$, and \eqref{eq:pos} gives $k_3\le k_4p^4_{34}\le k_4^2$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:goal}]
+As $k_2c_2=kb_1\le k^2$, it is enough to show
+\begin{equation}\label{eq:g2}
+k^4\le216\,c_2^2L^3 .
+\end{equation}
+We have $L\ge k_3$, and $c_2\le b_1\le k-1$. If $k^2\le8c_2L$, then $k^6\le512\,c_2^3L^3$, and \eqref{eq:g2} follows because $512(k-1)\le216k^2$. We call this the \emph{easy case}. By Lemma~\ref{lem:facts}(b) it holds if $t>k/2$. So let $t\le k/2$ and $c_4\ge k/2$. From $k_4c_4=k_3b_3$ we get
+\begin{equation}\label{eq:k3}
+k_3\,(c_4b_3)=k_4c_4^2\ge\tfrac14k_4k^2 .
+\end{equation}
+
+\emph{Let $t\ge1$.} By Lemma~\ref{lem:facts}(c), $c_4b_3\le2kt+c_2P$.
+If $c_2P\le2kt$, then \eqref{eq:k3} gives $16k_3t\ge k_4k$. With $k_4t\ge k$ this is $16k_3t^2\ge k^2$. Together with (b),
+\[
+k^4\le16k_3(kt)^2\le16L\cdot9c_2^2L^2=144\,c_2^2L^3 .
+\]
+If $c_2P>2kt$, then $c_4b_3\le2c_2P$ and $P\le k_4$. So \eqref{eq:k3} gives $8c_2k_3\ge k^2$, the easy case.
+
+\emph{Let $t=0$.} Then $c_4=k$, $kb_3=k+c_2P$ and $k_4k=k_3b_3$.
+If $P=0$, then $b_3=1$ and $k_3=k_4k$. With $k_3\le k_4^2$ this gives $k_4\ge k$ and $k_3\ge k^2$, the easy case.
+If $P>0$ and $c_2P\le k$, then $b_3\le2$ and $2k_3\ge k_4k$. Also $k_4^2\ge k_4P\ge k_2=kb_1/c_2\ge k^2/(3c_2)$. So $12c_2k_3^2\ge k^4$, and \eqref{eq:g2} follows.
+If $c_2P>k$, then $kb_3\le2c_2P\le2c_2k_4$. So $2c_2k_3\ge k^2$, the easy case.
+\end{proof}
+
+\section{Diameter three}
+
+For $D=3$ Theorem~\ref{thm:diam} gives only the square root. If $k_3$ is a largest class, its proof gives the cube root. So let $k_2$ be the largest. By \eqref{eq:b} and Theorem~\ref{thm:lower}, the question is the same as the following one, up to a factor of order $\ln v$.
+
+\begin{question}
+Is there a constant $C$ such that $k_2^{2/3}\le C(k+k_3)$ for every primitive distance-regular graph of diameter three?
+\end{question}
+
+If $c_2\ge\sqrt k$ the answer is yes with $C=1$, as $k_2\le k^2/c_2\le k^{3/2}$. In general the counting of the last section is not enough. We searched all parameters with $k\le500$ that satisfy the usual conditions: whole multiplicities, whole numbers $p^h_{ij}\ge0$, and the Krein conditions. Only six have $k+k_3\le k_2^{2/3}$:
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Parameters $\{k,b_1,b_2;1,c_2,c_3\}$ & $v$ & eigenvalues\\
+\midrule
+$\{55,54,2;1,1,54\}$ & $3{,}136$ & $55,7,-1,-8$\\
+$\{72,70,2;1,2,63\}$ & $2{,}673$ & $72,9,6,-9$\\
+$\{220,207,3;1,3,198\}$ & $15{,}631$ & $220,22,17,-11$\\
+$\{224,165,5;1,3,220\}$ & $12{,}825$ & $224,59,-1,-4$\\
+$\{330,300,4;1,6,300\}$ & $17{,}051$ & $330,35,24,-10$\\
+$\{399,330,4;1,5,396\}$ & $27{,}000$ & $399,69,-1,-6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all six, $v^{2/3}<1.4\,(v-k_2)$. We did not check which of these graphs exist. All have whole eigenvalues, as Moore graphs of degree above two and diameter two do. This suggests that a positive answer needs arithmetic and not only counting.
+
+It is also open whether the power $1/D$ is right for every diameter. The first open case after diameter three is diameter four, between $1/4$ and $1/3$.
+
+\section{What has been checked}
+
+Theorems~\ref{thm:diam}, \ref{thm:cube} and~\ref{thm:lower} and the bound \eqref{eq:b} have been proved in full in Lean \cite{Lean} with the library mathlib \cite{Mathlib}. The definitions of distance-regular and primitive are stated there with the distance function of the library, and the proofs use only Lean's three standard axioms. The files are in the \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/metric-dimension/lean}{\texttt{lean}} directory next to this paper. The search for diameter three used floating-point arithmetic and one program, \texttt{search3.cpp} in the same place.
+
+We searched for earlier work on 2 January 2027 and found no bound for general primitive distance-regular graphs with a smaller power than Babai's. Related results of Kivva \cite{Kiv} and of Pyber and Skresanov \cite{PS} bound the number of vertices that a symmetry must move. We may have missed some. Working paper 36 \cite{P36} treats imprimitive graphs of diameter three.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt plus 1pt}
+\bibitem{Bab81} L.~Babai, On the order of uniprimitive permutation groups, \emph{Ann. of Math.} 113 (1981), 553--568.
+\bibitem{Bai16} R.~F. Bailey, \href{https://arxiv.org/abs/1312.4971}{On the metric dimension of imprimitive distance-regular graphs}, \emph{Ann. Comb.} 20 (2016), 641--659.
+\bibitem{BC} R.~F. Bailey and P.~J. Cameron, Base size, metric dimension and other invariants of groups and graphs, \emph{Bull. Lond. Math. Soc.} 43 (2011), 209--242.
+\bibitem{BCN} A.~E. Brouwer, A.~M. Cohen and A.~Neumaier, \emph{Distance-Regular Graphs}, Springer, 1989.
+\bibitem{P36} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/blob/main/papers/antipodal/antipodal.pdf}{Distances, cuts and matchings}, working paper 36, 2027.
+\bibitem{Kiv} B.~Kivva, \href{https://arxiv.org/abs/1912.10571}{On the spectral gap and the automorphism group of distance-regular graphs}, arXiv:1912.10571.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{PS} L.~Pyber and S.~V. Skresanov, \href{https://arxiv.org/abs/2312.00383}{On the automorphism group of a distance-regular graph}, arXiv:2312.00383.
+\end{thebibliography}
+
+\end{document}
