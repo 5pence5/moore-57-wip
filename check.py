@@ -57,6 +57,7 @@ CHECKS = {
         "papers/hamilton-cycles/check_cycles.py",
         "papers/hamilton-cycles/games729/check.py",
     ),
+    "alike": ("papers/alike-edges/check_explicit.py",),
     "families": (
         "papers/close-families/check_steps.py",
         "papers/close-families/check_pairs.py",
