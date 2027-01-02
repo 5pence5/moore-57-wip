@@ -38,7 +38,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23 and 27, and Jack Eames clai
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25 and 26, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26 and 28, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -54,6 +54,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 24. Close graphs, designs and quadrangles | When must two graphs or designs that agree almost everywhere be the same? For quadrangles of large order (q,q), when they differ in fewer than q³/150 incidences. | [PDF](papers/close-families/close-families.pdf) · [Source and checks](papers/close-families/) · [Lean proof](papers/close-families/lean/) |
 | 25. Small identifying sets in quadrangles | How few points and lines let you recognise every vertex of a generalised quadrangle? Three published upper bounds are improved. | [PDF](papers/identifying-quadrangles/identifying-quadrangles.pdf) · [Source and checks](papers/identifying-quadrangles/) · [Lean proof of the main steps](papers/identifying-quadrangles/lean/) |
 | 26. Recovering sets | When can you recover a list of sets from how often each pair of points occurs together? Gives an exact limit, and uses it to restore erased blocks of designs and erased vertices of strongly regular graphs. | [PDF](papers/recovering-sets/recovering-sets.pdf) · [Source and checks](papers/recovering-sets/) · [Lean proof](papers/recovering-sets/lean/) |
+| 28. A moving target in a Latin square | A target moves among the cells of an n × n Latin square. How many distances must you learn each round to find it? About n, for almost every square. | [PDF](papers/latin-target/latin-target.pdf) · [Source and notes](papers/latin-target/) · [Lean proof of the main theorem](papers/telling-apart/lean/) |
 
 ## A question to work on
 

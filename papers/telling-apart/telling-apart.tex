@@ -506,7 +506,7 @@ which contradicts Theorem~\ref{thm:general} with $\delta=k$ and $D=k+1$. So $\la
 \subsection{The order of magnitude is right}
 
 \begin{proposition}\label{prop:furedi}
-Let $t\ge1$, let $q>t^6$ be a prime power with $t\mid q-1$, and let $H$ be the subgroup of order $t$ of $\mathbb F_q^*$. Let the vertices of $G$ be the classes of $\mathbb F_q^2\setminus\{0\}$ under multiplication by $H$, and join different classes $x,y$ if $x\cdot y\in H$. Any two vertices have at most $t$ common neighbours, all degrees are $q$ or $q-1$, and
+Let $t\ge1$, let $q>t^4+1$ be a prime power with $t\mid q-1$, and let $H$ be the subgroup of order $t$ of $\mathbb F_q^*$. Let the vertices of $G$ be the classes of $\mathbb F_q^2\setminus\{0\}$ under multiplication by $H$, and join different classes $x,y$ if $x\cdot y\in H$. Any two vertices have at most $t$ common neighbours, all degrees are $q$ or $q-1$, and
 \[
 \frac q{t+1}-O(\sqrt q)\ \le\ \zeta(G)\ \le\ \beta(G)\ \le\ \frac{4(q-1)}t .
 \]
@@ -517,11 +517,11 @@ These are the graphs of F\"uredi \cite{Fur}. Here $x\cdot y=x_1y_1+x_2y_2$.
 \begin{proof}
 For given $x$ there are $tq$ vectors $y$ with $x\cdot y\in H$, which are $q$ classes, possibly including $x$. If $x,y$ are linearly independent, there are $t^2$ vectors $z$ with $x\cdot z,y\cdot z\in H$, which are $t$ classes. If $x$ and $y$ are dependent and represent different classes, there are none. So the statements on degrees and common neighbours hold. Two independent vectors whose classes are not adjacent have a common neighbour, since none of the $t$ classes is $x$ or $y$. The classes dependent on $x$ number $(q-1)/t$, so $D=q+(q-1)/t$ is possible in Theorem~\ref{thm:general}. With $\delta=q-1$, $\lambda=t$ and $w=\lceil\sqrt q\,\rceil$ we get the lower bound.
 
-For the upper bound, let $F(p)$ be the set of the $(q-1)/t$ classes of multiples of $p$. If these are probed, an unprobed $x$ is adjacent to $cp$ exactly when $c\,(p\cdot x)\in H$. So we learn whether $p\cdot x=0$, and if not, its class modulo $H$. Probe $F(1,0)$ and $F(0,1)$. If a coordinate of $x$ is zero, $x$ is now known. Otherwise we know $\alpha,\beta\ne0$ such that $x$ is the class of $(\alpha h,\beta)$ for some $h\in H$. Put $v=\beta/\alpha$. Probing $F(1,c)$ tells us the class of $h+cv$ modulo $H$, or that it is zero. Two different $h,h'$ give the same answer only if $h+cv=g(h'+cv)$ with $g\in H$, $g\ne1$, that is, if $cv$ is in
+For the upper bound, let $F(p)$ be the set of the $(q-1)/t$ classes of multiples of $p$. If these are probed, an unprobed $x$ is adjacent to $cp$ exactly when $c\,(p\cdot x)\in H$. So we learn whether $p\cdot x=0$, and if not, its class modulo $H$. Probe $F(1,0)$ and $F(0,1)$. Suppose that unprobed vectors $x$ and $y$ of different classes give the same answers. If a coordinate of $x$ is zero, then so is that of $y$, and $y\in Hx$, a contradiction. So $x_1,x_2\ne0$, and after multiplying $y$ by a member of $H$ we have $y=(hx_1,x_2)$ with $h\in H$, $h\ne1$. Put $v=x_2/x_1$. If $F(1,c)$ also gives the same answers, then $h+cv=g(1+cv)$ with $g\in H$. Here $g\ne1$, since $h\neq1$. So $cv$ is in
 \[
-T=\Bigl\{\frac{gh'-h}{1-g}:\ g,h,h'\in H,\ g\ne1,\ h\ne h'\Bigr\} .
+T=\Bigl\{\frac{g-h}{1-g}:\ g,h\in H,\ g\ne1\Bigr\} .
 \]
-Since $|T|<t^3$, there are $c_1,c_2\in\mathbb F_q^*$ such that $c_2/c_1$ is not a quotient of two nonzero members of $T$. Then $c_1v$ and $c_2v$ are not both in $T$. So the four families $F(1,0)$, $F(0,1)$, $F(1,c_1)$, $F(1,c_2)$ determine $x$.
+Since $|T|<t^2$, there is $c\in\mathbb F_q^*$ that is not a quotient of two nonzero members of $T$. Then $v$ and $cv$ are not both in $T$. So the four families $F(1,0)$, $F(0,1)$, $F(1,1)$, $F(1,c)$ determine $x$.
 \end{proof}
 
 These graphs have some pairs at distance more than two. The next ones have diameter two, and $\lambda$ grows with the degree.
@@ -566,8 +566,9 @@ The following have been proved in Lean~4 with its library Mathlib \cite{Lean,Mat
 \begin{itemize}
 \item Theorems~\ref{thm:moore}, \ref{thm:moomov}, \ref{thm:polmov}, \ref{thm:ld}, \ref{thm:round}, \ref{thm:tradeoff}, \ref{thm:lambda} and~\ref{thm:general}. In Theorem~\ref{thm:ld} the formal proof replaces the convexity argument at the end by chords of $g$. In Theorem~\ref{thm:tradeoff} the bound $p(k)\le k-1$ is not in Lean.
 \item Theorem~\ref{thm:polfix} for $q=3$ and $q\ge11$ by the direct argument, and for $q=2$, including the existence of an absolute point. For $5\le q\le10$ the Lean statement has the lower bound of \cite{HST20} as a hypothesis. Without it Lean proves that the value is $2q-3$ or $2q-2$. For $q=4$ Lean proves the values $5$ and $6$ for one explicit polarity with five absolute points and one with nine. That every polarity of this plane is equivalent to one of these is not in Lean.
+\item Propositions~\ref{prop:furedi}, \ref{prop:space} and~\ref{prop:three}. The lower bounds are proved as explicit inequalities, without $O(\cdot)$. In Proposition~\ref{prop:three} Lean counts random choices a little less carefully and proves the bound $8\log_2(q+1)+10$.
 \end{itemize}
-The theorem of Bondy, Erd\H os and Fajtlowicz and Propositions~\ref{prop:furedi}, \ref{prop:space} and~\ref{prop:three} are not in Lean. No separate reader has checked the proofs of the three propositions.
+The theorem of Bondy, Erd\H os and Fajtlowicz is not in Lean.
 
 Programs supplied with this paper found the small values by trying all sets: $3$, $5$ and $6$ for the metric dimension of the polarity graphs with $q=2$ and $q=4$, $4$ for locating-dominating sets in the Petersen graph, and the localization numbers for $q\le5$. They also tested the constructions, including the probes of Theorem~\ref{thm:tradeoff} in the Hoffman--Singleton graph and those of Propositions~\ref{prop:furedi} and~\ref{prop:space} in $15$ graphs. The strategy of Section~\ref{sec:moomov} was played on the Hoffman--Singleton graph against every possible answer, with the free choices made at random, and the target was always found within $11$ rounds. In one random graph as in Proposition~\ref{prop:three} for each of $q=61,101,127$, at most $26$ fixed probes were enough. The value $12$ was found with the constraint solver of Google OR-Tools. The programs have not been checked by a second method.
 

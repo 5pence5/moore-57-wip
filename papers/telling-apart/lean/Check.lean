@@ -4,6 +4,10 @@ import MetricDimension.Probe
 import MetricDimension.ProbePolar
 import MetricDimension.ProbeGeneral
 import MetricDimension.OneRound
+import MetricDimension.HalfField
+import MetricDimension.Space
+import MetricDimension.Furedi
+import MetricDimension.ProbeLatin
 
 #print axioms MetricDimension.resolving_bound
 #print axioms MetricDimension.metric_dimension
@@ -28,3 +32,9 @@ import MetricDimension.OneRound
 #print axioms MetricDimension.probes_diam_two
 #print axioms MetricDimension.probes_regular
 #print axioms MetricDimension.IsMoore.round_hub
+#print axioms MetricDimension.half_plane
+#print axioms MetricDimension.space_probes
+#print axioms MetricDimension.space_resolving
+#print axioms MetricDimension.furedi_probes
+#print axioms MetricDimension.furedi_resolving
+#print axioms MetricDimension.latin_lower

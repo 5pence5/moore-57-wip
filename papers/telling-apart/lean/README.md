@@ -1,6 +1,7 @@
 # Lean proof of paper 18
 
 This directory proves most of the results in [Finding a vertex from its distances](../telling-apart.pdf). It includes the proofs that came with the former paper 22.
+It also proves Theorem 1.1 of paper 28, [Finding a moving target in a Latin square](../../latin-target/latin-target.pdf): `latin_lower` in `ProbeLatin.lean`. There `Mixing L a t` is the condition on boxes, and `I` is the set of the n rows, columns and symbols.
 
 Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames claims no credit for the mathematics. There is no `sorry` and no added axiom.
 One theorem, `polarity_dimension_of`, takes a published result as a hypothesis, as explained below. The theorems depend only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), which `Check.lean` prints.
@@ -17,6 +18,11 @@ One theorem, `polarity_dimension_of`, takes a published result as a hypothesis, 
 | Theorem 1.7 (c), and p(k) ≥ k − 1 | `IsMoore.round_end`, `IsMoore.round_hub` | `OneRound.lean` |
 | Theorem 1.9 | `probes_regular` | `ProbeGeneral.lean` |
 | Theorem 8.1 | `probes_general`, `probes_diam_two` | `ProbeGeneral.lean` |
+| Proposition 8.2, upper bound 4(q − 1)/t | `furedi_resolving` | `Furedi.lean` |
+| Proposition 8.2, lower bound as an explicit inequality | `furedi_probes` | `Furedi.lean` |
+| Proposition 8.3, upper bound (n = d + 1) | `space_resolving` | `Space.lean` |
+| Proposition 8.3, lower bound as an explicit inequality | `space_probes` | `Space.lean` |
+| Proposition 8.4, for every m ≤ q with 4(q + 1)⁸ ≤ 2^(m − 7), so at most 8 log₂(q + 1) + 10 | `half_plane` | `HalfField.lean` |
 | Theorem 1.4, upper bound q + 1 for q ≥ 6 | `polarity_win` | `ProbePolar.lean` |
 | Theorem 1.4, lower bound: at least q + 2 − 2w if q ≤ w² | `polarity_evade` | `ProbePolar.lean` |
 | Theorem 1.6 for r = 1: resolving sets | `resolving_bound` | `Count.lean` |
@@ -44,4 +50,4 @@ lake build
 lake env lean Check.lean
 ```
 
-Not formalised: the published bound used for 5 ≤ q ≤ 10, the fact that every polarity of the plane of order 4 is equivalent to one of the two in `Four.lean`, the cited theorem of Bondy, Erdős and Fajtlowicz, the values 4 and 12 for the two smaller graphs, the bound p(k) ≤ k − 1 in Theorem 1.7, Propositions 8.2 to 8.4, and the localization numbers of polarity graphs of order 2 to 5.
+Not formalised: the published bound used for 5 ≤ q ≤ 10, the fact that every polarity of the plane of order 4 is equivalent to one of the two in `Four.lean`, the cited theorem of Bondy, Erdős and Fajtlowicz, the values 4 and 12 for the two smaller graphs, the bound p(k) ≤ k − 1 in Theorem 1.7, and the localization numbers of polarity graphs of order 2 to 5.
