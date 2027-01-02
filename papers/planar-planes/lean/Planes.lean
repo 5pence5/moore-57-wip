@@ -7,3 +7,6 @@ import Planes.Desargues
 import Planes.Field
 import Planes.Small
 import Planes.Recognise
+import Planes.Affine
+import Planes.Maps
+import Planes.Classical

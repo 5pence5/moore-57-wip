@@ -14,3 +14,9 @@ open Planes
 #print axioms recognise
 #print axioms recognise_desarguesian
 #print axioms recognise_field
+#check @exists_iso
+#check @exists_field
+#check @seven_counts
+#print axioms exists_iso
+#print axioms exists_field
+#print axioms seven_counts
