@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Independent sets just below the Hoffman bound},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 15}
+\fancyhead[R]{\small\sffamily\color{ink}Independent sets below the Hoffman bound}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Independent sets just below\\the Hoffman bound\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+The Hoffman bound $H$ limits the size of an independent set in a strongly regular graph. When $H$ is not a whole number one can round it down, and a well-known count of second moments sometimes lowers the limit further. We add a second counting step, which looks at the neighbours of the vertices outside the set. It gives a short condition on the parameters under which no independent set has size $\lfloor H\rfloor$, in cases where the known count still allows that size. The condition holds for two infinite families of feasible parameters. It also holds for exactly six feasible parameter sets with integer eigenvalues and at most $1300$ vertices, including $(126,25,8,4)$, where the new limit $12$ is attained, and four for which no graph is known.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G$ be a strongly regular graph with parameters $(v,k,\lambda,\mu)$, where $\mu\ge1$, and eigenvalues $k>r>-m$. We assume throughout that $r$ and $m$ are positive integers. Then
+\begin{equation}\label{eq:par}
+k-\mu=rm,\qquad \lambda-\mu=r-m,\qquad (k-r)(k+m)=\mu v .
+\end{equation}
+The Hoffman bound, due to Delsarte \cite{Del73} in this setting, says that an independent set in $G$ has at most
+\[
+H=\frac{vm}{k+m}
+\]
+vertices; see \cite{Hae21} for its history. Counting the edges and the paths of length two that leave an independent set gives a bound that can be slightly better when $H$ is not an integer. Brouwer and Van Maldeghem \cite[Section~1.1]{BVM22} call this \emph{quadratic counting} and describe it as folklore. For cliques it is the \emph{clique adjacency bound} of Soicher \cite{Soi10,Soi15}. Greaves and Soicher \cite{GS18} proved that it is never worse than the Delsarte bound in a strongly regular graph, and that it is better for infinitely many feasible parameters. Evans \cite{Eva22} extended it to regular induced subgraphs, and Bamberg and Rigg \cite{BR26} to arbitrary graphs. Greaves, Koolen and Park \cite{GKP21} improved the Delsarte bound in another way, for graphs satisfying certain inequalities.
+
+Here we use one more piece of information: what the neighbours of each outside vertex must add up to.
+
+\begin{theorem}\label{thm:main}
+Let $c<H$ be a positive integer, and put
+\[
+a=H-c,\qquad Q=\tfrac12\,a\bigl(m(m-1)-(1-a)\mu\bigr).
+\]
+If $am<2$ and $0<Q<r-a\mu+1$, then $G$ has no independent set of size $c$.
+\end{theorem}
+
+If $Q<0$ there is no such set either, by quadratic counting. If $am<2$ then $Q<m-1$, which gives a simpler form.
+
+\begin{corollary}\label{cor:simple}
+If $am<2$, $r\ge m-2+a\mu$ and $(1-a)\mu\ne m(m-1)$, then $G$ has no independent set of size $c$.
+\end{corollary}
+
+Since $m\ge2$ when $G$ is not a disjoint union of complete graphs, the condition $am<2$ forces $a<1$. So the theorem is about $c=\lfloor H\rfloor$ with $H$ not an integer.
+
+An independent set is a clique in the complement, whose eigenvalues other than the degree are $m-1$ and $-r-1$. Theorem~\ref{thm:main} therefore also bounds cliques.
+
+\begin{corollary}\label{cor:clique}
+Let $c$ be a positive integer less than the Delsarte bound $1+k/m$ for cliques of $G$, and put $a=1+k/m-c$, $\bar\mu=v-2k+\lambda$ and $\bar Q=\frac12a\bigl(r(r+1)-(1-a)\bar\mu\bigr)$. If $\bar\mu\ge1$, $a(r+1)<2$ and $0<\bar Q<m-a\bar\mu$, then $G$ has no clique of size $c$.
+\end{corollary}
+
+\section{Proof of the theorem}
+
+Suppose $C$ is an independent set of size $c$. Define $g(x)=0$ for $x\in C$, and for $x\notin C$ let
+\[
+g(x)=m-\bigl|\{y\in C:y\sim x\}\bigr| .
+\]
+
+\begin{lemma}\label{lem:facts}
+\begin{enumerate}
+\item[(1)] $\sum_x g(x)=a(k+m)$.
+\item[(2)] $\sum_x \frac12 g(x)(g(x)-1)=Q$.
+\item[(3)] For every vertex $x$, $\ \sum_{y\sim x}g(y)=r\,g(x)+a\mu$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $d(x)$ be the number of neighbours of $x$ in $C$, so $d=0$ on $C$. There are $ck$ edges leaving $C$, so $\sum_xd(x)=ck$ and $\sum_xg(x)=m(v-c)-ck=mv-c(k+m)=a(k+m)$.
+
+For (3), $\sum_{y\sim x}d(y)$ counts the walks of length two from $x$ to $C$. If $x\notin C$ it is $\lambda d(x)+\mu(c-d(x))$. Exactly $k-d(x)$ neighbours of $x$ lie outside $C$, so
+\[
+\sum_{y\sim x}g(y)=m(k-d(x))-\mu c-(\lambda-\mu)d(x)=mk-\mu c-r\,d(x),
+\]
+by \eqref{eq:par}. This equals $r\,g(x)+m(k-r)-\mu c$, and $m(k-r)=\mu H$ by \eqref{eq:par}. If $x\in C$, then the sum of $d$ over the neighbours of $x$ is $k+\mu(c-1)$, and $\sum_{y\sim x}g(y)=mk-k-\mu(c-1)=m(k-r)-\mu c=a\mu$, as $k-\mu=rm$.
+
+For (2), sum (3) over $x\in C$. Each $y\notin C$ is counted $d(y)=m-g(y)$ times, so $\sum_yg(y)(m-g(y))=ca\mu$, and
+\[
+\sum_yg(y)^2=ma(k+m)-ca\mu .
+\]
+Subtract (1), and use $c=H-a$, $\mu H=m(k-r)$ and $k+m=\mu+m(r+1)$:
+\[
+\begin{aligned}
+\sum_yg(y)(g(y)-1)&=a\bigl((m-1)(k+m)-m(k-r)+a\mu\bigr)\\
+&=a\bigl(m(m+r)-(k+m)+a\mu\bigr)=a\bigl(m(m-1)-(1-a)\mu\bigr).
+\end{aligned}\qedhere
+\]
+\end{proof}
+
+Each term in (2) is a nonnegative integer, and it is at least $1$ unless $g(x)\in\{0,1\}$. So $Q$ is an integer, and $Q\ge1$ by hypothesis. Hence $r-a\mu>Q-1\ge0$.
+
+\emph{No value is negative.} Suppose the least value of $g$ is $-e$ with $e\ge1$, and let $g(x)=-e$. By (3) the values at the neighbours of $x$ add up to $-(re-a\mu)<0$. Each is at least $-e$, so at least
+\[
+\frac{re-a\mu}{e}\ \ge\ r-a\mu
+\]
+of these neighbours have a negative value. Together with $x$ itself, each contributes at least $1$ to (2). So $Q\ge r-a\mu+1$, a contradiction.
+
+\emph{No value exceeds $1$.} Suppose $g(x)=e\ge2$. All values are nonnegative, so by (3) and (1)
+\[
+re+a\mu\ \le\ a(k+m)-e .
+\]
+Since $k+m=\mu+m(r+1)$, this says $(r+1)e\le am(r+1)$. So $e\le am<2$, a contradiction.
+
+Hence $g$ takes only the values $0$ and $1$, and $Q=0$ by (2). This contradicts $Q>0$, and proves Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:simple}]
+Suppose there is an independent set of size $c$. By the lemma $Q$ is a nonnegative integer, and $Q\ne0$ because $(1-a)\mu\ne m(m-1)$. Also $a<1$, so $Q<\frac12am(m-1)<m-1\le r-a\mu+1$, and Theorem~\ref{thm:main} applies.
+\end{proof}
+
+\subsection{Sets with edges}
+
+The proof uses only the three facts in Lemma~\ref{lem:facts}, so it applies to any integer function $g$ on a finite graph with $\sum_{y\sim x}g(y)=r\,g(x)+b$ for a constant $b\ge0$. In particular $C$ need not be independent.
+
+\begin{proposition}\label{prop:edges}
+Let $C$ be any set of $c$ vertices of $G$, with $e$ edges inside it. Let $a=H-c\ge0$ and $Q$ be as in Theorem~\ref{thm:main}, and suppose $am<2$. Then $Q+(r+m)e$ is either $0$ or at least $r-a\mu+1$.
+\end{proposition}
+\begin{proof}
+Put $g(x)=m-|\{y\in C:y\sim x\}|$ for $x\notin C$, and $m$ less than this for $x\in C$. The computation in Lemma~\ref{lem:facts} gives (1) and (3) again. In (2), the sum of (3) over $C$ now involves $\sum_{x\in C}g(x)=-2e$, and the total becomes $Q+(r+m)e$. If this is positive and less than $r-a\mu+1$, the two steps above give $g\in\{0,1\}$ and a total of $0$, a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:main} is the case $e=0$ with $H$ not an integer. We have not looked for other uses.
+
+\section{Two infinite families}
+
+For an integer $m$ and $j\in\{2,3\}$ put
+\[
+r=\frac{(2m-1)(m+1)}{j}-m,\qquad \mu=\frac{r+1}2 .
+\]
+Then $k=\mu+rm$, $\lambda=\mu+r-m$ and $v=(k-r)(k+m)/\mu=(2m+1)\bigl((2m-1)\mu-m+1\bigr)$, and
+\[
+H=m(2m-1)-\frac{m(m-1)}\mu .
+\]
+
+\begin{proposition}\label{prop:fam}
+\begin{enumerate}
+\item[(i)] Let $j=2$ and $m=4n+3$ with $n\ge0$. Then $\mu=8n^2+11n+4$, $\ \lfloor H\rfloor=2m^2-m-2$, $\ a=2(n+1)/\mu$ and $Q=n+1$.
+\item[(ii)] Let $j=3$ and $m=3n+5$ with $n\ge0$. Then $\mu=3n^2+9n+7$, $\ \lfloor H\rfloor=2m^2-m-3$, $\ a=1/\mu$ and $Q=1$.
+\end{enumerate}
+In both cases the parameters satisfy the integrality conditions, the Krein conditions and the absolute bound. Quadratic counting allows an independent set of size $\lfloor H\rfloor$, and Theorem~\ref{thm:main} excludes it.
+\end{proposition}
+\begin{proof}
+In case (i), $m(m-1)=2\mu-2(n+1)$, and in case (ii), $m(m-1)=3\mu-1$. This gives $H$, $a$ and $Q$. The multiplicities of $r$ and $-m$ are
+\begin{align*}
+\text{(i)}\quad&(2n+1)(8n+5)(8n+7),&&(8n+5)(64n^3+128n^2+83n+18);\\
+\text{(ii)}\quad&(3n+4)^2(6n+11),&&2(3n+4)(18n^3+81n^2+120n+59).
+\end{align*}
+The Krein conditions, the absolute bound and the inequalities $am<2$ and $Q<r-a\mu+1$ are polynomial inequalities in $n$. After clearing positive denominators and moving all terms to one side, every coefficient is nonnegative and the constant term is positive; the program \texttt{families.py} carries out this expansion. In the same way $0<a(k+m)<v-c$, where $c=\lfloor H\rfloor$. So the average of $g$ outside $C$ would lie between $0$ and $1$, the count with these two consecutive integers is the strongest form of quadratic counting, and it only asks that $Q\ge0$.
+\end{proof}
+
+The first members are as follows.
+\begin{center}\small
+\begin{tabular}{lll@{\qquad}lll}
+\toprule
+\multicolumn{3}{c}{$j=2$}&\multicolumn{3}{c}{$j=3$}\\
+$(v,k,\lambda,\mu)$&$\lfloor H\rfloor$&new&$(v,k,\lambda,\mu)$&$\lfloor H\rfloor$&new\\
+\midrule
+$(126,25,8,4)$&13&12&$(649,72,15,7)$&42&41\\
+$(4395,338,61,23)$&89&88&$(4726,315,48,19)$&117&116\\
+$(27784,1323,162,58)$&229&228&$(17641,840,99,37)$&228&227\\
+$(97557,3364,311,109)$&433&432&$(47386,1755,168,61)$&375&374\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are families of feasible parameters. We know that a graph exists only for the first entry.
+
+\section{Small parameters}\label{sec:small}
+
+We listed the parameter sets with $v\le1300$ and integer eigenvalues that satisfy the integrality conditions, the Krein conditions and the absolute bound. Complements count separately, so cliques are covered too. Theorem~\ref{thm:main} applies to exactly six of them. In each, quadratic counting allows size $\lfloor H\rfloor$. The last column is taken from Brouwer's table \cite{Bro}.
+
+\begin{center}\small
+\begin{tabular}{lcccl}
+\toprule
+$(v,k,\lambda,\mu)$&$H$&$\lfloor H\rfloor$&new limit&graph\\
+\midrule
+$(126,25,8,4)$&$13.50$&13&12&exists\\
+$(209,52,15,12)$&$18.33$&18&17&listed as nonexistent\\
+$(540,147,42,39)$&$31.15$&31&30&unknown\\
+$(649,72,15,7)$&$42.14$&42&41&unknown\\
+$(826,132,26,20)$&$47.20$&47&46&unknown\\
+$(1296,185,40,24)$&$47.25$&47&46&unknown\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The limit $12$ is attained.} Take the $4$-subsets of $\{0,\dots,8\}$, two of them adjacent when they meet in $0$ or $3$ elements. This graph has parameters $(126,25,8,4)$, and the following sets are pairwise nonadjacent:
+\[
+\begin{gathered}
+0123,\ 0146,\ 0248,\ 0257,\ 0345,\ 0678,\\
+1247,\ 1256,\ 1378,\ 1458,\ 2368,\ 3467 .
+\end{gathered}
+\]
+That the largest independent sets of this graph have size $12$ is already recorded in \cite[Section~10.40]{BVM22}. Theorem~\ref{thm:main} gives the upper bound from the parameters alone.
+
+A more general search supports the view that the theorem captures what the second step can give near $\lfloor H\rfloor$. For each parameter set with $v\le20000$, $H$ not an integer and $Q\le8$, we listed all possible values of $d$ outside $\{t,t+1\}$, where $t$ is the integer part of its average, and asked whether each vertex can have whole numbers of neighbours of each kind. This excluded the size given by quadratic counting in $38$ of $6288$ cases, and Theorem~\ref{thm:main} explains all $38$.
+
+\begin{question}
+Is there a strongly regular graph, other than those with parameters $(126,25,8,4)$, to which Theorem~\ref{thm:main} applies?
+\end{question}
+\begin{question}
+What happens when $Q=0$? Then $g$ takes only the values $0$ and $1$ by part (2) of Lemma~\ref{lem:facts}. By part (3), the set where $g=1$, the set $C$ and the remaining vertices form an equitable partition.
+\end{question}
+
+\section{Related work and checks}
+
+We looked for an earlier version in the papers cited above, in the text of \cite{BVM22}, and by searching the web and the papers that cite \cite{GS18}. We found the first counting step in several places, but not Theorem~\ref{thm:main}. A related older result is that a partial ovoid of a generalized quadrangle of order $(s,t)$ with $st-\rho$ points, $0\le\rho<t/s$, extends to an ovoid \cite[2.7.1]{PT09}. There $H=st+1$ is an integer and the lines of the quadrangle are used.
+
+The idea came from a bound for a hypothetical Moore graph of degree $57$, where the same two counts limit a special set of pairwise nonadjacent vertices. For independent sets in general, Theorem~\ref{thm:main} says nothing about that graph, as $H=400$ is an integer.
+
+The proof of Theorem~\ref{thm:main} does not use a computer. The program \texttt{check\_sets.py} recomputes the table for $v\le1300$, checks the displayed set of size $12$, and tests Lemma~\ref{lem:facts} and Proposition~\ref{prop:edges} on sets of vertices in three graphs. The program \texttt{families.py} expands the inequalities in Proposition~\ref{prop:fam}.
+
+Theorem~\ref{thm:main}, Proposition~\ref{prop:edges}, the limits for the six parameter sets in Section~\ref{sec:small} and those for both infinite families have been proved in Lean~4 with Mathlib, in the supplied file \texttt{lean/IndependentSets.lean}. The proof uses only Lean's three standard axioms. The feasibility conditions in Proposition~\ref{prop:fam}, the comparison with quadratic counting and the searches are not part of the Lean proof. The more general form in Proposition~\ref{prop:edges} was found while writing it.
+
+\begin{thebibliography}{99}
+\bibitem{BR26} J.~Bamberg and J.~Rigg, \href{https://arxiv.org/abs/2606.19820}{On applications of the clique-adjacency polynomial to arbitrary finite graphs}, preprint, 2026.
+\bibitem{Bro} A.~E. Brouwer, \href{https://aeb.win.tue.nl/graphs/srg/srgtab.html}{Parameters of strongly regular graphs}, online table, consulted 2 January 2027.
+\bibitem{BVM22} A.~E. Brouwer and H.~Van~Maldeghem, \emph{Strongly Regular Graphs}, Cambridge University Press, 2022.
+\bibitem{Del73} P.~Delsarte, An algebraic approach to the association schemes of coding theory, \emph{Philips Res. Rep. Suppl.} 10 (1973).
+\bibitem{Eva22} R.~J. Evans, \href{https://arxiv.org/abs/2202.03700}{Bounds for regular induced subgraphs of strongly regular graphs}, preprint, 2022.
+\bibitem{GKP21} G.~R.~W. Greaves, J.~H. Koolen and J.~Park, \href{https://arxiv.org/abs/2012.09391}{Improving the Delsarte bound}, preprint, 2020.
+\bibitem{GS18} G.~R.~W. Greaves and L.~H. Soicher, \href{https://arxiv.org/abs/1604.08299}{On the clique number of a strongly regular graph}, \emph{Electron. J. Combin.} 25(4) (2018), P4.15.
+\bibitem{Hae21} W.~H. Haemers, \href{https://arxiv.org/abs/2102.05529}{Hoffman's ratio bound}, \emph{Linear Algebra Appl.} 617 (2021), 215--219.
+\bibitem{PT09} S.~E. Payne and J.~A. Thas, \emph{Finite Generalized Quadrangles}, 2nd ed., European Mathematical Society, 2009.
+\bibitem{Soi10} L.~H. Soicher, More on block intersection polynomials and new applications to graphs and block designs, \emph{J. Combin. Theory Ser. A} 117 (2010), 799--809.
+\bibitem{Soi15} L.~H. Soicher, \href{https://arxiv.org/abs/1503.02746}{On cliques in edge-regular graphs}, \emph{J. Algebra} 421 (2015), 260--267.
+\end{thebibliography}
+
+\end{document}
