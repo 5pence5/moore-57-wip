@@ -20,7 +20,7 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 |---|---|---|
 | 1. Petersen subgraphs and parity | Could every six-cycle lie in a Petersen subgraph? | [PDF](papers/petersen-parity/petersen-parity.pdf) · [Source and checks](papers/petersen-parity/) · [Lean proof](papers/petersen-parity/lean/) |
 | 2. Potential subgraphs | Which local constructions can we rule out as pieces of a full graph? | [PDF](papers/potential-subgraphs/potential-subgraphs.pdf) · [Source and checks](papers/potential-subgraphs/) |
-| 3. The critical group | What would the Laplacian rank modulo five determine? | [PDF](papers/critical-group/critical-group.pdf) · [Source and checks](papers/critical-group/) |
+| 3. The critical group | What would the Laplacian rank modulo five determine? Includes an exact sequence for strongly regular graphs. | [PDF](papers/critical-group/critical-group.pdf) · [Source and checks](papers/critical-group/) · [Lean proof](papers/critical-group/lean/) |
 | 4. Rank bounds | How small could the ranks in characteristics three and five be? | [PDF](papers/rank-bounds/rank-bounds.pdf) · [Source and checks](papers/rank-bounds/) · [Lean proof](papers/rank-bounds/lean/) |
 | 5. A planar formula for the swap | How can counts of planar patterns give the counts of all patterns? | [PDF](papers/planar-swap/planar-swap.pdf) · [Source and checks](papers/planar-swap/) · [Lean proof](papers/planar-swap/lean/) |
 | 6. Nearby Moore graphs | Could two nonisomorphic degree-57 graphs share almost all of their edges? | [PDF](papers/rigidity/rigidity.pdf) · [Source and checks](papers/rigidity/) · [Lean proof](papers/rigidity/lean/) |
@@ -38,7 +38,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 
 | Paper | Main question | Files |
 |---|---|---|
-| 8. Parities of orthogonal Latin squares | Does every combination of signs that the known rules allow occur? | [PDF](papers/latin-square-parity/latin-square-parity.pdf) · [Source and checks](papers/latin-square-parity/) · [Lean proof](papers/latin-square-parity/lean/) |
+| 8. Parities of orthogonal Latin squares | Does every combination of signs that the known rules allow occur? Yes, at every order from an explicit bound on. | [PDF](papers/latin-square-parity/latin-square-parity.pdf) · [Source and checks](papers/latin-square-parity/) · [Lean proof](papers/latin-square-parity/lean/) |
 | 10. Distances between projective planes | How few incidences can change to turn one projective plane into a different one? | [PDF](papers/projective-planes/projective-planes.pdf) · [Source and checks](papers/projective-planes/) · [Lean proof](papers/projective-planes/lean/) |
 | 11. Planar graphs and projective planes | Which projective planes can be recognised by counting maps from planar graphs? | [PDF](papers/planar-planes/planar-planes.pdf) · [Source and checks](papers/planar-planes/) |
 | 13. Close strongly regular graphs | How few edges can change to turn one strongly regular graph into another with the same parameters? | [PDF](papers/close-graphs/close-graphs.pdf) · [Source and checks](papers/close-graphs/) · [Lean proof](papers/close-graphs/lean/) |

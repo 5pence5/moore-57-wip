@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 08}
 \fancyhead[R]{\small\sffamily\color{ink}Parities of orthogonal Latin squares}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -61,7 +61,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A set of mutually orthogonal Latin squares has a parity, a list of signs that satisfies some simple rules. Franceti\'c, Herke and Wanless conjectured that, for a fixed number of squares and all large orders, every list allowed by these rules occurs. They proved this for at most three squares. We prove it for any number. Our arrays contain many separate copies of a linear array over a finite field. Changing one copy changes the signs in a way given by quadratic residues, and these changes produce every list. For infinitely many $N$ the same method gives every allowed parity for all sets of up to $(1-o(1))\sqrt N$ squares of order $N$. At every large order $N$ it gives the same for up to $(N/9)^{1/29.6}$ squares. The two main theorems have been checked in the proof assistant Lean.
+A set of mutually orthogonal Latin squares has a parity, a list of signs that satisfies some simple rules. Franceti\'c, Herke and Wanless conjectured that, for a fixed number of squares and all large orders, every list allowed by these rules occurs. They proved this for at most three squares. We prove it for any number, and give an explicit bound: with $k-2$ squares, every allowed list occurs at every order $N\ge2^{8k+9}$. Our arrays contain many separate copies of a linear array over a finite field. Changing one copy changes the signs in a way given by quadratic residues, and these changes produce every list. Combined with a published sieve estimate, the method gives the same at every large order $N$ for all sets of up to $N^{1/14.8}-2$ squares. The exponent is the one in Beth's lower bound for the number of squares that exist. For infinitely many $N$ it gives every allowed parity for up to $(1-o(1))\sqrt N$ squares. The proofs have been checked in the proof assistant Lean, except for the sieve estimate and the short last step that uses it.
 \end{abstract}
 
 \section{Introduction}
@@ -80,7 +80,21 @@ Franceti\'c, Herke and Wanless also defined a $\tau$-parity, which collects the 
 For any fixed $k\ge3$ and all sufficiently large $N$, every plausible $\tau$-parity is actual for $(k,N)$.
 \end{theorem}
 
-The proof has two steps. The first gives every parity at some explicit orders, and the second extends its method to all large orders.
+We prove this with an explicit bound.
+
+\begin{theorem}\label{thm:bound}
+Let $k\ge3$ and $N\ge2^{8k+9}$. Then every plausible $\tau$-parity is actual for $(k,N)$.
+\end{theorem}
+
+If $k$ grows with $N$, a sieve estimate gives much more.
+
+\begin{theorem}\label{thm:growing}
+For every sufficiently large $N$ and every $k$ with $3\le k\le N^{1/14.8}$, every plausible $\tau$-parity is actual for $(k,N)$.
+\end{theorem}
+
+The exponent $1/14.8$ is the one in Beth's theorem \cite{Be83} that there are at least $n^{1/14.8}$ mutually orthogonal Latin squares of every large order $n$. An earlier version of this note had a proof of Theorem~\ref{thm:conj} by Dirichlet's theorem, without a bound, and Theorem~\ref{thm:growing} with exponent $1/29.6$.
+
+The simplest case of the method gives every parity at some explicit orders.
 
 \begin{theorem}\label{thm:small}
 Let $k\ge2$, let $q\ge k+2$ be an odd prime power and let $m\ge k-1$ be a prime power. Then every vector of $\F_2^{\binom k2}$ is the parity vector of some $\OA(k,qm)$.
@@ -92,7 +106,7 @@ Taking $q$ and $m$ to be primes close to $k$ gives orders $N=(1+o(1))k^2$. So fo
 For which functions $k(N)$ is every plausible parity actual for $(k(N),N)$ for infinitely many $N$? In particular, can $k(N)/\sqrt N$ be unbounded?
 \end{question}
 
-Section~\ref{sec:growing} lets $k$ grow like a power of $N$ at every large order (Theorem~\ref{thm:growing}). Section~\ref{sec:lean} describes a version of both proofs in the proof assistant Lean \cite{Lean,Mathlib}.
+Theorem~\ref{thm:small} is proved in Section~\ref{sec:small}, and the theorems for all large orders in Section~\ref{sec:large}. Section~\ref{sec:lean} describes the version of the proofs in the proof assistant Lean \cite{Lean,Mathlib}.
 
 We searched the papers that cite \cite{FHW18}, and recent preprints, and found no earlier proof of the conjecture.
 
@@ -149,75 +163,98 @@ Start with the same map $a$ for every $t$, and let $s^0$ be the parity vector. B
 
 \section{All large orders}\label{sec:large}
 
-Fix $k\ge3$ and put $K=k+1$. Call a positive integer $n$ \emph{good} if $p^K$ divides $n$ for every prime $p<K$ that divides $n$. Every prime power that exactly divides a good $n$ is then at least $K$. So there is an $\OA(K,n)$ for every good $n$, by MacNeish's product construction \cite{MN22}.
+By MacNeish's product construction \cite{MN22} there is an $\OA(K+1,n)$ whenever every prime power that exactly divides $n$ is at least $K$. We call such an $n$ \emph{$K$-rough}. In particular $1$ is $K$-rough.
 
-\begin{lemma}\label{lem:orders}
-There is a prime $q>K+2$ such that, for every sufficiently large $N$, we can write $N=qt+u$ with $0<u<t$ and $t\ge\binom k2$, where $q+1$, $t$ and $u$ are all good.
-\end{lemma}
+\subsection{The construction}
+
+\begin{proposition}\label{prop:wilson}
+Let $k\ge2$, and let $N=mt+u$ with $0<u<t$ and $t\ge\binom k2$. Suppose that $m=qm'$, where $q\ge k+2$ is an odd prime power, and that there are an $\OA(k+1,t)$, an $\OA(k,m+1)$, an $\OA(k,m')$ and an $\OA(k,u)$. Then every vector of $\F_2^{\binom k2}$ is the parity vector of some $\OA(k,N)$.
+\end{proposition}
 
 \begin{proof}
-Let $Q=(K!)^K$, which is divisible by $p^K$ for every prime $p<K$. By Dirichlet's theorem there is a prime $q>K+2$ with $q\equiv-1\pmod Q$. Then $Q$ divides $q+1$, so $q+1$ is good.
+We use a construction of Wilson \cite{W74}. Let $F$ be the set of $m$ pairs in which the first member is in $\F_q$ and the second is a symbol of the $\OA(k,m')$. As in Section~\ref{sec:small}, each choice of an injective map $a\colon\{1,\dots,k\}\to\F_q$ for every row of the $\OA(k,m')$ gives an $\OA(k,m)$ on $F$. Call these arrays \emph{blocks}.
 
-Let $d$ be the product of the primes $p<K$ that do not divide $N$. Then $d$ divides $K!$, so $d^K\le Q$. Let $t$ be the largest integer with $t\le N/q$ and $t\equiv d^K\pmod Q$, and let $u=N-qt$. Since $t>N/q-Q$, we have $0\le u<qQ$. So $u<t$ and $t\ge\binom k2$ once $N$ is large.
+Let $T$ be the $\OA(k+1,t)$, and choose a set $U$ of $u$ of its symbols. Take the $\OA(k,m+1)$ on the symbols $F\cup\{\infty\}$, with its symbols renamed in each column so that some row is $(\infty,\dots,\infty)$. Delete this row and call the result $D$. Take the $\OA(k,u)$ on the symbols $U$.
 
-Let $p<K$ be a prime. Since $p$ divides $Q$, it divides $t$ if and only if it divides $d$, which means that it does not divide $N$. If $p$ does divide $t$, then $p^K$ divides both $d^K$ and $Q$, and hence $t$. So $t$ is good.
-
-Finally, $p$ divides exactly one of $N$ and $t$, and $p\ne q$. So $p$ does not divide $u=N-qt$. Hence no prime below $K$ divides $u$. In particular $u\ne0$, and $u$ is good.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:conj}]
-Let $N=qt+u$ as in Lemma~\ref{lem:orders}. We use a construction of Wilson \cite{W74} to build an $\OA(k,N)$ with at least $\binom k2$ pieces that we can change separately.
-
-Take an $\OA(k+1,t)$, called $T$, and choose a set $U$ of $u$ of its symbols. Take an $\OA(k,q+1)$ on the symbols $\F_q\cup\{\infty\}$, with its symbols renamed in each column so that some row is $(\infty,\dots,\infty)$. Delete this row and call the result $D$. Take also an $\OA(k,u)$ on the symbols $U$. These arrays exist because $t$, $q+1$ and $u$ are good.
-
-The new array has as symbols the $qt$ pairs $(f,c)$, where $f\in\F_q$ and $c$ is a symbol of $T$, together with the $u$ elements of $U$. Its rows are as follows.
+The new array has as symbols the $mt$ pairs $(f,c)$, where $f\in F$ and $c$ is a symbol of $T$, together with the $u$ elements of $U$. Its rows are as follows.
 \begin{itemize}
-\item For each row $(c_1,\dots,c_k,w)$ of $T$ with $w\notin U$, choose an injective map $a\colon\{1,\dots,k\}\to\F_q$. For every $(x,y)\in\F_q^2$ there is a row with entry $(x+a_iy,\;c_i)$ in column $i$.
+\item For each row $(c_1,\dots,c_k,w)$ of $T$ with $w\notin U$, choose a block. For each row $(f_1,\dots,f_k)$ of the block there is a row with entry $(f_i,c_i)$ in column $i$.
 \item For each row $(c_1,\dots,c_k,w)$ of $T$ with $w\in U$ and each row $(f_1,\dots,f_k)$ of $D$, there is a row with entry $(f_i,c_i)$ in column $i$ if $f_i\ne\infty$, and entry $w$ if $f_i=\infty$.
 \item Every row of the $\OA(k,u)$ is a row.
 \end{itemize}
 
-This is an $\OA(k,N)$ for every choice of the maps $a$. To see this, fix two columns $i\ne j$ and a pair of symbols.
+This is an $\OA(k,N)$ for every choice of the blocks. To see this, fix two columns $i\ne j$ and a pair of symbols.
 \begin{itemize}
-\item For $(f,c)$ and $(f',c')$, the symbols $c$ and $c'$ determine a row of $T$. If its last entry is not in $U$, then $(x,y)$ is determined because $L(a)$ is an orthogonal array. Otherwise the row of $D$ is determined by $f$ and $f'$.
+\item For $(f,c)$ and $(f',c')$, the symbols $c$ and $c'$ determine a row of $T$. Then $f$ and $f'$ determine the row of the block, or of $D$.
 \item For $(f,c)$ and $w\in U$, in either order, the row of $T$ is determined by $c$ and its last entry $w$. The row of $D$ is determined by $f$ and $\infty$.
 \item For two elements of $U$, only the rows of the third kind can contain them, since no row of $D$ contains $\infty$ twice. Exactly one of them does.
 \end{itemize}
 
-The number of rows of $T$ whose last entry is not in $U$ is $t(t-u)\ge t\ge\binom k2$. As in the proof of Theorem~\ref{thm:small}, changing the map at one of these rows from $a$ to $a'$ adds $s(a')-s(a)$ to the parity vector, whatever the other maps are. Since $q\ge k+2$, Lemma~\ref{lem:span} applies. So, as in that proof, suitable choices of the maps give every vector of $\F_2^{\binom k2}$. By \cite[Theorem~4.2]{FHW18}, every plausible $\tau$-parity is then actual for $(k,N)$.
+The number of rows of $T$ whose last entry is not in $U$ is $t(t-u)\ge t\ge\binom k2$. Each of them has a block, and each block has at least one map $a$ that can be changed. As in the proof of Theorem~\ref{thm:small}, changing one map from $a$ to $a'$ adds $s(a')-s(a)$ to the parity vector, whatever the other maps are. Since $q\ge k+2$, Lemma~\ref{lem:span} applies, and suitable choices of the maps give every vector of $\F_2^{\binom k2}$.
 \end{proof}
 
-\begin{remark}
-A shorter proof uses two known results. Let $q\equiv1\pmod4$. The \emph{Paley graph} on $\F_q$ joins two elements when their difference is a nonzero square. By \eqref{eq:sign}, the linear array $L(a)$ has $s_{ij}=0$ exactly when $a_i$ and $a_j$ are adjacent. If $q$ is large enough in terms of $k$, the Paley graph contains every graph on $k$ vertices as an induced subgraph \cite{BT81}, so every plausible $\tau$-parity is actual for $(k,q)$. By \cite[Corollary~4.8]{FHW18}, which uses incomplete pairwise balanced designs, the same then holds for $(k,N)$ for all large $N$. Theorem~\ref{thm:small} can replace the result on Paley graphs here.
-\end{remark}
+\subsection{The choice of orders}
 
-\section{Many squares at every large order}\label{sec:growing}
+For an integer $K\ge4$ let $\ell(K)$ be the least $L$ with the following property. For any $L$ consecutive integers, and any choice of two residues modulo each odd prime $p<K$ and one residue modulo $2$, one of the $L$ integers avoids all the chosen residues. By the Chinese remainder theorem $\ell(K)$ is at most the product of the primes $p<K$, which is at most $4^{K-1}$.
 
-The proof of Theorem~\ref{thm:conj} in Section~\ref{sec:large} uses the goodness of $q+1$, $t$ and $u$ only to know that an $\OA(k,q+1)$, an $\OA(k+1,t)$ and an $\OA(k,u)$ exist. The rest of the argument needs only that $q\ge k+2$ is an odd prime, that $u<t$ and that $t\ge\binom k2$, and it does not ask $k$ to be fixed. Any other source of these three arrays therefore gives the same conclusion. Using the best known lower bound on the number of mutually orthogonal Latin squares lets $k$ grow with $N$, at every large order.
-
-Let $M(n)$ be the largest number of mutually orthogonal Latin squares of order $n$, so that an $\OA(m,n)$ exists whenever $m\ge3$ and $M(n)\ge m-2$. Beth \cite{Be83} proved that there is an $n_0$ with $M(n)\ge n^{1/14.8}$ for all $n\ge n_0$.
-
-\begin{theorem}\label{thm:growing}
-For every sufficiently large $N$ and every $k$ with $3\le k\le(N/9)^{1/29.6}$, every plausible $\tau$-parity is actual for $(k,N)$.
+\begin{theorem}\label{thm:sieve}
+Let $k\ge2$, $K=k+2$ and $L\ge\max(k,\ell(K))$. Then every vector of $\F_2^{\binom k2}$ is the parity vector of some $\OA(k,N)$, for every $N\ge4K^2(L+1)^3$.
 \end{theorem}
 
 \begin{proof}
-Let $y=\max(n_0,k^{14.8})$. Since $k\ge3$, we have $y>10^7$. By Bertrand's postulate applied to $\lfloor y\rfloor$, there is a prime $q$ with $y<q\le2y$. Then $q$ is odd and $q>k^{14.8}\ge k+2$.
+Let $A$ be the power of $2$ with $K\le A<2K$.
 
-Suppose that $N\ge9y^2$, which holds if $N\ge9n_0^2$ and $k\le(N/9)^{1/29.6}$. Let $t=\lfloor N/q\rfloor-1$ and $u=N-qt$, so that $q\le u<2q$. Then
+\emph{The block size.} If $N$ is even, take $m=As-1$. If $N$ is odd, take $m=As$ with $s$ odd. By the choice of $L$ there is such an $s$ with $2\le s\le L+1$ for which no prime $p<K$ divides $s$ and no odd prime $p<K$ divides $As-1$, respectively $As+1$. In both cases
+\begin{itemize}
+\item $N+m$ is odd, and no odd prime $p<K$ divides $m$ or $m+1$;
+\item $m$ and $m+1$ are $K$-rough, since $A\ge K$;
+\item $m$ is divisible by an odd prime, which is then at least $K$;
+\item $m+1\le2K(L+1)$.
+\end{itemize}
+Write $m=qm'$, where $q$ is the full power of such a prime in $m$.
+
+\emph{The split.} Let $p<K$ be a prime that does not divide $m$. We want $t$ to avoid the residues $0$ and $N/m$ modulo $p$. These two agree when $p=2$, because then $m$ is odd and $N$ is even. So there is an integer $t$ with $N/m-L<t\le N/m$ that avoids them for all these $p$, and that is odd if $m$ is even. Put $u=N-mt$. Then no prime $p<K$ divides $t$. No prime $p<K$ that does not divide $m$ divides $u$. The only other possible prime is $2$, when $m$ is even, and then $u$ is odd because $N$ is odd. So $t$ and $u$ are $K$-rough, and $u\ne0$.
+
+\emph{Sizes.} We have $(m+1)mL\le4K^2(L+1)^2L\le N$. So $0<u<mL$ and
 \[
-t\ge\frac Nq-2\ge\frac{9y^2}{2y}-2>4y\ge2q>u .
+t>\frac Nm-L\ge(m+1)L-L=mL>u .
 \]
-Also $t>4y\ge n_0$ and $t>k^{14.8}\ge\binom k2$.
+Since $m\ge K$ and $L\ge k$, also $t\ge\binom k2$.
 
-The three arrays exist. Since $q+1$ and $u$ are at least $q>n_0$, we have $M(q+1)>y^{1/14.8}\ge k$ and $M(u)>k$, which gives an $\OA(k,q+1)$ and an $\OA(k,u)$. Since $t>n_0$, we have $M(t)\ge t^{1/14.8}>y^{1/14.8}\ge k$, which gives an $\OA(k+1,t)$. The construction in the proof of Theorem~\ref{thm:conj}, with these arrays, gives every vector of $\F_2^{\binom k2}$ as the parity vector of an $\OA(k,N)$, and \cite[Theorem~4.2]{FHW18} gives the statement for $\tau$-parities.
+Now MacNeish's theorem gives the four arrays in Proposition~\ref{prop:wilson}.
 \end{proof}
 
-Theorem~\ref{thm:small} reaches $k$ up to $(1-o(1))\sqrt N$, but only for orders of the special form $qm$. Theorem~\ref{thm:growing} holds at every large order, with a smaller power of $N$. The exponent is half of Beth's because both $q+1$ and $t$ must carry about $k$ squares. No argument of this kind can pass the exponent of the existence bound, since an $\OA(k,N)$ must exist in the first place. It also cannot pass $\sqrt N$ by itself, since a piece that is changed is an $\OA(k,q)$ with $q\ge k-1$. The question whether further restrictions appear when $k$ is comparable to $N$, which \cite{FHW18} call wide open, remains open.
+By \cite[Theorem~4.2]{FHW18}, if every vector of $\F_2^{\binom k2}$ is the parity vector of an $\OA(k,N)$, then every plausible $\tau$-parity is actual for $(k,N)$.
+
+\begin{proof}[Proof of Theorems~\ref{thm:bound} and~\ref{thm:conj}]
+Take $L=4^{k+1}$ in Theorem~\ref{thm:sieve}. Then
+\[
+4(k+2)^2(4^{k+1}+1)^3\le2^{8k+9}
+\]
+for $k\ge2$: the case $k=2$ is $64\cdot65^3<2^{25}$, and when $k$ grows by one the left side is multiplied by less than $(5/4)^2\cdot4^3<2^8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growing}]
+We use the sieve of Diamond, Halberstam and Richert \cite{DH08} in dimension two. For every $\beta>\beta_2$, where $\beta_2=4.2664\ldots$ is its sifting limit, it gives $\ell(K)\le K^\beta$ for all large $K$. Choose $\beta>\beta_2$ with $3\beta+2<14.8$, which is possible because $3\beta_2+2<14.7995$. With $L=\lfloor K^\beta\rfloor$ the condition in Theorem~\ref{thm:sieve} holds as soon as
+\[
+N\ge32(k+2)^{3\beta+2}.
+\]
+There is a $k_0$ such that this applies for $k\ge k_0$. If $N$ is large and $k_0\le k\le N^{1/14.8}$, the right side is at most a constant times $N^{(3\beta+2)/14.8}$, which is less than $N$. For $k<k_0$ use Theorem~\ref{thm:bound}.
+\end{proof}
+
+We quote the value of $\beta_2$ from later papers \cite{Fr11,Kao}, and have not checked the details of the sieve in \cite{DH08}. Theorem~\ref{thm:growing} depends on this estimate, and Theorem~\ref{thm:bound} does not.
+
+Theorem~\ref{thm:small} reaches $k$ up to $(1-o(1))\sqrt N$, but only for orders of the special form $qm$. Theorem~\ref{thm:growing} holds at every large order, with a smaller power of $N$. To go further at every order, one would first have to improve the exponent in Beth's theorem, since an $\OA(k,N)$ must exist. The question whether further restrictions appear when $k$ is comparable to $N$, which \cite{FHW18} call wide open, remains open.
+
+\begin{remark}
+A shorter proof of Theorem~\ref{thm:conj} uses two known results. Let $q\equiv1\pmod4$. The \emph{Paley graph} on $\F_q$ joins two elements when their difference is a nonzero square. By \eqref{eq:sign}, the linear array $L(a)$ has $s_{ij}=0$ exactly when $a_i$ and $a_j$ are adjacent. If $q$ is large enough in terms of $k$, the Paley graph contains every graph on $k$ vertices as an induced subgraph \cite{BT81}, so every plausible $\tau$-parity is actual for $(k,q)$. By \cite[Corollary~4.8]{FHW18}, which uses incomplete pairwise balanced designs, the same then holds for $(k,N)$ for all large $N$. Theorem~\ref{thm:small} can replace the result on Paley graphs here.
+\end{remark}
 
 \section{Formal and computer checks}\label{sec:lean}
 
-Theorems~\ref{thm:conj} and~\ref{thm:small}, and the lemmas they use, have been proved in Lean~4 with its library Mathlib. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The proof of Theorem~\ref{thm:conj} there follows Section~\ref{sec:large}, and includes the part of \cite[Theorem~4.2]{FHW18} that it needs. The files do not cover the remark at the end of Section~\ref{sec:large}, or the comments after Theorem~\ref{thm:small}. For Theorem~\ref{thm:growing}, the Lean lemma \texttt{exists\_parityVector\_wilson} proves the construction step for every $k$, from the three arrays and the conditions on $q$, $t$ and $u$. Beth's bound and the inequalities in the proof of Theorem~\ref{thm:growing} are not in Lean. A reader who trusts Lean has only to check that the definitions and the statements of the theorems say what they should.
+Theorems~\ref{thm:conj}, \ref{thm:bound}, \ref{thm:small} and~\ref{thm:sieve}, and the lemmas they use, have been proved in Lean~4 with its library Mathlib. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. They include the part of \cite[Theorem~4.2]{FHW18} that is needed.
+
+For Theorem~\ref{thm:growing}, Lean proves that every parity occurs for $N\ge32(k+2)^{3\beta+2}$ from the hypothesis that $\ell(K)\le K^\beta$ for all large $K$. The sieve estimate itself is not in Lean, and neither is the short final step from that bound to the statement of the theorem. The files do not cover the remark at the end of Section~\ref{sec:large} or the comments after Theorem~\ref{thm:small}. A reader who trusts Lean has only to check that the definitions and the statements of the theorems say what they should.
 
 Separately, the program \texttt{check\_parity.py} builds arrays and finds the parities by counting cycles.
 \begin{itemize}
@@ -230,8 +267,11 @@ Separately, the program \texttt{check\_parity.py} builds arrays and finds the pa
 \begin{thebibliography}{9}
 \bibitem{Be83} T.~Beth, \href{https://doi.org/10.1007/BF02941326}{Eine Bemerkung zur Absch\"atzung der Anzahl orthogonaler lateinischer Quadrate mittels Siebverfahren}, \emph{Abh. Math. Sem. Univ. Hamburg} 53 (1983), 284--288.
 \bibitem{BT81} B.~Bollob\'as and A.~Thomason, Graphs which contain all small graphs, \emph{European J. Combin.} 2 (1981), 13--15.
+\bibitem{DH08} H.~G. Diamond and H.~Halberstam, with W.~F. Galway, \emph{A Higher-Dimensional Sieve Method}, Cambridge University Press, 2008.
+\bibitem{Fr11} C.~Franze, \href{https://doi.org/10.1016/j.jnt.2011.04.008}{Sifting limits for the $\Lambda^2\Lambda^-$ sieve}, \emph{J. Number Theory} 131 (2011), 1962--1982.
 \bibitem{FHW18} N.~Franceti\'c, S.~Herke and I.~M. Wanless, \href{https://doi.org/10.1016/j.jcta.2017.10.006}{Parity of sets of mutually orthogonal Latin squares}, \emph{J. Combin. Theory Ser. A} 155 (2018), 67--99. Theorem numbers refer to \href{https://arxiv.org/abs/1703.04764}{arXiv:1703.04764}.
 \bibitem{GB12} D.~G. Glynn and D.~Byatt, \href{https://doi.org/10.1137/100809155}{Graphs for orthogonal arrays and projective planes of even order}, \emph{SIAM J. Discrete Math.} 26 (2012), 1076--1087.
+\bibitem{Kao} P.-H. Kao, \href{https://arxiv.org/abs/1606.03505}{Almost-prime polynomials with prime arguments}, arXiv:1606.03505 (2016).
 \bibitem{MN22} H.~F. MacNeish, \href{https://doi.org/10.2307/1967920}{Euler squares}, \emph{Ann. of Math.} 23 (1922), 221--227.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
