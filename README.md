@@ -41,7 +41,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 50 and 48, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50 and 51, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -79,6 +79,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 48. Cops on vertex-transitive graphs | How many cops can always catch the robber on a graph with n vertices that looks the same from every vertex? About √n are enough, up to a factor n^ε for any ε > 0. This is the size that Meyniel conjectured for all connected graphs. It covers every connected Cayley graph of every finite group, where √n was known for abelian groups. The proof uses a published theorem of Tessera and Tointon. An earlier result that we had missed is stronger: [Siebertz and Wesolek](https://zenodo.org/records/25604552) proved on 24 December 2026 that about √n · ln n are enough on every connected graph. | [PDF](papers/transitive-cops/transitive-cops.pdf) · [Source](papers/transitive-cops/) · [Lean proof from that theorem](papers/transitive-cops/lean/) |
 | 49. Coverings with the smallest new eigenvalues | When a graph without short cycles is covered by a larger one, how small can the new eigenvalues be? There is a lower limit that depends on the shortest cycle. For every degree some coverings reach it, and for degree three exactly six do. | [PDF](papers/extremal-coverings/extremal-coverings.pdf) · [Source and checks](papers/extremal-coverings/) · [Lean proof of the main theorems](papers/extremal-coverings/lean/) |
 | 50. Graphs forced in large sum graphs | Take a set S in an abelian group of odd order and join two elements when their sum is in S. Which graphs must appear as soon as S is large? An exact description, with the Petersen graph, all odd graphs, Desargues and Coxeter in, and Heawood, Pappus and the dodecahedron out. | [PDF](papers/sum-graphs/sum-graphs.pdf) · [Source and check](papers/sum-graphs/) · [Lean proof of the main theorems](papers/sum-graphs/lean/) |
+| 51. Steiner triple systems close to projective spaces | Suppose almost every three points of a Steiner triple system generate a plane of seven points. Then almost all of the system lies in a projective space over the field with two elements. This proves a conjecture stated by Malachevsky in September 2026. | [PDF](papers/near-projective/near-projective.pdf) · [Source](papers/near-projective/) · [Lean proof](papers/near-projective/lean/) |
 
 ## A question to work on
 
