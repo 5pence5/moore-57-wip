@@ -1,4 +1,4 @@
-# Lean proof of paper 30
+# Lean proof of paper 31
 
 This directory proves most of [Large graphs of fixed diameter for every large degree](../large-graphs.pdf).
 

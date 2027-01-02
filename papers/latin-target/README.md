@@ -1,9 +1,11 @@
 # Finding a moving target in a Latin square
 
-[Paper](latin-target.pdf) · [LaTeX source](latin-target.tex)
+[Paper](latin-target.pdf) · [LaTeX source](latin-target.tex) · [Program](check_ternary.py)
 
-A target moves among the cells of a Latin square of order n. In each round we learn its distance to m chosen cells. Ahirwar, Bonato, Gittins, Huang, Marbach and Zaidman proved that the least m that always works is between 2(n − 1)/3 and about n. We prove that it is about n for almost every Latin square and for the tables of the groups PSL(2, q). Whether this holds for every Latin square is open.
+A target moves among the cells of a Latin square of order n. In each round we learn its distance to m chosen cells. Ahirwar, Bonato, Gittins, Huang, Marbach and Zaidman proved that the least m that always works is between 2(n − 1)/3 and about n. We prove that it is about n for almost every Latin square and for the tables of the groups PSL(2, q). It does not hold for every Latin square: for the addition table of (Z/3)^k, 2n/3 + 2 are enough. So both published bounds are asymptotically tight.
 
-Theorem 1.1 is proved in Lean, as `latin_lower` in [`ProbeLatin.lean`](../telling-apart/lean/MetricDimension/ProbeLatin.lean). It shares the definition of the game with paper 18, so it is part of [that Lean project](../telling-apart/lean/README.md). The two corollaries use published theorems and are not in Lean. No separate reader has checked them.
+Theorem 1.1 is proved in Lean, as `latin_lower` in [`ProbeLatin.lean`](../telling-apart/lean/MetricDimension/ProbeLatin.lean). So is Theorem 1.4, as `ternary_bounds` in [`TernaryGame.lean`](../telling-apart/lean/MetricDimension/TernaryGame.lean), together with the published lower bound for every Latin square. The Lean proof shares the definition of the game with paper 18, so it is part of [that Lean project](../telling-apart/lean/README.md). The two corollaries use published theorems and are not in Lean. No separate reader has checked them.
+
+`check_ternary.py` plays the strategy for n = 27 against every position. It needs only the Python standard library.
 
 AI generated all of the work in this directory, and Jack Eames claims no credit for the mathematics.
