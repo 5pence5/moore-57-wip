@@ -79,6 +79,12 @@ For every $\varepsilon>0$ and every large enough $\Delta$ there is a $\Delta$-re
 
 Here $59/39=1.5128\ldots$. The idea is to multiply two copies of Brown's graph, over fields with $q$ and $r$ elements. With loops counted, any two points of Brown's graph have a common neighbour, even if they are equal. So the same holds in the product, which has degree $(q+1)(r+1)$ and $(q^2+q+1)(r^2+r+1)$ vertices. Such products of polarity graphs are known. Delorme used a related one for diameter three \cite{Delorme85b}, and a preprint of August 2026 \cite{Kron26} treats them in general and lists their degrees. What we add is the use of two primes that are both free to vary, which gives all large degrees. The bound loses $\Delta(q+r)$ from the product itself and $2g\Delta$ from the gap $g$ between $\Delta$ and $(q+1)(r+1)$. Jia \cite{Jia96} proved that almost all intervals $(n,n+n^{1/20+\varepsilon}]$ contain a prime. We show in Section~\ref{sec:num} that this makes both losses $O(\Delta^{59/39+\varepsilon})$.
 
+The product is needed only for a thin set of degrees. For all others one copy of Brown's graph does much better.
+
+\begin{theorem}\label{thm:almost}
+Let $\varepsilon>0$. For all large $X$, all but at most $2X/(\log X)^2$ of the degrees $\Delta\le X$ satisfy $n_2(\Delta)\ge\Delta^2-\Delta^{21/20+\varepsilon}$.
+\end{theorem}
+
 For larger diameters, Cames van Batenburg and Korsky \cite{CK26} proved in August 2026 that $n_D(\Delta)/\Delta^D\to1$ for every fixed $D$. They ask for the best rate. Their construction, with the largest prime $q$ that fits, has degree about $q^{2D}$. So it gives a relative loss of order $\Delta^{-0.475/(2D)}$. Our method gives the following.
 
 \begin{theorem}\label{thm:rates}
@@ -183,6 +189,12 @@ Choose $\beta>\frac1{20}$ with $1+\kappa<\frac{59}{39}+\varepsilon$, where $\kap
 \]
 Now we make it regular. If $|G|\Delta$ is odd, add one more vertex with the same neighbours as some vertex of $G$. The diameter stays at most two, as there are no isolated vertices, and degrees grow by at most $1$. The resulting graph $H$ has degrees between $A-1$ and $A+1$. Apply Lemma~\ref{lem:reg} with $e=\Delta-A+1$. The sum there is at least $|H|(\Delta-A-1)$, and $e\le3(\Delta-A-1)$. So the condition holds if $|H|>9\Delta$, which is true for large $\Delta$. We obtain a $\Delta$-regular graph on at least $|G|$ vertices. Its diameter is two, since it has more than $\Delta+1$ vertices.
 \end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:almost}]
+We may take $\varepsilon\le\frac12$. Put $\beta=\frac1{20}+\frac\varepsilon4$ and $h=\lceil X^\beta\rceil$. Let $X^{1-\varepsilon/8}<\Delta\le X$, and suppose that $n=\Delta-1-h$ is not exceptional. Then there is a prime $p$ with $\Delta-1-h<p\le\Delta-1$. So Brown's graph $B_p$ has maximum degree at most $\Delta$ and at least $(\Delta-1-h)^2\ge\Delta^2-\Delta^{21/20+\varepsilon}$ vertices, for large $X$. By \eqref{eq:jia} at most $X/(\log X)^2$ values of $n$ are exceptional, and there are at most $X/(\log X)^2$ degrees up to $X^{1-\varepsilon/8}$.
+\end{proof}
+
+\emph{What is needed below $1.5$.} For every $\Delta$, a loss of order $\Delta^{1+\gamma}$ with $\gamma<\frac12$ follows from Brown's graph alone if there is always a prime in $(x-x^\gamma,x]$. This is not known even under the Riemann hypothesis, which gives gaps of order $\sqrt x\log x$. By Proposition~\ref{prop:limit2}, products cannot replace this input. The other way would be $2$-full relations of degree close to $a$ and order $a^2-o(a^{3/2})$ for many $a$ that are not near $q+1$ for a prime power $q$. We know of none. The only ones we know come from projective planes, and every known finite projective plane has prime power order.
 
 \section{Every diameter}
 
@@ -316,6 +328,7 @@ Most of this paper has been checked in Lean~4 with Mathlib. The proofs use only 
 
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item Theorem~\ref{thm:main}, with \eqref{eq:jia}, Proposition~\ref{prop:num} and Lemma~\ref{lem:reg}. A graph of diameter two is there a graph in which any two distinct vertices are linked or have a common neighbour.
+\item Theorem~\ref{thm:almost}.
 \item Theorem~\ref{thm:rates} for all $D$, with $j=D/2$ for even $D$ and $j=D$ for every odd $D$. The sequence of partial flags is built directly, without complete flags or a common basis. Each step adds to a subspace the first new direction that the target flag offers, and intersections with the target then grow as in the sorting procedure.
 \item Theorem~\ref{thm:bip} for all $D$, with $i=(D-1)/2$ for odd $D$ and $i=D-1$ for every even $D$.
 \item Proposition~\ref{prop:limit2}, Theorem~\ref{thm:finite} and Proposition~\ref{prop:limit}. In Theorem~\ref{thm:finite} the order appears as the lower bound $q(\Delta-1-2\sqrt{d\log(q+1)})$.
