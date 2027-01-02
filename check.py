@@ -65,6 +65,7 @@ CHECKS = {
         "papers/close-families/check_pairs.py",
     ),
     "balance": ("papers/balanced-colourings/check_balance.py",),
+    "branches": ("papers/kept-branches/check_branches.py",),
 }
 
 
