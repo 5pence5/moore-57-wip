@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Cops on one-way streets},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 51}
+\fancyhead[R]{\small\sffamily\color{ink}Cops on one-way streets}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Cops on one-way streets\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+Theorems \ref{thm:di}, \ref{thm:active} and \ref{thm:roads} are checked in Lean from its library Mathlib alone. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+On 24 December 2026 Siebertz and Wesolek proved that $\sqrt n\,\ln n+O(\ln^2n)$ cops can catch the robber on every connected graph with $n$ vertices. We note that their proof works when moves cannot be reversed, and when nobody may stay put. So the same number of cops is enough on every strongly connected directed graph. We then use directed graphs to treat graphs with many vertices of degree two. If $n$ junctions are joined by roads of at most $W$ edges, then $\sqrt{nW}\,\ln(nW)+O(\ln^2(nW))$ cops are enough, however many roads there are. For each fixed $W$ this gives the bound in Mohar's conjecture on metric graphs, up to one logarithm, when all lengths are whole numbers between $1$ and $W$. The conjecture itself, with one constant for all lengths, stays open.
+\end{abstract}
+
+\section{Results}
+
+The rules are as usual. The cops choose vertices, then the robber chooses one. Then the sides take turns, cops first. All cops move at once, each along an edge or staying put, and the robber does the same. The cops win if one of them is ever at the robber's vertex. In a directed graph everybody must follow the arcs. All graphs are finite.
+
+Meyniel conjectured that $O(\sqrt n)$ cops win on every connected graph with $n$ vertices. Siebertz and Wesolek \cite{SW} proved this up to one logarithm.
+
+\begin{theorem}\label{thm:di}
+Let $D$ be a strongly connected directed graph with $n$ vertices. Then any number of cops that is at least
+\[
+\sqrt n\,\ln n+544(1+\ln n)^2+1
+\]
+can catch the robber on $D$.
+\end{theorem}
+
+\begin{theorem}\label{thm:active}
+Let $G$ be a connected undirected graph with $n\ge2$ vertices, and suppose that nobody may stay put. If $G$ is not bipartite, the number in Theorem~\ref{thm:di} is enough. If $G$ is bipartite, any number of cops that is at least $\sqrt{2n}\,\ln n+1088(1+\ln n)^2+2$ is enough.
+\end{theorem}
+
+\begin{theorem}\label{thm:roads}
+Let $H$ be a connected undirected graph and $B$ a set of $n\ge1$ vertices of $H$, called junctions, such that every vertex outside $B$ has exactly two neighbours. Let $W\ge1$, and suppose that every road between junctions has at most $W$ edges. Put $N=nW$. Then any number of cops that is at least
+\[
+\sqrt N\,\ln N+544(1+\ln N)^2+2
+\]
+can catch the robber on $H$, where players may stay put.
+\end{theorem}
+
+Here a road is a path or cycle that starts and ends at junctions and has no junction inside. The number of roads does not occur in the bound, and $H$ may have about $n^2W/2$ vertices. So the theorem for undirected graphs, used on $H$ directly, would give nothing.
+
+\subsection{Where the method comes from}
+The method of Theorems \ref{thm:di} and \ref{thm:active} is that of Siebertz and Wesolek \cite{SW}, who treat undirected graphs where players may stay put. What we add is the remark that their argument needs only two things. Cops and robber have the same moves, and from every position every final position can be reached in a fixed time. We write the argument out in this form in Section~\ref{sec:method}. Theorem~\ref{thm:roads} is an application that seems to need the directed version.
+
+\subsection{What was known}
+For strongly connected directed graphs Frieze, Krivelevich and Loh \cite{FKL} proved that $O(n(\ln\ln n)^2/\ln n)$ cops are enough. This is the best general bound that we found. Order $\sqrt n$ is known to be enough for directed Cayley graphs of abelian groups \cite{BHT} and for planar directed graphs \cite{LO}. Some directed Cayley graphs of abelian groups need $(1-o(1))\sqrt n$ cops \cite{BHT}. So Theorem~\ref{thm:di} has the right order up to $\ln n$. The game where everybody must move was introduced by Gromovikov, Kinnersley and Seamone \cite{GKS}. On 2 January 2027 we searched arXiv, Zenodo, the Palomar Registry, Hexagon and the web, and found no earlier statement of the three theorems. We may have missed one.
+
+\subsection{Roads of different lengths}\label{sec:mohar}
+Mohar \cite{M} studies the game on a metric graph $X$, which is a graph with $n$ vertices whose edges are segments of any positive lengths. Let $c_0(X)$ be the number of cops needed to land on the robber. His Conjecture~10 says that $c_0(X)\le\alpha\sqrt n$ for one constant $\alpha$ and all metric graphs. If all lengths are whole numbers, $X$ is the metric graph of the graph $H$ in which an edge of length $\ell$ is replaced by a path with $\ell$ edges, and his Theorem~8 says that $c_0(X)$ is at most one more than the number of cops needed on $H$. With Theorem~\ref{thm:roads} we get the following.
+
+\begin{corollary}\label{cor:metric}
+If all lengths of a connected metric graph $X$ with $n$ vertices are whole numbers between $1$ and $W$, then
+\[
+c_0(X)\le\sqrt{nW}\,\ln(nW)+O\bigl((1+\ln(nW))^2\bigr).
+\]
+\end{corollary}
+
+For each fixed $W$ this is Mohar's bound up to the factor $\ln n$. The constant grows with $W$, so the corollary does not prove the conjecture, even up to logarithms. For complete graphs Jandhyala \cite{J} recently proved a bound of about $n/2$ for all lengths, and lists the growth of the largest value of $c_0$ as open.
+
+\section{The method of Siebertz and Wesolek, for general moves}\label{sec:method}
+
+\subsection{Setting}
+We count the rounds that are left. For $m\ge0$ let $V_m$ be a finite nonempty set, the positions when $m$ rounds are left, and let $E_m\subseteq V_{m+1}\times V_m$ be the moves. Every position has a move. In each round the robber moves first, and then all cops move and know his move. Everybody uses the same moves. The cops win if one of them is at the robber's position when no round is left. Let $V=V_0$ be the set of final positions. We say that $j\in V$ is open to a position if it can be reached from there by legal moves.
+
+Vectors are indexed by $V$, and $\ip wg=\sum_jw_jg_j$. Let $e_j$ be the vector with a one at $j$ and zeros elsewhere.
+
+\subsection{Vectors of one cop}
+For $x,b\in V_m$ we define a set $H_m(x,b)\subseteq[0,1]^V$, for a robber at $x$ and a cop at $b$. Let $H_0(x,b)$ be the set of all $g\in[0,1]^V$, with the condition $g_x=0$ if $x\ne b$. Let $H_{m+1}(x,b)$ be the set of all $g\in[0,1]^V$ with this property: for every move $x\to y$ of the robber and every $w\ge0$ that vanishes at all positions not open to $y$,
+\[
+\ip wg\le\max\bigl\{\ip wf: b\to z\text{ is a move and }f\in H_m(y,z)\bigr\}.
+\]
+By induction these sets are compact and convex and contain $0$. Also $e_j\in H_m(x,b)$ whenever $j$ is open to $b$, since the cop can walk to $j$.
+
+\begin{lemma}[exchange]\label{lem:ex}
+Let $x,b\in V_m$, let $w\ge0$ vanish at all positions not open to $b$, and let $A>0$ be such that $\ip wg\le A$ for all $g\in H_m(b,x)$. Then the vector with entries $\min(1,w_j/A)$ is in $H_m(x,b)$.
+\end{lemma}
+\begin{proof}
+Write $w'$ for this vector. For $m=0$ it is enough to see that $w'_x=0$ if $x\ne b$, and then $x$ is not open to $b$. Let the claim hold for $m$ and take $x,b\in V_{m+1}$. Let $x\to y$ be a move, let $t\ge0$ vanish at all positions not open to $y$, and let $C>0$ be at least the maximum of $\ip tf$ over all moves $b\to z$ and $f\in H_m(y,z)$. We must show $\ip t{w'}\le C$. Let $t'_j=\min(1,t_j/C)$. By the claim for $m$, with the roles of the two players exchanged, $t'\in H_m(z,y)$ for every move $b\to z$. So $t'\in H_{m+1}(b,x)$: whatever move $b\to z$ the first player makes, the second can answer with $x\to y$ and keep the same vector. Hence $\ip w{t'}\le A$. If $j$ is open to $b$, it is open to some $z$ with $b\to z$, so $e_j\in H_m(y,z)$ and $t_j\le C$. Therefore $\ip w{t'}=\ip wt/C$, and $\ip t{w'}\le\ip tw/A\le C$.
+\end{proof}
+
+The proof uses that both players have the same moves. It does not use that moves can be reversed.
+
+\begin{lemma}[product]\label{lem:prod}
+Suppose that all of $V$ is open to $x$ and to $b$, and let $w,t>0$. Then the maximum of $\ip wg$ over $H_m(x,b)$ times the maximum of $\ip th$ over $H_m(b,x)$ is at least $\ip wt$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the second maximum. As $e_j\in H_m(b,x)$, we have $t_j\le A$ for all $j$. By Lemma~\ref{lem:ex} the vector $t/A$ is in $H_m(x,b)$, so the first maximum is at least $\ip wt/A$.
+\end{proof}
+
+\subsection{Many cops}
+Let a set $\mathcal A$ of cops be \emph{active}. Cop $i$ in $\mathcal A$ is at $c_i$ and holds a vector $g_i\in H_m(x,c_i)$, where $x$ is the position of the robber. For a vector $C\in\R^V$ let
+\[
+\Phi=\sum_{j\text{ open to }x}e^{C_j}\prod_{i\in\mathcal A}(1-g_{i,j}).
+\]
+
+\begin{lemma}\label{lem:team}
+The active cops can answer every move of the robber with moves and new vectors such that $\Phi$ does not grow. If $\Phi<e^{C_j}$ for all $j\in V$, then they win.
+\end{lemma}
+\begin{proof}
+Let the robber go from $x$ to $y$. Positions open to $y$ are open to $x$, so this does not increase $\Phi$. Now replace the vectors of the cops one after the other. For cop $i$ let $w_j=e^{C_j}\prod_{k\ne i}(1-g_{k,j})$ with the present vectors of the others if $j$ is open to $y$, and $w_j=0$ otherwise. Then $\Phi=\sum_jw_j-\ip w{g_i}$. By the definition of $H_{m+1}(x,c_i)$ there are a move $c_i\to z$ and $f\in H_m(y,z)$ with $\ip wf\ge\ip w{g_i}$. Cop $i$ goes to $z$ and takes $f$.
+
+In the end, if no cop is at the robber's position $x$, then $g_{i,x}=0$ for all active cops and $\Phi=e^{C_x}$. This is impossible if $\Phi<e^{C_x}$ at the start.
+\end{proof}
+
+\subsection{Destinations for a group}
+From now on let all of $V$ be open to every position in $V_m$, for the values of $m$ that occur below, and let $N\ge|V_m|$ for all $m$. Put $L=\ln N$.
+
+\begin{proposition}\label{prop:batch}
+Let $u>0$ with $\sum_ju_j^2\le1$, and let $k\ge1$. There are $b_1,\dots,b_k\in V_m$ and, for each $x\in V_m$, vectors $g_i^x\in H_m(x,b_i)$ and $v^x>0$ with $\sum_j(v_j^x)^2\le1$, such that for all $x$ and $j$
+\[
+(9k-8L)\,u_j\le\sum_{i=1}^kg_{i,j}^x+8k\,v_j^x.
+\]
+\end{proposition}
+
+So the same destinations serve all positions of the robber. We choose them one at a time.
+
+\begin{lemma}\label{lem:step}
+Let $u$ be as above and let $W_{x,j}>0$ for $x\in V_m$ and $j\in V$. There are $b\in V_m$ and, for each $x$, a vector $p^x>0$ with $\sum_j(p^x_j)^2=1$ and $g^x\in H_m(x,b)$ such that
+\[
+\sum_{x,j}W_{x,j}\exp\frac{8(u_j-p^x_j)+(u_j-g^x_j)}{4u_j}\le\sum_{x,j}W_{x,j}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Choice of $p$.} For fixed $x$ let $p^x$ minimise $\sum_jW_{x,j}\exp(2(u_j-p_j)/u_j)$ over all $p\ge0$ with $\sum_jp_j^2\le1$. At the minimum the gradient points along $p$. So there is $a_x>0$ with
+\begin{equation}\label{eq:p}
+W_{x,j}\,e^{2(u_j-p_j^x)/u_j}=4a_xu_jp^x_j\quad\text{for all }j,\qquad\sum_j(p_j^x)^2=1,\qquad p^x>0 .
+\end{equation}
+
+\emph{Choice of $g$.} For $x,b\in V_m$ let $g^{x,b}$ minimise the convex function $\sum_j4u_jp_j^x\exp((u_j-g_j)/4u_j)$ over $H_m(x,b)$. Put $w_j^{x,b}=p_j^x\exp((u_j-g_j^{x,b})/4u_j)$. The first-order condition says that $g^{x,b}$ maximises $\ip{w^{x,b}}{g}$ over $H_m(x,b)$.
+
+\emph{One entry.} Fix $x,b,j$ and leave out these indices. We claim
+\begin{equation}\label{eq:entry}
+W-W\exp\frac{8(u-p)+(u-g)}{4u}\ \ge\ a\Bigl(4(p^2-u^2)+w(g-u)+2u(\sqrt u-\sqrt w)^2\Bigr).
+\end{equation}
+By \eqref{eq:p} the second term on the left is $4auw$. From $e^s\ge1+s$ and \eqref{eq:p} we get $W\ge4aup+8ap(p-u)$. So the left side is at least $a\,(8p(p-u)+4u(p-w))$. Put $\rho=\sqrt{p/w}=\exp((g-u)/8u)$. Then $g-u\le8u(\rho-1)$, which gives
+\[
+w(g-u)+4u(\sqrt p-\sqrt w)^2\le8uw(\rho-1)+4uw(\rho-1)^2=4u(p-w).
+\]
+Moreover $u(\sqrt p-\sqrt u)^2\le(p-u)^2$, so $2u(\sqrt u-\sqrt w)^2\le4(p-u)^2+4u(\sqrt p-\sqrt w)^2$. Adding these and $4(p^2-u^2)+4(p-u)^2=8p(p-u)$ gives \eqref{eq:entry}.
+
+\emph{Both orders.} Let $D(x,b)$ be the sum over $j$ of the left side of \eqref{eq:entry}, and let $s=w^{x,b}$, $t=w^{b,x}$. Since $\sum_jp_j^2=1\ge\sum_ju_j^2$,
+\[
+\frac{D(x,b)}{a_x}\ge\ip s{g^{x,b}}-\ip us+2\sum_ju_j(\sqrt{u_j}-\sqrt{s_j})^2,
+\]
+and the same holds for $D(b,x)/a_b$ with $t$ and $g^{b,x}$. Let $q=\sum_ju_j\sqrt{s_jt_j}$. By Cauchy and Schwarz $q^2\le\ip st$, and by Lemma~\ref{lem:prod} $\ip s{g^{x,b}}\,\ip t{g^{b,x}}\ge\ip st$. So $\ip s{g^{x,b}}+\ip t{g^{b,x}}\ge2q$. Hence
+\begin{align*}
+\frac{D(x,b)}{a_x}+\frac{D(b,x)}{a_b}&\ge2q-\ip us-\ip ut+2\sum_ju_j\bigl((\sqrt{u_j}-\sqrt{s_j})^2+(\sqrt{u_j}-\sqrt{t_j})^2\bigr)\\
+&=\sum_ju_j\bigl(\sqrt{s_j}+\sqrt{t_j}-2\sqrt{u_j}\bigr)^2\ge0 .
+\end{align*}
+
+\emph{Choice of $b$.} Multiply by $a_xa_b$ and sum over all $x$ and $b$. This gives $2\sum_ba_b\sum_xD(x,b)\ge0$. So $\sum_xD(x,b)\ge0$ for some $b$, and this is the claim with $g^x=g^{x,b}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:batch}]
+Use Lemma~\ref{lem:step} $k$ times. Start with $W_{x,j}=1$, and after each step multiply $W_{x,j}$ by the exponential factor that was found. The sum of all entries is at most $N^2=e^{2L}$ at the start and never grows. So at the end, for each $x$ and $j$,
+\[
+\sum_{i=1}^k\bigl(8(u_j-p^x_{i,j})+(u_j-g^x_{i,j})\bigr)\le8Lu_j .
+\]
+Let $v^x$ be the average of $p^x_1,\dots,p^x_k$.
+\end{proof}
+
+\subsection{All groups}
+\begin{theorem}\label{thm:general}
+Suppose that there are $d\ge1$ and $N$ with $|V_m|\le N$ for all $m$, such that for all $h\ge1$ every position in $V_{hd}$ has all of $V$ open to it, and every position in $V_{(h+1)d}$ can reach every position in $V_{hd}$. Let $L=\ln N$ and $n=|V|$. If the game has $(h+1)d$ rounds with $h=\lfloor34L\rfloor+1$, then any number of cops that is at least $\sqrt n\,\ln n+544(1+L)^2$ wins from every starting position.
+\end{theorem}
+\begin{proof}
+\emph{State.} At the times with $(h+1)d$ rounds left, for $h=\lfloor34L\rfloor+1,\dots,1,0$, there are a set of active cops with vectors, a vector $C$, a number $R>0$ and a vector $u>0$ with $\sum_ju_j^2\le1$ such that
+\begin{equation}\label{eq:state}
+\Phi\le n\qquad\text{and}\qquad\ln n<C_j+Ru_j-R\,(16/17)^h\quad\text{for all }j .
+\end{equation}
+At the start nobody is active, $C=0$, $u_j=1/\sqrt n$ and $R=\sqrt n\,\ln n+1$. Then $C_j+Ru_j=\ln n+1/\sqrt n$. Since $(16/17)^h\le e^{-h/17}<e^{-2L}$ and $\sqrt n\,(\sqrt n\ln n+1)\le n^2\le e^{2L}$, this is \eqref{eq:state}.
+
+\emph{One group.} Let $h\ge1$. Take the destinations of Proposition~\ref{prop:batch} for $m=hd$, the present $u$ and some $k$. In the next $d$ rounds the active cops play as in Lemma~\ref{lem:team}, while $k$ new cops walk to the destinations. When they arrive, the robber is at some $x\in V_{hd}$. The new cops become active with the vectors $g_i^x$, and $C_j$ becomes $C_j+\sum_ig^x_{i,j}$. Since $e^g(1-g)\le1$, the sum $\Phi$ does not grow.
+
+\emph{What is left to do.} We claim that $k$ can be chosen such that there are $S>0$ and $\alpha,\beta\ge0$ with $\alpha+\beta=1$,
+\begin{equation}\label{eq:sizes}
+S\le\tfrac{16}{17}R,\qquad k\le R-S+16L+4,\qquad Ru_j\le\sum_ig^x_{i,j}+S\,(\alpha u_j+\beta v^x_j).
+\end{equation}
+Then $\alpha u+\beta v^x$ is the new $u$ and $S$ is the new $R$. The sum of squares stays at most $1$, and \eqref{eq:state} holds for $h-1$.
+
+If $R\ge136L+20$, let $k=\lfloor(R+8L)/9\rfloor$, $S=R-k+8L$, $\alpha S=R-9k+8L$ and $\beta S=8k$. The last part of \eqref{eq:sizes} is Proposition~\ref{prop:batch}, and $k>(R+8L)/9-1$ gives $S<\frac89(R+8L)+1\le\frac{16}{17}R$. If $R<136L+20$, let $k=\lceil16L\rceil+3$, $S=8kR/(9k-8L)$, $\alpha=0$ and $\beta=1$. As $k\ge16L$, we have $S\le\frac{16}{17}R$. Also $R\le9k-8L$, so the last part of \eqref{eq:sizes} follows when we multiply Proposition~\ref{prop:batch} by $R/(9k-8L)\le1$.
+
+\emph{End.} For $h=0$ we have $u_j\le1$, so \eqref{eq:state} gives $C_j>\ln n$ and $\Phi\le n<e^{C_j}$ for all $j$. By Lemma~\ref{lem:team} the active cops win in the last $d$ rounds.
+
+\emph{Number of cops.} By \eqref{eq:sizes} it is at most $R+h(16L+4)$ with the first $R$. This is at most $\sqrt n\,\ln n+1+(34L+1)(16L+4)\le\sqrt n\,\ln n+544(1+L)^2$.
+\end{proof}
+
+\section{Directed graphs, and games without waiting}
+
+Let $D$ be a directed graph in which every vertex has a move. In this section ``move'' means any move that the rules allow, including staying put if it is allowed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:di}]
+Let $d\ge1$ be so large that any two vertices are joined by a walk of at most $d$ arcs. Since players may stay put, they are joined by a walk of exactly $d$ moves. Use Theorem~\ref{thm:general} with $V_m=V(D)$ for all $m$, and $N=n$. In the original game the cops move first. They use this first move in any way. From then on the robber moves first in each round, and after a fixed number of rounds he is caught. The extra $1$ in the theorem is only for rounding, which makes the statement the same as in Lean.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:active}]
+If $G$ is connected and not bipartite, there is a $d$ such that any two vertices are joined by a walk of exactly $d$ edges. So the last proof applies. Let $G$ be bipartite with sides of sizes $n_0+n_1=n$. Now every move changes the side. There is an even $d$ such that any two vertices on the same side are joined by a walk of exactly $d$ edges. We use one team for each side: when the robber has just moved, team $i$ is on the same side as he is or on the other one, and this never changes. Each team starts such that it would be on his side if he starts on side $i$, and then it plays as in Theorem~\ref{thm:general}. There $V_m$ is the side on which the robber must be when $m$ rounds are left, and $V_0$ has $n_i$ elements. The team with the right $i$ wins. The number of cops is at most the sum over $i=0,1$ of $\sqrt{n_i}\,\ln n_i+544(1+\ln n)^2+1$, and $\sqrt{n_0}+\sqrt{n_1}\le\sqrt{2n}$.
+\end{proof}
+
+In the same way, if all closed walks of a strongly connected directed graph have length divisible by $p$ and nobody may stay put, $p$ teams are enough. The Lean proof covers this case under the assumptions that it uses directly: $p$ classes in cyclic order, and a multiple $d$ of $p$ such that any two vertices of one class are joined by a walk of exactly $d$ moves (\texttt{copsWin\_periodic}).
+
+\section{Few junctions, many vertices}
+
+We prove Theorem~\ref{thm:roads}. If $H$ has only one vertex there is nothing to show.
+
+\subsection{A directed graph with few vertices}
+Consider a player on $H$ who never waits, and turns round only at junctions. When she has just made a step, her next steps are fixed until she reaches the next junction $v$, say after $r$ more steps. We call $(v,r)$ her \emph{state}. At a junction $v$ the state is $(v,0)$. There are at most $nW=N$ states that occur, since $0\le r<W$. It does not matter on which of the many roads to $v$ she is.
+
+Let $D$ be the directed graph on the states with arcs $(v,r+1)\to(v,r)$ and arcs from $(v,0)$ to every state after a first step from $v$.
+
+\begin{lemma}
+$D$ is strongly connected.
+\end{lemma}
+\begin{proof}
+From $(v,r)$ one gets to $(v,0)$. From $(v,0)$ one gets to every state that occurs on a road that starts at $v$, in the direction away from $v$, and then to $(v',0)$, where $v'$ is the other end. Every road can be used in both directions and $H$ is connected, so all $(v',0)$ are reached. Every state occurs on some road in the direction away from its start.
+\end{proof}
+
+By Theorem~\ref{thm:di} a team of at least $\sqrt N\,\ln N+544(1+\ln N)^2+1$ cops wins on $D$, where players may stay put. Each cop can make the moves of $D$ on $H$. When a move $(v,0)\to(v',r)$ is asked for, she takes any road from $v$ on which the first step gives this state.
+
+\begin{lemma}\label{lem:same}
+If a cop has the same state as the robber, and he neither waits nor turns round inside a road, then he is caught when he reaches the next junction. The same is true if it is the cops' turn and the cop has an arc of $D$ to the robber's state.
+\end{lemma}
+\begin{proof}
+In the first case both need the same number of steps to the same junction, possibly on different roads. If it is the cops' turn and she waits for one turn while he goes on, she has the robber's old state, and so is one arc behind him, which is the second case. Then she goes on in each turn to the state that he had before, and steps onto him when he is at the junction.
+\end{proof}
+
+\subsection{A robber who waits or turns round}
+One more cop follows the robber's trail. This idea is also in Jandhyala's paper \cite{J}. She starts at some vertex, and takes a walk from there to him as the trail. In each turn she makes one step along the trail, and his moves are added at its end. So the trail does not get longer. If he waits, it gets shorter by one. If he turns round inside a road, so that he goes back to the vertex from which he came, his last two steps are removed from the trail, and it gets shorter by two. If its length is zero he is caught. So he waits or turns round inside a road only finitely many times.
+
+Whenever he does so, the other cops go back to the starting states of their strategy on $D$, which they can reach in a fixed number of turns as $D$ is strongly connected, and begin again. From some time on he does neither. Then he moves along arcs of $D$, and the team wins on $D$. So some cop gets the same state as he has, and by Lemma~\ref{lem:same} he is caught on $H$. The number of turns is bounded, because the first trail has bounded length. This proves Theorem~\ref{thm:roads}.\qed
+
+\section{What was checked, and what is left}
+
+Theorems \ref{thm:di}, \ref{thm:active} and \ref{thm:roads} are proved in Lean~4 \cite{Lean} from Mathlib \cite{Mathlib}. Nothing is assumed beyond Lean's three standard axioms. Corollary~\ref{cor:metric} uses Mohar's Theorem~8, which is not in Lean. We have not checked the proofs of the published results that we cite.
+
+Some questions stay open.
+\begin{itemize}
+\item Can the factor $\ln n$ be removed? This is open for undirected graphs as well.
+\item Is the factor $\sqrt2$ needed in Theorem~\ref{thm:active} for bipartite graphs?
+\item What can be said about roads without a bound on the length? In the proof a cop must reach a junction at the same moment as the robber, so arrival times are counted, and this brings in $W$. A cop who arrives earlier would do just as well.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{BHT} P.~Bradshaw, S.~A. Hosseini and J.~Turcotte, \href{https://arxiv.org/abs/1909.05342}{Cops and robbers on directed and undirected abelian Cayley graphs}, \emph{European J. Combin.} 97 (2021), 103383.
+\bibitem{FKL} A.~Frieze, M.~Krivelevich and P.-S. Loh, \href{https://arxiv.org/abs/1004.2482}{Variations on cops and robbers}, \emph{J. Graph Theory} 69 (2012), 383--402.
+\bibitem{GKS} I.~Gromovikov, W.~B. Kinnersley and B.~Seamone, \href{https://arxiv.org/abs/1808.06734}{Fully active cops and robbers}, preprint, 2018.
+\bibitem{J} V.~Jandhyala, \href{https://hexagonmath.org/2612.12556}{Weak and strong cop numbers of metric graphs}, preprint, 30 December 2026.
+\bibitem{LO} P.-S. Loh and S.~Oh, \href{https://arxiv.org/abs/1507.01023}{Cops and robbers on planar directed graphs}, \emph{J. Graph Theory} 86 (2017), 329--340.
+\bibitem{M} B.~Mohar, \href{https://arxiv.org/abs/2205.11633}{The game of cops and robber on geodesic spaces}, \emph{Canad. J. Math.} 77 (2025), 1827--1860.
+\bibitem{SW} S.~Siebertz and A.~Wesolek, \href{https://zenodo.org/records/25604552}{Meyniel's conjecture up to a logarithmic factor}, preprint, 24 December 2026, with a \href{https://github.com/sebastian-siebertz/meyniel-deterministic}{Lean proof}.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+
+\end{document}
