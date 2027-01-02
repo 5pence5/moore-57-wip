@@ -39,8 +39,8 @@ structure Miss (G : SimpleGraph V) (b : ℕ) where
   back : ∀ t < L, ∀ p q, G.Adj (s p) (y ((t + 1) % L)) → G.Adj (s q) (y t) →
     e ((t + 1) % L) = e t ∧ lab b (e t) p ≤ lab b (e t) q
 
-theorem Long.exists_miss {c : ℕ → V} {L : ℕ} (h : Long G c L) {x : V} (hx : ∀ t, c t ≠ x) :
-    ∃ b, Nonempty (Miss G b) := by
+theorem Long.exists_miss' {c : ℕ → V} {L : ℕ} (h : Long G c L) {x : V} (hx : ∀ t, c t ≠ x) :
+    ∃ b, ∃ m : Miss G b, m.L = L ∧ m.y = c := by
   classical
   have h3 := h.three
   let H := Comp G c x
@@ -88,10 +88,10 @@ theorem Long.exists_miss {c : ℕ → V} {L : ℕ} (h : Long G c L) {x : V} (hx 
     · exact key i j q
     · rw [q]; exact G.loopless.irrefl _
     · exact fun a => key j i q a.symm
-  refine ⟨#P, ⟨⟨L, c, fun t => #{j : Fin #P | pos j ≤ t} % #P, fun i => c (pos i),
+  refine ⟨#P, ⟨L, c, fun t => #{j : Fin #P | pos j ≤ t} % #P, fun i => c (pos i),
     fun i => c (pos i + L - 1), H, x, by omega, h.inj, fun t hb => Nat.mod_lt _ hb, ?_,
     fun i => ⟨pos i, (hpos i).1, rfl⟩, sind, comp_self hx, fun x hx t _ => o.off x hx t,
-    ?_, ?_, fun i => ⟨(pos i + L - 1) % L, Nat.mod_lt _ (by omega), h.mod _⟩, ?_, ?_, ?_⟩⟩⟩
+    ?_, ?_, fun i => ⟨(pos i + L - 1) % L, Nat.mod_lt _ (by omega), h.mod _⟩, ?_, ?_, ?_⟩, rfl, rfl⟩
   · intro i j e
     exact pos.injective (h.inj _ _ (hpos i).1 (hpos j).1 e)
   · intro i w hw e
@@ -193,6 +193,11 @@ theorem Long.exists_miss {c : ℕ → V} {L : ℕ} (h : Long G c L) {x : V} (hx 
     · simpa only [rc1 p (r2 p).1] using e'
     · simpa only [rc q, zero_add] using hq
     · simpa only [rc p, add_comm 1 t] using hp'
+
+theorem Long.exists_miss {c : ℕ → V} {L : ℕ} (h : Long G c L) {x : V} (hx : ∀ t, c t ≠ x) :
+    ∃ b, Nonempty (Miss G b) := by
+  obtain ⟨b, m, _⟩ := h.exists_miss' hx
+  exact ⟨b, ⟨m⟩⟩
 
 /-! ### Going once round the cycle -/
 
