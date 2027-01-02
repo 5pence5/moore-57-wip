@@ -59,7 +59,7 @@ These working papers have not been externally peer reviewed. The existence quest
 \vspace{9pt}
 
 \begin{abstract}
-Suppose that two Moore graphs of degree $57$ share a vertex set, and that at most $1{,}592$ of the $92{,}625$ edges of the first are missing from the second. We prove that the second graph is the first with at most $32$ vertices relabelled, so the two graphs are isomorphic. Consequently, a permutation that breaks at most $1{,}592$ edges of a degree-$57$ Moore graph agrees with an automorphism up to a permutation moving at most $32$ vertices. The proof is a count of lost neighbours, combined with the eigenvalues of the graph. It uses no computer calculation, and the theorem has been checked in the proof assistant Lean. Whether a Moore graph of degree $57$ exists remains open.
+Suppose that two Moore graphs of degree $57$ share a vertex set, and that at most $2{,}983$ of the $92{,}625$ edges of the first are missing from the second. We prove that the second graph is the first with at most $62$ vertices relabelled, so the two graphs are isomorphic. Consequently, a permutation that breaks at most $2{,}983$ edges of a degree-$57$ Moore graph agrees with an automorphism up to a permutation moving at most $62$ vertices. The proof counts lost and gained neighbours and uses both nontrivial eigenvalues of the graph. It needs no computer calculation, and the theorem has been checked in the proof assistant Lean. Whether a Moore graph of degree $57$ exists remains open.
 \end{abstract}
 
 \section{The result}
@@ -69,10 +69,10 @@ A \emph{Moore graph} of degree $k$ and diameter two is a $k$-regular graph on $n
 We identify a graph with its set of edges. For two Moore graphs $A$ and $B$ of degree $57$ on the same $3{,}250$ vertices, we measure closeness by $|A\lost B|$, the number of edges of $A$ that are missing from $B$. Both graphs have $92{,}625$ edges, so $|B\lost A|=|A\lost B|$ and the symmetric difference has size $2|A\lost B|$. For a permutation $\pi$ of the vertices, $\pi A$ is the graph with edges $\pi(x)\pi(y)$ for $xy\in A$.
 
 \begin{theorem}\label{thm:main}
-Let $A$ and $B$ be Moore graphs of degree $57$ on the same vertex set, with $|A\lost B|\le 1{,}592$. Then $B=\pi A$ for a unique permutation $\pi$ moving at most $32$ vertices. In particular, $A$ and $B$ are isomorphic.
+Let $A$ and $B$ be Moore graphs of degree $57$ on the same vertex set, with $|A\lost B|\le 2{,}983$. Then $B=\pi A$ for a unique permutation $\pi$ moving at most $62$ vertices. In particular, $A$ and $B$ are isomorphic.
 \end{theorem}
 
-The bound allows $1{,}592$ edges to be removed and $1{,}592$ to be added, a symmetric difference of $3{,}184$ edges. In particular, if two Moore graphs of degree $57$ are not isomorphic, then at least $1{,}593$ edges of each are missing from the other, however their vertices are matched up. We do not expect $1{,}592$ to be the best constant. An earlier version of this paper had $1{,}065$, with a proof that relied on $193$ linear-programming certificates.
+The bound allows $2{,}983$ edges to be removed and $2{,}983$ to be added, a symmetric difference of $5{,}966$ edges. In particular, if two Moore graphs of degree $57$ are not isomorphic, then at least $2{,}984$ edges of each are missing from the other, however their vertices are matched up. We do not expect $2{,}983$ to be the best constant, and Section~\ref{sec:scope} explains why the present method stops before $3{,}250$. Earlier versions of this paper had $1{,}065$ and $1{,}592$.
 
 \begin{corollary}\label{cor:gap}
 Two different Moore graphs of degree $57$ on the same vertex set satisfy $|A\lost B|\ge112$. Equality holds exactly when $B$ is obtained from $A$ by exchanging two vertices.
@@ -81,10 +81,10 @@ Two different Moore graphs of degree $57$ on the same vertex set satisfy $|A\los
 Let $\sigma$ be a permutation of the vertices of $A$. We say that $\sigma$ \emph{breaks} an edge $xy$ of $A$ if $\sigma(x)\sigma(y)$ is not an edge of $A$. Theorem~\ref{thm:main} says that a permutation breaking few edges is close to a true symmetry.
 
 \begin{corollary}\label{cor:near}
-Let $A$ be a Moore graph of degree $57$, and let $\sigma$ be a permutation of its vertices that breaks at most $1{,}592$ edges. Then $\sigma=\pi\alpha$ for a unique automorphism $\alpha$ of $A$ and a unique permutation $\pi$ moving at most $32$ vertices. If $\sigma^2=1$, then $\alpha^2=1$.
+Let $A$ be a Moore graph of degree $57$, and let $\sigma$ be a permutation of its vertices that breaks at most $2{,}983$ edges. Then $\sigma=\pi\alpha$ for a unique automorphism $\alpha$ of $A$ and a unique permutation $\pi$ moving at most $62$ vertices. If $\sigma^2=1$, then $\alpha^2=1$.
 \end{corollary}
 
-A recent preprint of Ishida shows that $A$ has no automorphism of order two \cite{Ish26}. Assuming that result, Corollary~\ref{cor:near} gives $\alpha=1$ whenever $\sigma^2=1$. It would follow that every permutation of order two that moves at least $33$ vertices breaks at least $1{,}593$ edges.
+A recent preprint of Ishida shows that $A$ has no automorphism of order two \cite{Ish26}. Assuming that result, Corollary~\ref{cor:near} gives $\alpha=1$ whenever $\sigma^2=1$. It would follow that every permutation of order two that moves at least $63$ vertices breaks at least $2{,}984$ edges.
 
 \subsection*{Related work}
 Strongly regular graphs with the same parameters need not be isomorphic, and new ones are often made from old ones by switching some of the edges; see for example \cite{JK03}. Theorem~\ref{thm:main} says that a switch between nonisomorphic Moore graphs would have to be large. Results of the same kind are known for groups. Dr\'apal proved that the multiplication tables of two nonisomorphic groups of order $m$ on the same set differ in more than $m^2/9$ places \cite{Dra92}, and Ivanyos, Le Gall and Yoshida improved the bound to $2m^2/9$, which is sharp \cite{ILY12}. For projective planes, Metsch studied different sets of lines covering the same pairs of points \cite{Met95}. We searched for an earlier version of Theorem~\ref{thm:main} for Moore graphs and found none, but we make no claim of priority.
@@ -139,34 +139,104 @@ Let $j(u)=|N_B(u)\cap L|$, and let $g(u)$ be the number of $y\in L$ for which $u
 The term $u=x$ is at most $\kappa(\kappa-1)$. If $u\in L$, then all $j(u)$ edges are gained, since $N_A(x)$ contains no edge of $A$. So $u$ contributes $j(u)+j(u)(j(u)-1)=j(u)g(u)\le q\,g(u)$ in total. If $u\notin L$ and $u\ne x$, then at most one of the $j(u)$ edges is in $A$, so $j(u)-1\le g(u)$ and the contribution is at most $q\,g(u)$. Finally $\sum_{u\ne x}g(u)=\sum_{y\in L}f(y)$, because no edge $xy$ with $y\in L$ is gained.
 \end{proof}
 
-Let $\theta$ be the second largest eigenvalue of $A$. For $k=57$, the identity $A^2+A=56I+J$ gives the eigenvalues $57,7,-8$, so $\theta=7$. Since the constant vector spans the eigenspace of $k$, every real vector $g$ satisfies
+For $k=57$, the identity $A^2+A=56I+J$ gives the eigenvalues $57,7,-8$. Since the constant vector spans the eigenspace of $57$, every real vector $g$ on the $3{,}250$ vertices satisfies
 \begin{equation}\label{eq:spec}
-g^{\mathsf T}Ag\ \le\ \theta\sum_x g(x)^2+\frac{k-\theta}{n}\Bigl(\sum_x g(x)\Bigr)^2 .
+\frac{1}{50}\Bigl(\sum_x g(x)\Bigr)^2-8\sum_x g(x)^2\ \le\ g^{\mathsf T}Ag\ \le\ \frac{1}{65}\Bigl(\sum_x g(x)\Bigr)^2+7\sum_x g(x)^2 .
 \end{equation}
 
-\begin{proposition}\label{prop:clean}
-Let $k\in\{3,7,57\}$ and suppose that $A\ne B$. If no vertex loses more than $k-\theta-1$ neighbours, then
+\begin{lemma}\label{lem:spec}
+For $k=57$ we have $\displaystyle\sum_x f(x)^2\bigl(50-f(x)\bigr)\le\frac{S^2}{65}$. If moreover $A\ne B$ and no vertex loses $50$ or more neighbours, then $S\ge3185$.
+\end{lemma}
+
+\begin{proof}
+Multiply the inequality of Corollary~\ref{lem:flow} by $f(x)$, sum over $x$, and apply the right side of \eqref{eq:spec} with $g=f$. This is the first claim. If $1\le f(x)\le49$, then $f(x)(50-f(x))\ge49$. So if no vertex loses $50$ or more neighbours, then $49S\le S^2/65$, and $S>0$ gives $S\ge49\cdot65=3185$.
+\end{proof}
+
+Theorem~\ref{thm:main} will follow once we show that $S\ge5968$ unless some exchange of two vertices brings $B$ closer to $A$. This takes two steps. If some vertex loses at least $40$ neighbours, the block and pair lemmas give the bound. If no vertex does, Lemma~\ref{lem:spec} leaves open the possibility that almost every vertex loses exactly one neighbour. We rule it out first.
+
+\section{When almost every vertex loses one neighbour}
+
+For a vertex $v$ let $p(v)$ be the number of pairs $(y,w)$ such that $vy$ is lost, $vw$ is gained and $yw$ is an edge of $A$.
+
+\begin{lemma}[Half lemma]\label{lem:half}
+For every degree $k$ we have $p(v)\le f(v)$ at every vertex $v$, and $\sum_vp(v)\ge S/2$.
+\end{lemma}
+
+\begin{proof}
+If $vw$ is gained, then $v$ and $w$ have exactly one common neighbour $y$ in $A$. So each gained neighbour of $v$ is in at most one pair, and $p(v)\le f(v)$.
+
+Let $G$ and $L$ be the adjacency matrices of the gained and the lost edges, so that $B-A=G-L$. Since $A^2=(k-1)I+J-A$ and $\operatorname{tr}(AB)=nk-S$, we have $\operatorname{tr}(A^2B)=nk-\operatorname{tr}(AB)=S$, and in the same way $\operatorname{tr}(B^2A)=S$. Also $\operatorname{tr}(A^3)=0$. Hence
 \[
-|A\lost B|\ \ge\ \frac{n(k-\theta-1)}{2(k-\theta)} .
+\operatorname{tr}\bigl((G-L)^2A\bigr)=\operatorname{tr}(B^2A)-2\operatorname{tr}(A^2B)+\operatorname{tr}(A^3)=-S .
 \]
-For $k=57$, if no vertex loses $50$ or more neighbours, then $|A\lost B|\ge1{,}593$.
+On the other hand $\operatorname{tr}(L^2A)=0$, because $A$ has no triangle, and $\operatorname{tr}(GLA)=\sum_vp(v)$. So $2\sum_vp(v)=S+\operatorname{tr}(G^2A)\ge S$.
+\end{proof}
+
+Let $P$ be the set of vertices $v$ with $f(v)=p(v)=1$. Such a vertex loses one neighbour $y$ and gains one neighbour $w$, and $y$ and $w$ are adjacent in $A$.
+
+\begin{definition}
+Let $vx$ be an edge of $A$. The ordered pair $(v,x)$ is \emph{exceptional} if $v$ has a lost neighbour $y$ for which at least one of the following holds:
+\begin{enumerate}
+\item[(i)] $x=y$;
+\item[(ii)] $xy$ is gained;
+\item[(iii)] there is a vertex $u$ such that $yu$ is gained and $xu$ is an edge of $A$ or of $B$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:clash}
+For every degree $k$, if $v$ and $x$ are in $P$ and are adjacent in $A$, then $(v,x)$ or $(x,v)$ is exceptional.
+\end{lemma}
+
+\begin{proof}
+Suppose that neither is. Let $v$ lose $y$ and gain $w$, and let $x$ lose $y'$ and gain $w'$.
+
+We first show that $w'y$ is an edge of $A$. By (i), $x\ne y$. Since $v$ is adjacent to both, $xy$ is not an edge of $A$, and by (ii) it is not an edge of $B$. So $x$ and $y$ have a common neighbour $u$ in $B$. By (iii) the edge $uy$ is not gained, so it is in $A$. If $xu$ were in $A$ too, then $u$ and $v$ would be common neighbours of $x$ and $y$ in $A$. Then $u=v$ and $vy$ would be an edge of $B$, but it is lost. So $xu$ is gained, which means that $u=w'$.
+
+Exchanging the roles of $v$ and $x$, we find that $wy'$ is an edge of $A$. The edges $yw$ and $y'w'$ are in $A$ because $v$ and $x$ are in $P$. Moreover $y\ne y'$, since $A$ has no triangle. So $w$ and $w'$ are both common neighbours of $y$ and $y'$ in $A$, and hence $w=w'$. Then $v$ and $x$ are both adjacent to $w$ in $B$, so $vx$ is not an edge of $B$. It is therefore lost, and $x=y$, which is excluded by (i).
+\end{proof}
+
+\begin{lemma}\label{lem:few}
+For every degree $k$, the number of exceptional pairs is at most $\sum_v\bigl(f(v)^3+2f(v)^2+f(v)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Fix a lost edge $vy$ and count the neighbours $x$ of $v$ in $A$ that satisfy (i), (ii) or (iii). One satisfies (i), and at most $f(y)$ satisfy (ii). For (iii), let $yu$ be gained. Then $u\ne v$, so $v$ and $u$ have at most one common neighbour $x$ in $A$, and at most $f(u)$ vertices $x$ have $xu$ gained. So at most $\sum_u(1+f(u))$ vertices $x$ satisfy (iii), where $u$ runs over the $f(y)$ gained neighbours of $y$. Altogether there are at most $1+2f(y)+\sum_uf(u)$. Summing over the $f(y)$ vertices $v$ for which $vy$ is lost, and then over $y$, we obtain at most
+\[
+\sum_yf(y)\bigl(1+2f(y)\bigr)+\sum_{(y,u)}f(y)f(u),
+\]
+where the last sum is over ordered pairs with $yu$ gained. Since $f(y)f(u)\le\tfrac12(f(y)^2+f(u)^2)$, and each vertex $y$ is in $f(y)$ such pairs on either side, that sum is at most $\sum_yf(y)^3$.
+\end{proof}
+
+\begin{proposition}\label{prop:light}
+Let $k=57$ and $A\ne B$. If no vertex loses $40$ or more neighbours, then $S\ge5968$.
 \end{proposition}
 
 \begin{proof}
-Multiply the inequality of Corollary~\ref{lem:flow} by $f(x)$, sum over $x$, and apply \eqref{eq:spec} with $g=f$:
-\begin{equation}\sum_x f(x)^2\bigl(k-\theta-f(x)\bigr)\ \le\ \frac{k-\theta}{n}\,S^2 .
-\end{equation}
-If $1\le f(x)\le k-\theta-1$, then $f(x)(k-\theta-f(x))\ge k-\theta-1$. So the left side is at least $(k-\theta-1)S$. Dividing by $S>0$ gives the bound. For $k=57$ it reads $|A\lost B|\ge 3250\cdot49/100=1592.5$.
-\end{proof}
+For an integer $t$ with $0\le t\le39$ we have
+\[
+t^2(50-t)-(143t-94)=(t-1)(t-2)(47-t)\ge0 .
+\]
+So Lemma~\ref{lem:spec} gives $143S-94\cdot3250\le S^2/65$, that is, $S^2-9295S+19{,}857{,}500\ge0$. Since $S$ is an integer, $S\le3327$ or $S\ge5968$. Suppose that $S\le3327$. By Lemma~\ref{lem:spec}, $S\ge3185$.
 
-So if $k=57$, $A\ne B$ and $|A\lost B|\le1592$, then some vertex must lose at least $50$ of its neighbours. Exchanging two vertices of $A$ does have that effect, and Theorem~\ref{thm:main} says that relabelling is the only cause. The rest of the proof relabels $B$ to agree with $A$ as well as possible, and then shows that no vertex losing many neighbours can remain.
+Put $h(t)=t^2(50-t)-100t+51$. By Lemma~\ref{lem:spec},
+\[
+\sum_xh(f(x))\ \le\ \frac{S^2}{65}-100S+51\cdot3250\ =\ \frac{(S-3250)^2}{65}+3250\ <\ 3342 .
+\]
+For $0\le t\le39$ the following hold: $h(1)=0$; $h(t)\ge43$ if $t\ne1$; $h(t)\ge3342$ if $t\ge11$; and $t^3+2t^2+t\le4t+\frac25h(t)$ if $t\le10$. Hence $f(x)\le10$ for every $x$, at most $77$ vertices have $f(x)\ne1$, and
+\[
+\sum_x\bigl(f(x)^3+2f(x)^2+f(x)\bigr)\ \le\ 4\cdot3327+\tfrac25\cdot3342\ <\ 14{,}645 .
+\]
+By Lemmas~\ref{lem:clash} and~\ref{lem:few}, at most $2\cdot14{,}645=29{,}290$ ordered pairs of vertices of $P$ are adjacent in $A$.
+
+Let $N$ be the number of vertices with $f(x)=1$, so $N\ge3173$. Those outside $P$ have $p(x)=0$, and $p\le f$ everywhere. So $\sum_xp(x)\le|P|+S-N$, and Lemma~\ref{lem:half} gives $|P|\ge N-S/2\ge3173-1663.5$, so $|P|\ge1510$. The left side of \eqref{eq:spec}, for the indicator vector of $P$, shows that at least $|P|^2/50-8|P|$ ordered pairs of vertices of $P$ are adjacent in $A$. This expression increases with $|P|$ for $|P|\ge200$, and at $|P|=1510$ it is $33{,}522$. This is a contradiction.
+\end{proof}
 
 \section{Well-labelled graphs}
 
 From now on $k=57$. To \emph{exchange} two vertices of $B$ is to replace $B$ by $\tau B$, where $\tau$ is the transposition of the two. Say that $B$ is \emph{well labelled} (with respect to $A$) if no exchange lowers $|A\lost B|$ by two or more.
 
 \begin{lemma}\label{lem:labelled}
-If $B$ is well labelled and $f(x)\ge50$, then $c(x,u)\le33$ for every $u\ne x$.
+If $B$ is well labelled and $f(x)\ge40$, then $c(x,u)\le38$ for every $u\ne x$, and $\sum_{y\in N_A(x)}f(y)\ge365$.
 \end{lemma}
 
 \begin{proof}
@@ -174,41 +244,35 @@ Exchange $x$ and $u$ in $B$. Kept edges meeting neither vertex stay kept, and so
 \[
 c(x,u)+c(u,x)\ \le\ c(x,x)+c(u,u)+1 .
 \]
-The sets $N_A(x)\cap N_B(u)$ and $N_A(u)\cap N_B(u)$ lie in $N_B(u)$, which has $57$ elements, and they share at most one vertex. So $c(x,u)+c(u,u)\le58$. Since $c(x,x)=57-f(x)\le7$, adding the two inequalities gives $2c(x,u)\le7+58+1=66$.
+The sets $N_A(x)\cap N_B(u)$ and $N_A(u)\cap N_B(u)$ lie in $N_B(u)$, which has $57$ elements, and they share at most one vertex. So $c(x,u)+c(u,u)\le58$. Since $c(x,x)=57-f(x)\le17$, adding the two inequalities gives $2c(x,u)\le17+58+1=76$.
+
+For the second claim, suppose first that some $v\ne x$ has $c(x,v)=q\ge8$. Then $8\le q\le38$, so $q(57-q)\ge8\cdot49$, and Lemma~\ref{lem:block} with $Z=N_A(x)$ gives a sum of at least $392-17=375$. Otherwise Lemma~\ref{lem:pair} with $L=N_A(x)$ and $q=7$ gives $57\cdot56\le17\cdot16+7\sum_{N_A(x)}f$, so the sum is at least $417$.
 \end{proof}
 
 \begin{proposition}\label{prop:equal}
-If $B\ne A$ is well labelled, then $S\ge3185$, and so $|A\lost B|\ge1{,}593$.
+If $B\ne A$ is well labelled, then $S\ge5968$, and so $|A\lost B|\ge2{,}984$.
 \end{proposition}
 
 \begin{proof}
-Call a vertex \emph{heavy} if $f(x)\ge50$. If there is no heavy vertex, the claim is Proposition~\ref{prop:clean}. Suppose that there is one.
-
-\emph{Claim. If some heavy vertex $x$ has $\delta\le7$ heavy neighbours in $A$, then $S\ge3185$.} Every vertex other than $x$ is either a neighbour of $x$ in $A$ or a neighbour of exactly one neighbour of $x$. Hence
-\[
-S=f(x)+\sum_{y\in N_A(x)}\Bigl(f(y)+\sum_{w\in N_A(y)}f(w)-f(x)\Bigr).
-\]
-The inner sum minus $f(x)$ is at least $0$. By Corollary~\ref{lem:flow} it is also at least $f(y)(57-f(y))-57$. So
+If no vertex loses $40$ or more neighbours, this is Proposition~\ref{prop:light}. Suppose that $f(x)\ge40$. Every vertex other than $x$ is either a neighbour of $x$ in $A$ or a neighbour of exactly one neighbour of $x$. Hence
 \begin{equation}\label{eq:phi}
-S\ \ge\ f(x)+\sum_{y\in N_A(x)}\varphi(f(y)),\qquad \varphi(t)=t+\max\bigl(0,\ t(57-t)-57\bigr).
+S=f(x)+\sum_{y\in N_A(x)}s(y),\qquad s(y)=f(y)+\sum_{w\in N_A(y)}f(w)-f(x).
 \end{equation}
-We have $\varphi(t)\ge t$ for all $t$, $\varphi(t)\ge8(t-1)$ for $0\le t\le49$, and $\varphi(t)\ge108$ for $3\le t\le49$. Let $Z$ be the set of the $57-\delta$ neighbours of $x$ in $A$ that are not heavy.
-
-Suppose that some $v\ne x$ is joined in $B$ to $q\ge11$ vertices of $Z$. Then $q\le c(x,v)\le33$ by Lemma~\ref{lem:labelled}. The function $q(57-\delta-q)$ is concave in $q$, and for $\delta\le7$ its value at $q=33$ is at least its value at $q=11$. So Lemma~\ref{lem:block} gives $\sum_Zf\ge11(46-\delta)-7$, and by \eqref{eq:phi}
+Here $f(x)\le57$ and $x\in N_A(y)$, so $s(y)\ge f(y)$. By Corollary~\ref{lem:flow} also $s(y)\ge f(y)+f(y)(57-f(y))-57$. Two bounds follow.
+\begin{itemize}
+\item If $f(y)\ge8$, then $s(y)\ge343$. For $8\le f(y)\le39$ this is the last inequality, which is concave in $f(y)$ and gives $343$ at $8$ and $684$ at $39$. For $f(y)\ge40$, Lemma~\ref{lem:labelled} gives $s(y)\ge40+365-57=348$.
+\item If $f(y)\le7$, then $s(y)\ge50(f(y)-1)$, as one checks for each of the eight values.
+\end{itemize}
+Let $b$ be the number of $y\in N_A(x)$ with $f(y)\ge8$, let $L$ be the set of the other $57-b$ neighbours of $x$, and let $F=\sum_{y\in L}f(y)$. By \eqref{eq:phi},
 \[
-S\ \ge\ 50+50\delta+8\bigl(11(46-\delta)-7\bigr)-8(57-\delta)\ =\ 3586-30\delta\ \ge\ 3376 .
+S\ \ge\ 40+343b+50\bigl(F-57+b\bigr)\ =\ 50F+393b-2810 .
 \]
+If $b\ge18$, then $S\ge40+343\cdot18=6214$, because the vertices of $L$ also have $s(y)\ge0$. So let $b\le17$.
 
-Suppose instead that every $v\ne x$ is joined in $B$ to at most $10$ vertices of $Z$. Let $L$ be the set of $y\in Z$ with $f(y)\le2$. Lemma~\ref{lem:pair} with $q=10$ gives $|L|(|L|-1)\le7\cdot6+10\cdot2|L|$, so $|L|\le22$. The other vertices of $Z$, at least $35-\delta$ in number, have $\varphi(f(y))\ge108$. By \eqref{eq:phi},
-\[
-S\ \ge\ 50+50\delta+108(35-\delta)\ =\ 3830-58\delta\ \ge\ 3424 .
-\]
-This proves the claim.
+Suppose that some $v\ne x$ is joined in $B$ to $q\ge5$ vertices of $L$. Then $q\le c(x,v)\le38$ by Lemma~\ref{lem:labelled}, and Lemma~\ref{lem:block} with $Z=L$ gives $F\ge q(57-b-q)-17$. This is concave in $q$, so $F$ is at least the smaller of the values at $q=5$ and $q=38$, which are $243-5b$ and $705-38b$. In the first case $S\ge9340+143b\ge9340$. In the second case $S\ge32{,}440-1507b\ge6821$.
 
-Now suppose that $S<3185$. By the claim every heavy vertex has at least $8$ heavy neighbours. Take a heavy vertex, $8$ of its heavy neighbours, and $7$ further heavy neighbours of each of them. These vertices are all different, because $A$ has no triangles or $4$-cycles. So there are at least $1+8+56=65$ heavy vertices, and $S\ge65\cdot50=3250$, a contradiction.
+Suppose instead that every $v\ne x$ is joined in $B$ to at most $4$ vertices of $L$. Lemma~\ref{lem:pair} with $q=4$ gives $(57-b)(56-b)\le17\cdot16+4F$. As $b\le17$, this gives $F\ge(40\cdot39-272)/4=322$, and $S\ge50\cdot322-2810=13{,}290$.
 \end{proof}
-
-The value $1{,}592$ comes only from Proposition~\ref{prop:clean}. Equality there would need almost every vertex to lose exactly one neighbour.
 
 \section{Proofs of the theorem and its corollaries}
 
@@ -217,38 +281,40 @@ Let $A$ be a Moore graph of degree $57$, and let $\pi$ be a permutation moving e
 \end{lemma}
 
 \begin{proof}
-Let $M$ be the set of moved vertices. Take $x\in M$ and an edge $xw$ with $w\notin M$. It is broken unless $w$ is also adjacent to $\pi(x)\neq x$, which happens for at most one $w$. So at least $56-|N_A(x)\cap M|$ broken edges join $x$ to vertices outside $M$, and no edge is counted for two different $x$. By \eqref{eq:spec} for the indicator vector of $M$, we have $\sum_{x\in M}|N_A(x)\cap M|\le7m+m^2/65$. Summing over $M$ gives the bound. An automorphism breaks nothing, so $m=0$ or $m\ge49\cdot65=3185$.
+Let $M$ be the set of moved vertices. Take $x\in M$ and an edge $xw$ with $w\notin M$. It is broken unless $w$ is also adjacent to $\pi(x)\neq x$, which happens for at most one $w$. So at least $56-|N_A(x)\cap M|$ broken edges join $x$ to vertices outside $M$, and no edge is counted for two different $x$. By the right side of \eqref{eq:spec} for the indicator vector of $M$, we have $\sum_{x\in M}|N_A(x)\cap M|\le7m+m^2/65$. Summing over $M$ gives the bound. An automorphism breaks nothing, so $m=0$ or $m\ge49\cdot65=3185$.
 
 Now let $\pi$ exchange $x$ and $u$. If $x$ and $u$ are adjacent, the edge $xu$ is not broken, and the other $56+56$ edges at $x$ and $u$ are all broken because $x$ and $u$ have no common neighbour. If they are not adjacent, the two edges to their common neighbour are not broken, and the other $56+56$ edges are.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Exchange pairs of vertices of $B$, one exchange at a time, as long as each exchange lowers $|A\lost B|$ by at least two. The process stops after at most $796$ exchanges, at a well-labelled graph. By Proposition~\ref{prop:equal} that graph is $A$. Undoing the exchanges gives $B=\pi A$, where $\pi$ is a product of at most $796$ transpositions. So $\pi$ moves $m\le1592$ vertices.
+Exchange pairs of vertices of $B$, one exchange at a time, as long as each exchange lowers $|A\lost B|$ by at least two. The process stops after at most $1491$ exchanges, at a well-labelled graph. By Proposition~\ref{prop:equal} that graph is $A$. Undoing the exchanges gives $B=\pi A$, where $\pi$ is a product of at most $1491$ transpositions. So $\pi$ moves $m\le2982$ vertices.
 
-The number of edges of $A$ broken by $\pi$ is $|\pi A\lost A|=|B\lost A|\le1592$. By Lemma~\ref{lem:move}, $m(49-m/65)\le1592$. The left side exceeds $1592$ at $m=33$ and at $m=1592$, and it is concave in $m$, so it exceeds $1592$ for all $m$ between them. Hence $m\le32$.
+The number of edges of $A$ broken by $\pi$ is $|\pi A\lost A|=|B\lost A|\le2983$. By Lemma~\ref{lem:move}, $m(49-m/65)\le2983$. The left side exceeds $2983$ at $m=63$ and at $m=2982$, and it is concave in $m$, so it exceeds $2983$ for all $m$ between them. Hence $m\le62$.
 
-If also $B=\pi'A$ with $\pi'$ moving at most $32$ vertices, then $\pi^{-1}\pi'$ is an automorphism of $A$ moving at most $64$ vertices. By Lemma~\ref{lem:move} it is the identity.
+If also $B=\pi'A$ with $\pi'$ moving at most $62$ vertices, then $\pi^{-1}\pi'$ is an automorphism of $A$ moving at most $124$ vertices. By Lemma~\ref{lem:move} it is the identity.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:gap}]
-We may assume that $|A\lost B|\le1592$, so $B=\pi A$ with $\pi$ moving $m\le32$ vertices, and $m\ge2$ as $B\ne A$. For $m=2$ the number of broken edges is $112$. For $3\le m\le32$ it is at least $m(49-m/65)$, which increases with $m$ in this range and is at least $3(49-3/65)>146$.
+We may assume that $|A\lost B|\le2983$, so $B=\pi A$ with $\pi$ moving $m\le62$ vertices, and $m\ge2$ as $B\ne A$. For $m=2$ the number of broken edges is $112$. For $3\le m\le62$ it is at least $m(49-m/65)$, which increases with $m$ in this range and is at least $3(49-3/65)>146$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:near}]
-The graph $\sigma A$ satisfies $|A\lost\sigma A|=|\sigma A\lost A|\le1592$. By Theorem~\ref{thm:main}, $\sigma A=\pi A$ with $\pi$ moving at most $32$ vertices, so $\alpha=\pi^{-1}\sigma$ is an automorphism of $A$. Any other such factorisation gives the same $\pi$ by the uniqueness in Theorem~\ref{thm:main}, and then the same $\alpha$.
+The graph $\sigma A$ satisfies $|A\lost\sigma A|=|\sigma A\lost A|\le2983$. By Theorem~\ref{thm:main}, $\sigma A=\pi A$ with $\pi$ moving at most $62$ vertices, so $\alpha=\pi^{-1}\sigma$ is an automorphism of $A$. Any other such factorisation gives the same $\pi$ by the uniqueness in Theorem~\ref{thm:main}, and then the same $\alpha$.
 
-If $\sigma^2=1$, then $\pi\alpha\pi\alpha=1$, and hence $\alpha^2=(\alpha\pi\alpha^{-1})^{-1}\pi^{-1}$. Both factors move at most $32$ vertices, so the automorphism $\alpha^2$ moves at most $64$. By Lemma~\ref{lem:move}, $\alpha^2=1$.
+If $\sigma^2=1$, then $\pi\alpha\pi\alpha=1$, and hence $\alpha^2=(\alpha\pi\alpha^{-1})^{-1}\pi^{-1}$. Both factors move at most $62$ vertices, so the automorphism $\alpha^2$ moves at most $124$. By Lemma~\ref{lem:move}, $\alpha^2=1$.
 \end{proof}
 
 \section{The Lean proof}
 
 Theorem~\ref{thm:main}, Corollary~\ref{cor:gap} and the first statement of Corollary~\ref{cor:near} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The proof there follows this paper, with small differences in the constants. The statement about $\sigma^2=1$ is not in Lean.
 
-\section{Other degrees and scope}
+\section{Other degrees and scope}\label{sec:scope}
 
-Lemmas~\ref{lem:block} and~\ref{lem:pair} hold for every degree, and so does Proposition~\ref{prop:clean} for the degrees stated there. The later steps use the number $57$. A version for other degrees would say nothing new about isomorphism, because the Moore graphs of degrees $2$, $3$ and $7$ are unique.
+The method stops before $3{,}250$ lost edges. Suppose that every vertex loses exactly two neighbours, so that $S=6500$. Then $f$ satisfies Corollary~\ref{lem:flow}, and the inequality of Lemma~\ref{lem:spec} reads $4\cdot48\le4\cdot50$ at each vertex. So neither rules out this case, and the proof of Lemma~\ref{lem:clash} needs vertices that lose only one neighbour. To go further one would have to exclude a uniform loss of two.
 
-The Hoffman--Singleton graph, of degree $7$, lets us test the lemmas on a real example. The script \texttt{check\_rigidity.py} takes $20$ random relabellings (with a fixed seed), makes exchanges that save at least two edges until none is left, and confirms Lemmas~\ref{lem:block} and~\ref{lem:pair} for every vertex $x$ and every set of its neighbours, before and after. Some of the well-labelled copies in the sample still differ from the original, in between $82$ and $106$ of its $175$ edges. So in degree $7$ a well-labelled copy need not equal $A$. We expect that some bound on $|A\lost B|$ is needed in degree $57$ as well.
+Lemmas~\ref{lem:block}, \ref{lem:pair}, \ref{lem:half}, \ref{lem:clash} and~\ref{lem:few} hold for every degree. The later steps use the number $57$. A version for other degrees would say nothing new about isomorphism, because the Moore graphs of degrees $2$, $3$ and $7$ are unique.
+
+The Hoffman--Singleton graph, of degree $7$, lets us test the lemmas on a real example. The script \texttt{check\_rigidity.py} takes $20$ random relabellings (with a fixed seed), makes exchanges that save at least two edges until none is left, and confirms Lemmas~\ref{lem:block} and~\ref{lem:pair} for every vertex $x$ and every set of its neighbours, before and after. It also confirms Lemmas~\ref{lem:half}, \ref{lem:clash} and~\ref{lem:few} on these copies and on $390$ others that move at most $14$ vertices. Some of the well-labelled copies in the sample still differ from the original, in between $82$ and $106$ of its $175$ edges. So in degree $7$ a well-labelled copy need not equal $A$. We expect that some bound on $|A\lost B|$ is needed in degree $57$ as well.
 
 Theorem~\ref{thm:main} compares two graphs that are both assumed to exist. It does not construct a Moore graph of degree $57$ or rule one out, and it allows several nonisomorphic ones that are far apart.
 

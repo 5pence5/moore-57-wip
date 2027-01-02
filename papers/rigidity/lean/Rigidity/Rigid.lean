@@ -1,4 +1,4 @@
-import Rigidity.Heavy
+import Rigidity.Gap
 
 /-!
 # Two close Moore graphs of degree 57 are relabellings of each other
@@ -141,7 +141,7 @@ theorem moved (hA : Moore A 57) (σ : Perm V) :
 
 /-- Exchanges that save at least two edges lead from `B` to `A`. -/
 theorem descend (hA : Moore A 57) : ∀ (n : ℕ) (B : SimpleGraph V) [DecidableRel B.Adj], Moore B 57 →
-    lost A B ≤ n → n ≤ 1592 → ∃ σ : Perm V, σ.supportFinset.card ≤ n ∧ ∀ p q, A.Adj p q ↔ B.Adj (σ p) (σ q) := by
+    lost A B ≤ n → n ≤ 2983 → ∃ σ : Perm V, σ.supportFinset.card ≤ n ∧ ∀ p q, A.Adj p q ↔ B.Adj (σ p) (σ q) := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -161,7 +161,7 @@ theorem descend (hA : Moore A 57) : ∀ (n : ℕ) (B : SimpleGraph V) [Decidable
       simp only [a] at h6 h7
       by_cases e1 : A.Adj p q <;> by_cases e2 : B.Adj p q <;> simp_all
     · have hpos : 0 < ∑ x, f A B x := lt_of_le_of_ne (sum_nonneg fun x _ => f_nonneg x) (Ne.symm h0)
-      have hlt : ¬ 3185 ≤ ∑ x, f A B x := by omega
+      have hlt : ¬ 5968 ≤ ∑ x, f A B x := by omega
       have h3 : ¬ ∀ x u, x ≠ u → c A B x u + c A B u x ≤ c A B x x + c A B u u + 1 :=
         fun h => hlt (large hA hB hpos h)
       push Not at h3
@@ -201,18 +201,18 @@ theorem aut_trivial (hA : Moore A 57) {σ : Perm V} (h : ∀ p q, A.Adj p q ↔ 
   have h5 : (σ.supportFinset.card : ℤ) < 3185 := by exact_mod_cast hm
   nlinarith
 
-/-- **Rigidity.** If at most 1,592 edges of `A` are missing from `B`, then `B` is `A` with at most 32
+/-- **Rigidity.** If at most 2,983 edges of `A` are missing from `B`, then `B` is `A` with at most 62
 vertices relabelled, in exactly one way. -/
-theorem rigidity (hA : Moore A 57) (hB : Moore B 57) (h : lost A B ≤ 1592) :
-    ∃! σ : Perm V, σ.supportFinset.card ≤ 32 ∧ ∀ p q, A.Adj p q ↔ B.Adj (σ p) (σ q) := by
+theorem rigidity (hA : Moore A 57) (hB : Moore B 57) (h : lost A B ≤ 2983) :
+    ∃! σ : Perm V, σ.supportFinset.card ≤ 62 ∧ ∀ p q, A.Adj p q ↔ B.Adj (σ p) (σ q) := by
   obtain ⟨σ, h1, h2⟩ := descend hA _ B hB h le_rfl
   have h3 := moved hA σ⁻¹
   rw [← lost_eq hA h2, ← two_lost, Perm.support_inv] at h3
-  have h4 : σ.supportFinset.card ≤ 32 := by
+  have h4 : σ.supportFinset.card ≤ 62 := by
     by_contra hh
-    have h5 : (33 : ℤ) ≤ σ.supportFinset.card := by omega
-    have h6 : (σ.supportFinset.card : ℤ) ≤ 1592 := by exact_mod_cast h1
-    have h7 : (lost A B : ℤ) ≤ 1592 := by exact_mod_cast h
+    have h5 : (63 : ℤ) ≤ σ.supportFinset.card := by omega
+    have h6 : (σ.supportFinset.card : ℤ) ≤ 2983 := by exact_mod_cast h1
+    have h7 : (lost A B : ℤ) ≤ 2983 := by exact_mod_cast h
     nlinarith
   refine ⟨σ, ⟨h4, h2⟩, fun τ ⟨h5, h6⟩ => ?_⟩
   have h7 : σ⁻¹ * τ = 1 := aut_trivial hA (fun p q => by rw [h6 p q, h2]; simp) (by
@@ -223,7 +223,7 @@ theorem rigidity (hA : Moore A 57) (hB : Moore B 57) (h : lost A B ≤ 1592) :
     omega)
   exact (inv_mul_eq_one.1 h7).symm
 
-theorem isomorphic (hA : Moore A 57) (hB : Moore B 57) (h : lost A B ≤ 1592) : Nonempty (A ≃g B) := by
+theorem isomorphic (hA : Moore A 57) (hB : Moore B 57) (h : lost A B ≤ 2983) : Nonempty (A ≃g B) := by
   obtain ⟨σ, ⟨_, h⟩, _⟩ := rigidity hA hB h
   exact ⟨⟨σ, fun {p q} => (h p q).symm⟩⟩
 
@@ -256,7 +256,7 @@ theorem gap (hA : Moore A 57) (hB : Moore B 57) (hne : A ≠ B) :
     have h5 : σ.supportFinset.card = 2 := by
       by_contra hh
       have h5 : (3 : ℤ) ≤ σ.supportFinset.card := by omega
-      have h6 : (σ.supportFinset.card : ℤ) ≤ 32 := by exact_mod_cast h1
+      have h6 : (σ.supportFinset.card : ℤ) ≤ 62 := by exact_mod_cast h1
       have h7 : (lost A B : ℤ) ≤ 112 := by exact_mod_cast h
       nlinarith
     obtain ⟨x, u, hxu, rfl⟩ := Perm.card_support_eq_two.1 h5
@@ -271,10 +271,10 @@ theorem gap (hA : Moore A 57) (hB : Moore B 57) (hne : A ≠ B) :
     exact ⟨h8.ge, fun _ => ⟨x, u, hxu, e⟩⟩
   · exact ⟨by omega, fun h' => absurd h'.le h⟩
 
-/-- A permutation that breaks at most 1,592 edges is an automorphism followed by a permutation moving
-at most 32 vertices, in exactly one way. -/
-theorem near_automorphism (hA : Moore A 57) (σ : Perm V) (h : lost A (rel A σ) ≤ 1592) :
-    ∃! π : Perm V, π.supportFinset.card ≤ 32 ∧ ∀ p q, A.Adj p q ↔ A.Adj ((σ * π) p) ((σ * π) q) :=
+/-- A permutation that breaks at most 2,983 edges is an automorphism followed by a permutation moving
+at most 62 vertices, in exactly one way. -/
+theorem near_automorphism (hA : Moore A 57) (σ : Perm V) (h : lost A (rel A σ) ≤ 2983) :
+    ∃! π : Perm V, π.supportFinset.card ≤ 62 ∧ ∀ p q, A.Adj p q ↔ A.Adj ((σ * π) p) ((σ * π) q) :=
   rigidity hA (rel_moore hA σ) h
 
 end Rigidity
