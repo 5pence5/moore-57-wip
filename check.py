@@ -85,6 +85,7 @@ CHECKS = {
         "papers/kept-branches/check_forty_eight.py",
         "papers/kept-branches/test_facts.py",
     ),
+    "coverings": ("papers/extremal-coverings/check_coverings.py",),
 }
 
 

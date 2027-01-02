@@ -41,7 +41,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45 and 50, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 49 and 50, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -75,6 +75,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 44. How much of a structure determines the rest | Erase some lines of a projective plane, blocks of a design or lines of a generalised quadrangle, with a limit at each point but none on the total. When is there only one way back? One bound answers this for several families, with the examples that reach it. For planes, whether it can be reached leads to a question of Bruck from 1973. | [PDF](papers/forced-structure/forced-structure.pdf) · [Source and checks](papers/forced-structure/) · [Lean proof of the main bounds](papers/forced-structure/lean/) |
 | 45. Planes, spaces and planar graphs | Do the numbers of maps from planar graphs determine a finite projective plane? Yes, up to exchanging points and lines. They do not always determine a projective space of dimension three or more: for every even q there is a different design with the same counts. The smallest has 15 points. | [PDF](papers/planes-and-spaces/planes-and-spaces.pdf) · [Source and checks](papers/planes-and-spaces/) · [Lean proof for planes and the smallest example](papers/planes-and-spaces/lean/) |
 | 46. Polygonal graphs of every degree and every girth | For which degrees r and girths m is there a finite r-regular graph in which every two-edge path lies in exactly one shortest cycle? For all of them. Also a degree-7 example on 120 vertices. | [PDF](papers/polygonal-graphs/polygonal-graphs.pdf) · [Source and checks](papers/polygonal-graphs/) · [Lean proof](papers/polygonal-graphs/lean/) |
+| 49. Coverings with the smallest new eigenvalues | When a graph without short cycles is covered by a larger one, how small can the new eigenvalues be? There is a lower limit that depends on the shortest cycle. For every degree some coverings reach it, and for degree three exactly six do. | [PDF](papers/extremal-coverings/extremal-coverings.pdf) · [Source and checks](papers/extremal-coverings/) · [Lean proof of the main theorems](papers/extremal-coverings/lean/) |
 | 50. Graphs forced in large sum graphs | Take a set S in an abelian group of odd order and join two elements when their sum is in S. Which graphs must appear as soon as S is large? An exact description, with the Petersen graph, all odd graphs, Desargues and Coxeter in, and Heawood, Pappus and the dodecahedron out. | [PDF](papers/sum-graphs/sum-graphs.pdf) · [Source and check](papers/sum-graphs/) · [Lean proof of the main theorems](papers/sum-graphs/lean/) |
 
 ## A question to work on
@@ -93,7 +94,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all fifty-seven scripts, the NumPy or SymPy dependency for nineteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all fifty-eight scripts, the NumPy or SymPy dependency for nineteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 
