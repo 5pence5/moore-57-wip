@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Automorphisms of order two of strongly regular graphs},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 17}
+\fancyhead[R]{\small\sffamily\color{ink}Order-two automorphisms}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Automorphisms of order two\\of strongly regular graphs\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Let $G$ be a strongly regular graph with parameters $(n,k,\lambda,\mu)$, where $0<\mu<k<n-1$. We prove that if $\lambda-\mu$ is odd, then every automorphism of order two fixes a vertex. So $G$ is not a Cayley graph of any group of even order. This was known for abelian groups. It settles seven cases left open in a recent list of Nelson and Swartz, with parameters $(216,90,39,36)$ and $(250,81,24,27)$. When there are fixed vertices, the same argument counts the vertices adjacent to their image in two ways. This gives a short proof of Ishida's theorem that a Moore graph of degree $57$ has no automorphism of order two. Together with a theorem of Makhnev and Nosov, it shows that a strongly regular graph with parameters $(162,21,0,3)$ has none either.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G$ be a strongly regular graph with parameters $(n,k,\lambda,\mu)$: it has $n$ vertices, each of degree $k$, and two distinct vertices have $\lambda$ common neighbours if they are adjacent and $\mu$ if they are not. Assume that $0<\mu$ and $k<n-1$, and let $r>s$ be the eigenvalues of its adjacency matrix $A$ on the vectors orthogonal to the all-ones vector. Then
+\begin{equation}\label{eq:par}
+r+s=\lambda-\mu,\qquad rs=\mu-k,\qquad (k-r)(k-s)=n\mu .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $0<\mu<k<n-1$. If $\lambda-\mu$ is odd, then every automorphism of $G$ of order two fixes a vertex.
+\end{theorem}
+
+The conditions on $\mu$ and $k$ leave out disjoint unions of complete graphs, complete multipartite graphs and complete graphs. Some exclusion is needed: two disjoint triangles and $K_{3,3}$ have $\lambda-\mu$ odd and an automorphism of order two without fixed vertices.
+
+\begin{corollary}\label{cor:cayley}
+Under the same conditions, a group of automorphisms of $G$ in which only the identity fixes a vertex has odd order. In particular, $G$ is not a Cayley graph of a group of even order.
+\end{corollary}
+\begin{proof}
+A group of even order contains an element of order two.
+\end{proof}
+
+A Cayley graph that is strongly regular is the same thing as a regular \emph{partial difference set} in the group. Put $\Delta=(\lambda-\mu)^2+4(k-\mu)=(r-s)^2$, which is odd exactly when $\lambda-\mu$ is odd. In these terms the corollary says that if a group of even order contains such a set and $0<\mu<k<n-1$, then $\Delta$ is even. For abelian groups this is known: under the same conditions, and apart from the Paley parameters, $n$, $\Delta$ and $n^2/\Delta$ have the same prime divisors, a result of Ma \cite{Ma84,Ma94} that we have seen only as quoted in later work, such as \cite{DWslides}. For nonabelian groups we have not found it stated. The general restrictions we know of are congruences due to Swartz and Tauscheck \cite{ST21}, building on \cite{DKW16}, and the character-theoretic methods of Nelson and Swartz \cite{NS}. These are mostly applied to one parameter set or one group at a time.
+
+Individual steps have appeared before. Makhnev and Nosov \cite[Lemma~2.2]{MN09} used the parity argument of Lemma~\ref{lem:parity} for the parameters $(162,21,0,3)$. Ishida \cite{Ish26} compared ranks modulo a prime to find the number of vertices adjacent to their image, and applied this to several parameter sets. Our Theorem~\ref{thm:count}(2) can also be obtained from Ishida's rank equation at the prime $2$.
+
+\section{Two counts}
+
+Let $\sigma$ be an automorphism of order two. Let $F$ be the set of its fixed vertices and $f=|F|$. Call the other vertices \emph{moved}, and let $a$ be the number of vertices adjacent to their image. For a moved vertex $v$, let $d(v)$ be the number of its neighbours in $F$.
+
+\begin{lemma}\label{lem:parity}
+Let $\lambda-\mu$ be odd. A moved vertex $v$ is adjacent to $\sigma(v)$ if and only if $d(v)\equiv\lambda\pmod2$. Moreover $d(v)\le\lambda$ if they are adjacent, and $d(v)\le\mu$ if not.
+\end{lemma}
+\begin{proof}
+The automorphism $\sigma$ permutes the common neighbours of $v$ and $\sigma(v)$. Those it fixes are exactly the neighbours of $v$ in $F$, and the others come in pairs. So $d(v)$ is at most the number of common neighbours, and has the same parity. That number is $\lambda$ or $\mu$, which have different parities.
+\end{proof}
+
+The second count compares characteristic polynomials modulo~$2$. Suppose that $\lambda-\mu$ is odd and that $r$ and $s$ are integers. By \eqref{eq:par} one of them is odd. Call it $o$, and call the even one $e$. Let $A_F$ be the adjacency matrix of the graph induced on $F$, and let $i$ be the multiplicity of the root $1$ of its characteristic polynomial modulo~$2$.
+
+\begin{theorem}\label{thm:count}
+Let $0<\mu$ and $k<n-1$, let $\lambda-\mu$ be odd, and let $r,s$ be integers. Then
+\begin{enumerate}
+\item[(1)] $a$ is the number of moved vertices $v$ with $d(v)\equiv\lambda\pmod 2$;
+\item[(2)] $i$ is even, and
+\[
+a=\begin{cases}
+k+o\,(i-1)+e\,(f-i)&\text{if $k$ is odd,}\\
+k+o\,i+e\,(f-i-1)&\text{if $k$ is even.}
+\end{cases}
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part (1) is Lemma~\ref{lem:parity}. For (2), exactly one of $k-o$ and $k-e$ is odd. Call it $t$, and let $M=tA-\mu J$, where $J$ is the all-ones matrix. On the all-ones vector $M$ has eigenvalue $tk-n\mu$. By \eqref{eq:par}, $n\mu=(k-o)(k-e)$, so this is $te$ or $to$. On the vectors orthogonal to it, the eigenvalues are also $to$ and $te$. So the characteristic polynomial of $M$ is $(x-to)^p(x-te)^q$ with $p+q=n$. Since $M$ has trace $-n\mu$,
+\begin{equation}\label{eq:trace}
+t(op+eq)=-n\mu .
+\end{equation}
+
+Choose one vertex from each pair $\{v,\sigma(v)\}$ of moved vertices, and list the fixed vertices first, then the chosen ones, then their images in the same order. Then
+\[
+M=\begin{pmatrix}M_F&X&X\\X^{\mathsf T}&B&C\\X^{\mathsf T}&C&B\end{pmatrix}.
+\]
+Passing to sums and differences of the last two groups of coordinates shows that
+\[
+\chi(M)=\chi\begin{pmatrix}M_F&2X\\X^{\mathsf T}&B+C\end{pmatrix}\cdot\chi(B-C)\equiv\chi(M_F)\,\chi(B-C)^2\pmod 2,
+\]
+where $\chi$ is the characteristic polynomial. The matrix $B-C$ describes $M$ on the vectors negated by $\sigma$. These are orthogonal to the all-ones vector, so its eigenvalues are $to$ and $te$, with multiplicities $p'$ and $q'$ say. As $t$ is odd, $to$ is odd and $te$ is even. Hence, modulo $2$,
+\[
+(x-1)^p\,x^q=\chi(M_F)\,(x-1)^{2p'}x^{2q'},
+\]
+and so $\chi(M_F)=(x-1)^{p-2p'}x^{q-2q'}$.
+
+We claim that $\chi(M_F)\equiv\chi(A_F)\pmod2$. We have $M_F\equiv A_F+\mu J$. By \eqref{eq:par}, $\mu=k+rs\equiv k$, so this is clear if $k$ is even. Let $k$ be odd. The moved neighbours of a fixed vertex come in pairs, so each fixed vertex has an odd number of neighbours in $F$. Therefore $f$ is even, and modulo $2$ the all-ones vector $\mathbf1$ satisfies $A_F\mathbf1=\mathbf1$ and $J\mathbf1=0$. So $A_F$ and $A_F+J$ agree on $\mathbf1$. They also agree modulo $\mathbf1$, which proves the claim. Thus $i=p-2p'$ and $f-i=q-2q'$.
+
+Now compare traces. The diagonal entry of $B-C$ at $v$ is $-t$ if $v$ is adjacent to $\sigma(v)$ and $0$ otherwise, so $2\operatorname{tr}(B-C)=-ta$. Using \eqref{eq:trace},
+\[
+-ta=t(2op'+2eq')=t\bigl(op+eq-oi-e(f-i)\bigr)=-n\mu-t\bigl(oi+e(f-i)\bigr).
+\]
+Hence $a=n\mu/t+oi+e(f-i)$. Here $n\mu/t$ is the even one of $k-o$ and $k-e$, which is $k-o$ if $k$ is odd and $k-e$ if $k$ is even.
+
+It remains to see that $i$ is even. Modulo $2$, the matrix $A_F$ is symmetric with zero diagonal, so its principal minors of odd size vanish. Hence $\chi(A_F)$ is $x^f$ plus terms $x^{f-2j}$. If $f$ is even this is a polynomial in $x^2$, which is a square modulo $2$. If $f$ is odd it is $x$ times a square.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $\sigma$ has order two and no fixed vertex. Then $n$ is even. If $r$ and $s$ were irrational they would have equal multiplicities, and then $n=2k+1$, as is well known. So $r$ and $s$ are integers.
+
+Every vertex has $d(v)=0$, so by Lemma~\ref{lem:parity} either every vertex is adjacent to its image or none is: $a=n$ or $a=0$. In Theorem~\ref{thm:count}(2) we have $f=i=0$, so $a=k-o$ or $a=k-e$. Let $\theta$ be the eigenvalue with $a=k-\theta$, and let $\theta'$ be the other one.
+
+If $a=0$ then $\theta=k$, and \eqref{eq:par} gives $n\mu=0$, which is false. If $a=n$, then $n\mu=n(k-\theta')$, so $\theta'=k-\mu$. Also $\theta\theta'=\mu-k=-\theta'$, and $\theta'\ne0$ because $\mu<k$. So $\theta=-1$ and $n=k+1$, which is false.
+\end{proof}
+
+\section{Cayley graphs and partial difference sets}
+
+Nelson and Swartz \cite{NS} study which groups $H$ can contain a regular partial difference set with given parameters. Their method computes how such a set could meet each conjugacy class of $H$. In Appendix~C of the current version (June 2026) they list the parameters and nonabelian groups in their range for which this leaves a possibility. A question mark there means that a set ``has not been either constructed or ruled out''. Groups are named by their number in the library of small groups.
+
+Exactly seven lines of that list have a group of even order and $\lambda-\mu$ odd. All seven carry a question mark. (The list leaves out orders $512$, $768$ and $1024$, which have too many groups for the computation.)
+
+\begin{center}\small
+\begin{tabular}{lccl}
+\toprule
+$(n,k,\lambda,\mu)$&$\lambda-\mu$&number&group\\
+\midrule
+$(216,90,39,36)$&$3$&$86$&$((C_3\times C_3):C_3):C_8$\\
+&&$87$&$((C_3\times C_3):C_3):D_8$\\
+&&$88$&$((C_3\times C_3):C_3):Q_8$\\
+&&$153$&$(C_3\times C_3):\mathrm{SL}(2,3)$\\
+\midrule
+$(250,81,24,27)$&$-3$&$5$&$((C_5\times C_5):C_5):C_2$\\
+&&$6$&$(C_{25}:C_5):C_2$\\
+&&$8$&$((C_5\times C_5):C_5):C_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $D_8$ has order $8$, and the descriptions are those given by GAP. Groups $5$ and $8$ of order $250$ are different: their centres have orders $1$ and $5$.
+
+\begin{corollary}\label{cor:seven}
+None of these seven groups contains a regular partial difference set with the parameters shown. More generally, a strongly regular graph with parameters $(216,90,39,36)$ or $(250,81,24,27)$ is not a Cayley graph of any group.
+\end{corollary}
+\begin{proof}
+Both orders are even and both differences are odd, so Corollary~\ref{cor:cayley} applies.
+\end{proof}
+
+Graphs with parameters $(250,81,24,27)$ do exist, according to Brouwer's tables \cite{Bro}. For $(216,90,39,36)$ existence is listed as unknown.
+
+The fourteen other lines of the list with a group of even order have $\lambda-\mu$ even, and Theorem~\ref{thm:main} says nothing about them. In the other direction, Corollary~\ref{cor:cayley} gives a single reason for many exclusions that were made by computer, such as $(100,33,14,9)$ \cite[Appendix~B]{NS}. It also covers parameters that the lists in \cite{NS} do not contain, for instance $(210,95,40,45)$ and $(300,65,10,15)$, for which graphs exist. Brouwer's tables go up to $1300$ vertices. In them, $169$ parameter sets with $n$ even and $\lambda-\mu$ odd are still open, counting a graph and its complement once. None of them can be realised by a Cayley graph.
+
+\section{When there are fixed vertices}
+
+Theorem~\ref{thm:count} gives the number $a$ twice, and both values depend only on the fixed vertices and the edges from them. We give two examples.
+
+\subsection{Moore graphs of degree 57}
+
+A Moore graph of degree $57$ would be strongly regular with parameters $(3250,57,0,1)$, $r=7$ and $s=-8$. Whether one exists is a famous open question. Ishida \cite{Ish26} proved that it would have no automorphism of order two. This can be done quickly as follows.
+
+\begin{theorem}[Ishida]\label{thm:moore}
+A Moore graph of degree $57$ has no automorphism of order two.
+\end{theorem}
+\begin{proof}
+Let $\sigma$ be one. By Theorem~\ref{thm:main}, $F$ is not empty. The unique common neighbour of two nonadjacent fixed vertices is fixed. So the graph on $F$ has diameter at most two and no triangles or $4$-cycles. Such a graph is a star $K_{1,m}$, a single vertex or a Moore graph. As $57$ is odd, every vertex has odd degree in $F$. This leaves $K_{1,m}$ with $m$ odd, the Petersen graph and the Hoffman--Singleton graph, because the degree of a Moore graph is $2$, $3$, $7$ or $57$, and degree $57$ would mean that $\sigma$ fixes every vertex.
+
+By Theorem~\ref{thm:count}(2), $a=57+7(i-1)-8(f-i)$. By Lemma~\ref{lem:parity}, a moved vertex has one fixed neighbour if it is not adjacent to its image, and none if it is. So $3250-f-a$ is the number of edges from $F$ to moved vertices.
+\begin{itemize}
+\item \emph{$K_{1,m}$.} Here $f=m+1$ and $\chi(A_F)=x^{m-1}(x^2-m)$, so $i=2$ and $a=72-8m$. There are $57(m+1)-2m$ edges to moved vertices, so $a=3192-56m$. Then $48m=3120$ and $m=65>57$.
+\item \emph{Petersen.} The eigenvalues are $3$, $1$ (five times) and $-2$ (four times), so $f=10$, $i=6$ and $a=60$. There are $10\cdot54=540$ edges to moved vertices, so $a=2700$.
+\item \emph{Hoffman--Singleton.} The eigenvalues are $7$, $2$ ($28$ times) and $-3$ ($21$ times), so $f=50$, $i=22$ and $a=-20$.
+\end{itemize}
+Each case is impossible.
+\end{proof}
+
+\subsection{The parameters (162, 21, 0, 3)}
+
+Existence of a graph with these parameters is open. Makhnev and Nosov \cite{MN09} studied its automorphisms of prime order. Part (1) of their theorem says that an automorphism of order two fixes either no vertex or the four vertices of a star $K_{1,3}$. Ishida \cite[Proposition~8.1]{Ish26} excluded the first case and found $a=12$ in the second.
+
+\begin{theorem}\label{thm:162}
+Assume part (1) of the theorem of Makhnev and Nosov. Then a strongly regular graph with parameters $(162,21,0,3)$ has no automorphism of order two, so its automorphism group has odd order.
+\end{theorem}
+\begin{proof}
+Here $r=3$, $s=-6$ and $\lambda-\mu=-3$, so by Theorem~\ref{thm:main} the fixed vertices form a star $K_{1,3}$. Then $f=4$ and $\chi(A_F)=x^2(x^2-3)$, so $i=2$. Theorem~\ref{thm:count}(2) gives $a=21+3-6\cdot2=12$.
+
+On the other hand, by Lemma~\ref{lem:parity} the $158-a$ moved vertices not adjacent to their image each have at least one fixed neighbour. There are only $4\cdot21-6=78$ edges from $F$ to moved vertices. So $a\ge80$.
+\end{proof}
+
+In fact $a=84$ in the star case, as Makhnev and Nosov already found \cite[Lemma~3.2(1)]{MN09}. The two published values, $84$ and $12$, contradict each other. We read the theorem and the star case in the Russian original. We have not checked the rest of their proof, and Theorem~\ref{thm:162} depends on it. Without it, our two counts alone do not exclude every possible $F$. For example, both give $a=12$ when $F$ induces the Petersen graph.
+
+\section{Limits and checks}
+
+If $\lambda-\mu$ is even, then $r$ and $s$ have the same parity, and neither count gives anything. For an automorphism of odd prime order Lemma~\ref{lem:parity} has no analogue. For the parameters $(99,14,1,2)$, both counts give $a=14$ when one vertex is fixed, so there is no contradiction.
+
+We looked for an earlier version of Theorem~\ref{thm:main} in the papers cited here and by searching the web. We could not obtain the full text of Ma's papers \cite{Ma84,Ma94}, nor that of Behbahani and Lam \cite{BL11} on strongly regular graphs with automorphisms of prime order. So we do not claim that the theorem is new. We also found no later version of \cite{NS}, and no later paper, that settles the seven cases.
+
+Theorem~\ref{thm:main}, Corollaries~\ref{cor:cayley} and~\ref{cor:seven} and Theorem~\ref{thm:moore} have been proved in Lean~4 with Mathlib, using only Lean's three standard axioms. The proofs are supplied with this paper. Theorems~\ref{thm:count} and~\ref{thm:162} have not. Theorem~\ref{thm:count} was tested by computer on automorphisms of order two of eleven graphs, among them the Petersen and Hoffman--Singleton graphs, three triangular graphs, three lattice graphs and three Latin square graphs. The seven lines in Section~3 were read from the source file of \cite{NS} by a short program, which gives the same seven for that version as a reading of the printed table. A second AI reader went through the proofs and the table, and found no error in them.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{BL11} M.~Behbahani and C.~Lam, Strongly regular graphs with non-trivial automorphisms, \emph{Discrete Math.} 311 (2011), 132--144.
+\bibitem{Bro} A.~E. Brouwer, \href{https://aeb.win.tue.nl/graphs/srg/srgtab.html}{Parameters of strongly regular graphs}, online table, consulted 2 January 2027.
+\bibitem{DWslides} S.~De~Winter, \href{https://www.math.colostate.edu/~betten/COCOA15/TALKS/Stefaan_De_Winter.pdf}{Partial difference sets in Abelian groups}, slides of a talk at COCOA 2015.
+\bibitem{DKW16} S.~De~Winter, E.~Kamischke and Z.~Wang, \href{https://arxiv.org/abs/1411.3429}{Automorphisms of strongly regular graphs with applications to partial difference sets}, \emph{Des. Codes Cryptogr.} 79 (2016), 471--485.
+\bibitem{Ish26} Y.~Ishida, \href{https://arxiv.org/abs/2606.29183}{No involutions in the missing Moore graph}, preprint, 2026.
+\bibitem{Ma84} S.~L. Ma, Partial difference sets, \emph{Discrete Math.} 52 (1984), 75--89.
+\bibitem{Ma94} S.~L. Ma, A survey of partial difference sets, \emph{Des. Codes Cryptogr.} 4 (1994), 221--261.
+\bibitem{MN09} A.~A. Makhnev and V.~V. Nosov, \href{https://www.mathnet.ru/eng/aa1156}{On automorphisms of strongly regular graphs with $\lambda=0$ and $\mu=3$}, \emph{Algebra i Analiz} 21:5 (2009), 138--154; English translation in \emph{St. Petersburg Math. J.} 21 (2010), 779--790.
+\bibitem{NS} S.~R. Nelson and E.~Swartz, \href{https://arxiv.org/abs/2507.23039v3}{Character theoretic techniques for nonabelian partial difference sets}, preprint, version 3, 2026.
+\bibitem{ST21} E.~Swartz and G.~Tauscheck, \href{https://arxiv.org/abs/2006.00353}{Restrictions on parameters of partial difference sets in nonabelian groups}, \emph{J. Combin. Des.} 29 (2021), 38--51.
+\end{thebibliography}}
+
+\end{document}
