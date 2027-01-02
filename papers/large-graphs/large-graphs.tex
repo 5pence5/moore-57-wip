@@ -17,7 +17,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER}
 \fancyhead[R]{\small\sffamily\color{ink}Large graphs of fixed diameter}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 2\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -60,7 +60,11 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-We show that for every large $\Delta$ there is a $\Delta$-regular graph of diameter two with at least $\Delta^2-\Delta^{59/39+\varepsilon}$ vertices, where $59/39<1.513$. The bound we found in the literature is $\Delta^2-2\Delta^{1.525}$. It uses Brown's graph over one finite field, so it is limited by what is known about gaps between primes. We use the product of two such graphs over fields of sizes $q$ and $r$. Its degree is $(q+1)(r+1)$, and numbers of this form lie much closer together. Jia's theorem on primes in almost all short intervals then gives the result. The same method gives a rate for every fixed diameter, where Cames van Batenburg and Korsky recently reached the Moore bound to first order and asked how fast. It also gives rates for bipartite graphs. For moderate degrees we give a second bound, which copies vertices of Brown's graph. The results are proved in Lean with Jia's theorem as a hypothesis, except that for diameters $3$ and $5$, and for bipartite graphs of diameters $4$ and $6$, the Lean version has a weaker exponent.
+We show that for every $\Delta\ge3$ there is a graph of diameter two and maximum degree at most $\Delta$ with at least $\Delta^2-1.76\,\Delta^{3/2}\log\Delta-\Delta$ vertices. This uses Brown's graph over one finite field and the bound for gaps between primes that follows from the Riemann hypothesis. Lean proofs of that hypothesis were released in November and December 2026. We rely on them and have not run them ourselves. For almost every $\Delta$ the loss drops to $O(\Delta\log^4\Delta)$.
+
+Without the Riemann hypothesis we show that for every large $\Delta$ there is a $\Delta$-regular graph of diameter two with at least $\Delta^2-\Delta^{59/39+\varepsilon}$ vertices, where $59/39<1.513$. The bound we found in the literature is $\Delta^2-2\Delta^{1.525}$. Here we use the product of two of Brown's graphs, over fields of sizes $q$ and $r$. Its degree is $(q+1)(r+1)$, and numbers of this form lie much closer together than primes. Jia's theorem on primes in almost all short intervals then gives the result.
+
+Both methods give a rate for every fixed diameter, where Cames van Batenburg and Korsky recently reached the Moore bound to first order and asked how fast. They also give rates for bipartite graphs. For moderate degrees we give a second bound, which copies vertices of Brown's graph. The results are proved in Lean with the theorems on primes as hypotheses, except that for diameters $3$ and $5$, and for bipartite graphs of diameters $4$ and $6$, the Lean version has a weaker exponent. For the bound at almost every $\Delta$ under the Riemann hypothesis, the hypothesis in Lean is a lemma that we derive by hand from a theorem of Selberg.
 \end{abstract}
 
 \section{Introduction}
@@ -72,6 +76,22 @@ For other $\Delta$ one can start from the largest suitable $q\le\Delta-1$. By th
 n_2(\Delta)>\Delta^2-2\Delta^{1.525}\qquad\text{for all large }\Delta .
 \end{equation}
 Their graphs are regular, except for one vertex of degree $\Delta-1$ when parity forces it. They add edges to Brown's graph and no vertices. The survey \cite{MS13} quotes \eqref{eq:old} and lists nothing better for all large $\Delta$. We found no later improvement.
+
+Our strongest bounds rest on the Riemann hypothesis. Let $j=j(D)$ be $D/2$ if $D$ is even, $2$ if $D\in\{3,5\}$, and $D$ for other odd $D$. Let $b_D(\Delta)$ be the largest number of vertices in a bipartite graph with diameter at most $D$ and maximum degree at most $\Delta$. It is at most $2\Delta^{D-1}$. For $D\ge3$ let $i=i(D)$ be $1$ if $D\in\{3,4,6\}$, $(D-1)/2$ if $D\ge5$ is odd, and $D-1$ if $D\ge8$ is even.
+
+\begin{theorem}\label{thm:rh}
+Assume the Riemann hypothesis.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item[(a)] For every $\Delta\ge3$ we have $n_2(\Delta)\ge\Delta^2-1.76\,\Delta^{3/2}\log\Delta-\Delta$.
+\item[(b)] For every $\varepsilon>0$ and every large enough $\Delta$ there is a $\Delta$-regular graph of diameter two with at least $\Delta^2-(0.88+\varepsilon)\,\Delta^{3/2}\log\Delta$ vertices.
+\item[(c)] There is a constant $C$ such that for all large $X$, all but at most $CX/(\log X)^2$ of the degrees $\Delta\le X$ satisfy $n_2(\Delta)\ge\Delta^2-64\,\Delta(\log\Delta)^4$.
+\item[(d)] For every $D\ge2$ there is a constant $C$ such that $n_D(\Delta)\ge\Delta^D\bigl(1-C\Delta^{-1/(2j)}\log\Delta\bigr)$ for all large $\Delta$. For every $D\ge3$ there is a constant $C$ such that $b_D(\Delta)\ge2\Delta^{D-1}\bigl(1-C\Delta^{-1/(2i)}\log\Delta\bigr)$ for all large $\Delta$.
+\end{enumerate}
+\end{theorem}
+
+Two Lean proofs of the Riemann hypothesis have been released, by Alp\"oge \cite{Al} on 20 November 2026 and by OpenAI \cite{OAI}. We have run neither of them. If they stand, Theorem~\ref{thm:rh} needs no assumption. The proof is in Section~\ref{sec:rh} and is short. Carneiro, Milinovich and Soundararajan \cite{CMS19} showed that the Riemann hypothesis gives a prime between $x$ and $x+0.88\sqrt x\log x$ for every $x\ge4$, and one copy of Brown's graph over the field of that size is enough. The constants in (a) are explicit, and no degree has to be large.
+
+The first version of this note, also of 2 January 2027, did not state what the Riemann hypothesis gives. The theorems below are the results of that version. They do not use the hypothesis, and the method behind them is different.
 
 \begin{theorem}\label{thm:main}
 For every $\varepsilon>0$ and every large enough $\Delta$ there is a $\Delta$-regular graph of diameter two with at least $\Delta^2-\Delta^{59/39+\varepsilon}$ vertices.
@@ -85,19 +105,17 @@ The product is needed only for a thin set of degrees. For all others one copy of
 Let $\varepsilon>0$. For all large $X$, all but at most $2X/(\log X)^2$ of the degrees $\Delta\le X$ satisfy $n_2(\Delta)\ge\Delta^2-\Delta^{21/20+\varepsilon}$.
 \end{theorem}
 
-For larger diameters, Cames van Batenburg and Korsky \cite{CK26} proved in August 2026 that $n_D(\Delta)/\Delta^D\to1$ for every fixed $D$. They ask for the best rate. Their construction, with the largest prime $q$ that fits, has degree about $q^{2D}$. So it gives a relative loss of order $\Delta^{-0.475/(2D)}$. Our method gives the following.
+For larger diameters, Cames van Batenburg and Korsky \cite{CK26} proved in August 2026 that $n_D(\Delta)/\Delta^D\to1$ for every fixed $D$. They ask for the best rate. Their construction, with the largest prime $q$ that fits, has degree about $q^{2D}$. So it gives a relative loss of order $\Delta^{-0.475/(2D)}$. Without the Riemann hypothesis our method gives the following.
 
 \begin{theorem}\label{thm:rates}
-Let $D\ge2$, and let $j=D/2$ if $D$ is even, $j=2$ if $D\in\{3,5\}$, and $j=D$ for other odd $D$. For every $\varepsilon>0$ and every large enough $\Delta$,
+Let $D\ge2$ and $j=j(D)$. For every $\varepsilon>0$ and every large enough $\Delta$,
 \[
 n_D(\Delta)\ \ge\ \Delta^D\bigl(1-\Delta^{-19/(39j)+\varepsilon}\bigr).
 \]
 \end{theorem}
 
-Let $b_D(\Delta)$ be the largest number of vertices in a bipartite graph with diameter at most $D$ and maximum degree at most $\Delta$. It is at most $2\Delta^{D-1}$.
-
 \begin{theorem}\label{thm:bip}
-Let $D\ge3$. Let $i=1$ if $D\in\{3,4,6\}$, $i=(D-1)/2$ if $D\ge5$ is odd, and $i=D-1$ if $D\ge8$ is even. For every $\varepsilon>0$ and every large enough $\Delta$,
+Let $D\ge3$ and $i=i(D)$. For every $\varepsilon>0$ and every large enough $\Delta$,
 \[
 b_D(\Delta)\ \ge\ 2\Delta^{D-1}\bigl(1-\Delta^{-19/(39i)+\varepsilon}\bigr).
 \]
@@ -105,7 +123,7 @@ b_D(\Delta)\ \ge\ 2\Delta^{D-1}\bigl(1-\Delta^{-19/(39i)+\varepsilon}\bigr).
 
 For directed graphs there is nothing to gain from this method, since Kautz digraphs exist for every degree.
 
-Theorem~\ref{thm:main} is about very large degrees. For degrees of practical size the gaps between primes are far smaller than $\sqrt\Delta$, and then one copy of Brown's graph is better than a product. Section~\ref{sec:copy} gives an explicit bound for that case. It copies some vertices of Brown's graph and halves the loss caused by the gap.
+Theorems~\ref{thm:main} to~\ref{thm:bip} are about very large degrees. For degrees of practical size the gaps between primes are far smaller than $\sqrt\Delta$, and then one copy of Brown's graph is better than a product. Section~\ref{sec:copy} gives an explicit bound for that case. It copies some vertices of Brown's graph and halves the loss caused by the gap.
 
 \section{Products}
 
@@ -162,7 +180,7 @@ q'-q<\frac{(h+1)(q+1)(q'+1)}{x}\le\frac{4v\cdot81u^2}{uw}=324 .
 By Chebyshev's theorem there are at least $Q/\log(4Q)\ge u/(2\log x)$ primes $q$ in $(Q,4Q]$. Each gives $h+1\ge v$ pairs. So there are at least $uv/(2\log x)=w/(2\log x)$ pairs, and at least $w/(648\log x)$ exceptional numbers up to $N$. But \eqref{eq:jia} allows at most $N/(\log N)^2\le8w/(\log x)^2$. This is a contradiction for large $x$.
 \end{proof}
 
-The choice of $\kappa$ is forced by balance. The product loses about $\Delta(q+r)$ with $r$ of size $x^\kappa$, and the gap is of size $qr^\beta=x^{1-\kappa+\kappa\beta}$. The two are equal when $\kappa=1/(2-\beta)$. For $\beta=\frac1{20}$ this is $\frac{20}{39}$. Li \cite{Li24} announces $\beta=\frac1{21.5}$, which would replace $\frac{59}{39}$ by $\frac{127}{84}=1.5119\ldots$. If \eqref{eq:jia} held for every $\beta>0$, the exponent would be $1.5+\varepsilon$, which is the limit of Proposition~\ref{prop:limit2}.
+The choice of $\kappa$ is forced by balance. The product loses about $\Delta(q+r)$ with $r$ of size $x^\kappa$, and the gap is of size $qr^\beta=x^{1-\kappa+\kappa\beta}$. The two are equal when $\kappa=1/(2-\beta)$. For $\beta=\frac1{20}$ this is $\frac{20}{39}$. Li \cite{Li24} announces $\beta=\frac1{21.5}$, which would replace $\frac{59}{39}$ by $\frac{127}{84}=1.5119\ldots$. If \eqref{eq:jia} held for every $\beta>0$, the exponent would be $1.5+\varepsilon$, which is the limit of Proposition~\ref{prop:limit2}. The Riemann hypothesis gives this and more, but then one prime already does as well as two.
 
 \section{Diameter two}
 
@@ -194,12 +212,12 @@ Now we make it regular. If $|G|\Delta$ is odd, add one more vertex with the same
 We may take $\varepsilon\le\frac12$. Put $\beta=\frac1{20}+\frac\varepsilon4$ and $h=\lceil X^\beta\rceil$. Let $X^{1-\varepsilon/8}<\Delta\le X$, and suppose that $n=\Delta-1-h$ is not exceptional. Then there is a prime $p$ with $\Delta-1-h<p\le\Delta-1$. So Brown's graph $B_p$ has maximum degree at most $\Delta$ and at least $(\Delta-1-h)^2\ge\Delta^2-\Delta^{21/20+\varepsilon}$ vertices, for large $X$. By \eqref{eq:jia} at most $X/(\log X)^2$ values of $n$ are exceptional, and there are at most $X/(\log X)^2$ degrees up to $X^{1-\varepsilon/8}$.
 \end{proof}
 
-\emph{What is needed below $1.5$.} For every $\Delta$, a loss of order $\Delta^{1+\gamma}$ with $\gamma<\frac12$ follows from Brown's graph alone if there is always a prime in $(x-x^\gamma,x]$. This is not known even under the Riemann hypothesis, which gives gaps of order $\sqrt x\log x$. By Proposition~\ref{prop:limit2}, products cannot replace this input. The other way would be $2$-full relations of degree close to $a$ and order $a^2-o(a^{3/2})$ for many $a$ that are not near $q+1$ for a prime power $q$. We know of none. The only ones we know come from projective planes, and every known finite projective plane has prime power order.
+\emph{What is needed below $1.5$.} For every $\Delta$, a loss of order $\Delta^{1+\gamma}$ with $\gamma<\frac12$ follows from Brown's graph alone if there is always a prime in $(x-x^\gamma,x]$. This is not known. The Riemann hypothesis gives gaps of order $\sqrt x\log x$, so Theorem~\ref{thm:rh}(a) stops at $1.5$ and a logarithm. By Proposition~\ref{prop:limit2}, products cannot replace this input. The other way would be $2$-full relations of degree $a$ and order $a^2-o(a^{3/2})$, such that every large $\Delta$ has such an $a\le\Delta$ with $\Delta-a=o(\sqrt\Delta)$. All relations of this order that we know come from projective planes, and every known finite projective plane has prime power order.
 
 \section{Every diameter}
 
 \begin{lemma}\label{lem:blocks}
-Let $D\ge2$ and let $j$ be as in Theorem~\ref{thm:rates}. There is a constant $c=c(D)$ such that for every prime $q$ there is a $D$-full relation in which every degree is $(q+1)^j$, on at least $(1-\frac cq)(q+1)^{jD}$ elements.
+Let $D\ge2$ and $j=j(D)$. There is a constant $c=c(D)$ such that for every prime $q$ there is a $D$-full relation in which every degree is $(q+1)^j$, on at least $(1-\frac cq)(q+1)^{jD}$ elements.
 \end{lemma}
 
 The proof uses flags in the way of \cite{CK26}. Let $t\ge2$ and let $U=\fo^t$. A complete flag is a chain $F_1<\dots<F_{t-1}$ of subspaces with $\dim F_i=i$. Its even part is $(F_i)_{i\text{ even}}$ and its odd part is $(F_i)_{i\text{ odd}}$. An even part and an odd part are \emph{compatible} if they come from one complete flag. There are $q+1$ choices for each missing rank. The number of complete flags is $[t]_q!=\prod_{i=1}^t(1+q+\dots+q^{i-1})\ge q^{t(t-1)/2}$. By \cite[Lemma 2.1]{CK26}, any two complete flags $F,F'$ are joined by a sequence $F=G_0,G_1,\dots,G_t=F'$ in which step $i$ changes only the odd part if $i$ is odd, and only the even part if $i$ is even. Let $x_0$ be the even part of $G_0$, and for $1\le i<t$ let $x_i$ be the part of $G_i$ that step $i$ may change. Then $x_{i-1}$ and $x_i$ are both parts of $G_i$, so they are compatible. The last step leaves the other part alone, so $x_{t-1}$ is a part of $F'$.
@@ -322,11 +340,64 @@ $\Delta$ & $q$ & $d$ & parabolas & vertices & $q^2+q+1$\\
 \caption{Graphs of diameter two and maximum degree at most $\Delta$ from copied parabolas.}\label{tab}
 \end{table}
 
+\section{One prime, from the Riemann hypothesis}\label{sec:rh}
+
+In this section we assume the Riemann hypothesis. By \cite[Theorem 5]{CMS19} the interval $[x,\,x+0.88\sqrt x\log x]$ then contains a prime for every $x\ge4$. We use it in the following form. Put $g(y)=0.88\sqrt y\log y$.
+\begin{equation}\label{eq:cms}
+\text{For every $y\ge12$ there is a prime $q$ with $y-g(y)\le q\le y$.}
+\end{equation}
+Indeed, $y-g(y)\ge4$ holds at $y=12$, and the left side increases for $y\ge12$. So we can take $x=y-g(y)$, and $x+g(x)\le x+g(y)=y$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rh}(a)]
+If $3\le\Delta\le12$, then $\Delta-1\le1.76\sqrt\Delta\log\Delta$, so the bound is not positive and there is nothing to prove. Let $\Delta\ge13$, and take $q$ from \eqref{eq:cms} with $y=\Delta-1$. Brown's graph $B_q$ has maximum degree $q+1\le\Delta$. Put $g=g(y)$. Its order is
+\[
+q^2+q+1\ \ge\ (y-g)^2+(y-g)+1\ \ge\ y^2+y+1-(2y+1)g\ =\ \Delta^2-(\Delta-1)-(2\Delta-1)g .
+\]
+Since $g\le0.88\sqrt\Delta\log\Delta$, this is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rh}(b)]
+Take $q$ from \eqref{eq:cms} with $y=\Delta-2$, and put $d=\Delta-1-q$. Then $1\le d\le1+0.88\sqrt\Delta\log\Delta$. Theorem~\ref{thm:finite}(b) gives a $\Delta$-regular graph of diameter two with at least $q^2+q+qm$ vertices, where $m\ge d-1-2\sqrt{d\log(q+1)}$. Here $\sqrt{d\log(q+1)}=O(\Delta^{1/4}\log\Delta)$. So the order is at least
+\[
+q\bigl(q+d-O(\Delta^{1/4}\log\Delta)\bigr)=(\Delta-1-d)\bigl(\Delta-1-O(\Delta^{1/4}\log\Delta)\bigr)\ \ge\ \Delta^2-d\Delta-O(\Delta^{5/4}\log\Delta).\qedhere
+\]
+\end{proof}
+
+For part (c) we need a statement for almost all intervals. Let $\theta(y)=\sum_{p\le y}\log p$. Selberg \cite{Selberg43} proved under the Riemann hypothesis that
+\begin{equation}\label{eq:selberg}
+\int_1^X\bigl(\theta(y+\delta y)-\theta(y)-\delta y\bigr)^2\,dy\ \le\ C_0\,\delta X^2(\log X)^2\qquad\text{for }\tfrac1X\le\delta\le1 .
+\end{equation}
+We quote this from Cully-Hugill and Dudek \cite[equation (1)]{CHD22}, who also give an explicit constant.
+
+\begin{lemma}\label{lem:log}
+There is a constant $C_1$ such that for all large $X$ at most $C_1X/(\log X)^2$ of the numbers $n\le X$ have no prime in $(n,\,n+(\log X)^4]$.
+\end{lemma}
+\begin{proof}
+Put $L=\log X$ and $\delta=(L^4-1)/X$. Let $X/2\le n\le X-1$, and suppose that there is no prime in $(n,n+L^4]$. For $n\le y\le n+1$ we have $\delta y\le L^4-1$, so there is no prime in $(y,y+\delta y]$. The integrand in \eqref{eq:selberg} is then $(\delta y)^2\ge\frac14(L^4-1)^2\ge\frac19L^8$ for large $X$. If there are $N$ such $n$, then $\frac19NL^8\le C_0XL^6$, so $N\le9C_0X/L^2$.
+
+Now apply this to $X/2^k$ in place of $X$, as long as $X/2^k\ge\sqrt X$. The intervals needed there are shorter, and $\log(X/2^k)\ge\frac12L$. So the number of exceptions is at most $\sum_k\bigl(36C_0X/(2^kL^2)+1\bigr)+\sqrt X=O(X/L^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rh}(c)]
+Let $L=\log X$ and $h=\lceil L^4\rceil\le2L^4$. Let $X/L^2<\Delta\le X$. For large $X$ this gives $\Delta\ge\sqrt X$ and $\Delta>h+1$. Suppose that $n=\Delta-1-h$ is not one of the exceptions of Lemma~\ref{lem:log}. Then there is a prime $p$ with $\Delta-h\le p\le\Delta-1$. So $B_p$ has maximum degree at most $\Delta$ and more than $(\Delta-h)^2\ge\Delta^2-2h\Delta$ vertices. Since $L\le2\log\Delta$, we have $2h\le4L^4\le64(\log\Delta)^4$. The remaining degrees number at most $X/L^2+C_1X/L^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rh}(d)]
+Put $y=\Delta^{1/j}$. By \eqref{eq:cms} there is a prime $q$ with $y-1-g(y)\le q\le y-1$ for large $\Delta$. The relation of Lemma~\ref{lem:blocks} for $q$ has degree $(q+1)^j\le\Delta$. Its order is at least
+\[
+\Bigl(1-\frac cq\Bigr)(q+1)^{jD}\ \ge\ \Bigl(1-\frac cq\Bigr)\Bigl(1-\frac{g(y)}y\Bigr)^{jD}\Delta^D\ =\ \bigl(1-O(y^{-1/2}\log y)\bigr)\Delta^D .
+\]
+This is the first claim. Doubling this relation for $D-1$ in place of $D$, as in the proof of Theorem~\ref{thm:bip}, gives the second claim, except for $D\in\{4,6\}$, since $j(D-1)=i(D)$ for all other $D\ge3$. In those two cases take the incidence graph of a generalised quadrangle or hexagon of order $(q,q)$, where $q$ is the prime chosen at the start of this proof with $j=1$. It has degree $q+1$ and more than $2q^{D-1}$ vertices.
+\end{proof}
+
 \section{The Lean proof}
 
-Most of this paper has been checked in Lean~4 with Mathlib. The proofs use only the three standard axioms of Lean. Two published theorems enter as named hypotheses, \texttt{JiaTheorem} and \texttt{PrimeGap}. The first is Jia's theorem as he states it. The second says that there is a prime between $x-x^\theta$ and $x$ for all large $x$, and is used only for the copies of Section~\ref{sec:copy} at all large degrees.
+Most of this paper has been checked in Lean~4 with Mathlib. The proofs use only the three standard axioms of Lean. Four statements about primes enter as named hypotheses. Theorem~\ref{thm:rh} uses \texttt{SqrtGap} and \texttt{LogGap}, and the other results use \texttt{JiaTheorem} and \texttt{PrimeGap}. \texttt{SqrtGap} is the conclusion of \cite[Theorem 5]{CMS19}. The Lean file also has part (a) in a form that assumes that theorem and the Riemann hypothesis as Mathlib states it. \texttt{LogGap} is Lemma~\ref{lem:log}, whose proof from \eqref{eq:selberg} is on paper only. \texttt{JiaTheorem} is Jia's theorem as he states it. \texttt{PrimeGap} says that there is a prime between $x-x^\theta$ and $x$ for all large $x$, and is used only for the copies of Section~\ref{sec:copy} at all large degrees.
+
+The following is in Lean.
 
 \begin{itemize}\setlength{\itemsep}{0pt}
+\item Theorem~\ref{thm:rh}. Part (d) is there for all $D$, with the same weaker $j$ and $i$ as in the next items.
 \item Theorem~\ref{thm:main}, with \eqref{eq:jia}, Proposition~\ref{prop:num} and Lemma~\ref{lem:reg}. A graph of diameter two is there a graph in which any two distinct vertices are linked or have a common neighbour.
 \item Theorem~\ref{thm:almost}.
 \item Theorem~\ref{thm:rates} for all $D$, with $j=D/2$ for even $D$ and $j=D$ for every odd $D$. The sequence of partial flags is built directly, without complete flags or a common basis. Each step adds to a subspace the first new direction that the target flag offers, and intersections with the target then grow as in the sorting procedure.
@@ -337,10 +408,13 @@ Most of this paper has been checked in Lean~4 with Mathlib. The proofs use only 
 Not in Lean are the better exponents from generalised quadrangles and hexagons, namely $j=2$ for $D\in\{3,5\}$ and $i=1$ for bipartite graphs with $D\in\{4,6\}$. We checked by computer that small cases behave as stated: products for $D=2$, quadrangles and flags for $D=3$, flags for $D=4$, and one bipartite product for $D=4$.
 
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{Al} L. Alp\"oge, with Claude, Remark announcing a proof of the generalised Riemann hypothesis for Dirichlet $L$-functions, with a Lean proof (2026). \url{https://alpo.ge/remark.pdf}
 \bibitem{BHP01} R. C. Baker, G. Harman and J. Pintz, The difference between consecutive primes, II, \emph{Proc. London Math. Soc.} (3) 83 (2001), 532--562.
 \bibitem{Brown66} W. G. Brown, On graphs that do not contain a Thomsen graph, \emph{Canad. Math. Bull.} 9 (1966), 281--285.
+\bibitem{CMS19} E. Carneiro, M. B. Milinovich and K. Soundararajan, Fourier optimization and prime gaps, \emph{Comment. Math. Helv.} 94 (2019), 533--568, \href{https://arxiv.org/abs/1708.04122}{arXiv:1708.04122}.
 \bibitem{CK26} W. Cames van Batenburg and S. Korsky, Asymptotically attaining the Moore bound, preprint (2026), \href{https://arxiv.org/abs/2608.03965}{arXiv:2608.03965}.
 \bibitem{Comellas} F. Comellas, Largest known $(\Delta,D)$-graphs: descriptions for diameter two, web page, read 2 January 2027. \url{https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g2.html}
+\bibitem{CHD22} M. Cully-Hugill and A. W. Dudek, An explicit mean-value estimate for the PNT in intervals, \emph{J. Aust. Math. Soc.}, to appear, \href{https://arxiv.org/abs/2206.00433}{arXiv:2206.00433}.
 \bibitem{Delorme85a} C. Delorme, Grands graphes de degr\'e et diam\`etre donn\'es, \emph{European J. Combin.} 6 (1985), 291--302.
 \bibitem{Delorme85b} C. Delorme, Large bipartite graphs with given degree and diameter, \emph{J. Graph Theory} 9 (1985), 325--334.
 \bibitem{DF84} C. Delorme and G. Farhi, Large graphs with given degree and diameter, Part I, \emph{IEEE Trans. Comput.} C-33 (1984), 857--860.
@@ -350,6 +424,8 @@ Not in Lean are the better exponents from generalised quadrangles and hexagons, 
 \bibitem{Kron26} K. Isham, K. Lakhotia, L. Monroe and F. Petrini, Kronecker products, polarity quotients and large graph constructions, preprint (2026), \href{https://arxiv.org/abs/2608.27253}{arXiv:2608.27253}.
 \bibitem{Li24} R. Li, Primes in almost all short intervals, preprint (2024), \href{https://arxiv.org/abs/2407.05651}{arXiv:2407.05651}.
 \bibitem{MS13} M. Miller and J. \v{S}ir\'a\v{n}, Moore graphs and beyond: a survey of the degree/diameter problem, \emph{Electron. J. Combin.}, Dynamic Survey DS14, second edition (2013).
+\bibitem{OAI} OpenAI, \emph{openai/math}, collection of manuscripts and Lean proofs, family 384 (read at commit \texttt{a2bbc6fd79}, 31 December 2026). \url{https://github.com/openai/math}
+\bibitem{Selberg43} A. Selberg, On the normal density of primes in small intervals, and the difference between consecutive primes, \emph{Arch. Math. Naturvid.} 47 (1943), 87--105.
 \bibitem{SSZ10} J. \v{S}ir\'a\v{n}, J. \v{S}iagiov\'a and M. \v{Z}d\'imalov\'a, Large graphs of diameter two and given degree, in \emph{Proc. IWONT 2010}, Universitat Polit\`ecnica de Catalunya, Barcelona (2011), 347--359. \url{http://hdl.handle.net/2099/10383}
 \end{thebibliography}
 \end{document}
