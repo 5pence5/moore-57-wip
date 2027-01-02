@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 52}
 \fancyhead[R]{\small\sffamily\color{ink}Cops on one-way streets}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 2\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -51,14 +51,14 @@
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
 \small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
-Theorems \ref{thm:di}, \ref{thm:active} and \ref{thm:roads} are checked in Lean from its library Mathlib alone. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+All theorems are checked in Lean from its library Mathlib alone. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
 \end{minipage}\par
 \vspace{5pt}
 {\color{accent}\hrule height .7pt}
 \vspace{9pt}
 
 \begin{abstract}
-On 24 December 2026 Siebertz and Wesolek proved that $\sqrt n\,\ln n+O(\ln^2n)$ cops can catch the robber on every connected graph with $n$ vertices. We note that their proof works when moves cannot be reversed, and when nobody may stay put. So the same number of cops is enough on every strongly connected directed graph. We then use directed graphs to treat graphs with many vertices of degree two. If $n$ junctions are joined by roads of at most $W$ edges, then $\sqrt{nW}\,\ln(nW)+O(\ln^2(nW))$ cops are enough, however many roads there are. For each fixed $W$ this gives the bound in Mohar's conjecture on metric graphs, up to one logarithm, when all lengths are whole numbers between $1$ and $W$. The conjecture itself, with one constant for all lengths, stays open.
+On 24 December 2026 Siebertz and Wesolek proved that $\sqrt n\,\ln n+O(\ln^2n)$ cops can catch the robber on every connected graph with $n$ vertices. We note that their proof works when moves cannot be reversed, and when nobody may stay put. So the same number of cops is enough on every strongly connected directed graph. We then use directed graphs to treat graphs with many vertices of degree two. If $n$ junctions are joined by roads of at most $W$ edges, then $\sqrt{nW}\,\ln(nW)+O(\ln^2(nW))$ cops are enough, however many roads there are. For each fixed $W$ this gives the bound in Mohar's conjecture on metric graphs, up to one logarithm, when all lengths are whole numbers between $1$ and $W$. By a different method we also bound the number of cops without any limit on the lengths: $n\cdot2^{-(1/2-o(1))\sqrt{\log_2n}}$ cops are always enough, and $4\sqrt{n\ln n}+3$ if no two junctions are further apart than twice the shortest road. The conjecture itself, with $O(\sqrt n)$ cops for all lengths, stays open.
 \end{abstract}
 
 \section{Results}
@@ -87,13 +87,13 @@ Let $H$ be a connected undirected graph and $B$ a set of $n\ge1$ vertices of $H$
 can catch the robber on $H$, where players may stay put.
 \end{theorem}
 
-Here a road is a path or cycle that starts and ends at junctions and has no junction inside. The number of roads does not occur in the bound, and $H$ may have about $n^2W/2$ vertices. So the theorem for undirected graphs, used on $H$ directly, would give nothing.
+Here a road is a path or cycle that starts and ends at junctions and has no junction inside. The number of roads does not occur in the bound, and $H$ may have about $n^2W/2$ vertices. So the theorem for undirected graphs, used on $H$ directly, would give nothing. Three more theorems, in which the lengths of the roads are not limited, are in Section~\ref{sec:any}.
 
 \subsection{Where the method comes from}
 The method of Theorems \ref{thm:di} and \ref{thm:active} is that of Siebertz and Wesolek \cite{SW}, who treat undirected graphs where players may stay put. What we add is the remark that their argument needs only two things. Cops and robber have the same moves, and from every position every final position can be reached in a fixed time. We write the argument out in this form in Section~\ref{sec:method}. Theorem~\ref{thm:roads} is an application that seems to need the directed version.
 
 \subsection{What was known}
-For strongly connected directed graphs Frieze, Krivelevich and Loh \cite{FKL} proved that $O(n(\ln\ln n)^2/\ln n)$ cops are enough. This is the best general bound that we found. Order $\sqrt n$ is known to be enough for directed Cayley graphs of abelian groups \cite{BHT} and for planar directed graphs \cite{LO}. Some directed Cayley graphs of abelian groups need $(1-o(1))\sqrt n$ cops \cite{BHT}. So Theorem~\ref{thm:di} has the right order up to $\ln n$. The game where everybody must move was introduced by Gromovikov, Kinnersley and Seamone \cite{GKS}. On 2 January 2027 we searched arXiv, Zenodo, the Palomar Registry, Hexagon and the web, and found no earlier statement of the three theorems. We may have missed one.
+For strongly connected directed graphs Frieze, Krivelevich and Loh \cite{FKL} proved that $O(n(\ln\ln n)^2/\ln n)$ cops are enough. This is the best general bound that we found. Order $\sqrt n$ is known to be enough for directed Cayley graphs of abelian groups \cite{BHT} and for planar directed graphs \cite{LO}. Some directed Cayley graphs of abelian groups need $(1-o(1))\sqrt n$ cops \cite{BHT}. So Theorem~\ref{thm:di} has the right order up to $\ln n$. The game where everybody must move was introduced by Gromovikov, Kinnersley and Seamone \cite{GKS}. On 2 January 2027 we searched arXiv, Zenodo, the Palomar Registry, Hexagon and the web, and found no earlier statement of the theorems in this note. We may have missed one.
 
 \subsection{Roads of different lengths}\label{sec:mohar}
 Mohar \cite{M} studies the game on a metric graph $X$, which is a graph with $n$ vertices whose edges are segments of any positive lengths. Let $c_0(X)$ be the number of cops needed to land on the robber. His Conjecture~10 says that $c_0(X)\le\alpha\sqrt n$ for one constant $\alpha$ and all metric graphs. If all lengths are whole numbers, $X$ is the metric graph of the graph $H$ in which an edge of length $\ell$ is replaced by a path with $\ell$ edges, and his Theorem~8 says that $c_0(X)$ is at most one more than the number of cops needed on $H$. With Theorem~\ref{thm:roads} we get the following.
@@ -105,7 +105,7 @@ c_0(X)\le\sqrt{nW}\,\ln(nW)+O\bigl((1+\ln(nW))^2\bigr).
 \]
 \end{corollary}
 
-For each fixed $W$ this is Mohar's bound up to the factor $\ln n$. The constant grows with $W$, so the corollary does not prove the conjecture, even up to logarithms. For complete graphs Jandhyala \cite{J} recently proved a bound of about $n/2$ for all lengths, and lists the growth of the largest value of $c_0$ as open.
+For each fixed $W$ this is Mohar's bound up to the factor $\ln n$. The constant grows with $W$, so the corollary does not prove the conjecture, even up to logarithms. Section~\ref{sec:any} treats lengths without a limit. For complete graphs Jandhyala \cite{J} recently proved a bound of about $n/2$ for all lengths, and lists the growth of the largest value of $c_0$ as open.
 
 \section{The method of Siebertz and Wesolek, for general moves}\label{sec:method}
 
@@ -279,24 +279,183 @@ One more cop follows the robber's trail. This idea is also in Jandhyala's paper 
 
 Whenever he does so, the other cops go back to the starting states of their strategy on $D$, which they can reach in a fixed number of turns as $D$ is strongly connected, and begin again. From some time on he does neither. Then he moves along arcs of $D$, and the team wins on $D$. So some cop gets the same state as he has, and by Lemma~\ref{lem:same} he is caught on $H$. The number of turns is bounded, because the first trail has bounded length. This proves Theorem~\ref{thm:roads}.\qed
 
+\section{Roads of any lengths}\label{sec:any}
+
+Theorem~\ref{thm:roads} gets worse when $W$ grows. In this section the number of cops does not depend on how long the roads are. Everywhere $H$ is a connected undirected graph and $B$ a set of $n\ge2$ vertices, the junctions, such that every vertex outside $B$ has exactly two neighbours. Players may stay put. Let $\delta$ be the distance in $H$.
+
+\begin{theorem}\label{thm:near}
+Suppose that every road has at least $\lambda$ edges and that any two junctions are at distance at most $2\lambda$. Then any number of cops that is at least $4\sqrt{n\ln n}+3$ can catch the robber on $H$.
+\end{theorem}
+
+\begin{theorem}\label{thm:stages}
+Suppose that every road has at least $\lambda$ edges and that any two junctions are at distance at most $2^J\lambda$, where $J\ge0$. Let $\kappa\ge2$ be a whole number with $\kappa^{2J+2}\le n$. Then any number of cops that is at least
+\[
+\frac{5J+9}{\kappa-1}\,n\ln n+J+3
+\]
+can catch the robber on $H$. So for fixed $J$ about $n^{1-1/(2J+2)}\ln n$ cops are enough.
+\end{theorem}
+
+\begin{theorem}\label{thm:all}
+For every $\varepsilon>0$ there is an $n_0$ such that for $n\ge n_0$ any number of cops that is at least
+\[
+n\cdot2^{-(1/2-\varepsilon)\sqrt{\log_2n}}
+\]
+can catch the robber on $H$. Nothing is assumed about the lengths of the roads. More exactly, if $y\ge1$ is a whole number with $2^{4y^2+6y}\le n$, then $(44y+67)\,2^{-y}\,n\ln n$ cops are enough.
+\end{theorem}
+
+By Mohar's Theorem~8, as in Section~\ref{sec:mohar}, these bounds hold up to one more cop for $c_0(X)$, if $X$ is a connected metric graph with $n$ vertices whose lengths are whole multiples of one unit. In particular $c_0(X)\le n^{1-o(1)}$ for all such $X$, where the $o(1)$ depends only on $n$. This is still far from the $O(\sqrt n)$ that Mohar conjectured. Lengths without a common unit are not treated here.
+
+Theorem~\ref{thm:near} covers complete graphs whose lengths lie between $\lambda$ and $2\lambda$. It has the right order up to $\sqrt{\ln n}$, already when all roads have length one: the polarity graph of a projective plane of order $q$ has $n=q^2+q+1$ vertices, diameter two, no $4$-cycle and all degrees at least $q$. A cop who is not at the robber's vertex is, or can be after one step, at no more than two of its neighbours. So fewer than $q/2$ cops never catch him.
+
+\subsection{What was known}
+We found no earlier bound for these games that holds for all $n$ and all lengths and is better than a constant times $n$. Standing cops who block moves into nearer vertices, together with a cop on the robber's trail, are already used by Jandhyala \cite{J} for at most $8$ vertices. Guarding shortest paths is due to Aigner and Fromme \cite{AF}. The growing sets in the proofs of Theorems \ref{thm:stages} and \ref{thm:all} follow Lu and Peng \cite{LP} and Scott and Sudakov \cite{SS}, who proved a bound of the shape $n\cdot2^{-(1-o(1))\sqrt{\log_2n}}$ for undirected graphs.
+
+\subsection{Whole moves}
+As in the proof of Theorem~\ref{thm:roads}, one cop follows the robber's trail, and whenever he waits or turns round inside a road, all other cops start again. So we may assume that he does neither, and we look at him only at junctions. He makes moves $v_0\to v_1\to v_2\to\cdots$, where $v_i\to v_{i+1}$ takes a road with $L_i$ edges. After his first step on this road the cops know $v_{i+1}$ and $L_i$, and each of them can make $L_i$ steps until he is at $v_{i+1}$. So \emph{he is caught if some cop is at distance at most $L_i$ from $v_{i+1}$ when he leaves $v_i$}. In the other case each cop has moved by any distance up to $L_i$ that we like. It is enough to show that he cannot go on for ever without being caught. Then the time is bounded as well, since $H$ is finite and the cops' plans below use finitely many states.
+
+\subsection{Standing guards}
+If there is a road from $p$ to $v$, let $\ell(p,v)$ be the length of the shortest one. A cop who stands at a junction $c$ \emph{guards} the move $p\to v$ if $c=v$, or if there is a road from $c$ to $v$ and $\ell(c,v)\le\ell(p,v)$. A robber who makes a guarded move is caught. For a set $C$ of guards let $F(p)$ be the set of all $v$ for which there is a road from $p$ to $v$ and $p\to v$ is not guarded.
+
+\begin{lemma}\label{lem:guards}
+For whole numbers $s\ge1$ and $m>(4n/s)\ln n$ there is a set $C$ of at most $m$ junctions with $|F(p)|\le s$ for every $p$.
+\end{lemma}
+\begin{proof}
+Given $C$, let $Z$ be the set of all $p$ with $|F(p)|>s$, and let $\Lambda=\sum_{p\in Z}|F(p)|$, so that $\Lambda\ge s|Z|$. For a junction $v$ let $T(v)$ be the set of all $p\in Z$ with $v\in F(p)$. Then $\Lambda=\sum_v|T(v)|$. Add to $C$ a junction $c$ chosen evenly from $Z$. If $c\in T(v)$, then $c$ guards $p\to v$ for all $p\in T(v)$ with $\ell(p,v)\ge\ell(c,v)$. At least half of all ordered pairs $(c,p)$ in $T(v)$ satisfy this. So on average $\Lambda$ falls by at least
+\[
+\sum_v\frac{|T(v)|^2}{2|Z|}\ge\frac{\Lambda^2}{2n|Z|}\ge\frac s{2n}\Lambda .
+\]
+Choose $c$ at least this good. After $m$ steps $\Lambda\le n^2(1-s/2n)^m<1$, so $Z$ is empty.
+\end{proof}
+
+Only the order of the lengths at each junction $v$ matters here. This is why they may be arbitrary.
+
+\begin{proof}[Proof of Theorem~\ref{thm:near}]
+Take $s=\lceil2\sqrt{n\ln n}\rceil$, guards as in Lemma~\ref{lem:guards}, and a squad of $s$ more cops. When the robber has left $v_0$ on his way to $v_1$, the squad goes towards the junctions of $F(v_1)$, one cop to each. They are at distance at most $2\lambda$. When he leaves $v_1$, each of them is at distance at most $2\lambda-L_0\le\lambda\le L_1$ from her goal. If $v_1\to v_2$ is not guarded, $v_2\in F(v_1)$, and he is caught. With the cop on the trail there are at most $(4n/s)\ln n+1+s+1\le4\sqrt{n\ln n}+3$ cops.
+\end{proof}
+
+\subsection{Squads}
+For a set $T$ of junctions and a number $t$ let $N_t(T)$ be the set of all junctions at distance at most $t$ from $T$.
+
+\begin{lemma}\label{lem:places}
+Let $k\ge2$ and $r\ge5n\ln n/(k-1)$ be whole numbers. Suppose that for each pair of a junction $q$ and a nonempty set $T$ of junctions a set $M(q,T)$ of junctions is given. Then there are $r$ junctions $R_1,\dots,R_r$ such that, whenever $|M(q,T)|\ge k|T|$, at least $|T|$ different junctions in $M(q,T)$ are among them.
+\end{lemma}
+\begin{proof}
+Choose them independently and evenly. Let $|T|=t$ and $|M(q,T)|\ge kt$. If the claim fails for $(q,T)$, there is a set $U$ of $t-1$ junctions in $M(q,T)$ such that no $R_i$ is in $M(q,T)\setminus U$. For a given $U$ this has probability at most $(1-(k-1)t/n)^r\le n^{-5t}$. There are at most $n\cdot n^t\cdot n^{t-1}$ choices of $q$, $T$ and $U$. So the probability that some claim fails is at most $\sum_{t\ge1}n^{-3t}<1$.
+\end{proof}
+
+\begin{corollary}\label{cor:squad}
+Let $k$ and $r$ be as above. For each junction $q$ let a set $A(q)$ and a number $t(q)$ be given, and let $S(q)$ be a largest subset $S$ of $A(q)$ with $|N_{t(q)}(S)|\le k|S|$. Then $r$ cops can be given homes such that for every $q$ there are different cops for the different elements of $A(q)\setminus S(q)$, each with her home at distance at most $t(q)$ from her element.
+\end{corollary}
+\begin{proof}
+Let $\emptyset\ne T\subseteq A(q)\setminus S(q)$. Since $S(q)$ is largest, $|N_{t(q)}(T)|>k|T|$: otherwise $S(q)\cup T$ would do. Use Lemma~\ref{lem:places} with $M(q,T)=N_{t(q)}(T)$, and then Hall's theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stages}]
+Let $k=\kappa$, $s=\kappa-1$ and $t_i=2^i\lambda$. Take guards as in Lemma~\ref{lem:guards}. For a junction $q$ let $A_0=F(q)$. Given $A_i$, let $S_i$ be a largest subset with $|N_{t_i}(S_i)|\le k|S_i|$, and let
+\[
+A_{i+1}=S_i\cup\bigcup_{p\in N_{t_i}(S_i)}F(p).
+\]
+Then $|A_0|\le s$ and $|A_{i+1}|\le|S_i|+ks|S_i|\le k(s+1)|S_i|$. For each $i\le J$ take a squad from Corollary~\ref{cor:squad} with $A(q)=A_i$ and $t(q)=t_i$.
+
+Count time from the moment when the robber is at $q$. All squads leave their homes, and the cops of squad $i$ go to the elements of $A_i\setminus S_i$, where they are at time $t_i$. Let $a_i$ be the first junction where he is at a time $\tau_i\ge t_i$. We claim that $a_i\in S_i$ or he is caught. He is at $a_0$ after one move, since $L_0\ge\lambda$. So $a_0\in F(q)=A_0$. If $a_0\notin S_0$, a cop of squad $0$ is there in time. Now suppose $a_i\in S_i$. If $\tau_i\ge t_{i+1}$, then $a_{i+1}=a_i\in A_{i+1}$. Otherwise let $p$ be the last junction where he is before time $t_{i+1}$. He went from $a_i$ to $p$ in time less than $t_{i+1}-t_i=t_i$, so $p\in N_{t_i}(S_i)$ and $a_{i+1}\in F(p)\subseteq A_{i+1}$. In both cases, if $a_{i+1}\notin S_{i+1}$, a cop of squad $i+1$ is there in time.
+
+So if he is not caught, $a_J\in S_J$. All junctions are at distance at most $t_J$ from $a_J$. Hence
+\[
+n=|N_{t_J}(S_J)|\le k|S_J|\le ks\,(k(s+1))^J=(\kappa-1)\kappa^{2J+1}<\kappa^{2J+2}\le n,
+\]
+which is impossible. The number of cops is at most $\frac{4n}{\kappa-1}\ln n+1$ guards, $(J+1)\bigl(\frac{5n\ln n}{\kappa-1}+1\bigr)$ in the squads, and $1$ on the trail.
+\end{proof}
+
+\subsection{All lengths}
+We prove the following bound and choose the numbers at the end.
+
+\begin{proposition}\label{prop:all}
+Let $h,s\ge1$, $2\le k<n$ and $J$ be whole numbers with $2^J=2h^2$. Then any number of cops that is at least
+\[
+\frac{4n}s\ln n+\frac nh+(2J+3)\Bigl(\frac{5n\ln n}{k-1}+1\Bigr)+k^2s\,(k(s+1))^J+2
+\]
+can catch the robber on $H$.
+\end{proposition}
+
+The new point is this. With enough guards the robber can use a long road only to get to a place with few junctions around it. Then all earlier trips of the cops are short compared with the next ones. So the same squads can be used for all orders of magnitude.
+
+\subsubsection{Guards}
+Take guards $C$ as in Lemma~\ref{lem:guards}. For a junction $v$ let $\rho(v)$ be the least number $r$ such that more than $k$ junctions are at distance at most $r$ from $v$. So $\rho(v)\ge1$, and at most $k$ junctions are at distance less than $\rho(v)$. By Lemma~\ref{lem:places}, used with the single sets $T=\{v\}$, there are at most $5n\ln n/(k-1)+1$ more guards such that for every $v$ one of them is at distance at most $\rho(v)$ from $v$. So if the robber is not caught by a guard,
+\begin{equation}\label{eq:short}
+L_i<\rho(v_{i+1})\qquad\text{and}\qquad v_{i+1}\in F(v_i).
+\end{equation}
+
+\emph{Path guards.} Go through the numbers $L=W,W-1,\dots,1$, where $W$ is the length of the longest road. For each $L$ let $G$ be the graph on the junctions that are not yet deleted, with all roads between them that have length at most $L$. While $G$ has a shortest path $P$ with exactly $h$ junctions, shortest for the distances inside $G$, give $P$ one cop, delete its junctions, and go on with the smaller $G$. We say that $P$ has \emph{level} $L$. There are at most $n/h$ path guards. Let $G(L)$ be what is left after step $L$. A shortest path in $G(L)$ has fewer than $h$ junctions, so two junctions in one component of $G(L)$ have distance at most $hL$.
+
+Let $P$ have level $L$ and start at $a$. For a junction $y$ in the component of $a$ in $G$ let $f(y)$ be the point of $P$ at distance $\min(d_G(a,y),|P|)$ from $a$, where $|P|$ is the length of $P$. For other junctions let $f(y)=a$. The cop of $P$ always walks along $P$ towards $f(v_{i+1})$.
+
+\begin{lemma}\label{lem:path}
+Suppose that from some time on the robber uses only roads of length at most $\Lambda$. Then from some time on he is not at any junction that was deleted at a level $L\ge\Lambda$, or he is caught.
+\end{lemma}
+\begin{proof}
+Take the deleted paths of these levels in their order. Suppose that the claim holds for all paths before $P$. Then from some time on he moves along roads of the graph $G$ from which $P$ was taken. So with each move along a road of length $L_i$ the point $f$ moves along $P$ by at most $L_i$. If the cop of $P$ is not yet at $f(v_i)$, she walks $L_i\ge1$ steps towards it, always in the same direction, until she is there, because $f$ cannot pass her. As $P$ is finite, she gets there. From then on she is at $f(v_i)$ whenever he is at $v_i$. If $v_{i+1}$ is on $P$, then $f(v_{i+1})=v_{i+1}$ is at distance at most $L_i$ from her, and he is caught.
+\end{proof}
+
+\subsubsection{Squads}
+For a junction $x$ let $\rho=\rho(x)$ and $t_i(x)=2^i\rho$. Define sets as before, with a different beginning:
+\[
+A_0=\bigcup_{\delta(p,x)<\rho}F(p),\qquad A_{i+1}=S_i\cup\bigcup_{p\in N_{t_i(x)}(S_i)}F(p),
+\]
+where $S_i$ is a largest subset of $A_i$ with $|N_{t_i(x)}(S_i)|\le k|S_i|$. Now $|A_0|\le ks$, so with $T(x)=t_J(x)=2h^2\rho$
+\[
+|N_{T(x)}(S_J)|\le k|S_J|\le k\cdot ks\,(k(s+1))^J=:M .
+\]
+For each $i\le J$ take two squads from Corollary~\ref{cor:squad}, a red and a blue one, with $q=x$ and $t(q)=t_i(x)$. Here it is important that $t(q)$ may depend on $q$. Finally take a reserve of $M$ cops.
+
+\subsubsection{Phases}
+The play is divided into phases. Let a phase start with the robber at $x$, and count time from there. Let $\Delta$ be the largest distance in $H$. The phase ends when he completes a move of length more than $2h\rho(x)$, and at the latest when he completes a move at a time that is at least $3T(x)+2h\rho(x)+W+\Delta+1$. Then the next phase starts. Red and blue phases alternate.
+
+In a red phase the red squads leave their homes at time $0$, and the cops of squad $i$ go to the elements of $A_i\setminus S_i$. At the first junction that he reaches at a time at least $T(x)$, they turn back home. In the next phase they also go home or stay there.
+
+\emph{At the start of each red phase all red squads are at home.} For the first phase this is clear. Look at a red phase that starts at $x$, and the blue one after it, which starts at $x'$. The red cops are never more than $2T(x)$ from home. If the red phase ends because of the time, they had enough time to go home. Otherwise it ends with a move of length more than $2h\rho(x)$ to $x'$, and \eqref{eq:short} gives $\rho(x')>2h\rho(x)$. The blue phase then lasts longer than $2h\rho(x')>4h^2\rho(x)=2T(x)$, whichever way it ends, so they are at home when the next red phase starts. The same holds with the colours exchanged.
+
+\emph{Stages.} In a phase let $a_i$ be the first junction that he reaches at a time at least $t_i(x)$, if the phase is not over by then. As in the proof of Theorem~\ref{thm:stages}, $a_i\in S_i$ or he is caught. Only the beginning is different. Let $p$ be the last junction where he is before time $\rho$. Then $\delta(p,x)<\rho$ and $a_0\in F(p)\subseteq A_0$.
+
+\emph{The reserve.} When he is at $a=a_J\in S_J$, the reserve cops go to the at most $M$ junctions at distance at most $T(x)$ from $a$, one cop to each. They are there before the time at which the phase would have to end.
+
+\subsubsection{The end of the proof}
+Suppose that he is never caught. Let $\Lambda$ be the largest length that he uses infinitely often. From some time on he uses only roads of length at most $\Lambda$ and, by Lemma~\ref{lem:path}, is only at junctions of $G(\Lambda)$. So he stays in one component of $G(\Lambda)$. Every phase is over after a bounded time, so infinitely many phases start after that.
+
+One of them starts at a junction $x$ with $2h\rho(x)\ge\Lambda$. Indeed, suppose that one starts at $x$ with $2h\rho(x)<\Lambda$. If this is so for all later phases too, then his next move of length $\Lambda$ ends a phase, and the next one starts at a junction $x'$ with $\rho(x')>\Lambda$ by \eqref{eq:short}, a contradiction.
+
+In this phase no move has length more than $2h\rho(x)$. So it ends because of the time. At its last move he goes to a junction $y$ in the same component of $G(\Lambda)$ as $a$. Hence $\delta(a,y)\le h\Lambda\le2h^2\rho(x)=T(x)$. A cop of the reserve is at $y$ in time, and he is caught. This contradiction proves Proposition~\ref{prop:all}. The number of cops is the number of guards, path guards, squads and reserve cops, and the cop on the trail.\qed
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Use Proposition~\ref{prop:all} with $h=k=2^y$, $s=2^y-1$ and $J=2y+1$. Then
+\[
+k^2s\,(k(s+1))^J\le2^{3y}\cdot2^{2y(2y+1)}=2^{4y^2+5y}\le2^{-y}n .
+\]
+Let $X=2^{-y}n\ln n$. We have $n\ge4$, so $\ln n\ge1$, and $2^y-1\ge2^{y-1}$. So the five terms in Proposition~\ref{prop:all} are at most $8X$, $X$, $(4y+5)\cdot11X$, $X$ and $2X$. The sum is $(44y+67)X$.
+
+For large $n$ let $z=\sqrt{\log_2n}$ and $y=\lfloor z/2-3/4\rfloor$. Then $4y^2+6y\le(2y+3/2)^2\le z^2$ and $2^{-y}\le4\cdot2^{-z/2}$. Since $(44y+67)\ln n$ is at most a constant times $z^3$, the bound follows.
+\end{proof}
+
 \section{What was checked, and what is left}
 
-Theorems \ref{thm:di}, \ref{thm:active} and \ref{thm:roads} are proved in Lean~4 \cite{Lean} from Mathlib \cite{Mathlib}. Nothing is assumed beyond Lean's three standard axioms. Corollary~\ref{cor:metric} uses Mohar's Theorem~8, which is not in Lean. We have not checked the proofs of the published results that we cite.
+All theorems in this note, and Proposition~\ref{prop:all}, are proved in Lean~4 \cite{Lean} from Mathlib \cite{Mathlib}. Nothing is assumed beyond Lean's three standard axioms. Corollary~\ref{cor:metric} and the bounds for $c_0(X)$ in Section~\ref{sec:any} use Mohar's Theorem~8, which is not in Lean. We have not checked the proofs of the published results that we cite.
 
 Some questions stay open.
 \begin{itemize}
 \item Can the factor $\ln n$ be removed? This is open for undirected graphs as well.
 \item Is the factor $\sqrt2$ needed in Theorem~\ref{thm:active} for bipartite graphs?
-\item What can be said about roads without a bound on the length? In the proof a cop must reach a junction at the same moment as the robber, so arrival times are counted, and this brings in $W$. A cop who arrives earlier would do just as well.
+\item Are $n^{1-c}$ cops enough for all lengths of roads, with a fixed $c>0$? In the proof of Theorem~\ref{thm:all} the time doubles in each stage, and the number of places that must be watched is multiplied by about $ks$. It is the number of stages that gives the bound its shape. The method of Section~\ref{sec:method} has no such stages, but it counts a meeting at the same moment. When a cop must arrive no later than the robber, and the lengths are arbitrary, we do not know how to replace Lemma~\ref{lem:prod}.
 \end{itemize}
 
 \begin{thebibliography}{99}
+\bibitem{AF} M.~Aigner and M.~Fromme, \href{https://doi.org/10.1016/0166-218X(84)90073-8}{A game of cops and robbers}, \emph{Discrete Appl. Math.} 8 (1984), 1--12.
 \bibitem{BHT} P.~Bradshaw, S.~A. Hosseini and J.~Turcotte, \href{https://arxiv.org/abs/1909.05342}{Cops and robbers on directed and undirected abelian Cayley graphs}, \emph{European J. Combin.} 97 (2021), 103383.
 \bibitem{FKL} A.~Frieze, M.~Krivelevich and P.-S. Loh, \href{https://arxiv.org/abs/1004.2482}{Variations on cops and robbers}, \emph{J. Graph Theory} 69 (2012), 383--402.
 \bibitem{GKS} I.~Gromovikov, W.~B. Kinnersley and B.~Seamone, \href{https://arxiv.org/abs/1808.06734}{Fully active cops and robbers}, preprint, 2018.
 \bibitem{J} V.~Jandhyala, \href{https://hexagonmath.org/2612.12556}{Weak and strong cop numbers of metric graphs}, preprint, 30 December 2026.
 \bibitem{LO} P.-S. Loh and S.~Oh, \href{https://arxiv.org/abs/1507.01023}{Cops and robbers on planar directed graphs}, \emph{J. Graph Theory} 86 (2017), 329--340.
+\bibitem{LP} L.~Lu and X.~Peng, \href{https://doi.org/10.1002/jgt.20642}{On Meyniel's conjecture of the cop number}, \emph{J. Graph Theory} 71 (2012), 192--205.
 \bibitem{M} B.~Mohar, \href{https://arxiv.org/abs/2205.11633}{The game of cops and robber on geodesic spaces}, \emph{Canad. J. Math.} 77 (2025), 1827--1860.
+\bibitem{SS} A.~Scott and B.~Sudakov, \href{https://arxiv.org/abs/1004.2010}{A bound for the cops and robbers problem}, \emph{SIAM J. Discrete Math.} 25 (2011), 1438--1442.
 \bibitem{SW} S.~Siebertz and A.~Wesolek, \href{https://zenodo.org/records/25604552}{Meyniel's conjecture up to a logarithmic factor}, preprint, 24 December 2026, with a \href{https://github.com/sebastian-siebertz/meyniel-deterministic}{Lean proof}.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
