@@ -31,6 +31,10 @@ CHECKS = {
     "three": ("papers/three-branches/check_three.py",),
     "distance": ("papers/close-graphs/check_distance.py",),
     "pentagons": ("papers/pentagon-systems/check_pentagons.py",),
+    "independent": (
+        "papers/independent-sets/check_sets.py",
+        "papers/independent-sets/families.py",
+    ),
 }
 
 
@@ -46,6 +50,8 @@ def main():
     groups = list(CHECKS) if args.group == "all" else [args.group]
     if {"subgraphs", "ranks", "planes", "distance"}.intersection(groups) and find_spec("numpy") is None:
         parser.error("The subgraph, rank, plane and distance checks need NumPy. Run python3 -m pip install numpy.")
+    if "independent" in groups and find_spec("sympy") is None:
+        parser.error("The independent set checks need SymPy. Run python3 -m pip install sympy.")
     if "ranks" in groups and find_spec("sympy") is None:
         parser.error("The rank checks also need SymPy. Run python3 -m pip install 'numpy>=2' sympy.")
     env = os.environ.copy()
