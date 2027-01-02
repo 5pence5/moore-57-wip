@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Order-two automorphisms of distance-regular graphs},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 32}
+\fancyhead[R]{\small\sffamily\color{ink}Distance-regular graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Order-two automorphisms\\of distance-regular graphs\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We give a simple test, using only the parameters, that can show that every automorphism of order two of a distance-regular graph fixes a vertex. Such a graph is not a Cayley graph of a group of even order. The test settles several infinite families. In a finite thick generalised hexagon every collineation of order two fixes a point and a line. The flag graph of a projective plane of odd order is never a Cayley graph. This removes the last undecided case from the classification by Abdollahi, van Dam and Jazaeri of the distance-regular Cayley graphs with diameter three and least eigenvalue at least $-2$. The flag graph of a generalised hexagon of order $(s,s)$ with $s>1$ odd is not a Cayley graph either. Among the feasible parameter sets with at most $4096$ vertices in Brouwer's tables, $76$ admit no automorphism of order two without fixed vertices. The theorems on families have been proved in Lean in terms of the parameters.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G$ be a connected graph with $n$ vertices, diameter $d$ and distance matrices $A_0=I,A_1=A,\dots,A_d$. It is \emph{distance-regular} with array $\{b_0,\dots,b_{d-1};c_1,\dots,c_d\}$ if, for any vertices $x,y$ at distance $i$, exactly $c_i$ neighbours of $y$ are at distance $i-1$ from $x$ and exactly $b_i$ are at distance $i+1$. We put $k=b_0$. See \cite{BCN} for background.
+
+An earlier note \cite{P17} treats diameter two: if $\lambda-\mu$ is odd, then, apart from trivial cases, every automorphism of order two fixes a vertex. Here we ask for the same conclusion in larger diameter. If it holds, no group of even order acts on $G$ with only the identity fixing a vertex, because a group of even order has an element of order two. In particular $G$ is not a Cayley graph of a group of even order.
+
+\begin{theorem}\label{thm:hex}
+Let $\mathcal H$ be a finite generalised hexagon of order $(s,t)$ with $s,t>1$. Every collineation of $\mathcal H$ of order two fixes a point and fixes a line.
+\end{theorem}
+
+So no group of even order acts regularly on the points, and none acts regularly on the lines.
+
+\begin{theorem}\label{thm:plane}
+Let $\pi$ be a projective plane of odd order $s>1$. Every collineation or correlation of $\pi$ of order two fixes a flag. Hence the flag graph of $\pi$, which is the line graph of its incidence graph, is not a Cayley graph.
+\end{theorem}
+
+Abdollahi, van Dam and Jazaeri \cite[Theorem~5.8]{AvDJ} listed the distance-regular Cayley graphs with diameter three and least eigenvalue at least $-2$. The last item of their list is the flag graph of a projective plane of odd order with a group of collineations and correlations acting regularly on the flags. They asked whether it can be ruled out. Theorem~\ref{thm:plane} rules it out.
+
+\begin{corollary}\label{cor:class}
+A distance-regular Cayley graph with diameter three and least eigenvalue at least $-2$ is the cycle $C_6$ or $C_7$, or the flag graph of the Desarguesian plane of order $2$ or $8$, or the flag graph of a non-Desarguesian plane of even order $q\ge2\times10^{11}$ with $q^2+q+1$ prime.
+\end{corollary}
+
+Theorem~\ref{thm:plane} also follows from two old theorems of Baer, as we explain in Section~\ref{sec:plane}. We have not found this remark in the literature. The same paper leaves open the flag graphs of generalised quadrangles and hexagons. We settle half of the second case.
+
+\begin{theorem}\label{thm:hexflag}
+Let $\mathcal H$ be a generalised hexagon of order $(s,s)$ with $s>1$ odd. Every automorphism of order two of its flag graph fixes a flag, so the flag graph is not a Cayley graph.
+\end{theorem}
+
+For $s=3$ van Dam and Jazaeri \cite{vDJ} had shown that the flag graph is not a Cayley graph.
+
+\begin{theorem}\label{thm:uni}
+Let $q>2$ be even. Every automorphism of order two of a distance-regular graph with array $\{q^2-q,\,q^2-q-2,\,q+1;\,1,\,1,\,q^2-2q\}$ fixes a vertex.
+\end{theorem}
+
+These are the parameters of the graph on the nonisotropic points of a unitary plane over the field of order $q^2$ \cite[Section~12.4]{BCN}.
+
+We searched for earlier proofs of Theorem~\ref{thm:hex} and found none, but it may be known. Parkinson, Temmermans and Van Maldeghem \cite[Theorem~10.2]{PTV} showed that an automorphism of a finite thick generalised hexagon without fixed points moves some point to distance one or two in the collinearity graph. For a collineation of order two, distance two is impossible, so it fixes a point or a line. Theorem~\ref{thm:hex} gives both.
+
+\section{The test}
+
+Let $\sigma$ be an automorphism of order two without fixed vertices, and let $a_i$ be the number of vertices $v$ with $d(v,\sigma(v))=i$. So $a_0=0$ and $\sum a_i=n$. Write $P$ for the permutation matrix of $\sigma$, so that $a_i=\operatorname{tr}(A_iP)$.
+
+\begin{theorem}\label{thm:test}
+Let $E=\sum_i e_iA_i$ satisfy $E^2=E$, where the $e_i$ are rational numbers with odd denominators. Then $\sum_i e_ia_i=0$.
+\end{theorem}
+\begin{proof}
+Choose an odd $N$ such that $M=NE$ has integer entries. Then $M^2=NM$ and $M$ commutes with $P$. Choose one vertex from each pair $\{v,\sigma(v)\}$, and list the chosen vertices first and then their images in the same order. Then
+\[
+M=\begin{pmatrix}B&C\\C&B\end{pmatrix},\qquad \operatorname{tr}(MP)=2\operatorname{tr}C=\operatorname{tr}(B+C)-\operatorname{tr}(B-C).
+\]
+Both $X=B+C$ and $X=B-C$ satisfy $X^2=NX$, so $\operatorname{tr}X=N\operatorname{rank}X$. Let $m=n/2$. We have $\operatorname{rank}X+\operatorname{rank}(NI-X)=m$. As $N$ is odd, $X$ modulo $2$ is idempotent, so the ranks of $X$ and $NI-X$ modulo $2$ also add up to $m$. Ranks do not increase modulo $2$, so the rank of $X$ modulo $2$ equals its rank. But $B+C\equiv B-C\pmod 2$. So the two ranks are equal, and $\operatorname{tr}(MP)=0$.
+\end{proof}
+
+A suitable $E$ arises as follows. Put two eigenvalues of $A$ in the same class if they are congruent modulo some prime ideal above $2$, and extend this to an equivalence relation that is also closed under conjugation. For a union $S$ of classes, let $E_S$ be the projection onto the sum of the eigenspaces for the eigenvalues in $S$. The two factors of the minimal polynomial of $A$ belonging to $S$ and to its complement are coprime modulo~$2$, so $E_S$ is a polynomial in $A$ whose coefficients have odd denominators. Its entries are the numbers $e_i$.
+
+\begin{lemma}\label{lem:parity}
+If the number of vertices at distance $j$ from both ends of a pair at distance $i$ is odd for some $j$, then $a_i=0$.
+\end{lemma}
+\begin{proof}
+If $d(v,\sigma(v))=i$, then $\sigma$ permutes the vertices at distance $j$ from both $v$ and $\sigma(v)$. It fixes none of them, so their number is even.
+\end{proof}
+
+\begin{lemma}\label{lem:step}
+If $c_{i+2}=1$, then $a_{i+2}\le b_ia_i$. In particular, if $c_2=c_4=\dots=c_{2j}=1$, then $a_2=a_4=\dots=a_{2j}=0$.
+\end{lemma}
+\begin{proof}
+Let $d(v,\sigma(v))=i+2$. Let $u$ be a neighbour of $v$ at distance $i+1$ from $\sigma(v)$. Then $\sigma(u)$ is a neighbour of $\sigma(v)$ at distance $i+1$ from $v$, and since $c_{i+2}=1$ it is the only one. Some neighbour $z$ of $\sigma(v)$ is at distance $i$ from $u$. It is at distance at most $i+1$ from $v$, so $z=\sigma(u)$. Hence $d(u,\sigma(u))=i$. Given $u$, the vertex $v$ is one of the $b_i$ neighbours of $u$ at distance $i+1$ from $\sigma(u)$.
+\end{proof}
+
+\section{Generalised hexagons}
+
+Let $\mathcal H$ have order $(s,t)$, so that each line has $s+1$ points and each point is on $t+1$ lines. Its collinearity graph is distance-regular with array $\{s(t+1),st,st;1,1,t+1\}$ and has $n=(s+1)R$ vertices, where $R=s^2t^2+st+1$. The eigenvalues are $s(t+1)$, $s-1\pm\sqrt{st}$ and $-t-1$ \cite[Section~6.5]{BCN}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hex}]
+Points and lines are exchanged by duality, which turns the order $(s,t)$ into $(t,s)$. So it is enough to find a fixed point. If $s$ is even, $n$ is odd and there is one. Let $s$ be odd and suppose that $\sigma$ has order two and fixes no point.
+
+Let $Q=s^2+st+t^2$. The projections onto the eigenspaces for $s(t+1)$ and $-t-1$ are
+\[
+\frac1{(s+1)R}\,(A_0+A_1+A_2+A_3)\qquad\text{and}\qquad\frac1{(s+1)Q}\,(s^3A_0-s^2A_1+sA_2-A_3).
+\]
+Let $E$ be their sum. Then
+\[
+e_i=\frac{Q+(-1)^is^{3-i}R}{(s+1)QR}.
+\]
+The numerator vanishes when $s=-1$, so it is divisible by $s+1$. As $s$ is odd, $Q$ and $R$ are odd. So Theorem~\ref{thm:test} applies. By Lemma~\ref{lem:step}, $a_2=0$. Therefore $e_1a_1+e_3a_3=0$. But
+\[
+e_1=-\frac{t(s-1)(s^2t+s+t)}{QR}<0,\qquad e_3=-\frac{(s-1)(t^2-1)}{QR}<0,
+\]
+and $a_1,a_3\ge0$, so $a_1=a_3=0$. This contradicts $a_1+a_3=n$.
+\end{proof}
+
+The proof uses only the array, so it applies to every distance-regular graph with these parameters, $s>1$ odd and $t>1$. The condition $s>1$ is needed there. The collinearity graph for order $(1,t)$ is the incidence graph of a projective plane of order $t$. A polarity of the plane is an automorphism of order two that exchanges points and lines, and it fixes no vertex.
+
+For generalised octagons with $s$ odd the same equations give no uniform contradiction, and we reach no conclusion.
+
+\section{Flag graphs of projective planes}\label{sec:plane}
+
+The flag graph of a plane of order $s$ has the flags as vertices, two being adjacent if they share their point or their line. Its array is $\{2s,s,s;1,1,2\}$, and $n=(s+1)(s^2+s+1)$. Its automorphisms are the collineations and correlations of the plane \cite{AvDJ}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+Suppose that $\sigma$ has order two and fixes no flag. The formulas of the last section hold with $t=1$. Now $e_3=0$ and $e_1<0$, and $a_2=0$ by Lemma~\ref{lem:step}. So $a_1=0$, and every flag is at distance three from its image: $a_3=n$.
+
+Let $p$ be a prime divisor of $s$, and work modulo $p$. The matrix $(A+2I)((A-(s-1)I)^2-sI)$ vanishes on all eigenspaces but that of the all-ones vector, and comparing eigenvalues there shows that it equals $2J$. So $(A+2I)(A+I)^2\equiv2J$. Also $AJ=2sJ\equiv0$ and $J^2=nJ\equiv J$. Put $B=2J-(A+I)(A+2I)$. Then
+\[
+B^2\equiv4J-8J+(A+2I)\cdot2J\equiv0 .
+\]
+As $B$ commutes with $P$, also $(BP)^2\equiv0$. So $BP$ is nilpotent and its trace is $0$ modulo~$p$. On the other hand $A^2+3A+2I$ is a combination of $A_0,A_1,A_2$, and $a_0=a_1=a_2=0$. So $\operatorname{tr}(BP)=2\operatorname{tr}(JP)=2n\equiv2$. Hence $p=2$, but $s$ is odd.
+
+The number of flags is even, so a group acting regularly on them would contain an element of order two without a fixed flag.
+\end{proof}
+
+\begin{proof}[Second proof, from Baer's theorems]
+A collineation of order two of a finite projective plane is a central collineation or fixes a subplane pointwise \cite{Baer46b}. In both cases it fixes a flag. A correlation of order two is a polarity. By \cite{Baer46a} a polarity of a finite plane has an absolute point, that is, a point $x$ lying on its image $\ell$. The flag $(x,\ell)$ is fixed.
+\end{proof}
+
+\section{Flag graphs of generalised hexagons}
+
+The flag graph of a generalised hexagon of order $(s,s)$ has array $\{2s,s,s,s,s,s;1,1,1,1,1,2\}$. Its eigenvalues are $2s$, $-2$, $s-1$, $s-1\pm\sqrt s$ and $s-1\pm\sqrt{3s}$. When $s$ is odd the first three are even, and the others are roots of polynomials that are $(x+1)^2$ modulo $2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hexflag}]
+Suppose that $\sigma$ has order two and no fixed vertex. By Lemma~\ref{lem:step}, $a_2=a_4=0$ and $a_5\le sa_3$. Let $E$ be the projection belonging to the eigenvalues $2s$, $-2$ and $s-1$, and let $N=3s^2(s^4+s^2+1)$, which is odd. Then $NE$ has the entries
+\begin{align*}
+Ne_1&=-s^2(s-1)(2s^2-s+2), & Ne_3&=-s(s-1)(s^2+s+1),\\
+Ne_5&=(s-1)^3, & Ne_6&=-2(s-1)^2
+\end{align*}
+at distances $1,3,5,6$, and integer entries at the other distances. By Theorem~\ref{thm:test},
+\[
+0=N(e_1a_1+e_3a_3+e_5a_5+e_6a_6)\le Ne_1a_1+(Ne_3+sNe_5)a_3+Ne_6a_6 .
+\]
+Here $Ne_3+sNe_5=-3s^2(s-1)$. So all three coefficients on the right are negative, and $a_1=a_3=a_6=0$. Then $a_5=0$ too, a contradiction. The number of flags is even, so the flag graph is not a Cayley graph.
+\end{proof}
+
+When $s$ is even the number of flags is odd, and this method says nothing. For flag graphs of generalised quadrangles of order $(s,s)$ with $s$ odd, all eigenvalues fall in one class modulo $2$, and the method also says nothing.
+
+\section{The unitary parameters}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uni}]
+Suppose that $\sigma$ has order two and no fixed vertex. Two adjacent vertices have $k-b_1-c_1=1$ common neighbour, and two vertices at distance two have $c_2=1$. By Lemma~\ref{lem:parity}, $a_1=a_2=0$, so $a_3=n$. The eigenvalues are $q^2-q$, $q$, $-1$ and $-q$, and only $-1$ is odd. The projection onto the eigenspaces of the other three has
+\[
+e_3=-\frac{q(q-2)}{(q^2-1)(q^2-q+1)}\ne0,
+\]
+and the denominators of all $e_i$ divide the odd number $(q^2-1)(q^2-q+1)$. Theorem~\ref{thm:test} gives $e_3n=0$, a contradiction.
+\end{proof}
+
+\section{Parameter tables}\label{sec:tables}
+
+We applied the test, with Lemma~\ref{lem:parity} and the condition that the trace of $\sigma$ on each rational eigenspace is an integer of the right size and parity, to the $1514$ arrays that we could read from Brouwer's tables of feasible parameters \cite{Bro} (diameter at least three, at most $4096$ vertices). For $76$ of them there is no automorphism of order two without fixed vertices. For $75$ this was confirmed without a solver, by exact elimination or by Theorem~\ref{thm:hexflag}. The remaining one, $\{7,6,4,4,4,1,1,1;1,1,1,2,4,4,6,7\}$, rests on an integer programming solver.
+
+Of these $76$ arrays, $15$ are on Brouwer's list of arrays without a graph. One more, $\{154,150,15,1;1,15,150,154\}$, is excluded by a recent parity condition of Cesarz and Williford \cite[Corollary~4]{CW}. At least $26$ belong to known graphs. Among them are eleven Johnson graphs, three odd graphs, and the graphs of Coxeter, Biggs--Smith, Doro and Livingstone. For the other $34$ we found neither a graph nor a proof that there is none, and ten of those are marked as open in the table \cite{Vid}. They are listed in Table~\ref{tab:open}. If a graph with one of these arrays exists, it is not a Cayley graph.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$\{11,10,4; 1,1,5\}$\enspace 210 & $\{87,66,16; 1,11,72\}$\enspace 726* \\
+$\{14,10,3; 1,5,12\}$\enspace 50 & $\{90,78,7; 1,13,84\}$\enspace 676* \\
+$\{21,20,10; 1,1,12\}$\enspace 792 & $\{111,88,9; 1,12,99\}$\enspace 1000* \\
+$\{24,18,9; 1,1,16\}$\enspace 700 & $\{154,100,18; 1,25,112\}$\enspace 870* \\
+$\{30,26,9; 1,3,12\}$\enspace 486* & $\{20,18,5,1; 1,1,18,20\}$\enspace 486 \\
+$\{30,28,9; 1,3,24\}$\enspace 416 & $\{21,18,12,4; 1,1,6,21\}$\enspace 1300 \\
+$\{39,30,4; 1,5,36\}$\enspace 300* & $\{21,20,2,1; 1,1,20,21\}$\enspace 486 \\
+$\{44,42,5; 1,7,40\}$\enspace 342 & $\{25,24,18,2; 1,1,6,24\}$\enspace 2576 \\
+$\{46,42,20; 1,4,21\}$\enspace 990 & $\{27,20,6,1; 1,3,20,27\}$\enspace 264 \\
+$\{54,40,7; 1,5,48\}$\enspace 550 & $\{45,44,6,1; 1,3,44,45\}$\enspace 798 \\
+$\{54,42,11; 1,3,44\}$\enspace 1000* & $\{45,44,8,1; 1,1,44,45\}$\enspace 2394 \\
+$\{55,50,12; 1,5,44\}$\enspace 756 & $\{55,54,4,1; 1,1,54,55\}$\enspace 3250 \\
+$\{63,42,12; 1,9,49\}$\enspace 430* & $\{99,98,6,1; 1,3,98,99\}$\enspace 3534 \\
+$\{63,50,8; 1,5,56\}$\enspace 784 & $\{140,126,15,1; 1,15,126,140\}$\enspace 1458 \\
+$\{74,55,9; 1,5,66\}$\enspace 1000* & $\{182,180,45,1; 1,15,180,182\}$\enspace 2916 \\
+$\{74,63,5; 1,9,70\}$\enspace 630 & $\{216,196,21,1; 1,21,196,216\}$\enspace 2450 \\
+$\{78,50,9; 1,15,60\}$\enspace 378* & $\{308,234,21,1; 1,21,234,308\}$\enspace 4050 \\
+\bottomrule
+\end{tabular}
+\caption{The $34$ arrays for which we found no decision on existence, with the number of vertices. An asterisk marks the ten listed as open in \cite{Vid}.}\label{tab:open}
+\end{table}
+
+\begin{remark}
+The conclusion cannot be strengthened from Cayley graphs to vertex-transitive graphs. Several of the $76$ arrays belong to vertex-transitive graphs, for example the Johnson graph $J(9,3)$ with array $\{18,10,4;1,4,9\}$. A transitive group of even order need not contain an element of order two without fixed points.
+\end{remark}
+
+\section{Formal proofs}
+
+The following have been proved in Lean~4 with Mathlib, without \texttt{sorry} and using only the three standard axioms: Theorem~\ref{thm:test} and its extension to elements of a finite abelian group acting freely and any prime; Lemma~\ref{lem:step}; and the statements that every automorphism of order two fixes a vertex, for each of the arrays of Theorems~\ref{thm:hex} ($s>1$ odd), \ref{thm:plane}, \ref{thm:hexflag} and \ref{thm:uni}. In Lean a graph is given by its array. The facts that the geometries have graphs with these arrays, and the statements in Section~\ref{sec:tables}, were not formalised. The files are in the \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/distance-regular/lean}{\texttt{lean}} directory next to this paper.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AvDJ} A.~Abdollahi, E.~R. van~Dam and M.~Jazaeri, \href{https://arxiv.org/abs/1512.06019}{Distance-regular Cayley graphs with least eigenvalue $-2$}, \emph{Des. Codes Cryptogr.} 84 (2017), 73--85.
+\bibitem{Baer46a} R.~Baer, Polarities in finite projective planes, \emph{Bull. Amer. Math. Soc.} 52 (1946), 77--93.
+\bibitem{Baer46b} R.~Baer, Projectivities with fixed points on every line of the plane, \emph{Bull. Amer. Math. Soc.} 52 (1946), 273--286.
+\bibitem{BCN} A.~E. Brouwer, A.~M. Cohen and A.~Neumaier, \emph{Distance-regular graphs}, Springer, 1989.
+\bibitem{Bro} A.~E. Brouwer, \href{https://aeb.win.tue.nl/drg/drgtables.html}{Parameters of distance-regular graphs}, online tables, consulted 2 January 2027.
+\bibitem{CW} B.~Cesarz and J.~Williford, \href{https://arxiv.org/abs/2610.05420}{Four class association scheme double covers of strongly regular graphs}, preprint, October 2026.
+\bibitem{vDJ} E.~R. van~Dam and M.~Jazaeri, \href{https://arxiv.org/abs/1808.01428}{Distance-regular Cayley graphs with small valency}, \emph{Ars Math. Contemp.} 17 (2019), 203--222.
+\bibitem{P17} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/blob/main/papers/order-two/order-two.pdf}{Automorphisms of order two of strongly regular graphs}, Working Paper No.~17, January 2027.
+\bibitem{PTV} J.~Parkinson, B.~Temmermans and H.~Van~Maldeghem, \href{https://arxiv.org/abs/1309.6190}{The combinatorics of automorphisms and opposition in generalised polygons}, \emph{Ann. Comb.} 19 (2015), 567--619.
+\bibitem{Vid} J.~Williford, \href{https://jaanos.github.io/tables/qpoly/qprim3table.html}{Primitive 3-class Q-polynomial association schemes}, online table, maintained by J.~Vidali, consulted 2 January 2027.
+\end{thebibliography}
+\end{document}

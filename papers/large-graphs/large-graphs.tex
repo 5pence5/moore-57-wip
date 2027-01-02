@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{courier}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Large graphs of fixed diameter for every large degree},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER}
+\fancyhead[R]{\small\sffamily\color{ink}Large graphs of fixed diameter}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+\newcommand{\fo}{\mathbb F_q}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Large graphs of fixed diameter\\for every large degree\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We show that for every large $\Delta$ there is a $\Delta$-regular graph of diameter two with at least $\Delta^2-\Delta^{59/39+\varepsilon}$ vertices, where $59/39<1.513$. The bound we found in the literature is $\Delta^2-2\Delta^{1.525}$. It uses Brown's graph over one finite field, so it is limited by what is known about gaps between primes. We use the product of two such graphs over fields of sizes $q$ and $r$. Its degree is $(q+1)(r+1)$, and numbers of this form lie much closer together. Jia's theorem on primes in almost all short intervals then gives the result. The same method gives a rate for every fixed diameter, where Cames van Batenburg and Korsky recently reached the Moore bound to first order and asked how fast. It also gives rates for bipartite graphs. For moderate degrees we give a second bound, which copies vertices of Brown's graph. The results are proved in Lean with Jia's theorem as a hypothesis, except that for diameters $3$ and $5$, and for bipartite graphs of diameters $4$ and $6$, the Lean version has a weaker exponent.
+\end{abstract}
+
+\section{Introduction}
+
+Let $n_D(\Delta)$ be the largest number of vertices in a graph with diameter at most $D$ and maximum degree at most $\Delta$. The Moore bound gives $n_D(\Delta)\le\Delta^D+O_D(\Delta^{D-1})$, and $n_2(\Delta)\le\Delta^2+1$ \cite{HS60,MS13}. Brown's graph \cite{Brown66,ER62} has diameter two, maximum degree $q+1$ and $q^2+q+1$ vertices, for every prime power $q$. So $n_2(\Delta)\ge\Delta^2-\Delta+1$ when $\Delta-1$ is a prime power.
+
+For other $\Delta$ one can start from the largest suitable $q\le\Delta-1$. By the theorem of Baker, Harman and Pintz \cite{BHP01} there is a prime between $x-x^{0.525}$ and $x$ for all large $x$. In this way \v{S}ir\'a\v{n}, \v{S}iagiov\'a and \v{Z}d\'imalov\'a \cite{SSZ10} proved that
+\begin{equation}\label{eq:old}
+n_2(\Delta)>\Delta^2-2\Delta^{1.525}\qquad\text{for all large }\Delta .
+\end{equation}
+Their graphs are regular, except for one vertex of degree $\Delta-1$ when parity forces it. They add edges to Brown's graph and no vertices. The survey \cite{MS13} quotes \eqref{eq:old} and lists nothing better for all large $\Delta$. We found no later improvement.
+
+\begin{theorem}\label{thm:main}
+For every $\varepsilon>0$ and every large enough $\Delta$ there is a $\Delta$-regular graph of diameter two with at least $\Delta^2-\Delta^{59/39+\varepsilon}$ vertices.
+\end{theorem}
+
+Here $59/39=1.5128\ldots$. The idea is to multiply two copies of Brown's graph, over fields with $q$ and $r$ elements. With loops counted, any two points of Brown's graph have a common neighbour, even if they are equal. So the same holds in the product, which has degree $(q+1)(r+1)$ and $(q^2+q+1)(r^2+r+1)$ vertices. Such products of polarity graphs are known. Delorme used a related one for diameter three \cite{Delorme85b}, and a preprint of August 2026 \cite{Kron26} treats them in general and lists their degrees. What we add is the use of two primes that are both free to vary, which gives all large degrees. The bound loses $\Delta(q+r)$ from the product itself and $2g\Delta$ from the gap $g$ between $\Delta$ and $(q+1)(r+1)$. Jia \cite{Jia96} proved that almost all intervals $(n,n+n^{1/20+\varepsilon}]$ contain a prime. We show in Section~\ref{sec:num} that this makes both losses $O(\Delta^{59/39+\varepsilon})$.
+
+For larger diameters, Cames van Batenburg and Korsky \cite{CK26} proved in August 2026 that $n_D(\Delta)/\Delta^D\to1$ for every fixed $D$. They ask for the best rate. Their construction, with the largest prime $q$ that fits, has degree about $q^{2D}$. So it gives a relative loss of order $\Delta^{-0.475/(2D)}$. Our method gives the following.
+
+\begin{theorem}\label{thm:rates}
+Let $D\ge2$, and let $j=D/2$ if $D$ is even, $j=2$ if $D\in\{3,5\}$, and $j=D$ for other odd $D$. For every $\varepsilon>0$ and every large enough $\Delta$,
+\[
+n_D(\Delta)\ \ge\ \Delta^D\bigl(1-\Delta^{-19/(39j)+\varepsilon}\bigr).
+\]
+\end{theorem}
+
+Let $b_D(\Delta)$ be the largest number of vertices in a bipartite graph with diameter at most $D$ and maximum degree at most $\Delta$. It is at most $2\Delta^{D-1}$.
+
+\begin{theorem}\label{thm:bip}
+Let $D\ge3$. Let $i=1$ if $D\in\{3,4,6\}$, $i=(D-1)/2$ if $D\ge5$ is odd, and $i=D-1$ if $D\ge8$ is even. For every $\varepsilon>0$ and every large enough $\Delta$,
+\[
+b_D(\Delta)\ \ge\ 2\Delta^{D-1}\bigl(1-\Delta^{-19/(39i)+\varepsilon}\bigr).
+\]
+\end{theorem}
+
+For directed graphs there is nothing to gain from this method, since Kautz digraphs exist for every degree.
+
+Theorem~\ref{thm:main} is about very large degrees. For degrees of practical size the gaps between primes are far smaller than $\sqrt\Delta$, and then one copy of Brown's graph is better than a product. Section~\ref{sec:copy} gives an explicit bound for that case. It copies some vertices of Brown's graph and halves the loss caused by the gap.
+
+\section{Products}
+
+Let $R$ be a symmetric relation on a finite set $V$, where $x\,R\,x$ is allowed. Call $R$ \emph{$D$-full} if for all $x,y\in V$, equal or not, there are $x=x_0,x_1,\dots,x_D=y$ with $x_{i-1}\,R\,x_i$ for each $i$. The \emph{degree} of $x$ is the number of $y$ with $x\,R\,y$. Joining distinct related elements gives a graph of diameter at most $D$. Its degrees are those of $R$, less $1$ at each $x$ with $x\,R\,x$.
+
+\begin{lemma}\label{lem:prod}
+If $R$ on $V$ and $S$ on $W$ are $D$-full, then so is the relation on $V\times W$ that relates $(x,x')$ and $(y,y')$ when $x\,R\,y$ and $x'\,S\,y'$. Orders and degrees multiply.
+\end{lemma}
+\begin{proof}
+Run the two sequences side by side.
+\end{proof}
+
+\emph{Brown's graph} $B_q$ comes from the relation of orthogonality on the $q^2+q+1$ points of the projective plane over $\fo$: the points $(a:b:c)$ and $(x:y:z)$ are related when $ax+by+cz=0$. The points related to a given one form a line, so every degree is $q+1$. Any two distinct points are both orthogonal to their cross product, and a point is orthogonal to every point of its line. So the relation is $2$-full.
+
+\begin{proposition}\label{prop:limit2}
+A $2$-full relation with degrees at most $a$ has at most $a^2-a+1$ elements. Hence a product of $s\ge2$ such relations with degree bounds $a_i\ge2$ and $\prod a_i=A$ has at most $A^2-\frac12A^{2-1/s}$ elements.
+\end{proposition}
+\begin{proof}
+Let $v$ have degree $d\le a$. There are at most $da$ sequences $v,z,w$ with consecutive terms related, and $d$ of them return to $v$. So there are at most $1+da-d\le a^2-a+1$ elements. Since $a^2-a+1\le a^2(1-\frac1{2a})$ for $a\ge2$, and some $a_i$ is at most $A^{1/s}$, the second claim follows.
+\end{proof}
+
+So, to leading order, products of this kind cannot give a loss below $\frac12\Delta^{1.5}$, and two factors are better than three or more. Copying vertices of a product of Brown's relations does not change this, by the argument of Proposition~\ref{prop:limit}.
+
+\section{Two primes}\label{sec:num}
+
+Call $n$ \emph{$\beta$-exceptional} if there is no prime $p$ with $n<p\le n+n^\beta$. Jia \cite{Jia96} proved that for every $\beta>\frac1{20}$ and every large $B$ the interval $(X,2X)$ contains $O(X\log^{-B}X)$ exceptional $n$. Adding this up over intervals $(X/2^i,X/2^{i-1})$ gives the following, for every $\beta>\frac1{20}$.
+\begin{equation}\label{eq:jia}
+\text{For large $X$, at most $X/(\log X)^2$ of the numbers $n\le X$ are $\beta$-exceptional.}
+\end{equation}
+
+\begin{proposition}\label{prop:num}
+Let $0<\beta<1$ satisfy \eqref{eq:jia}, and put $\kappa=1/(2-\beta)$. For every large enough $x$ there are primes $q,r\le8x^\kappa$ with
+\[
+x-63x^\kappa\le(q+1)(r+1)\le x,\qquad q\ge\tfrac12x^{1-\kappa},\qquad r\ge \tfrac1{18} x^\kappa .
+\]
+\end{proposition}
+\begin{proof}
+Put $u=x^{1-\kappa}$, $w=x^\kappa$ and $v=w^\beta$. Then $uw=x$, and $uv=w$ because $\kappa(2-\beta)=1$. Since $\kappa\ge\frac12$, also $u\le w$. Put $N=\lceil w\rceil$, $Q=\lceil x/N\rceil$ and $h=\lceil N^\beta\rceil$. So $\frac u2\le Q\le2u$ and $v\le h\le3v$. For a prime $q$ with $Q<q\le4Q$ put $a_q=\lfloor x/(q+1)\rfloor$. Then $a_q\le N$, and $a_q\ge 2h+2$ for large $x$, since $x/(q+1)\ge x/(9u)=uv/9$. Consider the $h+1$ numbers
+\[
+n_{q,i}=a_q-1-2h+i\qquad(0\le i\le h),
+\]
+which lie between $1$ and $N$.
+
+Suppose that some $n_{q,i}$ is not exceptional. Then there is a prime $r$ with $n_{q,i}<r\le n_{q,i}+h\le a_q-1$. So $(q+1)(r+1)\le(q+1)a_q\le x$. Moreover $r+1\ge a_q-2h$, so
+\[
+(q+1)(r+1)\ \ge\ (q+1)(a_q+1)-(q+1)(2h+1)\ >\ x-9u\cdot7v\ =\ x-63w .
+\]
+The other bounds are clear: $q\le8u$, $r\le N\le2w$, $q>Q\ge\frac u2$, and $r+1\ge(x-63w)/(9u)\ge w/10$ for large $x$.
+
+It remains to exclude that all $n_{q,i}$ are exceptional. Suppose they are. We first show that each number $n$ equals $n_{q,i}$ for at most $324$ pairs. The prime $q$ determines $i$. If $q<q'$ both occur, then $a_q\le a_{q'}+h$, so $x/(q+1)<x/(q'+1)+h+1$. Hence
+\[
+q'-q<\frac{(h+1)(q+1)(q'+1)}{x}\le\frac{4v\cdot81u^2}{uw}=324 .
+\]
+By Chebyshev's theorem there are at least $Q/\log(4Q)\ge u/(2\log x)$ primes $q$ in $(Q,4Q]$. Each gives $h+1\ge v$ pairs. So there are at least $uv/(2\log x)=w/(2\log x)$ pairs, and at least $w/(648\log x)$ exceptional numbers up to $N$. But \eqref{eq:jia} allows at most $N/(\log N)^2\le8w/(\log x)^2$. This is a contradiction for large $x$.
+\end{proof}
+
+The choice of $\kappa$ is forced by balance. The product loses about $\Delta(q+r)$ with $r$ of size $x^\kappa$, and the gap is of size $qr^\beta=x^{1-\kappa+\kappa\beta}$. The two are equal when $\kappa=1/(2-\beta)$. For $\beta=\frac1{20}$ this is $\frac{20}{39}$. Li \cite{Li24} announces $\beta=\frac1{21.5}$, which would replace $\frac{59}{39}$ by $\frac{127}{84}=1.5119\ldots$. If \eqref{eq:jia} held for every $\beta>0$, the exponent would be $1.5+\varepsilon$, which is the limit of Proposition~\ref{prop:limit2}.
+
+\section{Diameter two}
+
+\begin{lemma}\label{lem:reg}
+Let $H$ be a graph on a finite set $W$ with $\Delta-e\le\deg_H(v)\le\Delta$ for every $v$. Suppose that $|W|\Delta$ is even and
+\[
+\sum_{v\in W}(\Delta-\deg_H(v))>3\Delta e .
+\]
+Then edges can be added to $H$ to make it $\Delta$-regular.
+\end{lemma}
+\begin{proof}
+Among the graphs on $W$ that contain $H$ and have maximum degree at most $\Delta$, let $G$ have the most edges. Suppose that $G$ is not regular. Call $v$ \emph{short} if $\deg_G(v)<\Delta$. The sum of $\Delta-\deg_G(v)$ over all $v$ is even, so there are two distinct short vertices $u,v$, or one short vertex $u=v$ with $\deg_G(u)\le\Delta-2$.
+
+Any two distinct short vertices are linked in $G$, since otherwise we could add the edge. So all short vertices lie in the set $N[u]$ formed by $u$ and its neighbours. It has at most $\Delta$ elements. Hence $\sum_v(\Delta-\deg_G(v))\le\Delta e$.
+
+Let $F$ be the graph of the added edges. Its degrees are at most $e$, and they add up to more than $3\Delta e-\Delta e=2\Delta e$. So there are more than $2\Delta e$ ordered pairs $(x,y)$ with $xy$ an edge of $F$. At most $\Delta e$ of them have $x\in N[u]$, and at most $\Delta e$ have $y\in N[v]$. So some $(x,y)$ has neither. Remove $xy$ from $G$ and add $ux$ and $vy$. These two edges are new, and they are different. If they were the same, then $x=v$ and $y=u$ with $u\neq v$, as $x\notin N[u]$ and $x\ne y$. But then $x=v$ is linked to $u$. The degrees of $x$ and $y$ do not change, and those of $u$ and $v$ stay at most $\Delta$. The result contains $H$ and has one edge more than $G$, a contradiction.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose $\beta>\frac1{20}$ with $1+\kappa<\frac{59}{39}+\varepsilon$, where $\kappa=1/(2-\beta)$. Apply Proposition~\ref{prop:num} to $x=\Delta-2$, and put $A=(q+1)(r+1)$. So $\Delta-65\Delta^\kappa\le A\le\Delta-2$. Let $G$ be the graph of the product relation of $B_q$ and $B_r$. It has diameter at most two, its degrees are $A$ or $A-1$, and its order is
+\[
+|G|=(q^2+q+1)(r^2+r+1)\ \ge\ A^2-A(q+r+2)\ \ge\ \Delta^2-O(\Delta^{1+\kappa}).
+\]
+Now we make it regular. If $|G|\Delta$ is odd, add one more vertex with the same neighbours as some vertex of $G$. The diameter stays at most two, as there are no isolated vertices, and degrees grow by at most $1$. The resulting graph $H$ has degrees between $A-1$ and $A+1$. Apply Lemma~\ref{lem:reg} with $e=\Delta-A+1$. The sum there is at least $|H|(\Delta-A-1)$, and $e\le3(\Delta-A-1)$. So the condition holds if $|H|>9\Delta$, which is true for large $\Delta$. We obtain a $\Delta$-regular graph on at least $|G|$ vertices. Its diameter is two, since it has more than $\Delta+1$ vertices.
+\end{proof}
+
+\section{Every diameter}
+
+\begin{lemma}\label{lem:blocks}
+Let $D\ge2$ and let $j$ be as in Theorem~\ref{thm:rates}. There is a constant $c=c(D)$ such that for every prime $q$ there is a $D$-full relation in which every degree is $(q+1)^j$, on at least $(1-\frac cq)(q+1)^{jD}$ elements.
+\end{lemma}
+
+The proof uses flags in the way of \cite{CK26}. Let $t\ge2$ and let $U=\fo^t$. A complete flag is a chain $F_1<\dots<F_{t-1}$ of subspaces with $\dim F_i=i$. Its even part is $(F_i)_{i\text{ even}}$ and its odd part is $(F_i)_{i\text{ odd}}$. An even part and an odd part are \emph{compatible} if they come from one complete flag. There are $q+1$ choices for each missing rank. The number of complete flags is $[t]_q!=\prod_{i=1}^t(1+q+\dots+q^{i-1})\ge q^{t(t-1)/2}$. By \cite[Lemma 2.1]{CK26}, any two complete flags $F,F'$ are joined by a sequence $F=G_0,G_1,\dots,G_t=F'$ in which step $i$ changes only the odd part if $i$ is odd, and only the even part if $i$ is even. Let $x_0$ be the even part of $G_0$, and for $1\le i<t$ let $x_i$ be the part of $G_i$ that step $i$ may change. Then $x_{i-1}$ and $x_i$ are both parts of $G_i$, so they are compatible. The last step leaves the other part alone, so $x_{t-1}$ is a part of $F'$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:blocks}]
+\emph{Even $D$.} Let $t=D+1$. Take the set of even parts. Let $\perp$ be the orthogonal complement for the standard dot product on $U$. It reverses inclusion and sends rank $i$ to rank $t-i$. Since $t$ is odd, it exchanges even and odd parts, and it preserves compatibility. Relate $E$ and $E'$ when $E$ and $E'^\perp$ are compatible. This is symmetric, and every degree is $(q+1)^{D/2}$. Given $E$ and $E'$, extend $E$ and $E'$ to complete flags and take $x_0,\dots,x_D$ as above, so $x_0=E$ and $x_D=E'$. Then $x_0,x_1^\perp,x_2,x_3^\perp,\dots,x_D$ is the required sequence. The order is $[t]_q!/(q+1)^{D/2}$. Divided by $(q+1)^{D^2/2}$, it is at least $(q/(q+1))^{D(D+1)/2}$.
+
+\emph{Odd $D$.} Let $t=D+1$. Take all pairs $(E,O)$ of an even part and an odd part, compatible or not. Relate $(E,O)$ and $(E',O')$ when $E,O'$ are compatible and $E',O$ are compatible. This is symmetric. There are $(D+1)/2$ odd and $(D-1)/2$ even ranks, so every degree is $(q+1)^{(D+1)/2}(q+1)^{(D-1)/2}=(q+1)^D$. Given $(E,O)$ and $(E',O')$, extend $E$ and $O'$ to complete flags. The sequence above gives compatible parts $x_0=E,x_1,\dots,x_D=O'$, since $t-1=D$ is odd. As $t$ is even, the reverse of a sequence $G_0,\dots,G_t$ starts with an even step. So in the same way, from complete flags that contain $O$ and $E'$, there are $y_0=O,y_1,\dots,y_D=E'$. The pairs $(x_0,y_0),(y_1,x_1),(x_2,y_2),\dots,(y_D,x_D)$ are the required sequence. The order is $([t]_q!)^2/(q+1)^D$. Divided by $(q+1)^{D^2}$, it is at least $(q/(q+1))^{D(D+1)}$.
+
+\emph{$D=3$ and $D=5$.} Following Delorme \cite{Delorme85b}, take the pairs (point, line) of a generalised quadrangle of order $(q,q)$ if $D=3$, and of a generalised hexagon of order $(q,q)$ if $D=5$. Both exist for every prime power $q$. Relate $(p,\ell)$ and $(p',\ell')$ when $p$ is on $\ell'$ and $p'$ is on $\ell$. Every degree is $(q+1)^2$. A point and a line are at odd distance at most $D$ in the incidence graph, so there is a walk of length exactly $D$ between them. The relation is $D$-full by the same pairing. The orders are $((q+1)(q^2+1))^2$ and $((q+1)(q^4+q^2+1))^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rates}]
+Let $x=\lfloor\Delta^{1/j}\rfloor$, and take $q$ and $r$ from Proposition~\ref{prop:num}. Multiply the relations of Lemma~\ref{lem:blocks} for $q$ and $r$. The degree is $((q+1)(r+1))^j\le x^j\le\Delta$. The order is at least
+\[
+\Bigl(1-\frac cq\Bigr)\Bigl(1-\frac cr\Bigr)\bigl((q+1)(r+1)\bigr)^{jD}\ \ge\ \bigl(1-O(x^{\kappa-1})\bigr)x^{jD}\ \ge\ \bigl(1-O(\Delta^{(\kappa-1)/j})\bigr)\Delta^D .
+\]
+Here $1-\kappa$ tends to $\frac{19}{39}$ as $\beta\to\frac1{20}$.
+\end{proof}
+
+With one prime and \cite{BHP01} in place of Proposition~\ref{prop:num}, the same blocks give $0.475$ in place of $\frac{19}{39}=0.4871\ldots$. So most of the gain over \cite{CK26} for larger $D$ comes from the smaller exponent $j$. For even $D$ the block is the polarity quotient of \cite{Kron26}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bip}]
+Let $R$ be a $(D-1)$-full relation on $V$ with degrees at most $\Delta$. Take two copies $V_0,V_1$ of $V$ and join $x\in V_0$ to $y\in V_1$ when $x\,R\,y$. The relation is also $D$-full, since one can first step to any related element. So two vertices are joined by a walk of length $D-1$ or $D$, according to parity. The diameter is at most $D$, and there are $2|V|$ vertices. With the relations from the last proof this gives the theorem for $D-1$ even, and for even $D\ge8$.
+
+For $D=4$ and $D=6$ use incidence graphs of generalised quadrangles and hexagons of orders $(q,q)$ and $(r,r)$ directly. The vertices are the pairs of points and the pairs of lines, and two are joined when both coordinates are incident. In each factor, vertices of the same kind are joined by a walk of length exactly $D$, and vertices of different kinds by one of length exactly $D-1$. The degree is $(q+1)(r+1)$, and the order is $2\Delta^{D-1}(1-O(\Delta^{\kappa-1}))$.
+\end{proof}
+
+The survey \cite{MS13} lists $b_D(\Delta)\sim2\Delta^{D-1}$ as known for $D\in\{2,3,4,6\}$, by work of Delorme. The doubling step above and \cite{CK26} already give it for every $D$.
+
+\section{Moderate degrees: copying vertices}\label{sec:copy}
+
+Let $\Delta=q+1+d$ with $q$ a prime power. Brown's graph leaves $d$ spare links at each vertex. One can use them to add vertices.
+
+\begin{theorem}\label{thm:finite}
+Let $q$ be a prime power, let $d\ge0$ and $\Delta=q+1+d$, and put
+\[
+m=\max\bigl(0,\ \bigl\lfloor d-2\sqrt{d\log(q+1)}\bigr\rfloor\bigr).
+\]
+\begin{enumerate}
+\item[(a)] There is a graph of diameter two with maximum degree at most $\Delta$ and exactly $q^2+q+1+qm$ vertices.
+\item[(b)] If $q\ge16$ and $1\le d\le q$, there is a $\Delta$-regular graph of diameter two with at least $q^2+q+qm$ vertices.
+\end{enumerate}
+\end{theorem}
+
+Brown's graph alone loses about $2d\Delta$ vertices against $\Delta^2$, and the copies win back about $d\Delta$ of them. With \cite{BHP01} this gives $\Delta^2-(1+\varepsilon)\Delta^{1.525}$ for large $\Delta$, so \eqref{eq:old} improves by a factor of two in the loss. Any shorter gap between primes helps both bounds equally.
+
+Copying vertices is an old idea. The $74$-vertex graph of degree $9$ of Delorme and Farhi \cite{DF84} arises in this way, according to the table of Comellas \cite{Comellas}. We have not been able to read \cite{DF84}. Delorme also added copies of vertices at pairwise distance at least three \cite{Delorme85a}, as reported in \cite[Section 7.7]{Kron26}. What we add is the choice of the points.
+
+\begin{lemma}\label{lem:copy}
+Let $G$ be a graph of diameter at most two without isolated vertices, and let $w(v)\ge1$ be an integer for each vertex $v$. Replace each $v$ by $w(v)$ vertices, and link two new vertices when their originals are linked. The new graph $G_w$ has diameter at most two, and a copy of $v$ has degree $\sum_{u\sim v}w(u)$.
+\end{lemma}
+\begin{proof}
+Two copies of the same vertex $v$ are both linked to every copy of a neighbour of $v$. For copies of distinct vertices $u$ and $v$, use the edge $uv$ or a common neighbour. The degree is clear.
+\end{proof}
+
+For $c\in\fo$ let $P_c$ be the parabola formed by the $q$ points $(x:x^2+c:1)$ with $x\in\fo$.
+
+\begin{lemma}\label{lem:par}
+Every line meets each $P_c$ in at most two points, and $\sum_{c}|\ell\cap P_c|\le q$ for every line $\ell$.
+\end{lemma}
+\begin{proof}
+Let $\ell$ be the line $ax+by+ez=0$. Its points on $P_c$ are given by the roots of $ax+b(x^2+c)+e=0$, which is not the zero polynomial in $x$ unless $a=b=0$ and $e=0$. So there are at most two. If $b\neq0$, each $x$ is a root for exactly one $c$, and the sum is $q$. If $b=0$ and $a\ne0$, there is one root for each $c$, and the sum is again $q$. If $a=b=0$, there are no roots.
+\end{proof}
+
+\begin{lemma}\label{lem:choice}
+Let $q$, $d$ and $m$ be as in Theorem~\ref{thm:finite}. There are $c_1,\dots,c_m\in\fo$, with repetition allowed, such that $\sum_{i=1}^m|\ell\cap P_{c_i}|\le d$ for every line $\ell$.
+\end{lemma}
+\begin{proof}
+Let $m\ge1$. Choose the $c_i$ independently and uniformly at random. Fix a line $\ell$ and put $Y_i=|\ell\cap P_{c_i}|-1$. By Lemma~\ref{lem:par}, $Y_i\in\{-1,0,1\}$ and $\mathbb E\,Y_i\le0$. For $\lambda\ge0$ and $y\in\{-1,0,1\}$ we have $e^{\lambda y}\le\cosh\lambda+y\sinh\lambda$, so $\mathbb E\,e^{\lambda Y_i}\le\cosh\lambda\le e^{\lambda^2/2}$. Put $t=d+1-m$ and $\lambda=t/m$. By Markov's inequality,
+\[
+\Pr\Bigl(\sum_i|\ell\cap P_{c_i}|\ge d+1\Bigr)=\Pr\Bigl(\sum_iY_i\ge t\Bigr)\le e^{m\lambda^2/2-\lambda t}=e^{-t^2/2m}.
+\]
+Now $t>2\sqrt{d\log(q+1)}\ge2\sqrt{m\log(q+1)}$, so the probability is less than $(q+1)^{-2}$. There are $q^2+q+1<(q+1)^2$ lines. So with positive probability no line has more than $d$ points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}(a)]
+Take the $c_i$ from Lemma~\ref{lem:choice} and let $w(v)=1+c(v)$, where $c(v)$ is the number of $i$ with $v\in P_{c_i}$. The graph $(B_q)_w$ has $q^2+q+1+qm$ vertices. A copy of $v$ has degree at most $q+1$ plus the number of points, counted with $c$, on the line of $v$. This is at most $q+1+d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}(b)]
+Let $c(v)$ be as in the proof of (a), so that $C=\sum_vc(v)=qm$. First we arrange parity. If $(q^2+q+1+C)\Delta$ is odd and $C\ge1$, reduce one positive $c(v)$ by $1$. If it is odd and $C=0$, set $c(v)=1$ for one point $v$. In both cases every line still has at most $d$ points counted with $c$, since $d\ge1$. The new graph $H=(B_q)_w$ has at least $q^2+q+qm$ vertices, an even value of $|W|\Delta$, and $\sum_vc(v)\le qm+1$.
+
+Degrees in $H$ lie between $q$ and $\Delta$, so Lemma~\ref{lem:reg} applies with $e=d+1$ once the sum is large enough. Keep one copy of each point. The copy of $v$ has at least $d-L(v)$ spare links, where $L(v)$ is the number of points on the line of $v$ counted with $c$. Each point is on $q+1$ lines, so $\sum_vL(v)\le(qm+1)(q+1)$. It remains to check that
+\begin{equation}\label{eq:num}
+(q^2+q+1)d-(qm+1)(q+1)>3(q+1+d)(d+1).
+\end{equation}
+We claim that $q(d-m)>13d$. This is clear if $m=0$. If $m\ge1$, then $d-m\ge2\sqrt{d\log(q+1)}$, and the claim follows from $4q^2\log(q+1)>169q\ge169d$, which holds for $q\ge16$. Since $d\le q$, the right side of \eqref{eq:num} is at most $6(q+1)(d+1)$. The left side is more than $(q+1)(13d-1)$, and $13d-1\ge6(d+1)$ for $d\ge1$.
+
+Adding edges keeps the diameter at most two, and it is not one because $|W|>\Delta+1$.
+\end{proof}
+
+\begin{proposition}\label{prop:limit}
+Let $w(v)\ge1$ for each point $v$, and suppose that $(B_q)_w$ has maximum degree at most $\Delta=q+1+d$. Then it has at most $\Delta\bigl(q+1+\tfrac1q\bigr)=\Delta\bigl(\Delta-d+\tfrac1q\bigr)$ vertices.
+\end{proposition}
+\begin{proof}
+Every degree in $B_q$ is at least $q$, so
+\[
+q\sum_uw(u)\le\sum_uw(u)\deg(u)=\sum_v\sum_{u\sim v}w(u)\le\Delta(q^2+q+1).\qedhere
+\]
+\end{proof}
+
+The theorem gives $q\bigl(\Delta-1-2\sqrt{d\log(q+1)}\bigr)$, and $q=\Delta-1-d$. So copying cannot do better to leading order.
+
+For small $q$ a short computer search finds more parabolas than Theorem~\ref{thm:finite} promises. Let $q$ be odd. The number of points of $P_c$ on the line $y=ax+b$ is the number of roots of $z^2=a^2/4+b-c$. So only $q$ sums have to be checked. In Table~\ref{tab} each $q$ is the largest prime power below $\Delta$. We built the regular graphs of degrees $59$ and $97$ in full and checked all degrees and distances. The first has $2{,}968$ vertices, one less than in the table, because $59$ and $2{,}969$ are odd. For the other rows we checked the numbers of points on lines.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$\Delta$ & $q$ & $d$ & parabolas & vertices & $q^2+q+1$\\
+\midrule
+59 & 53 & 5 & 2 & 2,969 & 2,863\\
+97 & 89 & 7 & 3 & 8,278 & 8,011\\
+211 & 199 & 11 & 6 & 40,995 & 39,801\\
+331 & 317 & 13 & 8 & 103,343 & 100,807\\
+907 & 887 & 19 & 12 & 798,301 & 787,657\\
+\bottomrule
+\end{tabular}
+\caption{Graphs of diameter two and maximum degree at most $\Delta$ from copied parabolas.}\label{tab}
+\end{table}
+
+\section{The Lean proof}
+
+Most of this paper has been checked in Lean~4 with Mathlib. The proofs use only the three standard axioms of Lean. Two published theorems enter as named hypotheses, \texttt{JiaTheorem} and \texttt{PrimeGap}. The first is Jia's theorem as he states it. The second says that there is a prime between $x-x^\theta$ and $x$ for all large $x$, and is used only for the copies of Section~\ref{sec:copy} at all large degrees.
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Theorem~\ref{thm:main}, with \eqref{eq:jia}, Proposition~\ref{prop:num} and Lemma~\ref{lem:reg}. A graph of diameter two is there a graph in which any two distinct vertices are linked or have a common neighbour.
+\item Theorem~\ref{thm:rates} for all $D$, with $j=D/2$ for even $D$ and $j=D$ for every odd $D$. The sequence of partial flags is built directly, without complete flags or a common basis. Each step adds to a subspace the first new direction that the target flag offers, and intersections with the target then grow as in the sorting procedure.
+\item Theorem~\ref{thm:bip} for all $D$, with $i=(D-1)/2$ for odd $D$ and $i=D-1$ for every even $D$.
+\item Proposition~\ref{prop:limit2}, Theorem~\ref{thm:finite} and Proposition~\ref{prop:limit}. In Theorem~\ref{thm:finite} the order appears as the lower bound $q(\Delta-1-2\sqrt{d\log(q+1)})$.
+\end{itemize}
+
+Not in Lean are the better exponents from generalised quadrangles and hexagons, namely $j=2$ for $D\in\{3,5\}$ and $i=1$ for bipartite graphs with $D\in\{4,6\}$. We checked by computer that small cases behave as stated: products for $D=2$, quadrangles and flags for $D=3$, flags for $D=4$, and one bipartite product for $D=4$.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{BHP01} R. C. Baker, G. Harman and J. Pintz, The difference between consecutive primes, II, \emph{Proc. London Math. Soc.} (3) 83 (2001), 532--562.
+\bibitem{Brown66} W. G. Brown, On graphs that do not contain a Thomsen graph, \emph{Canad. Math. Bull.} 9 (1966), 281--285.
+\bibitem{CK26} W. Cames van Batenburg and S. Korsky, Asymptotically attaining the Moore bound, preprint (2026), \href{https://arxiv.org/abs/2608.03965}{arXiv:2608.03965}.
+\bibitem{Comellas} F. Comellas, Largest known $(\Delta,D)$-graphs: descriptions for diameter two, web page, read 2 January 2027. \url{https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g2.html}
+\bibitem{Delorme85a} C. Delorme, Grands graphes de degr\'e et diam\`etre donn\'es, \emph{European J. Combin.} 6 (1985), 291--302.
+\bibitem{Delorme85b} C. Delorme, Large bipartite graphs with given degree and diameter, \emph{J. Graph Theory} 9 (1985), 325--334.
+\bibitem{DF84} C. Delorme and G. Farhi, Large graphs with given degree and diameter, Part I, \emph{IEEE Trans. Comput.} C-33 (1984), 857--860.
+\bibitem{ER62} P. Erd\H{o}s and A. R\'enyi, On a problem in the theory of graphs, \emph{Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl.} 7 (1962), 623--641 (in Hungarian).
+\bibitem{HS60} A. J. Hoffman and R. R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Jia96} C. Jia, Almost all short intervals containing prime numbers, \emph{Acta Arith.} 76 (1996), 21--84.
+\bibitem{Kron26} K. Isham, K. Lakhotia, L. Monroe and F. Petrini, Kronecker products, polarity quotients and large graph constructions, preprint (2026), \href{https://arxiv.org/abs/2608.27253}{arXiv:2608.27253}.
+\bibitem{Li24} R. Li, Primes in almost all short intervals, preprint (2024), \href{https://arxiv.org/abs/2407.05651}{arXiv:2407.05651}.
+\bibitem{MS13} M. Miller and J. \v{S}ir\'a\v{n}, Moore graphs and beyond: a survey of the degree/diameter problem, \emph{Electron. J. Combin.}, Dynamic Survey DS14, second edition (2013).
+\bibitem{SSZ10} J. \v{S}ir\'a\v{n}, J. \v{S}iagiov\'a and M. \v{Z}d\'imalov\'a, Large graphs of diameter two and given degree, in \emph{Proc. IWONT 2010}, Universitat Polit\`ecnica de Catalunya, Barcelona (2011), 347--359. \url{http://hdl.handle.net/2099/10383}
+\end{thebibliography}
+\end{document}

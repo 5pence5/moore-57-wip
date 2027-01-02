@@ -1,0 +1,30 @@
+A = 4 4 | n 16 |A/2A| 4 tri-free 0 max |S| = 4  sqrt(n/2) 2.83  |S|/sqrt(n) 1.000 | graph: max common nbrs 1, triangle 1
+A = 4 4 | n 16 |A/2A| 4 tri-free 1 max |S| = 3  sqrt(n/2) 2.83  |S|/sqrt(n) 0.750 | graph: max common nbrs 1, triangle 0
+A = 4 4 2 | n 32 |A/2A| 8 tri-free 0 max |S| = 4  sqrt(n/2) 4.00  |S|/sqrt(n) 0.707 | graph: max common nbrs 1, triangle 1
+A = 4 4 2 | n 32 |A/2A| 8 tri-free 1 max |S| = 4  sqrt(n/2) 4.00  |S|/sqrt(n) 0.707 | graph: max common nbrs 1, triangle 0
+A = 2 2 13 | n 52 |A/2A| 4 tri-free 0 max |S| = 7  sqrt(n/2) 5.10  |S|/sqrt(n) 0.971 | graph: max common nbrs 1, triangle 1
+A = 2 2 13 | n 52 |A/2A| 4 tri-free 1 max |S| = 5  sqrt(n/2) 5.10  |S|/sqrt(n) 0.693 | graph: max common nbrs 1, triangle 0
+A = 2 31 | n 62 |A/2A| 2 tri-free 0 max |S| = 7  sqrt(n/2) 5.57  |S|/sqrt(n) 0.889 | graph: max common nbrs 1, triangle 1
+A = 2 31 | n 62 |A/2A| 2 tri-free 1 max |S| = 6  sqrt(n/2) 5.57  |S|/sqrt(n) 0.762 | graph: max common nbrs 1, triangle 0
+A = 2 2 2 8 | n 64 |A/2A| 16 tri-free 0 max |S| = 4  sqrt(n/2) 5.66  |S|/sqrt(n) 0.500 | graph: max common nbrs 1, triangle 0
+A = 2 2 2 8 | n 64 |A/2A| 16 tri-free 1 max |S| = 4  sqrt(n/2) 5.66  |S|/sqrt(n) 0.500 | graph: max common nbrs 1, triangle 0
+A = 2 4 8 | n 64 |A/2A| 8 tri-free 0 max |S| = 6  sqrt(n/2) 5.66  |S|/sqrt(n) 0.750 | graph: max common nbrs 1, triangle 1
+A = 2 4 8 | n 64 |A/2A| 8 tri-free 1 max |S| = 6  sqrt(n/2) 5.66  |S|/sqrt(n) 0.750 | graph: max common nbrs 1, triangle 0
+A = 4 16 | n 64 |A/2A| 4 tri-free 0 max |S| = 7  sqrt(n/2) 5.66  |S|/sqrt(n) 0.875 | graph: max common nbrs 1, triangle 1
+A = 4 16 | n 64 |A/2A| 4 tri-free 1 max |S| = 5  sqrt(n/2) 5.66  |S|/sqrt(n) 0.625 | graph: max common nbrs 1, triangle 0
+A = 4 4 4 | n 64 |A/2A| 8 tri-free 0 max |S| = 8  sqrt(n/2) 5.66  |S|/sqrt(n) 1.000 | graph: max common nbrs 1, triangle 1
+A = 4 4 4 | n 64 |A/2A| 8 tri-free 1 max |S| = 5  sqrt(n/2) 5.66  |S|/sqrt(n) 0.625 | graph: max common nbrs 1, triangle 0
+A = 8 8 | n 64 |A/2A| 4 tri-free 0 max |S| = 7  sqrt(n/2) 5.66  |S|/sqrt(n) 0.875 | graph: max common nbrs 1, triangle 1
+A = 8 8 | n 64 |A/2A| 4 tri-free 1 max |S| = 5  sqrt(n/2) 5.66  |S|/sqrt(n) 0.625 | graph: max common nbrs 1, triangle 0
+A = 2 57 | n 114 |A/2A| 2 tri-free 0 max |S| >=10  sqrt(n/2) 7.55  |S|/sqrt(n) 0.937 | graph: max common nbrs 1, triangle 1
+A = 2 57 | n 114 |A/2A| 2 tri-free 1 max |S| = 8  sqrt(n/2) 7.55  |S|/sqrt(n) 0.749 | graph: max common nbrs 1, triangle 0
+A = 2 2 31 | n 124 |A/2A| 4 tri-free 0 max |S| >=10  sqrt(n/2) 7.87  |S|/sqrt(n) 0.898 | graph: max common nbrs 1, triangle 1
+A = 2 2 31 | n 124 |A/2A| 4 tri-free 1 max |S| = 7  sqrt(n/2) 7.87  |S|/sqrt(n) 0.629 | graph: max common nbrs 1, triangle 0
+A = 16 8 | n 128 |A/2A| 4 tri-free 0 max |S| >=10  sqrt(n/2) 8.00  |S|/sqrt(n) 0.884 | graph: max common nbrs 1, triangle 1
+A = 16 8 | n 128 |A/2A| 4 tri-free 1 max |S| = 7  sqrt(n/2) 8.00  |S|/sqrt(n) 0.619 | graph: max common nbrs 1, triangle 0
+A = 4 4 4 2 | n 128 |A/2A| 16 tri-free 0 max |S| >=8  sqrt(n/2) 8.00  |S|/sqrt(n) 0.707 | graph: max common nbrs 1, triangle 1
+A = 4 4 4 2 | n 128 |A/2A| 16 tri-free 1 max |S| = 8  sqrt(n/2) 8.00  |S|/sqrt(n) 0.707 | graph: max common nbrs 1, triangle 0
+A = 8 4 4 | n 128 |A/2A| 8 tri-free 0 max |S| >=9  sqrt(n/2) 8.00  |S|/sqrt(n) 0.795 | graph: max common nbrs 1, triangle 1
+A = 8 4 4 | n 128 |A/2A| 8 tri-free 1 max |S| = 8  sqrt(n/2) 8.00  |S|/sqrt(n) 0.707 | graph: max common nbrs 1, triangle 0
+A = 2 73 | n 146 |A/2A| 2 tri-free 0 max |S| >=11  sqrt(n/2) 8.54  |S|/sqrt(n) 0.910 | graph: max common nbrs 1, triangle 1
+A = 2 73 | n 146 |A/2A| 2 tri-free 1 max |S| = 9  sqrt(n/2) 8.54  |S|/sqrt(n) 0.745 | graph: max common nbrs 1, triangle 0

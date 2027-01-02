@@ -41,6 +41,7 @@ CHECKS = {
     "small": ("papers/small-graphs/check_cases.py",),
     "turns": ("papers/alternating-graphs/check_alternating.py",),
     "order-two": ("papers/order-two/check_order_two.py",),
+    "distance-regular": ("papers/distance-regular/check_arrays.py",),
     "apart": (
         "papers/telling-apart/check_apart.py",
         "papers/telling-apart/check_one_round.py",
@@ -58,10 +59,12 @@ CHECKS = {
         "papers/hamilton-cycles/check_cycles.py",
         "papers/hamilton-cycles/games729/check.py",
     ),
+    "alike": ("papers/alike-edges/check_explicit.py",),
     "families": (
         "papers/close-families/check_steps.py",
         "papers/close-families/check_pairs.py",
     ),
+    "balance": ("papers/balanced-colourings/check_balance.py",),
 }
 
 
@@ -75,8 +78,8 @@ def main():
     if sys.version_info < (3, 10):
         parser.error("Use Python 3.10 or later.")
     groups = list(CHECKS) if args.group == "all" else [args.group]
-    if {"subgraphs", "ranks", "planes", "distance", "turns", "apart", "many", "hamilton", "families", "independent"}.intersection(groups) and find_spec("numpy") is None:
-        parser.error("The subgraph, rank, plane, distance, turns, apart, many, hamilton, families and independent checks need NumPy. Run python3 -m pip install numpy.")
+    if {"subgraphs", "ranks", "planes", "distance", "turns", "apart", "many", "hamilton", "families", "independent", "balance"}.intersection(groups) and find_spec("numpy") is None:
+        parser.error("The subgraph, rank, plane, distance, turns, apart, many, hamilton, families, independent and balance checks need NumPy. Run python3 -m pip install numpy.")
     if "independent" in groups and find_spec("sympy") is None:
         parser.error("The independent set checks need SymPy. Run python3 -m pip install sympy.")
     if {"ranks", "turns"}.intersection(groups) and find_spec("sympy") is None:

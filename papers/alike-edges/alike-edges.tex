@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Hamilton cycles in graphs whose edges are alike},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 30}
+\fancyhead[R]{\small\sffamily\color{ink}Hamilton cycles in graphs whose edges are alike}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Cay}{Cay}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Hamilton cycles in graphs\\whose edges are alike\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Lean has checked our own steps in Theorems~\ref{thm:fixed}, \ref{thm:edge} and~\ref{thm:class}, and Lemma~\ref{lem:rec}. The theorems on expanders are hypotheses there. Other AI sessions have read Sections~\ref{sec:dr} to~\ref{sec:num}, some in an earlier form, and found no gaps. Theorem~\ref{thm:class} and its general forms rest on a 2026 preprint whose proof we have not read.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We show that for each $D$, all but finitely many distance-regular graphs of diameter $D$ have a Hamilton cycle. Pyber conjectured this in 2014 for all diameters together. We also settle every known infinite family of distance-regular graphs, up to finitely many graphs. The reason is short. In a graph whose edges are alike, shortest paths use all edges equally, so few edges cannot separate the graph, and shortest odd cycles use all edges equally, so a graph that is not bipartite is far from bipartite. A recent theorem of M\"uyesser on expanders then gives a Hamilton cycle. We prove his theorem again with all constants, also for bipartite graphs. So the results come with numbers: every distance-regular graph of diameter three with more than $10^{79}$ vertices has a Hamilton cycle. In the second part only some of the edges need to be alike. If a generating set of a finite group contains a conjugacy class of a normal non-abelian simple subgroup, and the class is larger than a fixed power of the logarithm of the order of the group, then the Cayley graph has a Hamilton cycle, whatever the other generators are.
+\end{abstract}
+
+\section{Introduction}
+
+A connected graph is \emph{distance-regular} if the number of vertices at distances $i$ and $j$ from two vertices $x$ and $y$ depends only on $i$, $j$ and the distance of $x$ and $y$. Pyber \cite{Pyb14} conjectured that all but finitely many distance-regular graphs have a Hamilton cycle. He called the same statement for a fixed diameter ``already very hard''. Both are Problem~44 in the survey of van Dam, Koolen and Tanaka \cite{DKT16}. Diameter two is the case of strongly regular graphs. There Pyber proved the statement, and the only exception is the Petersen graph \cite{P20}.
+
+\begin{theorem}\label{thm:fixed}
+For each $D$, all but finitely many distance-regular graphs of diameter at most $D$ have a Hamilton cycle. More than $10^{79}$ vertices are enough for $D=3$, and more than $10^{111}$ for $D=4$. Moreover, all but finitely many distance-regular graphs with degree $k$ and diameter at most $k^{1/14}$ have a Hamilton cycle.
+\end{theorem}
+
+A distance-regular graph of degree $2$ is a cycle. The next result has no condition on the diameter.
+
+\begin{theorem}\label{thm:known}
+All but finitely many $Q$-polynomial distance-regular graphs have a Hamilton cycle. So do all but finitely many members of every known infinite family of distance-regular graphs, and all but finitely many primitive distance-transitive graphs.
+\end{theorem}
+
+The same method applies to graphs with many automorphisms. Lov\'asz asked in 1969 whether all but five connected vertex-transitive graphs have a Hamilton cycle.
+
+\begin{theorem}\label{thm:edge}
+Let $G$ be a connected graph on $n$ vertices with diameter at most $D$, regular of degree $k$.
+\begin{enumerate}
+\item If $G$ is edge-transitive and $k\ge4\cdot10^{15}D^{10}(\log n)^3$, then $G$ has a Hamilton cycle.
+\item Let $r\ge1$. If $G$ is vertex-transitive, and every edge $uv$ can be moved to at least $k/r$ of the edges at $u$ by automorphisms that fix $u$, and $k\ge4\cdot10^{15}r^5D^{10}(\log n)^3$, then $G$ has a Hamilton cycle.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:edge} needs all edges to lie in large classes. In our last results one large class is enough.
+
+\begin{theorem}\label{thm:class}
+There is a constant $K$ with the following property. Let $\Gamma$ be a finite group with a normal subgroup $N$ that is a non-abelian simple group. Let $S=S^{-1}$ generate $\Gamma$ and contain a conjugacy class $C\ne\{1\}$ of $N$. If $|C|\ge K(\log|\Gamma|)^K$, then the Cayley graph $\Cay(\Gamma,S)$ has a Hamilton cycle.
+\end{theorem}
+
+Nothing is assumed about the rest of $S$, or about Cayley graphs of $\Gamma/N$. The usual way to pass from a quotient to the whole group starts with a Hamilton cycle of the quotient. Here a spanning tree of the quotient is enough. For Cayley graphs in general, the best result known to us needs large $n$ and degree at least $n^{1-\eta}$ for a small constant $\eta$ \cite{BDMP}. Theorems~\ref{thm:normal} and~\ref{thm:vt} are more general forms of Theorem~\ref{thm:class}.
+
+Theorems~\ref{thm:fixed}, \ref{thm:known} and~\ref{thm:edge} rest on Theorem~\ref{thm:num}, which we prove in Section~\ref{sec:num}. The method there is M\"uyesser's \cite{Muy26}: the random layers, the router and the matchings are all from that paper. We add the numbers, the bipartite case and the details on divisibility. Theorem~\ref{thm:class} and its more general forms rest on a theorem of Brada\v{c} and Janzer \cite{BJ26}, quoted as Theorem~\ref{thm:paths}. This is a preprint of 2026. We have read its statement, not its proof. Searches on 2 January 2027 found no earlier proof of the results above. A search can miss things, so we make no claim of priority. None of this bears on whether a Moore graph of degree $57$ exists.
+
+\section{Theorems on expanders}\label{sec:tools}
+
+Let $B$ be a graph on $m$ vertices with average degree $d$. It is a \emph{$\gamma$-expander} if at least $\gamma d|X|$ edges leave every set $X$ of at most $2m/3$ vertices. It is \emph{$\eps$-far from bipartite} if, for every division of the vertices into two sets, at least a share $\eps$ of the edges lies inside the two sets. Logarithms are natural.
+
+\begin{theorem}\label{thm:num}
+Let $0<\delta\le1/2$, and let $G$ be a $k$-regular graph on $n$ vertices, where $k\ge2\cdot10^{12}\delta^{-5}(\log n)^3$. Suppose that all eigenvalues of $G$ are at most $(1-\delta)k$ in absolute value, except one eigenvalue $k$ and, if $G$ is bipartite, one eigenvalue $-k$. Then $G$ has a Hamilton cycle.
+\end{theorem}
+
+For graphs that are not bipartite this is Theorem~1.3 of M\"uyesser \cite{Muy26}, with $\delta^{-5}$ in place of $\delta^{-6}$ and a number in place of an unnamed constant. For bipartite graphs Brada\v{c} and Janzer \cite[Theorem~1.3]{BJ26} have a similar theorem with much larger exponents. The proof is in Section~\ref{sec:num}.
+
+\begin{theorem}[Brada\v{c} and Janzer {\cite[Theorems~6.4 and~6.5]{BJ26}}]\label{thm:paths}
+There is a constant $K_0$ with the following property. Let $B$ be a $\gamma$-expander on $m$ vertices with all degrees between $d-t$ and $d$, and let $(a_1,b_1),\dots,(a_q,b_q)$ be pairs of vertices, all $2q$ vertices distinct, $1\le q\le t$. Suppose that $B$ is $\eps$-far from bipartite, and that $d\ge K_0\bigl(t\log m/(\gamma\eps)\bigr)^{K_0}$. Then there are disjoint paths, from $a_i$ to $b_i$ for each $i$, that together contain every vertex. The same holds with $\eps=1$ if $B$ is bipartite with two parts of equal size, all $a_i$ are in one part, and all $b_i$ are in the other.
+\end{theorem}
+
+The theorems in \cite{BJ26} are stronger. They allow many pairs, if the pairs are spread evenly in the sense that every vertex has about the expected number of neighbours among them, with an error of at most $d^{1-c}$. We take $c=1/5$. For at most $2t$ vertices the condition holds, because $2t$ is far smaller than $d^{4/5}$. They also assume $\gamma<(\log m)^{-2}$, and we can make $\gamma$ smaller to get this. They are for large $m$, which the condition on $d$ ensures, since $m>d$.
+
+\section{Shortest paths and odd cycles}\label{sec:dr}
+
+Let $G$ be connected and $k$-regular, $k\ge1$, with $n$ vertices and all distances at most $D$. A \emph{coherent colouring} of $G$ gives a colour to each ordered pair of vertices, so that the following hold.
+\begin{itemize}
+\item The colour of $(x,y)$ determines the distance of $x$ and $y$ and the colour of $(y,x)$, and no pair $(x,x)$ has the colour of a pair $(u,v)$ with $u\neq v$.
+\item For any two colours $a$ and $b$, the number of $z$ such that $(x,z)$ has colour $a$ and $(z,y)$ has colour $b$ depends only on the colour of $(x,y)$.
+\end{itemize}
+The \emph{class} of an edge $uv$ consists of all edges $xy$ for which $(x,y)$ or $(y,x)$ has the colour of $(u,v)$. We say that the colouring has \emph{share} $1/r$ if every class contains at least $nk/(2r)$ of the $nk/2$ edges.
+
+There are three examples. In a distance-regular graph, colour each pair by its distance. Then there is one class, so $r=1$. In any graph, colour each pair by its orbit under the automorphism group. If the graph is edge-transitive, again $r=1$. For a vertex-transitive graph as in Theorem~\ref{thm:edge}, the share is at least $1/r$.
+
+For two vertices $x$ and $y$, choose a shortest path from $x$ to $y$ at random, all with equal probability. The number of shortest paths between two vertices depends only on the colour of the pair. So does the number of ways to complete a pair $(u,v)$ to vertices $x$, $u$, $v$, $y$ in which all pairs have given colours. Hence, if $(x,y)$ is a random pair of a given colour, the $j$th step of the path is equally likely to be any pair $(u,v)$ among those of a given colour.
+
+\begin{lemma}\label{lem:gap}
+Suppose that $G$ has a coherent colouring with share $1/r$. At least $k|X|(n-|X|)/(rDn)$ edges leave any set $X$ of vertices. Every eigenvalue $\theta\ne k$ satisfies $1-\theta/k\ge 1/(rD^2)$.
+\end{lemma}
+
+\begin{proof}
+Choose a path for each of the $n^2$ ordered pairs. Together they have at most $n^2D$ steps. The expected number of steps along an edge is the same for all edges of one class, so it is at most $n^2D/(nk/(2r))=2rnD/k$.
+
+There are $2|X|(n-|X|)$ ordered pairs with exactly one vertex in $X$, and each of their paths uses an edge that leaves $X$. The first bound follows.
+
+Let $f$ be an eigenvector for $\theta$. It is orthogonal to the constants, so the sum of $(f(x)-f(y))^2$ over all ordered pairs is $2n\|f\|^2$. Along a path of length at most $D$, $(f(x)-f(y))^2$ is at most $D$ times the sum of $(f(u)-f(v))^2$ over its edges. The sum of $(f(u)-f(v))^2$ over all edges is $(k-\theta)\|f\|^2$. Therefore $2n\|f\|^2\le D\cdot(2rnD/k)\cdot(k-\theta)\|f\|^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:odd}
+Suppose that $G$ has a coherent colouring with share $1/r$ and is not bipartite. Then $G$ is $1/(r(2D+1))$-far from bipartite, and every eigenvalue satisfies $1+\theta/k\ge 2/(r(2D+1)^2)$.
+\end{lemma}
+
+\begin{proof}
+Fix a vertex $x$. Some edge $uv$ has both ends at the same distance from $x$, since otherwise the distance from $x$ would give a proper $2$-colouring. By the second condition on the colouring we can choose such an edge for every $x$ in a uniform way. For each colour of the pairs $(x,x)$, fix the colours of $(x,u)$, $(u,v)$ and $(x,v)$. Then choose $(u,v)$ at random among the pairs that give these colours. Add random shortest paths from $x$ to $u$ and from $v$ to $x$. This gives a closed walk $W_x$ of odd length at most $2D+1$. Take one walk for each $x$. As before, the expected number of steps along an edge is the same for all edges of a class. So it is at most $n(2D+1)/(nk/(2r))=2r(2D+1)/k$.
+
+Divide the vertices into two sets. Every $W_x$ has odd length, so it uses an edge inside one of the sets. So at least $n\cdot k/(2r(2D+1))$ edges lie inside the sets, which is the first claim.
+
+Let $f$ be an eigenvector for $\theta$. Along $W_x$ the alternating sum of $f(u)+f(v)$ over the steps is $2f(x)$, since the length is odd. So $4f(x)^2$ is at most $2D+1$ times the sum of $(f(u)+f(v))^2$ over the steps. The sum of $(f(u)+f(v))^2$ over all edges is $(k+\theta)\|f\|^2$. Adding over $x$ gives $4\|f\|^2\le(2D+1)\cdot(2r(2D+1)/k)\cdot(k+\theta)\|f\|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:edge}]
+Let $\delta=2/(9rD^2)$. By the two lemmas, every eigenvalue except $k$ is at most $(1-\delta)k$, and at least $-(1-\delta)k$ if $G$ is not bipartite. The spectrum of a bipartite graph is symmetric. So Theorem~\ref{thm:num} applies, since $2\cdot10^{12}\cdot(9/2)^5<4\cdot10^{15}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+For $k\ge3$ we have $n\le1+k+\dots+k^D\le2k^D$, so $\log n\le2D\log k$. By the proof of Theorem~\ref{thm:edge}, it is enough that $k\ge C_1D^{13}(\log k)^3$ for a certain constant $C_1$. This holds for $D\le k^{1/14}$ and large $k$. For bounded $k$ the diameter is then also bounded, and only finitely many graphs remain. This proves the last statement. For fixed $D$, the condition $D\le k^{1/14}$ fails only for bounded $k$, and then $n$ is bounded.
+
+For the numbers, we can take $\delta=2/(2D+1)^2$, and $n\le1+k\sum_{i<D}(k-1)^i\le1.01k^D$ for large $k$. If $D=3$ and $n>10^{79}$, then $k>10^{26.3}$, and the condition $k\ge2\cdot10^{12}\delta^{-5}(3\log k+0.01)^3$ holds. If $D=4$ and $n>10^{111}$, then $k>10^{27.7}$, and the condition holds in the same way.
+\end{proof}
+
+\section{Distance-regular graphs of large diameter}\label{sec:large}
+
+Most known families have a diameter of order $\log k$ at most. For $Q$-polynomial graphs we prove this from the eigenvalues. By a theorem of Leonard (see \cite[equation~(13)]{DKT16}), the eigenvalues $\theta_0,\dots,\theta_D$ of a $Q$-polynomial graph, in the $Q$-polynomial order, satisfy
+\begin{equation}\label{eq:rec}
+\theta_{i-1}+\theta_{i+1}=p\,\theta_i+s\qquad(1\le i\le D-1)
+\end{equation}
+for some constants $p$ and $s$.
+
+\begin{lemma}\label{lem:rec}
+Let $D\ge6$, and let $\theta_0,\dots,\theta_D$ be distinct integers of absolute value at most $k$ that satisfy \eqref{eq:rec}. Then $p=2$, or $p=-2$, or $D\le2\log_2(2k)+4$.
+\end{lemma}
+
+\begin{proof}
+The differences $d_i=\theta_{i-1}-\theta_i$, $1\le i\le D$, are nonzero integers of absolute value at most $2k$, and $d_{i-1}+d_{i+1}=p\,d_i$. So $p$ is rational.
+
+Suppose that $p=a/b$ in lowest terms with $b\ge2$. Then $b(d_{i-1}+d_{i+1})=a\,d_i$. If $b^j$ divides both neighbours of $d_i$, then $b^{j+1}$ divides $d_i$. By induction, $b^j$ divides $d_i$ for $j+1\le i\le D-j$. In the middle this gives $2^{\lfloor(D-1)/2\rfloor}\le2k$.
+
+Suppose that $p$ is an integer and $|p|\ge3$. Then $|d_{i-1}|+|d_{i+1}|\ge3|d_i|$. Start where $|d_i|$ is smallest and move away. After the first step the absolute value at least doubles each time. One of the two directions has at least $(D-1)/2$ steps, so $2^{(D-3)/2}\le2k$.
+
+If $p\in\{-1,0,1\}$, the sequence $d_i$ has period $3$, $4$ or $6$, with sum $0$ over a period. So two of the $\theta_i$ with $i\le6$ are equal, which is not allowed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:known}]
+Let $G$ be $Q$-polynomial. By Theorem~\ref{thm:fixed} we can assume $D\ge34$. Then the eigenvalues are integers (Bannai and Ito; see \cite[Section~5.7.2]{DKT16}). If $p\ne\pm2$, Lemma~\ref{lem:rec} gives $D\le2\log_2(2k)+4$, and Theorem~\ref{thm:fixed} leaves finitely many graphs. If $p=\pm2$, the graphs are classified by Terwilliger, Egawa and Neumaier (see \cite[Section~5.5]{DKT16}). For $D\ge34$ they are the graphs in Table~\ref{tab:two}, and each has a Hamilton cycle.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.36\linewidth}p{.58\linewidth}@{}}
+\toprule
+Graph & Hamilton cycle\\
+\midrule
+Hamming graphs, Doob graphs, cubes & Cartesian products of graphs with Hamilton cycles and copies of $K_2$\\
+Johnson graphs & Tang and Liu \cite{TL73}\\
+halved and folded $m$-cubes & contain the $(m-1)$-cube on all vertices\\
+folded Johnson graph of $J(2m,m)$ & contains $J(2m-1,m-1)$ on all vertices: take the set of each complementary pair that contains a fixed point\\
+folded halved $2m$-cube & contains the halved $(2m-1)$-cube on all vertices\\
+Odd graphs & M\"utze, Nummenpalo and Walczak \cite{MNW21}\\
+\bottomrule
+\end{tabular}
+\caption{The $Q$-polynomial distance-regular graphs with $p=\pm2$ and large diameter.}\label{tab:two}
+\end{table}
+
+The known families of unbounded diameter are listed in \cite[Section~3.1]{DKT16}. All are $Q$-polynomial, except the polygons, the doubled Odd graphs and the doubled Grassmann graphs. Polygons are cycles. The doubled Odd graphs have Hamilton cycles by the theorem on the middle levels of the cube \cite{Mut16}. In the doubled Grassmann graphs $D$ is of order $\log k$, so Theorem~\ref{thm:fixed} applies.
+
+Bannai and Ito conjectured that all primitive distance-regular graphs of large diameter are $Q$-polynomial. According to \cite[Section~18.1]{DKT16} this is true for distance-transitive graphs. Together with Theorem~\ref{thm:fixed} for small diameters, this gives the last statement.
+\end{proof}
+
+In the same way, if the conjecture of Bannai and Ito is true, then all but finitely many primitive distance-regular graphs have a Hamilton cycle.
+
+\section{Graphs made of few large cliques}\label{sec:cliques}
+
+A different argument works for every diameter when the smallest eigenvalue is bounded below.
+
+\begin{theorem}\label{thm:cliques}
+Let $G$ be a connected graph, let $m\ge2$, and let $\mathcal L$ be a family of at least three cliques that together contain every edge. Suppose that every vertex is in at most $m$ of them, that each has at least $2m$ vertices, and that $G$ has connectivity at least $2m$. Then $G$ has a Hamilton cycle.
+\end{theorem}
+
+\begin{proof}
+Call the members of $\mathcal L$ lines. Each vertex $x$ of $G$ gives a hyperedge on the set of lines, namely the set of lines through $x$.
+
+Every proper nonempty set $\mathcal X$ of lines is crossed by at least $2m$ hyperedges. To see this, let $T$ be the set of vertices that lie on a line of $\mathcal X$ and on another line. If some vertex lies only on lines of $\mathcal X$ and another lies only on other lines, then $T$ separates them, because adjacent vertices share a line. So $|T|\ge2m$. Otherwise $T$ contains a whole line, and again $|T|\ge2m$.
+
+Divide the lines into $t$ parts. Each part is crossed by at least $2m$ hyperedges, and each hyperedge meets at most $m$ parts. So at least $2t$ hyperedges meet more than one part. By a theorem of Frank, Kir\'aly and Kriesell \cite{FKK03} there are two disjoint sets of hyperedges that can each be shrunk to a spanning tree on the lines, where shrinking means keeping two lines of each hyperedge. Call the trees $T_1$ and $T_2$. Their edges are distinct vertices of $G$, and the vertex $x$ joins two lines through $x$.
+
+Let $J$ be a set of edges of $T_2$ whose vertices of odd degree are exactly those of $T_1$. Then $T_1\cup J$ is connected, contains every line and has even degrees. Follow a closed Euler trail $L_0,x_1,L_1,x_2,\dots$ in it. Consecutive vertices $x_i$ and $x_{i+1}$ lie on the line $L_i$, so they are adjacent. This gives a cycle in $G$ of length at least three. Every other vertex lies on some line $L_i$, and can be inserted between $x_i$ and $x_{i+1}$. Several vertices can be inserted in the same place, since $L_i$ is a clique.
+\end{proof}
+
+\begin{corollary}
+For each $m$, all but finitely many distance-regular graphs of diameter at least $3$, degree at least $3$ and smallest eigenvalue at least $-m$ have a Hamilton cycle.
+\end{corollary}
+
+\begin{proof}
+All but finitely many of these graphs are geometric (Koolen and Bang \cite{KB10}; see \cite[Section~9.5]{DKT16} for graphs in which vertices at distance two have only one common neighbour). In a geometric graph with smallest eigenvalue $-m'$, which is an integer, every edge is in one line of $1+k/m'$ vertices and every vertex is in $m'$ lines. The connectivity is $k$ (Brouwer and Koolen \cite{BK09}). So Theorem~\ref{thm:cliques} applies if $k\ge m'(2m'-1)$. Only finitely many distance-regular graphs have a given degree $k\ge3$ \cite{BDKM15}.
+\end{proof}
+
+\section{Joining pieces along a closed tour}\label{sec:join}
+
+Now only part of the graph needs many symmetries. We divide the vertices into pieces, each a good expander, and use the following step.
+
+\begin{lemma}\label{lem:join}
+Let the vertices of a graph $G$ be divided into at least two pieces, each inducing a graph that contains a spanning $d$-regular $\gamma$-expander, either $\eps$-far from bipartite, or connected and bipartite. Put $\eps=1$ in the second case. Let $F$ be a set of edges of $G$ between different pieces, no two with a common vertex. Suppose that the multigraph that $F$ forms on the pieces is connected and has even degrees, all at most $2t$. In the bipartite case, suppose also that each of the two parts of each piece contains the same number of ends of $F$. If $d\ge K_1(t\log n/(\gamma\eps))^{K_1}$, for a suitable constant $K_1$, then $G$ has a Hamilton cycle.
+\end{lemma}
+
+\begin{proof}
+Follow an Euler tour of the multigraph. It enters a piece at one vertex and leaves it at another. So each piece receives between $1$ and $t$ pairs $(a_i,b_i)$, all vertices distinct. If the expander in the piece is far from bipartite, Theorem~\ref{thm:paths} gives disjoint paths from $a_i$ to $b_i$ that contain every vertex of the piece. All these paths together with $F$ form a Hamilton cycle.
+
+In the bipartite case, as many pairs have both vertices in the first part as in the second. For each such pair $(a,b)$ choose an unused neighbour $b'$ of $b$, which exists since $d>3t$, remove $b$ from the piece, and use the pair $(a,b')$. The path is extended by the edge $b'b$ afterwards. Now every pair has one vertex in each part, and the two parts have lost equally many vertices, at most $t$ in total. Since $2t\le\gamma d$, what is left is a $\gamma/3$-expander. So Theorem~\ref{thm:paths} applies again.
+\end{proof}
+
+\begin{theorem}\label{thm:normal}
+There is a constant $K$ with the following property. Let $\Gamma$ be a finite group, $N$ a normal subgroup, and $S=S^{-1}$ a generating set of $\Gamma$. Let $S_1=S_1^{-1}\subseteq S\cap N$ have $d$ members, and let $\Cay(N,S_1)$ be a $\gamma$-expander that is either $\eps$-far from bipartite, or bipartite. Put $\eps=1$ in the second case. If $d\ge K(\log|\Gamma|/(\gamma\eps))^K$, then $\Cay(\Gamma,S)$ has a Hamilton cycle.
+\end{theorem}
+
+\begin{proof}
+The pieces are the cosets $gN$. Multiplication by $g$ on the left shows that $S_1$ makes a copy of $\Cay(N,S_1)$ on each of them. If $N=\Gamma$, apply Theorem~\ref{thm:paths} to the two ends of an edge of $\Cay(N,S_1)$, and close the path with that edge.
+
+Otherwise choose a smallest set $T\subseteq S\setminus N$ such that $N$ and $T$ generate $\Gamma$. Each new member at least doubles the subgroup generated, so $|T|=t_0\le\log_2|\Gamma|$. The Cayley graph of $\Gamma/N$ with the images of $T\cup T^{-1}$ is connected, with degree at most $2t_0$. Take a spanning tree of it and double every edge. This gives a connected multigraph on the pieces, with even degrees of at most $4t_0$.
+
+Consider an edge of the tree, between $gN$ and $gsN$, where $s\in T\cup T^{-1}$. Since $N$ is normal, the edges from $gx$ to $gxs$, for $x\in N$, form a perfect matching between the two pieces. We choose two of them for the two copies of the tree edge. We do this for the edges of the tree one after another, and avoid all vertices used before. This excludes at most $8t_0$ of the $|N|$ edges, so the choice is possible.
+
+Suppose that $\Cay(N,S_1)$ is bipartite. It is connected, so its parts are a subgroup $N_0$ of index two and its other coset. The parts of $gN$ are $gN_0$ and $g(N\setminus N_0)$. We have $gxs=gs\cdot x'$ with $x'=s^{-1}xs$, and the map from $x$ to $x'$ is an automorphism of $N$, which takes $N_0$ to a subgroup of index two. If the image is $N_0$, half of the matching joins first parts to first parts, and half joins second parts to second parts. If the image is another subgroup, each of the four combinations occurs for $|N|/4$ of the $x$. In both cases we can choose one edge between two first parts and one between two second parts. Then every tree edge has one end in each part of both pieces, so the ends are balanced in every piece.
+
+Now Lemma~\ref{lem:join} applies with $t=2t_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+Let $S_1=C\cup C^{-1}$. By a theorem of Liebeck and Shalev \cite{LS01}, every element of $N$ is a product of at most $c\log|N|/\log|C|$ members of $C$, for an absolute constant $c$. (We have read this statement only in later papers.) So $\Cay(N,S_1)$ is connected, with diameter at most $D\le2c\log|N|$. Left multiplications and conjugations by elements of $N$ are automorphisms of it, and they are transitive on its edges. So Lemmas~\ref{lem:gap} and~\ref{lem:odd} apply with $r=1$. The graph is a $1/(3D)$-expander. It is not bipartite, because $N$ has no subgroup of index two. So it is $1/(2D+1)$-far from bipartite. Theorem~\ref{thm:normal} applies, since $\log|\Gamma|/(\gamma\eps)$ is at most a constant times $(\log|\Gamma|)^3$.
+\end{proof}
+
+\section{Vertex-transitive graphs}\label{sec:vt}
+
+\begin{theorem}\label{thm:vt}
+There is a constant $K$ with the following property. Let $G$ be a connected graph on $n$ vertices, and let a group $\Gamma$ of automorphisms of $G$ be transitive on the vertices. Let $H$ be a spanning $d$-regular subgraph that $\Gamma$ preserves, and whose components are $\gamma$-expanders and $\eps$-far from bipartite. If $d\ge K(\log n/(\gamma\eps))^K$, then $G$ has a Hamilton cycle.
+\end{theorem}
+
+By Lemmas~\ref{lem:gap} and~\ref{lem:odd} we can take $\gamma=1/(3rD)$ and $\eps=1/(r(2D+1))$ if the components of $H$ are not bipartite, have diameter at most $D$, and have a coherent colouring with share $1/r$.
+
+\begin{proof}
+The pieces are the components of $H$. They all have the same number $h>d$ of vertices, and $\Gamma$ permutes them. If there is one piece, we argue as in Theorem~\ref{thm:normal}.
+
+\emph{Stages.} Let $\mathcal B_0$ be the division into pieces. While $\mathcal B_{i-1}$ has more than one part, choose an orbit $O_i$ of $\Gamma$ on the edges of $G$ that contains an edge between two parts of $\mathcal B_{i-1}$. Since $\Gamma$ preserves $\mathcal B_{i-1}$, all edges of $O_i$ are between different parts. Let $\mathcal B_i$ be the division into components after the edges of $O_i$ are added. Every part at least doubles, so there are $s\le\log_2n$ stages.
+
+Every vertex is on the same number $v_i\ge1$ of edges of $O_i$. Let $Q_i$ be the graph on the parts of $\mathcal B_{i-1}$ in which two parts are adjacent if an edge of $O_i$ joins them. The group is transitive on the vertices and on the edges of $Q_i$. So every edge of $Q_i$ stands for the same number $\mu_i$ of edges of $O_i$. If $Q_i$ has degree $q_i$, then $\lambda_i=\mu_iq_i$ is the number of edges of $O_i$ that leave a part, and $\lambda_i\ge hv_i$. A connected vertex-transitive graph of degree $q$ is $q$-edge-connected (Mader \cite{Mad71}, Watkins \cite{Wat70}). So if a union of parts is cut from the rest of its component in $Q_i$, the cut contains at least $\lambda_i$ edges of $O_i$.
+
+\emph{A random choice.} Let $\beta=200(\log n)/h$. Select every edge of $O_i$ with probability $\beta/v_i$, independently, for all $i$. Keep a selected edge if no other selected edge has a vertex in common with it. Let $F_0$ be the set of edges kept. We claim that with positive probability each of the cuts just described contains at least four edges of $F_0$, and every piece contains at most $600s\log n$ ends of $F_0$.
+
+The expected number of ends of selected edges in a piece is $sh\beta=200s\log n$. So the second part follows from Chernoff's inequality. For the first part, take a cut in stage $i$ with $a\lambda_i$ edges, where $a\ge1$. The expected number of selected edges in it is $m\ge200a\log n$.
+\begin{enumerate}
+\item Fewer than $m/2$ are selected with probability at most $e^{-m/8}$.
+\item Let $Y_x$ be the number of selected edges of the cut at the vertex $x$. For the vertices on one side of the cut, the $Y_x$ are independent and binomial, with means $m_x\le\beta$ that add up to $m$. Let $Y_x'=Y_x$ if $Y_x\ge2$, and $Y_x'=0$ otherwise. The expected value of $e^{Y_x'}$ is at most $1+8m_x^2\le e^{8\beta m_x}$. So the sum of the $Y'_x$ is more than $m/8$ with probability at most $e^{8\beta m-m/8}\le e^{-m/16}$, if $\beta\le1/128$. The same holds on the other side.
+\item If none of this happens, at least $m/4$ selected edges of the cut share no vertex with another selected edge of the cut. Fix $m'=\lceil m/4\rceil$ of them. They depend only on the selection inside the cut. Let $Z$ be the number of selected edges outside the cut that meet one of them. It is a sum of independent variables with mean at most $2m's\beta$, and each such edge meets at most two of the $m'$ edges. If $s\beta$ is small enough, $Z\ge m'/4$ has probability at most $(8es\beta)^{m'/4}\le e^{-m/16}$. Otherwise at least $m'/2\ge4$ of the edges are kept.
+\end{enumerate}
+So the cut fails with probability at most $4e^{-m/16}\le4n^{-12.5a}$. Give every edge of $Q_i$ multiplicity $\mu_i$. Then the smallest cut of a component is exactly $\lambda_i$, and by a theorem of Karger on multigraphs \cite{Kar99}, at most $n^{2j+2}$ cuts of a component of $Q_i$ have $j\le a<j+1$. The sum of $4n^{2j+2-12.5j}$ over $j\ge1$ is less than $5n^{-8}$, and there are at most $ns$ choices of a stage and a component. This proves the claim. Here $s\beta$ is small because $h>d$ is much larger than $(\log n)^2$.
+
+\emph{End of the proof.} Let $X$ be a set of pieces, neither empty nor everything. Let $i$ be the first stage for which $X$ is not a union of parts of $\mathcal B_i$. Then $X$ is a union of parts of $\mathcal B_{i-1}$ and cuts a component of $Q_i$. So at least four edges of $F_0$ leave $X$. By the theorem of Nash-Williams \cite{NW61} and Tutte \cite{Tut61}, the multigraph of $F_0$ on the pieces has two edge-disjoint spanning trees $T_1$ and $T_2$. Let $J$ be a set of edges of $T_2$ whose vertices of odd degree are exactly those of $T_1$. Then $F=T_1\cup J$ is connected and has even degrees, at most $900(\log n)^2$. Lemma~\ref{lem:join} gives the Hamilton cycle.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:num}}\label{sec:num}
+
+The proof is M\"uyesser's, with every constant written out. There are three changes. The proof runs for bipartite graphs at the same time, as \cite{Muy26} says is possible. The assumption there that certain sizes divide each other is replaced by an argument. The connecting lemma is proved with a number.
+
+\subsection{Set-up}
+Write $L=\log n$. Since $n>k\ge2\cdot10^{12}\cdot32L^3$, we have $L>40$. There are two \emph{sides}. If $G$ is bipartite, they are its parts $V_1,V_2$, and $N=n/2$. Otherwise $V_1=V_2=V(G)$ and $N=n$. Let $M$ be the adjacency matrix from $V_1$ to $V_2$. It is an $N\times N$ matrix with row and column sums $k$ and second singular value at most $(1-\delta)k$. When we speak of the neighbours of a vertex in a set, the vertex and the set are on sides joined by edges.
+
+The \emph{density} of a set is its size divided by $N$. Put
+\begin{gather*}
+q=\frac{\delta}{250},\qquad s=\frac{5\delta^2q}{10^4L},\qquad u=\frac{q-s}2,\qquad \kappa=\frac{4.9\,\delta^2q}{10^6L^2},\\
+h=2q\kappa,\qquad m=\kappa-h,\qquad e=\frac{10\kappa}\delta,\qquad \Delta_0=mk.
+\end{gather*}
+Then $\Delta_0\ge3.8\cdot10^4\delta^{-2}L$. All sets below have at least $10^4$ vertices. So rounding to integers changes a density by a factor within $10^{-4}$ of $1$, and there is room for this in all the inequalities. We write $\ell_0=\ell_1+\ell_2$ for the integer sizes near $\kappa N=mN+hN$. A script, \texttt{check\_explicit.py}, checks the numerical conditions.
+
+The number of neighbours of a vertex in a random set is hypergeometric. If its mean is $\mu$, it differs from $\mu$ by more than $\eta\mu$, where $\eta\le1$, with probability at most $2e^{-\eta^2\mu/3}$. It is more than $1.5\mu_0$ with probability at most $e^{-\mu_0/12}$, for any $\mu_0\ge\mu$.
+
+\subsection{Three lemmas}
+
+\begin{lemma}[M\"uyesser {\cite[Lemma~2.2]{Muy26}}]\label{lem:sample}
+Let $U\subset V_1$ and $W\subset V_2$ be random sets of size $pN$, independent if $G$ is bipartite and a random disjoint pair otherwise. Suppose that $p\le\delta/100$ and $pk\ge7500\delta^{-2}\tau$, where $\tau\ge1$. With probability at least $1-7n^2e^{-\tau}$, the second singular value of $M[U,W]$ is at most $(1-0.95\delta)pk$.
+\end{lemma}
+
+\begin{proof}
+Let $F$ be a matrix with $r$ rows and $c$ columns, all columns of norm at most $b$, and let $F_I$ consist of a uniformly random share $p$ of the columns. We claim that $\|F_I\|\le\sqrt p\,\|F\|+b\sqrt\tau$, except with probability $r(c+1)e^{-\tau}$. First pick each column $f_j$ independently with probability $p$, and let $\xi_j\in\{0,1\}$ record the choice. Apply the matrix Bernstein inequality \cite{Tro12} to the sum of $(\xi_j-p)f_jf_j^{\mathsf T}$. Each term has norm at most $b^2$, and the variance is at most $pb^2\|F\|^2$. So
+\[\|F_I\|^2\le p\|F\|^2+\sqrt{2p\tau}\,b\|F\|+\tfrac23b^2\tau\le(\sqrt p\,\|F\|+b\sqrt\tau)^2\]
+except with probability $re^{-\tau}$. The number of chosen columns equals its most likely value $pc$ with probability at least $1/(c+1)$, and the claim follows.
+
+Let $B=M-(k/N)\mathbf J$, where $\mathbf J$ is the all-ones matrix. Its norm is at most $(1-\delta)k$, and its rows and columns have norm at most $\sqrt k$. By the claim for rows, $\|B[U,\cdot]\|\le\sqrt p(1-\delta)k+\sqrt{k\tau}$. Except with probability $ne^{-pk/3}$, every vertex has at most $2pk$ neighbours in $U$, and then the columns of $B[U,\cdot]$ have squared norm at most $3pk$. The columns in $W$ are a share $p$ or $p/(1-p)$ of those available. So
+\begin{align*}
+\|B[U,W]\|&\le\frac{(1-\delta)pk+\sqrt{pk\tau}}{\sqrt{1-p}}+\sqrt{3pk\tau}\\
+&\le(1-\delta)(1+0.01\delta)pk+2.74\sqrt{pk\tau}\ \le\ (1-0.95\delta)pk.
+\end{align*}
+Since $M[U,W]$ and $B[U,W]$ differ by a matrix of rank one, this bounds the second singular value.
+\end{proof}
+
+We call $(U,W)$ \emph{good} if the conclusion holds and all degrees between $U$ and $W$ are within a factor $1\pm0.02\delta$ of $pk$. The Laplacian of the bipartite graph between $U$ and $W$ then has second eigenvalue at least $0.93\delta pk$. So for every set $X$ of its $2pN$ vertices, at least
+\begin{equation}\label{eq:cut}
+0.93\,\delta pk\cdot|X|(2pN-|X|)/(2pN)
+\end{equation}
+of its edges leave $X$.
+
+\begin{lemma}\label{lem:connect}
+Let $J$ be a graph with vertex set $Q$ and largest degree at most $\Delta$, in which at least $g\Delta|X||Q\setminus X|/|Q|$ edges leave every set $X$, where $0<g\le1$. Let $\Lambda\ge40$ and $\Lambda\ge\log|Q|$. Let $(a_i,b_i)$, $1\le i\le z_0$, be pairs of vertices outside $Q$, all $2z_0$ of them different, each with at least $\Delta/2$ neighbours in $Q$. Suppose that every vertex of $Q$ has at most $w\le g^2\Delta/(800\Lambda)$ neighbours among them. Then there are paths from $a_i$ to $b_i$ for all $i$, with disjoint interiors inside $Q$.
+\end{lemma}
+
+\begin{proof}
+Put $\ell=10\Lambda/g$. By a theorem of Haxell \cite{Hax95} it is enough to show the following. If $I$ is a set of $z\ge1$ pairs and $U\subset Q$ has at most $2\ell z$ vertices, then some $(a_i,b_i)$ with $i\in I$ is joined by a path through $Q\setminus U$ with at most $\ell$ interior vertices. Suppose that $U$ is a counterexample. Counting edges between $Q$ and the ends gives $z_0\Delta\le w|Q|$. So $|U|\le2\ell z_0\le20\Lambda w|Q|/(g\Delta)\le g|Q|/40$.
+
+Start with $W=\emptyset$ and let $R=Q\setminus(U\cup W)$. While there is a set $X\subset R$ with $|X|\le|R|/2$ from which fewer than $(g/4)\Delta|X|$ edges go to $R\setminus X$, move $X$ into $W$. At every moment at most $(g/4)\Delta|W|$ edges join $W$ to $R$. While $|W|\le|Q|/2$, at least $g\Delta|W|/2$ edges leave $W$, and at most $\Delta|U|$ of them go to $U$. So $|W|\le4|U|/g\le|Q|/10$. One more move makes $|W|$ at most $0.55|Q|$. Then at least $0.45g\Delta|W|$ edges leave $W$, so $|W|\le5|U|/g\le|Q|/8$, and the first bound applies again. So $|W|\le4|U|/g$ at the end, and $R$ is not empty.
+
+Every set of at most half of $R$ has at least $g/4$ times as many neighbours in the rest of $R$. So a ball in $R$ grows by a factor $1+g/4$ in each step until it has more than half of $R$. This takes at most $4.58\Lambda/g+1$ steps, because $\log(1+x)\ge0.875x$ for $0\le x\le1/4$. Two such balls meet. So any two vertices of $R$ are joined in $R$ by a path with at most $9.16\Lambda/g+3\le\ell$ vertices.
+
+Hence for each $i\in I$, one of $a_i$ and $b_i$ has all its neighbours in $U\cup W$. These $z$ vertices send at least $z\Delta/2$ edges to $U\cup W$. But $U\cup W$ receives at most $w(1+4/g)|U|\le(5w/g)(2\ell z)=100w\Lambda z/g^2\le z\Delta/8$.
+\end{proof}
+
+\begin{lemma}[M\"uyesser {\cite[Lemma~5.1]{Muy26}}]\label{lem:match}
+Let $(L_0,R_0)$ be a good pair of sets of density $m$, and $\alpha=0.465\delta$. Add a set $X$ to $L_0$ and a set $Y$ to $R_0$, with $|X|=|Y|$. Suppose that each $x\in X$ has at least $\Delta_0/2$ neighbours in $R_0$, each $y\in Y$ has at least $\Delta_0/2$ in $L_0$, each vertex of $R_0$ has at most $\alpha\Delta_0/20$ in $X$, and each vertex of $L_0$ has at most $\alpha\Delta_0/20$ in $Y$. Then the larger bipartite graph has a perfect matching.
+\end{lemma}
+
+\begin{proof}
+Write $\eta=0.02\delta\le\alpha/10$. First let $S\subset L_0$ and $T\subset R_0$ have no edge between them, and let $b=|L_0|-|S|-|T|$. We claim that $b\ge\alpha\min(|S|,|T|)$. Say $|S|\le|T|$, and let $Z=S\cup(R_0\setminus T)$. It has $2|S|+b\le|L_0|$ vertices, so by \eqref{eq:cut} at least $\alpha\Delta_0(2|S|+b)$ edges leave it. These are the edges at $R_0\setminus T$ that do not go to $S$, and all edges at $S$ go to $R_0\setminus T$. So their number is at most $(1+\eta)\Delta_0(|S|+b)-(1-\eta)\Delta_0|S|$. Hence $1.8\alpha|S|\le(1+\eta-\alpha)b\le b$.
+
+If there is no perfect matching, Hall's theorem gives sets $S'\subset L_0\cup X$ and $T'\subset R_0\cup Y$ without edges between them such that $|S'|+|T'|>|L_0|+|X|$. Let $S$ and $T$ be their parts in $L_0$ and $R_0$, and $b$ as above. Then $b$ is smaller than $|S'\cap X|$ and than $|T'\cap Y|$. Every vertex of $S'\cap X$ has at least $\Delta_0/2$ neighbours in $R_0\setminus T$, so $|S'\cap X|\le(\alpha/10)(|R_0|-|T|)=(\alpha/10)(b+|S|)$. In the same way $|T'\cap Y|\le(\alpha/10)(b+|T|)$. So $b<(\alpha/10)(b+\min(|S|,|T|))\le(\alpha/10)b+b/10<b$.
+\end{proof}
+
+\subsection{Comparators and routers}
+
+\emph{Comparators.} Take an even cycle $c_0c_1\dots c_{2r-1}$, $r\ge2$. Its inputs are $c_0$ and $c_2$. Its outputs are $c_1$ and $c_4$, or $c_1$ and $c_3$ if $r=2$. If $r\ge3$, add paths that join $c_{2j+1}$ to $c_{2j+4}$ for $1\le j\le r-3$, and $c_{2r-3}$ to $c_{2r-1}$. Then the inputs can be joined to the outputs, in either of the two ways, by two disjoint paths that contain every vertex. Use all added paths. With the edges $c_{2i+1}c_{2i+2}$ of the cycle we get $c_2c_1$ and one path $c_4,c_3,c_6,c_5,\dots,c_{2r-2},c_{2r-3},c_{2r-1},c_0$. With the edges $c_{2i}c_{2i+1}$ we get $c_0c_1$ and the two strands $c_2,c_3,c_6,c_7,\dots$ and $c_4,c_5,c_8,c_9,\dots$, whose last vertices are $c_{2r-3}$ and $c_{2r-1}$ and are joined by the last added path.
+
+\emph{Routers.} Let $A=\{a_1,\dots,a_\ell\}$ and $B=\{b_1,\dots,b_\ell\}$. For $1\le i<\ell$ take a comparator $K_i$ with one input and one output on each of the tracks $i$ and $i+1$. On track $i$ join $a_i$ to $b_i$ by paths through the comparators on that track, the one with odd index first. Then for every bijection $\varphi$ from $B$ to $A$, the structure splits into $\ell$ paths from $A$ to $B$ that close up to one cycle with the links from $b$ to $\varphi(b)$. To see this, choose any setting of the comparators. This gives closed circuits. Go through $K_1,\dots,K_{\ell-1}$. If the two strands through $K_i$ lie in different circuits, change its setting, which merges the two. Later changes only merge circuits. At the end the two strands at each comparator are in one circuit, and consecutive tracks share a comparator, so there is only one circuit. This router is from \cite{BMMP}, the comparator from \cite{Muy26}.
+
+\subsection{The proof}
+
+\emph{Step 1: random sets.} Choose disjoint random sets. If $G$ is not bipartite, take $U$ and $W$ of density $u$, $C$ of density $s$, $E_1$ and $E_2$ of density $e$, $A_1$ and $B_1$ of density $h$, and $A_0,B_0,C_1,\dots,C_T$ of density $m$, with $T$ as large as possible. If $G$ is bipartite, do the same with $U,E_1,A_0,A_1$ and the $C_i$ with $i$ odd in $V_1$, and $W,E_2,B_0,B_1$ and the $C_i$ with $i$ even in $V_2$, and let $C$ have density $s$ in each part. Put $A=A_0\cup A_1$ and $B=B_0\cup B_1$, of size $\ell_0$. With positive probability all of the following hold.
+\begin{enumerate}
+\item The pairs $(U,W)$, $(E_1,E_2)$, $(B_0,C_1)$, $(C_i,C_{i+1})$ and $(C_i,A_0)$ are good, the last for even $i$ only if $G$ is bipartite. Every vertex has $(1\pm0.02\delta)pk$ neighbours in each of these sets, where $p$ is its density.
+\item Every vertex has $(1\pm0.01)sk$ neighbours in $C$, at most $1.01\cdot2\kappa k$ in $A\cup B$, and at most $1.5hk$ in $A_1$ and in $B_1$.
+\item For each $t$, the number of neighbours of a vertex in the complement of $C_1\cup\dots\cup C_t$ is at most $1.01$ times its mean.
+\end{enumerate}
+By Lemma~\ref{lem:sample} with $\tau=4L$ and the bounds for random sets, each single statement fails with probability at most $7n^2e^{-4L}$ for a pair, and $2e^{-4L}$ for a vertex and a set. There are at most $10T$ pairs and $10nT$ vertex statements, and $T\le3/\kappa<n/10^6$.
+
+\emph{Step 2: the router.} The graph on $C$ has smallest degree at least $0.99sk\ge100$, and largest degree at most twice that. We claim that it has $|C|/(100\log|C|)\ge\ell_0$ disjoint even cycles of length at most $3\log|C|$. Take a bipartite subgraph with at least half of the edges. If a largest family of such cycles in it is smaller, it covers at most $3|C|/100$ vertices, and the rest has average degree at least $38$. By the Moore bound for irregular graphs \cite{AHL02}, the rest has a cycle of length at most $2\log(|C|/2)/\log37+2<3\log|C|$.
+
+Use $\ell_0-1$ of these cycles for the comparators of a router for $A$ and $B$. If $G$ is bipartite, name the vertices of each cycle so that its inputs are in $V_2$. We need paths for certain pairs of vertices. Every vertex of $A\cup B$ and of the cycles is in at most one pair. Apply Lemma~\ref{lem:connect} to the graph between $U$ and $W$, with $\Delta=(1+0.02\delta)uk$, $g=0.92\delta$ and $\Lambda=L$. The condition on $X$ is \eqref{eq:cut}. Each end has at least $0.99uk\ge\Delta/2$ neighbours in $U\cup W$, and each vertex of $U\cup W$ has at most $1.01(s+2\kappa)k\le g^2\Delta/(800L)$ neighbours in $A\cup B\cup C$. So the router exists. Let $S$ be its vertex set. It contains $A\cup B$ and lies in $A\cup B\cup C\cup U\cup W$. If $G$ is bipartite, $S$ splits into paths from $A\subset V_1$ to $B\subset V_2$, so it has equally many vertices in both parts.
+
+\emph{Step 3: a spare path.} The graph between $E_1$ and $E_2$ contains a path with more than $2\ell_0+2$ vertices. In a depth-first search there is a moment when as many vertices are finished as unvisited. No edge joins the two kinds, and the other $y$ vertices form a path. Let $a=|E_1|$. The $a-y/2$ finished vertices send edges only to the path, so \eqref{eq:cut} gives $1.01\,ek\,y\ge0.465\delta ek(a^2-y^2/4)/a$. Hence $y\ge0.4\delta a\ge3.9\ell_0$.
+
+\emph{Step 4: the number of layers.} Let $P=p_0\dots p_j$ be a part of the spare path. If $G$ is not bipartite, choose $0\le j<\ell_0$ and $t$ with $n-|S|-j=t\ell_0$. Otherwise choose $j$ even, $0\le j\le2\ell_0-2$, and $t$ even, with $N-|S|/2-j/2=(t/2)\ell_0$, and let $P$ have its ends in $V_1$. There are enough layers, that is, $t\le T$. On each side we need at most $1/\kappa-1$ layers, and there are at least
+\[\frac{1-q-2\kappa-2e}{(1-2q)\kappa}-1\ \ge\ \frac{1+q/2-2.1e-3\kappa}{\kappa}-1\ \ge\ \frac1\kappa-1.\]
+From now on we treat $P$ as one vertex of $V_1$, with the neighbours of $p_0$ in $B_0$ and the neighbours of $p_j$ in $C_2$.
+
+\emph{Step 5: filling the layers.} By the choice of $j$ and $t$, the vertices outside $S$, $P$ and $C_1,\dots,C_t$, together with the vertex $P$, can be divided into sets $X_1,\dots,X_t$ of size $\ell_2$, with $P\in X_1$, and with $X_i$ in the same part as $C_i$ if $G$ is bipartite. Divide them at random. The sets $C_1,\dots,C_t$ have density at least $(1-q-5\kappa)(1-2q)$ in each side, so their complement has density at most $3q+5\kappa\le3.03q$. By the third property, a vertex has at most $3.07qk$ neighbours there, so on average at most $3.11q\Delta_0$ in $X_i$. Hence we can fix a division such that every vertex has at most $4.67q\Delta_0+1\le\alpha\Delta_0/20$ neighbours in every $X_i$. The same bound holds for $A_1$ and $B_1$ by the second property.
+
+\emph{Step 6: matchings.} Let $L_i=C_i\cup X_i$. Apply Lemma~\ref{lem:match} to $(B_0,C_1)$ with $B_1$ and $X_1$ added, to $(C_i,C_{i+1})$ with $X_i$ and $X_{i+1}$ added for $1\le i<t$, and to $(C_t,A_0)$ with $X_t$ and $A_1$ added. This gives perfect matchings from $B$ to $L_1$, from $L_1$ to $L_2$, and so on to $A$. Together they form $\ell_0$ disjoint paths from $B$ to $A$ that contain every vertex outside $S$. Put $P$ back. The router joins these paths to a Hamilton cycle. \hfill$\qedsymbol$
+
+\section{What is left}
+
+\emph{Distance-regular graphs.} Apart from finitely many, a distance-regular graph without a Hamilton cycle has diameter larger than $k^{1/14}$, is not $Q$-polynomial, and has smallest eigenvalue below $-m$ for every fixed $m$. No infinite family like this is known, apart from the doubled Odd graphs, which have Hamilton cycles. Results on expanders cannot be enough here. The $k$-cube has $2^k$ vertices, and the theorems of Section~\ref{sec:tools} need $k$ to be larger than a power of the logarithm of the number of vertices.
+
+\emph{Vertex-transitive graphs.} Theorem~\ref{thm:vt} leaves out the case of bipartite pieces. There the ends of $F$ must be balanced in every piece, and our random choice does not give this.
+
+\begin{question}
+Does Theorem~\ref{thm:vt} hold for components of $H$ that are connected bipartite $\gamma$-expanders?
+\end{question}
+
+The numbers in Theorem~\ref{thm:fixed} are far beyond the size of any list of graphs. So we have no list of the exceptions, even for diameter three. The constants in Theorems~\ref{thm:class}, \ref{thm:normal} and~\ref{thm:vt} are not explicit.
+
+\section*{Lean}
+The folder \texttt{lean} beside this paper contains Lean proofs of Lemmas~\ref{lem:gap}, \ref{lem:odd} and~\ref{lem:rec}, of Theorems~\ref{thm:fixed} and~\ref{thm:edge}, of Theorem~\ref{thm:known} for graphs with $p\ne\pm2$ and integer eigenvalues, of Theorem~\ref{thm:normal} when $\Cay(N,S_1)$ is far from bipartite, and of Theorem~\ref{thm:class}. Theorems~\ref{thm:num} and~\ref{thm:paths} and the theorem of Liebeck and Shalev are hypotheses, in the special forms that are needed. Exponents are left as parameters, so the Lean version of Theorem~\ref{thm:fixed} does not give $1/14$ or the numbers.
+
+\begin{thebibliography}{99}
+\bibitem{AHL02} N.~Alon, S.~Hoory and N.~Linial, The Moore bound for irregular graphs, \emph{Graphs Combin.} 18 (2002), 53--57.
+\bibitem{BDKM15} S.~Bang, A.~Dubickas, J.~H. Koolen and V.~Moulton, There are only finitely many distance-regular graphs of fixed valency greater than two, \emph{Adv. Math.} 269 (2015), 1--55.
+\bibitem{BDMP} B.~Bedert, N.~Dragani\'c, A.~M\"uyesser and M.~Pavez-Sign\'e, The Lov\'asz conjecture holds for moderately dense Cayley graphs, \href{https://arxiv.org/abs/2603.08675}{arXiv:2603.08675}, 2026.
+\bibitem{BJ26} D.~Brada\v{c} and O.~Janzer, Hamiltonicity of regular sublinear expanders, \href{https://arxiv.org/abs/2605.15043}{arXiv:2605.15043}, 2026.
+\bibitem{BMMP} C.~Bowtell, R.~Montgomery, A.~M\"uyesser and A.~Pokrovskiy, A proof of Andersen's rainbow path conjecture for large $n$, \href{https://arxiv.org/abs/2608.06369}{arXiv:2608.06369}, 2026.
+\bibitem{BK09} A.~E. Brouwer and J.~H. Koolen, The vertex-connectivity of a distance-regular graph, \emph{European J. Combin.} 30 (2009), 668--673.
+\bibitem{DKT16} E.~R. van Dam, J.~H. Koolen and H.~Tanaka, Distance-regular graphs, \emph{Electron. J. Combin.}, Dynamic Survey DS22, 2016, \href{https://arxiv.org/abs/1410.6294}{arXiv:1410.6294}.
+\bibitem{P20} J.~Eames, Hamilton cycles from few common neighbours, Moore 57 working paper 20, 2027.
+\bibitem{FKK03} A.~Frank, T.~Kir\'aly and M.~Kriesell, On decomposing a hypergraph into $k$ connected sub-hypergraphs, \emph{Discrete Appl. Math.} 131 (2003), 373--383.
+\bibitem{Hax95} P.~E. Haxell, A condition for matchability in hypergraphs, \emph{Graphs Combin.} 11 (1995), 245--248.
+\bibitem{Kar99} D.~R. Karger, Random sampling in cut, flow, and network design problems, \emph{Math. Oper. Res.} 24 (1999), 383--413.
+\bibitem{KB10} J.~H. Koolen and S.~Bang, On distance-regular graphs with smallest eigenvalue at least $-m$, \emph{J. Combin. Theory Ser. B} 100 (2010), 573--584.
+\bibitem{LS01} M.~W. Liebeck and A.~Shalev, Diameters of finite simple groups: sharp bounds and applications, \emph{Ann. of Math.} 154 (2001), 383--406.
+\bibitem{Mad71} W.~Mader, Minimale $n$-fach kantenzusammenh\"angende Graphen, \emph{Math. Ann.} 191 (1971), 21--28.
+\bibitem{Mut16} T.~M\"utze, Proof of the middle levels conjecture, \emph{Proc. Lond. Math. Soc.} 112 (2016), 677--713.
+\bibitem{MNW21} T.~M\"utze, J.~Nummenpalo and B.~Walczak, Sparse Kneser graphs are Hamiltonian, \emph{J. Lond. Math. Soc.} 103 (2021), 1253--1275.
+\bibitem{Muy26} A.~M\"uyesser, Hamiltonicity of mildly pseudorandom regular graphs, \href{https://arxiv.org/abs/2609.35766}{arXiv:2609.35766}, 2026.
+\bibitem{NW61} C.~St.~J.~A. Nash-Williams, Edge-disjoint spanning trees of finite graphs, \emph{J. London Math. Soc.} 36 (1961), 445--450.
+\bibitem{Pyb14} L.~Pyber, Large connected strongly regular graphs are Hamiltonian, \href{https://arxiv.org/abs/1409.3041}{arXiv:1409.3041}, 2014.
+\bibitem{TL73} D.~T. Tang and C.~N. Liu, Distance-2 cyclic chaining of constant-weight codes, \emph{IEEE Trans. Comput.} C-22 (1973), 176--180.
+\bibitem{Tro12} J.~A. Tropp, User-friendly tail bounds for sums of random matrices, \emph{Found. Comput. Math.} 12 (2012), 389--434.
+\bibitem{Tut61} W.~T. Tutte, On the problem of decomposing a graph into $n$ connected factors, \emph{J. London Math. Soc.} 36 (1961), 221--230.
+\bibitem{Wat70} M.~E. Watkins, Connectivity of transitive graphs, \emph{J. Combin. Theory} 8 (1970), 23--29.
+\end{thebibliography}
+\end{document}
