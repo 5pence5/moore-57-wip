@@ -797,15 +797,13 @@ lemma mem_homs {D h L : ℕ} [NeZero L] {G : SimpleGraph V} {f : Fin h ⊕ ZMod 
     f ∈ Homs D h L G ↔ ∀ e, G.Adj (f (F₁ D h L e).1) (f (F₁ D h L e).2) := by
   simp [Homs]
 
-lemma homs_lower [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] {D h L k : ℕ} [NeZero L]
-    (hk : ∀ v, k ≤ G.degree v) (hL : Even L) : k ^ (L + h) ≤ (Homs D h L G).card := by
+/-- Hooked closed walks that start in `S`, from closed walks that start in `S`. -/
+lemma homs_lower_on (G : SimpleGraph V) [DecidableRel G.Adj] {D h L k : ℕ} [NeZero L]
+    (hk : ∀ v, k ≤ G.degree v) (S : Finset V) (h1 : k ^ L ≤ ∑ u ∈ S, (G.adjMatrix ℕ ^ L) u u) :
+    k ^ (L + h) ≤ ((Homs D h L G).filter fun f => f (.inr 0) ∈ S).card := by
   classical
-  set T := univ.filter fun x : ZMod L → V => ∀ t, G.Adj (x t) (x (t + 1)) with hT
+  set T := univ.filter fun x : ZMod L → V => x 0 ∈ S ∧ ∀ t, G.Adj (x t) (x (t + 1)) with hT
   have hTc : k ^ L ≤ T.card := by
-    obtain ⟨m, hm⟩ := hL
-    have h1 := closed_walks G hk m
-    rw [← two_mul] at hm
-    rw [← hm] at h1
     refine h1.trans ?_
     have h2 : ∀ u, (G.adjMatrix ℕ ^ L) u u = (G.finsetWalkLength L u u).card := by
       intro u
@@ -816,10 +814,12 @@ lemma homs_lower [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] {D h L k 
     rw [← card_sigma]
     refine card_le_card_of_injOn (fun p t => p.2.getVert t.val) ?_ ?_
     · rintro ⟨u, p⟩ hp
+      rw [mem_coe, mem_sigma] at hp
+      have huS := hp.1
       have hp : p.length = L := by
-        simpa [SimpleGraph.mem_finsetWalkLength_iff] using hp
+        simpa [SimpleGraph.mem_finsetWalkLength_iff] using hp.2
       rw [mem_coe, hT, mem_filter]
-      refine ⟨mem_univ _, fun t => ?_⟩
+      refine ⟨mem_univ _, by simpa using huS, fun t => ?_⟩
       have h3 := p.adj_getVert_succ (i := t.val) (by rw [hp]; exact t.val_lt)
       change G.Adj (p.getVert t.val) (p.getVert (t + 1).val)
       by_cases h4 : t.val + 1 < L
@@ -833,8 +833,10 @@ lemma homs_lower [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] {D h L k 
         have h7 : p.getVert L = u := by rw [← hp, SimpleGraph.Walk.getVert_length]
         rwa [h7] at h3
     · rintro ⟨u, p⟩ hp ⟨v, q⟩ hq h
-      have hp : p.length = L := by simpa [SimpleGraph.mem_finsetWalkLength_iff] using hp
-      have hq : q.length = L := by simpa [SimpleGraph.mem_finsetWalkLength_iff] using hq
+      have hp : p.length = L := by
+        simpa [SimpleGraph.mem_finsetWalkLength_iff] using (mem_sigma.1 (mem_coe.1 hp)).2
+      have hq : q.length = L := by
+        simpa [SimpleGraph.mem_finsetWalkLength_iff] using (mem_sigma.1 (mem_coe.1 hq)).2
       have h1 : ∀ i < L, p.getVert i = q.getVert i := by
         intro i hi
         have := congrFun h (i : ZMod L)
@@ -847,13 +849,15 @@ lemma homs_lower [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] {D h L k 
       · exact h1 i h3
       · rw [p.getVert_of_length_le (by omega), q.getVert_of_length_le (by omega)]
   have hS : (T.sigma fun x => Fintype.piFinset fun i : Fin h =>
-      G.neighborFinset (x (pos D h L i))).card ≤ (Homs D h L G).card := by
+      G.neighborFinset (x (pos D h L i))).card ≤
+      ((Homs D h L G).filter fun f => f (.inr 0) ∈ S).card := by
     refine card_le_card_of_injOn (fun p => Sum.elim p.2 p.1) ?_ ?_
     · rintro ⟨x, z⟩ hp
       rw [mem_coe, mem_sigma, hT, mem_filter, Fintype.mem_piFinset] at hp
-      rw [mem_coe, mem_homs]
+      rw [mem_coe, mem_filter, mem_homs]
+      refine ⟨?_, hp.1.2.1⟩
       rintro (t | i)
-      · exact hp.1.2 t
+      · exact hp.1.2.2 t
       · exact (G.mem_neighborFinset _ _).1 (hp.2 i)
     · rintro ⟨x, z⟩ _ ⟨x', z'⟩ _ h
       have h1 : x = x' := funext fun t => congrFun h (.inr t)
@@ -868,6 +872,14 @@ lemma homs_lower [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] {D h L k 
       calc k ^ h = ∏ _i : Fin h, k := by simp
         _ ≤ _ := prod_le_prod fun i _ => by
           rw [SimpleGraph.card_neighborFinset_eq_degree]; exact hk _
+
+lemma homs_lower [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] {D h L k : ℕ} [NeZero L]
+    (hk : ∀ v, k ≤ G.degree v) (hL : Even L) : k ^ (L + h) ≤ (Homs D h L G).card := by
+  obtain ⟨m, hm⟩ := hL
+  have h1 := closed_walks G hk m
+  rw [← two_mul] at hm
+  rw [← hm] at h1
+  simpa using homs_lower_on G (D := D) (h := h) hk univ h1
 
 /-! ### Two hooked cycles that overlap -/
 
@@ -1175,8 +1187,9 @@ omit [Fintype V] in
 lemma class_card {D h L : ℕ} [NeZero L] (hD : 2 ≤ D) (hL : L = h * (D - 1)) (hL3 : 3 ≤ L)
     (hh : 0 < h) (p : Equiv.Perm (Fin h) × (Fin h ⊕ ZMod L → V)) (hp : Function.Injective p.2)
     (S : Finset (Equiv.Perm (Fin h) × (Fin h ⊕ ZMod L → V)))
-    (hS : ∀ q ∈ S, Function.Injective q.2 ∧ root q = root p ∧ Ed D h L q.2 ⊆ Ed D h L p.2) :
-    S.card ≤ 2 * h := by
+    (hS : ∀ q ∈ S, Function.Injective q.2 ∧ root q = root p ∧ Ed D h L q.2 ⊆ Ed D h L p.2)
+    (T : Finset (Fin h)) (hT : ∀ q ∈ S, ∀ i, q.2 (.inr 0) = p.2 (.inr (pos D h L i)) → i ∈ T) :
+    S.card ≤ 2 * T.card := by
   have hz : ∀ q ∈ S, (∀ i, ∃ j, q.2 (.inl i) = p.2 (.inl j)) ∧
       ∀ i, ∃ j, p.2 (.inl i) = q.2 (.inl j) := by
     intro q hq
@@ -1190,8 +1203,12 @@ lemma class_card {D h L : ℕ} [NeZero L] (hD : 2 ≤ D) (hL : L = h * (D - 1)) 
   choose! fi fs hf using fun q (hq : q ∈ S) => (ht q hq).2
   have hroot : Function.Injective (root p) := by
     intro i j hij; exact p.1.symm.injective (Sum.inl_injective (hp hij))
-  have h1 : S.card ≤ (univ : Finset (Fin h × Bool)).card := by
-    refine card_le_card_of_injOn (fun q => (fi q, fs q)) (fun _ _ => mem_univ _) ?_
+  have h1 : S.card ≤ (T ×ˢ (univ : Finset Bool)).card := by
+    refine card_le_card_of_injOn (fun q => (fi q, fs q)) (fun q hq => ?_) ?_
+    · rw [mem_coe] at hq
+      refine mem_coe.2 (mem_product.2 ⟨hT q hq _ ?_, mem_univ _⟩)
+      have h2 := hf q hq 0
+      simpa using h2
     intro q hq q' hq' h
     rw [mem_coe] at hq hq'
     simp only [Prod.mk.injEq] at h
@@ -1209,7 +1226,7 @@ lemma class_card {D h L : ℕ} [NeZero L] (hD : 2 ≤ D) (hL : L = h * (D - 1)) 
       apply hroot
       rw [← (hS q hq).2.1, ← root_apply, h3 i, root_apply, (hS q' hq').2.1, (hS q hq).2.1]
     exact Prod.ext h5 h4
-  rw [card_univ, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool] at h1
+  rw [card_product, card_univ, Fintype.card_bool] at h1
   omega
 
 omit [DecidableEq V] [Fintype V] in
@@ -1458,15 +1475,22 @@ lemma two_card {G : SimpleGraph V} [DecidableRel G.Adj] {D h L B k s : ℕ} [NeZ
     rw [e1, e2] at hw
     exact hw
 
-/-- The main inequality when there is no small core. -/
-lemma main_ineq [Nonempty V] {G : SimpleGraph V} [DecidableRel G.Adj] {D h L B k n : ℕ}
-    [NeZero L] (hD : 2 ≤ D) (hL : L = h * (D - 1)) (hL2 : 2 * D + 2 ≤ L) (hev : Even L)
+/-- The main inequality when there is no small core. Only cycles with property `St` are used, with labellings
+in `P`. `T` contains the hooks at which another such cycle can start, and `R` all root tuples. -/
+lemma main_gen [Nonempty V] {G : SimpleGraph V} [DecidableRel G.Adj] {D h L B k n : ℕ}
+    [NeZero L] (hD : 2 ≤ D) (hL : L = h * (D - 1)) (hL2 : 2 * D + 2 ≤ L)
     (hn1 : 1 ≤ n) (hn2 : D = 2 → 2 ≤ n)
     (hk : 1 ≤ k) (hg : ((2 * D + 1 : ℕ) : ℕ∞) ≤ G.egirth) (hn : Fintype.card V ≤ B * k ^ D)
-    (hlow : ∀ v, k ≤ G.degree v) (hdeg : ∀ v, G.degree v ≤ B * k) (hB : 1 ≤ B)
-    (hcore : ∀ W : Finset V, W.card ≤ h + (n + 1) * L → ¬ IsCore D G W) :
-    h.factorial * k ^ (D * h) ≤ 2 * h * n * Fintype.card V ^ h +
-      (h.factorial * ((h + L) ^ (h + L) * B ^ (h + L)) + h.factorial * h.factorial *
+    (hdeg : ∀ v, G.degree v ≤ B * k) (hB : 1 ≤ B)
+    (hcore : ∀ W : Finset V, W.card ≤ h + (n + 1) * L → ¬ IsCore D G W)
+    (St : (Fin h ⊕ ZMod L → V) → Prop) [DecidablePred St] (P : Finset (Equiv.Perm (Fin h)))
+    (T : Finset (Fin h)) (R : Finset (Fin h → V))
+    (hSt : k ^ (L + h) ≤ ((Homs D h L G).filter St).card)
+    (hT : ∀ f ∈ Homs D h L G, ∀ g ∈ Homs D h L G, St f → St g →
+      ∀ i, g (.inr 0) = f (.inr (pos D h L i)) → i ∈ T)
+    (hR : ∀ σ ∈ P, ∀ f ∈ Homs D h L G, St f → root (σ, f) ∈ R) :
+    P.card * k ^ (D * h) ≤ 2 * T.card * n * R.card +
+      (P.card * ((h + L) ^ (h + L) * B ^ (h + L)) + h.factorial * h.factorial *
         ((h + 2 * L) ^ (h + 2 * L) * B ^ (h + 2 * L))) * k ^ (D * h - 1) := by
   classical
   have hh : 0 < h := by
@@ -1482,28 +1506,31 @@ lemma main_ineq [Nonempty V] {G : SimpleGraph V} [DecidableRel G.Adj] {D h L B k
   have hdeg' : ∀ v : V, (univ.filter (fun w => G.Adj v w)).card ≤ B * k := fun v => by
     have := hdeg v
     rwa [← SimpleGraph.card_neighborFinset_eq_degree, SimpleGraph.neighborFinset_eq_filter] at this
-  set Inj := (Homs D h L G).filter Function.Injective with hInj
+  set Inj := ((Homs D h L G).filter St).filter Function.Injective with hInj
   have hI : k ^ (D * h) ≤ Inj.card +
       (h + L) ^ (h + L) * B ^ (h + L) * k ^ (D * h - 1) := by
-    have h1 := homs_lower G (D := D) (h := h) hlow hev
-    have h2 : Inj.card + ((Homs D h L G).filter fun f => ¬ Function.Injective f).card =
-        (Homs D h L G).card := by
-      rw [hInj]; convert card_filter_add_card_filter_not (s := Homs D h L G) Function.Injective
+    have h1 := hSt
+    have h2 : Inj.card + (((Homs D h L G).filter St).filter fun f => ¬ Function.Injective f).card =
+        ((Homs D h L G).filter St).card := by
+      rw [hInj]; convert card_filter_add_card_filter_not (s := (Homs D h L G).filter St) Function.Injective
     have hcX : Fintype.card (Fin h ⊕ ZMod L) = h + L := by
       rw [Fintype.card_sum, Fintype.card_fin, ZMod.card]
     have : Nonempty (Fin h ⊕ ZMod L) := ⟨.inr 0⟩
     have h3 := hom_count (F₁ D h L) (t := D * h - 1) hD hk hg hn hdeg' hB hcore
-      (by rw [hcX]; omega) ((Homs D h L G).filter fun f => ¬ Function.Injective f)
-      (fun f hf => mem_homs.1 (mem_filter.1 hf).1)
+      (by rw [hcX]; omega) (((Homs D h L G).filter St).filter fun f => ¬ Function.Injective f)
+      (fun f hf => mem_homs.1 (mem_filter.1 (mem_filter.1 hf).1).1)
       (fun f hf => weight₁ hD hL hL2 f (mem_filter.1 hf).2)
     rw [hcX] at h3
     rw [hDh] at h3 ⊢
     omega
-  set Q := (univ : Finset (Equiv.Perm (Fin h))) ×ˢ Inj with hQ
-  have hQc : Q.card = h.factorial * Inj.card := by
-    rw [hQ, card_product, card_univ, Fintype.card_perm, Fintype.card_fin]
+  set Q := P ×ˢ Inj with hQ
+  have hQc : Q.card = P.card * Inj.card := by
+    rw [hQ, card_product]
   have hQm : ∀ p ∈ Q, p.2 ∈ Homs D h L G ∧ Function.Injective p.2 := fun p hp =>
-    mem_filter.1 (mem_product.1 hp).2
+    have h1 := mem_filter.1 (mem_product.1 hp).2
+    ⟨(mem_filter.1 h1.1).1, h1.2⟩
+  have hQs : ∀ p ∈ Q, St p.2 := fun p hp =>
+    (mem_filter.1 (mem_filter.1 (mem_product.1 hp).2).1).2
   let Cl := fun p p' : Equiv.Perm (Fin h) × (Fin h ⊕ ZMod L → V) =>
     p' ∈ Q ∧ root p' = root p ∧ Meet p' p ∧ ¬ Ed D h L p'.2 ⊆ Ed D h L p.2
   set Bad := Q.filter fun p => ∃ p', Cl p p' with hBad
@@ -1551,21 +1578,23 @@ lemma main_ineq [Nonempty V] {G : SimpleGraph V} [DecidableRel G.Adj] {D h L B k
     refine (sum_le_card_nsmul _ _ _ fun st _ =>
       two_card hD hL hL3 hk hg hn hdeg' hB hcore hsz st.1 st.2).trans (le_of_eq ?_)
     rw [card_univ, Fintype.card_prod, Fintype.card_perm, Fintype.card_fin, smul_eq_mul]
-  have hGoodc : Good.card ≤ 2 * h * n * Fintype.card V ^ h := by
+  have hGoodc : Good.card ≤ 2 * T.card * n * R.card := by
     by_contra hcon
     push Not at hcon
-    have hcd : (univ : Finset (Fin h → V)).card = Fintype.card V ^ h := by
-      rw [card_univ, Fintype.card_fun, Fintype.card_fin]
     obtain ⟨z, _, hz⟩ := exists_lt_card_fiber_of_mul_lt_card_of_maps_to
-      (s := Good) (t := (univ : Finset (Fin h → V))) (f := root) (n := 2 * h * n)
-      (fun _ _ => mem_univ _) (by rw [hcd, mul_comm]; exact hcon)
+      (s := Good) (t := R) (f := root) (n := 2 * T.card * n)
+      (fun p hp => by
+        have h1 := (mem_filter.1 hp).1
+        exact hR p.1 (mem_product.1 h1).1 p.2 (hQm p h1).1 (hQs p h1)) (by rw [mul_comm]; exact hcon)
     set S := Good.filter fun p => root p = z with hS
     have hSQ : ∀ p ∈ S, p ∈ Q ∧ root p = z ∧ ¬ ∃ p', Cl p p' := fun p hp => by
       have h1 := mem_filter.1 hp
       exact ⟨(mem_filter.1 h1.1).1, h1.2, (mem_filter.1 h1.1).2⟩
-    obtain ⟨g, hg1, hg2⟩ := greedy S Meet (fun a b ⟨t, t', h⟩ => ⟨t', t, h.symm⟩) (2 * h)
+    obtain ⟨g, hg1, hg2⟩ := greedy S Meet (fun a b ⟨t, t', h⟩ => ⟨t', t, h.symm⟩) (2 * T.card)
       (fun p hp => by
-        refine class_card hD hL hL3 hh p (hQm p (hSQ p hp).1).2 _ fun q hq => ?_
+        refine class_card hD hL hL3 hh p (hQm p (hSQ p hp).1).2 _ (fun q hq => ?_) T
+          fun q hq => hT _ (hQm p (hSQ p hp).1).1 _ (hQm q (hSQ q (mem_filter.1 hq).1).1).1
+            (hQs p (hSQ p hp).1) (hQs q (hSQ q (mem_filter.1 hq).1).1)
         rw [mem_filter] at hq
         obtain ⟨hq1, hq2, hq3⟩ := hSQ q hq.1
         refine ⟨(hQm q hq1).2, hq2.trans (hSQ p hp).2.1.symm, ?_⟩
@@ -1578,11 +1607,26 @@ lemma main_ineq [Nonempty V] {G : SimpleGraph V} [DecidableRel G.Adj] {D h L B k
       (fun c hc => mem_homs.1 (hQm _ (hSQ _ (hg1 c hc)).1).1)
       (fun c hc d hd hcd t t' h => hg2 c hc d hd hcd ⟨t, t', h⟩)
     exact hcore U hU1 hU2
-  have h1 := Nat.mul_le_mul_left h.factorial hI
+  have h1 := Nat.mul_le_mul_left P.card hI
   rw [Nat.mul_add, ← hQc, ← hsplit] at h1
   calc _ ≤ _ := h1
     _ ≤ _ := Nat.add_le_add_right (Nat.add_le_add hBadc hGoodc) _
     _ = _ := by ring
+
+/-- The main inequality, with all hooked cycles. -/
+lemma main_ineq [Nonempty V] {G : SimpleGraph V} [DecidableRel G.Adj] {D h L B k n : ℕ}
+    [NeZero L] (hD : 2 ≤ D) (hL : L = h * (D - 1)) (hL2 : 2 * D + 2 ≤ L) (hev : Even L)
+    (hn1 : 1 ≤ n) (hn2 : D = 2 → 2 ≤ n)
+    (hk : 1 ≤ k) (hg : ((2 * D + 1 : ℕ) : ℕ∞) ≤ G.egirth) (hn : Fintype.card V ≤ B * k ^ D)
+    (hlow : ∀ v, k ≤ G.degree v) (hdeg : ∀ v, G.degree v ≤ B * k) (hB : 1 ≤ B)
+    (hcore : ∀ W : Finset V, W.card ≤ h + (n + 1) * L → ¬ IsCore D G W) :
+    h.factorial * k ^ (D * h) ≤ 2 * h * n * Fintype.card V ^ h +
+      (h.factorial * ((h + L) ^ (h + L) * B ^ (h + L)) + h.factorial * h.factorial *
+        ((h + 2 * L) ^ (h + 2 * L) * B ^ (h + 2 * L))) * k ^ (D * h - 1) := by
+  have h1 := main_gen hD hL hL2 hn1 hn2 hk hg hn hdeg hB hcore (fun _ => True) univ univ univ
+    (by simpa using homs_lower G (D := D) (h := h) hlow hev) (fun _ _ _ _ _ _ _ _ => mem_univ _)
+    (fun _ _ _ _ _ => mem_univ _)
+  simpa only [card_univ, Fintype.card_perm, Fintype.card_fin, Fintype.card_fun] using h1
 
 end Hooked
 

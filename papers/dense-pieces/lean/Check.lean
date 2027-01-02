@@ -9,6 +9,9 @@ open DensePieces
 #print axioms HookedCycles.exists_small_core
 #print axioms HookedCycles.girth_five
 #print axioms HookedCycles.girth_seven
+#print axioms HookedCycles.bipartite_odd
+#print axioms HookedCycles.bipartite_even
+#print axioms HookedCycles.bipartite_two
 #check @five_graphs_57
 #check @dense_sixteen
 #check @HookedCycles.exists_small_core

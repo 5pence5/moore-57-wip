@@ -585,7 +585,8 @@ theorem main (hG : Five G k) (hk : 1 ≤ k) (hg : 5 ≤ G.egirth) (hn : Fintype.
       (fun p hp => by
         have hinj := (mem_Wh.1 (hQm p (hSQ p hp).1)).2.1
         rw [← card_image_of_injOn (hui.mono (filter_subset _ _))]
-        refine class_card (D := 2) (h := 5) (L := 5) le_rfl (by norm_num) (by norm_num) (by norm_num) (u p) hinj _ ?_
+        refine class_card (D := 2) (h := 5) (L := 5) le_rfl (by norm_num) (by norm_num) (by norm_num) (u p) hinj _ ?_ univ
+          (fun _ _ _ _ => mem_univ _)
         intro q' hq'
         obtain ⟨q, hq, rfl⟩ := mem_image.1 hq'
         rw [mem_filter] at hq
