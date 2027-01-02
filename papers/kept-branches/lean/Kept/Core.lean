@@ -35,6 +35,12 @@ structure Sys (L X E : Type*) [Fintype L] [Fintype X] [Fintype E] (J N : L → L
 variable {L X E X' E' : Type*} [Fintype L] [Fintype X] [Fintype E] [Fintype X'] [Fintype E']
   {J N : L → L → Prop} {t : ℕ}
 
+/-- No short cycles among erased leaves. -/
+structure Sys.Tight (S : Sys L X E J N t) : Prop where
+  tri : ∀ x y z, S.M x y → S.M x z → ¬ S.M y z
+  sqr : ∀ x y z w, x ≠ y → S.M x z → S.M y z → S.M x w → S.M y w → z = w
+  mix : ∀ x y p z, x ≠ y → S.I x p → S.I y p → S.M x z → ¬ S.M y z
+
 namespace Sys
 
 /-- The trace of an erased leaf. -/
@@ -262,14 +268,14 @@ theorem br_imp (S : Sys L X E J N t) (S' : Sys L X' E' J N t) {f : X → X'} (hi
   · obtain ⟨z, rfl⟩ := hi z
     exact hxy (S.mate_unique z x y (S.symm _ _ ((hM x z).1 h1)) (S.symm _ _ ((hM y z).1 h2)) h)
 
-/-- **The erased part is determined.** -/
-theorem unique [Nonempty L] (S : Sys L X E J N t) (S' : Sys L X' E' J N t)
-    (hc : Fintype.card E = Fintype.card E') (ht : (Fintype.card E - 1) ^ 2 ≤ t)
-    (ht' : Fintype.card E < t) :
+/-- **The erased part is determined** as soon as the traces are. -/
+theorem unique_of [Nonempty L] (S : Sys L X E J N t) (S' : Sys L X' E' J N t)
+    (hc : Fintype.card E = Fintype.card E') (ht' : Fintype.card E < t)
+    (h1 : ∀ b, ∃ x, S'.tr x = S.tr b) (h1' : ∀ b, ∃ x, S.tr x = S'.tr b) :
     ∃ (ψ : X ≃ X') (ε : E ≃ E'), (∀ x p, S'.I (ψ x) p ↔ S.I x p) ∧
       (∀ x y, S'.M (ψ x) (ψ y) ↔ S.M x y) ∧ ∀ x, S'.br (ψ x) = ε (S.br x) := by
-  choose f hf using S.exists_tr S' hc (hc ▸ ht) (hc ▸ ht')
-  choose g hg using S'.exists_tr S hc.symm ht ht'
+  choose f hf using h1
+  choose g hg using h1'
   rcases Nat.lt_or_ge t 2 with h2 | h2
   · have hE : Fintype.card E = 0 := by omega
     have : IsEmpty E := Fintype.card_eq_zero_iff.1 hE
@@ -297,6 +303,14 @@ theorem unique [Nonempty L] (S : Sys L X E J N t) (S' : Sys L X' E' J N t)
   · have := b1 (x := r (S.br (g (r' e)))) (y := g (r' e)) (hr _)
     simp only; rw [this, fg, hr']
   · exact (b1 (hr _)).symm
+
+/-- **The erased part is determined.** -/
+theorem unique [Nonempty L] (S : Sys L X E J N t) (S' : Sys L X' E' J N t)
+    (hc : Fintype.card E = Fintype.card E') (ht : (Fintype.card E - 1) ^ 2 ≤ t)
+    (ht' : Fintype.card E < t) :
+    ∃ (ψ : X ≃ X') (ε : E ≃ E'), (∀ x p, S'.I (ψ x) p ↔ S.I x p) ∧
+      (∀ x y, S'.M (ψ x) (ψ y) ↔ S.M x y) ∧ ∀ x, S'.br (ψ x) = ε (S.br x) :=
+  S.unique_of S' hc ht' (S.exists_tr S' hc (hc ▸ ht) (hc ▸ ht')) (S'.exists_tr S hc.symm ht ht')
 
 end Sys
 end Kept

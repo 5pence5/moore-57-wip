@@ -80,7 +80,11 @@ CHECKS = {
         "papers/planes-and-spaces/check_spaces.py",
         "papers/planes-and-spaces/check_cube.py",
     ),
-    "branches": ("papers/kept-branches/check_branches.py",),
+    "branches": (
+        "papers/kept-branches/check_branches.py",
+        "papers/kept-branches/check_forty_eight.py",
+        "papers/kept-branches/test_facts.py",
+    ),
 }
 
 
