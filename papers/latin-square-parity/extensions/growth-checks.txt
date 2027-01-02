@@ -1,0 +1,11 @@
+Aggregate: q=28, t=7, u=5, n=201. Tested 8 full 4-column arrays. Rank 6/6.
+Aggregate: q=43, t=7, u=5, n=306. Tested 8 full 4-column arrays. Rank 6/6.
+Labelled: k=3, n=1568, t=137, u=61. Used 5115 distinct slots. Rank 4703/4703.
+Labelled: k=4, n=4046, t=353, u=163. Used 33780 distinct slots. Rank 32365/32365.
+k=4: 60 integer parameter choices verified, including both parities of N and q.
+k=12: 60 integer parameter choices verified, including both parities of N and q.
+k=40: 60 integer parameter choices verified, including both parities of N and q.
+k=100: 60 integer parameter choices verified, including both parities of N and q.
+k=250: 60 integer parameter choices verified, including both parities of N and q.
+k=500: 60 integer parameter choices verified, including both parities of N and q.
+Passed.

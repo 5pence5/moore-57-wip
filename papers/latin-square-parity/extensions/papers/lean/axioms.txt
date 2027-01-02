@@ -1,0 +1,5 @@
+'MolsParity.parityVector_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCorrection.pathCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineCorrection.pathNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedSwitches.pathPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnectedSwitches.connectedSums' depends on axioms: [propext, Classical.choice, Quot.sound]

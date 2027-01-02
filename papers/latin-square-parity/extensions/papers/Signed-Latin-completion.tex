@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[scaled=.93]{helvet}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{162E43}
+\definecolor{teal}{HTML}{00675D}
+\definecolor{slate}{HTML}{486078}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={AI-generated research draft}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OA}{\operatorname{OA}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\bit}{\mathbb F_2}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand\arraystretch{1.15}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 0.5pt}
+\setlength{\parindent}{1.05em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{slate}\running}
+\rhead{\small\sffamily\color{slate}Research draft \enspace / \enspace January 2027}
+\lfoot{\footnotesize\sffamily\color{slate}Orthogonal arrays \quad\textbullet\quad Working Paper 8 \enspace / \enspace \series}
+\rfoot{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\paper}[2]{\hypersetup{pdftitle={#2}}
+\begin{document}\color{ink}
+\noindent{\small\bfseries\sffamily\color{teal}LATIN SQUARES \quad / \quad \series}\par\vspace{9pt}
+\noindent{\raggedright\Huge\bfseries #1\par}\vspace{8pt}
+\noindent{\sffamily\small\color{slate}AI-generated working paper for the project of Jack Eames \quad / \quad January 2027}\par
+\smallskip\noindent{\footnotesize\color{slate}AI generated the research, arguments, checks and text. Jack Eames claims no credit for the mathematics. The draft awaits independent review.}\par\vspace{6pt}}
+\newcommand{\running}{Completion with prescribed line signs}
+\newcommand{\series}{Extension II}
+\paper{Completing partial Latin squares with prescribed line signs}{Completing partial Latin squares with prescribed line signs}
+
+\begin{abstract}
+For each fixed width $k$, let $d_k(n)$ be the largest load at which every partial orthogonal array of order $n$ extends. We show that requiring every compatible pattern of individual line signs reduces this threshold by at most a constant depending on $k$. For a single Latin square the proof gives a loss of at most $172$. Below the ordinary threshold by any fixed positive fraction of $n$, every pattern has $n^{\Omega(n^2)}$ completions. The proof reserves small arrays in the unused pairs. Once an ordinary completion has been found, independent binary changes in those arrays give all the required signs.
+\end{abstract}
+
+\section{Statement}
+
+A partial $\OA(k,n)$ is a set of words on $k$ labelled alphabets of size $n$ with no repeated pair in any two columns. Its \emph{load} is the maximum number of words through one label in one part. An array is complete when every pair occurs. Its $n^2$ words encode $k-2$ mutually orthogonal Latin squares by treating the first two coordinates as row and column. We count arrays as sets of words, with the alphabet labels fixed.
+
+For one Latin square the signs are the parities of the permutations of symbols in each row and column and of the permutations taking row to column for each fixed symbol. In bits, with $1$ odd, the condition is
+\begin{equation}\label{eq:one}
+ \sum_x r_x+\sum_y c_y+\sum_z u_z=\binom n2\pmod2.
+\end{equation}
+For general $k$ the precise compatibility condition is given in Section \ref{sec:signs}. The signs may be prescribed at every label of every part.
+
+Write $d_k(n)$ for the largest $d\in\{0,\ldots,n\}$ for which every partial array of load at most $d$ has a completion. Write $d_k^\mathrm{sign}(n)$ for the analogous threshold with any compatible signs prescribed. Use $-1$ if even the empty instance fails. These thresholds compare the same input convention. We give a second convention for partly specified cells in Section \ref{sec:cells}.
+
+\begin{theorem}\label{thm:threshold}
+For every fixed $k\ge3$, there is a constant $C_k$ such that for every sufficiently large $n$,
+\[
+  d_k(n)-C_k\ \le\ d_k^\mathrm{sign}(n)\ \le\ d_k(n)\
+           \le\ \left\lfloor\frac{n}{k+1}\right\rfloor .
+\]
+One can take $C_3=172$. In particular the two thresholds divided by $n$ have the same lower and upper limits.
+\end{theorem}
+
+\begin{corollary}\label{cor:many}
+Suppose $k$ is fixed and $d_k(n)\ge(c+\epsilon)n$ for all sufficiently large $n$, for some $c\ge0$, $\epsilon>0$. Then every partial array of load at most $cn$ has at least $n^{\gamma n^2}$ different completions of each compatible profile, for some $\gamma=\gamma(k,\epsilon)>0$ and all sufficiently large $n$. For one square this applies at $c=0.231$. For $k\ge4$ it applies to every fixed $c<1/(30k^2)$.
+\end{corollary}
+
+The Daykin--H\"aggkvist conjecture concerns load $n/4$ in an ordinary partial Latin square. Theorem \ref{thm:threshold} would transfer an affirmative answer up to a bounded additive loss. It does not resolve the endpoint. Greenhill, Kopfov\'a, Kwan and Petrova \cite{green} give a much more precise probability for each compatible sign pattern of an unrestricted random Latin square. Our point of departure is a specified partial array and, for $k>3$, simultaneous line prescriptions involving different squares. The aggregate construction of Working Paper 8 \cite{wp} supplies one of the two local operations.
+
+\section{Sign parameters}\label{sec:signs}
+
+Temporarily order the words. Write $s_{ij}$ for the sign bit of projection to $(i,j)$ with pairs ordered lexicographically. Reversing the pair interchanges $\binom n2$ disjoint pairs of positions. Reordering the words affects every bit equally. Following the aggregate framework of \cite{fhw}, we have
+\begin{equation}\label{eq:rev}
+ s_{ji}=s_{ij}+\binom n2\quad\text{in }\bit.
+\end{equation}
+Choose a reference $b_i\ne i$ for each $i$. On the line $i=x$, let $p_{ij}(x)$ be the sign of the map from the $b_i$ alphabet to the $j$ alphabet, for $j\notin\{i,b_i\}$. Put $p_{i b_i}(x)=0$. The sign for another source $\ell$ and target $j$ equals $p_{i\ell}(x)+p_{ij}(x)$.
+
+Call $p$ compatible if there are bits $s$ satisfying \eqref{eq:rev} and
+\begin{equation}\label{eq:sums}
+ \sum_x p_{ij}(x)=s_{i b_i}+s_{ij}.
+\end{equation}
+Indeed composing the inverse of the $(i,b_i)$ projection with the $(i,j)$ projection acts separately on the $i$-lines, so every array satisfies this rule. For $k=3$ it is equivalent to \eqref{eq:one}. For general $k$, the map from differences of edge assignments to differences of these totals has kernel exactly the common flip. At every vertex all incident edge differences in the kernel agree, and the complete graph is connected. Consequently the affine space of profiles has dimension
+\begin{equation}\label{eq:dim}
+ D=k(k-2)(n-1)+\binom k2-1 .
+\end{equation}
+In particular it has dimension $3n-1$ for one square. A new choice of reference is just an invertible change of coordinates on the line data.
+
+\section{Two local changes}
+
+A block of order $q$ consists of a complete array on $q$ labels in each part. Replacing a block by any other array on its label sets affects no outside pairs. On every shared line the old and new permutations agree outside a fixed domain, and take that domain onto the same local image. Their sign difference is the local sign difference. The same applies to projection signs if we keep fixed word positions for the block. Blocks using disjoint cross-part pairs can therefore be switched independently. They may share vertices.
+
+\begin{lemma}[Controlling the sums]\label{lem:sums}
+There are $\binom k2-1$ binary block choices of bounded order whose changes on line totals form a basis of the possible differences in \eqref{eq:sums}. For $k=3$ they have order three.
+\end{lemma}
+\begin{proof}
+For $k\ge4$ choose an odd prime $q\ge 2k$. Use the field array $(u+a_i v)_i$ on $\F_q$ for distinct slopes. The sign of a linear bijection of $\F_q^2$ is given by the quadratic character of its determinant. Transvections have odd order, while multiplication by a primitive element in one component acts by $q$ cycles of the even length $q-1$ off the zero component. These generate the linear group. A two-column projection thus has sign given by $\chi(a_j-a_i)$.
+
+For a designated pair $ij$, change $a_i$ from $0$ to $1$, taking $a_j$ with $\chi(a_j(a_j-1))=-1$ and all other fixed slopes with this character $+1$. There are $(q-1)/2$ negative and $(q-3)/2$ positive options by the bijection $x\mapsto(x-1)/x$ off $0,1$. Only that edge changes. Omitting any one edge gives a basis modulo the common flip. For $k=3$ instead transpose two labels of one coordinate inside an order-three block. Its two incident edge bits change, equivalent to flipping the opposite edge modulo the common flip.
+\end{proof}
+
+\begin{lemma}[Controlling two labels]\label{lem:pairs}
+For any type $(i,j)$ and two prescribed labels of part $i$, there is a binary block choice that changes exactly those two bits of $p_{ij}$ and no other line bits. The order depends only on $k$ and can be four for $k=3$.
+\end{lemma}
+\begin{proof}
+For $k\ge4$ take a product of two linear arrays of the same odd prime order $p\ge k$. A label has a coarse and fine component. Each line permutation is affine in both components. Its sign is constant as the fixed label varies because translations have odd order.
+
+Inside the order-$p$ array of one coarse word transpose two fine labels of coordinate $j$. Among the types fixed at $i$ this changes just type $(i,j)$, and exactly for labels in the corresponding coarse group. Now choose one of these labels and two labels outside that group. Between the two block choices perform a 3-cycle on them in coordinate $i$. This moves the exceptional value from the first to the second chosen label. Other types at $i$ remain constant and a line fixed in another part sees at most an even permutation of its source or target. Initial relabelling places the two changed positions at the anchors requested. The local transposition in $j$ is present in \emph{both} choices.
+
+For $k=3$ use the addition table of $\mathbb Z/4\mathbb Z$. In each direction two lines have either sign, since translation by one is odd, and the symbol maps are translations after inversion. The same 3-cycle works.
+\end{proof}
+
+\begin{proposition}\label{prop:basis}
+Reserve the blocks of Lemma \ref{lem:sums} and, for each type $(i,j)$, one block from Lemma \ref{lem:pairs} for each successive pair in a path through the $n$ labels of $i$. If these blocks share no cross-part pairs and the default choices extend, holding the exterior fixed gives exactly one choice per compatible profile.
+\end{proposition}
+\begin{proof}
+The sum changes determine the first choices uniquely. The remaining error on every type has even sum. On an ordered path an even vector $d_1,\ldots,d_n$ has the unique expansion with coefficient $d_1+\cdots+d_\ell$ on edge $\ell,\ell+1$. This corrects all residuals independently. The number of choices in bits is exactly \eqref{eq:dim}.
+\end{proof}
+
+\section{Reserving the blocks}
+
+We regard each label as a vertex in its own part and a word as a transversal clique. The unused graph comprises all pairs between distinct parts which have not yet been covered.
+
+\begin{lemma}[Space bound]\label{lem:space}
+For fixed $k$ and all sufficiently large $n$, $d_k(n)\le\lfloor n/(k+1)\rfloor$.
+\end{lemma}
+\begin{proof}
+Adapt the obstruction in \cite{barber}, Proposition 3.1, with the removed edges already partitioned into words. In each part use the same $k-1$ colours with sizes $m_a$ differing by at most one. Put $d=\lfloor n/(k+1)\rfloor+1$. Within each colour prescribe $d$ parallel classes using an $\OA(k+1,m_a)$, by fixing the last coordinate at $d$ different values and deleting it. Here $m_a\ge d$ for large $n$, and existence for fixed width follows from the complete-host case of \cite{barber}. Each vertex has load $d$.
+
+Every further word repeats a colour. For $E=\binom{k}{2}$, the demand for same-colour pairs minus the remaining supply is at least
+\[
+ n^2-nd-E\left(\sum_a m_a^2-nd\right)
+ =(E-1)n\left(d-\frac{n}{k+1}\right)-O_k(1)>0,
+\]
+since $\sum_a m_a^2=n^2/(k-1)+O_k(1)$ and the parenthesis is at least $1/(k+1)$. Thus there is no completion.
+\end{proof}
+
+\begin{lemma}[Dense boxes]\label{lem:boxes}
+For fixed positive integers $k,H$ and $\eta>0$, a family of at least $\eta n^k$ ordered tuples from $k$ parts of size $n$ contains a product of $H$-sets, one per part, for all large $n$.
+\end{lemma}
+\begin{proof}
+Induct from $k=1$. At least $(\eta/2)n^{k-1}$ prefixes admit at least $\eta n/2$ extensions, since each admits at most $n$. Count pairs of a prefix and an $H$-set of its extensions. Averaging over the at most $\binom nH$ sets gives a common $H$-set with a positive proportion of prefixes, to which the induction hypothesis applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:threshold}]
+Let $H$ be the largest local order in the two switch lemmas. Each block has either no anchors or a prescribed pair in one part. A vertex is anchored at most $2(k-2)$ times because each path has maximum degree two. Choose a constant integer $L$ with $HD/L\le\delta n$ for large $n$, for a fixed $\delta<1/(k+1)$. Put $C_k=H(L+2(k-2))$.
+
+Begin with a partial array of load at most $d_k(n)-C_k$. If this number is negative the claimed lower bound is vacuous. Insert the default blocks successively, excluding any vertex from \emph{unanchored} use after $L$ such appearances. At most $\delta n$ vertices are excluded in any part. Anchors remain eligible as anchors. Every reserved block of order $q$ adds exactly $q$ to the load of a vertex it uses. Hence at every stage the load is at most $d_k(n)\le n/(k+1)$ by Lemma \ref{lem:space}. Each vertex is therefore missing at most $n/(k+1)$ neighbours in any other part.
+
+If there are anchors, choose one eligible vertex in each other part and then an additional eligible vertex in the anchor part, distinct from both anchors. Require all cross-part pairs to be unused, including pairs to the anchors. Without anchors choose one vertex in each part in any order. Each step sees at most $k$ previous vertices in other parts, including the two anchors if applicable. There are at least
+\[
+  n-\delta n-kn/(k+1)-2=\Omega_k(n)
+\]
+choices. Lemma \ref{lem:boxes} now gives a complete grid in the unused graph, with every required adjacency to the anchors. Adjoin them and trim to the desired order in each part. This places the next block.
+
+Once all blocks are inserted the definition of $d_k(n)$ gives an ordinary completion. Proposition \ref{prop:basis} supplies the signs. The other threshold inequality follows by forgetting signs.
+
+For $k=3$ one can count only unanchored appearances. There are two order-three blocks and $3(n-1)$ order-four blocks. Exactly $2(n-1)$ appearances per part are anchors. Thus at most $6+12(n-1)-2(n-1)=10n-4$ unanchored appearances occur per part. Take $L=41$, since $10/41<1/4$, and $H=4$. This gives $C_3=4(41+2)=172$.
+\end{proof}
+
+\section{Multiplicity and partly specified cells}\label{sec:cells}
+
+\begin{proof}[Proof of Corollary \ref{cor:many}]
+Set $b=\lfloor\epsilon n/2\rfloor$ and $\ell=\lfloor bn/(2k)\rfloor$. Greedily add $\ell$ complete words using unused pairs, never giving a vertex more than $b$ new incidences. At any stage at most $\ell/b\le n/(2k)$ vertices per part have reached their cap. In choosing the next word each part has at least
+\[
+ n-n/(2k)-(k-1)n/(k+1)=\alpha_k n>0
+\]
+eligible choices by Lemma \ref{lem:space}. The total load remains at most $(c+\epsilon/2)n\le d_k(n)-C_k$ for large $n$. Each of at least $(\alpha_k n)^{k\ell}$ ordered histories thus has a completion with the required signs. Any one completion contains at most $n^{2\ell}$ such histories. Dividing gives
+\[
+ (\alpha_k^k n^{k-2})^\ell \ge n^{\gamma n^2}
+\]
+for some $\gamma>0$ depending only on $k,\epsilon$.
+
+For the numerical instances, deleting complete words leaves a balanced $k$-partite graph with equal degrees from each vertex into all other parts and partite minimum degree at least $n$ minus the load. An integral transversal clique decomposition is precisely a completion. For $k\ge4$ apply \cite{long}, Corollary 1.2, with a small positive margin above $c$. For $k=3$, the strict fractional threshold $\widehat\delta_{K_3}^*<0.769$ of Allsop et al.\ \cite{allsop}, reported immediately before Corollary 1.2 in \cite{long}, and the integral transfer \cite{barber}, Corollary 1.6, give a fixed margin above $0.231$ in the load. The strict inequality is needed for this endpoint. The ordinary guarantee at exactly $0.231n$ alone would yield the signed existence assertion at $\lfloor0.231n\rfloor-172$.
+\end{proof}
+
+\paragraph{Partly specified cells.}
+One can also permit a row-column cell containing just some of the $k-2$ symbols. Treat all specified data for a cell as one partial word including the row and column, and forbid repetition of a specified pair across partial words. Load counts one incidence at each specified vertex, including row and column. With both thresholds defined using this convention, Theorem \ref{thm:threshold} still holds. The space obstruction uses complete words. In the packing proof forbid every specified pair. Each partial word through a vertex removes at most one neighbour in each other part, so the estimates are unchanged. After completion every specified cell lies outside the blocks because its row-column pair was forbidden. Switching therefore retains even the partly specified entries. The same counting argument works whenever the ordinary threshold under this convention has positive slack. A positive constant for fixed $k$ follows from \cite{barber}, Theorem 1.4. We use the explicit $1/(30k^2)$ comparison only for complete words.
+
+\paragraph{Independent prescriptions on the squares.}
+The row, column and symbol signs of each square may be specified separately subject to \eqref{eq:one} for that square. Each triangle with the row and column parts shares only their common edge with every other such triangle. Fix this edge once. Equation \eqref{eq:sums} on each triangle then determines the other two edge bits, consistently by \eqref{eq:one}. Use the column as reference for the row and the row as reference for all other parts. Unspecified edge bits can be chosen arbitrarily subject to reversal and new line lists chosen to have the required totals.
+
+\section{Finite tests and the verification boundary}
+
+The proof of the asymptotic theorem does not require a computer search. The following finite check instead tests whether the individual switches still generate the predicted dimension when assembled into full arrays with fixed cells.
+
+In \texttt{complete.py}, use the outer words $(x+iy)_{0\le i<k}$ over a prime field of size $m$. Replace every word by a block of size $q=3(k-1)$ using labels $q(x+iy)+z_i$, with the field residue represented in $[0,m-1]$. For each type and adjacent fine-label pair allocate a parallel class (one value of $y$). Allocate two further classes per edge for the sums between groups. The blocks have order six for $k=3$ and nine for $k=4$. The program computes the actual profile differences, performs binary elimination, and builds three complete target arrays at each order. It checks every projection and every sign, and compares the fixed exterior with the original.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $m$ & $n$ & Fixed words per label & Rank & $D$\\\midrule
+3 & 23 & 138 & 12 & 413 & 413\\
+4 & 79 & 711 & 27 & 5685 & 5685\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fixed entries here are specific partial arrays. The universal quantifier over all partial inputs in Theorem \ref{thm:threshold} comes from the packing proof. A separate check, \texttt{signed.py}, tests the precise order-four and product choices of Lemma \ref{lem:pairs} at widths three through seven. In an order-$164$ test it preserves $20\,992$ specified cells through $203$ simultaneous pair changes, verifying all $492$ final line signs. That last test targets errors even within each group.
+
+\paragraph{Extent of the checks.}
+The Lean file \texttt{LineCorrection.lean} proves necessity, sufficiency and uniqueness of the path coefficients in Proposition \ref{prop:basis}. The packing theorem, the external decomposition results and the full threshold comparison remain paper proofs. The bound $172$ comes from a sufficient packing estimate. No claim of optimality is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{wp} J. Eames, \href{https://github.com/5pence5/moore-57-wip/blob/7c59cb7c90733a890eb788c1c00fa14224b22eb1/papers/latin-square-parity/latin-square-parity.tex}{Every plausible parity of orthogonal Latin squares occurs}, Working Paper 8, January 2027, Sections 2--4. AI-generated project draft.
+\bibitem{fhw} N. Franceti\'c, S. Herke and I. M. Wanless, \href{https://arxiv.org/abs/1703.04764}{Parity of sets of mutually orthogonal Latin squares}, \emph{J. Combin. Theory A} \textbf{155} (2018), 67--99.
+\bibitem{green} C. Greenhill, L. Kopfov\'a, M. Kwan and K. Petrova, \href{https://arxiv.org/abs/2610.13487}{On the probability that a random Latin square is all-even}, 2026, Theorem 1.2.
+\bibitem{barber} B. Barber, D. K\"uhn, A. Lo, D. Osthus and A. Taylor, \href{https://arxiv.org/abs/1603.01043}{Clique decompositions of multipartite graphs and completion of Latin squares}, Theorems 1.2 and 1.4, Corollary 1.6 and Proposition 3.1.
+\bibitem{allsop} J. Allsop, C. Bowtell, T. Lesgourgues and K. Petrova, \href{https://arxiv.org/abs/2609.37877}{Improved bounds on completion of partial Latin squares}, 2026.
+\bibitem{long} S. Longbrake, M. Simkin, L. Yepremyan and M. Zheng, \href{https://arxiv.org/html/2611.08432v1}{An improved minimum degree threshold for fractional clique decompositions in partite graphs}, 2026, especially Corollary 1.2 and the preceding paragraph.
+\end{thebibliography}
+\endgroup
+\end{document}

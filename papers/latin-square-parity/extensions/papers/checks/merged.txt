@@ -1,0 +1,7 @@
+q=5, points=25, b=5, lower bound 15, exact minimum row deletions 17, projections 22.
+q=5, points=20, b=3, lower bound 6, exact minimum row deletions 12, projections 22.
+q=7, points=49, b=7, lower bound 28, exact minimum row deletions 31, projections 37.
+q=7, points=42, b=5, lower bound 15, exact minimum row deletions 26, projections 37.
+q=11, points=121, b=11, lower bound 66, exact minimum row deletions 71, projections 79.
+q=11, points=110, b=9, lower bound 45, exact minimum row deletions 60, projections 79.
+Passed.

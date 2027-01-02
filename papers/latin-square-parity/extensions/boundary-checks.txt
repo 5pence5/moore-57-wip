@@ -1,0 +1,5 @@
+Order 49, 7 columns, 21 independent local changes.
+  Built and tested 23 full arrays of 2401 words. Rank covers 1048576 profiles up to complement.
+Order 81, 29 columns, 6561 words. A change of 162 words flips just edge (1,29).
+  Disjoint binary trades would need at least 31668 words to span modulo cuts and complement.
+Passed.

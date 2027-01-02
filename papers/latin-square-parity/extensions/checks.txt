@@ -1,0 +1,22 @@
+All 3 slopes + symbol switches: rank 3/3
+All 5 slopes + symbol switches: rank 9/10
+All 7 slopes + symbol switches: rank 21/21
+All 9 slopes + symbol switches: rank 35/36
+All 11 slopes + symbol switches: rank 55/55
+All 13 slopes + symbol switches: rank 77/78
+Linear plane q=3: 1 cut/complement classes, 8 labelled tau profiles
+Linear plane q=5: 6 cut/complement classes, 192 labelled tau profiles
+Linear plane q=7: 120 cut/complement classes, 15360 labelled tau profiles
+Linear plane q=9: 2520 cut/complement classes, 1290240 labelled tau profiles
+Order 10: each four-column restriction has 32 values with 16 lifts each
+Order 7, common line signs 1000111 1100011 0110010
+  37 transversals and no mate: 2431506 4310625 6025413 0546231 5203164 1652340 3164052
+  23 transversals and a mate: 1254603 0361524 3425160 5013246 2546031 6130452 4602315
+  verified mate: 0123456 6302145 2054361 5461023 3615204 1540632 4236510
+Order 8, common line signs 01010101 01010101 10101010
+  0 transversals and no mate: 01234567 12345670 23456701 34567012 45670123 56701234 67012345 70123456
+  256 transversals and a mate: 45671032 12304567 67453210 30126745 54760123 01235674 76542301 23017456
+  verified mate: 01234567 10325476 32107654 23016745 67450231 76543102 54762013 45671320
+k=3, n=138, 413/413 independent switches, 12 fixed entries per line, three targets verified
+k=4, n=711, 5685/5685 independent switches, 27 fixed entries per line, three targets verified
+Passed.

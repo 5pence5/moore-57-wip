@@ -1,0 +1,9 @@
+n=3, clues=2, completions=1, distinct profiles=1, cyclic profile=1
+n=3, clues=1, completions=4, distinct profiles=4, cyclic profile=1
+n=4, clues=4, completions=1, distinct profiles=1, cyclic profile=1
+n=4, clues=2, completions=32, distinct profiles=28, cyclic profile=1
+n=5, clues=6, completions=1, distinct profiles=1, cyclic profile=1
+n=5, clues=4, completions=288, distinct profiles=192, cyclic profile=8
+n=6, clues=9, completions=1, distinct profiles=1, cyclic profile=1
+n=6, clues=6, completions=12160, distinct profiles=8368, cyclic profile=1
+Passed.
