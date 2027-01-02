@@ -1,5 +1,5 @@
 name = "NearProjective"
-defaultTargets = ["NearProjective", "Conjecture"]
+defaultTargets = ["NearProjective", "Conjecture", "VeblenYoung"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,7 @@ name = "NearProjective"
 
 [[lean_lib]]
 name = "Conjecture"
+
+[[lean_lib]]
+name = "VeblenYoung"
+roots = ["NearGroup99", "Hom99", "Spread", "SpreadField", "PartialGroup", "Space", "Assoc", "Count", "Points", "VeblenYoung"]

@@ -17,7 +17,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 51}
 \fancyhead[R]{\small\sffamily\color{ink}Steiner triple systems close to projective spaces}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 2\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -56,6 +56,8 @@ The theorems are checked in Lean. The note has not been externally peer reviewed
 
 \begin{abstract}
 In a projective space over the field with two elements, any three points that are not on a line generate a plane of seven points. By the theorem of Veblen and Young, this property describes the projective spaces among all Steiner triple systems. We show what is left when it holds only for almost all triples of points. If a share $\delta\le1/576$ of the triples fails, then all but a share of $O(\delta)$ of the points can be placed in a projective space of nearly the same size, so that all but a share of $O(\delta)$ of the pairs keep their third point. This proves a conjecture stated by Malachevsky in September 2026, with the constant $297$. We also show that the number of failing triples is at least a constant times $v^2d$, where $v$ is the number of points and $d$ is the distance from $v+1$ to the nearest power of two.
+
+\noindent This second version adds a theorem for longer lines. Take a large system in which any two points lie on one line and every line has $q+1$ points, for a fixed $q$. If Veblen's axiom holds almost always, then $q$ is a prime power and almost all of the system lies in a projective space over the field with $q$ elements. If $q$ is not a prime power, then a fixed share of the instances of the axiom fails.
 \end{abstract}
 
 \section{Results}
@@ -94,6 +96,23 @@ p\le\frac{v(v-1)(v-3)}{24}-\frac{(v+1)^2d}{4608}.
 The bound without the last term is due to Stinson and Wei \cite{SW}, with equality only for projective systems.
 
 For the systems of Grannell and Lovegrove $d=4$ and $T=4(v-7)(7v-48)$ \cite[Theorem 5.1]{Mal}, so here Theorem \ref{order} gives the right order of magnitude. Our constants are not the best possible. Drápal \cite{Dra} proved a statement about all quasigroups that is stronger when $T$ is small. For $T<3m^2/32$ it forces a group table close by, and then $m$ is a power of two \cite[Theorem 4.2]{Mal}. So for small $d$ it gives more than Theorem \ref{order}, but it does not grow with $d$. Gowers and Long \cite{GLo} study operations for which only a positive share of the triples associate.
+
+\subsection*{Longer lines}
+Fix $q\ge2$. Let $X$ be a set of $v$ points with a set of \emph{lines} of $q+1$ points each, such that any two points lie on exactly one line. Steiner triple systems are the case $q=2$. A \emph{test} is a sequence of points $(p,a,b,c,d)$ in which $a,b,c,d$ differ from $p$, the points $p,a,b$ are on a line, $p,c,d$ are on a line, and these two lines are different. It \emph{fails} if the lines $ac$ and $bd$ have no common point, where a line $xx$ is read as the point $x$. By the theorem of Veblen and Young \cite{VY}, a system without failing tests is a projective plane, a projective space over a field with $q$ elements, or has at most one line. For fixed $q$ there are about a constant times $v^3$ tests. Let $D$ be the number that fail.
+
+\begin{theorem}\label{long}
+For every $q\ge2$ there is a constant $C$ such that the following holds if $v\ge C$ and $CD\le v^3$. The number $q$ is a prime power. There are a vector space $V$ of some dimension $n$ over a field with $q$ elements, a set $P\subseteq X$, and a map $\psi$ from $X$ to the subspaces of $V$, which is injective on $P$ and takes each point of $P$ to a subspace of dimension $1$, such that
+\[
+\bigl|(q-1)v+1-q^n\bigr|\le C\Bigl(1+\frac D{v^2}\Bigr),\qquad |X\setminus P|\le C\Bigl(1+\frac D{v^2}\Bigr),
+\]
+and for all but at most $C(v+D/v)$ pairs $(x,y)\in X^2$ the whole line through $x$ and $y$ lies in $P$ and is mapped into $\psi(x)+\psi(y)$.
+\end{theorem}
+
+\begin{corollary}\label{npp}
+If $q$ is not a prime power, then more than $v^3/C$ tests fail in every system with $v\ge C$ points.
+\end{corollary}
+
+The constant in the Lean proof is explicit, but very large. The theorem says nothing about projective planes of order $q$, which have only $q^2+q+1$ points.
 
 \section{Permutations that nearly multiply}
 For permutations $p,q$ of $L$ let $D(p,q)$ be the number of elements where they differ. Then
@@ -176,10 +195,29 @@ T\le\delta\,v(v-1)(v-3).
 So $T\le m^3/576$, and Theorem \ref{core} applies. Identify $Q$ with $\mathbb F_2^n$ and use $\varphi$ on the points of $U$. None of them goes to $0$, as $\varphi(e)=0$. The number of points outside $U$ is $\beta$, and $|Q|-1-(m-\beta-1)\le\beta+7T/m^2$ points of $Y$ are missed. Both together are at most $199T/m^2\le199\,\delta v$. Each bad pair gives two ordered pairs, so $2E\le98T/m\le98\,\delta v(v-1)$. Since $N\ge v$, the claim follows.
 \end{proof}
 
-\section{What was checked, and what is left}
-Theorems \ref{conj}, \ref{core} and \ref{order} are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, with nothing assumed. Theorem \ref{conj} is stated there for blocks, independent triples and Fano subsystems as defined here. The formula with Pasch configurations is by hand. The other results that we quote from the literature are not needed for the proofs. We read \cite{Mal}, but not the originals of \cite{Dra}, \cite{GL} and \cite{SW}, for which we rely on \cite{Mal} and \cite{Koz}.
+\section{Longer lines}
+This section describes the proof of Theorem \ref{long}. The complete proof is the one in Lean. Here $C$ stands for constants that depend only on $q$.
 
-On 2 January 2027 we looked for earlier proofs of the conjecture and of Theorem \ref{order} on arXiv, Hexagon, Palomar, Lax, Zenodo and the web, and found none. We make no claim of priority.
+\emph{Addition.} Fix a point $o$. Let $L$ consist of a symbol $0$ and all pairs $(x,z)$ of points for which $o,x,z$ are different and on a line. Then $|L|=(q-1)(v-1)+1$. In a projective space over a field, with $o$ spanned by a vector $w$, such a pair stands for the vector $a$ for which $x$ is spanned by $a$ and $z$ by $w+a$. This suggests the rule
+\[
+(x_1,z_1)+(x_2,z_2)=(s,t),\qquad t=x_1z_2\cap x_2z_1,\quad s=ot\cap x_1x_2,
+\]
+for $x_1,x_2$ not on a line with $o$, whenever these points exist. The rule is symmetric, and each of the two terms is determined by the other one and the sum.
+
+\emph{It is nearly always associative.} Take three elements $(x_i,z_i)$ of $L$. Starting from the seven points $o,x_i,z_i$, add all points on lines through two points that we already have, and do this a fixed number of times. The result is a set of at most $C$ points. Suppose that no failing test lies in this set, and that no three of its points already produce all seven in the same way. Then the usual proof for projective spaces works inside the set and shows that the two sums of the three elements exist and agree. Each failing test can spoil at most $Cv$ of the choices of $o$ and three elements. So we can fix $o$ such that at most $C(v^2+D)$ triples of $L$ are spoiled.
+
+\emph{A group.} The argument of Sections 2 to 4 works for this partial addition, if one uses the permutations $f_xf_y^{-1}$ in place of $f_xf_y$. It gives an abelian group $Q$ with $\bigl||Q|-|L|\bigr|\le C(1+D/v^2)$, and an injection $\varphi$ of all but $C(1+D/v^2)$ elements of $L$ into $Q$, which respects almost all sums.
+
+\emph{Points become subgroups.} For a point $x$ let $A_x$ consist of $0$ and the $q-1$ values $\varphi(x,z)$. Different sets $A_x$ meet only in $0$, and together they cover almost all of $Q$. For almost all pairs $x,y$ the sets $A_r$, with $r$ on the line $xy$, lie in $A_x+A_y$, which has $q^2$ elements. Comparing the sums of an element of $A_x$ with two general elements of $Q$ shows that $A_x$ is a subgroup for almost every $x$.
+
+\emph{The order $q$ is a prime power.} Suppose that $a\in A_x$ and $b\in A_y$ have orders $k<l$, that $a+b\in A_z$, and that $z\ne y$. Then $k(a+b)=kb$ is a nonzero element of $A_z\cap A_y$, which is impossible. So almost all elements of $Q$ have the same order. This order must be a prime $p$, and the subgroup $A_x$ has $q=p^e$ elements.
+
+\emph{The field.} Fix a general $x$ and a nonzero $a\in A_x$. For $a'\in A_x$ and a general $b\in A_y$, let $s$ be the point with $a+b\in A_s$. Then there is exactly one $b'\in A_y$ with $a'+b'\in A_s$. The map $b\mapsto b'$ respects almost all sums, so it agrees almost everywhere with an endomorphism of $Q$. That endomorphism maps almost every $A_y$ into itself. The endomorphisms with this property form a finite ring, and the nonzero ones are injective. So the ring is a field. It acts on $A_x$, so it has at most $q$ elements, and the $q$ choices of $a'$ give $q$ different ones. Hence $Q$ is a vector space over a field with $q$ elements, almost all $A_x$ are subspaces of dimension $1$, and $\psi(x)=A_x$ is the map of the theorem.
+
+\section{What was checked, and what is left}
+Theorems \ref{conj}, \ref{core}, \ref{order} and \ref{long} and Corollary \ref{npp} are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, with nothing assumed. Theorem \ref{conj} is stated there for blocks, independent triples and Fano subsystems as defined here. The formula with Pasch configurations is by hand. The other results that we quote from the literature are not needed for the proofs. We read \cite{Mal}, but not the originals of \cite{Dra}, \cite{GL} and \cite{SW}, for which we rely on \cite{Mal} and \cite{Koz}.
+
+On 2 January 2027 we looked for earlier proofs of the conjecture and of Theorems \ref{order} and \ref{long} on arXiv, Hexagon, Palomar, Lax, Zenodo and the web, and found none. We make no claim of priority.
 
 Two questions remain open here. What is the best constant in Theorem \ref{order}? The known systems with $d=4$ show that it is at most $7+o(1)$ for $d=4$. And is there a similar theorem for the affine spaces over the field with three elements, where almost every triple of points generates a plane of nine points? Hall's systems show that in this case every triple can have the property without the whole space being affine.
 
@@ -190,6 +228,7 @@ Two questions remain open here. What is the best constant in Theorem \ref{order}
 \bibitem{Koz} A.~R. Kozlik, \href{https://doi.org/10.14712/1213-7243.2020.035}{The centre of a Steiner loop and the maxi-Pasch problem}, \emph{Comment. Math. Univ. Carolin.} 61 (2020), 535--545.
 \bibitem{Mal} A.~A. Malachevsky, \href{https://zenodo.org/records/22737943}{Alice throws away the ruler III: From local Fano phase to partial projective geometry}, preprint, Zenodo, 13 September 2026.
 \bibitem{SW} D.~R. Stinson and Y.~J. Wei, Some results on quadrilaterals in Steiner triple systems, \emph{Discrete Math.} 105 (1992), 207--219.
+\bibitem{VY} O.~Veblen and J.~W. Young, A set of assumptions for projective geometry, \emph{Amer. J. Math.} 30 (1908), 347--380.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
 \end{thebibliography}
