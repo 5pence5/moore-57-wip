@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Graphs of girth five that split into few blocks},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 32}
+\fancyhead[R]{\small\sffamily\color{ink}Girth five and block patterns}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Graphs of girth five that\\split into few blocks\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Erd\H{o}s conjectured that a graph on $n$ vertices without triangles and $4$-cycles has at most $(1+o(1))(n/2)^{3/2}$ edges. This was disproved in late 2026. We prove the bound for a wide class of graphs. Suppose that a graph without $4$-cycles splits into $O(\sqrt n)$ blocks, and that the pattern of blocks has no triangle and no block with edges inside. Then Erd\H{o}s's bound holds. As a consequence it holds for every graph of girth at least five in which $x$ and $y$ are joined when $x+y\in S$, for a set $S$ in any finite abelian group. Both results are proved in Lean. The first has a version for patterns with some triangles.
+\end{abstract}
+
+\section{Introduction}
+For a graph $G$ with $n$ vertices and $e(G)$ edges, call $\rho(G)=2e(G)/n^{3/2}$ its \emph{ratio}. If $G$ has no $4$-cycle, counting pairs of neighbours gives $\rho(G)\le1+o(1)$, and polarity graphs of projective planes attain it. They have many triangles. Erd\H{o}s conjectured that a graph without triangles and $4$-cycles has ratio at most $1/\sqrt2+o(1)$, which is the value for the points and lines of a plane. Allen, Keevash, Sudakov and Verstra\"ete \cite[Conjecture 1.7]{aksv} conjectured the opposite, and they were right. Howe, Huffman, Kohlmeyer and Kruer \cite{hhkk} gave the first counterexample in November 2026. Nagy \cite{nagy} has ratio $0.7077$ for all large $n$, and De Jesus \cite{dejesus} has $0.7132$ for infinitely many $n$. We know of no upper bound below $1$.
+
+We ask which graphs do obey the conjecture. Bipartite graphs do. So do graphs without $4$-cycles that map to a fixed triangle-free graph. That follows from a transference lemma of Allen, Keevash, Sudakov and Verstra\"ete \cite[Lemma 4.1]{aksv}. Related regularity methods for graphs with few $4$-cycles are in \cite{cfsz}. They use a number of blocks that does not depend on $n$. Our result lets it grow with $n$.
+
+Let the vertices of $G$ be split into blocks. The \emph{pattern} is the graph on the blocks in which $X$ and $Y$ are joined if $G$ has an edge between them. A block is joined to itself if it has an edge inside. Write $e(X,Y)$ for the number of pairs $(x,y)\in X\times Y$ with $xy$ an edge, and put
+\[\tau=\frac1{n^{3/2}}\sum_{X,Y,Z}\frac{e(X,Y)\,e(Y,Z)\,e(Z,X)}{|X||Y||Z|}.\]
+This is a weighted count of the closed walks of length $3$ in the pattern. In a pattern that looks random it is about $\rho^3$.
+
+\begin{theorem}\label{block}
+For all $C,\varepsilon>0$ there is $N$ such that the following holds. Let $G$ be a graph without $4$-cycles on $n\ge N$ vertices, split into at most $C\sqrt n$ blocks of any sizes. Then its ratio $\rho$ satisfies
+\[2\rho^3\le\rho+\tau+\varepsilon.\]
+In particular, if the pattern has no closed walk of length $3$, then $\rho\le1/\sqrt2+\varepsilon$.
+\end{theorem}
+
+\begin{theorem}\label{abelian}
+For every $\varepsilon>0$ there is $N$ such that the following holds. Let $A$ be an abelian group of order $n\ge N$ and $S\subset A$. Join $x\ne y$ in $A$ when $x+y\in S$. If this graph has no triangle and no $4$-cycle, then $|S|\le(1/\sqrt2+\varepsilon)\sqrt n$.
+\end{theorem}
+
+The constant in Theorem \ref{abelian} is best possible. Take $A=\mathbb Z_2\times B$ with $|B|=q^2+q+1$, and $S=\{1\}\times D$ with $D$ a perfect difference set of $q+1$ elements in $B$. The graph is bipartite without $4$-cycles, and $|S|/\sqrt n\to1/\sqrt2$.
+
+If triangles are allowed, $|S|$ can be close to $\sqrt n$. Eberhard and Manners \cite{em} conjecture that all sets $S$ of that size without $4$-cycles (dense Sidon sets) come from projective planes. Theorem \ref{abelian} does not need this.
+
+\begin{remark}
+Theorem \ref{block} says something about the graphs of Nagy and De Jesus. Their ratio is above $1/\sqrt2$. So for large $n$ they do not split into $O(\sqrt n)$ blocks with a triangle-free pattern. With $n$ blocks the statement is false for the same reason, as the pattern is then $G$ itself. We do not know what happens between $\sqrt n$ and $n$ blocks.
+\end{remark}
+
+\begin{remark}
+If $\rho$ tends to $1$, then Theorem \ref{block} gives $\tau\ge1-o(1)$. So a graph of girth five near the trivial bound would have, in \emph{every} split into $O(\sqrt n)$ blocks, a pattern with at least as many triangles as a random one. Its missing triangles would be invisible at this scale.
+\end{remark}
+
+\section{Proof of Theorem \ref{block}}
+Let $d(v)$ be the degree of $v$ and $d_X(y)$ the number of neighbours of $y$ in $X$.
+
+\emph{Cleaning.} Since $\sum d(v)^2\le n^2+2e(G)$ and $2e(G)\le2n^{3/2}$, we have $\sum d(v)^2\le3n^2$. Fix a small $c>0$. Delete the edges at vertices of degree above $\Delta=\sqrt n/c$. Their number is at most $\sum d^2/\Delta\le3cn^{3/2}$. Delete also the edges at blocks with fewer than $c\sqrt n$ vertices. These blocks have at most $cCn$ vertices, so by Cauchy--Schwarz this costs at most $\sqrt{3cC}\,n^{3/2}$ edges. Nothing else is deleted, and $\tau$ does not increase. As $c$ is arbitrary, we may assume that every degree is at most $\Delta$, and that every block with an edge has at least $c\sqrt n$ vertices. Constants $C_1,C_2,\dots$ depend only on $c$ and $C$.
+
+Let $A$ be the adjacency matrix, $P$ the matrix that averages over blocks, and $B=PAP$. Then $B$ is symmetric with nonnegative entries, its entries add up to $2e(G)$, and $\tr B^3=\tau n^{3/2}$.
+
+\emph{Energy.} Let $h$ be a function on the vertices with $0\le h\le1$. Two different vertices have at most one common neighbour, so
+\[\|Ah\|^2=\sum_{u,v}h(u)h(v)\,|N(u)\cap N(v)|\le\Bigl(\sum h\Bigr)^2+\Delta\sum h.\tag{1}\]
+We use this twice. First let $x$ be in a block $X$, and let $b_x$ be the column of $B$ at $x$. Then $b_x=PA(1_X/|X|)$. So $\|b_x\|^2\le1+\Delta/|X|\le C_1$, or $b_x=0$ if $X$ has no edge. Hence \textbf{all entries of $B^2$ are at most $C_1$}, and $\tr B^2\le C_1n$. Secondly, let $W$ be any set of vertices. As $0\le P1_W\le1$ and $\sum P1_W=|W|$,
+\[\|B1_W\|^2\le|W|^2+\Delta|W|.\tag{2}\]
+
+\emph{Large eigenvalues.} Let $f_i$ be an orthonormal basis of eigenvectors of $B$, with eigenvalues $\theta_i$. Fix $\delta>0$ and let $L$ be the set of $i$ with $|\theta_i|\ge\delta\sqrt n$. Then $|L|\le C_1/\delta^2$. We show that
+\[\sum_{i\in L}\theta_i^2\le(1+o(1))\,n.\tag{3}\]
+For $i\in L$ we have $\theta_i^2|f_i(x)|=|(B^2f_i)(x)|\le C_1\sum_y|f_i(y)|\le C_1\sqrt n$, so $|f_i|\le C_1/(\delta^2\sqrt n)$ everywhere. Take an integer $K\ge2$. Cut the range of each $f_i$, $i\in L$, into steps of length $1/(K\sqrt n)$. This splits the vertices into at most $T$ cells, where $T$ depends on $c,C,\delta,K$ and \emph{not on $n$}. On a cell $W$ each $f_i$ varies by less than $1/(K\sqrt n)$, so $\sum_Wf_i^2\le\langle f_i,1_W\rangle^2/|W|+|W|/(K^2n)$. Summing over the cells, $1-1/K^2\le\sum_W\langle f_i,1_W\rangle^2/|W|$. Hence by (2)
+\[\Bigl(1-\frac1{K^2}\Bigr)\sum_{i\in L}\theta_i^2\le\sum_W\frac1{|W|}\sum_i\theta_i^2\langle f_i,1_W\rangle^2=\sum_W\frac{\|B1_W\|^2}{|W|}\le\sum_W(|W|+\Delta)\le n+T\Delta.\]
+Since $\Delta=O(\sqrt n)$, this gives (3) when $n$ and then $K$ tend to infinity.
+
+\emph{End of the proof.} Let $\theta_1$ be the largest eigenvalue. Since $B$ has nonnegative entries, $|\theta_i|\le\theta_1$ for all $i$, and $\theta_1\ge\rho\sqrt n$. We may assume $\rho>0.7$ and $\delta<0.7$, as $2\rho^3\le\rho$ otherwise. So $1\in L$. Now
+\[\tau n^{3/2}=\sum_i\theta_i^3\ \ge\ \theta_1^3-\theta_1\sum_{i\in L,\,i\ne1}\theta_i^2-\delta\sqrt n\sum_i\theta_i^2\ \ge\ \theta_1^3-\theta_1\bigl(n+o(n)-\theta_1^2\bigr)-\delta C_1n^{3/2}.\]
+With $\theta_1=t\sqrt n$ this is $2t^3-t\le\tau+\delta C_1+o(1)$. As $2t^3-t$ increases for $t\ge0.7$ and $t\ge\rho$, the same holds for $\rho$. Let $\delta\to0$. If $\tau=0$, then $2\rho^3\le\rho+\varepsilon$ gives $\rho\le1/\sqrt2+\varepsilon$.\qed
+
+\begin{remark}
+If there are only $o(\sqrt n)$ blocks, (3) follows at once from (2) with the blocks as cells. The step with eigenvectors is needed when the number of blocks has order $\sqrt n$. This is the case that Theorem \ref{abelian} uses.
+\end{remark}
+
+\section{Proof of Theorem \ref{abelian}}
+Let $G$ be the graph of $S$, $2A=\{2x:x\in A\}$ and $K=\{x:2x=0\}$. So $|A/2A|=|K|$.
+
+\emph{There are few cosets of $2A$.} Let $s\ne t$ be nonzero elements of $S$ with $d=s-t\in K$. Then $s+d=t$ and $t+d=s$. So $s$ and $t$ are common neighbours of $0$ and $d$, and $G$ has a $4$-cycle. Hence the elements of $S\setminus\{0\}$ lie in different cosets of $K$, and $(|S|-1)|K|\le n$. We may assume $|S|>\sqrt n/2$, so $|K|\le4\sqrt n$ for $n\ge16$.
+
+\emph{Triples.} Let $a,b,c$ be different elements of $S$ with $a+b+c\in2A$. Then $a+c-b=2x$ for some $x$. Put $y=a-x$ and $z=c-x$. Now $x+y=a$, $y+z=b$ and $z+x=c$, and $x,y,z$ are different because $a,b,c$ are. So $G$ has a triangle. Therefore no such triple exists. In particular $|S\cap2A|\le2$.
+
+\emph{The pattern.} Put $S'=S\setminus2A$ and let $G'$ be its graph. The blocks are the cosets of $2A$. Suppose that the pattern of $G'$ has a closed walk of length $3$, given by edges with sums $a,b,c\in S'$. Each of its three blocks contributes two elements, whose sum is in $2A$. So $a+b+c\in2A$. If two of $a,b,c$ were equal, the third would be in $2A$, which is excluded. So they are different, a contradiction. By Theorem \ref{block} the ratio of $G'$ is at most $1/\sqrt2+o(1)$. Its degrees are at least $|S|-3$.\qed
+
+\medskip
+The same proof works for a bounded number $m$ of orbits: vertices $(i,x)$ with $i\le m$ and $x\in A$, and $(i,x)$ joined to $(j,y)$ when $x+y\in S_{ij}$. The blocks are the pairs of an index and a coset of $2A$. This version is not in the Lean files.
+
+\begin{remark}[a direct proof with a rate]
+For one orbit, characters replace the eigenvectors. Let $S'=S\setminus2A$ and $S'(\chi)=\sum_{s\in S'}\chi(s)$. Use the $|K|$ characters $\chi$ that are trivial on $2A$, which are real. Since no $a,b,c\in S'$, equal or not, have $a+b+c\in2A$, we get $\sum_\chi S'(\chi)^3=0$. For a subgroup $\Lambda$ of these characters, $\sum_{\chi\in\Lambda}S'(\chi)^2\le n+|\Lambda||S'|$, as each nonzero difference occurs at most once. So $O(1/\delta^2)$ characters have $|S'(\chi)|\ge\delta\sqrt n$, and they generate a group of at most $2^{O(1/\delta^2)}$ elements. As before, $2|S'|^2\le n+O(\delta n)+2^{O(1/\delta^2)}|S'|$. With $\delta$ a large multiple of $1/\sqrt{\log n}$ this gives $|S|\le\sqrt{n/2}\,\bigl(1+O(1/\sqrt{\log n})\bigr)$. This proof is not in the Lean files.
+\end{remark}
+
+\section{What is not covered}
+\begin{enumerate}
+\item The graphs here have a group acting by $x\mapsto x+a$ on the vertices and by $y\mapsto y-a$ on the neighbourhoods. If instead a group of about $\sqrt n$ elements acts by symmetries of $G$ and every element has order $2$, then $2A=0$, and the blocks are single vertices. We do not know whether such graphs have ratio below $1-\delta$ for large $n$.
+\item Is there $\delta>0$ such that every graph without triangles and $4$-cycles has ratio at most $1-\delta$ for large $n$?
+\item Nothing here bears on whether a Moore graph of degree $57$ exists. That graph would have $3250$ vertices, and the theorems are for large $n$ only.
+\end{enumerate}
+
+\section*{Checks}
+Theorems \ref{block} and \ref{abelian} are proved in Lean 4 with Mathlib (\texttt{block\_tri}, \texttt{block\_theorem} and \texttt{abelian\_sum}), using only Lean's three standard axioms. The remarks, the $m$-orbit version and the sharpness example are not. Claude, an AI model, wrote the paper. A separate Claude session read the proofs of both theorems and found no gap. An exhaustive search in $15$ groups of order $16$ to $146$ gave $|S|\le\sqrt{n/2}+1$ every time. No mathematician has read this. We looked through the papers listed as citing \cite{aksv}, \cite{cfsz} and \cite{em}, and searched the web. We found no earlier version of Theorem \ref{block} with $\sqrt n$ blocks, or of Theorem \ref{abelian}. MathSciNet and zbMATH were not searched.
+
+\begin{thebibliography}{9}\small
+\bibitem{aksv} P. Allen, P. Keevash, B. Sudakov and J. Verstra\"ete, \emph{Tur\'an numbers for bipartite graphs plus an odd cycle}, arXiv:1210.3805.
+\bibitem{cfsz} D. Conlon, J. Fox, B. Sudakov and Y. Zhao, \emph{The regularity method for graphs with few $4$-cycles}, arXiv:2004.10180.
+\bibitem{dejesus} J. De Jesus, \emph{Graphs without triangles and four-cycles: a larger constant for Erd\H{o}s Problem 573}, December 2026. \url{https://github.com/javierdejesusda/erdos573-girth-five}
+\bibitem{em} S. Eberhard and F. Manners, \emph{The apparent structure of dense Sidon sets}, Electron. J. Combin. 30 (2023), P1.33. arXiv:2107.05744.
+\bibitem{hhkk} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer, \emph{A counterexample to the Erd\H{o}s triangle--four-cycle asymptotic}, hexagon:2611.00749, November 2026.
+\bibitem{nagy} Z. L. Nagy, \emph{Dense graphs of girth five}, arXiv:2612.27630, December 2026.
+\end{thebibliography}
+\end{document}
