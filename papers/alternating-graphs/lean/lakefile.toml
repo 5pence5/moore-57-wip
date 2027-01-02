@@ -1,5 +1,5 @@
 name = "genmoore"
-defaultTargets = ["GenMoore"]
+defaultTargets = ["GenMoore", "LargeDiameter"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,7 @@ rev = "v4.37.1"
 [[lean_lib]]
 name = "GenMoore"
 globs = ["GenMoore.+"]
+
+[[lean_lib]]
+name = "LargeDiameter"
+globs = ["LargeDiameter.+"]

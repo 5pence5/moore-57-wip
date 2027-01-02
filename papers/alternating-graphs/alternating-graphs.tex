@@ -58,7 +58,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. If the average number of triangles at a vertex is a whole number, then the two graphs are one Moore graph, or the degree is $993$. If the symmetries move any vertex to any other, then the two graphs are the pentagon, the Petersen graph or the Hoffman--Singleton graph. That proof uses the classification of finite simple groups. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The degree $4$ solution sits inside the projective plane of order $4$, and we show that no solution of degree $7$ or more comes from a plane of similar order in this way. We also confirm a remark of the same authors on the possible numbers of vertices.
+A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. If the average number of triangles at a vertex is a whole number, then the two graphs are one Moore graph, or the degree is $993$. If the symmetries move any vertex to any other, then the two graphs are the pentagon, the Petersen graph or the Hoffman--Singleton graph. That proof uses the classification of finite simple groups. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The degree $4$ solution sits inside the projective plane of order $4$, and we show that no solution of degree $7$ or more comes from a plane of similar order in this way. We also confirm a remark of the same authors on the possible numbers of vertices. Moore graphs of larger diameter have a similar rule. At every diameter $d\ge3$ we show that graphs which take turns are all equal from some point on, and that the last one is a tree or the cycle on $2d+1$ vertices.
 \end{abstract}
 
 \section{Introduction}
@@ -101,6 +101,8 @@ The proof uses the classification of finite simple groups, and the known theorem
 \begin{theorem}[computer-assisted]\label{thm:comp}
 For $k=5$, equation \eqref{eq:main} has no solution for any $m$. For $k=6$ it has none with $m=2$.
 \end{theorem}
+
+The same question makes sense for Moore graphs of larger diameter. In Section~\ref{sec:large} we show that from diameter three on there is nothing new: graphs that take turns in a cycle are all equal. The proof is a short count that ends with the theorem of Bannai and Ito and of Damerell. The count fails at diameter two because of triangles.
 
 We know of no solution with $k\ge5$ other than the Hoffman--Singleton graph. The papers that we found citing \cite{AFLN08,AFLN12} do not treat larger $k$. Van Dam and Omidi \cite{vDO13} mention the equation and set it aside as different from theirs. Our search of the literature was short.
 
@@ -303,12 +305,49 @@ Is there a proper solution of \eqref{eq:main} with $k\ge6$? For two graphs, the 
 
 Theorem~\ref{thm:deg} allows $k=57$, so these results give no information about a Moore graph of that degree.
 
+\section{Larger diameters}\label{sec:large}
+
+Let $F_i(M)$ be the matrix that counts the walks of length $i$ in a graph $M$ that never turn straight back along the edge they have just used. So $F_0(M)=I$, and $F_1(M)$ is the adjacency matrix. A Moore graph of diameter $d$ has exactly one such walk of length at most $d$ from any vertex to any other vertex or to itself, so its rule is $F_0(M)+F_1(M)+\dots+F_d(M)=J$. Now let the next graph supply the edges. A sequence $M_0,M_1,\dots$ of graphs on one vertex set \emph{takes turns at diameter $d$} if
+\begin{equation}\label{eq:turn}
+F_0(M_i)+F_2(M_i)+\dots+F_d(M_i)+F_1(M_{i+1})=J\qquad\text{for every }i .
+\end{equation}
+For $d=2$ and regular graphs of degree $k$ on $k^2+1$ vertices this is the rule of the earlier sections. Here we do not assume that the graphs are regular or that the sequence repeats.
+
+\begin{theorem}\label{thm:large}
+Let $d\ge3$. In every infinite sequence of graphs on a finite vertex set that takes turns at diameter $d$, all graphs are equal from some point on. This final graph, which we call the last, is a tree of diameter at most $d$ or the cycle on $2d+1$ vertices. If the sequence repeats, then all its graphs are equal. In particular, no graph in the sequence has all degrees at least $3$.
+\end{theorem}
+\begin{proof}
+Let $M=M_i$ and $N=M_{i+1}$, and let $n$ be the number of vertices.
+
+\emph{$M$ has no cycle of length at most $2d$.} A triangle gives a closed walk of length $3\le d$ that never turns back. With $F_0$ this counts its starting vertex twice. A cycle of length $c$ with $4\le c\le 2d$ has two vertices that divide it into arcs of lengths $a$ and $c-a$, both between $2$ and $d$. This pair is counted twice.
+
+\emph{Degrees never fall.} So two walks of length at most $d$ that never turn back do not have the same two ends, and the number of vertices at distance at most $d$ from $u$ in $M$ is the sum of row $u$ of $F_0(M)+\dots+F_d(M)$. By \eqref{eq:turn} this is $n-\deg_N(u)+\deg_M(u)$. It is at most $n$, so $\deg_M(u)\le\deg_N(u)$.
+
+\emph{The sequence settles.} Degrees are less than $n$, so from some point on they are constant. From there on, all vertices are at distance at most $d$ from $u$ in $M$, so $F_0(M)+\dots+F_d(M)=J$. Comparing this with \eqref{eq:turn} gives $F_1(N)=F_1(M)$, so $N=M$.
+
+\emph{The last graph.} It satisfies the rule for a Moore graph of diameter $d$. Such a graph is a tree or is regular, as Singleton \cite{Sin68} showed. A tree has diameter at most $d$. If the graph is regular of degree at least $3$, then $d\le2$ by the theorem of Bannai and Ito \cite{BI73} and Damerell \cite{Dam73}. So it is a tree or has degree $2$, and then it is the cycle on $2d+1$ vertices.
+
+If the sequence repeats, every graph in it occurs again later, so it equals the last one. If some graph has all degrees at least $3$, so has the last one, as degrees never fall. But a finite tree and a cycle have vertices of degree at most $2$.
+\end{proof}
+
+\begin{remark}
+At $d=2$ only the first step fails, and only for triangles. Two vertices of a triangle are joined by an edge and by a walk of length two. The edge is not counted in \eqref{eq:turn}, and the closed walk of length three is too long to count. Let $t_i(u)$ be the number of triangles of $M_i$ at $u$. There are no $4$-cycles, so exactly $2t_i(u)$ neighbours of $u$ are also reached by a walk of length two, and the same count shows that
+\[
+\deg_{M_{i+1}}(u)-\deg_{M_i}(u)+2t_i(u)
+\]
+vertices are at distance more than $2$ from $u$ in $M_i$. For regular graphs these are the far vertices of Lemma~\ref{lem:far}. So a repeating sequence without triangles is constant at $d=2$ as well, and triangles are what makes room for the proper solutions of degrees $3$ and $4$.
+\end{remark}
+
+We found no earlier treatment of this rule at diameter three or more, but our search was short. Theorem~\ref{thm:large} is checked in Lean, including the theorem of Bannai and Ito and of Damerell and that of Singleton in the form used here. The \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/alternating-graphs/lean/LargeDiameter}{Lean proof} is in the folder \texttt{lean/LargeDiameter}.
+
 \section*{Ancillary files}
 The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}, and the program \texttt{average\_triangles.py} for the list of degrees in Section 5. The program \texttt{simple\_groups\_993.py} there does the finite checks in the proofs of Lemma~\ref{lem:simple} and Theorem~\ref{thm:solv}. Every theorem, proposition and lemma here has also been checked in Lean, except for Theorem~\ref{thm:comp}, Lemma~\ref{lem:simple} and the step from Lemma~\ref{lem:block} to Theorem~\ref{thm:solv}, with the two descriptions of the solution of degree $4$. The folder \texttt{lean} has these proofs. For Cayley graphs in Proposition~\ref{prop:solv}, the theorem of Feit and Thompson is an assumption there, as it is not in Lean's library. The computations behind Theorem~\ref{thm:comp} are not formalised.
 
 \begin{thebibliography}{99}
 \bibitem{AFLN08} M.~Abreu, M.~Funk, D.~Labbate and V.~Napolitano, Configuration graphs of neighbourhood geometries, \emph{Contrib. Discrete Math.} 3 (2008), no.~1, 109--122.
 \bibitem{AFLN12} M.~Abreu, M.~J. Funk, D.~Labbate and V.~Napolitano, \href{https://doi.org/10.1016/j.laa.2012.05.029}{Invariant adjacency matrices of configuration graphs}, \emph{Linear Algebra Appl.} (2012). Preprint: \href{https://arxiv.org/abs/1002.1032}{arXiv:1002.1032}, \emph{Adjacency matrices of configuration graphs}, 2010.
+\bibitem{BI73} E.~Bannai and T.~Ito, On finite Moore graphs, \emph{J. Fac. Sci. Univ. Tokyo Sect. IA Math.} 20 (1973), 191--208.
+\bibitem{Dam73} R.~M. Damerell, \href{https://doi.org/10.1017/S0305004100048015}{On Moore graphs}, \emph{Proc. Cambridge Philos. Soc.} 74 (1973), 227--236.
 \bibitem{DM96} J.~D. Dixon and B.~Mortimer, \emph{Permutation groups}, Graduate Texts in Mathematics 163, Springer, 1996.
 \bibitem{FT63} W.~Feit and J.~G. Thompson, \href{https://doi.org/10.2140/pjm.1963.13.775}{Solvability of groups of odd order}, \emph{Pacific J. Math.} 13 (1963), 775--1029.
 \bibitem{GMPS15} S.~Guest, J.~Morris, C.~E. Praeger and P.~Spiga, \href{https://doi.org/10.1090/S0002-9947-2015-06293-X}{On the maximum orders of elements of finite almost simple groups and primitive permutation groups}, \emph{Trans. Amer. Math. Soc.} 367 (2015), 7665--7694. \href{https://arxiv.org/abs/1301.5166}{arXiv:1301.5166}.
@@ -317,6 +356,7 @@ The script \texttt{check\_alternating.py} checks the two known solutions, the gr
 \bibitem{MS10} M.~Ma\v{c}aj and J.~\v{S}ir\'a\v{n}, \href{https://doi.org/10.1016/j.laa.2009.07.018}{Search for properties of the missing Moore graph}, \emph{Linear Algebra Appl.} 432 (2010), 2381--2398.
 \bibitem{Seib70} M.~Seib, \href{https://doi.org/10.1007/BF01220887}{Unit\"are Polarit\"aten endlicher projektiver Ebenen}, \emph{Arch. Math.} 21 (1970), 103--112.
 \bibitem{Seitz73} G.~M. Seitz, \href{https://doi.org/10.2307/1970876}{Flag-transitive subgroups of Chevalley groups}, \emph{Ann. of Math.} 97 (1973), 27--56.
+\bibitem{Sin68} R.~R. Singleton, \href{https://doi.org/10.2307/2315106}{There is no irregular Moore graph}, \emph{Amer. Math. Monthly} 75 (1968), 42--43.
 \end{thebibliography}
 
 \end{document}
