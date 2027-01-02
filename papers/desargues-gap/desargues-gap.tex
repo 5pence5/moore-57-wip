@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{pcr}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={A gap in Desargues' theorem for finite planes},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 59}
+\fancyhead[R]{\small\sffamily\color{ink}A gap in Desargues' theorem for finite planes}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont A gap in Desargues' theorem for finite planes\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+The main theorem is checked in Lean. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Can a finite projective plane satisfy Desargues' theorem almost always, but not always? We count the Desargues configurations whose centre is not on the axis. In a plane of order $n$ there are about $n^{11}$ of them. We show that either all of them close, or at least $n^2(n-1)^6(n+1)/8$ do not. So failures are never rarer than about $1/(8n^2)$. In the Hall planes the share of failures is at most about $10/\sqrt n$, so it can tend to zero. We do not determine the smallest possible share.
+\end{abstract}
+
+\section{Results}
+Let $P$ be a finite projective plane of order $n$. A \emph{configuration} consists of a point $C$ (the centre), a line $\ell$ not through $C$ (the axis), two points $A,A'$ on a line $c$ through $C$, which are not on $\ell$ and different from $C$, and points $X,Y$ that lie neither on $\ell$ nor on $c$, such that $Y$ is not on $CX$. Let $X'$ be the point of $CX$ for which $AX$ and $A'X'$ meet on $\ell$, and let $Y'$ be the point of $CY$ for which $AY$ and $A'Y'$ meet on $\ell$. Both exist and are unique. The configuration \emph{closes} if $XY$ and $X'Y'$ also meet on $\ell$, and otherwise it \emph{fails}. We allow $A=A'$, where it always closes. There are
+\[
+(n^2+n+1)n^2\cdot(n^2-1)(n-1)\cdot n(n-1)\cdot(n-1)^2=n^3(n-1)^5(n+1)(n^2+n+1)
+\]
+configurations. If none fails, then the plane is Desarguesian, by a theorem of Baer \cite{Baer}.
+
+\begin{theorem}\label{gap}
+If a configuration fails in a finite projective plane of order $n$, then at least
+\[
+\tfrac18\,n^2(n-1)^6(n+1)
+\]
+configurations fail.
+\end{theorem}
+
+This is a share of at least $(n-1)/(8n(n^2+n+1))$ of all configurations, which is about $1/(8n^2)$.
+
+\begin{proposition}\label{hall}
+Let $n=q^2$, where $q\ge3$ is a prime power. In the Hall plane of order $n$, which is not Desarguesian, at most a share
+\[
+\frac{10\,(n\sqrt n+n+1)}{n^2+n+1}
+\]
+of the configurations fails.
+\end{proposition}
+
+So the share of failures can be as small as we like, but not zero, and how small it can be depends on the order. For small orders the bound of Proposition \ref{hall} says nothing. In random samples of 40,000 configurations, and 20,000 for the last order, the shares were $0.59$, $0.76$, $0.79$ and $0.75$ in the Hall planes of orders $9$, $16$, $25$ and $49$.
+
+Bagchi \cite{Bagchi} notes that, among planes of order $n$, the Desarguesian planes are those in which the number of Desargues configurations attains a certain bound. Theorem \ref{gap} says that no other plane comes very close.
+
+\section{One pair of points}
+Fix $C$, $\ell$, $A$ and $A'$. Let $D$ be the set of the $n^2-n$ points that are neither on $\ell$ nor on $c$. Then $\sigma\colon X\mapsto X'$ is a bijection from $D$ to $D$, since exchanging $A$ and $A'$ gives its inverse. We call the points of $\ell$ \emph{directions}. The direction of two different points of $D$ is the point where their line meets $\ell$. An ordered pair $(X,Z)$ is \emph{bad} if $X,Z$ and $X',Z'$ have different directions. If $Z$ is on $CX$, the pair is not bad, so the bad pairs are exactly the pairs for which the configuration fails.
+
+\begin{lemma}\label{one}
+There are no bad pairs, or at least $(n-1)^2/4$.
+\end{lemma}
+\begin{proof}
+Let $X\in D$ and let $w$ be a direction. The lines $Xw$ and $X'w$ contain the same number $s$ of points of $D$. It is $n$ if $w$ is on $c$, and $n-1$ otherwise. Call $(X,w)$ \emph{major} if $\sigma$ takes more than $s/2$ points of $Xw$ to points of $X'w$.
+
+(i) \emph{Let $X\ne Z$, let $u$ be the direction of $X',Z'$, and suppose that $X,Z$ have another direction. Then $(X,u)$ and $(Z,u)$ are not both major.} Otherwise more than half of the points of $D$ on the line $X'Z'$ come from $Xu$, and more than half come from $Zu$. So $Xu$ and $Zu$ have a common point in $D$, and they are equal. Then $X,Z$ have direction $u$.
+
+(ii) Suppose that there is a bad pair. By (i) there is a pair $(X,w)$ that is not major. So there is a set $B$ of at least $s/2$ points $Z$ on $Xw$ such that $(X,Z)$ is bad. For a direction $u$ let $B_u$ be the set of all $Z\in B$ for which $X',Z'$ have direction $u$. If $B_u$ is not empty, then $u\ne w$, and any two points of $B_u\cup\{X\}$ have direction $w$ while their images have direction $u$. By (i), at most one point $Z$ of this set has $(Z,u)$ major. So at least $|B_u|$ of these pairs are not major. Taking all $u$ together, at least $|B|\ge(n-1)/2$ pairs $(Z,u)$ are not major.
+
+(iii) If $(Z,u)$ is not major, then $(Z,Y)$ is bad for at least $(n-1)/2$ points $Y$ on $Zu$. Different pairs $(Z,u)$ give different pairs $(Z,Y)$. So there are at least $(n-1)^2/4$ bad pairs.
+\end{proof}
+
+A \emph{homology} with centre $C$ and axis $\ell$ is a collineation that fixes all points of $\ell$ and all lines through $C$.
+
+\begin{lemma}\label{homo}
+There are no bad pairs if and only if a homology with centre $C$ and axis $\ell$ takes $A$ to $A'$.
+\end{lemma}
+\begin{proof}
+A homology that takes $A$ to $A'$ takes $X$ to $X'$ for every $X\in D$ and preserves directions. Now suppose that there are no bad pairs. Then $\sigma$ takes the points of $D$ on a line, other than $\ell$ and not through $C$, to the points of $D$ on a line with the same direction. Let $p$ be a point of $c$ that is not $C$ and not on $\ell$. Consider two lines through $p$, other than $c$. Their points in $D$ go to points of two lines, which meet in a point $r$. This point is not on $\ell$, as the directions are different. It is not in $D$, since otherwise it would be the image of a point of $D$ on both lines. So $r$ is on $c$, and therefore it does not depend on the two lines. Put $\sigma(p)=r$. Let $\sigma$ also fix $C$ and the points of $\ell$. This is a homology. It takes $A$ to $A'$, because $AX$ goes to $A'X'$.
+\end{proof}
+
+\section{Proof of the theorem}
+Call $(C,\ell)$ \emph{full} if for all $A,A'$ as above a homology with centre $C$ and axis $\ell$ takes $A$ to $A'$.
+
+\begin{lemma}\label{notfull}
+If $(C,\ell)$ is not full, then at least $(n^2-1)(n-1)^3/8$ configurations with this centre and axis fail.
+\end{lemma}
+\begin{proof}
+The homologies with centre $C$ and axis $\ell$ form a group $H$. A homology that fixes one more point is the identity, by Lemma \ref{homo} and the formula for $X'$. So every point $A\ne C$ that is not on $\ell$ has $|H|$ images. If no homology takes $A$ to $A'$, then the images of $A$ and those of $A'$ are disjoint sets among the $n-1$ points of $c$ other than $C$ and the point on $\ell$. So $|H|\le(n-1)/2$. Hence for each of the $n^2-1$ points $A$ there are at least $(n-1)/2$ points $A'$ on $CA$ that are not images of $A$. Each such pair gives at least $(n-1)^2/4$ failures by Lemmas \ref{one} and \ref{homo}.
+\end{proof}
+
+\begin{lemma}\label{spread}
+If for a line $\ell$ more than $n$ points $C$ have $(C,\ell)$ full, then $(C,\ell)$ is full for every $C$ not on $\ell$. If for a point $C$ more than $n$ lines $\ell$ have $(C,\ell)$ full, then $(C,\ell)$ is full for every $\ell$ not through $C$.
+\end{lemma}
+\begin{proof}
+Let $(C_1,\ell)$ and $(C_2,\ell)$ be full with $C_1\ne C_2$, and let $C$ be a point of $C_1C_2$, not on $\ell$ and different from $C_1$. A homology with centre $C_1$ and axis $\ell$ takes $C_2$ to $C$. So $(C,\ell)$ is full. Thus the set $T$ of centres $C$ with $(C,\ell)$ full contains all points off $\ell$ on a line that joins two of its points. If $|T|>n$, then $T$ contains the $n$ points off $\ell$ on some line $g$, and a point $p$ not on $g$. We may assume $n\ge3$, since for $n=2$ all $(C,\ell)$ are full. Let $r$ be a point that is neither on $\ell$ nor on $g$. Some line joins $r$ to two points of $T$. If $pr$ does not meet $g$ on $\ell$, take $pr$. Otherwise take the line through $r$ and another point of $T$ that is not on $g$ and not on $pr$. Such a point exists on the line through $p$ and a point of $g$. The second statement is dual.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{gap}]
+If a configuration with centre $C_0$ and axis $\ell_0$ fails, then $(C_0,\ell_0)$ is not full, by Lemma \ref{homo}. By Lemma \ref{spread}, at most $n$ of the $n^2$ lines $\ell$ not through $C_0$ have $(C_0,\ell)$ full. So for at least $n^2-n$ lines $\ell$, not every $(C,\ell)$ with $C$ not on $\ell$ is full. By Lemma \ref{spread} again, each of these lines has at least $n^2-n$ points $C$ not on $\ell$ such that $(C,\ell)$ is not full. By Lemma \ref{notfull} the number of failures is at least
+\[
+(n^2-n)^2\cdot\frac{(n^2-1)(n-1)^3}8=\frac{n^2(n-1)^6(n+1)}8.\qedhere
+\]
+\end{proof}
+
+\section{Hall planes}
+\begin{proof}[Proof of Proposition \ref{hall}]
+The Hall plane of order $n=q^2$ arises from the Desarguesian plane $\Pi$ of order $n$ by derivation \cite{Hall,Ostrom}. There are a line $\ell_\infty$ of $\Pi$ and a set $\Delta$ of $q+1$ points on it, such that the points of $\Delta$ and the lines through them, other than $\ell_\infty$, are replaced by new points and lines. All other points and lines of $\Pi$ stay, and so do the incidences between them.
+
+A configuration in $\Pi$ has ten lines, namely $\ell$, $c$, $CX$, $CY$, $AX$, $AY$, $XY$, $A'X'$, $A'Y'$ and $X'Y'$. The collineations of $\Pi$ act transitively on its lines. So if we choose a configuration at random, then each of the ten lines is equally likely to be any line of $\Pi$. There are $(q+1)n+1$ lines that pass through a point of $\Delta$. So for all but a share of at most $10((q+1)n+1)/(n^2+n+1)$ of the configurations, none of the ten lines does. Such a configuration has no point in $\Delta$. So it is also a configuration of the Hall plane, with the same ten lines, and it closes there. Both planes have the same number of configurations.
+\end{proof}
+
+\section{What was checked, and what is left}
+Theorem \ref{gap} is proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, for Mathlib's finite projective planes and with nothing assumed. The number of all configurations, Proposition \ref{hall} and the sampled shares are not in Lean. We quote Baer's theorem and the construction of the Hall planes from the literature. We do not use them in the proof of Theorem \ref{gap}.
+
+On 2 January 2027 we looked for earlier counts of failing Desargues configurations on arXiv, Hexagon, Palomar, Lax, Zenodo and the web, and found none. We make no claim of priority.
+
+For orders $n=q^2$ the smallest positive share of failures lies between about $1/(8n^2)$ and $10/\sqrt n$. This note does not settle where. It also leaves open whether a plane with a small fixed share of failures must have prime power order. If so, then Desargues' theorem would fail for a fixed share of the configurations in every plane of any other order.
+
+\begin{thebibliography}{9}
+\bibitem{Baer} R.~Baer, \href{https://doi.org/10.2307/2371674}{Homogeneity of projective planes}, \emph{Amer. J. Math.} 64 (1942), 137--152.
+\bibitem{Bagchi} B.~Bagchi, \href{https://arxiv.org/abs/1801.07038}{A coding theoretic approach to the uniqueness conjecture for projective planes of prime order}, arXiv:1801.07038, 2018.
+\bibitem{Hall} M.~Hall, \href{https://doi.org/10.1090/S0002-9947-1943-0008892-4}{Projective planes}, \emph{Trans. Amer. Math. Soc.} 54 (1943), 229--277.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{Ostrom} T.~G. Ostrom, \href{https://doi.org/10.1090/S0002-9947-1964-0159255-6}{Semi-translation planes}, \emph{Trans. Amer. Math. Soc.} 111 (1964), 1--18.
+\end{thebibliography}
+
+\end{document}
