@@ -4,7 +4,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{mathpazo}
 \usepackage[scaled=.90]{helvet}
-\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage{microtype,booktabs,array,fancyhdr,titlesec,xcolor,xurl}
 \usepackage[unicode]{hyperref}
 \definecolor{accent}{HTML}{12615F}
 \definecolor{ink}{HTML}{152E40}
@@ -60,26 +60,46 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-How many incidences must change to turn one generalised quadrangle into a different one? We show that two generalised quadrangles of order $(q,q)$ on the same points and lines, with $q\ge100{,}000$, are isomorphic if fewer than $q^3/150$ incidences of the first are missing from the second. The size $q^3$ is right: for $q=2^h\ge8$ we describe two nonisomorphic quadrangles of order $(q,q)$ with exactly $2q^3-2q^2$ incidences missing. We also show that if two strongly regular graphs with the same parameters, or two symmetric designs, are not isomorphic, then every vertex must on average lose almost one neighbour, when the degree is large and the numbers of common neighbours stay bounded. Both theorems have been proved in the proof assistant Lean. Some bound on the common neighbours is needed: nonisomorphic Latin square graphs can be much closer.
+How many incidences must change to turn one generalised quadrangle into a different one? We show that two generalised quadrangles of order $(q,q)$ on the same points and lines, with $q\ge300$, are isomorphic if fewer than $q^3/100$ incidences of the first are missing from the second. For the classical quadrangles and large $q$ we find the right constant: a quadrangle that is not isomorphic to $W(q)$ or to its dual differs from it in at least $(2-o(1))q^3$ incidences, and for $q=2^h\ge8$ there is one that differs in exactly $2q^3-2q^2$. Two nonisomorphic generalised hexagons of order $(q,q)$ differ in at least $cq^5$ incidences, where $c>0$ does not depend on $q$. So in both families different members differ by at least a constant number of incidences for each point. We also show that if two strongly regular graphs with the same parameters, or two symmetric designs, are not isomorphic, then every vertex must on average lose almost one neighbour, when the degree is large and the numbers of common neighbours stay bounded. The first and the last result, and the constant $2$ for even $q$, have been proved in the proof assistant Lean. The result for hexagons has only a proof by hand.
 \end{abstract}
 
 \section{Results}
 
-Two graphs with the same parameters can look alike almost everywhere and still be different. For some families this cannot happen: two members that agree on enough edges are isomorphic. This is known for the multiplication tables of groups, where two nonisomorphic groups of order $n$ differ in at least $2n^2/9$ products \cite{ILY12}. It also holds for Moore graphs of degree $57$, if there are any \cite{Eam6}, and for projective planes \cite{Eam10}. This note extends the last two results.
+Two graphs with the same parameters can look alike almost everywhere and still be different. For some families this cannot happen: two members that agree on enough edges are isomorphic. This is known for the multiplication tables of groups, where two nonisomorphic groups of order $n$ differ in at least $2n^2/9$ products \cite{ILY12}. It also holds for Moore graphs of degree $57$, if there are any \cite{Eam6}, and for projective planes \cite{Eam10}. This note extends the last two results, first to quadrangles and hexagons and then to graphs and designs with few common neighbours.
 
 Let $A$ and $B$ be $k$-regular graphs on the same vertices. We say that a vertex $x$ \emph{loses} its neighbour $y$ if $xy$ is an edge of $A$ and not of $B$, and \emph{gains} $y$ in the opposite case. Every vertex gains as many neighbours as it loses. Let $f(x)$ be this number, and let $L$ be the number of edges of $A$ that are missing from $B$. So $\sum_xf(x)=2L$.
 
 A design or a quadrangle is given by its incidence graph, which joins each point to the blocks or lines on it. We call the points and the blocks the two \emph{kinds} of vertices. In these cases $A$ and $B$ have the same points and the same blocks, and $L$ counts incidences.
 
 \begin{theorem}\label{thm:quad}
-Let $q\ge100{,}000$, and let $A$ and $B$ be generalised quadrangles of order $(q,q)$ with the same points and lines. If $L<q^3/150$, then $B$ is obtained from $A$ by relabelling the points and the lines. In particular they are isomorphic.
+Let $q\ge300$, and let $A$ and $B$ be generalised quadrangles of order $(q,q)$ with the same points and lines. If $L<q^3/100$, then $B$ is obtained from $A$ by relabelling the points and the lines. In particular they are isomorphic.
+\end{theorem}
+
+A quadrangle of order $(q,q)$ has $(q+1)(q^2+1)$ points. So two different quadrangles differ by at least a constant number of incidences for each point. For large $q$ we can say more about the constant. Let $W(q)$ be the quadrangle of the points and the totally isotropic lines of a symplectic form on the projective space of dimension three over the field of $q$ elements. Its dual is $Q(4,q)$, the quadrangle of a quadric in dimension four.
+
+\begin{theorem}\label{thm:sharp}
+Let $q\to\infty$, and let $A$ and $B$ be generalised quadrangles of order $(q,q)$ with the same points and lines. Suppose that no relabelling of the points and of the lines takes $A$ to $B$.
+\begin{enumerate}
+\item Then $L\ge(1-o(1))q^3$.
+\item If $A$ is $W(q)$ or $Q(4,q)$, then $L\ge(2-o(1))q^3$.
+\end{enumerate}
 \end{theorem}
 
 \begin{theorem}\label{thm:pair}
-For every $q=2^h\ge8$ there are two nonisomorphic generalised quadrangles of order $(q,q)$ with $L=2q^3-2q^2$.
+For every $q=2^h\ge8$ there are two nonisomorphic generalised quadrangles of order $(q,q)$ with $L=2q^3-2q^2$. One of them is isomorphic to $W(q)$.
 \end{theorem}
 
-A quadrangle of order $(q,q)$ has $(q+1)(q^2+1)$ points. So for large powers of two, the least distance between two different quadrangles is a constant number of incidences for each point, and only the constant is open.
+So for large powers of two, $2q^3$ is asymptotically the distance from $W(q)$ to the nearest different quadrangle.
+
+In a \emph{generalised hexagon} of order $(q,q)$ every line has $q+1$ points, every point is on $q+1$ lines, and the incidence graph has diameter $6$ and no cycle shorter than $12$. It has $(q+1)(q^4+q^2+1)$ points.
+
+\begin{theorem}\label{thm:hex}
+There is a constant $c>0$ such that $L\ge cq^5$ for all $q$ and all generalised hexagons $A$ and $B$ of order $(q,q)$ with the same points and lines, unless $B$ is obtained from $A$ by relabelling the points and the lines.
+\end{theorem}
+
+We do not work out $c$, and we know no pair of hexagons that shows that $q^5$ is the right size.
+
+Theorem~\ref{thm:quad} is proved in Lean, and so is Theorem~\ref{thm:sharp}(2) for even $q$. \textbf{The rest of Theorem~\ref{thm:sharp}, Theorem~\ref{thm:pair} and Theorem~\ref{thm:hex} are proved by hand only.} Section~\ref{sec:lean} says what was checked.
 
 \begin{theorem}\label{thm:few}
 Let $m\ge1$ and $k\ge80{,}000\,m^3$.
@@ -93,7 +113,7 @@ Counting paths of length two gives $\mu v=k^2+O(mk)$ in (1) and $\lambda v=k^2+O
 \[
 L\ge\Bigl(1-O\bigl(\tfrac mk\bigr)\Bigr)\frac v2\quad\text{in (1)},\qquad L\ge\Bigl(1-O\bigl(\tfrac mk\bigr)\Bigr)v\quad\text{in (2)}.
 \]
-In both cases $f$ is at least about $1$ on average. We do not know whether this is the right size. For $m\ge2$ we know of no infinite family of graphs or designs to which Theorem~\ref{thm:few} applies. Quadrangles are the case with many examples.
+In both cases $f$ is at least about $1$ on average. We do not know whether this is the right size. For $m\ge2$ we know of no infinite family of graphs or designs to which Theorem~\ref{thm:few} applies. Quadrangles are the family with many examples.
 
 \begin{proposition}\label{prop:latin}
 For every $n\ge8$ divisible by $4$ there are two nonisomorphic Latin square graphs, with parameters $(n^2,3n-3,n,6)$, for which $L=4(n-2)$.
@@ -214,43 +234,46 @@ Let $F_1=\sum_{y\sim x}f(y)$ and $F_2=\sum_{d(x,y)=2}f(y)$. The sum of $f$ over 
 \sum_{d(x,y)=2}\Phi(y)&=(2q+1)L+q(q-1)F_1-2F_2+(q^2-1)f(x).\label{eq:ring2}
 \end{align}
 
-Suppose that $L<q^3/150$ and that $B\ne A$ is stable. Call $x$ heavy if $f(x)\ge q/5$. By Lemma~\ref{lem:qflow} a light vertex satisfies $\Phi(y)\ge0.79q^2f(y)$.
+Suppose that $q\ge300$, that $L<q^3/100$ and that $B\ne A$ is stable. Call $x$ heavy if $f(x)\ge2q/5$. By Lemma~\ref{lem:qflow} a light vertex satisfies $\Phi(y)\ge0.598q^2f(y)$.
 
 \subsection*{No heavy vertex}
-Take any $x$ with $r=f(x)\ge1$. Then $qF_1+F_2\ge0.79q^2r$. Add $q$ times \eqref{eq:ring1} to twice \eqref{eq:ring2}, and use $\Phi\ge0.79q^2f$ on the left. Then
+Take any $x$ with $r=f(x)\ge1$. Then $qF_1+F_2\ge0.598q^2r$. Add $q$ times \eqref{eq:ring1} to twice \eqref{eq:ring2}, and use $\Phi\ge0.598q^2f$ on the left. Then
 \[
-0.79q^3F_1+1.58q^2F_2\le(5q+2)L+q^2F_2+3q^2F_1+(q^3+3q^2)r .
+0.598q^3F_1+1.196q^2F_2\le(5q+2)L+q^2F_2+3q^2F_1+(q^3+3q^2)r .
 \]
-Since $L<q^3r/150$, moving the terms with $F_1$ and $F_2$ to the left gives
-$0.58q^2(qF_1+F_2)\le0.04q^4r$, whereas the left side is at least $0.45q^4r$.
+Since $L<q^3r/100$, moving the terms with $F_1$ and $F_2$ to the left gives
+$0.196q^2(qF_1+F_2)\le0.054q^4r$, whereas the left side is at least $0.117q^4r$.
 
 \subsection*{A heavy vertex with few heavy vertices around it}
-The number $n$ of heavy vertices is at most $2L/(q/5)\le q^2/15$. The eigenvalues of $A$ are $\pm(q+1)$, $\pm\sqrt{2q}$ and $0$. Let $h_1(x)$ and $h_2(x)$ be the numbers of heavy vertices at distance one and two from $x$. The sum of $h_1(x)^2$ over all $x$ is at most $2qn+n^2/(q+1)$ by the eigenvalues. It is also the sum of $h_2(x)+q+1$ over the heavy $x$. So some heavy $x$ has
+The number $n$ of heavy vertices is at most $2L/(2q/5)\le q^2/20$. The eigenvalues of $A$ are $\pm(q+1)$, $\pm\sqrt{2q}$ and $0$. Let $h_1(x)$ and $h_2(x)$ be the numbers of heavy vertices at distance one and two from $x$. The sum of $h_1(x)^2$ over all $x$ is at most $2qn+n^2/(q+1)$ by the eigenvalues. It is also the sum of $h_2(x)+q+1$ over the heavy $x$. So some heavy $x$ has
 \[
-h_1^2+h_2+q+1\le4q+\frac{2n}{q+1},
+h_1^2+2(h_2+q+1)\le6q+\frac{3n}{q+1},
 \]
-and hence $h_1^2+h_2\le3.14q$ and $h_1\le q/178$. We fix this $x$. Say that it is a point.
+and hence $h_1^2+2h_2\le4.15q$. We fix this $x$. Say that it is a point.
 
-Let $W$ and $V$ be the sums of $f$ over the light vertices at distance one and two from $x$. Then $F_1\le W+(q+1)h_1$ and $F_2\le V+(q+1)h_2$. In \eqref{eq:ring1} and \eqref{eq:ring2} the left sides are at least $0.79q^2W$ and $0.79q^2V$. Starting from $F_1\le(q+1)^2$ and inserting the bounds into each other, we get
+Let $Y$ be the set of light lines on $x$ in $A$, so $s:=|Y|=q+1-h_1$, and let $W$ be the sum of $f$ over $Y$. Let $P$ be the set of points $p\ne x$ on the lines of $Y$. Let $V$ be the sum of $f$ over the light points of $P$, and $V^*$ the sum over all of $P$, so $V^*\le V+(q+1)h_2$. We only need what is lost at $Y$ and $P$. Every line not on $x$ meets at most one line of $Y$, and every point not collinear with $x$ is collinear with at most one point of each line. So summing $\Phi$ over the light points of $P$ and over $Y$ gives
+\begin{align*}
+0.598q^2V&\le q(L+qW-F_1)+s(q-1)f(x)+(q-1)V^*+s(L-F_2),\\
+0.598q^2W&\le q\bigl(V^*+sf(x)\bigr)+L+(s-1)F_1-W .
+\end{align*}
+Here $F_1\le W+(q+1)h_1$ and $F_2\ge V^*$. Inserting the two bounds into each other, we get
 \begin{equation}\label{eq:light}
-W\le5.4q,\qquad V\le0.0245q^2 .
+W\le1.7\bigl(f(x)+0.6h_1+h_2+0.07q\bigr),\qquad V\le0.041q^2+0.0056qW .
 \end{equation}
 
 \subsection*{Many pairs of lines no longer meet}
-Let $Y$ be the set of light lines on $x$ in $A$, so $s:=|Y|=q+1-h_1$. Let $U$ be the number of ordered pairs of different lines in $Y$ that have no common point in $B$. Let $b_t$ be the number of lines of $Y$ on the point $t$ in $B$, and let $M=b_z$ be the largest of these numbers with $t\ne x$. In $A$ a point $t\ne x$ is on at most one line of $Y$. Counting as in Section~\ref{sec:few},
-\[
+Let $U$ be the number of ordered pairs of different lines in $Y$ that have no common point in $B$. Let $b_t$ be the number of lines of $Y$ on the point $t$ in $B$, and let $M=b_z$ be the largest of these numbers with $t\ne x$. In $A$ a point $t\ne x$ is on at most one line of $Y$. Counting as in Section~\ref{sec:few},
+\begin{equation}\label{eq:U}
 U\ge s^2-s-b_x^2-MW,\qquad U\ge2\bigl(M(s-M)-W-q-1\bigr).
-\]
-Here $b_x\le0.8q+1$, and $M\le0.9q+2$ by \eqref{eq:stable} with $m=1$. If $M\le0.0475q$, the first inequality gives $U>0.083q^2$. Otherwise the second does.
+\end{equation}
+Here $b_x\le q+1-f(x)$, and $2M\le2q+3-f(x)$ by \eqref{eq:stable} with $m=1$.
 
 \subsection*{Each such pair is expensive}
-Let $y_1,y_2\in Y$ have no common point in $B$. In $B$ every point $p$ of $y_1$ is joined to $y_2$ by a unique path $p,\ell,u,y_2$, and different $p$ give different $u$. At least $q-1-f(y_1)-f(y_2)\ge\frac35q-1$ of these paths have $p,u\ne x$, with $p$ on $y_1$ and $u$ on $y_2$ also in $A$. In $A$ the points $p$ and $u$ lie on two different lines through $x$, so they are not on a common line. Hence $p\ell$ or $\ell u$ is gained.
-
-Read the paths in both directions. In total, at least $\frac12U(\frac35q-1)$ of them have $p\ell$ gained. The point $p$ determines $y_1$, and $p$ and $y_2$ determine the path. So paths with $p$ heavy number at most $(q+1)h_2$. If $p$ is light, then the gained incidence $p\ell$ and the point $u$ on $\ell$ determine the path, so $p\ell$ is used at most $q+1$ times. Therefore
-\[
-U\bigl(\tfrac35q-1\bigr)\le2(q+1)(h_2+V).
-\]
-By \eqref{eq:light} and $h_2\le3.14q$ this gives $U\le0.083q^2$, a contradiction. \qed
+Let $y_1,y_2\in Y$ have no common point in $B$. In $B$ every point $p$ of $y_1$ is joined to $y_2$ by a unique path $p,\ell,u,y_2$, and different $p$ give different $u$. Count the paths with $p,u\in P$ light, and with $p$ on $y_1$ and $u$ on $y_2$ also in $A$. At least $U(q-1)-2(q+1)(W+h_2)$ paths remain when all pairs are taken together. In $A$ the points $p$ and $u$ lie on two different lines through $x$, so they are not on a common line. So a line $\ell$ that gains $g$ light points of $P$ is used by at most $g(g+1)$ of these paths, and $g\le q+1$. Therefore
+\begin{equation}\label{eq:cost}
+U(q-1)\le2(q+1)(W+h_2)+(q+2)V .
+\end{equation}
+If $M\le0.11q$, the first bound in \eqref{eq:U} contradicts \eqref{eq:cost}, by \eqref{eq:light}. If $M>0.11q$, the second does. The condition $q\ge300$ is used in this last calculation, which is carried out in the Lean files. \qed
 
 \section{Two quadrangles from one hyperoval}\label{sec:pair}
 
@@ -263,14 +286,193 @@ Take the plane of $H$ as the plane at infinity of affine space of dimension thre
 \end{itemize}
 Incidence is containment, and $\infty$ is on all points of $O_P$.
 
-The oval $O_N$ is the conic $C$, so $T_2(O_N)$ is isomorphic to the classical quadrangle $Q(4,q)$. Choose $R\in C$. The oval $O_R$ has $q\ge5$ points in common with $C$ and is different from $C$. Five points, no three on a line, are on only one conic, so $O_R$ is not a conic. Therefore $T_2(O_R)$ is not isomorphic to $Q(4,q)$ \cite[3.2.2]{PT09}.
+The oval $O_N$ is the conic $C$, so $T_2(O_N)$ is isomorphic to the classical quadrangle $Q(4,q)$. Choose $R\in C$. The oval $O_R$ has $q\ge5$ points in common with $C$ and is different from $C$. Five points, no three on a line, are on only one conic, so $O_R$ is not a conic. Therefore $T_2(O_R)$ is not isomorphic to $Q(4,q)$ \cite[3.2.2]{PT09}. For even $q$ the quadrangle $Q(4,q)$ is isomorphic to its dual $W(q)$ \cite[3.2.1]{PT09}.
 
 Now lay one quadrangle over the other. The affine points, $\infty$, the affine lines with direction in $C\setminus\{R\}$, the points of $C\setminus\{R\}$ and the planes over the line $NR$ belong to both, and we leave them in place. The point $N$ takes the place of $R$. In each of the $q$ planes over $NR$, match the $q$ lines with direction $R$ to the $q$ lines with direction $N$ in any way. For each $X\in C\setminus\{R\}$ match the $q$ planes over $XN$ to the $q$ planes over $XR$ in any way.
 
 A line of direction $R$ and its partner of direction $N$ have one affine point in common. So each of these $q^2$ lines loses $q-1$ of its points. A plane over $XN$ and its partner over $XR$ have one line in common, and its direction is $X$. So each of these $q^2$ planes loses $q-1$ of its lines. All other incidences are kept. Hence $L=2q^2(q-1)$. \qed
 
 \medskip
-Every affine point loses exactly one line here, and the other half of the loss is concentrated on $q^2$ planes that lose almost everything. We do not know whether another labelling, or another pair, is closer.
+Every affine point loses exactly one line here, and the other half of the loss is concentrated on $q^2$ planes that lose almost everything. By Theorem~\ref{thm:sharp} no quadrangle is much closer to $W(q)$ when $q$ is large.
+
+\section{The constant for large quadrangles}\label{sec:sharp}
+
+We prove Theorem~\ref{thm:sharp} by way of the following statement.
+
+\begin{proposition}\label{prop:two}
+Let $q\to\infty$, and let $A$ and $B$ be as in Theorem~\ref{thm:sharp}, labelled so that $L$ is least. Then
+\begin{enumerate}
+\item[(a)] $L\ge(2-o(1))q^3$, or
+\item[(b)] $L=(1+o(1))q^3$, and all but $o(q^3)$ of the points and of the lines lose exactly one incidence.
+\end{enumerate}
+\end{proposition}
+
+We may assume $L\le2q^3$, and $L\ge q^3/100$ by Theorem~\ref{thm:quad}. Since $L$ is least, $B$ is stable. We write $C$ for a constant that may change from line to line. We write $x\perp p$ for two different collinear points of $A$ and $y\sim w$ for two different lines of $A$ that meet. If $p$ is not on $y$, let $\mathrm{proj}_y(p)$ be the point of $y$ collinear with $p$. The norm is $|g|=(\sum g^2)^{1/2}$.
+
+\emph{Mixing.} The eigenvalues of $A$ give for nonnegative $g$ and $h$
+\[
+\sum_{x\perp p}g(x)h(p)\le\frac{\sum g\sum h}{q}+(q+1)|g||h|,\qquad
+\sum_{x\in y}g(x)h(y)\le\frac{2\sum g\sum h}{q^2}+\sqrt{2q}\,|g||h| .
+\]
+Also, given a set of $\theta q^3$ lines, all but $o(q^3)$ of the points are on $\theta q+o(q)$ of them. The same holds for lines with weights $h$ if $\sum h^2=o(q^4)$.
+
+Fix a small $\delta>0$. In this section a vertex $z$ is heavy if $f(z)\ge\delta q$. Let $n$ be the number of heavy vertices, so $n\le Cq^2/\delta$. Multiply the inequality of Lemma~\ref{lem:qflow} by $f$, sum over the light vertices and use the eigenvalues. This gives
+\begin{equation}\label{eq:squares}
+\sum_{\text{light}}f^2\le C\bigl(q^3+q^{3/2}n\bigr).
+\end{equation}
+
+\subsection{Many heavy vertices}
+Suppose that $n\ge q^{1.4}$. We show that $L\ge(2-o(1))q^3$. We may assume that at least half of the heavy vertices are points, since the other case is dual. Let $H$ be the set of heavy points.
+
+\emph{Typical heavy points.} Average over $x\in H$ with mixing and \eqref{eq:squares}. All but a small share of the points $x$ of $H$ have these properties:
+\begin{itemize}
+\item $x$ has $O(\sqrt q)$ heavy lines and $O(q/\delta)$ heavy points collinear with it;
+\item its light lines lose at most $q^{1.35}$ points in total;
+\item the light points collinear with $x$ lose at most $Cq^2$ lines in total.
+\end{itemize}
+Call a point $z$ \emph{middling} if $\delta q\le f(z)\le(1-\delta)q$. Lemma~\ref{lem:qflow} gives $\Phi(z)\ge c_\delta q^3$ for middling $z$. Summing over these points and using mixing, we find that there are at most $C_\delta(1+n/q)$ of them, which is $o(|H|)$. So a typical $x\in H$ loses at least $(1-\delta)q$ lines.
+
+\emph{No point takes over the lines of $x$.} Let $Y$ be the set of light lines of $x$, so $|Y|=q-O(\sqrt q)$, and let $b_z$ be the number of lines of $Y$ on $z$ in $B$. Since $B$ is stable, $b_z\le c(x,z)\le c(x,x)+c(z,z)\le\delta q+1+c(z,z)$. Also $c(x,z)+c(z,z)\le q+2$. So if $b_z\ge3\delta q$ for some $z\ne x$, then $z$ keeps more than about $2\delta q$ and fewer than about $(1-3\delta)q$ lines, and $z$ is middling. For a given $z$, the sets of lines that two different $x$ contribute to $z$ share at most one line, so at most $1/\delta$ points $x$ have this $z$. Hence a typical $x$ has $b_z<3\delta q$ for all $z\ne x$.
+
+Two points $z$ share at most one line in $B$. So those with $b_z\ge3\sqrt q$ have $\sum b_z=O(q)$, and they contribute $O(\delta q^2)$ to $\sum b_z^2$. The others contribute at most $3\sqrt q\cdot q^{1.35}=o(q^2)$. So all but $O(\delta q^2)$ of the ordered pairs of lines of $Y$ have no common point in $B$.
+
+\emph{What replaces them.} For such a pair $y_1,y_2$ there are at least $q-1-f(y_1)-f(y_2)$ paths $p,\ell,u,y_2$ of $B$ as in Section~\ref{sec:quad}, with $p$ on $y_1$ and $u$ on $y_2$ also in $A$ and $p,u\ne x$. The lines of $Y$ lose only $q^{1.35}$ points, so there are $(1-O(\delta))q^3$ such paths in total. Only $O(q^2/\delta)$ of them have $p$ or $u$ heavy. For a line $\ell$ let $j$ be the number of light points $p\perp x$ that are on $\ell$ in $B$. A line $\ell$ not on $x$ has at most one such point in $A$, so at least $j-1$ of them gained $\ell$. The number of paths is at most $\sum_\ell j(j-1)$. The light lines $\ell$ have $j\le\delta q+1$, and so they account for at most $\delta q\cdot Cq^2$ paths. The heavy lines have $j\le q+1$. So
+\begin{quote}
+the light points $p\perp x$ gain heavy lines at least $(1-O(\delta))q^2$ times.
+\end{quote}
+
+\emph{Averaging.} Let $e(p)$ be the number of heavy lines gained by the light point $p$, and $E=\sum e(p)$. By mixing, the average of $\sum_{p\perp x}e(p)$ over the typical $x$ is at most $E/q+Cq\bigl(\sum_{\text{light}}f^2/|H|\bigr)^{1/2}=E/q+o(q^2)$. So $E\ge(1-O(\delta))q^3$. The heavy lines gain, and therefore lose, at least $E$ incidences. In particular there are at least $(1-O(\delta))q^2$ heavy lines. So the dual argument applies as well. It says that light \emph{lines} gain heavy points at least $(1-O(\delta))q^3$ times, so the light lines lose at least $(1-O(\delta))q^3$ incidences. Adding heavy and light lines gives $L\ge(2-O(\delta))q^3$. Now let $\delta\to0$.
+
+In the pair of Section~\ref{sec:pair} both halves are visible: $q^2$ lines lose $q-1$ points each, and $q^3-q^2$ lines lose one.
+
+\subsection{Few heavy vertices}
+Suppose that $n\le q^{1.4}$. Then $\sum_{\text{light}}f^2\le Cq^3$ and $\sum f^2\le Cq^{3.4}$.
+
+\emph{An exact count.} For a lost incidence $(x,y)$ let $E_2(x,y)$ be the number of gained incidences $(p,w)$ with $x\perp p$ and $y\sim w$. In $A$ there are $q^2$ lines $w\ne y$ that meet $y$ in a point other than $x$. In $B$ each such $w$ is on $x$ or is joined to $x$ by a path $x,y',p,w$. If $xy'$ and $y'p$ are in $A$ and $pw$ is gained, the path is counted in $E_2$. Otherwise we are in one of the following cases.
+\begin{itemize}
+\item $xw$ is gained. Over all lost incidences this happens at most $\sum f(x)^2$ times.
+\item $y'p$ is gained and $p\in y$ in $A$. Each gained $(p,y')$ has at most one such $(x,y)$, since $y$ is the line from $p$ to $y'$. So at most $qL$ times.
+\item $y'p$ is gained, $pw$ is in $A$ and $p\notin y$. Then $w$ is the line from $p$ to $y$. At most $\sum_{x\in y'}f(x)f(y')$ times.
+\item $y'p$ and $pw$ are gained. Then $x$ and $w$ determine $y$. At most $(q+1)\sum f(p)^2$ times.
+\item $xy'$ is gained, $pw$ is in $A$ and $p\notin y$. At most $q\sum f(x)^2$ times.
+\item $xy'$ and $pw$ are gained. At most $\sum f(p)f(y')$ times, summed over the incidences of $B$.
+\item $xy'$ is gained and $p\in y$ in $A$. At most $q\,c^*(y,y')$ times, where $c^*(y,y')\le f(y)+1$ is the number of points of $y$ in $A$ that are on $y'$ in $B$.
+\end{itemize}
+Leave out the lost incidences with $f(x)$ or $f(y)$ above $q^{1/4}$. There are only $o(q^3)$ of them. For the others the last case occurs at most $2q^{3/2}L$ times. By mixing all the other cases are $o(q^5)$ too. So $\sum E_2\ge q^2L-o(q^5)$.
+
+On the other hand, let $(p,w)$ be gained. If $(x,y)$ is an incidence of $A$ with $x\perp p$ and $y\sim w$, then $x=\mathrm{proj}_y(p)$ for all but $O(q)$ such pairs. So there are at most $q^2+2q-1$ of them, and we get:
+\begin{equation}\label{eq:R}
+\parbox{.82\linewidth}{for all but $o(q^5)$ of the pairs of a gained incidence $(p,w)$ and a line $y\sim w$, the line $y$ loses $\mathrm{proj}_y(p)$.}
+\end{equation}
+The dual statement is the same one.
+
+\emph{Every point loses something.} Let $X$ be the set of points with $f\ge1$. A point $x$ and a gained incidence $(p,w)$ determine $y$. So $q^2L-o(q^5)\le\sum_{x\in X}\sum_{p\perp x}f(p)\le|X|L/q+o(q^5)$, and $|X|\ge(1-o(1))q^3$. The same holds for lines. So $L\ge(1-o(1))q^3$.
+
+\emph{If $L\le(2-\varepsilon)q^3$, then $L=(1+o(1))q^3$.} At least $(\varepsilon-o(1))q^3$ lines lose exactly one point. By mixing, all but $o(q^3)$ of the points $s$ have the following properties. The lines on $s$ gain $(L/q^3)q+o(q)$ points in total, counted with multiplicity. At least $\varepsilon q/2$ of the lines on $s$ lose exactly one point. And $f(s)=o(q)$. By \eqref{eq:R}, for most $s$ there are two lines $t_1,t_2$ on $s$ that lose only $x_1$ and only $x_2$, both different from $s$, such that all but $o(q)$ of the points gained by the lines on $s$ are collinear with $x_1$ and with $x_2$. There are only $q+1$ such points, since $x_1$ and $x_2$ are not collinear. Counting with multiplicity does not change this: if two lines on $s$ gain the same point, they have no other common point in $B$, so $s$ has lost all but one of the lines on $s$ that gain this point. So $(L/q^3)q\le q+o(q)$. With the previous step, $L=(1+o(1))q^3$. Since almost all points and lines have $f\ge1$, almost all have $f=1$. This proves Proposition~\ref{prop:two}, and with it Theorem~\ref{thm:sharp}(1).
+
+\subsection{The classical quadrangles}\label{sec:classical}
+We show that case (b) does not happen when $A$ is $W(q)$ or its dual. Everything above stays the same when points and lines are exchanged. So we may take $A=W(q)$. Two points are then collinear if they are orthogonal for the symplectic form.
+
+For a line $t$ with $f(t)=1$ let $x_t$ be the point it loses and $u_t$ the point it gains. Ignore the $o(q^3)$ other lines, and also those whose lost or gained point has $f\ne1$. Then $t\mapsto x_t$ and $t\mapsto u_t$ are injective. By \eqref{eq:R}, \textbf{$x_t$ is equal to or collinear with $u_w$ for all but $o(q^5)$ of the pairs $t\sim w$.} There are about $q^5$ pairs of lines that meet and about $q^5$ collinear pairs of points, so the converse also holds up to $o(q^5)$ pairs.
+
+The group of $W(q)$ is transitive on the pairs of lines that meet, and on the pairs of lines that do not. So a random pair of lines $w_0,w_1$ that do not meet, with a random one of the $q+1$ lines $t_0,\dots,t_q$ that meet both, gives a uniformly random pair of lines that meet. Hence for almost all $w_0,w_1$, all but $o(q)$ of the points $x_{t_i}$ are orthogonal to both $u_{w_0}$ and $u_{w_1}$. They lie on the line $N=\{u_{w_0},u_{w_1}\}^\perp$ of the projective space.
+
+\emph{$q$ even.} Two lines of a quadrangle that do not meet are called \emph{regular} if some $q+1$ lines all meet the $q+1$ lines that meet both. For points the definition is dual. In $W(q)$ all pairs of lines are regular when $q$ is even \cite[3.3.1]{PT09}. Hence $t_0,\dots,t_q$ are one ruling of a hyperbolic quadric, and the other ruling also consists of lines of $W(q)$. The point $x_{t_i}$ is on $t_i$. So $N$ meets at least three of the $t_i$, and $N$ belongs to the other ruling. So $N$ is a line of $W(q)$, and almost all the points $x_{t_i}$ are collinear with each other. Averaging over $w_0,w_1$, we find that $x_t$ and $x_m$ are collinear for almost all pairs of lines $t,m$ that do not meet. But there are about $q^6$ such pairs, and only $O(q^5)$ collinear pairs of points, a contradiction.
+
+\emph{$q$ odd.} Three lines of $W(q)$, no two of which meet, are all met by at most two lines \cite[3.3.1]{PT09}. Every one of the $q+1$ points $p$ of the line through $u_{w_0}$ and $u_{w_1}$ is orthogonal to all of $N$. For almost all $(w_0,w_1,p)$ we have $p=u_w$ for some $w$, since for given $p$ and $w_0$ there are at most $q+1$ choices of $w_1$. A pair $(t,p)$ for which $x_t\perp p=u_w$ but $t$ and $w$ do not meet occurs for at most $(q+1)q(q+1)$ choices of $(w_0,w_1)$, since $w_0$ meets $t$ and $u_{w_1}$ is on the line through $p$ and $u_{w_0}$. (For $p=u_{w_0}$ there is nothing to check.) So there are $o(q^5)\cdot O(q^3)=o(q^8)$ exceptional quadruples $(w_0,w_1,t_i,p)$ out of about $q^8$. Hence for almost all $w_0,w_1$ there is a third line $w$ that meets almost all the $t_i$. Three of these $t_i$ are met by $w_0$, $w_1$ and $w$, a contradiction. \qed
+
+\section{Generalised hexagons}\label{sec:hex}
+
+We prove Theorem~\ref{thm:hex}. This proof is by hand and is not in Lean. It is enough to treat large $q$, since $L\ge1$ for different hexagons and small $q$ can be absorbed in $c$.
+
+Let $A$ and $B$ be the incidence graphs of two hexagons of order $(q,q)$ such that no relabelling takes one to the other, and let $B$ be labelled so that $L$ is least. Let $v=(q+1)(q^4+q^2+1)$ be the number of points, and put $L=\tau v$. We show $\tau\ge c$, and we may assume $\tau\le1$. Let $S_j(z)$ be the sphere of radius $j$ in $A$, and let $A_j$, $B_j$ be the matrices that join vertices at distance $j$. For $j\le5$ there is only one shortest path between two vertices at distance $j$. Apart from the vectors that are constant on points and on lines, the eigenvalues of $A$ are at most $\sqrt{3q}$ in absolute value, and $A_{j+1}=AA_j-qA_{j-1}$ for $2\le j\le4$. So for $j\le5$ and $g,h\ge0$
+\begin{equation}\label{eq:hmix}
+g^{\mathsf T}A_jh\le C\Bigl(\frac{q^j}{v}\sum g\sum h+q^{j/2}|g||h|\Bigr),\quad\text{and the same for }B_j .
+\end{equation}
+Since $L$ is least, $c(x,z)\le c(x,x)+c(z,z)$ for points $x\ne z$. Fix a small $\delta>0$. In this section $z$ is heavy if $f(z)\ge\delta q$, and $n$ is the number of heavy vertices, so $n\le CL/(\delta q)$. Write $f=f_l+f_h$ for the light and the heavy part.
+
+\subsection{Losses are followed over four steps}
+Let $x$ lose $y$. There are $q^4$ vertices $w$ at distance $4$ from $y$ by a path that avoids $x$. They are at distance $5$ from $x$, and the path of $A$ starts with $xy$. So the shortest path of $B$ from $x$ to $w$, which has length at most $5$, has a gained edge. Let $ab$ be the last one, in position $i$. Given $ab$ there are at most $2q^{5-i}$ vertices $w$. For $i=1$ and given $y$, the vertex $w$ is at distance $4$ from $y$ and close to $b\ne y$, so there are at most $Cq^3$. Hence
+\begin{equation}\label{eq:hflow}
+q^4f(x)\le Cq^3f(x)^2+2\bigl((q^3B_1+q^2B_2+qB_3+B_4)f\bigr)(x).
+\end{equation}
+For light $x$ the first term is at most $C\delta q^4f(x)$. Multiply by $f_l$, sum and use \eqref{eq:hmix}. The part with the eigenvalues has size $Cq^{3.5}$, which is less than $q^4$. So
+\begin{equation}\label{eq:hsq}
+\sum f_l^2\le C\Bigl(\frac{L^2}{v}+nq\Bigr).
+\end{equation}
+If $n=0$, this gives $L\le\sum f^2\le CL^2/v$, and $L\ge cv$.
+
+\subsection{Few heavy vertices}
+Suppose that $n\le L/q^{1.1}$. Then $\sum f^2\le CLq^{0.9}$. Let $S$ be the number of pairs of a lost incidence $(x,y)$ and a gained incidence $(p,w)$ with $d(x,p)=4$ and $d(y,w)=4$ in $A$, where the path from $y$ to $w$ avoids $x$. Here $x$ and $p$ are points and $y$ and $w$ are lines. We show that $S\ge(1-o(1))q^4L$.
+
+Take a lost $(x,y)$ and one of its $q^4$ lines $w$. If only the last edge of the path of $B$ from $x$ to $w$ is gained, then $w$ is counted in $S$. Otherwise the path has a gained edge in positions $1$ to $4$. Let $ab$ be the last of those, in position $i$. If the path has length $1$ or $3$ and its last edge is gained, then $w=b$, and the counts below for $i=1$ and $i=3$ include it. By \eqref{eq:hmix} all the counts below are $o(q^4L)$.
+
+\emph{The last edge of the path is gained too.} Then $x$ and $w$ determine $y$. So the number is at most $C\sum_{i\le3}q^{i-1}f^{\mathsf T}B_{4-i}f+Cq^3\sum f^2$.
+
+\emph{The path is old after $ab$.}
+\begin{itemize}
+\item $i=1$. At most $Cq^3\sum f^2$, as in \eqref{eq:hflow}.
+\item $i=2$, so $b$ is a point. If $b$ is not on $y$, there are at most $Cq^2$ lines $w$, in total $Cq^2f^{\mathsf T}Bf$. If $b$ is on $y$, there are at most $2q^3$. In this case, if $xa$ is old, then $y$ is the line through $b$ that meets $a$, so there are at most $L$ cases. If $xa$ is gained, then the two points $x,b$ gained by $a$ determine $y$, so there are at most $\sum f^2$ cases.
+\item $i=3$, so $b$ is a line. If $b$ does not meet $y$, there are at most $Cq$ lines $w$, in total $Cqf^{\mathsf T}B_2f$. If $b$ meets $y$, there are at most $2q^2$. When the path $x,y',a$ is old, $a$ and $b$ are joined by a path of $A$ of length $5$ through $x$ and $y$, and it is unique, so there are at most $L$ cases. When $xy'$ is gained there are at most $f^{\mathsf T}Bf$ cases, and when $y'a$ is gained at most $2q\sum f^2$. (If $b$ meets $y$ at $x$, then the path from $w$ to $y$ goes through $x$, and there is no $w$ to count. The same holds for $i=4$.)
+\item $i=4$, so $b$ is a point. If $d(y,b)=5$, there is at most one $w$, in total $Cf^{\mathsf T}B_3f$. If $d(y,b)=3$, there are at most $q$. When the path from $x$ to $a$ is old, $a$ and $b$ are joined by walks of $A$ of length $7$ through $xy$, and there are at most $Cq^2$ of them, so there are at most $Cq^2L$ cases. Otherwise one of its three edges is gained, in at most $Cf^{\mathsf T}B_2f$, $Cqf^{\mathsf T}Bf$ and $Cq^2\sum f^2$ cases.
+\end{itemize}
+
+Let $X$ be the set of points with $f\ge1$, so $|X|\le L$. A point $x$ and a gained $(p,w)$ determine $y$. So $S\le\sum_{x\in X}(A_4f)(x)\le(1+o(1))q^4L|X|/v+Cq^2|f||X|^{1/2}$, and the last term is $o(q^4L)$. So $|X|\ge(1-o(1))v$, and $L\ge(1-o(1))q^5$ in this case.
+
+\subsection{Many heavy vertices}
+Suppose that $n\ge L/q^{1.1}$, and assume that $\tau$ is small. By duality we may assume that at least half of the heavy vertices are points. Let $H$ be the set of heavy points.
+
+\emph{A typical $x\in H$.} By \eqref{eq:hsq}, $|f_l|^2/n\le Cq^{1.1}$. Let $F_j$ be the sum of $f$ over $S_j(x)$. Average over $H$ with \eqref{eq:hmix}, for $A$ and for $B$. Some $x\in H$ satisfies all of the following, with constants that depend on $\delta$.
+\begin{itemize}
+\item For $j\le4$, the light part of $F_j$ is at most $C(\tau q^j+q^{j/2+0.55})$, and $S_j(x)$ has at most $C(\tau q^{j-1}+q^{j/2})$ heavy vertices.
+\item So $F_1\le C(\tau q+q^{1.5})$, $F_2\le Cq^2$, $F_3\le C(\tau q^3+q^{2.5})$ and $F_4\le C(\tau q^4+q^3)$.
+\item The same holds for the spheres of $B$, and $\sum_{a\in S_2(x)}(Bf)(a)\le C(\tau q^3+q^{2.6})$.
+\end{itemize}
+
+\emph{The count.} Let $a$ be a point of $S_2(x)$ on the line $y_1$ of $x$, and $w$ a line of $S_3(x)$ that is reached through another line $y_2$ of $x$. The path of $A$ from $a$ to $w$ goes through $x$ and has length $5$. If $y_1$ and $y_2$ are not both kept by $x$, the path of $B$ from $a$ to $w$ has a gained edge. Let $c'd'$ be the last one, in position $j$. Table~\ref{tab:hex} shows the largest number of lines $w$ in $S_3(x)\cap S_{5-j}(d')$, up to a constant factor, by the distance of $d'$ from $x$. The old path after $c'd'$ can also be shorter by $2$ or $4$, and the same bounds hold for those $w$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}c*{7}{>{\centering\arraybackslash}p{9mm}}@{}}
+\toprule
+&\multicolumn{7}{c}{$d(x,d')$}\\
+$j$&0&1&2&3&4&5&6\\
+\midrule
+1&&$q^3$&&$q^2$&&$q^2$&\\
+2&$q^3$&&$q^2$&&$q$&&$q$\\
+3&&$q^2$&&$q$&&$1$&\\
+4&$0$&&$q$&&$1$&&$0$\\
+5&&$0$&&$1$&&$0$&\\
+\bottomrule
+\end{tabular}
+\caption{The number of lines $w\in S_3(x)$ at distance $5-j$ from $d'$, up to a constant factor.}\label{tab:hex}
+\end{table}
+
+Let $g_r(c')$ be the number of vertices of $S_r(x)$ gained by $c'$, and let $\gamma_j(c')$ be the sum of the entries of row $j$ over the $d'$ gained by $c'$. By \eqref{eq:hmix} for $B$, the number of pairs $(a,w)$ of type $j$ is at most
+\begin{equation}\label{eq:htype}
+C\Bigl(q^{j-4}\sum\gamma_j+q^{(j+1)/2}|\gamma_j|\Bigr).
+\end{equation}
+For $j\ge2$ the first term is $O(q^{4.5})$. For the second we use $\sum g_r^2\le2qF_r$. For $r=2$ treat the heavy points of $S_2(x)$ separately: two points are together on at most one line, so they contribute at most $O(q^2)$ to $\sum g_2^2$. So
+\begin{align*}
+\sum g_2^2&\le C(\tau q^3+q^{2.6}),&\sum g_3^2&\le C(\tau q^4+q^{3.5}),\\
+\sum g_4^2&\le C(\tau q^5+q^4),&\sum g_5^2&\le C\tau q^6 .
+\end{align*}
+All the corresponding terms of \eqref{eq:htype} are at most $C\sqrt\tau q^5+o(q^5)$. Three cases need a separate look.
+\begin{itemize}
+\item $j=1$. Count directly: at most $C(q^3F_1+q^2F_2)=o(q^5)$ pairs.
+\item $j=2$ with $d'=x$. Then $c'$ is a line gained by $x$. It has at most one old point in $S_2(x)$, and the gained ones number at most $O(q^{1.5})$ in total, by the bounds for $B$. So there are at most $O(q^{4.5})$ pairs. And $j=2$ with $d(x,d')=6$: at most $Cq\sum_{a\in S_2(x)}(Bf)(a)=o(q^5)$ pairs.
+\item $j=3$ with $d'$ a line of $x$. At most $Cq^4|g_1|+o(q^5)$ pairs, where $g_1(z)$ is the number of lines of $x$ gained by $z$.
+\end{itemize}
+So with $G=\sum_zg_1(z)^2$,
+\begin{equation}\label{eq:hG}
+\parbox{.82\linewidth}{the number of pairs $(a,w)$ with $y_1,y_2$ not both kept is at most $C\bigl(\sqrt\tau+\sqrt G/q\bigr)q^5+o(q^5)$.}
+\end{equation}
+
+\emph{No other point takes a positive share.} Let $\kappa>0$ be small, and let $z$ be $x$ or another point. Let $K$ be the set of lines of $x$ in $A$ that are on $z$ in $B$. Suppose that $\kappa q\le|K|\le(1-\kappa)q$. Count only the pairs $(a,w)$ with $y_1\in K$ and $y_2\notin K$ for which $a$ is on $y_1$ in $B$ too. At least $c\kappa q^5$ of them remain, since the light lines of $x$ lose at most $q^{1.1}$ points and there are at most $C\sqrt q$ heavy ones. If $z\ne x$, leave out the line $y_1$ that $x$ keeps, if there is one. In the case $j=3$ with $d'$ a line of $x$ we have $d'=y_2$, since $w$ meets only one line of $x$. Now $c'\ne z$, and $a$ has distance $2$ in $B$ from both $z$ and $c'$. For given $c'$ there are at most $2q$ such points $a$ on the lines $y_1\in K$. The case $a=z$ adds at most $F_1q^2$ pairs. So this case accounts for at most $CqF_1q^2=O(q^{4.5})$ pairs, and we get $c\kappa\le C\sqrt\tau+o(1)$. This is false if $\tau$ is small in terms of $\kappa$.
+
+So each such share is below $\kappa q$ or above $(1-\kappa)q$. As $x$ is heavy and $\kappa<\delta$, the point $x$ keeps at most $\kappa q+1$ lines. If $z\ne x$ has $g_1(z)\ge(1-\kappa)q$, then $c(z,z)\le q+2-g_1(z)\le\kappa q+2$, and $c(x,z)\le c(x,x)+c(z,z)\le2\kappa q+3$, a contradiction. So $g_1(z)\le\kappa q$ for all $z$.
+
+\emph{End.} The sets of lines of $x$ gained by two different points share at most one line. So the sets of size at least $3\sqrt q$ have total size at most $Cq$, and they contribute at most $C\kappa q^2$ to $G$. The smaller ones contribute $O(\sqrt q\cdot q^{1.1})$ from the light lines. The heavy lines of $x$ contribute $O(q^{1.5})$: there are $O(\sqrt q)$ of them, and two lines have at most one common point in $B$. So $G\le C\kappa q^2+o(q^2)$. In \eqref{eq:hG} the number of pairs is at least $c\delta q^5$, since $x$ loses at least $\delta q$ lines. So $c\delta\le C(\sqrt\tau+\sqrt\kappa)+o(1)$. Choose $\kappa$ small in terms of $\delta$. Then $\tau\ge c$. \qed
 
 \section{Latin square graphs}
 
@@ -283,20 +485,33 @@ In the table of a group, the permutation that takes one row to another has all i
 \section{Questions}
 
 \begin{question}
-What is the least distance between two nonisomorphic quadrangles of order $(q,q)$? For large $q=2^h$ it is between $q^3/150$ and $2q^3-2q^2$.
+Let $A$ and $B$ be nonisomorphic quadrangles of order $(q,q)$, neither of them isomorphic to $W(q)$ or $Q(4,q)$. Is $L\ge(2-o(1))q^3$? By Proposition~\ref{prop:two} the only other possibility is that $L$ is about $q^3$ and almost every point and line loses exactly one incidence.
 \end{question}
 \begin{question}
-For odd $q$ the quadrangle $W(q)$ of the symplectic form is not isomorphic to its dual. How close can they be laid?
+For odd $q$ the quadrangle $W(q)$ is not isomorphic to its dual. How close can they be laid?
+\end{question}
+\begin{question}
+Are there nonisomorphic hexagons of order $(q,q)$ with $L=O(q^5)$?
+\end{question}
+\begin{question}
+What happens for quadrangles and hexagons of order $(s,t)$ with $t$ much larger than $s$, and for generalised octagons? The estimates of Section~\ref{sec:hex} lose a power of $t/s$ there.
 \end{question}
 \begin{question}
 In Theorem~\ref{thm:few}, can every vertex lose exactly one neighbour? For Moore graphs of degree $57$ this is impossible \cite{Eam6}.
 \end{question}
 
-\section{Formal and computer checks}
+\section{Formal and computer checks}\label{sec:lean}
 
-Theorems~\ref{thm:quad} and~\ref{thm:few} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. They follow Sections~\ref{sec:plan} to~\ref{sec:quad}. Theorem~\ref{thm:pair} and Proposition~\ref{prop:latin} are not in Lean.
+The following results have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}.
+\begin{itemize}
+\item Theorem~\ref{thm:quad} and Theorem~\ref{thm:few}.
+\item The bound $L\ge(2-\varepsilon)q^3$ for every $\varepsilon>0$ and all sufficiently large $q$, when all pairs of points and all pairs of lines of $A$ are regular (Section~\ref{sec:classical} defines this). For even $q$ the quadrangle $W(q)$ has this property \cite[3.3.1]{PT09}. This last fact is quoted and not proved in Lean.
+\end{itemize}
+The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. They follow Sections~\ref{sec:plan} to~\ref{sec:quad} and, with some changes of order, Section~\ref{sec:sharp}.
 
-The program \texttt{check\_pairs.py} builds both quadrangles of Section~\ref{sec:pair} for $q=8$, or for $q=16$ on request. It verifies the axioms and the distance, which is $896$ or $7{,}680$, and tells the two apart by counting, for two points not on a common line, the points collinear with every point that is collinear with both. The program \texttt{check\_steps.py} tests Lemmas~\ref{lem:flow} and~\ref{lem:qflow} on relabelled small examples and Proposition~\ref{prop:latin} for $n=8,12,16$.
+Everything else is proved by hand: Theorem~\ref{thm:sharp}(1), Theorem~\ref{thm:sharp}(2) for odd $q$, Theorem~\ref{thm:pair}, Theorem~\ref{thm:hex} and Proposition~\ref{prop:latin}. A second AI session read the proof of Theorem~\ref{thm:hex} line by line. It found no error and asked for five clarifications, which are included.
+
+The program \texttt{check\_pairs.py} builds both quadrangles of Section~\ref{sec:pair} for $q=8$, or for $q=16$ on request. It verifies the axioms and the distance, which is $896$ or $7{,}680$, and tells the two apart by counting, for two points not on a common line, the points collinear with every point that is collinear with both. The program \texttt{check\_steps.py} tests Lemmas~\ref{lem:flow} and~\ref{lem:qflow} on relabelled small examples and Proposition~\ref{prop:latin} for $n=8,12,16$. The program \texttt{check\_sharp.py} tests the counts of Section~\ref{sec:sharp}, \texttt{check\_regular.py} tests the definition of regular pairs used in Lean on $W(2)$, $W(3)$ and $W(4)$, and \texttt{check\_hexagon.py} tests Table~\ref{tab:hex} on hexagons of order $(2,2)$ and $(3,3)$.
 
 \begin{thebibliography}{99}
 \bibitem{Eam6} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/rigidity}{Moore graphs of degree 57 that share most of their edges}, Working Paper No.~6, 2027.
