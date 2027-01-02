@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Cops who only need to get close},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 60}
+\fancyhead[R]{\small\sffamily\color{ink}Cops who only need to get close}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Cops who only need to get close\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+The upper bounds are checked in Lean from its library Mathlib alone. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In the game of cops and robbers, let the cops win as soon as one of them is within distance $k$ of the robber. In 2010 Bonato, Chiniforooshan and Pra{\l}at conjectured that the largest number of cops needed on a connected graph with $n$ vertices is of order $\sqrt{n/k}$, for all $k\ge1$. We prove that $O(\sqrt{n/k}\,\ln(2n/k))$ cops are enough for all $k<n$. This is the upper half of the conjecture up to one logarithm. The engine of the proofs is a method that Siebertz and Wesolek found in December 2026.
+\end{abstract}
+
+\section{Results}
+
+The cops choose vertices of a connected graph $G$, then the robber chooses one. Then the sides take turns, cops first. All cops move at once, each along an edge or staying put, and the robber does the same. Everybody sees everything. In the usual game the cops win if one of them is ever at the robber's vertex. Let $c(G)$ be the least number of cops who can always win. In the \emph{distance $k$} game they win as soon as one of them is at distance at most $k$ from the robber, and $c_k(G)$ is the least number that is enough. So $c_0(G)=c(G)$. Let $c_k(n)$ be the largest value of $c_k(G)$ over all connected graphs with $n$ vertices.
+
+Meyniel conjectured that $c_0(n)=O(\sqrt n)$. Bonato, Chiniforooshan and Pra{\l}at \cite{BCP} introduced the distance $k$ game, proved
+\begin{equation}\label{eq:bcp}
+\Bigl(\frac nk\Bigr)^{1/2+o(1)}\le c_k(n)=O\Bigl(\frac n{\ln\frac{2n}{k+1}}\cdot\frac{\ln(k+2)}{k+1}\Bigr),
+\end{equation}
+and conjectured that $c_k(n)=\Theta(\sqrt{n/k})$ for all $k\ge1$, where $k$ may grow with $n$.
+
+\begin{theorem}\label{thm:dist}
+Let $G$ be a connected graph with $n$ vertices, let $0\le k<n$ and put $Y=n/(k+1)$. Then any number of cops that is at least
+\[
+1000\,\sqrt Y\,(1+\ln Y)
+\]
+can get within distance $k$ of the robber.
+\end{theorem}
+
+The logarithm is of $n/k$, not of $n$. Together with the lower bound in \eqref{eq:bcp} this settles the exponent of $n/k$. The constant is not optimised. For $k=0$ the theorem is a weaker form of the bound $\sqrt n\ln n+O(\ln^2n)$ of Siebertz and Wesolek \cite{SW}. The conjecture itself stays open, both the upper bound without the logarithm and the exact lower bound. Section~\ref{sec:log} explains why large $k$ does not make the last step easier.
+
+
+On 2 January 2027 we searched arXiv, Zenodo, the Palomar Registry, Hexagon and the web, and found no earlier bound of this strength. We may have missed one.
+
+\section{The method of Siebertz and Wesolek}\label{sec:tool}
+
+We use the method of \cite{SW} in the following form. It is a case of Theorem~2.6 of \cite{P52}, where the argument is written out for general moves. Let $P$ and $Q$ be finite nonempty sets and let $E$ be a relation on $P$, the moves. Let $g$ be a map from $P$ onto $Q$. Cops and robber have positions in $P$. In each round the robber makes a move, and then all cops, who know his move, make theirs.
+
+\begin{theorem}\label{thm:tool}
+Suppose that for some $d\ge1$ every position can be reached from every position by exactly $d$ moves. Let $M\ge|P|$. Then there is a number $m$ of rounds with
+\[
+m+1\le(d+1)(34\ln M+2)
+\]
+such that any number of cops that is at least
+\[
+\sqrt{|Q|}\,\ln|Q|+544(1+\ln M)^2
+\]
+can play from any positions, against a robber at any position, so that after $m$ rounds some cop at $p$ and the robber at $x$ satisfy $g(p)=g(x)$.
+\end{theorem}
+
+Two features matter here. The main term depends only on the number of classes that are told apart at the end. And the number of rounds is known in advance.
+
+\begin{lemma}\label{lem:centres}
+Let $G$ be a connected graph with $n$ vertices and $r\ge0$. There is a set of at most $n/(r+1)+1$ vertices, called centres, such that every vertex is at distance at most $r$ from a centre.
+\end{lemma}
+\begin{proof}
+Fix a vertex $o$. For some $j\in\{0,\dots,r\}$ at most $n/(r+1)$ vertices have a distance from $o$ that is congruent to $j$ modulo $r+1$. Take these and $o$. A vertex at distance at most $r$ from $o$ is served by $o$. Any other vertex reaches one of the chosen distances within $r$ steps on a shortest path to $o$.
+\end{proof}
+
+\section{Getting close}\label{sec:close}
+
+\subsection{Name a region at the end}
+Assign every vertex to a centre at distance at most $r=\lfloor k/2\rfloor$. Two vertices with the same centre are at distance at most $k$. Use Theorem~\ref{thm:tool} with $P=V(G)$, the usual moves, $g$ the map to centres, $d=n$ and $M=n$. So any number of cops that is at least
+\begin{equation}\label{eq:simple}
+\sqrt K\,\ln K+544(1+\ln n)^2,\qquad K=\frac n{\lfloor k/2\rfloor+1}+1,
+\end{equation}
+can get within distance $k$. This is good when $k$ is small. When $n/k$ is small compared with $n$, the second term is too large.
+
+\subsection{Standing cops}
+Cops standing on the centres for $r=k$ win at once. So $c_k(G)\le Y+1$.
+
+\subsection{Only the logarithm of \texorpdfstring{$n/k$}{n/k}}
+\begin{proposition}\label{prop:coarse}
+Let $k\ge8$ and let $q\ge1$ be a whole number with $n\le q(k+1)$. Put $K=n/(\lfloor k/4\rfloor+1)+1$. Then any number of cops that is at least
+\[
+\sqrt K\,\ln K+544\bigl(1+3\ln(200q)\bigr)^2
+\]
+can get within distance $k$ of the robber.
+\end{proposition}
+\begin{proof}
+Put $s=\lfloor k/8\rfloor$, $w=387638\,q^2$ and $\rho=\lfloor k/(16w)\rfloor$. Let $P$ be a set of centres for the radius $\rho$, and for a vertex $x$ let $f(x)\in P$ be a centre at distance at most $\rho$. In $P$ let $p\to p'$ be a move if the distance in $G$ between $p$ and $p'$ is at most $s+2\rho$. Let $g$ send each $p\in P$ to a centre at distance at most $\lfloor k/4\rfloor$ from a second set of at most $K$ centres.
+
+\emph{The sizes.} Since $k+1\le16w(\rho+1)$, we have $|P|\le n/(\rho+1)+1\le16wq+1\le(200q)^3$. A shortest path in $G$, cut into pieces with $s$ edges, gives a walk in $P$. As $n/s\le16q$, every position in $P$ can be reached from every position by exactly $d=\lfloor n/s\rfloor+2$ moves. Take $M=(200q)^3$. With $\ln(200q)\le200q$ the number of rounds in Theorem~\ref{thm:tool} satisfies
+\[
+m\le19q\,(34\cdot600q+2)\le w .
+\]
+
+\emph{The play.} Cut time into blocks of $s$ rounds. If the robber is at $x$ at the start of a block and at $x'$ at its end, then $f(x)\to f(x')$ is a move in $P$. Every cop plays an imagined cop in $P$, following Theorem~\ref{thm:tool}. When the imagined cop has answered the robber's last block by a move to $p'$, the real cop uses the next block to walk $s$ steps towards $p'$, or until he is there. If he was at distance $l$ from the old place $p$ of the imagined cop, he was at distance at most $l+s+2\rho$ from $p'$, and ends at distance at most $l+2\rho$ from it. So after $m$ blocks he is at distance at most $2\rho m\le2\rho w\le k/8$ from his imagined self.
+
+\emph{The end.} After $m$ rounds in $P$ some imagined cop at $p$ has $g(p)=g(f(z))$, where $z$ is the place of the robber at the start of the last block. The real cop is at distance at most $k/8$ from $p$, which is at distance at most $2\lfloor k/4\rfloor$ from $f(z)$. That is at distance at most $\rho\le k/16$ from $z$, and the robber has gone at most $s\le k/8$ steps since he was at $z$. The sum is less than $k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dist}]
+Put $L=1+\ln Y$. If $\sqrt Y\le300L$, then standing cops are enough, since $Y+1\le2Y\le600\sqrt Y\,L$. Let $\sqrt Y>300L$, so $L^2\le\sqrt Y\,L/300$. If $k\ge8$, use Proposition~\ref{prop:coarse} with $q=\lceil Y\rceil\le2Y$. Then $K\le5Y$, so $\sqrt K\ln K\le9\sqrt Y\,L$, and $1+3\ln(200q)\le20L$, so the second term is at most $544\cdot400\,L^2\le726\sqrt Y\,L$. If $k<8$, use \eqref{eq:simple}. Then $K\le3Y$ and $1+\ln n\le4L$, and the sum is smaller.
+\end{proof}
+
+\section{The last logarithm}\label{sec:log}
+
+One might hope that the conjecture is easier when $k$ is large. It is not.
+
+\begin{proposition}\label{prop:sparse}
+Let $a\ge1$ and $0<\delta<1$. Suppose that $c_k(n)\le C\sqrt{n/k}$ holds for all $n$ and all $k$ with $n^\delta\le k\le n$. Then $c(G)\le C\sqrt{(2a+1)N}$ for every connected graph $G$ with $N$ vertices and at most $aN$ edges.
+\end{proposition}
+\begin{proof}
+Let $G'$ be the graph obtained from $G$ when every edge is replaced by a path with $2k+1$ edges. By Lemma~9 of \cite{BCP}, $c(G)\le c_k(G')$. The number $n$ of vertices of $G'$ is at most $N+2kaN\le(2a+1)kN$. For fixed $G$ and large $k$ this is less than $k^{1/\delta}$. We may also suppose that $G$ has an edge, so $n\ge k$. Hence $c(G)\le C\sqrt{n/k}\le C\sqrt{(2a+1)N}$.
+\end{proof}
+
+So even this part of the conjecture contains Meyniel's conjecture for graphs with few edges, for example for all cubic graphs, and that is open. In the same way any bound for $c_k(n)$ with a factor of smaller order than $\ln(n/k)$ would improve the bound of \cite{SW} for cubic graphs. Only the range $k\ge\varepsilon n$ with fixed $\varepsilon>0$ is easy, by standing cops.
+
+\emph{Where the method loses the logarithm.} Let $K$ be the number of classes at the end. Roughly, every cop can promise each class help $1/\sqrt K$. So about $\sqrt K$ cops promise total help $1$ to every class. This is a cover with fractional weights. The cops must then make real moves, and a random choice leaves no class open only if the total help is about $\ln K$. The amounts of help alone do not allow more. Take $K$ random subsets of a set of $K$ points, where each point is in each subset with probability $1/\sqrt K$. Weights of sum about $\sqrt K$ give a fractional cover. But if $c<1/2$ and $K$ is large, then with high probability no $c\sqrt K\ln K$ of the subsets cover all points. So a proof without the logarithm must use the graph once more in the last rounds. We do not know how.
+
+
+\section{What was checked, and what is left}
+
+Theorems \ref{thm:dist} and \ref{thm:tool}, with the lemmas and Proposition~\ref{prop:coarse}, are proved in Lean~4 \cite{Lean} from Mathlib \cite{Mathlib}. Nothing is assumed beyond Lean's three standard axioms. Proposition~\ref{prop:sparse}, the remark on random subsets and the lower bounds that we quote are not in Lean. We have not checked the proofs of the published results that we cite.
+
+One question stays open. Is $c_k(n)=O(\sqrt{n/k})$? By Section~\ref{sec:log} this is at least as hard as Meyniel's conjecture for cubic graphs.
+
+\begin{thebibliography}{99}
+\bibitem{BCP} A.~Bonato, E.~Chiniforooshan and P.~Pra{\l}at, \href{https://doi.org/10.1016/j.tcs.2010.07.003}{Cops and Robbers from a distance}, \emph{Theoret. Comput. Sci.} 411 (2010), 3834--3844.
+\bibitem{P52} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/one-way-streets}{Cops on one-way streets}, working paper no.~52, AI-generated, 2 January 2027.
+\bibitem{SW} S.~Siebertz and A.~Wesolek, \href{https://zenodo.org/records/25604552}{Meyniel's conjecture up to a logarithmic factor}, preprint, 24 December 2026, with a \href{https://github.com/sebastian-siebertz/meyniel-deterministic}{Lean proof}.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+
+\end{document}
