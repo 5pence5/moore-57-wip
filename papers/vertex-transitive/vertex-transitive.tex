@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 39}
 \fancyhead[R]{\small\sffamily\color{ink}Vertex-transitive graphs in Conway's family}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 3\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 4\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -266,7 +266,7 @@ Now let $\lambda=0$ and $\mu=2$, and leave out the cycle of length four. There a
 \[
 k=t^2+1,\qquad n=\tfrac12\,(t^2-t+2)(t^2+t+2),\qquad 4\nmid t ,
 \]
-and the other eigenvalues are $t-1$ and $-(t+1)$. Examples are known for $t=2$ (the Clebsch graph, $n=16$) and $t=3$ (the Gewirtz graph, $n=56$). The next sizes are $352$, $704$, $1276$ and $3404$, and existence is open there. Nakagawa \cite{Nak01} and Makhnev and Nosov \cite{MN04} studied symmetries of such graphs, and Nosov \cite{Nos16} the prime orders of symmetries for $1276$ vertices. We have seen only the abstracts. We found no earlier result of the following kind, after a short search.
+and the other eigenvalues are $t-1$ and $-(t+1)$. Examples are known for $t=2$ (the Clebsch graph, $n=16$) and $t=3$ (the Gewirtz graph, $n=56$). The next sizes are $352$, $704$, $1276$ and $3404$. A preprint of October 2026 by Kova\v{l} \cite{Kov26} excludes $352$ by computer; we have not checked it. For the other three sizes we know of no answer. Nakagawa \cite{Nak01} and Makhnev and Nosov \cite{MN04} studied symmetries of such graphs, and Nosov \cite{Nos16} the prime orders of symmetries for $1276$ vertices. We have seen only the abstracts. We found no earlier result of the following kind, after a short search.
 
 \begin{theorem}\label{thm:family}
 Let $t\ge3$, and suppose that $t^2-t+2$ has a prime divisor $p>2t$ and that $t^2+t+2$ has a prime divisor $r>2t$. Let $G$ be a vertex-transitive group of symmetries of a strongly regular graph with $k=t^2+1$, $\lambda=0$, $\mu=2$. Then a normal subgroup of $G$ has order divisible by $p$ exactly when it has order divisible by $r$, and $G$ is not solvable. In particular, the graph is not a Cayley graph of a solvable group.
@@ -525,6 +525,7 @@ The method needs two primes that divide the number of vertices, one for each of 
 \bibitem{GAP} The GAP Group, \href{https://www.gap-system.org}{\emph{GAP -- Groups, Algorithms, and Programming}}.
 \bibitem{PrimGrp} A.~Hulpke, C.~M. Roney-Dougal and C.~Russell, \href{https://gap-packages.github.io/primgrp/}{\emph{PrimGrp, GAP primitive permutation groups library}}.
 \bibitem{KL90} P.~Kleidman and M.~Liebeck, \href{https://doi.org/10.1017/CBO9780511629235}{\emph{The subgroup structure of the finite classical groups}}, London Math. Soc. Lecture Note Ser. 129, Cambridge University Press, 1990.
+\bibitem{Kov26} A.~Kova\v{l}, \href{https://hexagonmath.org/2610.00225}{The Bannai--Munemasa--Venkov lattice method for strongly regular graphs: a uniform discriminant-form condition and new nonexistence results}, preprint, 2026.
 \bibitem{MS10} M.~Ma\v{c}aj and J.~\v{S}ir\'a\v{n}, \href{https://doi.org/10.1016/j.laa.2009.07.018}{Search for properties of the missing Moore graph}, \emph{Linear Algebra Appl.} 432 (2010), 2381--2398.
 \bibitem{MM04} A.~A. Makhnev and I.~M. Minakova, \href{https://doi.org/10.1515/156939204872374}{On automorphisms of strongly regular graphs with parameters $\lambda=1$, $\mu=2$}, \emph{Discrete Math. Appl.} 14 (2004), 201--210.
 \bibitem{MN04} A.~A. Makhnev and V.~V. Nosov, \href{https://doi.org/10.1070/SM2004v195n03ABEH000808}{On automorphisms of strongly regular graphs with $\lambda=0$, $\mu=2$}, \emph{Sb. Math.} 195 (2004), 347--367.

@@ -64,7 +64,7 @@ In the game of cops and robbers, Wagner showed in 2013 that $\sqrt{2n}$ cops can
 
 Cops and robbers is played on a connected graph $G$ with $n$ vertices. First each cop chooses a vertex, then the robber chooses one. The two sides then take turns, and the cops move first. In a turn each cop, or the robber, stays or moves to an adjacent vertex. Everybody sees everything. The cops win if a cop reaches the robber's vertex. The \emph{cop number} $c(G)$ is the least number of cops that can always win. The game goes back to Nowakowski and Winkler \cite{NW} and Quilliot \cite{Q}, and the cop number to Aigner and Fromme \cite{AF}.
 
-Meyniel conjectured that $c(G)=O(\sqrt n)$ for every connected graph. Erde \cite{E} recently proved $n^{3/4}$ up to logarithms, and the best general bound now known is $n^{2/3+o(1)}$, with a Lean proof by Geneson \cite{G}. For connected graphs of diameter two, and connected bipartite graphs of diameter three, Lu and Peng \cite{LP} proved $c(G)\le2\sqrt n-1$. Wagner \cite{W} improved this to $\sqrt{2n}$, and conjectured $c(G)\le\sqrt n$ for diameter two.
+Meyniel conjectured that $c(G)=O(\sqrt n)$ for every connected graph. Erde \cite{E} recently proved $n^{3/4}$ up to logarithms, and Geneson \cite{G} $n^{2/3+o(1)}$, with a Lean proof. On 24 December 2026 Siebertz and Wesolek \cite{SW} announced that $\sqrt n\,\ln n+O(\ln^2n)$ cops are enough on every connected graph, also with a Lean proof. The bounds below have no logarithm, for the graphs they cover. For connected graphs of diameter two, and connected bipartite graphs of diameter three, Lu and Peng \cite{LP} proved $c(G)\le2\sqrt n-1$. Wagner \cite{W} improved this to $\sqrt{2n}$, and conjectured $c(G)\le\sqrt n$ for diameter two.
 
 \begin{theorem}\label{thm:main}
 For every $\eta>0$ there is an $n_0$ such that $c(G)\le(2/\sqrt e+\eta)\sqrt n$ for every graph $G$ with $n\ge n_0$ vertices that is
@@ -311,6 +311,7 @@ We do not know infinitely many graphs of diameter two that need more than about 
 \bibitem{NW} R.~Nowakowski and P.~Winkler, Vertex-to-vertex pursuit in a graph, \emph{Discrete Math.} 43 (1983), 235--239.
 \bibitem{PS} N.~Pippenger and J.~Spencer, Asymptotic behavior of the chromatic index for hypergraphs, \emph{J. Combin. Theory Ser. A} 51 (1989), 24--42.
 \bibitem{Q} A.~Quilliot, Jeux et pointes fixes sur les graphes, Th\`ese de 3\`eme cycle, Universit\'e de Paris VI, 1978.
+\bibitem{SW} S.~Siebertz and A.~Wesolek, \href{https://zenodo.org/records/25604552}{Meyniel's conjecture up to a logarithmic factor}, preprint, 24 December 2026, with a \href{https://github.com/sebastian-siebertz/meyniel-deterministic}{Lean proof}.
 \bibitem{W} Z.~A. Wagner, \href{https://arxiv.org/abs/1312.7555}{Cops and robbers on diameter two graphs}, \emph{Discrete Math.} 338 (2015), 107--109.
 \end{thebibliography}
 
