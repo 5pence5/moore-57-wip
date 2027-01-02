@@ -401,7 +401,7 @@ theorem recognise_one (n : ℕ) : ∃ a b c d : ℕ, ∀ {P L V : Type u} [Membe
   obtain ⟨u, v, huv⟩ := he
   refine recognise_five (H hW ?_ ?_ ?_ ?_ e)
   · refine homs_pos_of_bipartite (Sum.elim (fun _ => true) fun _ => false) ?_ huv
-    rintro (i | i) (j | j) h <;> simp_all [cubeG]
+    rintro (i | i) (j | j) h <;> simp_all [patG]
   · exact homs_pos_of_bipartite (fun i => decide (i.1 % 2 = 0)) (by decide) huv
   · exact homs_pos_of_bipartite (fun i => decide (i.1 % 2 = 0))
       (by simp only [SimpleGraph.cycleGraph_adj]; decide) huv

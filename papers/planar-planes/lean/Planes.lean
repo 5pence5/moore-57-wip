@@ -11,3 +11,4 @@ import Planes.Affine
 import Planes.Maps
 import Planes.Classical
 import Planes.Five
+import Planes.NotPoly

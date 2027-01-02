@@ -39,7 +39,7 @@ theorem step {E : Pattern} {x y l m : Fin 16} (hxy : x ≠ y) (hlm : l ≠ m)
       -(count P L (both x y l m E) - count P' L' (both x y l m E)) := by
   have e := count_c4 (P := P) (L := L) hxy hlm h1 h2 h3 h4
   have e' := count_c4 (P := P') (L := L') hxy hlm h1 h2 h3 h4
-  rw [← hb1 P L P' L' ho, ← hb2 P L P' L' ho, ← card_L_eq ho, ← card_P_eq ho] at e'
+  rw [← hb1.eq P L P' L' ho, ← hb2.eq P L P' L' ho, ← card_L_eq ho, ← card_P_eq ho] at e'
   unfold both
   linear_combination e - e'
 
@@ -194,7 +194,7 @@ theorem countD_blind (ho : ProjectivePlane.order P L = ProjectivePlane.order P' 
     ∀ {ps : List Pair} {E : Pattern}, Good ps → (∀ F ∈ quo ps E, Blind.{u} F) →
       countD P L ps E = countD P' L' ps E
   | [], E, _, h => by
-    have h1 := h E (List.mem_singleton_self E) P L P' L' ho
+    have h1 := (h E (List.mem_singleton_self E)).eq P L P' L' ho
     have h2 : ∀ (P L : Type u) [Membership P L] [Fintype P] [Fintype L], countD P L [] E = count P L E :=
       fun P L _ _ _ => cnt_congr fun s => by simp [Dist]
     rw [h2, h2, h1]
