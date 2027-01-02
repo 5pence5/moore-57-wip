@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 03}
 \fancyhead[R]{\small\sffamily\color{ink}The critical group}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}31 December 2026\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -34,6 +34,12 @@
 \displaywidowpenalty=10000
 \allowdisplaybreaks[1]
 
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+
 \begin{document}
 \noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont The critical group of a degree-57\\Moore graph from its five-rank\par}
 \vspace{6pt}
@@ -48,232 +54,127 @@ These working papers have not been externally peer reviewed. The existence quest
 \vspace{9pt}
 
 \begin{abstract}
-Let \(\Gamma\) be a Moore graph of degree 57, if one exists, and let
-\(e\) be the rank of its Laplacian over \(\mathbb F_5\). We determine
-its full critical group in terms of \(e\), selecting the second of the
-two possibilities in Ducey's theorem. The proof uses two maps between
-the vertex lattice modulo constants and the augmentation lattice. More
-generally, for a connected strongly regular graph with integral nonzero
-Laplacian eigenvalues \(r,s\), a prime dividing both eigenvalues but not
-\(\mu\) has top elementary-divisor multiplicity \(e-2\), where \(e\) is
-the full Laplacian rank in that characteristic. Neither result
-determines the rank or decides the existence of the Moore graph.
-
+Let \(K\) be the critical group of a strongly regular graph whose nonzero Laplacian eigenvalues \(r,s\) have multiplicities \(f,g\). Wherever \(\mu\) is invertible we prove that there is an exact sequence \(0\to(\Z/r)^{f-1}\to K\to(\Z/s)^{g-1}\to0\). For a Moore graph, where \(\mu=1\), this holds over the integers. The proof takes half a page and does not use Smith forms or the matrix-tree theorem. If a prime \(p\nmid\mu\) divides \(r\) exactly once, the sequence and the rank \(e\) of the Laplacian modulo \(p\) determine the \(p\)-part of \(K\). For a Moore graph of degree 57, if one exists, this gives the full critical group in terms of its rank modulo five, and selects the second of the two possibilities in Ducey's theorem. The exact sequence and the result at degree 57 have been checked in the proof assistant Lean. None of this determines the rank or decides the existence of the Moore graph.
 \end{abstract}
 
-\section{Main theorem}\label{main-theorem}
+\section{Results}
 
-For a finite connected graph, write \(L\) for its Laplacian and
-\(K(\Gamma)\) for its critical group, the torsion subgroup of
-\(\operatorname{coker}L\).
-
-\textbf{Theorem 1.} Suppose that \(\Gamma\) is a strongly regular graph
-with parameters \((3250,57,0,1)\). Set
-\(e=\operatorname{rank}_{\mathbb F_5}L\). Then
-
+Let \(\Gamma\) be a strongly regular graph with parameters \((v,k,\lambda,\mu)\) and Laplacian \(L=kI-A\). Let \(J\) be the all-one matrix. For a commutative ring \(R\) put
 \[
+Y=\Bigl\{y\in R^v:\sum_i y_i=0\Bigr\},\qquad K_R=Y/L(R^v).
+\]
+For \(R=\Z\) and \(\Gamma\) connected, \(K=K_\Z\) is the critical group of \(\Gamma\), the torsion subgroup of \(\Z^v/L\Z^v\). If \(R\) is \(\Z\) localised at a prime \(p\), then \(K_R\) is the \(p\)-part of \(K\).
+
+Suppose that \(L\) has two nonzero eigenvalues \(r\ne s\), with multiplicities \(f\) and \(g\), so that \(f+g+1=v\). The equation for \(A^2\) gives
+\begin{equation}\label{eq:quad}
+L^2-(r+s)L+rsI=\mu J,\qquad \mathbf1^{\mathsf T}L=0 .
+\end{equation}
+
+\begin{theorem}\label{thm:ext}
+Let \(R\) be a principal ideal domain of characteristic zero that contains \(r\) and \(s\), and suppose that \(\mu\) is invertible in \(R\). Then there is an exact sequence of \(R\)-modules
+\[
+0\longrightarrow(R/r)^{f-1}\longrightarrow K_R\longrightarrow(R/s)^{g-1}\longrightarrow0 .
+\]
+\end{theorem}
+
+The roles of \(r\) and \(s\) may be exchanged, so there is also a sequence with \((R/s)^{g-1}\) on the left. If \(\mu=1\) and \(r,s\) are integers, we may take \(R=\Z\). This covers the Petersen graph, the Hoffman--Singleton graph and a Moore graph of degree 57. For other graphs with integral eigenvalues we may take \(\Z\) localised at any prime that does not divide \(\mu\).
+
+The proof uses only \eqref{eq:quad}. It does not use that \(L\) is symmetric, so the theorem also holds for directed strongly regular graphs, and for weighted ones, whenever \eqref{eq:quad} holds.
+
+\begin{theorem}\label{thm:group}
+Suppose that \(r,s\) are integers. Let \(p\) be a prime that does not divide \(\mu\), divides \(r\) exactly once, and divides \(s\) exactly \(c\ge1\) times. Let \(e\) be the rank of \(L\) modulo \(p\). Then the \(p\)-part of \(K\) is
+\[
+(\Z/p)^{f+1-e}\oplus(\Z/p^{c})^{g+1-e}\oplus(\Z/p^{c+1})^{e-2}.
+\]
+For \(c=1\) the first two terms combine.
+\end{theorem}
+
+\begin{theorem}\label{thm:57}
+Suppose that \(\Gamma\) is a strongly regular graph with parameters \((3250,57,0,1)\), and let \(e\) be the rank of \(L\) modulo \(5\). Then \(2\le e\le1521\) and
+\begin{equation}\label{eq:57}
 \begin{aligned}
-K(\Gamma)\cong{}&
-(\mathbb Z/2\mathbb Z)^{1728}
-\oplus(\mathbb Z/13\mathbb Z)^{1519}\\
-&\oplus(\mathbb Z/5\mathbb Z)^{1521-e}
-\oplus(\mathbb Z/25\mathbb Z)^{1730-e}
-\oplus(\mathbb Z/125\mathbb Z)^{e-2}.
+K\cong{}&(\Z/2)^{1728}\oplus(\Z/13)^{1519}\\
+&\oplus(\Z/5)^{1521-e}\oplus(\Z/25)^{1730-e}\oplus(\Z/125)^{e-2}.
 \end{aligned}
-\tag{1}
-\]
+\end{equation}
+\end{theorem}
 
-In particular, its full critical group is determined by its five-rank.
-Since \(L=57I-A\), the same \(e\) is the rank of \(A-2I\) over
-\(\mathbb F_5\). All exponents in (1) refer to an actual graph; no
-existence is asserted for arbitrary choices of \(e\).
+Since \(L=57I-A\), the number \(e\) is also the rank of \(A-2I\) modulo 5. All exponents in \eqref{eq:57} refer to an actual graph. We do not claim that every value of \(e\) occurs.
 
-\section{The two vertex lattices}\label{the-two-vertex-lattices}
+\section{Proof of the exact sequence}
 
-Let \(\Gamma\) be a connected, noncomplete strongly regular graph with
-parameters \((v,k,\lambda,\mu)\), with two distinct nonzero
-\textbf{integral Laplacian} eigenvalues \(r,s\). These are not the
-restricted adjacency eigenvalues. Put \(V=\mathbb Z^v\), let
-\(\mathbf1\) be the all-one vector, and let
-\(J=\mathbf1\mathbf1^{\mathsf T}\). The strongly regular identity gives
+\begin{lemma}\label{lem:prime}
+Let \(M\) be a free \(R\)-module of finite rank \(m\), let \(w\in M\) and \(s\in R\), and let \(\varphi\colon M\to R\) be linear with \(\varphi(w)\) invertible modulo \(s\). Then \(M/(sM+Rw)\cong(R/s)^{m-1}\).
+\end{lemma}
 
+\begin{proof}
+Choose a basis \(b_1,\dots,b_m\) of \(M\) with \(w=ab_1\) for some \(a\in R\). Then \(a\) divides \(\varphi(w)\), so \(a\) is invertible modulo \(s\), and \(sM+Rw=sM+Rb_1\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext}]
+On \(Y\) we have \(Jy=0\), so \eqref{eq:quad} gives \((L-r)(L-s)=0\) there. Let \(T\colon Y\to Y\) be the map \(L-r\), and let \(E\) be its kernel and \(W\) its image. They are free, and
 \[
-L^2-(r+s)L+rsI=\mu J,\qquad rs=\mu v.
-\tag{2}
+T(Ly)=s\,T(y)\quad\text{for } y\in Y,\qquad Lx=rx\quad\text{for }x\in E .
 \]
+Over the field of fractions, \(E\) and \(W\) are the eigenspaces of \(r\) and \(s\) in \(Y\), so their ranks are \(f\) and \(g\).
 
-Define the free lattices of rank \(v-1\)
-
+Let \(z=Lu\), where \(u\) is the coordinate vector of one vertex \(j\). Since \(R^v=Y\oplus Ru\), we have \(L(R^v)=LY+Rz\). Put \(t=(L-s)z\), which lies in \(E\). By \eqref{eq:quad} we have \(Lz=(r+s)z-rsu+\mu\mathbf1\), so
 \[
-X=V/\mathbb Z\mathbf1,\qquad
-Y=\{y\in V:\mathbf1^{\mathsf T}y=0\}.
+Tz=sz-rsu+\mu\mathbf1 ,\qquad t=rz-rsu+\mu\mathbf1 .
 \]
+So coordinate \(j\) of \(Tz\) is \(\mu\) modulo \(s\), and coordinate \(j\) of \(t\) is \(\mu\) modulo \(r\).
 
-They must be kept distinct. The lattice \(Y\) is primitive in \(V\), and
-\(\mathbb Z\mathbf1\) is a primitive sublattice of \(V\), even when a
-prime divides \(v\).
+\emph{The quotient.} The map \(T\) sends \(LY+Rz\) onto \(sW+R\,Tz\). So it induces a surjection \(K_R\to W/(sW+R\,Tz)\). By Lemma~\ref{lem:prime}, with coordinate \(j\) as \(\varphi\), this quotient is \((R/s)^{g-1}\).
 
-Because \(L\mathbf1=0\) and \(L(V)\subseteq Y\), the Laplacian induces
-an injective map
-
+\emph{The kernel.} If \(y\in Y\) and \(Ty=sTy'+cTz\), then \(y-Ly'-cz\in E\). So the kernel is the image of \(E\). We show that
 \[
-\bar L:X\longrightarrow Y,\qquad [x]\longmapsto Lx.
+E\cap(LY+Rz)=rE+Rt .
 \]
-
-It is injective by connectedness, and
-\(\operatorname{coker}\bar L=Y/LV=K(\Gamma)\). Its Smith factors are
-exactly the \(v-1\) nonzero Smith factors of the full Laplacian. This
-last statement follows by choosing integral bases adapted to the two
-primitive lattices; no splitting of \(V\) into constants and \(Y\) is
-assumed.
-
-Let \(Q=(r+s)I-L\), and write \(\pi:V\to X\) for the quotient map. The
-second map is
-
+The right side is contained in the left, because \(rx=Lx\) for \(x\in E\) and \(t=Lz-sz\). Conversely let \(x=Ly+cz\) lie in \(E\). Applying \(T\) gives \(s\,Ty+c\,Tz=0\). Coordinate \(j\) of this equation shows that \(s\) divides \(c\mu\), and hence \(c\). Write \(c=sc'\) and \(y'=y+c'z\). Then \(s\,Ty'=0\), so \(y'\in E\), and
 \[
-\bar Q:Y\longrightarrow X,\qquad y\longmapsto\pi(Qy).
+x=Ly+sc'z=Ly'-c'(L-s)z=ry'-c't .
 \]
+So the kernel is \(E/(rE+Rt)\), which is \((R/r)^{f-1}\) by Lemma~\ref{lem:prime}.
+\end{proof}
 
-In particular, \(\bar Q\) is not the endomorphism \(Q|_Y\). Equation (2)
-implies
+\section{From the sequence to the group}
 
+\begin{proof}[Proof of Theorem~\ref{thm:group}]
+Let \(K_p\) be the \(p\)-part of \(K\). By Theorem~\ref{thm:ext} it has a subgroup \(B\cong(\Z/p)^{f-1}\) with \(K_p/B\cong(\Z/p^c)^{g-1}\). So
+\begin{equation}\label{eq:order}
+|K_p|=p^{\,f-1+c(g-1)},\qquad p^{c+1}K_p=0 .
+\end{equation}
+Modulo \(p\), the image of \(L\) has dimension \(e\) and lies in the space of vectors with sum zero, which has dimension \(v-1=f+g\). So \(K_p/pK_p\) has dimension \(f+g-e\), and this is the number of cyclic factors of \(K_p\).
+
+If \(c=1\), every factor has order \(p\) or \(p^2\). The number of factors and \eqref{eq:order} give \(e-2\) factors of order \(p^2\), as claimed.
+
+Let \(c\ge2\). Since \(pB=0\), the group \(pK_p\) is a quotient of \(K_p/B\), so it has at most \(g-1\) cyclic factors. It also maps onto \(p(K_p/B)\cong(\Z/p^{c-1})^{g-1}\). So it has exactly \(g-1\) factors, each of order at least \(p^{c-1}\). By \eqref{eq:order} each has order at most \(p^c\). Hence \(K_p\) has \(g-1\) factors of order \(p^c\) or \(p^{c+1}\), and the other \(f+1-e\) have order \(p\). Now \eqref{eq:order} gives the number of factors of order \(p^{c+1}\) as
 \[
-\bar L\bar Q=rsI_Y,\qquad
-\bar Q\bar L=rsI_X.
-\tag{3}
+f-1+c(g-1)-(f+1-e)-c(g-1)=e-2 . \qedhere
 \]
+\end{proof}
 
-For the first identity use \(Jy=0\); for the second discard the constant
-vector \(\mu Jx\) in \(X\).
-
-\textbf{Lemma 2 (complementary Smith factors).} If
-\(d_1\mid\cdots\mid d_{v-1}\) are the Smith factors of \(\bar L\),
-including unit factors, then every \(d_i\) divides \(rs\), and the Smith
-factors of \(\bar Q\) are
-
+\begin{proof}[Proof of Theorem~\ref{thm:57}]
+The identity \(A^2+A=56I+J\) gives the nonzero Laplacian eigenvalues \(65\) and \(50\), with multiplicities \(1520\) and \(1729\). By Theorem~\ref{thm:ext} over \(\Z\) there is an exact sequence
 \[
-rs/d_{v-1}\mid\cdots\mid rs/d_1.
-\tag{4}
+0\longrightarrow(\Z/65)^{1519}\longrightarrow K\longrightarrow(\Z/50)^{1728}\longrightarrow0 .
 \]
+This gives the parts at \(2\) and \(13\). Theorem~\ref{thm:group} with \(p=5\), \(r=65\), \(s=50\) and \(c=2\) gives the part at \(5\). The exponents cannot be negative, so \(2\le e\le1521\).
+\end{proof}
 
-\emph{Proof.} In Smith bases, \(\bar L\) is the diagonal matrix
-\(D=\operatorname{diag}(d_1,\ldots,d_{v-1})\). With the domain and
-codomain bases interchanged, (3) makes \(\bar Q=rsD^{-1}\). Its entries
-are integral, proving divisibility and (4). \(\square\)
+If \(p\) divides both \(r\) and \(s\) more than once, \(e\) alone need not determine the \(p\)-part, although Theorem~\ref{thm:ext} still restricts it. We make no claim about primes that divide \(\mu\).
 
-Thus \(rs\) annihilates the critical group. If \(a=\nu_p(rs)\), (4) also
-gives
+\section{Relation to earlier work, and checks}
 
-\[
-\#\{i:\nu_p(d_i)=a\}
-=\operatorname{rank}_{\mathbb F_p}(\bar Q\bmod p).
-\tag{5}
-\]
+Ducey \cite[Theorem~3.2]{Ducey} leaves two possible \(5\)-parts for a Moore graph of degree 57 with a given rank. Ducey et al.\ \cite{DuceyEtAl} treat strongly regular graphs in general. They determine the \(p\)-part when \(p\) divides only one of \(r,s\), and when it divides each exactly once. When it divides one of them once and the other twice they leave two possibilities. In Example~3.5 they give the two at degree 57. The first has multiplicities \((1520-e,1732-e,e-3)\), and \eqref{eq:57} is the second. Theorem~\ref{thm:group} shows that, for \(p\nmid\mu\), the second always holds.
 
-\section{A top-multiplicity lemma}\label{a-top-multiplicity-lemma}
+Lorenzini \cite{Lorenzini} showed that the product of the distinct nonzero eigenvalues annihilates the critical group. Hung and Yuen \cite{HungYuen} determine its exponent for strongly regular graphs. We did not find the exact sequence of Theorem~\ref{thm:ext} in these papers. Our search was short, and we do not claim priority.
 
-\textbf{Lemma 3.} Under the hypotheses of Section 2, let \(p\) be a
-prime such that
+An earlier version of this paper proved Theorem~\ref{thm:57} with complementary Smith factors of two maps between two lattices, and did not contain Theorem~\ref{thm:ext}.
 
-\[
-p\mid r,\qquad p\mid s,\qquad p\nmid\mu.
-\]
+Theorems~\ref{thm:ext} and~\ref{thm:57} have been proved in Lean~4 with its library Mathlib. The files are in the directory \texttt{lean} supplied with this paper. They assume no unproved statement. Theorem~\ref{thm:group} is proved in Lean only in the case needed for degree 57. The script \texttt{check\_profile.py} confirms Theorem~\ref{thm:group} on two graphs by computing Smith forms: the graph of the 27 lines on a cubic surface, adjacent when they meet (\(p=3\), \(c=2\), \(e=7\)), and the Hoffman--Singleton graph (\(p=5\), \(c=1\), \(e=21\)).
 
-Set \(e=\operatorname{rank}_{\mathbb F_p}L\) and \(a=\nu_p(rs)\). The
-multiplicity of \(\mathbb Z/p^a\mathbb Z\) in \(K(\Gamma)\) is exactly
-\(e-2\).
-
-\emph{Proof.} Work in \(V_p=\mathbb F_p^v\), and put
-\(Y_p=\{y:\mathbf1^{\mathsf T}y=0\}\). Reduction of (2) gives
-
-\[
-L^2=\mu J.
-\tag{6}
-\]
-
-Choose \(u\in V_p\) with coordinate sum one and set \(z=Lu\). Then
-\(z\in Y_p\) and \(Lz=\mu\mathbf1\ne0\). On the other hand,
-\(L^2(Y_p)=0\), so \(z\notin L(Y_p)\). Since
-\(V_p=Y_p\oplus\mathbb F_pu\),
-
-\[
-\dim L(Y_p)=e-1,\qquad \mathbf1\in L(Y_p).
-\tag{7}
-\]
-
-The reductions of \(X,Y\) are respectively
-\(V_p/\langle\mathbf1\rangle\) and \(Y_p\). Because \(r+s=0\) modulo
-\(p\), the reduced map \(\bar Q\) sends \(y\in Y_p\) to the class of
-\(-Ly\). Projecting \(L(Y_p)\) modulo \(\langle\mathbf1\rangle\) loses
-precisely one further dimension. Consequently
-
-\[
-\operatorname{rank}_{\mathbb F_p}(\bar Q\bmod p)=e-2.
-\tag{8}
-\]
-
-Apply (5). \(\square\)
-
-The two losses in (7)--(8) concern different operations: restricting the
-domain to \(Y_p\), then taking the target modulo constants. Replacing
-\(\bar L\) by \(L|_Y\), or identifying \(X\) with \(Y\) modulo \(p\),
-would discard this distinction. The hypotheses on both eigenvalues and
-on \(\mu\) are essential to the argument; no statement for primes
-dividing \(\mu\) is made.
-
-\section{Proof of Theorem 1}\label{proof-of-theorem-1}
-
-The adjacency identity \(A^2+A=56I+J\) gives the Laplacian spectrum
-
-\[
-0^1,\quad50^{1729},\quad65^{1520},
-\]
-
-and hence, by the matrix-tree theorem,
-
-\[
-|K(\Gamma)|=50^{1729}65^{1520}/3250
-=2^{1728}5^{4975}13^{1519}.
-\tag{9}
-\]
-
-Lemma 2 shows that every invariant factor divides
-\(50\cdot65=3250=2\cdot5^3\cdot13\). The 2- and 13-primary parts in (1)
-follow at once from (9).
-
-Let \(m_i\) be the multiplicity of \(5^i\), for \(i=1,2,3\). Lemma 3,
-with \((r,s,p,\mu)=(50,65,5,1)\), gives \(m_3=e-2\). Counting the
-nonzero Laplacian Smith entries and their five-adic valuations gives
-
-\[
-e+m_1+m_2+m_3=3249,\qquad
-m_1+2m_2+3m_3=4975.
-\]
-
-Solving yields \(m_1=1521-e\) and \(m_2=1730-e\), proving (1).
-\(\square\)
-
-\section{Relation to earlier work and
-scope}\label{relation-to-earlier-work-and-scope}
-
-Ducey \cite[Theorem~3.2]{Ducey} leaves two five-primary profiles for a fixed
-five-rank. Ducey et al.~\cite[Example~3.5]{DuceyEtAl} retain the same
-alternatives. Their first has multiplicities \((1520-e,1732-e,e-3)\);
-(1) selects their second. The discriminator here is the exact top
-multiplicity \(m_3=e-2\).
-
-Neither Smith-form inversion nor inverse-Laplacian and pairing
-techniques are claimed as new. The complementary-factor argument is
-standard integral linear algebra. Lorenzini's spectral annihilator is an
-established predecessor \cite{Lorenzini}; Hung and Yuen \cite{HungYuen} develop exponent
-and monodromy-pairing methods for strongly regular graphs. The present
-exposition isolates the two vertex lattices and their rank loss.
-Absolute priority of this specific discriminator has not been
-established.
-
-This is a conditional structural theorem about any graph with the given
-parameters. It does not determine \(e\), construct such a graph, or
-prove its nonexistence.
+This is a conditional theorem about any graph with the given parameters. It does not determine \(e\), construct a Moore graph of degree 57, or prove that there is none.
 
 \begin{thebibliography}{9}
 \bibitem{Ducey}
