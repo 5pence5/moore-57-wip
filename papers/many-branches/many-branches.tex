@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Partial Moore graphs with many branches},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 21}
+\fancyhead[R]{\small\sffamily\color{ink}Many branches at large degree}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Partial Moore graphs\\with many branches\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. The existence of a Moore graph of degree 57 remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Fix a vertex of a Moore graph of diameter two and degree $k$, and look only at $t$ of its $k$ branches and at all edges that touch them. In this partial graph any two leaves in different chosen branches have exactly one path of length at most two. We show that such partial graphs exist for $k=q^e+1$ and every $t\le q$, whenever $q\ge4$ is a power of two and $e\ge16$. So at infinitely many degrees $k$ there is one with $t=(k-1)^{1/16}$ branches, although no Moore graph of any of these degrees exists. The proof changes the rows of a linear transversal design by shears. It has been checked in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+A Moore graph of diameter two and degree $k$ is a $k$-regular graph on $k^2+1$ vertices with girth five. It exists for $k=2,3,7$, it may exist for $k=57$, and it exists for no other $k$ \cite{HS60}. Let $r$ be a vertex with neighbours $a_1,\dots,a_k$. The $k-1$ other neighbours of $a_i$ are the \emph{leaves} of branch $i$. Between any two branches the edges form a perfect matching.
+
+\begin{definition}\label{def:partial}
+A \emph{$t$-branch partial graph of degree $k$} consists of $k$ branches with $k-1$ leaves each, of which $t$ are \emph{chosen}, and a perfect matching between any two branches of which at least one is chosen. Two leaves in different chosen branches must be joined by exactly one path of length one or two through leaves.
+\end{definition}
+
+Any $t$ branches of a Moore graph give such a partial graph. An earlier note \cite{E12} shows that three branches are possible exactly when $k=3$ or $k\ge7$. For each fixed $t$, partial graphs exist at all large $k$; this can be derived from a theorem of Barber, K\"uhn, Lo, Osthus and Taylor \cite{BKLOT} on decompositions of dense partite graphs, but gives no usable bound on $k$. Smith and Montemanni \cite{SM24} study a weaker kind of partial graph at degree $57$. Here $t$ grows with $k$.
+
+\begin{theorem}\label{thm:main}
+Let $q=2^a\ge4$ and $e\ge16$. Then for every $t\le q$ there is a $t$-branch partial graph of degree $q^e+1$.
+\end{theorem}
+
+With $e=16$ and $t=q$ this gives $t=(k-1)^{1/16}$. The degrees $q^e+1$ are larger than $57$, so none of them has a Moore graph. Hence no argument that looks at one vertex and at most $(k-1)^{1/16}$ of its branches can exclude all of these degrees. The theorem says nothing about $57$ itself.
+
+The proof starts from the lines of a linear transversal design, which cover every pair of leaves once. We delete $t-1$ parallel classes to make room for the edges between the chosen branches, and repair the rest by \emph{shears}, which move one coordinate on a small set of rows. Two shears that cross in one row exchange a few covered pairs and change nothing else.
+
+\section{Rows, classes and the target}
+
+A partial graph on more branches contains one on fewer, so let $3\le t\le q$. Put $K=\mathbb F_q$, $N=q^2$, $T=K^{e-2}$ and $V=K^2\oplus T$. Then $n=|V|=q^e=k-1$. The leaves of each chosen branch are the elements of $V$. Write $\bar x\in K^2$ for the first part of $x\in V$. Fix different $s_1,\dots,s_t\in K$ and put $s_{ij}=s_i+s_j$. The characteristic is $2$, so signs do not matter.
+
+For $u,v\in V$ the \emph{row} $(u,v)$ has the leaf $x_i=u+s_iv$ in branch $i$. Every pair of leaves $x,y$ in branches $i\ne j$ lies in exactly one row, the one with $v=(x+y)/s_{ij}$. The $n$ rows with the same $v$ form a \emph{class}. Each class contains each leaf once.
+
+\begin{lemma}\label{lem:target}
+Suppose there are perfect matchings between any two of the $t$ chosen branches, and $n-t+1$ classes of $n$ rows, each class containing each leaf once. For $i\ne j$ let $N_{ij}$ be the collection of pairs of leaves in branches $i,j$ that are adjacent or joined by a path of length two through a third chosen branch, counted once for each such edge or path. Suppose that for all $i\ne j$ each pair of leaves in branches $i,j$ lies in exactly one row or is counted exactly once in $N_{ij}$, and not both. Then there is a $t$-branch partial graph of degree $n+1$.
+\end{lemma}
+
+\begin{proof}
+Use the $n-t+1$ classes as the branches that are not chosen and the rows as their leaves, and join a row to its $t$ leaves.
+\end{proof}
+
+We write $\mathbb Z$-linear combinations of pairs to keep track of how often a pair is covered.
+
+\section{Shears}
+
+Let $R$ be a set of rows and $\omega\in V$ such that $(u+c\omega,v+d\omega)\in R$ for all $(u,v)\in R$ and $c,d\in K$. To \emph{shear branch $i$ on $R$ by $\omega$} is to replace $x_i$ by $x_i+\omega$ in every row of $R$.
+
+\begin{lemma}\label{lem:shear}
+\begin{enumerate}
+\item[(a)] After shears of one branch on disjoint sets, each class still contains each leaf once.
+\item[(b)] A shear of branch $i$ does not change how often pairs of leaves in branches $i$ and $m\neq i$ are covered.
+\item[(c)] Shear branch $i$ on $R$ by $\omega$ and branch $j\ne i$ on $R'$ by $\omega'$. The change in the covered pairs in branches $i,j$ is
+\[\sum_{R\cap R'}(x_i,x_j)+(x_i+\omega,x_j+\omega')-(x_i+\omega,x_j)-(x_i,x_j+\omega').\]
+These changes add up over several shears, if those of the same branch are on disjoint sets.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In one class, $u\mapsto u+\omega$ permutes the rows of $R$. This gives (a). The map $(u,v)\mapsto(u+s_m\omega/s_{im},\,v+\omega/s_{im})$ permutes $R$, keeps $x_m$ and adds $\omega$ to $x_i$. This gives (b). For (c), in a row in $R\cap R'$ write $(x_i+\omega,x_j+\omega')-(x_i,x_j)$ as the sum of the displayed expression, of $(x_i+\omega,x_j)-(x_i,x_j)$ and of $(x_i,x_j+\omega')-(x_i,x_j)$. The last two terms, summed over all rows of $R$ and of $R'$, vanish by (b). With several shears, each row lies in at most one set for branch $i$ and at most one for branch $j$.
+\end{proof}
+
+For a row $p=(u,v)$ put $R(p,\omega)=\{(u+c\omega+g,\,v+d\omega):c,d\in K,\ g\in T\}$. Here $T$ is regarded as a subset of $V$.
+
+\begin{lemma}[The switch]\label{lem:switch}
+Let $A_0,A_1,a$ be leaves of branch $i$ and $B_0,B_1$ leaves of branch $j$. Put $\omega_0=a+A_0$, $\omega_1=a+A_1$, $\omega'=B_0+B_1$, and let $p_\kappa$ be the row through $a$ and $B_\kappa$. Shear branch $i$ on $R(p_\kappa,\omega_\kappa)$ by $\omega_\kappa$ for $\kappa=0,1$, and branch $j$ on $R(p_0,\omega')$ by $\omega'$. Suppose that the two sets for branch $i$ are disjoint and that each $R(p_\kappa,\omega_\kappa)$ meets $R(p_0,\omega')$ only in $p_\kappa$ and its translates by $T$. Then the covered pairs in branches $i,j$ change by
+\[(A_0,B_1)+(A_1,B_0)-(A_0,B_0)-(A_1,B_1)\]
+and all translates of this by $T$. Nothing changes for other pairs of branches.
+\end{lemma}
+
+\begin{proof}
+The set $R(p_0,\omega')$ contains $p_1$. By Lemma \ref{lem:shear}(c) the row $p_0$ contributes $(a,B_0)+(A_0,B_1)-(A_0,B_0)-(a,B_1)$ and $p_1$ contributes $(a,B_1)+(A_1,B_0)-(A_1,B_1)-(a,B_0)$.
+\end{proof}
+
+\section{The transfer}
+
+For $\alpha\in K^2$ and $d\in T$ let $[\alpha,d]$ be the sum of the $|T|$ pairs $(x,x+d)$ with $\bar x=\alpha$. Fix branches $i\ne j$ and put $s=s_{ij}$. Let $\alpha\ne\alpha'$ in $K^2$, and choose $\beta\in K^2$ such that $\alpha+\beta$ is not a multiple of $\alpha+\alpha'$. Then $\alpha'+\beta$ is not one either. Let $d,d',D\in T$. For $h,a_1,a_2\in T$ we do the following two switches.
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+&$A_0$&$B_0$&$A_1$&$B_1$&$a$\\\midrule
+first&$\alpha$&$\alpha+d$&$\alpha'+h$&$\alpha'+h+d'$&$\beta+a_1$\\
+second&$\alpha$&$\alpha'+h+d'$&$\alpha'+D+h+d$&$\alpha+D$&$\beta+a_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Up to translation by $T$, the pairs $(A_0,B_1)$ and $(A_1,B_0)$ of the first switch are the pairs $(A_0,B_0)$ and $(A_1,B_1)$ of the second. So if both switches work, the total change is
+\begin{equation}\label{eq:transfer}
+[\alpha,D]+[\alpha',d+d'+D]-[\alpha,d]-[\alpha',d'].
+\end{equation}
+The six sets $R$ of these switches meet the classes $v$ with the following second parts, where $y$ runs over $K$.
+\begin{center}\small
+\begin{tabular}{clcl}
+\toprule
+set&second part of $v$&set&second part of $v$\\\midrule
+1&$(a_1+d)/s+y\,a_1$&4&$(a_2+h+d')/s+y\,a_2$\\
+2&$(a_1+h+d')/s+y(a_1+h)$&5&$(a_2+D)/s+y(a_2+h+d+D)$\\
+3&$(a_1+d)/s+y(h+d+d')$&6&$(a_2+h+d')/s+y(h+d'+D)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sets 1, 2 and 4, 5 are those of branch $i$, sets 3 and 6 those of branch $j$.
+
+\begin{lemma}\label{lem:table}
+Let $d\ne d'$. Consider the entry of one set at $y$ and that of another set at $y'$.
+\begin{enumerate}
+\item[(a)] If the two entries have the same coefficients of $h,a_1,a_2$, then either they are different, or they belong to one of the pairs of sets $(1,3),(4,6)$ with $y=y'=0$, which is the class of $p_0$, or to $(2,3),(5,6)$ with $y=0$, $y'=1/s$, which is the class of $p_1$.
+\item[(b)] An entry in which $h,a_1,a_2$ all have coefficient $0$ is equal to $d/s$ or $d'/s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+With $r=1/s\ne0$, the coefficients of $(h,a_1,a_2)$ in sets 1 to 6 are
+\[(0,r+y,0),\ (r+y,r+y,0),\ (y,r,0),\ (r,0,r+y),\ (y,0,r+y),\ (r+y,0,r).\]
+This gives (b): only sets 1 and 2 at $y=r$ qualify. For (a), sets 1 and 2 agree only for $y=y'=r$, where the entries are $d/s$ and $d'/s$. Sets 4 and 5 agree only for $y=y'=r$, where they are $(h+d')/s$ and $(h+d)/s$. Sets 1, 3 and sets 4, 6 agree only for $y=y'=0$. Sets 2, 3 and sets 5, 6 agree only for $y=0,y'=r$. In the remaining pairs one of sets 1, 2, 3 is compared with one of 4, 5, 6. Sets 3 and 6 have a nonzero coefficient that the sets of the other group lack. If one of sets 1, 2 agrees with one of sets 4, 5, then $y=y'=r$. But then $h$ has coefficient $0$ in the first and $r$ in the second.
+\end{proof}
+
+Call the transfer \emph{good} if no two of its six sets have a class in common, except for the crossings in (a). Then both switches satisfy the conditions of Lemma \ref{lem:switch}. Indeed the sets for branch $i$ are disjoint. A row in $R(p_0,\omega_0)\cap R(p_0,\omega')$ has the class of $p_0$, so it is $(u+c\omega_0+g,v)=(u+c'\omega'+g',v)$ with $(u,v)=p_0$. The first parts give $c(\alpha+\beta)=c'(\alpha+\alpha')$ and so $c=0$. The row $p_1$ and the second switch are treated in the same way.
+
+\section{The matchings and the chains}
+
+Number the elements of $K^2$ as $\alpha_1,\dots,\alpha_N$. For each pair of branches $\{i,j\}$ and $1\le\kappa<N$ let $g^\kappa_{ij}\in T$ be a free vector, and put $g^0_{ij}=g^N_{ij}=0$. Let $\gamma^\kappa_{ij}=g^\kappa_{ij}+g^{\kappa-1}_{ij}$ and $\gamma^\kappa_{ii}=0$. Join a leaf $x$ of branch $i$ with $\bar x=\alpha_\kappa$ to $x+\gamma^\kappa_{ij}$ in branch $j$. This is a matching, and it is symmetric in $i$ and $j$. The collection $N_{ij}$ of Lemma \ref{lem:target} is
+\[\sum_{\kappa=1}^N\sum_{m\ne i}[\alpha_\kappa,F^\kappa_m],\qquad F^\kappa_m=\gamma^\kappa_{im}+\gamma^\kappa_{mj},\]
+where $m=j$ stands for the edge.
+
+Let $z_1,\dots,z_{t-1}\in T$ be free vectors, and delete the classes $z_1,\dots,z_{t-1}$. In branches $i,j$ this uncovers the pairs $\sum_\kappa\sum_l[\alpha_\kappa,s_{ij}z_l]$. For each $i<j$ we want to cover these and to uncover $N_{ij}$ instead. Match the $t-1$ values of $m$ with $l=1,\dots,t-1$. Let $l^+$ be $l+1$, or $1$ if $l=t-1$. For $m$ and its $l$ put
+\[W^1=W^N=s_{ij}z_{l^+},\qquad W^\kappa=s_{ij}z_l\quad(1<\kappa<N).\]
+For each $\kappa$, the values $W^\kappa$ of all $m$ are $s_{ij}z_1,\dots,s_{ij}z_{t-1}$ in some order. Define $r^1=F^1_m$ and $r^{\kappa+1}=r^\kappa+F^{\kappa+1}_m+W^\kappa$. As $N$ is even, $\sum_\kappa W^\kappa=0$, and $\sum_\kappa F^\kappa_m=0$ because the $g$'s cancel. So $r^N=W^N$. For $\kappa=1,\dots,N-1$ do a transfer with
+\[\alpha=\alpha_\kappa,\quad\alpha'=\alpha_{\kappa+1},\quad d=r^\kappa,\quad d'=F^{\kappa+1}_m,\quad D=W^\kappa.\]
+By \eqref{eq:transfer} it changes the covered pairs by $[\alpha_\kappa,W^\kappa]+[\alpha_{\kappa+1},r^{\kappa+1}]-[\alpha_\kappa,r^\kappa]-[\alpha_{\kappa+1},F^{\kappa+1}_m]$. The sum over $\kappa$ is $\sum_\kappa[\alpha_\kappa,W^\kappa]-\sum_\kappa[\alpha_\kappa,F^\kappa_m]$, as wanted.
+
+\begin{lemma}\label{lem:tokens}
+The expressions $d/s_{ij}$ and $d'/s_{ij}$ of all these transfers, for all $i<j$ and $m$, are pairwise different linear forms in the free vectors $g$ and $z$. They also differ from all $z_l$.
+\end{lemma}
+
+\begin{proof}
+For $\kappa<N$, $r^\kappa$ is $g^\kappa_{im}+g^\kappa_{mj}$ plus a combination of $z$'s. For $1<\kappa\le N$, $F^\kappa_m$ is $g^\kappa_{im}+g^\kappa_{mj}+g^{\kappa-1}_{im}+g^{\kappa-1}_{mj}$. Here a $g$ with two equal indices or with upper index $N$ is absent. The pairs $\{i,m\},\{m,j\}$ that occur determine $i<j$ and $m$. The upper indices that occur determine $\kappa$ and the type, except that $r^{N-1}$ and $F^N_m$ both have only $N-1$. But $r^{N-1}+F^N_m=W^{N-1}+W^N=s_{ij}(z_l+z_{l^+})$, which is not the zero form since $t-1\ge2$.
+\end{proof}
+
+\section{Choosing the free vectors}
+
+Choose the vectors $g$ and $z$, and the vectors $h,a_1,a_2$ of each transfer, independently and uniformly from $T$. We want the following.
+\begin{enumerate}
+\item[(i)] The $z_l$ are different, and no set $R$ of any transfer meets a deleted class.
+\item[(ii)] No two sets $R$ have a class in common, except for the crossings in Lemma \ref{lem:table}(a).
+\end{enumerate}
+Each failure is an equation between two entries of the tables, or between an entry and a $z_l$, or between two $z$'s. We claim that it is a nontrivial linear equation in the free vectors. For two entries of the same transfer this is Lemma \ref{lem:table}(a), as $d\ne d'$ as forms. For entries of different transfers, or an entry and a $z_l$, it is clear if one of them contains $h,a_1$ or $a_2$ of its transfer. If not, use Lemma \ref{lem:table}(b) and Lemma \ref{lem:tokens}. A nontrivial linear equation holds with probability $1/|T|$.
+
+There are at most $\tfrac12q^2\cdot q\cdot q^2$ transfers, so at most $6\cdot\tfrac12q^5\cdot q=3q^6$ entries. The expected number of failures is at most
+\[\frac{\tfrac12(3q^6)^2+3q^6\cdot q+\tfrac12q^2}{|T|}<\frac{16q^{12}}{|T|}\le\frac{q^{14}}{|T|}\le1,\]
+as $q\ge4$ and $|T|=q^{e-2}\ge q^{14}$. So some choice has no failure.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Take such a choice. All transfers are good, and sets $R$ of different transfers are disjoint. In particular the sets for one branch are disjoint. The deleted classes are not touched. By Lemma \ref{lem:shear}(a) each of the remaining $n-t+1$ classes contains each leaf once. By Lemma \ref{lem:shear}(c) and the last section, for all $i<j$ the remaining rows cover every pair of leaves in branches $i,j$ once, minus $N_{ij}$. So the number of rows through a pair plus its multiplicity in $N_{ij}$ is $1$. Lemma \ref{lem:target} gives the partial graph.
+\end{proof}
+
+\section{Computer checks}
+
+Theorem \ref{thm:main} has been proved in Lean 4 with Mathlib, as a statement about graphs, with no assumption beyond Lean's three standard axioms. The Lean definition of a partial graph is the one used for the formal proof of the three-branch theorem of \cite{E12}. Separately, a Python program carried out the construction for $(t,q)=(3,4),(4,4),(5,8)$ and compared the covered pairs in all changed classes with the target.
+
+\section{Questions}
+
+\begin{question}
+Is there a constant $c>0$ such that $t$-branch partial graphs of degree $k$ exist for all large $k$ and all $t\le k^c$?
+\end{question}
+
+The construction needs $k-1$ to be a power of $q$. The exponent $1/16$ comes from a simple count and is not the limit of the method.
+
+\begin{question}
+How large can $t$ be? Is there $c<1$ such that a $t$-branch partial graph with $t\ge k^c$ and $k>57$ cannot exist?
+\end{question}
+
+\begin{thebibliography}{9}
+\bibitem{BKLOT} B.~Barber, D.~K\"uhn, A.~Lo, D.~Osthus and A.~Taylor, \href{https://arxiv.org/abs/1603.01043}{Clique decompositions of multipartite graphs and completion of Latin squares}, \emph{J. Combin. Theory Ser. A} 151 (2017), 146--201.
+\bibitem{E12} J.~Eames, Three branches of a Moore graph can be built for every degree from 7, Moore-57 working paper 12 (2027).
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{SM24} D.~H. Smith and R.~Montemanni, \href{https://doi.org/10.3390/sym16121563}{Potential subgraphs of the missing Moore graph}, \emph{Symmetry} 16 (2024), 1563.
+\end{thebibliography}
+
+\end{document}

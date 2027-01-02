@@ -29,8 +29,9 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 12. Three branches | At which degrees can three branches be built with every edge that touches them? | [PDF](papers/three-branches/three-branches.pdf) · [Source and checks](papers/three-branches/) · [Lean proof](papers/three-branches/lean/) |
 | 18. Telling vertices apart | How many vertices do you need so that the distances to them identify every vertex? At degree 57 the answer would be exactly 111. | [PDF](papers/telling-apart/telling-apart.pdf) · [Source and checks](papers/telling-apart/) · [Lean proof](papers/telling-apart/lean/) |
 | 19. Small graphs that must occur | Which small graphs does every degree-57 graph contain? The lists rest on computer programs. | [PDF](papers/small-graphs/small-graphs.pdf) · [Source and checks](papers/small-graphs/) · [Lean proof of part](papers/small-graphs/lean/) |
+| 21. Many branches | How many branches can be built at once when the degree is large? At infinitely many degrees k, at least the 16th root of k − 1. | [PDF](papers/many-branches/many-branches.pdf) · [Source and checks](papers/many-branches/) · [Lean proof](papers/many-branches/lean/) |
 
-AI generated all of papers 9, 12, 18 and 19, and Jack Eames claims no credit for the mathematics.
+AI generated all of papers 9, 12, 18, 19 and 21, and Jack Eames claims no credit for the mathematics.
 
 ## Related combinatorics
 
@@ -63,7 +64,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all twenty-six scripts, the NumPy or SymPy dependency for nine of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all twenty-seven scripts, the NumPy or SymPy dependency for ten of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 
