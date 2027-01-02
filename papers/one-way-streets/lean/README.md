@@ -1,4 +1,4 @@
-# Lean proof of paper 51
+# Lean proof of paper 52
 
 This directory proves Theorems 1.1, 1.2 and 1.3 of [Cops on one-way streets](../one-way-streets.pdf), assuming nothing beyond Mathlib. Corollary 1.4 also uses a published theorem of Mohar, which is not in Lean.
 

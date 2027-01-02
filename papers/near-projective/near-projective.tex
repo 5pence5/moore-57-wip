@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{pcr}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Steiner triple systems close to projective spaces},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 51}
+\fancyhead[R]{\small\sffamily\color{ink}Steiner triple systems close to projective spaces}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Steiner triple systems close to projective spaces\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+The theorems are checked in Lean. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In a projective space over the field with two elements, any three points that are not on a line generate a plane of seven points. By the theorem of Veblen and Young, this property describes the projective spaces among all Steiner triple systems. We show what is left when it holds only for almost all triples of points. If a share $\delta\le1/576$ of the triples fails, then all but a share of $O(\delta)$ of the points can be placed in a projective space of nearly the same size, so that all but a share of $O(\delta)$ of the pairs keep their third point. This proves a conjecture stated by Malachevsky in September 2026, with the constant $297$. We also show that the number of failing triples is at least a constant times $v^2d$, where $v$ is the number of points and $d$ is the distance from $v+1$ to the nearest power of two.
+\end{abstract}
+
+\section{Results}
+A \emph{Steiner triple system} $S$ is a set $X$ of $v$ points with a set of \emph{blocks} of three points, such that any two points lie in exactly one block. The \emph{projective} systems have as points the nonzero vectors of $\mathbb F_2^n$ and as blocks the triples $\{x,y,x+y\}$. Three points are \emph{independent} if they are not a block. A \emph{Fano subsystem} is a set of seven points that contains the third point of the block through any two of its points. Let $\rho(S)$ be the share of the independent triples that lie in a Fano subsystem. If $\rho(S)=1$ then $S$ is projective. This is the theorem of Veblen and Young for lines of three points.
+
+Malachevsky \cite{Mal} asked what happens when $\rho(S)$ is close to $1$. To compare $S$ with a projective system $P$ on a point set $Y$, choose $U\subseteq X$ and an injection $\varphi\colon U\to Y$. Call a pair of points of $U$ \emph{bad} if its third point lies outside $U$ or is not respected by $\varphi$. Let $E$ be the number of bad pairs, let $N=\max(|X|,|Y|)$, and put
+\[
+D(S;P,U,\varphi)=\frac{|X\setminus U|+|Y\setminus\varphi(U)|}{N}+\frac{2E}{N(N-1)}.
+\]
+Let $D(S)$ be the least value over all $P$, $U$ and $\varphi$. Malachevsky proved $1-\rho(S)\le(12+o(1))D(S)$ as $D(S)\to0$, and conjectured the opposite inequality up to a constant \cite[Conjecture 14.1]{Mal}. He proved that one can recover two of the coordinates of $\varphi$.
+
+\begin{theorem}\label{conj}
+If $1-\rho(S)\le1/576$, then $D(S)\le297\,(1-\rho(S))$.
+\end{theorem}
+
+So $D(S)$ and $1-\rho(S)$ agree up to constant factors when either is small. The size of $Y$ may differ from $v$. It has to, because $v$ need not be one less than a power of two: Grannell and Lovegrove \cite{GL} found systems with $v=4^k+3$ for which $1-\rho(S)\to0$.
+
+The proof works with the \emph{Steiner loop} of $S$. This is the set $L=X\cup\{e\}$ with $m=v+1$ elements and the product in which $e$ is the identity, $xx=e$, and $xy$ is the third point of the block through $x$ and $y$ when $x\ne y$. Then $xy=yx$ and $x(xy)=y$. Let $T$ be the number of triples $(x,y,z)\in L^3$ with $(xy)z\ne x(yz)$.
+
+\begin{theorem}\label{core}
+Suppose $T\le m^3/576$. Then there are a set $U\subseteq L$ with $e\in U$, an elementary abelian $2$-group $Q$ and an injection $\varphi\colon U\to Q$ with $\varphi(e)=1$, such that
+\[
+|L\setminus U|\le\frac{96T}{m^2},\qquad \bigl||Q|-m\bigr|\le\frac{96T}{m^2},
+\]
+and $xy\in U$ and $\varphi(xy)=\varphi(x)\varphi(y)$ for all but at most $98T/m$ pairs $(x,y)\in U^2$.
+\end{theorem}
+
+\begin{theorem}\label{order}
+Let $d$ be the distance from $m$ to the nearest power of two. Every Steiner loop has $T\ge m^2d/192$.
+\end{theorem}
+
+Theorem \ref{order} can be read as a statement on \emph{Pasch configurations}, which are sets of four blocks on six points. Let $p$ be their number. Each of them gives $24$ triples of independent points with $(xy)z=x(yz)$: there are six choices for $y$, two orders for the blocks through $y$, and two choices for $x$ in the first of them, and then $z$ is fixed. Every independent triple that associates arises in this way, and triples that are not independent always associate. So $24p=v(v-1)(v-3)-T$, and
+\[
+p\le\frac{v(v-1)(v-3)}{24}-\frac{(v+1)^2d}{4608}.
+\]
+The bound without the last term is due to Stinson and Wei \cite{SW}, with equality only for projective systems.
+
+For the systems of Grannell and Lovegrove $d=4$ and $T=4(v-7)(7v-48)$ \cite[Theorem 5.1]{Mal}, so here Theorem \ref{order} gives the right order of magnitude. Our constants are not the best possible. Drápal \cite{Dra} proved a statement about all quasigroups that is stronger when $T$ is small. For $T<3m^2/32$ it forces a group table close by, and then $m$ is a power of two \cite[Theorem 4.2]{Mal}. So for small $d$ it gives more than Theorem \ref{order}, but it does not grow with $d$. Gowers and Long \cite{GLo} study operations for which only a positive share of the triples associate.
+
+\section{Permutations that nearly multiply}
+For permutations $p,q$ of $L$ let $D(p,q)$ be the number of elements where they differ. Then
+\[
+D(rp,rq)=D(pr,qr)=D(p,q),\qquad D(pp',qq')\le D(p,q)+D(p',q').
+\]
+Let $f_x$ be the permutation $y\mapsto xy$ of $L$. Then $f_x^2=1$ and $f_e=1$, and $D(f_x,f_y)=m$ for $x\ne y$. Put $e(x,y)=D(f_xf_y,f_{xy})$. This is the number of $z$ with $x(yz)\ne(xy)z$, so $\sum_{x,y}e(x,y)=T$.
+
+Call $x$ \emph{good} if $\sum_ye(x,y)\le m^2/48$ and $\sum_ye(y,x)\le m^2/48$. Let $\beta$ be the number of elements that are not good. Then
+\begin{equation}\label{beta}
+m^2\beta\le96T.
+\end{equation}
+The identity $e$ is good, as $e(e,y)=e(y,e)=0$. \emph{From now on we assume $\beta\le m/6$.} This follows from \eqref{beta} if $T\le m^3/576$.
+
+\begin{lemma}\label{dich}
+Let $x,y,x',y'$ be good. Then $D(f_xf_y,f_{x'}f_{y'})$ is at most $m/12$ or at least $11m/12$.
+\end{lemma}
+\begin{proof}
+For every $z$ we have
+\begin{equation}\label{shift}
+D(f_xf_yf_z,f_{x(yz)})\le e(y,z)+e(x,yz),
+\end{equation}
+and the same holds for $x',y'$. As $z$ runs through $L$, so do $yz$ and $y'z$. So the four errors have sum at most $4m^2/48$ over all $z$, and for some $z$ they are together at most $m/12$. The permutations $f_{x(yz)}$ and $f_{x'(y'z)}$ are equal or differ everywhere.
+\end{proof}
+
+\begin{lemma}\label{prod}
+Let $x,y,x',y'$ be good. There are good $a,b$ with $D(f_xf_yf_{x'}f_{y'},f_af_b)\le m/8$.
+\end{lemma}
+\begin{proof}
+For $z\in L$ put $w=x'(y'z)$ and $u=x(yw)$. By \eqref{shift}, used twice, $f_xf_yf_{x'}f_{y'}f_z$ differs from $f_u$ in at most $e(y',z)+e(x',y'z)+e(y,w)+e(x,yw)$ places. The sum of this over all $z$ is at most $m^2/12$. Both $z$ and $u$ run through $L$, so both are good for at least $m-2\beta\ge2m/3$ choices of $z$. For one of these the error is at most $m/8$. Since $f_z^2=1$ we can take $a=u$ and $b=z$.
+\end{proof}
+
+\section{The group}
+By Lemma \ref{dich}, the relation $D(p,q)\le m/12$ is an equivalence relation on the permutations $f_xf_y$ with $x,y$ good, because $2m/12<11m/12$. Let $Q$ be the set of classes, and choose a permutation $\sigma(c)$ in each class $c$. Different classes have $D(\sigma(c),\sigma(d))\ge11m/12$.
+
+For classes $c,d$, Lemma \ref{prod} gives a class, which we call $cd$, with
+\[
+D\bigl(\sigma(c)\sigma(d),\sigma(cd)\bigr)\le\frac m8+\frac m{12}=\frac{5m}{24}.
+\]
+It is unique, since $2\cdot5/24<11/12$. Both $\sigma((cd)c')$ and $\sigma(c(dc'))$ differ from $\sigma(c)\sigma(d)\sigma(c')$ in at most $10m/24$ places, and $20/24<11/12$. So the product is associative. The class of $f_ef_e=1$ is an identity, and the class of $f_yf_x$ is inverse to that of $f_xf_y$. So $Q$ is a group. Let $\varphi(x)$ be the class of $f_x=f_xf_e$. The same estimates show that $\varphi(x)\varphi(y)$ is the class of $f_xf_y$. Distinct good elements have different classes, so $\varphi$ is injective on the set $U$ of good elements. We have $\varphi(e)=1$ and $\varphi(x)^2=1$.
+
+\begin{lemma}\label{many}
+Each $g\in Q$ is $\varphi(a)\varphi(b)$ for at least $\frac{21}{22}m-2\beta$ pairs $(a,b)\in U^2$, and $|Q|\le6m/5$.
+\end{lemma}
+\begin{proof}
+Let $g$ be the class of $f_xf_y$. By \eqref{shift}, $f_xf_y$ differs from $f_{x(yz)}f_z$ in at most $e(y,z)+e(x,yz)$ places. The sum over $z$ is at most $m^2/24$, so this number is at least $11m/12$ for at most $m/22$ values of $z$. For all other $z$ for which $z$ and $x(yz)$ are good, we can take $a=x(yz)$ and $b=z$. Counting all pairs gives $|Q|(\frac{21}{22}m-2\beta)\le(m-\beta)^2$, and $\beta\le m/6$ gives the second claim.
+\end{proof}
+
+\begin{lemma}
+$Q$ is an elementary abelian $2$-group.
+\end{lemma}
+\begin{proof}
+Let $x$ be good. We have $e(x,y)+e(y,x)\ge11m/12$ for at most $m/22$ values of $y$. For all others $f_xf_y$ and $f_yf_x$, which are both close to $f_{xy}=f_{yx}$, differ in fewer than $11m/12$ places. So $\varphi(x)$ commutes with $\varphi(y)$ for at least $m-\beta-m/22>\frac12\cdot\frac{6m}5\ge\frac12|Q|$ good elements $y$. The elements that commute with $\varphi(x)$ form a subgroup, so $\varphi(x)$ commutes with all of $Q$. Every element of $Q$ is a product of two elements $\varphi(a)$, which commute and have square $1$.
+\end{proof}
+
+\section{Sizes}
+\begin{lemma}\label{size}
+$m-\beta\le|Q|\le m+7T/m^2$.
+\end{lemma}
+\begin{proof}
+The first inequality holds because $\varphi$ is injective. For the second let $M$ be the set of all $g\in Q$ such that $e(a,b)\ge m/4$ whenever $a,b\in U$ and $\varphi(a)\varphi(b)=g$. If $g\notin M$, then some $f_u$ with $u=ab$ satisfies $D(\sigma(g),f_u)<m/12+m/4=m/3$. Different $g$ need different $u$, because $2/3<11/12$. So $|Q|\le m+|M|$. Each $g\in M$ has at least $\frac{21}{22}m-\frac m3=\frac{41}{66}m$ pairs by Lemma \ref{many}, so
+\[
+T\ge|M|\cdot\frac{41m}{66}\cdot\frac m4\ge\frac{m^2|M|}7.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{core}]
+The bounds on the sizes are \eqref{beta} and Lemma \ref{size}. For fixed $x$ the products $xy$ are all different, so at most $\beta m\le96T/m$ pairs have a product outside $U$. If $x$, $y$ and $xy$ are good and $\varphi(xy)\ne\varphi(x)\varphi(y)$, then $e(x,y)=D(f_xf_y,f_{xy}f_e)\ge11m/12$. There are at most $12T/(11m)$ such pairs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{order}]
+If $\beta\le m/6$, then $|Q|$ is a power of two and $|m-|Q||\le96T/m^2$. If $\beta>m/6$, then $T>m^3/576$ by \eqref{beta}. Since $d\le m/3$, this is at least $m^2d/192$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{conj}]
+Let $\delta=1-\rho(S)$. A triple of $L$ that does not associate consists of three independent points. In a Fano subsystem all products associate, so the three points do not lie in one. Each set of three points has six orders, and there are at most $v(v-1)(v-3)/6$ independent sets. Hence
+\[
+T\le\delta\,v(v-1)(v-3).
+\]
+So $T\le m^3/576$, and Theorem \ref{core} applies. Identify $Q$ with $\mathbb F_2^n$ and use $\varphi$ on the points of $U$. None of them goes to $0$, as $\varphi(e)=0$. The number of points outside $U$ is $\beta$, and $|Q|-1-(m-\beta-1)\le\beta+7T/m^2$ points of $Y$ are missed. Both together are at most $199T/m^2\le199\,\delta v$. Each bad pair gives two ordered pairs, so $2E\le98T/m\le98\,\delta v(v-1)$. Since $N\ge v$, the claim follows.
+\end{proof}
+
+\section{What was checked, and what is left}
+Theorems \ref{conj}, \ref{core} and \ref{order} are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, with nothing assumed. Theorem \ref{conj} is stated there for blocks, independent triples and Fano subsystems as defined here. The formula with Pasch configurations is by hand. The other results that we quote from the literature are not needed for the proofs. We read \cite{Mal}, but not the originals of \cite{Dra}, \cite{GL} and \cite{SW}, for which we rely on \cite{Mal} and \cite{Koz}.
+
+On 2 January 2027 we looked for earlier proofs of the conjecture and of Theorem \ref{order} on arXiv, Hexagon, Palomar, Lax, Zenodo and the web, and found none. We make no claim of priority.
+
+Two questions remain open here. What is the best constant in Theorem \ref{order}? The known systems with $d=4$ show that it is at most $7+o(1)$ for $d=4$. And is there a similar theorem for the affine spaces over the field with three elements, where almost every triple of points generates a plane of nine points? Hall's systems show that in this case every triple can have the property without the whole space being affine.
+
+\begin{thebibliography}{99}
+\bibitem{Dra} A.~Drápal, \href{https://doi.org/10.1016/0012-365X(83)90189-9}{On quasigroups rich in associative triples}, \emph{Discrete Math.} 44 (1983), 251--265.
+\bibitem{GLo} W.~T. Gowers and J.~Long, \href{https://doi.org/10.1007/s00039-020-00553-1}{Partial associativity and rough approximate groups}, \emph{Geom. Funct. Anal.} 30 (2020), 1583--1647.
+\bibitem{GL} M.~J. Grannell and G.~J. Lovegrove, Maximizing the number of Pasch configurations in a Steiner triple system, \emph{Bull. Inst. Combin. Appl.} 69 (2013), 23--35.
+\bibitem{Koz} A.~R. Kozlik, \href{https://doi.org/10.14712/1213-7243.2020.035}{The centre of a Steiner loop and the maxi-Pasch problem}, \emph{Comment. Math. Univ. Carolin.} 61 (2020), 535--545.
+\bibitem{Mal} A.~A. Malachevsky, \href{https://zenodo.org/records/22737943}{Alice throws away the ruler III: From local Fano phase to partial projective geometry}, preprint, Zenodo, 13 September 2026.
+\bibitem{SW} D.~R. Stinson and Y.~J. Wei, Some results on quadrilaterals in Steiner triple systems, \emph{Discrete Math.} 105 (1992), 207--219.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+
+\end{document}
