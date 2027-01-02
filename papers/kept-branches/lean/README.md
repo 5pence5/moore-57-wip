@@ -6,9 +6,11 @@ Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames 
 
 | Paper | Lean name | File in `Kept` |
 |---|---|---|
-| Theorem 1.1 | `extends_iso` | `Graph.lean` |
+| Theorem 1.1, for k ≥ 5 | `extends_free` | `Free.lean` |
+| Theorem 1.1 for any k with t > m, when root goes to root | `extends_iso` | `Graph.lean` |
+| An isomorphism maps root to root | `root_root` | `Free.lean` |
 | Corollary 1.2 (i) | `extends_57` | `Graph.lean` |
-| Corollary 1.2 (ii), that symmetries extend | `extends_aut` | `Graph.lean` |
+| Corollary 1.2 (ii), that symmetries extend | `extends_aut_57` | `Free.lean` |
 | Lemma 2.1 | `Sys.overlap` | `Core.lean` |
 | Statement (1), overlaps 0 or m − 1 | `Sys.overlap_eq` | `Core.lean` |
 | Proposition 3.1 | `Sys.short`, `Sys.forced` | `Reveal.lean` |

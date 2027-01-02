@@ -13,6 +13,7 @@ and no unproved hypothesis. Every theorem below depends only on Lean's three sta
 | Covers | `IsCover`, `cover_three_dvd` | `Systems.lean` |
 | The Hoffman-Singleton graph | `hs`, `hs_srg` | `HoffmanSingleton.lean` |
 | Theorem 1.1: a collection exists if and only if 3 divides `l` | `hs_iff` | `Triple.lean` |
+| Proposition 2.2, what the count gives for any collection | `six_dvd_sum`, `hs_three_dvd_of_crossing`, `hs_packing` | `Crossing.lean` |
 | Corollary 1.2, also for `l`-fold sets | `hs_petersens` | `HoffmanSingleton.lean` |
 | Theorem 1.3, covers | `hs_cover` | `HoffmanSingleton.lean` |
 | Theorem 1.4, the graph on 40 vertices | `forty_regular`, `rest_petersen`, `forty_system` | `Forty.lean` |

@@ -11,9 +11,9 @@ All names are in the namespace `DistanceRegular.Free`.
 |---|---|---|
 | Definition of a distance-regular graph | `IsDRG` | `FreeScheme.lean` |
 | Theorem 1.1, a fixed point for odd s | `hexagon` | `FreeFamilies.lean` |
-| Theorem 1.2 | `plane_flags` | `FreeFlags.lean` |
-| Theorem 1.4 | `hexagon_flags` | `FreeFlags.lean` |
-| Theorem 1.5 | `unitary` | `FreeFamilies.lean` |
+| Theorem 1.2 | `plane_flags_all`, and `plane_flags` for odd s | `OddCount.lean`, `FreeFlags.lean` |
+| Theorem 1.4 | `hexagon_flags_all`, and `hexagon_flags` for odd s | `OddCount.lean`, `FreeFlags.lean` |
+| Theorem 1.5 | `unitary_all`, and `unitary` for even q | `OddCount.lean`, `FreeFamilies.lean` |
 | No group of even order acts freely | `no_free_group` | `FreeFlags.lean` |
 | Theorem 2.1 | `free_sum` | `FreeScheme.lean` |
 | Theorem 2.1 for any prime and a finite abelian group | `idempotent_trace` | `FreeScheme.lean` |

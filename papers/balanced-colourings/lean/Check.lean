@@ -1,5 +1,6 @@
 import Halving.PlaneTable
 import Halving.Random
+import Halving.AnySize
 import Halving.Main
 
 #check @Halving.halving
@@ -16,6 +17,8 @@ import Halving.Main
 #print axioms Halving.Plane.order_101
 #print axioms Halving.Plane.order_128
 #print axioms Halving.General.explicit_free
+#print axioms Halving.General.split_private
+#print axioms Halving.General.explicit_any
 #print axioms Halving.General.explicit
 #print axioms Halving.General.exists_of_light
 #print axioms Halving.Plane.of_good

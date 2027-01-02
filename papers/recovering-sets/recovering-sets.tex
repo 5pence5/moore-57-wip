@@ -61,22 +61,22 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Take $m$ finite sets with at least $n$ points each, any two of which share at most $M$ points. We prove that the sets are determined, up to order, by the numbers of sets that contain each point and each pair of points, provided that $M(m+2)<2n$. The strict inequality cannot be weakened, for any $M\ge1$. For $M=1$ and sets of equal size this is a theorem of Gray and Ramsay on Steiner trades. The proof is short and elementary. It shows how many blocks of a design, or vertices of a strongly regular graph, can be erased and still be restored in only one way. The theorem and these consequences have been proved in the proof assistant Lean.
+Take $m$ finite sets with at least $n$ points each, any two of which share at most $M$ points. We prove that the sets are determined, up to order, by the numbers of sets that contain each point and each pair of points, provided that $M(m+2)<2n$. Not even the number of sets has to be given. The strict inequality cannot be weakened, for any $M\ge1$. For $M=1$ and sets of equal size this is a theorem of Gray and Ramsay on Steiner trades. The proof is short and elementary. It shows how many blocks of a design, or vertices of a strongly regular graph, can be erased and still be restored in only one way. The theorem and these consequences have been proved in the proof assistant Lean.
 \end{abstract}
 
 \section{The theorem}
 
-Let $N_1,\dots,N_m$ and $N'_1,\dots,N'_m$ be two lists of subsets of a finite set $X$. The elements of $X$ are called points. The lists have the \emph{same pair counts} if, for all $x,y\in X$ with $x=y$ allowed, the number of $i$ with $x,y\in N_i$ equals the number of $i$ with $x,y\in N'_i$.
+Let $N_1,\dots,N_m$ and $N'_1,\dots,N'_{m'}$ be two lists of subsets of a finite set $X$, where all $N'_i$ are nonempty. The elements of $X$ are called points. The lists have the \emph{same pair counts} if, for all $x,y\in X$ with $x=y$ allowed, the number of $i$ with $x,y\in N_i$ equals the number of $i$ with $x,y\in N'_i$.
 
 \begin{theorem}\label{thm:main}
 Suppose that the two lists have the same pair counts, that $|N_i|\ge n$ for all $i$, and that $|N_i\cap N_j|\le M$ for $i\ne j$. If
 \[
 M(m+2)<2n ,
 \]
-then the two lists are the same up to order.
+then $m'=m$, and the two lists are the same up to order.
 \end{theorem}
 
-Nothing is assumed about the sizes and intersections in the second list. In terms of matrices, let $C$ be the $0/1$ matrix whose columns are the sets $N_i$. The theorem says that $CC^{\mathsf T}$ determines $C$ among all $0/1$ matrices with $m$ columns, up to the order of the columns.
+Nothing is assumed about the number, the sizes and the intersections of the sets in the second list. In terms of matrices, let $C$ be the $0/1$ matrix whose columns are the sets $N_i$. The theorem says that $CC^{\mathsf T}$ determines $C$ among all $0/1$ matrices without zero columns, up to the order of the columns. If the number of columns is not given, the diagonal of $CC^{\mathsf T}$ is needed, since a set can be replaced by all pairs of its points without changing the other entries.
 
 \begin{proposition}\label{prop:sharp}
 For all $q\ge2$ and $M\ge1$ there are two different lists of $m=2q$ sets with the same pair counts, where every set has $n=(q+1)M$ points and any two sets in one list share at most $M$ points. Here $M(m+2)=2n$.
@@ -91,7 +91,7 @@ Two disjoint collections of blocks of size $k$ that cover the same pairs are cal
 
 \section{Proof}
 
-Equal sets can be removed in pairs, one from each list. This keeps the pair counts and lowers $m$. So it is enough to prove the following.
+Equal sets can be removed in pairs, one from each list. This keeps the pair counts and lowers $m$ and $m'$. If the first list becomes empty, no point is on a set of the second, so that one is empty too. So it is enough to prove the following.
 
 \begin{proposition}\label{prop:core}
 If, in addition, $m\ge1$ and no set is in both lists, then $2n\le M(m+2)$.
@@ -184,7 +184,7 @@ Can $n$ be replaced by $k$ in Theorem~\ref{thm:srg}?
 
 \section{Formal and computer checks}
 
-Theorem~\ref{thm:main}, Proposition~\ref{prop:sharp}, Corollary~\ref{cor:design} and Theorem~\ref{thm:srg} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The names are \texttt{unique}, \texttt{sharp}, \texttt{restore\_design} and \texttt{restore\_srg}. Proposition~\ref{prop:three} and the examples in the text are not in Lean.
+Theorem~\ref{thm:main}, Proposition~\ref{prop:sharp}, Corollary~\ref{cor:design} and Theorem~\ref{thm:srg} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The names are \texttt{unique\_free}, \texttt{sharp}, \texttt{restore\_design} and \texttt{restore\_srg}. Proposition~\ref{prop:three} and the examples in the text are not in Lean.
 
 The program \texttt{check\_sets.py} lists all possible families of sets $T(x)$ and solves a linear programme for each. It is complete for $m=4$ and $m=5$ and covers about $3{,}000$ families for $m=6$. The largest value of $n/M$ was $3$ for $m=4$ and $4$ for $m=6$, as Theorem~\ref{thm:main} predicts.
 

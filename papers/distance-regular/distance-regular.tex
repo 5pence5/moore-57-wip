@@ -73,7 +73,7 @@ Let $\mathcal H$ be a finite generalised hexagon of order $(s,t)$ with $s,t>1$. 
 So no group of even order acts regularly on the points, and none acts regularly on the lines.
 
 \begin{theorem}\label{thm:plane}
-Let $\pi$ be a projective plane of odd order $s>1$. Every collineation or correlation of $\pi$ of order two fixes a flag. Hence the flag graph of $\pi$, which is the line graph of its incidence graph, is not a Cayley graph.
+Let $\pi$ be a projective plane of order $s>1$. Every collineation or correlation of $\pi$ of order two fixes a flag. Hence the flag graph of $\pi$, which is the line graph of its incidence graph, is not a Cayley graph if $s$ is odd.
 \end{theorem}
 
 Abdollahi, van Dam and Jazaeri \cite[Theorem~5.8]{AvDJ} listed the distance-regular Cayley graphs with diameter three and least eigenvalue at least $-2$. The last item of their list is the flag graph of a projective plane of odd order with a group of collineations and correlations acting regularly on the flags. They asked whether it can be ruled out. Theorem~\ref{thm:plane} rules it out.
@@ -85,13 +85,13 @@ A distance-regular Cayley graph with diameter three and least eigenvalue at leas
 Theorem~\ref{thm:plane} also follows from two old theorems of Baer, as we explain in Section~\ref{sec:plane}. We have not found this remark in the literature. The same paper leaves open the flag graphs of generalised quadrangles and hexagons. We settle half of the second case.
 
 \begin{theorem}\label{thm:hexflag}
-Let $\mathcal H$ be a generalised hexagon of order $(s,s)$ with $s>1$ odd. Every automorphism of order two of its flag graph fixes a flag, so the flag graph is not a Cayley graph.
+Let $\mathcal H$ be a generalised hexagon of order $(s,s)$ with $s>1$. Every automorphism of order two of its flag graph fixes a flag. So the flag graph is not a Cayley graph if $s$ is odd.
 \end{theorem}
 
 For $s=3$ van Dam and Jazaeri \cite{vDJ} had shown that the flag graph is not a Cayley graph.
 
 \begin{theorem}\label{thm:uni}
-Let $q>2$ be even. Every automorphism of order two of a distance-regular graph with array $\{q^2-q,\,q^2-q-2,\,q+1;\,1,\,1,\,q^2-2q\}$ fixes a vertex.
+Let $q>2$ be an integer. Every automorphism of order two of a distance-regular graph with array $\{q^2-q,\,q^2-q-2,\,q+1;\,1,\,1,\,q^2-2q\}$ fixes a vertex.
 \end{theorem}
 
 These are the parameters of the graph on the nonisotropic points of a unitary plane over the field of order $q^2$ \cite[Section~12.4]{BCN}.
@@ -160,7 +160,7 @@ For generalised octagons with $s$ odd the same equations give no uniform contrad
 The flag graph of a plane of order $s$ has the flags as vertices, two being adjacent if they share their point or their line. Its array is $\{2s,s,s;1,1,2\}$, and $n=(s+1)(s^2+s+1)$. Its automorphisms are the collineations and correlations of the plane \cite{AvDJ}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:plane}]
-Suppose that $\sigma$ has order two and fixes no flag. The formulas of the last section hold with $t=1$. Now $e_3=0$ and $e_1<0$, and $a_2=0$ by Lemma~\ref{lem:step}. So $a_1=0$, and every flag is at distance three from its image: $a_3=n$.
+If $s$ is even, the number of flags is odd, so some flag is fixed. Let $s$ be odd. Suppose that $\sigma$ has order two and fixes no flag. The formulas of the last section hold with $t=1$. Now $e_3=0$ and $e_1<0$, and $a_2=0$ by Lemma~\ref{lem:step}. So $a_1=0$, and every flag is at distance three from its image: $a_3=n$.
 
 Let $p$ be a prime divisor of $s$, and work modulo $p$. The matrix $(A+2I)((A-(s-1)I)^2-sI)$ vanishes on all eigenspaces but that of the all-ones vector, and comparing eigenvalues there shows that it equals $2J$. So $(A+2I)(A+I)^2\equiv2J$. Also $AJ=2sJ\equiv0$ and $J^2=nJ\equiv J$. Put $B=2J-(A+I)(A+2I)$. Then
 \[
@@ -180,7 +180,7 @@ A collineation of order two of a finite projective plane is a central collineati
 The flag graph of a generalised hexagon of order $(s,s)$ has array $\{2s,s,s,s,s,s;1,1,1,1,1,2\}$. Its eigenvalues are $2s$, $-2$, $s-1$, $s-1\pm\sqrt s$ and $s-1\pm\sqrt{3s}$. When $s$ is odd the first three are even, and the others are roots of polynomials that are $(x+1)^2$ modulo $2$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:hexflag}]
-Suppose that $\sigma$ has order two and no fixed vertex. By Lemma~\ref{lem:step}, $a_2=a_4=0$ and $a_5\le sa_3$. Let $E$ be the projection belonging to the eigenvalues $2s$, $-2$ and $s-1$, and let $N=3s^2(s^4+s^2+1)$, which is odd. Then $NE$ has the entries
+If $s$ is even, the number $(s+1)(s^5+s^4+s^3+s^2+s+1)$ of flags is odd, so some flag is fixed. Let $s$ be odd. Suppose that $\sigma$ has order two and no fixed vertex. By Lemma~\ref{lem:step}, $a_2=a_4=0$ and $a_5\le sa_3$. Let $E$ be the projection belonging to the eigenvalues $2s$, $-2$ and $s-1$, and let $N=3s^2(s^4+s^2+1)$, which is odd. Then $NE$ has the entries
 \begin{align*}
 Ne_1&=-s^2(s-1)(2s^2-s+2), & Ne_3&=-s(s-1)(s^2+s+1),\\
 Ne_5&=(s-1)^3, & Ne_6&=-2(s-1)^2
@@ -192,12 +192,12 @@ at distances $1,3,5,6$, and integer entries at the other distances. By Theorem~\
 Here $Ne_3+sNe_5=-3s^2(s-1)$. So all three coefficients on the right are negative, and $a_1=a_3=a_6=0$. Then $a_5=0$ too, a contradiction. The number of flags is even, so the flag graph is not a Cayley graph.
 \end{proof}
 
-When $s$ is even the number of flags is odd, and this method says nothing. For flag graphs of generalised quadrangles of order $(s,s)$ with $s$ odd, all eigenvalues fall in one class modulo $2$, and the method also says nothing.
+When $s$ is even the number of flags is odd, so whether the flag graph is a Cayley graph remains open. For flag graphs of generalised quadrangles of order $(s,s)$ with $s$ odd, all eigenvalues fall in one class modulo $2$, and the method also says nothing.
 
 \section{The unitary parameters}
 
 \begin{proof}[Proof of Theorem~\ref{thm:uni}]
-Suppose that $\sigma$ has order two and no fixed vertex. Two adjacent vertices have $k-b_1-c_1=1$ common neighbour, and two vertices at distance two have $c_2=1$. By Lemma~\ref{lem:parity}, $a_1=a_2=0$, so $a_3=n$. The eigenvalues are $q^2-q$, $q$, $-1$ and $-q$, and only $-1$ is odd. The projection onto the eigenspaces of the other three has
+The number of vertices is $q^2(q^2-q+1)$. If $q$ is odd, this is odd, so some vertex is fixed. Let $q$ be even. Suppose that $\sigma$ has order two and no fixed vertex. Two adjacent vertices have $k-b_1-c_1=1$ common neighbour, and two vertices at distance two have $c_2=1$. By Lemma~\ref{lem:parity}, $a_1=a_2=0$, so $a_3=n$. The eigenvalues are $q^2-q$, $q$, $-1$ and $-q$, and only $-1$ is odd. The projection onto the eigenspaces of the other three has
 \[
 e_3=-\frac{q(q-2)}{(q^2-1)(q^2-q+1)}\ne0,
 \]

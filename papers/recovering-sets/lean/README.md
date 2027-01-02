@@ -8,7 +8,8 @@ and no unproved hypothesis. The theorems depend only on Lean's three standard ax
 
 | Paper | Lean name | File in `PairCounts` |
 |---|---|---|
-| Theorem 1.1 | `unique` | `Unique.lean` |
+| Theorem 1.1 | `unique_free` | `Free.lean` |
+| Theorem 1.1 for two lists of the same length | `unique` | `Unique.lean` |
 | Proposition 1.2 | `sharp` | `Unique.lean` |
 | Proposition 2.1 | `two_mul_le` | `Core.lean` |
 | Corollary 3.1 | `restore_design` | `Unique.lean` |
