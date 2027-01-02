@@ -16,24 +16,24 @@ variable {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
 variable {vs : E → Finset V} {w : E → ℝ} {k : ℕ} {κ : ℝ}
 
 /-- Edges are chosen in proportion to their weight, at most. -/
-def Small (D : Dist vs) (w : E → ℝ) (y : ℝ) : Prop := ∀ e, D.b e ≤ 2 * w e * (1 - y)
+def Small (ε : ℝ) (D : Dist vs) (w : E → ℝ) (y : ℝ) : Prop := ∀ e, D.b e ≤ (1 + ε) * w e * (1 - y)
 
-lemma small_step (H : Hyp vs w k κ) (D : Dist vs) {y θ C C₁ η : ℝ} (hy : 0 < y)
-    (hθ : 0 < θ) (hC : 1 ≤ C) (hC1 : C ≤ C₁) (hθ1 : θ * C₁ ^ k ≤ 1) (hη : 0 < η)
+lemma small_step {ε : ℝ} (H : Hyp vs w k κ) (D : Dist vs) {y θ C C₁ η : ℝ} (hy : 0 < y)
+    (hθ : 0 < θ) (hC : 1 ≤ C) (hC1 : C ≤ C₁) (hθ1 : θ * C₁ ^ k ≤ ε) (hη : 0 < η)
     (hp : ∀ e, 0 ≤ prob vs w η y e) (hs : ∑ e, prob vs w η y e ≤ 1) (hN : Near D y θ C)
-    (hb : Small D w y) : Small (D.next (prob vs w η y) hp hs) w (y * (1 - η)) := by
+    (hb : Small ε D w y) : Small ε (D.next (prob vs w η y) hp hs) w (y * (1 - η)) := by
   intro e
   refine (next_b D _ hp hs e).trans ?_
   have h1 := (abs_le.1 (hN (vs e))).2
   have h2 : C ^ #(vs e) ≤ C₁ ^ k :=
     (pow_le_pow_right₀ hC (H.card e)).trans (pow_le_pow_left₀ (by linarith) hC1 k)
-  have h3 : θ * C ^ #(vs e) ≤ 1 := (mul_le_mul_of_nonneg_left h2 hθ.le).trans hθ1
-  have h4 : D.a (vs e) ≤ 2 * y ^ #(vs e) := by
+  have h3 : θ * C ^ #(vs e) ≤ ε := (mul_le_mul_of_nonneg_left h2 hθ.le).trans hθ1
+  have h4 : D.a (vs e) ≤ (1 + ε) * y ^ #(vs e) := by
     have : 0 < y ^ #(vs e) := by positivity
     nlinarith
   obtain ⟨s, hs'⟩ : ∃ s, #(vs e) = s + 1 := ⟨#(vs e) - 1, by have := (H.ne e).card_pos; omega⟩
-  have h5 : prob vs w η y e * D.a (vs e) ≤ 2 * w e * (η * y) := by
-    calc _ ≤ prob vs w η y e * (2 * y ^ #(vs e)) := mul_le_mul_of_nonneg_left h4 (hp e)
+  have h5 : prob vs w η y e * D.a (vs e) ≤ (1 + ε) * w e * (η * y) := by
+    calc _ ≤ prob vs w η y e * ((1 + ε) * y ^ #(vs e)) := mul_le_mul_of_nonneg_left h4 (hp e)
       _ = _ := by
         unfold prob
         rw [hs', Nat.add_sub_cancel, pow_succ]
@@ -44,12 +44,12 @@ lemma small_step (H : Hyp vs w k κ) (D : Dist vs) {y θ C C₁ η : ℝ} (hy : 
 
 /-- Many small steps: `y` drops by a constant factor and `C` at most doubles. -/
 lemma slice (H : Hyp vs w k κ) (hκ : 0 ≤ κ) {ε θ : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2)
-    (hθ : 0 < θ) (hκθ : κ * ((ε ^ k)⁻¹ + 1) ≤ θ) (hθ1 : θ * (4 / ε) ^ k ≤ 1)
+    (hθ : 0 < θ) (hκθ : κ * ((ε ^ k)⁻¹ + 1) ≤ θ) (hθ1 : θ * (4 / ε) ^ k ≤ ε)
     (D : Dist vs) {y : ℝ} (hy : 2 * ε ≤ y) (hy1 : y ≤ 1) (hN : Near D y θ (2 / ε))
-    (hb : Small D w y) :
+    (hb : Small ε D w y) :
     ∃ (D' : Dist vs) (y' : ℝ), ε ≤ y' ∧
       y' ≤ y * Real.exp (-(1 / (4 * ((4 / ε) ^ k + (ε ^ k)⁻¹ + 4)))) ∧
-      Near D' y' θ (4 / ε) ∧ Small D' w y' := by
+      Near D' y' θ (4 / ε) ∧ Small ε D' w y' := by
   set Z := (ε ^ k)⁻¹ with hZ
   set C₁ := 4 / ε with hC₁
   set b := C₁ ^ k + Z + 4 with hbd
@@ -120,7 +120,7 @@ lemma slice (H : Hyp vs w k κ) (hκ : 0 ≤ κ) {ε θ : ℝ} (hε : 0 < ε) (h
       rw [h5] at h7; linarith
     linarith
   have main : ∀ j ≤ N, ∃ D' : Dist vs,
-      Near D' (y * (1 - η) ^ j) θ (2 / ε * (1 + b * η) ^ j) ∧ Small D' w (y * (1 - η) ^ j) := by
+      Near D' (y * (1 - η) ^ j) θ (2 / ε * (1 + b * η) ^ j) ∧ Small ε D' w (y * (1 - η) ^ j) := by
     intro j
     induction j with
     | zero => intro _; exact ⟨D, by simpa using hN, by simpa using hb⟩
@@ -208,7 +208,7 @@ lemma outer {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k S : ℕ) : ∀ θ
       (vs : E → Finset V) (w : E → ℝ), Hyp vs w k κ →
       ∃ (D : Dist vs) (y : ℝ), ε ≤ y ∧ y ≤ 1 ∧
         (y < 2 * ε ∨ y ≤ Real.exp (-(1 / (4 * ((4 / ε) ^ k + (ε ^ k)⁻¹ + 4)))) ^ S) ∧
-        Near D y θ (2 / ε) ∧ Small D w y := by
+        Near D y θ (2 / ε) ∧ Small ε D w y := by
   induction S with
   | zero =>
     intro θ hθ
@@ -217,7 +217,7 @@ lemma outer {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k S : ℕ) : ∀ θ
     · intro e; rw [start_b]; simp
   | succ S ih =>
     intro θ hθ
-    set θ' := min (min (θ ^ 2) θ) (1 / (4 / ε) ^ k) with hθ'
+    set θ' := min (min (θ ^ 2) θ) (ε / (4 / ε) ^ k) with hθ'
     have hθ0 : 0 < θ' := by positivity
     obtain ⟨κ, hκ, hI⟩ := ih θ' hθ0
     have hZ : 0 < (ε ^ k)⁻¹ + 1 := by positivity
@@ -231,8 +231,8 @@ lemma outer {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k S : ℕ) : ∀ θ
       have : 0 < y := by linarith
       gcongr
     · have h7 := h3.resolve_left h6
-      have h8 : θ' * (4 / ε) ^ k ≤ 1 := by
-        have h9 : θ' ≤ 1 / (4 / ε) ^ k := min_le_right _ _
+      have h8 : θ' * (4 / ε) ^ k ≤ ε := by
+        have h9 : θ' ≤ ε / (4 / ε) ^ k := min_le_right _ _
         rwa [le_div_iff₀ (by positivity)] at h9
       obtain ⟨D', y', g1, g2, g3, g4⟩ := slice H (by positivity) hε hε1 hθ0 (by
         have : min κ (θ' / ((ε ^ k)⁻¹ + 1)) ≤ θ' / ((ε ^ k)⁻¹ + 1) := min_le_right _ _
@@ -252,12 +252,12 @@ lemma outer {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k S : ℕ) : ∀ θ
 /-- **Almost perfect matchings.** If edges have at most `k` vertices, the weights at each vertex add
 up to one, and the weight at each pair is small, then some set of disjoint edges misses few vertices
 of `X` and uses few edges of `F`. -/
-theorem exists_matching {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k : ℕ) : ∃ κ > (0 : ℝ),
+theorem exists_matching_sharp {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k : ℕ) : ∃ κ > (0 : ℝ),
     ∀ (V : Type u) (E : Type v) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
       (vs : E → Finset V) (w : E → ℝ), Hyp vs w k κ → ∀ (X : Finset V) (F : Finset E),
       ∃ M : Finset E, (∀ e ∈ M, ∀ f ∈ M, e ≠ f → Disjoint (vs e) (vs f)) ∧
         (#(X.filter fun v => ∀ e ∈ M, v ∉ vs e) : ℝ) + #(F ∩ M) ≤
-          6 * ε * #X + 2 * ∑ e ∈ F, w e := by
+          6 * ε * #X + (1 + ε) * ∑ e ∈ F, w e := by
   set q := Real.exp (-(1 / (4 * ((4 / ε) ^ k + (ε ^ k)⁻¹ + 4)))) with hq
   have hq1 : q < 1 := by
     rw [hq, Real.exp_lt_one_iff]; simp only [Left.neg_neg_iff]; positivity
@@ -267,7 +267,7 @@ theorem exists_matching {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k : ℕ
   obtain ⟨D, y, h1, h2, h3, h4, h5⟩ := h V E vs w H
   have h6 : y < 2 * ε := h3.elim id fun h => h.trans_lt hS
   let φ : St vs → ℝ := ∑ v ∈ X, fr {v} + ∑ e ∈ F, fun M => if e ∈ M.1 then 1 else 0
-  have hφ : D.L φ ≤ 6 * ε * #X + 2 * ∑ e ∈ F, w e := by
+  have hφ : D.L φ ≤ 6 * ε * #X + (1 + ε) * ∑ e ∈ F, w e := by
     rw [map_add, map_sum, map_sum]
     refine add_le_add ?_ ?_
     · have h7 : ∀ v ∈ X, D.L (fr {v}) ≤ 6 * ε := by
@@ -282,8 +282,11 @@ theorem exists_matching {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k : ℕ
       rw [sum_const, nsmul_eq_mul, mul_comm]
     · rw [mul_sum]
       refine sum_le_sum fun e _ => (h5 e).trans ?_
-      have := H.w0 e
-      nlinarith
+      have h9 := H.w0 e
+      have h10 : 0 ≤ (1 + ε) * w e * y := by
+        have : 0 < y := by linarith
+        positivity
+      linarith
   obtain ⟨M, hM⟩ : ∃ M, φ M ≤ D.L φ := by
     haveI : Nonempty (St vs) := ⟨⟨∅, by simp⟩⟩
     obtain ⟨M, hM⟩ := Finite.exists_min φ
@@ -301,5 +304,73 @@ theorem exists_matching {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k : ℕ
     unfold fr Fr
     simp only [disjoint_singleton_right]
   · rw [← filter_mem_eq_inter, card_filter]; push_cast; rfl
+
+/-- The same with costs: `c v ≥ 0` for each missed vertex and `d e ≥ 0` for each chosen edge. -/
+theorem exists_matching_cost {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k : ℕ) : ∃ κ > (0 : ℝ),
+    ∀ (V : Type u) (E : Type v) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
+      (vs : E → Finset V) (w : E → ℝ), Hyp vs w k κ → ∀ (c : V → ℝ) (d : E → ℝ),
+      (∀ v, 0 ≤ c v) → (∀ e, 0 ≤ d e) →
+      ∃ M : Finset E, (∀ e ∈ M, ∀ f ∈ M, e ≠ f → Disjoint (vs e) (vs f)) ∧
+        ∑ v with ∀ e ∈ M, v ∉ vs e, c v + ∑ e ∈ M, d e ≤
+          6 * ε * ∑ v, c v + (1 + ε) * ∑ e, w e * d e := by
+  set q := Real.exp (-(1 / (4 * ((4 / ε) ^ k + (ε ^ k)⁻¹ + 4)))) with hq
+  have hq1 : q < 1 := by
+    rw [hq, Real.exp_lt_one_iff]; simp only [Left.neg_neg_iff]; positivity
+  obtain ⟨S, hS⟩ := exists_pow_lt_of_lt_one (show 0 < 2 * ε by positivity) hq1
+  obtain ⟨κ, hκ, h⟩ := outer.{u, v} hε hε1 k S ε hε
+  refine ⟨κ, hκ, fun V E _ _ _ _ vs w H c d hc hd => ?_⟩
+  obtain ⟨D, y, h1, h2, h3, h4, h5⟩ := h V E vs w H
+  have h6 : y < 2 * ε := h3.elim id fun h => h.trans_lt hS
+  let φ : St vs → ℝ := ∑ v, c v • fr {v} + ∑ e, d e • fun M => if e ∈ M.1 then 1 else 0
+  have hφ : D.L φ ≤ 6 * ε * ∑ v, c v + (1 + ε) * ∑ e, w e * d e := by
+    rw [map_add, map_sum, map_sum, mul_sum, mul_sum]
+    refine add_le_add (sum_le_sum fun v _ => ?_) (sum_le_sum fun e _ => ?_)
+    · have := (abs_le.1 (h4 {v})).2
+      rw [card_singleton, pow_one, pow_one] at this
+      have h8 : ε * (2 / ε) = 2 := by field_simp
+      rw [h8] at this
+      unfold Dist.a at this
+      rw [map_smul, smul_eq_mul, mul_comm]
+      exact mul_le_mul_of_nonneg_right (by linarith) (hc v)
+    · have h9 := H.w0 e
+      have h10 : 0 ≤ (1 + ε) * w e * y := by
+        have : 0 < y := by linarith
+        positivity
+      have h11 : D.L (fun M => if e ∈ M.1 then 1 else 0) ≤ (1 + ε) * w e :=
+        (h5 e).trans (by linarith)
+      rw [map_smul, smul_eq_mul, mul_comm, ← mul_assoc]
+      exact mul_le_mul_of_nonneg_right h11 (hd e)
+  obtain ⟨M, hM⟩ : ∃ M, φ M ≤ D.L φ := by
+    haveI : Nonempty (St vs) := ⟨⟨∅, by simp⟩⟩
+    obtain ⟨M, hM⟩ := Finite.exists_min φ
+    refine ⟨M, ?_⟩
+    have := D.mono (fun _ => φ M) φ hM
+    have h8 : D.L (fun _ => φ M) = φ M := by
+      have : (fun _ : St vs => φ M) = φ M • (fun _ => (1 : ℝ)) := by funext; simp
+      rw [this, map_smul, D.one]; simp
+    rwa [h8] at this
+  refine ⟨M.1, M.2, le_trans (le_of_eq ?_) (hM.trans hφ)⟩
+  simp only [φ, Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  congr 1
+  · rw [sum_filter]
+    refine sum_congr rfl fun v _ => ?_
+    unfold fr Fr
+    simp only [disjoint_singleton_right]
+    split_ifs <;> simp
+  · simp
+
+/-- The same with a factor two, which is enough for most uses. -/
+theorem exists_matching {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (k : ℕ) : ∃ κ > (0 : ℝ),
+    ∀ (V : Type u) (E : Type v) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
+      (vs : E → Finset V) (w : E → ℝ), Hyp vs w k κ → ∀ (X : Finset V) (F : Finset E),
+      ∃ M : Finset E, (∀ e ∈ M, ∀ f ∈ M, e ≠ f → Disjoint (vs e) (vs f)) ∧
+        (#(X.filter fun v => ∀ e ∈ M, v ∉ vs e) : ℝ) + #(F ∩ M) ≤
+          6 * ε * #X + 2 * ∑ e ∈ F, w e := by
+  obtain ⟨κ, hκ, h⟩ := exists_matching_sharp.{u, v} hε hε1 k
+  refine ⟨κ, hκ, fun V E _ _ _ _ vs w H X F => ?_⟩
+  obtain ⟨M, h1, h2⟩ := h V E vs w H X F
+  refine ⟨M, h1, h2.trans ?_⟩
+  have : 0 ≤ ∑ e ∈ F, w e := sum_nonneg fun e _ => H.w0 e
+  nlinarith
 
 end Nib
