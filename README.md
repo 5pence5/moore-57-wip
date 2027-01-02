@@ -37,8 +37,9 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 27. Erased vertices | If some vertices of the graph are erased, can they be restored in only one way? Any 111 can. Some sets of 112 cannot, and the paper says which. | [PDF](papers/erased-vertices/erased-vertices.pdf) · [Source and checks](papers/erased-vertices/) · [Lean proof](papers/erased-vertices/lean/) |
 | 35. How many branches are enough | If whole branches around a vertex are erased, do the others determine the graph? At degree 57 any 48 branches do, so 513 erased vertices can be restored in at most one way. At degree 7 four branches are enough and three are not. | [PDF](papers/kept-branches/kept-branches.pdf) · [Source and checks](papers/kept-branches/) · [Lean proof](papers/kept-branches/lean/) |
 | 58. Almost a Moore graph | If a graph has the right size and degree but is not a Moore graph, how many of its vertices must fail to reach all others in two steps? At least 181 at degree 57. If the degree-57 graph exists, changing two of its edges gives exactly 222, so a proof of "none or at least 223" would rule it out. Improves a bound in a 2024 paper on radial Moore graphs. | [PDF](papers/central-vertices/central-vertices.pdf) · [Source and check](papers/central-vertices/) · [Lean proof](papers/central-vertices/lean/) |
+| 67. One vertex at a time | How many vertices of the graph could be erased and still be restored in only one way, if the erased set is chosen well? At degree 57 at least 657. If they have to come back one at a time, at least 262 and at most 750. | [PDF](papers/one-at-a-time/one-at-a-time.pdf) · [Source and checks](papers/one-at-a-time/) · [Lean proof](papers/one-at-a-time/lean/) |
 
-AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27, 35 and 58, and Jack Eames claims no credit for the mathematics.
+AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27, 35, 58 and 67, and Jack Eames claims no credit for the mathematics.
 
 ## Related combinatorics
 
