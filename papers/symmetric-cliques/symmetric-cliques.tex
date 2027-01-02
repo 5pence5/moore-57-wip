@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Hamilton cycles in symmetric graphs with cliques},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 56}
+\fancyhead[R]{\small\sffamily\color{ink}Hamilton cycles in symmetric graphs with cliques}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cay}{\operatorname{Cay}}
+\newcommand{\spn}{\operatorname{span}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\LARGE\sffamily\bfseries\color{ink} Hamilton cycles in symmetric graphs\\[2pt] with cliques\par}
+\vspace{8pt}{\large Jack Eames\par}
+\vspace{2pt}{\small Fully AI-generated research. Working paper, 2 January 2027\par}
+\end{center}
+\vspace{4pt}
+\begin{abstract}
+Let $G$ be a connected vertex-transitive graph whose symmetries preserve a partition into cliques of size $s$. We show that $G$ has a Hamilton cycle if $s\ge12$. The same holds for blocks of size $h$ that are not complete, if each vertex has at least $(h+27)/2$ neighbours in its block. For $s\ge4$ it holds if the cliques are joined in rows with at least $24$ vertices each. We also treat Cayley graphs on unions of subgroups, starting at degree $5$. Nothing is assumed about the other edges, and no condition links the degree to the number of vertices. These results are proved in Lean. A last section gives better numbers that are proved on paper only.
+\end{abstract}
+
+\section{Introduction}
+
+Lov\'asz asked in 1970 whether every connected vertex-transitive graph has a Hamilton path \cite{Lov}. Only five such graphs without a Hamilton cycle are known: $K_2$, the Petersen graph, the Coxeter graph, and the last two with each vertex replaced by a triangle.
+
+In December 2026 Ma and Zhao \cite{MZ} proved that there is a constant $d_0$ such that every connected vertex-transitive graph of degree at least $d_0$ has a Hamilton cycle. Buci\'c \cite{Buc} proved this independently, in Lean. Neither states a value for $d_0$. Our reading of \cite{MZ} is that the argument as written needs a degree far above $e^{10^{44}}$. Here we look at graphs of small degree with some local structure.
+
+Graphs are finite and simple. A partition of $V(G)$ is \emph{invariant} if some group of automorphisms is transitive on the vertices and permutes the parts. We call the parts \emph{blocks}. They all have the same size. An edge is \emph{outer} if it joins different blocks.
+
+\begin{theorem}\label{t:clique}
+Let $G$ be a connected graph with an invariant partition into cliques of size at least $12$. Then $G$ has a Hamilton cycle.
+\end{theorem}
+
+\begin{theorem}\label{t:dense}
+Let $G$ be a connected graph with an invariant partition into blocks of size $h$. If every vertex has at least $(h+27)/2$ neighbours in its own block, then $G$ has a Hamilton cycle.
+\end{theorem}
+
+A \emph{stack} consists of $m$ disjoint cliques of size $s$ in a row, with consecutive cliques joined by a perfect matching.
+
+\begin{theorem}\label{t:stack}
+Let $G$ be a connected graph with an invariant partition into blocks, each of which has a stack of $m$ cliques of size $s$ as a spanning subgraph. If $s\ge4$ and $sm\ge24$, or $s=3$ and $m\ge12$, then $G$ has a Hamilton cycle.
+\end{theorem}
+
+\begin{theorem}\label{t:sub}
+Let a finite group $\Gamma$ be generated by $r\ge2$ subgroups of order at least $2r$, none inside another. Let $S$ be their union without the element $1$. Then $\cay(\Gamma,S)$ has a Hamilton cycle.
+\end{theorem}
+
+For $r=2$ the last theorem starts at two subgroups of order $4$, where the degree can be as small as $5$. It follows from a statement without symmetry, Theorem~\ref{t:overlap}.
+
+\begin{corollary}\label{c:cay}
+Let $S=S^{-1}$ generate a finite group $\Gamma$, and let $A$ be a subgroup with $A\setminus\{1\}\subseteq S$. Then $\cay(\Gamma,S)$ has a Hamilton cycle in each of these cases.
+\begin{enumerate}
+\item[(a)] $|A|\ge12$.
+\item[(b)] $|A|\ge3$, some $a\in S$ normalises $A$, and $A$ and $a$ generate a subgroup with at least $24$ elements, or $36$ if $|A|=3$.
+\end{enumerate}
+In place of $A\setminus\{1\}\subseteq S$ and \textup{(a)} it is also enough that $S$ contains at least $(|A|+27)/2$ elements of $A\setminus\{1\}$.
+\end{corollary}
+
+\begin{proof}
+Use the cosets $gA$ as blocks for (a) and for the last statement. For (b) let $K$ be the subgroup generated by $A$ and $a$. Its elements are $\beta a^i$ with $\beta\in A$ and $0\le i<|K:A|$. For fixed $i$ they lie in one left coset of $A$, and $\beta a^i$ is joined to $\beta a^{i+1}$. So the cosets of $K$ contain spanning stacks.
+\end{proof}
+
+\paragraph{What was known.}
+If each vertex has just one outer edge, $G$ is a complete generalised truncation. Alspach and Connor \cite{AC} showed that such a graph has a Hamilton cycle exactly when the contracted multigraph has a spanning closed trail. With two edge-disjoint spanning trees this covers all $s\ge4$. Gu, Lai and Song \cite{GLS} proved that the line graph of a $2$-partition-connected hypergraph has a Hamilton cycle. The end of our proof of Theorem~\ref{t:overlap} is this statement. What we add there is the condition in terms of cliques, and Theorem~\ref{t:sub}. (We have read only the abstract of \cite{GLS}.) We searched for Theorems~\ref{t:clique} to~\ref{t:stack} and did not find them, but the search cannot prove that they are new.
+
+For $s=3$ Theorem~\ref{t:clique} is false, as the Petersen graph with triangles shows. Cliques of size $4$ to $11$ are discussed in Sections~\ref{s:paper} and~\ref{s:open}.
+
+\section{A closed trail that uses each label once}
+
+Let $G$ be connected with an invariant partition into blocks of size $h$, and let $n=|V(G)|$. Give each vertex a \emph{label} such that at most $g$ vertices share a label, and vertices in different blocks have different labels.
+
+\begin{proposition}\label{p:trail}
+If $12g\le h$ and there are at least two blocks, there is a set $M$ of outer edges, no two with a common label, such that contracting the blocks turns $M$ into a connected graph on all blocks with all degrees even.
+\end{proposition}
+
+We need an exchange argument due to Haxell \cite{Hax}, here for vectors.
+
+\begin{lemma}\label{l:basis}
+Let $v_e$, $e\in E$, be finitely many vectors that span a space of dimension $r$, and let each $e$ have two labels. Suppose that for every independent set $I$ with $|I|<r$ and every set $Z$ of at most $3(r-|I|-1)$ labels there is an $e$ with $v_e\notin\spn(I)$ and no label in $Z$. Then there is a basis in which no two members share a label.
+\end{lemma}
+
+\begin{proof}
+Let $F$ be an independent set without common labels and with the most members. Suppose $|F|<r$. Consider sequences $e_1,\dots,e_k$ in which $M_i$, the set of members of $F$ that share a label with $e_i$, is not empty, $v_{e_i}\notin\spn(F\setminus(M_1\cup\dots\cup M_{i-1}))$, and $e_i$ has no label that occurs in $e_j$ or $M_j$ with $j<i$. The $M_i$ are disjoint, so $k\le r$. Choose $F$ and the sequence such that $(|M_1|,\dots,|M_k|,\infty)$ is smallest in the lexicographic order. This is possible, as there are finitely many choices.
+
+Let $M=M_1\cup\dots\cup M_k$. The labels of $e_i$ and $M_i$ are at most $2+|M_i|\le3|M_i|$, since each member of $M_i$ shares one of its two labels with $e_i$. So at most $3|M|\le3(r-|F\setminus M|-1)$ labels occur. By assumption there is an $e$ with $v_e\notin\spn(F\setminus M)$ that has none of them. If $e$ shares a label with a member of $F$, we can add $e$ to the sequence, and this gives a smaller one. So $e$ shares no label with $F$. As $F$ has the most members, $v_e\in\spn(F)$. Let $j$ be smallest with $v_e\notin\spn(F\setminus(M_1\cup\dots\cup M_j))$. Then some $f\in M_j$ can be exchanged for $e$ in $F\setminus(M_1\cup\dots\cup M_{j-1})$ without changing the span. Let $F'=F-f+e$. It is independent, has no common labels and $|F'|=|F|$. The sequence $e_1,\dots,e_j$ still satisfies the conditions, with $|M_j|$ smaller by one. If $M_j$ is now empty, then $e_j$ shares no label with $F'$, and we repeat the last step with $e_j$ and the sequence $e_1,\dots,e_{j-1}$. In the end we reach a smaller sequence or a larger set, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{l:gain}
+Let $B$ be a set of vertices, and let $P$ be a partition of the set of blocks. Suppose every outer edge between different classes of $P$ has an end in $B$. Then $P$ has at most $1+2|B|(1/h-1/n)$ classes.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma$ be the group. Put $B_0$ for the partition into blocks. Given an invariant partition $B_{i-1}$ with more than one part, choose an orbit $O_i$ of $\Gamma$ on the edges between its parts, and let $B_i$ be the partition into the unions of parts that $O_i$ connects. It is invariant. Stop when there is one part. Let $b_i$ be the size of the parts of $B_i$, so $b_0=h$ and the last one is $n$. Let $v_i$ be the number of edges of $O_i$ at a vertex.
+
+Let $P_i$ be the finest partition that is coarser than $P$ and $B_i$. Fix $i$ and a part $X$ of $B_i$, and suppose that $P_{i-1}$ divides $X$ into $c$ classes. Contract the parts of $B_{i-1}$. The edges of $O_i$ inside $X$ then form a connected graph with $b_i/b_{i-1}$ vertices. Its simple version is vertex-transitive, and adjacent vertices are joined by equally many edges. By a theorem of Mader \cite{Mad}, a connected vertex-transitive graph of degree $D$ has no edge cut with fewer than $D$ edges. So if $c\ge2$, at least $c\,b_{i-1}v_i/2$ edges of $O_i$ in $X$ join different classes. They also join different classes of $P$, so each has an end in $B$. There are at most $|B\cap X|\,v_i$ of them. Hence $c\le2|B\cap X|/b_{i-1}$. As $c\le b_i/b_{i-1}$,
+\[
+c-1\le c\Bigl(1-\frac{b_{i-1}}{b_i}\Bigr)\le2|B\cap X|\Bigl(\frac1{b_{i-1}}-\frac1{b_i}\Bigr).
+\]
+Sum over $X$. The number of classes of $P_{i-1}$ exceeds that of $P_i$ by at most $2|B|(1/b_{i-1}-1/b_i)$. Now sum over $i$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:trail}]
+Let $N$ be the number of blocks. For an outer edge between blocks $Q$ and $Q'$ let $x$ be the vector $\mathbf 1_Q+\mathbf 1_{Q'}$ over $\mathbb F_2$. Take two copies $(x,0)$ and $(0,x)$ of it, each with the two labels of the ends of the edge. All these vectors span a space of dimension $r=2(N-1)$. A basis in which no two members share a label consists of two spanning trees $T_1,T_2$ of the contracted graph, with no common edge and no common label. Then let $M$ be $T_1$ together with the edges of a subset of $T_2$ that has odd degree exactly where $T_1$ has. So we only have to check the condition of Lemma~\ref{l:basis}.
+
+Let $I$ be independent and $D=r-|I|>0$. Let $Z$ be a set of at most $3(D-1)$ labels. Suppose every edge with a copy outside $\spn(I)$ has a label in $Z$. Let $B$ be the set of vertices with a label in $Z$, so $|B|\le3Dg$. Put two blocks $Q,Q'$ in one class if $(\mathbf 1_Q+\mathbf 1_{Q'},0)\in\spn(I)$. By Lemma~\ref{l:gain} there are at most $1+2|B|(1/h-1/n)$ classes. So all vectors $(x,0)$ together raise the dimension of $\spn(I)$ by at most $2|B|(1/h-1/n)$. The same holds for the vectors $(0,x)$. Therefore
+\[
+D\le4|B|\Bigl(\frac1h-\frac1n\Bigr)<\frac{12Dg}{h}\le D,
+\]
+a contradiction. (If $B$ is empty, the left inequality already is one.)
+\end{proof}
+
+\section{Cliques and dense blocks}
+
+Follow an Euler tour of the graph on the blocks given by $M$. Each visit of a block $Q$ enters at one vertex and leaves at another, and all these vertices are different. So we get disjoint pairs of vertices of $Q$. If $Q$ can be covered by disjoint paths that join these pairs, for every $Q$, then $G$ has a Hamilton cycle. Call this ($*$). If there is only one block, one pair of adjacent vertices plays the same role.
+
+\begin{proof}[Proof of Theorem~\ref{t:clique}]
+Give all vertices different labels, so $g=1$. In a clique, disjoint paths that join given pairs and cover everything always exist: put all other vertices into one of the paths.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:dense}]
+The condition gives $h\ge29$. Let $g=\lfloor h/12\rfloor$, and divide each block into at most $\lfloor h/g\rfloor+1\le18$ label classes of size at most $g$. So a block has $k\le9$ pairs $(x_i,y_i)$. Let $d\ge(h+27)/2$ be the smallest degree inside blocks. Then $2d\ge h+3k$. So $x_i$ and $y_i$ have at least $2d-h-2k\ge k$ common neighbours in the block that belong to no pair. Choose different ones $z_i$ for the different pairs. For $i\ge2$ use the path $x_iz_iy_i$. There remain $h-3(k-1)$ vertices, each with at least $d-3(k-1)$ neighbours among them. Since $2d-6(k-1)\ge h-3(k-1)+1$, Ore's theorem \cite{Ore} gives a path from $x_1$ to $y_1$ through all of them. Now ($*$) applies.
+\end{proof}
+
+\section{Stacks}
+
+In a stack with $s$ small we cannot prescribe the pairs. But we can prescribe how the rest of the cycle joins them, and this is enough.
+
+\begin{lemma}\label{l:stack}
+Take a stack of $m\ge1$ cliques of size $s\ge3$, and a set of \emph{links}: disjoint pairs of its vertices, added as new edges. If every clique has at least two vertices that are in no link, then there is a Hamilton cycle that contains all links.
+\end{lemma}
+
+\begin{proof}
+Vertices in links are \emph{used}, the others are \emph{free}. Write $(i,c)$ for the vertex in column $c$ of clique $i$, so $(i,c)$ is joined to $(i+1,c)$. We remove the cliques from the bottom. At each stage the lowest clique may have any number of free vertices, and the higher ones have at least two. A link is \emph{outward} if exactly one end is in the lowest clique. Let $t$ be the number of outward links. \emph{Covering} the lowest clique means covering it by disjoint paths that contain all links inside it. In a clique this is easy, since any two vertices are adjacent and we may choose which ends belong to the same path.
+
+\emph{$t$ is even and positive.} Cover the lowest clique by $t/2$ paths whose ends are the ends of the outward links. Each path and the two links at its ends become one link between higher cliques. The higher cliques keep their free vertices.
+
+\emph{$t$ is odd.} Choose a column $c$ with $(2,c)$ free. If $t=1$, choose $c$ also different from the column of the outward link. This is possible, as clique $2$ has two free vertices. Treat the edge $(1,c)(2,c)$ as one more outward link. If $(1,c)$ already has an outward link, the two together become one new link, and the rest is covered as before. (If $(1,c)$ is in an inner link, its path starts with that link.)
+
+\emph{$t=0$.} If there are two columns $c,c'$, free in clique $2$, such that $(1,c)$ and $(1,c')$ are not linked, take a path through the whole lowest clique from $(1,c)$ to $(1,c')$. It becomes a new link from $(2,c)$ to $(2,c')$. Otherwise choose a column $a$ that is free in clique $2$ and a column $x$ that is used there, with $(1,a)$ and $(1,x)$ not linked. Let $z$ be the partner of $(2,x)$. Take a path through the lowest clique from $(1,a)$ to $(1,x)$, and continue it to $(2,x)$ and along the link to $z$. It becomes a new link from $(2,a)$ to $z$. Now $(2,x)$ is finished. Clique $2$, as the next lowest clique, has a \emph{hole} in column $x$.
+
+A hole causes no difficulty if $t\ge2$ in the next step: for odd $t$ we can choose $c$ different from the hole, as clique $3$ has two free vertices. After such a step the next lowest clique has no hole. The cases $t=0$ and $t=1$ need suitable choices.
+
+\emph{After the hole is made we have $t=0$.} Then clique $2$ had an even number of used vertices. If there was no hole before, clique $2$ had exactly two free columns, and they are linked below. (Otherwise the first choice was possible.) So $s$ is even. If there was a hole $h$ before, then by induction $s$ is even. So $s$ is even in all cases, and $s\ge4$. Now consider the step at $t=0$ with a hole $h$ in the lowest clique. Among the free columns of the next clique different from $h$ any two are linked below, so there are at most two. There is at least one. If there are two, they are linked to each other. If there is one, $h$ is free, two columns are free, and at least two are used. In both cases we find $a$ and a used column $x\ne h$ with $(1,a)$, $(1,x)$ not linked: if there are two free columns other than $h$, then either $h$ is used and there are at least two used columns, or $h$ is free and there is at least one.
+
+\emph{After the hole is made we have $t=1$.} Then clique $2$ had one outward link, in column $q$. We need a column that is free in clique $3$, is not the hole and is not the column of the outward link afterwards. We choose $x=q$. The outward link is then in column $a$. This fails only if the free columns of clique $3$ are exactly $q$ and $a$. In that case choose for $a$ another free column $a'$ of clique $2$. It remains to see that clique $2$ has two free columns $a,a'$, both different from a hole $h$ and linked below to each other (so that neither is linked to $q$), and that $q\ne h$. Without a hole this was shown above. With a hole $h$ and $t=0$ we know that $s$ is even. The number of used vertices of clique $2$ is odd, so at least three are free. At most two of them are different from $h$. So $h$ is free, and the other two are linked below.
+
+In the last clique $t=0$. At least two of its vertices are left, even if there is a hole, and its pieces close up to a cycle.
+\end{proof}
+
+The condition on free vertices cannot be dropped. For $s=5$, $m=2$ take the five links between $(1,c)$ and $(2,c)$.
+
+\begin{proof}[Proof of Theorem~\ref{t:stack}]
+For $s\ge4$ divide each clique into pairs, and one single vertex if $s$ is odd. This gives $\lceil s/2\rceil\le s-2$ label classes of size at most $g=2$. For $s=3$ take each clique as one class, with $g=3$. In both cases $12g\le sm$, and Proposition~\ref{p:trail} gives $M$. At least two vertices of each clique are in no edge of $M$.
+
+By ($*$), applied to complete graphs on the blocks, there is a cycle $C$ through all vertices that consists of $M$ and edges inside blocks, where edges that are not in $G$ are allowed. Treat the blocks one at a time. Outside a block $Q$, the cycle $C$ consists of paths between vertices of $Q$, whose first and last edges are in $M$. Use them as links. By Lemma~\ref{l:stack} there is a cycle that contains the same paths and uses only edges of the stack inside $Q$. The other blocks and $M$ have not changed. After all blocks are treated, the cycle is in $G$. If there is only one block, Lemma~\ref{l:stack} without links is enough.
+\end{proof}
+
+\section{Cliques that overlap}
+
+\begin{theorem}\label{t:overlap}
+Let $G$ be a connected graph with connectivity $\kappa\ge2$, and let $\cF$ be a family of at least two cliques such that each edge is in a member of $\cF$. If $\sum_{C\ni v}1/\min(|C|,\kappa)\le1/2$ for every vertex $v$, then $G$ has a Hamilton cycle.
+\end{theorem}
+
+\begin{proof}
+For a vertex $v$ let $\cF_v$ be the set of members of $\cF$ that contain $v$. These sets are the edges of a hypergraph on $\cF$. We claim that for every partition of $\cF$ into $p\ge2$ classes at least $2(p-1)$ of them meet more than one class. Put $\mu(C)=1/\min(|C|,\kappa)$. For a class $X$ let $\partial X$ be the set of vertices that are in a clique of $X$ and in a clique outside $X$, and let $\sigma(X)$ be the sum of $\mu(C)$ over all pairs $v\in C$ with $v\in\partial X$ and $C\in X$.
+
+If no vertex has $\cF_v\subseteq X$, take any $C\in X$. Then $C\subseteq\partial X$ and $\sigma(X)\ge|C|\mu(C)\ge1$. If some vertex has $\cF_v\subseteq X$ and another is in no clique of $X$, then $\partial X$ separates them, since every edge is in a clique. So $\sigma(X)\ge\kappa\cdot\frac1\kappa=1$. In the remaining case the cliques of $X$ cover all vertices and some $\cF_v$ is inside $X$. This happens for at most one class. So the sum of all $\sigma(X)$ is at least $p-1$. It is at most half the number of vertices $v$ for which $\cF_v$ meets more than one class. This proves the claim.
+
+By a theorem of Frank, Kir\'aly and Kriesell \cite{FKK} the hypergraph splits into two partition-connected ones. By Lov\'asz \cite{Lov70}, we can choose two elements in some of their edges such that we get two spanning trees on $\cF$. Their edges are different vertices of $G$, each joining two cliques that contain it. As before, one tree and a part of the other form a connected graph with even degrees. In an Euler tour of it, consecutive edges are different vertices of $G$ in a common clique. The tour visits every clique. Insert each vertex that is not used at a visit of a clique that contains it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:sub}]
+Two of the subgroups, of orders $k\le k'$, meet in at most $k/2$ elements. So the degree $d$ satisfies $d+1\ge k'+k/2\ge3r$. By Mader \cite{Mad} and Watkins \cite{Wat}, $\kappa\ge2(d+1)/3\ge2r$. Each vertex is in $r$ of the cliques $gH_i$, and $r\cdot\frac1{2r}=\frac12$.
+\end{proof}
+
+\section{What is checked in Lean}
+
+Theorems~\ref{t:clique}, \ref{t:dense}, \ref{t:stack}, \ref{t:sub}, \ref{t:overlap} and Corollary~\ref{c:cay} are proved in Lean~4 with Mathlib. They use only the three standard axioms of Lean, and no result is assumed. The names are \texttt{clique\_blocks}, \texttt{dense\_blocks}, \texttt{stack\_four}, \texttt{stack\_three}, \texttt{cayley\_subgroups}, \texttt{overlap}, \texttt{cayley\_subgroup}, \texttt{cayley\_dense} and \texttt{cayley\_stack}. For example:
+{\small\begin{verbatim}
+theorem clique_blocks {V Q : Type} [Fintype V] (G : SimpleGraph V)
+    (hG : G.Connected) (π : V → Q)
+    (clique : ∀ x y, x ≠ y → π x = π y → G.Adj x y)
+    (trans : ∀ x y, ∃ σ : G ≃g G,
+      σ x = y ∧ ∀ u v, π (σ u) = π (σ v) ↔ π u = π v)
+    (size : ∃ x, 12 ≤ #{y | π y = π x}) : G.IsHamiltonian
+\end{verbatim}}
+\noindent In the Lean proof of Theorem~\ref{t:overlap} the two theorems on hypergraphs are replaced by Rado's theorem on independent representatives, for vectors. In Theorem~\ref{t:sub} the connectivity is bounded directly. The text of this paper was written after the Lean proofs and follows them, with these two exceptions. The files are in the directory \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/symmetric-cliques/lean}{\texttt{papers/symmetric-cliques/lean}} of the collection.
+
+\section{Better numbers, on paper only}\label{s:paper}
+
+\emph{The statements in this section are not checked in Lean. They have been read only by their author.}
+
+In Proposition~\ref{p:trail} the condition $12g\le h$ can be replaced by $8g\le h$. Instead of Lemma~\ref{l:basis}, which loses a factor $3/2$, one uses a topological bound of Aharoni, Berger and Meshulam \cite{ABM} for the complex of label-disjoint edges, together with the theorem of Aharoni and Berger \cite{AB} on a matroid and a complex. The weights come from the same orbits as in Lemma~\ref{l:gain}. This gives:
+\begin{itemize}
+\item Theorem~\ref{t:clique} for cliques of size at least $8$. So sizes $8$ to $11$ are proved on paper only.
+\item Theorem~\ref{t:dense} with $h/2+4$ neighbours, for $h\ge8$.
+\item Theorem~\ref{t:stack} for $sm\ge16$ if $s\ge4$, and for $m\ge8$ if $s=3$.
+\end{itemize}
+For stacks of two cliques with $s=4$ or $s=6$, an exhaustive check by computer with the program \texttt{stack\_links.cpp} shows that Lemma~\ref{l:stack} holds for every set of links, without free vertices. So Theorem~\ref{t:stack} also holds for $m=2$ and $s\in\{4,6\}$, on paper and by computer.
+
+\section{What is open}\label{s:open}
+
+\begin{question}
+Let $4\le s\le7$. Does every connected graph with an invariant partition into cliques of size $s$ have a Hamilton cycle?
+\end{question}
+
+Theorem~\ref{t:stack} answers this when some outer edges join the cliques in long enough rows. The main open case is that the outer edges from one clique always go to several cliques. Two disjoint trees cannot be found by the method of Section~\ref{s:paper} for $s<8$: if the outer edges form disjoint cliques of size $4$, the topological bound is $sN/4$ for $N$ blocks, and $2(N-1)$ is needed. In $165$ random Cayley graphs with $4\le s\le7$ and at most $720$ vertices, a computer search found a set $M$ as in Proposition~\ref{p:trail}, with $g=1$, every time. For even $s$ it would be enough to find a perfect matching of outer edges that joins all cliques.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{AB} R.~Aharoni and E.~Berger, The intersection of a matroid and a simplicial complex, \emph{Trans. Amer. Math. Soc.} 358 (2006), 4895--4917.
+\bibitem{ABM} R.~Aharoni, E.~Berger and R.~Meshulam, Eigenvalues and homology of flag complexes and vector representations of graphs, \emph{Geom. Funct. Anal.} 15 (2005), 555--566.
+\bibitem{AC} B.~Alspach and J.~Connor, Some graph theoretical aspects of generalized truncations, \emph{Australas. J. Combin.} 79 (2021), \href{https://arxiv.org/abs/2007.04530}{arXiv:2007.04530}.
+\bibitem{Buc} M.~Buci\'c, Hamilton cycles in vertex-transitive graphs of large degree, \href{https://laxarchive.org/lax-983985/index.html}{Lax Lean Archive, lax-983985}, December 2026.
+\bibitem{FKK} A.~Frank, T.~Kir\'aly and M.~Kriesell, On decomposing a hypergraph into $k$ connected sub-hypergraphs, \emph{Discrete Appl. Math.} 131 (2003), 373--383.
+\bibitem{GLS} X.~Gu, H.-J.~Lai and S.~Song, On hamiltonian line graphs of hypergraphs, \emph{J. Graph Theory} 100 (2022), 489--503.
+\bibitem{Hax} P.~E. Haxell, A condition for matchability in hypergraphs, \emph{Graphs Combin.} 11 (1995), 245--248.
+\bibitem{Lov70} L.~Lov\'asz, A generalization of K\"onig's theorem, \emph{Acta Math. Acad. Sci. Hungar.} 21 (1970), 443--446.
+\bibitem{Lov} L.~Lov\'asz, Problem 11, in \emph{Combinatorial structures and their applications}, Gordon and Breach, 1970, p.~497.
+\bibitem{MZ} J.~Ma and Z.~Zhao, Hamilton cycles in vertex-transitive graphs, \href{https://hexagonmath.org/2612.05935v2}{Hexagon 2612.05935v2}, December 2026.
+\bibitem{Mad} W.~Mader, \"Uber den Zusammenhang symmetrischer Graphen, \emph{Arch. Math. (Basel)} 21 (1970), 331--336.
+\bibitem{Ore} O.~Ore, Hamilton connected graphs, \emph{J. Math. Pures Appl.} 42 (1963), 21--27.
+\bibitem{Wat} M.~E. Watkins, Connectivity of transitive graphs, \emph{J. Combin. Theory} 8 (1970), 23--29.
+\end{thebibliography}
+\end{document}
