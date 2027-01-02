@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Polygonal graphs of every degree and every girth},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 46}
+\fancyhead[R]{\small\sffamily\color{ink}Polygonal graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Polygonal graphs of every\\degree and every girth\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+A graph of girth $m$ is called polygonal if it has a set of $m$-cycles such that every path with two edges lies in exactly one of them. We show that for every $r\ge2$ and every $m\ge3$ there is a finite $r$-regular polygonal graph of girth $m$. In our graphs every path with two edges lies in only one $m$-cycle altogether, and the symmetries act on the neighbours of a vertex as the full symmetric group. The graphs are finite versions of the edge graphs of the regular polytopes and honeycombs $\{m,3,\dots,3\}$. The proof uses only linear algebra and one inequality for walks, and it has been carried out in the proof assistant Lean. Earlier constructions gave all degrees only for girths obtained from $3$ and $4$ by doubling and tripling. For degree $7$ and girth $5$ we also give an example with $120$ vertices.
+\end{abstract}
+
+\section{Results}
+
+A \emph{path} here has two edges: a middle vertex and two of its neighbours. A graph of girth $m$ is \emph{polygonal} if it has a set of $m$-cycles such that every path lies in exactly one of them, and \emph{strictly polygonal} if every path lies in exactly one $m$-cycle of the graph. Perkel introduced these graphs \cite{Per79}. Polygons, complete graphs, cubes of all dimensions and the dodecahedron are examples.
+
+\begin{theorem}\label{thm:main}
+Let $r\ge2$ and $m\ge3$. There is a finite $r$-regular graph of girth $m$ in which every path lies in exactly one $m$-cycle. It can be chosen connected, with a group of symmetries that is transitive on the vertices and induces every permutation of the neighbours of a vertex.
+\end{theorem}
+
+Seress suggested determining the pairs $(r,m)$ for which an $r$-regular polygonal graph of girth $m$ exists \cite[p.~180]{Ser08}. By the theorem all pairs with $r\ge2$ and $m\ge3$ occur.
+
+\subsection*{What was known}
+Archdeacon and Perkel showed that the girth of a polygonal graph can be doubled without changing its degree \cite{AP90}, and Swartz that it can be tripled \cite{Swa09}. Starting from complete graphs and cubes, this gives every degree for the girths $2^a3^b\ge3$. Li and Seress \cite{LS07} for girth $5$, $6$ and $7$, and Swartz \cite{Swa09} for every girth, found polygonal graphs of arbitrarily large degree. Those graphs have prime power degrees, and a path has a unique cycle in the chosen set. Table~1.1 of \cite{Swa09} has further examples of degree $5$ and $6$. Fortier Bourque \cite[Theorem~3.2]{FB20} deduces from the doubling construction that graphs as in Theorem~\ref{thm:main} exist when $m$ is a power of $2$. We found no statement for all pairs. Of \cite{Ser08} we have seen two pages, and we know \cite{AP90} and \cite{LS07} only through \cite{Swa09} and \cite{FB20}. The regular polytopes used here are standard, so the result may be known to experts, and we make no claim of priority.
+
+\begin{proposition}\label{prop:seven}
+There is a connected $7$-regular graph with $120$ vertices and girth $5$ in which every path lies in exactly one $5$-cycle. The alternating group $A_7$ acts on it, transitively on the vertices and on the paths.
+\end{proposition}
+
+The smallest $7$-regular graph of girth $5$ is the Hoffman--Singleton graph with $50$ vertices. It is not polygonal \cite{EamP}. We do not know the least order of a polygonal graph of degree $7$ and girth $5$.
+
+\section{The construction}
+
+Let $R$ be a commutative ring and $q\in R$. A \emph{frame} is a set of $r$ vectors that are linearly independent in $R^r$. For $f$ in a frame $F$ let
+\[
+F^f=\{-f\}\cup\{g+qf:\ g\in F,\ g\ne f\}.
+\]
+This is again a frame, and $(F^f)^{-f}=F$.
+
+\begin{definition}
+The vertices of $\Gamma_r(R,q)$ are the pairs $(x,F)$ of a vector $x\in R^r$ and a frame $F$. The neighbours of $(x,F)$ are the $r$ pairs $(x-f,\,F^f)$ with $f\in F$.
+\end{definition}
+
+The relation is symmetric, as $(x-f)-(-f)=x$. The graph is $r$-regular, since different $f$ give different first entries. It is finite if $R$ is finite. Affine maps $x\mapsto Mx+b$ with $M$ invertible act on it. If $F$ and $F'$ are frames whose vectors form bases, such a map takes $(x,F)$ to $(x',F')$ and $F$ to $F'$ in any prescribed order. So each component has the symmetries claimed in Theorem~\ref{thm:main}. (Every linearly independent set of $r$ vectors in $R^r$ is a basis if $R$ is finite.)
+
+\begin{remark}
+Let $R=\mathbb R$ and $q=2\cos(2\pi/m)$. Then a component of the graph is the edge graph of the regular polytope or honeycomb $\{m,3,\dots,3\}$ with $r-1$ entries, whose symmetry group is the Coxeter group with the diagram of a path, one edge of it marked $m$. The $r$ edges at a vertex correspond to $F$, and every two of them span a face with $m$ sides. For $m=5$ these are the dodecahedron, the $120$-cell, the honeycomb of hyperbolic $4$-space by $120$-cells, and so on. The proof below does not use this.
+\end{remark}
+
+From now on let $\theta=2\pi/m$ and $q=2\cos\theta$. Let $A=\mathbb Z[q]$. Since $q$ is an algebraic integer, $A$ is a free abelian group of finite rank, and $A/NA$ is a finite ring for every integer $N\ge1$. We use the graph for $R=A/NA$ with $N$ large.
+
+\section{Walks}
+
+Start at $(x,F)$ and number $F$ as $f_1,\dots,f_r$. Each move replaces every vector of the frame by another one, and we keep the numbers. So a walk of $n$ steps is given by a word $w_1w_2\dots w_n$ in the numbers $1,\dots,r$. The walk does not turn back if $w_{i}\ne w_{i+1}$ for all $i$. It ends at $x-D$, where
+\[
+D=c_1f_1+\dots+c_rf_r,
+\]
+and the coefficients $c_j\in\mathbb Z[q]$ depend on the word only. Let $U_n=\sin(n\theta)/\sin\theta$, so $U_0=0$, $U_1=1$ and $U_{n+2}=qU_{n+1}-U_n$.
+
+\begin{proposition}[the inequality]\label{prop:key}
+Let $R=\mathbb R$. Let a walk of $n\le\lceil m/2\rceil$ steps, which does not turn back, begin with $w_1=a$, and let $b\ne a$. Then $c_a-c_b\ge U_n$. If equality holds, then the word is $abab\dots$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Proposition~\ref{prop:key}]
+\emph{Alternating walks.} For the word $abab\dots$ an induction shows that after $n$ steps the two vectors with numbers $a$ and $b$ are $U_{n+1}f_a+U_nf_b$ and $-(U_nf_a+U_{n-1}f_b)$, where $U_{-1}=-1$, that the other vectors are $f_j+qD$, and that $D=\sum_{i<n}(U_{i+1}f_a+U_if_b)$. Now $U_m=0$, $U_{m+1}=1$, $U_{m-1}=-1$ and $\sum_{i<m}U_i=0$. So after $m$ steps the walk is back at $(x,F)$. These identities hold in $A$ and hence in every $A/NA$.
+
+\emph{Choice of $N$.} Only finitely many numbers $c_j$ occur for words of length at most $m$. A nonzero element of $A$ is not in $NA$ if $N$ is large. So for some $N$ two such coefficients that differ in $A$ also differ in $R=A/NA$. Since the vectors of a frame are independent, two walks of length at most $m$ from the same vertex of $\Gamma_r(R,q)$ with the same end have the same coefficients $c_j$ in $\mathbb R$.
+
+\emph{No short cycles.} Take a cycle of length $\ell$ with $3\le\ell\le m$ and a vertex of it. Divide the cycle into two walks from this vertex with the same end, of lengths $n_1=\lceil\ell/2\rceil$ and $n_2=\lfloor\ell/2\rfloor$. They begin with different letters $a$ and $b$. By the last paragraph they have the same coefficients. Proposition~\ref{prop:key} gives $c_a-c_b\ge U_{n_1}$ and $c_b-c_a\ge U_{n_2}$. So $U_{n_1}+U_{n_2}\le0$. But
+\[
+U_{n_1}+U_{n_2}=\frac{2\sin(\ell\theta/2)\cos((n_1-n_2)\theta/2)}{\sin\theta},
+\]
+which is positive for $\ell<m$ and zero for $\ell=m$. So $\ell=m$ and both inequalities are equalities. Hence the two words are $abab\dots$ and $baba\dots$, and the cycle is determined by its path at the chosen vertex.
+
+\emph{Every path is in an $m$-cycle.} The alternating walk of $m$ steps is closed and does not turn back, also at its end. If it met a vertex twice before the end, we could divide the closed part between the two visits as above, starting from its middle, and get a contradiction. So it is a cycle. Its path at $(x,F)$ consists of the edges $f_a$ and $f_b$.
+\end{proof}
+
+\section{Proof of the inequality}
+
+Let $\varphi$ be the linear function on $\mathbb R^r$ with $\varphi(f_a)=1$, $\varphi(f_b)=-1$ and $\varphi(f_j)=0$ for the other $j$. After $n$ steps let $T_n=\varphi(D)$, and let $g_j$ be the value of $\varphi$ at the frame vector with number $j$. So $T_0=0$, $T_1=1$, and we must show $T_n\ge U_n$. A step with the letter $k$ changes $T$ to $T+g_k$, $g_k$ to $-g_k$, and $g_j$ to $g_j+qg_k$ for $j\ne k$. Put
+\[
+\delta_j=qT-g_j .
+\]
+This number does not change in a step with a letter different from $j$. After a step with the letter $j$, from $T_{n-1}$ to $T_n$, it is $\delta_j=(1+q)T_n-T_{n-1}$. Before the step with letter $k$ we have
+\begin{equation}\label{eq:T}
+T_{n+1}=(1+q)T_n-\delta_k .
+\end{equation}
+Put $W_s=U_{s+1}+U_s=\sin((s+\frac12)\theta)/\sin(\frac12\theta)$. Then $W_0=1$, $W_1=q+1$, $W_{s+2}=qW_{s+1}-W_s$, and $W_s\ge1$ when $2(s+1)\le m$. Let $h=\lceil m/2\rceil$.
+
+\begin{lemma}\label{lem:inv}
+Let $1\le n\le h-1$, and let $i$ be the last letter used.
+\begin{enumerate}
+\item[(a)] $\delta_j\le T_n+T_{n-1}$ for all $j\ne i$.
+\item[(b)] $\delta_j\le W_{s+1}T_n-W_sT_{n-1}$ for all $s\ge0$ with $n+s+2\le h$ and all $j$ other than the last two letters used.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use induction on $n$. For $n=1$ and $j\ne a$ the number $\delta_j$ is $0$ or $1$, $T_1=1$ and $T_0=0$, and $W_{s+1}\ge1$. Suppose that both parts hold for $n$, and let $k\ne i$ be the next letter. Put $T'=T_{n-1}$, $T=T_n$ and $T_*=T_{n+1}$. By (a) for $k$ and \eqref{eq:T},
+\begin{equation}\label{eq:up}
+T_*-(qT-T')=T+T'-\delta_k\ge0 .
+\end{equation}
+The letter $i$ needs only (a), and $\delta_i=(1+q)T-T'\le T_*+T$ by \eqref{eq:up}. Let $j\ne i,k$.
+
+\emph{Case 1: $j$ is not the last but one letter.} By (b) with $s=0$, $\delta_j\le(q+1)T-T'\le T_*+T$. By (b) with $s+1$ in place of $s$,
+\[
+\delta_j\le W_{s+2}T-W_{s+1}T'=W_{s+1}(qT-T')-W_sT\le W_{s+1}T_*-W_sT .
+\]
+
+\emph{Case 2: $j$ is the last but one letter.} Then $k$ is not, so (b) holds for $k$. With $s=0$ it gives $\delta_k\le(1+q)T-T'$, so $T_*\ge T'$ and $\delta_j\le T+T'\le T+T_*$. For the second part put $S=W_{s+2}T-W_{s+1}T'$. By (b) for $k$ we have $\delta_k\le S$, so the number in \eqref{eq:up} is at least $T+T'-S$. It is also at least $0$, and $W_{s+1}\ge1$. Therefore
+\[
+W_{s+1}T_*-W_sT=W_{s+1}\bigl(T_*-(qT-T')\bigr)+S\ \ge\ T+T'\ \ge\ \delta_j .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:key}]
+By \eqref{eq:up}, $T_{n+1}\ge qT_n-T_{n-1}$ for $1\le n\le h-1$. As $U_s\ge0$ for $s\le h-1$, induction on $s$ gives
+\begin{equation}\label{eq:far}
+T_{n+s}\ge U_{s+1}T_n-U_sT_{n-1}\qquad(n\ge1,\ n+s\le h).
+\end{equation}
+For $n=1$ this is $T_{s+1}\ge U_{s+1}$.
+
+Suppose the word is not $abab\dots$, and let the step from $T_n$ to $T_{n+1}$ be the first exception. Its letter $k$ is neither $a$ nor $b$, because one of these was used in the last step and the other would be no exception. So $k$ has not been used before, $\delta_k=0$, and $T_{n+1}=(1+q)T_n>qT_n-T_{n-1}$, because $T_n\geq U_n>0$ and $T_{n-1}\ge U_{n-1}\ge0$. With this strict inequality the proof of \eqref{eq:far} gives a strict inequality for all later steps, as $U_s>0$ for $1\le s\le h-1$.
+\end{proof}
+
+\section{The example with 120 vertices}
+
+Let $H$ be the group of order $21$ that consists of the maps $x\mapsto ax+b$ of $\mathbb Z_7$ with $a\in\{1,2,4\}$. It is transitive on the $21$ pairs of points of $\mathbb Z_7$. Let $t=(2\,4)(3\,5)$ and $g=t\cdot(x\mapsto x+2)$, where $t$ acts first. Then $t$ normalises the group generated by $x\mapsto2x$, and $g$ has order $5$. The vertices are the $120$ cosets $Hp$ in $A_7$, and the neighbours of $Hp$ are the cosets $Hthp$ with $h\in H$. The $504$ images of the cycle $H,Hg,\dots,Hg^4$ under $A_7$ are the chosen $5$-cycles. The program \texttt{degree7.py} builds the graph and checks from its lists of neighbours that it is $7$-regular and connected, that it has no $3$-cycle or $4$-cycle, that it has exactly $504$ cycles of length $5$, and that each of the $2520$ paths lies in exactly one of them. This proves Proposition~\ref{prop:seven}.
+
+\section{Remarks}
+
+\textbf{How many graphs.} For $m\ge6$ and $r\ge3$, and for $m=5$ and $r\ge5$, the Coxeter group in the remark above is infinite. Then a component over $\mathbb R$ has infinitely many vertices with different first entries, and the same argument with larger $N$ gives connected graphs as in the theorem with arbitrarily many vertices. In the other cases with $r\geq3$ the honeycomb is a finite polytope. We have not put this remark in Lean.
+
+\textbf{Degree 57.} For $r=57$ and $m=5$ the theorem gives $57$-regular graphs of girth $5$, but they are large. It says nothing about a Moore graph with $3250$ vertices.
+
+\textbf{Lean.} The directory \texttt{lean} contains a proof in Lean~4 with Mathlib that for all $r\ge2$ and $m\ge3$ there is a finite $r$-regular graph of girth $m$ in which every path lies in exactly one $m$-cycle (\texttt{exists\_polygonal}). It uses only Lean's three standard axioms. The inequality is \texttt{dp\_ge} and \texttt{dp\_eq}. The symmetries, connectedness, Proposition~\ref{prop:seven} and the remarks are not in Lean. Claude, an AI model, wrote the paper and the Lean files.
+
+\begin{thebibliography}{9}
+\bibitem{AP90} D.~Archdeacon and M.~Perkel, Constructing polygonal graphs of large girth and degree, \emph{Congr. Numer.} 70 (1990), 81--85.
+\bibitem{EamP} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/pentagon-systems}{The Hoffman--Singleton graph is not polygonal}, Working Paper No.~14, 2027.
+\bibitem{FB20} M.~Fortier Bourque, \href{https://dms.umontreal.ca/~fortierboum/papers/few_systoles.pdf}{Hyperbolic surfaces with sublinearly many systoles that fill}, \emph{Comment. Math. Helv.} 95 (2020), 515--534.
+\bibitem{LS07} C.~H. Li and \'A.~Seress, \href{https://www.sciencedirect.com/science/article/pii/S0097316506000148}{Symmetrical path-cycle covers of a graph and polygonal graphs}, \emph{J. Combin. Theory Ser.~A} 114 (2007), 35--51.
+\bibitem{Per79} M.~Perkel, \href{https://doi.org/10.4153/CJM-1979-108-0}{Bounding the valency of polygonal graphs with odd girth}, \emph{Canad. J. Math.} 31 (1979), 1307--1321.
+\bibitem{Ser08} \'A.~Seress, \href{https://doi.org/10.1007/978-3-540-77200-2_9}{Polygonal graphs}, in \emph{Horizons of Combinatorics}, Springer, 2008, 179--188. Only pages 179 and 180 seen.
+\bibitem{Swa09} E.~Swartz, \href{https://rave.ohiolink.edu/etdc/view?acc_num=osu1243923530}{2-arc transitive polygonal graphs of large girth and valency}, PhD thesis, Ohio State University, 2009.
+\end{thebibliography}
+
+\end{document}
