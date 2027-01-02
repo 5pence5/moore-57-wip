@@ -9,13 +9,13 @@
 \definecolor{accent}{HTML}{12615F}
 \definecolor{ink}{HTML}{152E40}
 \hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
-  pdftitle={Telling the vertices of a Moore graph apart},pdfauthor={Jack Eames},
+  pdftitle={Finding a vertex from its distances},pdfauthor={Jack Eames},
   pdfsubject={Working paper. Fully AI-generated research.}}
 \urlstyle{same}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 18}
-\fancyhead[R]{\small\sffamily\color{ink}Resolving sets in graphs without 4-cycles}
+\fancyhead[R]{\small\sffamily\color{ink}Fixed and moving targets in graphs without 4-cycles}
 \fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
@@ -47,12 +47,12 @@
 
 
 \begin{document}
-\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Telling the vertices of\\a Moore graph apart\par}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Finding a vertex\\from its distances\par}
 \vspace{6pt}
 \noindent{\sffamily\textbf{Jack Eames}}\par
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
-\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this paper.
 It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
 \end{minipage}\par
 \vspace{5pt}
@@ -60,76 +60,171 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-The metric dimension of a graph is the least number of vertices whose distances identify every vertex. We prove that a Moore graph of diameter two and degree $k\ge3$ has metric dimension exactly $2k-3$. A Moore graph of degree $57$, if one exists, therefore has metric dimension $111$; the published bounds were $107$ and $111$. If every vertex outside the chosen set must also have a neighbour in it, the least size at degree $57$ is $112$. We also find the metric dimension of every polarity graph of a projective plane of order $q$: it is $2q-2$, except for one graph with $q=2$ and one with $q=4$. For $q\ge11$ we prove this directly, and for $5\le q\le10$ we use a published theorem on planes. Apart from that theorem and the list of polarities of the plane of order $4$, these results have been proved in the proof assistant Lean. Together these results give the metric dimension of every graph of diameter two without $4$-cycles.
+How many distances do we need to know to find a vertex of a graph? The vertex may be fixed, or it may move to a neighbour each time we ask. The two numbers are the metric dimension and the localization number. For a Moore graph of diameter two and degree $k\ge5$ we prove that they are exactly $2k-3$ and $k-1$. So at degree $57$ they would be $111$ and $56$. For a polarity graph of a projective plane of order $q$ the first is $2q-2$, apart from one graph with $q=2$ and one with $q=4$, and the second is between $q+2-2\lceil\sqrt q\,\rceil$ and, for $q\ge6$, $q+1$. So a moving target needs about half as many distances in each round as a fixed one needs in all. We explain this by one count: if every answer to one round of questions leaves at most $r$ possible places, then the number of questions is at least about $2k^2/(k+r)$. This is exact for Moore graphs at both ends of the range of $r$. We also bound the localization number of every graph of diameter two in which any two vertices have at most $\lambda$ common neighbours. Most of these results have been proved in the proof assistant Lean.
 \end{abstract}
 
 \section{Results}
 
-Let $G$ be a graph and $S$ a set of its vertices. The set $S$ is \emph{resolving} if the distances from a vertex to the members of $S$ determine the vertex. The size of a smallest resolving set is the \emph{metric dimension} of $G$. For a vertex $v$, call $N(v)\cap S$ the \emph{code} of $v$. If $G$ has diameter two, a vertex outside $S$ has distance $1$ to the members of its code and distance $2$ to the rest of $S$. So $S$ is resolving exactly when the vertices outside $S$ have different codes. The set $S$ is \emph{locating-dominating} if moreover no vertex outside $S$ has an empty code.
+\subsection{Two questions}
+
+Let $G$ be a finite connected graph. We look for an unknown vertex, the \emph{target}. We may choose vertices, called \emph{probes}, and learn the distance from the target to each of them.
+
+\emph{A fixed target.} A set $S$ of vertices is \emph{resolving} if the distances from a vertex to the members of $S$ determine the vertex. The size $\beta(G)$ of a smallest resolving set is the \emph{metric dimension} of $G$.
+
+\emph{A moving target.} The game is played in rounds. In each round we choose at most $m$ probes and learn the distances. If the answers so far determine the position of the target, we win. If not, the target stays or moves to a neighbour, and the next round begins. The least $m$ for which we can always win after finitely many rounds is the \emph{localization number} $\zeta(G)$. A resolving set wins in the first round, so $\zeta(G)\le\beta(G)$.
+
+In a graph of diameter two a place that is not itself probed has distance $1$ to the probes adjacent to it and distance $2$ to the others. The set of probes adjacent to it is its \emph{code}. So both questions are about sets $N(v)\cap S$, where $N(v)$ is the set of neighbours of $v$.
 
 A Moore graph of diameter two and degree $k$ has $k^2+1$ vertices. Adjacent vertices have no common neighbour and nonadjacent ones have exactly one. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. The first three cases are the pentagon, the Petersen graph and the Hoffman--Singleton graph. Whether the degree $57$ occurs is not known.
+
+A \emph{polarity} of a finite projective plane is a map $\pi$ from points to lines such that $x\in\pi(y)$ exactly when $y\in\pi(x)$. The \emph{polarity graph} joins different points $x,y$ with $x\in\pi(y)$. By a theorem of Bondy, Erd\H os and Fajtlowicz \cite{BEF}, a graph of diameter two without $4$-cycles is a Moore graph, a polarity graph, or has a vertex adjacent to all others.
+
+\subsection{The values}
 
 \begin{theorem}\label{thm:moore}
 A Moore graph of diameter two and degree $k\ge3$ has metric dimension $2k-3$.
 \end{theorem}
 
+\begin{theorem}\label{thm:moomov}
+A Moore graph of diameter two and degree $k\ge5$ has localization number $k-1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:polfix}
+Let $G$ be a polarity graph of a projective plane of order $q$. Its metric dimension is $2q-2$, with two exceptions: it is $3$ if $q=2$, and it is $5$ if $q=4$ and the polarity comes from a symmetric bilinear form.
+\end{theorem}
+
+\begin{theorem}\label{thm:polmov}
+Let $G$ be a polarity graph of a projective plane of order $q$. Then $\zeta(G)\ge q+2-2\lceil\sqrt q\,\rceil$, and $\zeta(G)\le q+1$ if $q\ge6$.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{fixed target} & \multicolumn{2}{c}{moving target}\\
+& known before & now & known before & now\\
+\midrule
+Hoffman--Singleton graph, $k=7$ & $11$ & $11$ & $6$ or $7$ & $6$\\
+Moore graph with $k=57$, if any & $107$ to $111$ & $111$ & $56$ or $57$ & $56$\\
+Polarity graph, large $q$ & $2q-5$ to $2q-1$ & $2q-2$ & $\frac{2q-5}3$ to $2q-1$ & $q-O(\sqrt q)$ to $q+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The earlier bounds are those of Bonato, Huggan and Marbach \cite{BHM}, except that Beke \cite[Theorem~5.3]{Bek26b} proved $\beta(G)\ge2k^2/(k+4)$ for Moore graphs, which gives $107$. Bailey \cite{Bai} found the value $11$ by computer. The lower bound in Theorem~\ref{thm:polfix} is also an immediate consequence of theorems of H\'eger, Szil\'ard and Tak\'ats \cite{HT12,HST20} on incidence graphs of planes. For $q\ge11$ we give a direct proof as well.
+
+If a vertex is adjacent to all others and there are no $4$-cycles, the graph consists of $t$ triangles and $\ell$ edges sharing that vertex. One sees directly that its metric dimension is $t+\max(\ell-1,0)$, except that it is $2$ when $t=\ell=1$. The pentagon has metric dimension $2$. So the metric dimension is now known for every graph of diameter two without $4$-cycles. The localization number of polarity graphs is not. By computer we found the values $2,3,4,4$ for one polarity of the plane of order $q=2,3,4,5$, and also $4$ for a second polarity with $q=4$.
+
+We also treat a variant of the first question. A resolving set is \emph{locating-dominating} if every vertex outside it has a neighbour in it.
+
 \begin{theorem}\label{thm:ld}
 In a Moore graph of diameter two and degree $57$, a smallest locating-dominating set has $112$ vertices.
 \end{theorem}
 
-Bonato, Huggan and Marbach \cite[Theorem~10]{BHM} proved that the metric dimension lies between $k$ and $2k-3$. Beke \cite[Theorem~5.3]{Bek26b} raised the lower bound to $2k^2/(k+4)$, which is $9$ for $k=7$ and $107$ for $k=57$. Bailey \cite{Bai} had found the value $11$ for $k=7$ by computer. In the two smaller graphs the least sizes of locating-dominating sets are $4$ and $12$. We found these by computer, and they also equal $2k-2$.
+In the two smaller graphs the least sizes are $4$ and $12$. We found these by computer, and they also equal $2k-2$.
 
-Theorem~\ref{thm:moore} follows from a bound for all graphs of diameter two.
+\subsection{Why a moving target needs half as many}
 
-\begin{theorem}\label{thm:general}
-Let $G$ be a graph of diameter two with $n$ vertices and maximum degree $k$. Every resolving set of $s$ vertices satisfies
+The two questions meet in a single round. After one round with probes $S$, how many places can be left? For a fixed target we need one round that leaves at most one place. For a moving target we need only make progress.
+
+\begin{theorem}\label{thm:round}
+Let $G$ be a graph of diameter two with $n$ vertices and maximum degree $k$. Suppose that $s$ probes are made and that every answer leaves at most $r$ unprobed places. Then
 \[
-k(k+4)\,s-s^2\ \ge\ 2k(n-1).
+s^2+2k(n-r)\ \le\ \bigl(k^2+3k+1+r(k-1)\bigr)\,s .
 \]
 \end{theorem}
 
-This sharpens Beke's bound $s\ge2(n-1)/(k+4)$ \cite[Theorem~2.5]{Bek26b} by the term $s^2$, which is what makes it exact for Moore graphs.
+For $r=1$ this is a bound for the metric dimension of every graph of diameter two. It sharpens Beke's bound $2(n-1)/(k+4)$ \cite[Theorem~2.5]{Bek26b} by the term $s^2$. In a Moore graph $n=k^2+1$, and Theorem~\ref{thm:round} gives $s\ge2k^2/(k+r)$ up to a bounded error.
 
-A \emph{polarity} of a finite projective plane is a map $\pi$ from points to lines such that $x\in\pi(y)$ exactly when $y\in\pi(x)$. The \emph{polarity graph} joins different points $x,y$ with $x\in\pi(y)$.
-
-\begin{theorem}\label{thm:polarity}
-Let $G$ be a polarity graph of a projective plane of order $q$. Its metric dimension is $2q-2$, with two exceptions: it is $3$ if $q=2$, and it is $5$ if $q=4$ and the polarity comes from a symmetric bilinear form.
+\begin{theorem}\label{thm:tradeoff}
+Let $G$ be a Moore graph of diameter two and degree $k\ge3$. Let $p(r)$ be the least number of probes for which every answer leaves at most $r$ unprobed places.
+\begin{itemize}
+\item[\textup{(a)}] $p(r)\le2k-2-r$ for $1\le r\le k-2$.
+\item[\textup{(b)}] $p(1)=2k-3$, $\ p(k-2)=k\ $ and $\ p(k)=k-1$.
+\item[\textup{(c)}] If at most $k-1$ probes are made, some answer leaves at least $k$ unprobed places.
+\end{itemize}
 \end{theorem}
 
-The bounds in \cite[Theorem~13]{BHM} were $2q-5$ and $2q-1$. The lower bound is an immediate consequence of the theorems of H\'eger, Szil\'ard and Tak\'ats \cite{HT12,HST20} on incidence graphs of planes. For $q\ge11$ we also give a direct proof. The set of $2q-2$ vertices is given in Section~\ref{sec:polarity}.
+Here $p(1)$ is the metric dimension, since a resolving set is one that leaves at most one unprobed place. At the other end, $k-1$ probes, the localization number, are exactly enough to cut the $k^2+1$ places to $k$ in one round. In between, the construction in (a) trades one probe for one place: each probe we save leaves one more place. For $k=7$ Theorem~\ref{thm:round} shows that this is best possible for every $r$. For $k=57$ the two bounds differ by at most $9$.
 
-By a theorem of Bondy, Erd\H os and Fajtlowicz \cite{BEF}, a graph of diameter two without $4$-cycles is a Moore graph, a polarity graph, or has a vertex adjacent to all others. In the last case it consists of $t$ triangles and $\ell$ edges sharing one vertex, and one sees directly that its metric dimension is $t+\max(\ell-1,0)$, except that it is $2$ when $t=\ell=1$. The pentagon has metric dimension $2$. So the metric dimension is now known for every graph of diameter two without $4$-cycles.
+\begin{question}
+Is $p(r)=2k-2-r$ for all $1\le r\le k-2$ at every degree?
+\end{question}
 
-\section{The count}
+\subsection{More common neighbours}
 
-Let $G$ have diameter two and maximum degree $k$, and let $S$ be a set of $s$ vertices. Write $c(v)=|N(v)\cap S|$, and let $e$ be the number of edges inside $S$. Then
-\begin{equation}\label{eq:totals}
+The lower bound for a moving target does not need the exact structure of these graphs.
+
+\begin{theorem}\label{thm:lambda}
+Let $G$ be a regular graph of degree $k\ge2$ and diameter two in which any two vertices have at most $\lambda$ common neighbours, $1\le\lambda\le k$. Then
+\[
+\zeta(G)\ \ge\ \frac{k-2\lceil\sqrt k\,\rceil}{\lambda} .
+\]
+\end{theorem}
+
+Section~\ref{sec:lambda} gives a version for graphs that are not regular and may have a few pairs of vertices at distance more than two. We show there that $k/\lambda$ is the right order of magnitude for every fixed $\lambda$. We also show that the condition on distances is needed: there are graphs without $4$-cycles, of diameter at most three and with all degrees at least $q/4$, whose metric dimension is at most $8\log_2(q+1)+8$.
+
+\section{One count}\label{sec:count}
+
+Let $S$ be a set of $s$ vertices of a graph, let $c(v)=|N(v)\cap S|$, and let $e$ be the number of edges inside $S$. All lower bounds in this paper come from the first two moments of $c$.
+
+If $G$ has diameter two and maximum degree $k$, then
+\begin{equation}\label{eq:sums}
 \sum_v c(v)\le ks,\qquad \sum_v\binom{c(v)}2\ge\binom s2-e,\qquad \sum_{v\in S}c(v)=2e .
 \end{equation}
-The second inequality holds because two nonadjacent members of $S$ have a common neighbour. In a Moore graph the first two are equalities.
+The second inequality holds because two nonadjacent members of $S$ have a common neighbour. In a Moore graph the first two are equalities. If instead all degrees are at least $\delta$ and two vertices have at most $\lambda$ common neighbours, then
+\begin{equation}\label{eq:sums2}
+\sum_v c(v)=\sum_{x\in S}\deg x\ge\delta s,\qquad \sum_v c(v)^2\le\sum_{x\in S}\deg x+\lambda s(s-1) .
+\end{equation}
 
-\begin{proof}[Proof of Theorem~\ref{thm:general}]
-Let $S$ be resolving. Outside $S$ at most one vertex has $c=0$, and at most $s$ have $c=1$. For an integer $0\le c\le k$,
+We use \eqref{eq:sums} with $S$ the set of probes. It says that few probes cannot tell many places apart. We use \eqref{eq:sums2} with $S$ the set of places where the target may be. It says that after one move the target may be almost anywhere. A fixed target needs only the first use, and a moving one needs both.
+
+\subsection{Probes: how much one round can tell}
+
+\begin{proof}[Proof of Theorem~\ref{thm:round}]
+Outside $S$ at most $r$ vertices have $c=0$ and at most $rs$ have $c=1$. For an integer $0\le c\le k$,
 \[
 2\binom c2\le(k+1)c-2k+\begin{cases}2k&c=0\\k-1&c=1\\0&c\ge2,\end{cases}
 \qquad\text{and}\qquad 2\binom c2\le(k-1)c .
 \]
-The first is an equality for $c\le1$, and for $c\ge2$ it says $(c-2)(c-k)\le0$. Use the first for the $n-s$ vertices outside $S$ and the second inside. With \eqref{eq:totals},
+The first is an equality for $c\le1$, and for $c\ge2$ it says $(c-2)(c-k)\le0$. Use the first for the $n-s$ vertices outside $S$ and the second inside. With \eqref{eq:sums},
 \[
-s(s-1)-2e\le(k+1)(ks-2e)-2k(n-s)+2k+(k-1)s+2(k-1)e .
+s(s-1)-2e\le(k+1)(ks-2e)-2k(n-s)+2kr+(k-1)rs+2(k-1)e .
 \]
-Collecting terms gives $s^2+2k(n-1)+2e\le k(k+4)s$.
+Collecting terms gives $s^2+2k(n-r)+2e\le(k^2+3k+1+r(k-1))s$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:moore}]
-With $n=k^2+1$, Theorem~\ref{thm:general} says $f(s)=s^2-k(k+4)s+2k^3\le0$. But $f(2k-4)=16$, and $f$ is decreasing for $s\le k(k+4)/2$, so $f(s)>0$ whenever $s\le2k-4$. Hence $s\ge2k-3$.
+The same proof works if only the places in a set $T$ are possible. Then $n$ is replaced by $|T|$, because $2\binom c2\le(k+1)c$ for the other vertices.
 
-The following set of $2k-3$ vertices is the one in \cite{BHM}. Let $ab$ be an edge and $y\ne a$ a neighbour of $b$. Take all neighbours of $a$ and of $b$ except $a$, $b$ and $y$. Any vertex other than $a$, $b$ and their neighbours has exactly one neighbour $i\in N(a)\setminus\{b\}$ and one $j\in N(b)\setminus\{a\}$, and different vertices give different pairs $(i,j)$. Its code is $\{i,j\}$, or $\{i\}$ if $j=y$. The code of $a$ consists of $k-1\ge2$ neighbours of $a$, the code of $b$ of $k-2\ge1$ neighbours of $b$, and the code of $y$ is empty. All these codes differ.
+\begin{proof}[Proof of Theorem~\ref{thm:tradeoff}]
+(a) Let $ab$ be an edge. The probes are the $k-1$ neighbours of $a$ other than $b$, which we call rows, and a set $C$ of $k-1-r\ge1$ of the $k-1$ neighbours of $b$ other than $a$, which we call columns. An unprobed vertex other than $a$, $b$ and the columns is adjacent to exactly one row $i$ and one column $j$, and $(i,j)$ determines it. If $j\in C$, its code is $\{i,j\}$. If $j\notin C$, its code is $\{i\}$, and $r$ vertices have this code. The code of $a$ is the set of all rows, of which there are at least two, and the code of $b$ is $C$. The $r$ columns outside $C$ have an empty code. So every answer leaves at most $r$ unprobed places.
+
+Lower bounds. Let $f_r(s)=s^2-(k^2+3k+1+r(k-1))s+2k(k^2+1-r)$. By Theorem~\ref{thm:round} we have $f_r(s)\le0$ if $s$ probes leave at most $r$ places. In the range $s\le2k$ the function $f_r$ is decreasing in $s$, and for $s\ge0$ it is decreasing in $r$. Now
+\[
+f_1(2k-4)=16,\qquad f_{k-1}(k-1)=k+3,\qquad f_k(k-2)=k^2+k+6 .
+\]
+So $p(1)\ge2k-3$. If every answer leaves at most $k-1$ places, then $s\ge k$, which is (c) and gives $p(k-2)\ge k$. Also $p(k)\ge k-1$. The upper bounds for $p(1)$ and $p(k-2)$ are in (a). If all $k-1$ rows are probed and no column, every code $\{i\}$ belongs to the $k-1$ vertices adjacent to $i$ other than $a$, and the empty code belongs to $b$ and the $k-1$ columns. So $p(k)\le k-1$.
 \end{proof}
+
+Since $p(1)=\beta(G)$, this proves Theorem~\ref{thm:moore}. The resolving set is the one in \cite{BHM}.
+
+\subsection{Places: how far the target spreads}
+
+\begin{lemma}\label{lem:expand}
+Suppose that all degrees of $G$ are at least $\delta\ge1$ and that any two vertices have at most $\lambda$ common neighbours. Let $A$ be a set of $a\ge1$ vertices. At least
+\[
+\frac{\delta^2a}{\delta+\lambda(a-1)}
+\]
+vertices have a neighbour in $A$.
+\end{lemma}
+\begin{proof}
+Let $M$ be the number of these vertices and let $d=\sum_{x\in A}\deg x$. By the Cauchy--Schwarz inequality and \eqref{eq:sums2} with $S=A$, we have $d^2\le M(d+\lambda a(a-1))$. The function $d^2/(d+\lambda a(a-1))$ is increasing in $d$, and $d\ge\delta a$.
+\end{proof}
+
+If the number of these vertices is large compared with the number of places that the probes can see, the target always has enough places to hide. Theorem~\ref{thm:lambda} and the lower bound of Theorem~\ref{thm:polmov} follow in this way.
 
 \section{When every vertex must be seen}
 
-We prove Theorem~\ref{thm:ld}. Keep the vertex $y$ in the set above: the $2k-2$ neighbours of $a$ or $b$, other than $a$ and $b$, form a locating-dominating set. Suppose that there is a locating-dominating set with fewer than $112$ vertices. Adding vertices keeps the property, so let $S$ be one with $s=2k-3=111$ vertices, where $k=57$. We show that two vertices would have to see almost all of $S$, and that this cannot happen.
+We prove Theorem~\ref{thm:ld}. Let $ab$ be an edge. The $2k-2$ neighbours of $a$ or $b$, other than $a$ and $b$, form a locating-dominating set: the codes of $a$ and $b$ are the rows and the columns, and every other vertex has a code with one row and one column, which determine it. Suppose that there is a locating-dominating set with fewer than $112$ vertices. Adding vertices keeps the property, so let $S$ be one with $s=2k-3=111$ vertices, where $k=57$. We show that two vertices would have to see almost all of $S$, and that this cannot happen.
 
 \begin{lemma}\label{lem:pair}
 Any two different vertices $a,b$ satisfy $c(a)+c(b)\le94$.
@@ -151,7 +246,7 @@ Suppose $p,p'\le1$. Then $r\le1$ by \eqref{eq:missing}. A missing row has no nei
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ld}]
-For a vertex $v$ outside $S$ with $c(v)\ge2$ let $l(v)=c(v)-2$ and $h(v)=\binom{c(v)}2-1$. For $v\in S$ let $l(v)=c(v)$ and $h(v)=\binom{c(v)}2+\frac12c(v)=\frac12c(v)^2$. Let $z$ be the number of members $x$ of $S$ such that $\{x\}$ is not the code of a vertex outside $S$. Outside $S$ there are $3250-111=3139$ vertices. Of these $111-z$ have $c=1$, none has $c=0$, and $3028+z$ have $c\ge2$. By \eqref{eq:totals}, with equality in the first two sums,
+For a vertex $v$ outside $S$ with $c(v)\ge2$ let $l(v)=c(v)-2$ and $h(v)=\binom{c(v)}2-1$. For $v\in S$ let $l(v)=c(v)$ and $h(v)=\binom{c(v)}2+\frac12c(v)=\frac12c(v)^2$. Let $z$ be the number of members $x$ of $S$ such that $\{x\}$ is not the code of a vertex outside $S$. Outside $S$ there are $3250-111=3139$ vertices. Of these $111-z$ have $c=1$, none has $c=0$, and $3028+z$ have $c\ge2$. By \eqref{eq:sums}, with equality in the first two sums,
 \begin{equation}\label{eq:excess}
 z+\sum l(v)=57\cdot111-111-2\cdot3028=160,\qquad z+\sum h(v)=\binom{111}2-3028=3077 .
 \end{equation}
@@ -174,15 +269,16 @@ Let $c_1\ge\dots\ge c_m$ be the values $c(v)\ge20$. Two vertices have at most on
 This contradicts the lower bound $1477$.
 \end{proof}
 
+
 \begin{remark}
-Theorems~\ref{thm:moore} and~\ref{thm:ld} give no information on whether a Moore graph of degree $57$ exists. The proofs use only the number of vertices, the degree, and the number of common neighbours.
+None of these results says whether a Moore graph of degree $57$ exists. The proofs use only the number of vertices, the degree, and the number of common neighbours.
 \end{remark}
 
-\section{Polarity graphs}\label{sec:polarity}
+\section{A fixed target in a polarity graph}\label{sec:polarity}
 
 Let $\pi$ be a polarity of a plane of order $q$, and $G$ its polarity graph. A point $x$ is \emph{absolute} if $x\in\pi(x)$. Every polarity has an absolute point \cite{Bae46}. We call the members of $S$ inner points and the other points outer. Two lines meet in one point, so $G$ has diameter at most two, and $\pi(x)\cap\pi(y)$ is the only possible common neighbour of $x$ and $y$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:polarity}, upper bound]
+\begin{proof}[Proof of Theorem~\ref{thm:polfix}, upper bound]
 Let $q\ge3$ and let $a$ be an absolute point. Let $b\ne a$ be a point of $\pi(a)$. Then $a\in\pi(b)$, and $b$ is not absolute, since otherwise $\pi(a)$ and $\pi(b)$ would share the points $a$ and $b$. Let $j\neq a$ be a point of $\pi(b)$. We show that
 \[
 S=(\pi(a)\cup\pi(b))\setminus\{a,b,j\}
@@ -194,7 +290,7 @@ The code of $a$ is $\pi(a)\setminus\{a,b\}$ and the code of $b$ is $\pi(b)\setmi
 
 \subsection{The lower bound from the theorems on planes}
 
-\begin{proof}[Proof of Theorem~\ref{thm:polarity}, lower bound]
+\begin{proof}[Proof of Theorem~\ref{thm:polfix}, lower bound]
 Let $S$ be a resolving set of $G$. In the incidence graph of the plane consider the set of all points in $S$ and all lines $\pi(x)$ with $x\in S$. Two points $u,v$ outside $S$ have different codes, so some line $\pi(x)$ with $x\in S$ contains one and not the other. Applying $\pi$, the lines $\pi(u)$ and $\pi(v)$ are distinguished by a point of $S$. Points and lines are distinguished by the parity of their distances. So this set of $2|S|$ elements is resolving, and $2|S|\ge\mu_q$, where $\mu_q$ is the metric dimension of the incidence graph.
 
 H\'eger and Tak\'ats \cite{HT12} proved $\mu_q=4q-4$ for $q\ge23$, and H\'eger, Szil\'ard and Tak\'ats \cite[Theorem~1.1]{HST20} found the remaining values: $\mu_2=5$, $\mu_3=8$, $\mu_4=10$, $\mu_5=15$, $\mu_7=23$, and $\mu_q=4q-4$ for $q\ge8$. So $|S|\ge2q-2$ for $q=3$ and $q\ge5$, $|S|\ge3$ for $q=2$, and $|S|\ge5$ for $q=4$.
@@ -240,7 +336,7 @@ Suppose $x\le q-1$. Then $C\ge2q^2-4q+30-(q-3)(q-4)=q^2+3q+18$. On the other han
 Suppose $x\ge q$. Then $C\ge2q^2-4q+30-(q-1)(q-2)=q^2-q+28$. Now $\ell$ has at most one outer point, and every skew line passes through it. So at most $q$ lines are skew, and $C\le4q+2(2s+1)=12q-10$. So $q^2-13q+38\le0$. Both are false for $q\ge11$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:polarity} for $q\ge11$, lower bound]
+\begin{proof}[Proof of Theorem~\ref{thm:polfix} for $q\ge11$, lower bound]
 By Lemmas~\ref{lem:long} and~\ref{lem:two} there are two lines $\ell,m$ with at most four outer points each. Let $p$ be their common point, and let $I=1$ if $p\in S$ and $I=0$ otherwise. Let $A$ and $B$ be the sets of outer points other than $p$ on $\ell$ and on $m$, with $\alpha$ and $\beta$ points, and put $t=\alpha+\beta\le8$. The line $\ell$ has $q-\alpha+I$ points of $S$ and $m$ has $q-\beta+I$. So the set $Z$ of points of $S$ on neither line has $t-3-I$ points.
 
 Consider the lines other than $\ell,m$ through a point of $A\cup B\cup\{p\}$. There are $\alpha q$ through $A$ and $\beta q$ through $B$, at most $\alpha\beta$ of these are counted twice, and there are $q-1$ through $p$. At most $(t+1)|Z|$ of them meet $Z$. Each of the others has at most one point of $S$. Indeed a line through a point of $A$ can meet $S$ only on $m$, one through a point of $B$ only on $\ell$, and one through $p$ only in $p$. So each of the others is inner, or an outer skew line, or an outer tangent whose point is not in $Z$. By \eqref{eq:outer} there are at most $s+1+(s-|Z|)$ of them. Hence
@@ -254,20 +350,237 @@ which is the same as
 As $|Z|\ge0$ we have $t\ge3$. For $t=3$ the inequality fails, since $\alpha\beta\le2$. For $4\le t\le8$ use $\alpha\beta\le t^2/4$. The inequality gives $q\le t+\frac{t^2/4-4}{t-3}$, which is less than $11$.
 \end{proof}
 
+
+\section{The moving target: states}
+
+Just after a round, let $A$ be the set of places where the target can still be. In the next round the target is in the set $\overline A$ of places that are in $A$ or adjacent to a member of $A$. We call $A$ \emph{good} if $|A|\le1$, or if we can win from there with the given number of probes. A subset of a good set is good. To prove that $A$ is good it is enough to give probes for which every set of places in $\overline A$ with the same answers is good.
+
+In a graph of diameter two, a place that is not itself probed has distance $1$ to the probes adjacent to it and distance $2$ to the others. We call the set of probes adjacent to it its \emph{code}. So the places left after a round either consist of one probed place or have the same code and are not probed.
+
+
+\section{A moving target in a Moore graph}\label{sec:moomov}
+
+Let $G$ be a Moore graph of diameter two and degree $k\ge5$. We write $N(v)$ for the set of neighbours of $v$.
+
+\subsection{The lower bound}
+
+This is the argument of \cite{BHM}. Suppose that the target may be at any vertex of $N(a)$, and that there are at most $k-2$ probes. A probe $p\ne a$ is equal or adjacent to at most one neighbour of $a$. So at least two neighbours of $a$ are at distance $2$ from every probe other than $a$, and at distance $1$ from $a$. They give the same answers. Let $a'$ be one of them. In the next round the target may be at any vertex of $N(a')$.
+
+\subsection{Counting}
+
+\begin{lemma}\label{lem:few}
+Let $B$ be a set of vertices and $q\notin B$. At most $|B|$ neighbours of $q$ are in $\overline B$.
+\end{lemma}
+\begin{proof}
+Each $x\in B$ is equal or adjacent to at most one neighbour of $q$. Otherwise there would be a triangle or a $4$-cycle.
+\end{proof}
+
+\begin{lemma}\label{lem:hub}
+Let $y$ and $c$ be adjacent. Use the $k-1$ vertices of $N(y)\setminus\{c\}$ as probes. Suppose that more than one place is left after the round. Then the places left are neighbours of one vertex $q\in N(y)\setminus\{c\}$ and different from $y$, or they are $c$ or neighbours of $c$ different from $y$.
+\end{lemma}
+\begin{proof}
+The vertex $y$ is the only one adjacent to two probes. A vertex $z\ne y$ that is not adjacent to $y$ has one common neighbour $q$ with $y$. If $q\ne c$, the code of $z$ is $\{q\}$. If $q=c$, the code is empty. The vertex $c$ also has an empty code.
+\end{proof}
+
+\subsection{The strategy}
+
+We prove three statements. In the first two, $r$ is an integer with $0\le r\le k-1$.
+\begin{itemize}
+\item[$S_r$:] Let $A=L\cup U$, where $L\subset N(c)$ for a vertex $c$ and $U$ has at most one element. Suppose $|L|+|U|\le r$, and if $U=\{u\}$ suppose that $u$ is not equal or adjacent to $c$ and not adjacent to a member of $L$. Then $A$ is good.
+\item[$C_r$:] If $X\subset N(p)$ and $|X|\le r$, then $\{p\}\cup X$ is good.
+\item[$D$:] If $a$ and $b$ are at distance two, then $\{a,b\}$ is good.
+\end{itemize}
+
+\begin{proof}[Proof of $D$]
+Let $w$ be the common neighbour of $a$ and $b$. Each $x\in N(a)\setminus\{w\}$ has exactly one common neighbour with $b$. This matches $N(a)\setminus\{w\}$ with $N(b)\setminus\{w\}$. Take as probes one end of each of the $k-1$ matching edges, with at least two on each side. The probes on the side of $a$ form the code of $a$, and the same holds for $b$. The code of $w$ is empty. Every other unprobed place of $\overline{\{a,b\}}$ has as its code the one probe matched with it. All codes are different.
+\end{proof}
+
+\begin{proof}[$S_r$ and $C_r$ imply $S_{r+1}$]
+We may assume that there is a vertex $y\in L$. Use the probes of Lemma~\ref{lem:hub}. Let $q\in N(y)$. No neighbour of $q$ other than $y$ is equal or adjacent to $y$. So by Lemma~\ref{lem:few}, applied to $B=A\setminus\{y\}$, at most $r$ neighbours of $q$ other than $y$ are in $\overline A$. Here $q\notin B$: if $q=c$ this is clear, a member of $L$ is not adjacent to $y$, and neither is $u$. So the places left are good by $S_r$ if $q\ne c$, and by $C_r$ if $q=c$.
+\end{proof}
+
+\begin{proof}[$S_r$ and $D$ imply $C_r$, for $r\le k-1$]
+Let $x\in X$. Choose $u\in N(p)\setminus X$ and $w\in N(u)\setminus\{p\}$. The vertices $w$ and $x$ are at distance two, since otherwise $w,u,p,x$ would form a $4$-cycle. Let $q_1$ be their common neighbour. The probes are $x$ and the $k-2$ vertices of $N(w)\setminus\{u,q_1\}$.
+
+The vertex $w$ is not in $\overline A$, where $A=\{p\}\cup X$. A place $z\in\overline A$ that is adjacent to $u$ is adjacent to $x$. Indeed $z=p$, since any other neighbour of $u$ that is equal or adjacent to a member of $A$ would give a triangle or a $4$-cycle.
+
+Consider the unprobed places $z$ with a given code.
+\begin{itemize}
+\item \emph{The code contains $q\in N(w)$ and $x$.} There is only one such $z$.
+\item \emph{The code contains $q\in N(w)$ but not $x$.} These $z$ are neighbours of $q$ and in $\overline{A\setminus\{x\}}$. We have $q\notin A$, because $q\neq u$. By Lemma~\ref{lem:few} there are at most $r$ of them, and they are good by $S_r$.
+\item \emph{The code is $\{x\}$.} Then $z=q_1$, or $z$ is adjacent to $u$ or $q_1$ and to $x$. So $z\in\{p,q_1\}$. These two are at distance two, and the set is good by $D$.
+\item \emph{The code is empty.} Then $z=u$, or $z$ is adjacent to $q_1$, since a place adjacent to $u$ is adjacent to $x$. The neighbours of $q_1$ among these places are in $\overline{X\setminus\{x\}}$, because $x$ is the only common neighbour of $p$ and $q_1$. So there are at most $r-1$ of them. The vertex $u$ is at distance two from $q_1$, through $w$, and it is not adjacent to the other places left. So the set is good by $S_r$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moomov}, upper bound]
+$S_0$ is trivial. So $S_r$ and $C_r$ hold for all $r\le k-1$ by induction. In the first round use the probes of Lemma~\ref{lem:hub} for any edge $yc$. The places left are at most $k-1$ neighbours of some $q$, or $c$ and at most $k-1$ of its neighbours.
+\end{proof}
+
+
+\section{A moving target in a polarity graph}
+
+\subsection{The upper bound}
+
+Let $\pi$ be a polarity of a plane of order $q\ge6$. Two different lines meet in one point, so the map that sends a point $z\neq y$ to the common point of $\pi(z)$ and $\pi(y)$ is defined everywhere. We call it the \emph{foot} of $z$ on $\pi(y)$. There are $q+1$ probes.
+
+\begin{lemma}\label{lem:line}
+Let $A\subset\pi(c)$ with $|A|\le q$, and suppose that $\pi(c)$ contains a point $m\ne c$ that is not in $A$. Then $A$ is good.
+\end{lemma}
+\begin{proof}
+We use induction on $|A|$. If $|A|\le q-1$ there is always such a point $m$. So by induction all sets of fewer than $|A|$ points on a line are good. Let $|A|\ge2$ and $x_1\in A$.
+
+Choose $y\in\pi(m)$ outside $\pi(c)$ and different from $c$. Then $\pi(y)$ meets $\pi(c)$ only in $m$. In particular $c$ and the points of $A$ are not on $\pi(y)$. Choose $d\in\pi(y)$ with $d\ne m,y$. If $|A|=2$ and $c\notin\pi(c)$, choose $d$ so that moreover no point of $\overline A\cap\pi(c)$ lies on $\pi(d)$. This is possible: there are at most four such points, each lies on $\pi(d)$ for only one $d\in\pi(y)$, and $q+1>6$. The probes are $c$, $x_1$ and the $q-1$ points of $\pi(y)\setminus\{m,d\}$.
+
+The point $y$, if unprobed, is the only place with its code. Let $z\in\overline A$ be another unprobed place, and let $t$ be its foot on $\pi(y)$. Two different lines have one common point, so $z$ is determined by $t$ together with $x_1$ or $c$ if $z$ is on the line of $x_1$ or $c$.
+
+\emph{Places with the same foot $t\ne m$, not on $\pi(c)$ or $\pi(x_1)$.} Each of them is on $\pi(x)$ for some $x\in A\setminus\{x_1\}$, and on $\pi(t)$. Since $t\ne x$, there is at most one for each $x$. So there are at most $|A|-1$ of them, all on the line $\pi(t)$, and they form a good set.
+
+\emph{Places with foot $m$ that are not on $\pi(c)$.} There are none. Such a place would be on $\pi(x)\cap\pi(m)$ for some $x\in A$, but this is the probed point $c$.
+
+If $t\neq m,d$, the probe $t$ is in the code, and the places left are good by what we have shown. Suppose $t\in\{m,d\}$. If $z$ is not on $\pi(c)$ then $t=d$, and again the places left are good. Suppose finally that the places left are on $\pi(c)$. At most one has foot $m$ and at most one has foot $d$. If $|A|\ge3$ they are good by induction. If $c\in\pi(c)$, the one with foot $m$ would be $c$, which is probed. If $|A|=2$ and $c\notin\pi(c)$, there is none with foot $d$ by the choice of $d$. So at most one place is left.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polmov}, upper bound]
+In the first round let $y$ be any point and probe all $q+1$ points of $\pi(y)$. If more than one place is left, then they are unprobed points different from $y$ with the same foot $t$. So they are on $\pi(t)\setminus\{y\}$, and $t\ne y$ because the points of $\pi(y)$ were probed. Lemma~\ref{lem:line} applies with $c=t$ and $m=y$.
+\end{proof}
+
+
+\subsection{The lower bound}
+
+Let $\pi$ be a polarity of a plane of order $q\ge2$.
+
+\begin{lemma}\label{lem:spread}
+Let $A$ be a set of $a\ge1$ points. At least $(q+1)^2a/(a+q)$ points lie on the lines $\pi(x)$ with $x\in A$.
+\end{lemma}
+\begin{proof}
+This is Lemma~\ref{lem:expand} for the lines themselves. For a point $v$ let $n(v)=|\pi(v)\cap A|$. Counting incidences and ordered pairs gives $\sum n(v)=(q+1)a$ and $\sum n(v)^2=a^2+qa$. Let $M$ be the number of $v$ with $n(v)\ne0$. By the Cauchy--Schwarz inequality $(q+1)^2a^2\le M(a^2+qa)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polmov}, lower bound]
+Suppose that $a\ge2$ and
+\begin{equation}\label{eq:stay}
+m(q+2)+a\le\frac{(q+1)^2a}{a+q} .
+\end{equation}
+We show that $m$ probes are not enough. Suppose that the target may be at any point on the lines $\pi(x)$, $x\in A$, where $|A|=a$. This holds at the start for any $A$; and $a\le q^2+q+1$ by \eqref{eq:stay}. Each probe is equal or adjacent to at most $q+2$ points, counting itself. By Lemma~\ref{lem:spread} and \eqref{eq:stay}, at least $a$ of the places are not equal or adjacent to a probe. They all have distance $2$ to every probe, so they give the same answers. In the next round the target may be at any point on the lines of these $a$ places.
+
+Let $w=\lceil\sqrt q\,\rceil$ and $a=(q+1)w-q$. Since $q\le w^2$, the right side of \eqref{eq:stay} is
+\[
+\frac{(q+1)\bigl((q+1)w-q\bigr)}w\ \ge\ (q+1)(q+1-w) .
+\]
+For $m\le q+1-2w$ the left side is at most $(q+2)(q+1-2w)+(q+1)w-q=(q+1)(q+1-w)+1-2w$. So \eqref{eq:stay} holds.
+\end{proof}
+
+
+\section{Graphs with more common neighbours}\label{sec:lambda}
+
+\subsection{The bound}
+
+\begin{theorem}\label{thm:general}
+Let all degrees of $G$ be at least $\delta$, let any two vertices have at most $\lambda$ common neighbours, $1\le\lambda\le\delta$, and for every vertex $p$ let all but at most $D$ vertices be at distance exactly two from $p$. If $m$ probes in each round are enough to find a moving target, then
+\[
+m\ >\ \frac{\delta\,(w-1)(\delta-w)}{\lambda\,w\,D}\qquad\text{for every integer }2\le w\le\delta .
+\]
+\end{theorem}
+
+In diameter two we can take $D=\Delta+1$, where $\Delta$ is the maximum degree.
+
+\begin{proof}
+Suppose that $2\le a\le|V(G)|$ and $(mD+a)(\delta+\lambda(a-1))\le\delta^2a$. We show that $m$ probes are not enough. Suppose that the target may be at any vertex with a neighbour in $A$, where $|A|=a$. This holds at the start for any $A$. By Lemma~\ref{lem:expand} there are at least $mD+a$ such places, and at least $a$ of them have distance two to every probe. They give the same answers. In the next round the target may be at any vertex with a neighbour among these $a$ places.
+
+Now suppose that $\lambda wmD\le\delta(w-1)(\delta-w)$, and let $a=\lfloor\delta(w-1)/\lambda\rfloor+1\ge2$. Then $\delta+\lambda(a-1)\le\delta w$ and $\lambda a\ge\delta(w-1)$. Hence $wmD\le a(\delta-w)$ and
+\[
+(mD+a)\,\delta w\le\delta\bigl(a(\delta-w)+aw\bigr)=\delta^2a ,
+\]
+which implies the condition above. In particular $\delta+\lambda(a-1)\le\delta^2$. By Lemma~\ref{lem:expand} for the set of all $n$ vertices, $\delta+\lambda(n-1)\ge\delta^2$, so $a\le n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lambda}]
+Let $w=\lceil\sqrt k\,\rceil\ge2$ and let $m$ probes be enough. Suppose that $\lambda m\le k-2w-1$. Then $\lambda wm(k+1)\le w(k-2w-1)(k+1)$. But
+\[
+k(w-1)(k-w)-w(k-2w-1)(k+1)=w^2(k+2)+w-k(k-w)\ \ge\ w^2(k+2)-k^2\ >\ 0 ,
+\]
+which contradicts Theorem~\ref{thm:general} with $\delta=k$ and $D=k+1$. So $\lambda m\ge k-2w$.
+\end{proof}
+
+\subsection{The order of magnitude is right}
+
+\begin{proposition}\label{prop:furedi}
+Let $t\ge1$, let $q>t^6$ be a prime power with $t\mid q-1$, and let $H$ be the subgroup of order $t$ of $\mathbb F_q^*$. Let the vertices of $G$ be the classes of $\mathbb F_q^2\setminus\{0\}$ under multiplication by $H$, and join different classes $x,y$ if $x\cdot y\in H$. Any two vertices have at most $t$ common neighbours, all degrees are $q$ or $q-1$, and
+\[
+\frac q{t+1}-O(\sqrt q)\ \le\ \zeta(G)\ \le\ \beta(G)\ \le\ \frac{4(q-1)}t .
+\]
+\end{proposition}
+
+These are the graphs of F\"uredi \cite{Fur}. Here $x\cdot y=x_1y_1+x_2y_2$.
+
+\begin{proof}
+For given $x$ there are $tq$ vectors $y$ with $x\cdot y\in H$, which are $q$ classes, possibly including $x$. If $x,y$ are linearly independent, there are $t^2$ vectors $z$ with $x\cdot z,y\cdot z\in H$, which are $t$ classes. If $x$ and $y$ are dependent and represent different classes, there are none. So the statements on degrees and common neighbours hold. Two independent vectors whose classes are not adjacent have a common neighbour, since none of the $t$ classes is $x$ or $y$. The classes dependent on $x$ number $(q-1)/t$, so $D=q+(q-1)/t$ is possible in Theorem~\ref{thm:general}. With $\delta=q-1$, $\lambda=t$ and $w=\lceil\sqrt q\,\rceil$ we get the lower bound.
+
+For the upper bound, let $F(p)$ be the set of the $(q-1)/t$ classes of multiples of $p$. If these are probed, an unprobed $x$ is adjacent to $cp$ exactly when $c\,(p\cdot x)\in H$. So we learn whether $p\cdot x=0$, and if not, its class modulo $H$. Probe $F(1,0)$ and $F(0,1)$. If a coordinate of $x$ is zero, $x$ is now known. Otherwise we know $\alpha,\beta\ne0$ such that $x$ is the class of $(\alpha h,\beta)$ for some $h\in H$. Put $v=\beta/\alpha$. Probing $F(1,c)$ tells us the class of $h+cv$ modulo $H$, or that it is zero. Two different $h,h'$ give the same answer only if $h+cv=g(h'+cv)$ with $g\in H$, $g\ne1$, that is, if $cv$ is in
+\[
+T=\Bigl\{\frac{gh'-h}{1-g}:\ g,h,h'\in H,\ g\ne1,\ h\ne h'\Bigr\} .
+\]
+Since $|T|<t^3$, there are $c_1,c_2\in\mathbb F_q^*$ such that $c_2/c_1$ is not a quotient of two nonzero members of $T$. Then $c_1v$ and $c_2v$ are not both in $T$. So the four families $F(1,0)$, $F(0,1)$, $F(1,c_1)$, $F(1,c_2)$ determine $x$.
+\end{proof}
+
+These graphs have some pairs at distance more than two. The next ones have diameter two, and $\lambda$ grows with the degree.
+
+\begin{proposition}\label{prop:space}
+Let $d\ge2$ and let $q$ be a prime power. Let the vertices of $G$ be the points of the projective space $PG(d,q)$, and join different points $x,y$ if $x\cdot y=0$. Then $G$ has diameter two. Its degrees are $k$ or $k-1$, where $k=\frac{q^d-1}{q-1}$, and any two vertices have at most $\lambda=\frac{q^{d-1}-1}{q-1}$ common neighbours. For fixed $d$,
+\[
+q-O(\sqrt q)\ \le\ \zeta(G)\ \le\ \beta(G)\ \le\ d+1+\binom{d+1}2(q-1) .
+\]
+\end{proposition}
+\begin{proof}
+The points orthogonal to one point form a hyperplane, and those orthogonal to two form a subspace with $\lambda\geq1$ points. If $x,y$ are not orthogonal, this subspace contains neither of them. This gives the first statements, and Theorem~\ref{thm:general} gives the lower bound, since $k/\lambda>q$ and $\sqrt k/\lambda=O(\sqrt q)$. For the upper bound probe all points with at most two nonzero coordinates. For an unprobed $x$ we learn which coordinates of $x$ are zero. If $x_i,x_j\ne0$, then exactly one probed point with nonzero coordinates $i,j$ is orthogonal to $x$, and it gives the ratio $x_i:x_j$.
+\end{proof}
+
+For $d=2$ these are polarity graphs of planes. For larger $d$ the two bounds differ by a factor depending on $d$, and we do not know which is closer.
+
+\subsection{The bound fails in diameter three}
+
+\begin{proposition}\label{prop:three}
+For every prime power $q\ge97$ there is a graph without $4$-cycles, of diameter at most three and with all degrees at least $q/4$, whose metric dimension is at most $8\log_2(q+1)+8$.
+\end{proposition}
+
+So for large $q$ no bound like Theorem~\ref{thm:lambda} holds for all graphs without $4$-cycles, even if the diameter is at most three.
+
+\begin{proof}
+Let $\pi$ be the polarity $x\mapsto x^\perp$ of $PG(2,q)$ and let $m=\lceil8\log_2(q+1)\rceil+7$. Then $m\le q+1$. Choose $m$ points $p_1,\dots,p_m$ of a conic, so no three are on a line. Keep these points, and keep each other point independently with probability $\frac12$. Let $G$ be the subgraph of the polarity graph induced on the kept points. It has no $4$-cycle. We show that with positive probability $p_1,\dots,p_m$ resolve $G$ and the other conditions hold.
+
+If $x$ is not $p_i$ and not adjacent to $p_i$, let $f_i(x)=\pi(x)\cap\pi(p_i)$. This point differs from $x$ and $p_i$. The distance from $x$ to $p_i$ in $G$ is two exactly when $f_i(x)$ is kept.
+
+Let $x\ne y$ be points not among the $p_i$, and let $z=\pi(x)\cap\pi(y)$. Suppose that they have the same distances to all $p_i$. Leave out the $i$ with $p_i=z$ and those with $p_i\in\pi(z)$, which is the line $xy$. These are at most three. For each other $i$ neither $x$ nor $y$ is adjacent to $p_i$: both are adjacent only if $p_i=z$, and if just one is, the distances differ. Also $f_i(x)\ne z\neq f_i(y)$. As at most two of the $p_i$ are on the line $\pi(u)$, each point $u$ equals $f_i(x)$ for at most two values of $i$. At most two of the points $f_i(x)$ are among the $p_j$, since these all lie on the line $\pi(x)$. So there are at least $\frac{m-3}2-2=\frac{m-7}2$ different points $u=f_i(x)$ that are kept with probability $\frac12$. They are on $\pi(x)$ and not on $\pi(y)$. The points $f_i(y)$ are on $\pi(y)$. So, given what is kept on $\pi(y)$, each such $u$ agrees with the corresponding $f_i(y)$ with probability $\frac12$, independently. All agree with probability at most $2^{-(m-7)/2}\le(q+1)^{-4}$. There are fewer than $\frac12(q+1)^4$ pairs $x,y$. So with probability more than $\frac12$ the $p_i$ resolve $G$.
+
+Every point is adjacent to at least $q$ others. By Hoeffding's inequality fewer than $q/4$ of them are kept with probability at most $e^{-q/8}$. Let $x,y$ be different and not adjacent. For each of the at least $q-1$ points $u\in\pi(x)$ with $u\ne x,z$, let $u'=\pi(u)\cap\pi(y)$. Then $x,u,u',y$ is a path in the polarity graph. The points $u'$ are different, because $u'$ determines the line $\pi(u')$ through $y$ and $u$. So each of these paths is kept with probability at least $\frac14$, independently, and none is kept with probability at most $(\frac34)^{q-1}$. The expected number of points of small degree and of pairs without a path is less than $(q+1)^2e^{-q/8}+\frac12(q+1)^4(\frac34)^{q-1}<\frac1{10}$.
+\end{proof}
+
+Dudek, Frieze and Pegden \cite{DFP} studied the localization number of random graphs of diameter two.
+
 \section{Formal and computer checks}
 
-Theorems~\ref{thm:moore}, \ref{thm:ld} and~\ref{thm:general} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. In Theorem~\ref{thm:ld} the formal proof replaces the convexity argument at the end by chords of $g$. Theorem~\ref{thm:polarity} is proved in Lean for $q=3$ and $q\ge11$ by the direct argument, and for $q=2$. This includes the existence of an absolute point. For $5\le q\le10$ the Lean statement has the lower bound of \cite{HST20} as a hypothesis, and everything else is proved. Without that hypothesis Lean proves that the value is $2q-3$ or $2q-2$. For $q=4$ Lean proves the values $5$ and $6$ for one explicit polarity with five absolute points and one with nine. That every polarity of this plane is equivalent to one of these is not in Lean, and neither is the theorem of Bondy, Erd\H os and Fajtlowicz.
+This paper replaces two earlier working papers, number 18 on fixed targets and number 22 on moving ones. Theorems~\ref{thm:round}, \ref{thm:tradeoff}, \ref{thm:lambda} and~\ref{thm:general} and the propositions are new here.
 
-The supplied program \texttt{check\_apart.py} finds the values $3$, $5$ and $6$ for the three polarity graphs with $q=2$ and $q=4$, and the value $4$ for locating-dominating sets in the Petersen graph, by trying all smaller sets. It also tests the constructions, including the set of $2q-2$ points for $q=3,4,5,7,11,13$. The value $12$ for the Hoffman--Singleton graph was found with the constraint solver of Google OR-Tools by \texttt{solve\_hs.py}, and has not been checked by a second method.
+The following have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, in the files supplied with this paper. They assume no unproved statement and use only the three standard axioms of Lean.
+\begin{itemize}
+\item Theorems~\ref{thm:moore}, \ref{thm:moomov}, \ref{thm:polmov}, \ref{thm:ld}, \ref{thm:round}, \ref{thm:tradeoff}, \ref{thm:lambda} and~\ref{thm:general}. In Theorem~\ref{thm:ld} the formal proof replaces the convexity argument at the end by chords of $g$. In Theorem~\ref{thm:tradeoff} the bound $p(k)\le k-1$ is not in Lean.
+\item Theorem~\ref{thm:polfix} for $q=3$ and $q\ge11$ by the direct argument, and for $q=2$, including the existence of an absolute point. For $5\le q\le10$ the Lean statement has the lower bound of \cite{HST20} as a hypothesis. Without it Lean proves that the value is $2q-3$ or $2q-2$. For $q=4$ Lean proves the values $5$ and $6$ for one explicit polarity with five absolute points and one with nine. That every polarity of this plane is equivalent to one of these is not in Lean.
+\end{itemize}
+The theorem of Bondy, Erd\H os and Fajtlowicz and Propositions~\ref{prop:furedi}, \ref{prop:space} and~\ref{prop:three} are not in Lean. No separate reader has checked the proofs of the three propositions.
 
-We searched for earlier work on metric dimension, resolving sets and locating-dominating sets in Moore graphs, strongly regular graphs and polarity graphs. We found the results cited above and no others that give these values. We may have missed some.
+Programs supplied with this paper found the small values by trying all sets: $3$, $5$ and $6$ for the metric dimension of the polarity graphs with $q=2$ and $q=4$, $4$ for locating-dominating sets in the Petersen graph, and the localization numbers for $q\le5$. They also tested the constructions, including the probes of Theorem~\ref{thm:tradeoff} in the Hoffman--Singleton graph and those of Propositions~\ref{prop:furedi} and~\ref{prop:space} in $15$ graphs. The strategy of Section~\ref{sec:moomov} was played on the Hoffman--Singleton graph against every possible answer, with the free choices made at random, and the target was always found within $11$ rounds. In one random graph as in Proposition~\ref{prop:three} for each of $q=61,101,127$, at most $26$ fixed probes were enough. The value $12$ was found with the constraint solver of Google OR-Tools. The programs have not been checked by a second method.
 
-\begin{thebibliography}{9}
+We searched for earlier work and found the results cited above and no others that give these values. We may have missed some.
+
+\begin{thebibliography}{99}
 \bibitem{Bae46} R.~Baer, Polarities in finite projective planes, \emph{Bull. Amer. Math. Soc.} 52 (1946), 77--93.
 \bibitem{Bai} R.~F. Bailey, \href{https://arxiv.org/abs/1312.4973}{The metric dimension of small distance-regular and strongly regular graphs}, \emph{Australas. J. Combin.} 62 (2015), 18--34.
 \bibitem{Bek26b} \'A.~Beke, \href{https://arxiv.org/abs/2611.29819}{General bounds for metric dimension of diameter-two graphs with applications}, preprint, 2026.
 \bibitem{BHM} A.~Bonato, M.~A. Huggan and T.~G. Marbach, \href{https://arxiv.org/abs/2008.04896}{The localization number and metric dimension of graphs of diameter 2}, \emph{Contrib. Discrete Math.} 18 (2023), 29--52.
 \bibitem{BEF} J.~A. Bondy, P.~Erd\H os and S.~Fajtlowicz, Graphs of diameter two with no 4-circuits, \emph{Discrete Math.} 200 (1999), 21--25.
+\bibitem{DFP} A.~Dudek, A.~Frieze and W.~Pegden, \href{https://arxiv.org/abs/1712.03311}{A note on the localization number of random graphs: diameter two case}, preprint, 2017.
+\bibitem{Fur} Z.~F\"uredi, New asymptotics for bipartite Tur\'an numbers, \emph{J. Combin. Theory Ser. A} 75 (1996), 141--144.
 \bibitem{HST20} T.~H\'eger, P.~Szil\'ard and M.~Tak\'ats, \href{https://ajc.maths.uq.edu.au/pdf/78/ajc_v78_p352.pdf}{The metric dimension of the incidence graphs of projective and affine planes of small order}, \emph{Australas. J. Combin.} 78 (2020), 352--375.
 \bibitem{HT12} T.~H\'eger and M.~Tak\'ats, \href{https://arxiv.org/abs/1207.5469}{Resolving sets and semi-resolving sets in finite projective planes}, \emph{Electron. J. Combin.} 19(4) (2012), \#P30.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
