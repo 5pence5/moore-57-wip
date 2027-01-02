@@ -12,9 +12,9 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All twenty-seven scripts
+## All twenty-eight scripts
 
-Nine of the scripts use NumPy. Two of them also need SymPy. A tenth script uses SymPy alone. To run everything in a fresh environment on macOS or Linux, use
+Ten of the scripts use NumPy. Two of them also need SymPy. An eleventh script uses SymPy alone. To run everything in a fresh environment on macOS or Linux, use
 
 ```sh
 python3 -m venv .venv
@@ -48,6 +48,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py order-two -v` | [Paper 17](papers/order-two/check_order_two.py) · The counts at degree 57, the case check for 162 vertices, and the conditions on the parameters. Takes under a second. A separate [test on eleven graphs](papers/order-two/test_graphs.py) needs NumPy, NetworkX and igraph, and is not part of the full run. Neither is a [comparison with the table of Nelson and Swartz](papers/order-two/check_table.py), which needs GAP and their TeX source. | `all checks pass` |
 | `python3 check.py apart -v` | [Paper 18](papers/telling-apart/check_apart.py) · The constructions, the counts on random sets, the arithmetic at degree 57, and the smallest sets in four small graphs. Uses NumPy. Takes a few seconds. The [search](papers/telling-apart/solve_hs.py) for the value 12 needs `ortools` and is not part of the full run. | Smallest sets of 3, 5, 6 and 4 vertices. |
 | `python3 check.py many -v` | [Paper 21](papers/many-branches/check_many.py) · Carries out the construction for 3, 4 and 5 branches and compares every changed class with the target. Uses NumPy. Takes about half a minute. | Three lines ending in `ok`. |
+| `python3 check.py hamilton -v` | [Paper 20](papers/hamilton-cycles/check_cycles.py) · The five cycles of Lemma 3.1, all 219 arrangements for Lemma 3.2, the main inequality for 4,271 parameter sets, and the sharper inequalities for 56 and 352 vertices. Uses NumPy and about 1 GB of memory. Takes a few seconds. | Only 16, 56 and 352 vertices are left for section 6, and both sharper inequalities hold. |
 
 ## What remains to check by hand
 
