@@ -58,7 +58,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The search in degree $6$ was done with one program and one solver. We also confirm a remark of the same authors on the possible numbers of vertices.
+A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The degree $4$ solution sits inside the projective plane of order $4$, and we show that no solution of degree $7$ or more comes from a plane of similar order in this way. We also confirm a remark of the same authors on the possible numbers of vertices.
 \end{abstract}
 
 \section{Introduction}
@@ -138,11 +138,39 @@ An edge of $N$ lies in a triangle of $N$ exactly when its ends have a common nei
 
 So $N$ and $M$ have a common part without triangles, and differ by replacing one set of edge-disjoint triangles by another. For large $k$ almost every edge is in a triangle: on average a vertex has fewer than $15/4$ edges in no triangle.
 
-\section{The solution of degree 4 as a grid}
+\section{The solution of degree 4: a grid and a plane}
 
 The known solution with $k=4$ has a simple description. Take the $9$ points of a $3\times3$ grid over $\mathbb Z_3$, the six lines $r+c=i$ and $r-c=i$, and two more vertices $u$ and $v$. Join each line to its three points, $u$ to the lines $r+c=i$, $v$ to the lines $r-c=i$, and $u$ to $v$. These are the $25$ common edges. The graph $N$ also joins points in the same row, and $M$ joins points in the same column instead. To see that this works, note that two points on a common line have that line as their common neighbour. Two points in the same row are in a triangle of $N$, and have no common neighbour in $M$, and similarly for columns. The other pairs are checked in the same way.
 
 A Petersen graph has the same shape with a $2\times2$ grid. We looked for larger examples of this shape in which a group acts on the grid, and found none for grids of side $4$, $6$ and $9$. That search was quick and we do not rely on it.
+
+The polarity graph of a projective plane with a polarity joins two different points when one is on the polar line of the other. It has no $4$-cycles, and the standard dense graphs without $4$-cycles are built from such graphs. The solution of degree $4$ is one of these. Take the Hermitian polarity of $\mathrm{PG}(2,4)$, which has $9$ absolute points and $12$ others. Choose a point $d$ that is not absolute, and delete $d$ and the three absolute points on its polar line. The graph on the other $17$ points is $N$. The grid points are the nine non-absolute points off the polar line of $d$, the six lines of the grid are the other absolute points, and $u$ and $v$ are the other two points on the polar line of $d$. This cannot happen in large degree.
+
+\begin{theorem}\label{thm:plane}
+Let $N$ be a $k$-regular graph on $k^2+1$ vertices such that $N$ and $\Theta(N)$ have no $4$-cycles. Suppose that $N$ is an induced subgraph of the polarity graph of a projective plane of order $Q$. Then $Q\ge k$, with equality only if $k\le5$. If $k\ge7$, then $Q>k^2/3-k-2$.
+\end{theorem}
+\begin{proof}
+The plane has $Q^2+Q+1$ points, and each has at most $Q+1$ neighbours. So $Q\ge k-1$, and $Q=k-1$ gives too few points. Let $d$ be a deleted point. Two remaining points on the polar line of $d$ have $d$ as their only common neighbour in the polarity graph, so they have none in $N$. So the remaining points on this line are pairwise adjacent in $\Theta(N)$. As $\Theta(N)$ has no $4$-cycle, there are at most three of them. Now count the pairs of a remaining point $x$ and a deleted point $d$ with $x$ on the polar line of $d$. The polar line of $x$ has $Q+1$ points. Of these, $k$ are neighbours of $x$ in $N$, and one is $x$ itself if $x$ is absolute. So
+\begin{equation}\label{eq:plane}
+(k^2+1)(Q+1-k)-a\le3(Q^2+Q-k^2),
+\end{equation}
+where $a$ is the number of absolute points that remain. Baer \cite{Baer46} proved that a polarity has at most $Q^{3/2}+1$ absolute points. For $Q=k$ this gives $k-\sqrt k\le3$, so $k\le5$.
+
+Let $Q=k+t$ with $t\ge1$. With $a\le k^2+1$, \eqref{eq:plane} gives $k^2\le 6k+3t+3k/t+2$. The right side is convex in $t$. For $k\ge10$ it is less than $k^2$ at $t=1$ and at $t=k^2/3-2k-2$, and so at every $t$ between. For $k=7,8,9$, \eqref{eq:plane} and Baer's bound fail for $k\le Q\le8$, $12$ and $16$.
+\end{proof}
+
+So a solution of larger degree would have to be a dense graph without $4$-cycles of a different kind.
+
+\section{Symmetries}
+
+\begin{proposition}\label{prop:sym}
+Let $k$ be even, let $N,M$ be the two graphs of a solution with $m=2$, and let $\tau$ be an automorphism of $N$ of odd prime order $p$. If neither $4k-3$ nor $4k-7$ is a square in $\mathbb Q(\zeta_p)$, where $\zeta_p$ is a primitive $p$-th root of unity, then $\tau$ fixes an odd number of vertices. In particular it fixes at least one.
+\end{proposition}
+\begin{proof}
+Let $f$ be the number of fixed vertices. The other orbits have length $p$. So the eigenspace of the permutation matrix of $\tau$ for $\zeta_p$ has dimension $(k^2+1-f)/p$. It is defined over $\mathbb Q(\zeta_p)$, and $N$ acts on it. The eigenvalues of $N$ there are roots of $x^2+x=k-1$ or $x^2-x=k-2$, as the all-ones vector is fixed by $\tau$. Both polynomials are irreducible over $\mathbb Q(\zeta_p)$, so the dimension is even. As $k^2+1$ is odd, so is $f$.
+\end{proof}
+
+The number $4k-7$ is a square exactly for $k=a^2-a+2$, that is for $k=2,4,8,14,22,\dots$ The solution of degree $4$ has an automorphism of order $3$ with two fixed vertices, so the condition is needed. Degrees $8$ and $14$ are then natural places to look for another solution with symmetry.
 
 \section{Degrees 5 and 6}
 
@@ -163,7 +191,7 @@ Let $a$ be far. The matrices $N$ and $M$ commute, so the entries of $MN$ and $NM
 
 If $N$ has no centre, every vertex is in at least one triangle. Since $3$ divides neither $26$ nor $37$, not every vertex is in exactly one. For $k=5$ we root at a vertex in two triangles. For $k=6$ we root at one in three triangles, or at one in two if there is none in three. The search is split by the number of edges inside each branch and by the graph on the far vertices. This gives $48$ cases for $k=5$, and $56$ and $63$ cases for $k=6$.
 
-All cases were given to a SAT solver and are unsatisfiable, which proves Theorem~\ref{thm:comp} up to the correctness of the programs. For $k=5$ two solvers, CaDiCaL and Glucose, agree, and so does a second program with a separately written encoding. The result for $k=6$ is less certain. It rests on one program and one solver, CaDiCaL, and has not been confirmed independently. We did not store certificates of unsatisfiability. The same programs, with the same case split, find the known solutions for $k=3$ and $k=4$.
+All cases were given to a SAT solver and are unsatisfiable, which proves Theorem~\ref{thm:comp} up to the correctness of the programs. For $k=5$ two solvers, CaDiCaL and Glucose, agree, and so does a second program with a separately written encoding. For $k=6$ a second program, which shares no code with the first and has its own encoding, also finds every case unsatisfiable. Both programs used versions of CaDiCaL. We did not store certificates of unsatisfiability. The same programs, with the same case split, find the known solutions for $k=3$ and $k=4$.
 
 \begin{question}
 Is there a proper solution of \eqref{eq:main} with $k\ge6$? For two graphs, the first open degrees are $7$ and $8$.
@@ -172,11 +200,12 @@ Is there a proper solution of \eqref{eq:main} with $k\ge6$? For two graphs, the 
 Theorem~\ref{thm:deg} allows $k=57$, so these results give no information about a Moore graph of that degree.
 
 \section*{Ancillary files}
-The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}. Proposition~\ref{prop:n}, Theorems~\ref{thm:deg} and~\ref{thm:even} and Lemma~\ref{lem:far} have also been checked in Lean. The folder \texttt{lean} has these proofs. The computations behind Theorem~\ref{thm:comp} are not formalised.
+The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}. Proposition~\ref{prop:n}, Theorems~\ref{thm:deg} and~\ref{thm:even} and Lemma~\ref{lem:far} have also been checked in Lean. Theorem~\ref{thm:plane} and Proposition~\ref{prop:sym} have not. The folder \texttt{lean} has these proofs. The computations behind Theorem~\ref{thm:comp} are not formalised.
 
 \begin{thebibliography}{9}
 \bibitem{AFLN08} M.~Abreu, M.~Funk, D.~Labbate and V.~Napolitano, Configuration graphs of neighbourhood geometries, \emph{Contrib. Discrete Math.} 3 (2008), no.~1, 109--122.
 \bibitem{AFLN12} M.~Abreu, M.~J. Funk, D.~Labbate and V.~Napolitano, \href{https://doi.org/10.1016/j.laa.2012.05.029}{Invariant adjacency matrices of configuration graphs}, \emph{Linear Algebra Appl.} (2012). Preprint: \href{https://arxiv.org/abs/1002.1032}{arXiv:1002.1032}, \emph{Adjacency matrices of configuration graphs}, 2010.
+\bibitem{Baer46} R.~Baer, \href{https://doi.org/10.1090/S0002-9904-1946-08506-7}{Polarities in finite projective planes}, \emph{Bull. Amer. Math. Soc.} 52 (1946), 77--93.
 \bibitem{vDO13} E.~R. van Dam and G.~R. Omidi, \href{https://doi.org/10.1016/j.jcta.2013.01.006}{Strongly walk-regular graphs}, \emph{J. Combin. Theory Ser. A} (2013). \href{https://arxiv.org/abs/1208.3067}{arXiv:1208.3067}.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
 \end{thebibliography}
