@@ -14,3 +14,9 @@ import OrderTwo
 #print axioms OrderTwo.Prime.centralizer_dvd
 #print axioms OrderTwo.Prime.centre
 #print axioms OrderTwo.Prime.nilpotent
+#print axioms OrderTwo.Prime.pds_count_gen
+#print axioms OrderTwo.Prime.coprime_odd
+#print axioms OrderTwo.Prime.exists_kind
+#print axioms OrderTwo.Prime.no_mixed
+#print axioms OrderTwo.Prime.multiplicities
+#print axioms OrderTwo.Prime.group_type

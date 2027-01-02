@@ -30,8 +30,9 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 18. Telling vertices apart | How many vertices do you need so that the distances to them identify every vertex? At degree 57 the answer would be exactly 111. | [PDF](papers/telling-apart/telling-apart.pdf) · [Source and checks](papers/telling-apart/) · [Lean proof](papers/telling-apart/lean/) |
 | 19. Small graphs that must occur | Which small graphs does every degree-57 graph contain? The lists rest on computer programs. | [PDF](papers/small-graphs/small-graphs.pdf) · [Source and checks](papers/small-graphs/) · [Lean proof of part](papers/small-graphs/lean/) |
 | 21. Many branches | How many branches can be built at once when the degree is large? At infinitely many degrees k, at least the 16th root of k − 1. | [PDF](papers/many-branches/many-branches.pdf) · [Source and checks](papers/many-branches/) · [Lean proof](papers/many-branches/lean/) |
+| 22. Finding a moving robber | A robber moves on the graph, and each round you learn the distance to some chosen vertices. How many do you need to find the robber? At degree 57 the answer would be exactly 56. | [PDF](papers/moving-robber/moving-robber.pdf) · [Source and checks](papers/moving-robber/) · [Lean proof](papers/moving-robber/lean/) |
 
-AI generated all of papers 9, 12, 18, 19 and 21, and Jack Eames claims no credit for the mathematics.
+AI generated all of papers 9, 12, 18, 19, 21 and 22, and Jack Eames claims no credit for the mathematics.
 
 ## Related combinatorics
 
@@ -46,7 +47,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 14. Five-cycles in the Hoffman–Singleton graph | Can some of its 5-cycles use every two-edge path exactly once? We have not settled whether the answer is already known. | [PDF](papers/pentagon-systems/pentagon-systems.pdf) · [Source and checks](papers/pentagon-systems/) |
 | 15. Independent sets just below the Hoffman bound | When must the largest independent set in a strongly regular graph be smaller than the standard limits allow? | [PDF](papers/independent-sets/independent-sets.pdf) · [Source and checks](papers/independent-sets/) · [Lean proof](papers/independent-sets/lean/) |
 | 16. Graphs that take turns | What if several graphs take turns, each joining the pairs with no common neighbour in the one before? | [PDF](papers/alternating-graphs/alternating-graphs.pdf) · [Source and checks](papers/alternating-graphs/) · [Lean proof](papers/alternating-graphs/lean/) |
-| 17. Automorphisms of order two | When must a symmetry of order two of a strongly regular graph fix a vertex? | [PDF](papers/order-two/order-two.pdf) · [Source and checks](papers/order-two/) · [Lean proof](papers/order-two/lean/) |
+| 17. Automorphisms of order two | When must a symmetry of order two of a strongly regular graph fix a vertex? And which groups can give such a graph? | [PDF](papers/order-two/order-two.pdf) · [Source and checks](papers/order-two/) · [Lean proof](papers/order-two/lean/) |
 | 20. Hamilton cycles | Which connected strongly regular graphs have no cycle through all vertices? Only the Petersen graph, as Brouwer and Haemers conjectured in 2008. | [PDF](papers/hamilton-cycles/hamilton-cycles.pdf) · [Source and checks](papers/hamilton-cycles/) |
 
 ## A question to work on
@@ -65,7 +66,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all twenty-eight scripts, the NumPy or SymPy dependency for eleven of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all twenty-nine scripts, the NumPy or SymPy dependency for eleven of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

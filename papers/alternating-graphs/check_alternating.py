@@ -53,4 +53,19 @@ H=np.array([[int(form(p,q)==0) for q in PP] for p in PP]); absolute=[i for i in 
 d=next(i for i in range(21) if not H[i,i]); keep=[i for i in range(21) if i!=d and not (H[i,i] and H[d,i])]
 K=H[np.ix_(keep,keep)].copy(); np.fill_diagonal(K,0); L=theta(K,4)
 assert len(keep)==17 and ok(K,4) and ok(L,4) and (theta(L,4)==K).all() and not (K==L).all()
+# the same number c of triangles at every vertex: which degrees survive the integer conditions
+found=[]
+for k in [q for q in range(2,1000)]+[j*j+j+1 for j in range(32,2400)]:
+    n=k*k+1; D=int(round((4*k-3)**.5)); square=D*D==4*k-3
+    # 4k-7 divides 2nc for a multiplicity w, so it divides 65c
+    for i in range(20):
+        if (4*k-7)*i%65: continue
+        c=(4*k-7)*i//65; w=2*n*c//(4*k-7)
+        if 2*c>k or 2*n*c%(4*k-7): continue
+        y=k*k-2*k-4*w
+        if (y%D==0 if square else y==0): found.append((k,c))
+assert found==[(2,0),(3,0),(7,0),(57,0),(993,183)]
+k,c,a,b,w=993,183,406925,397084,91020; n=k*k+1
+assert 1+a+b+2*w==n and k+31*a-32*b+w==0 and k**2+961*a+1024*b+w*(1+2*(k-2))==n*k
+assert k**3+31**3*a-32**3*b+w*(1+3*(k-2))==2*n*c
 print("all checks passed")

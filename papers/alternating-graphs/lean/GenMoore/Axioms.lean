@@ -1,6 +1,10 @@
 import GenMoore.Count
 import GenMoore.Degree
 import GenMoore.Main
+import GenMoore.Plane
+import GenMoore.Cyclotomic
+import GenMoore.Example
+import GenMoore.Same
 #print axioms GenMoore.iterate_delta_eq_iff
 #print axioms GenMoore.degree_of_period_two
 #print axioms GenMoore.degree_of_period_three
@@ -14,3 +18,21 @@ import GenMoore.Main
 #print axioms GenMoore.far_edges_le
 #print axioms GenMoore.far_independent
 #print axioms GenMoore.far_matched
+#print axioms GenMoore.PolarPlane.of_projectivePlane
+#print axioms GenMoore.PolarPlane.seib
+#print axioms GenMoore.plane_bound
+#print axioms GenMoore.taking_turns
+#print axioms GenMoore.symmetry_square
+#print axioms GenMoore.symmetry_odd
+#print axioms GenMoore.symmetry_two
+#print axioms GenMoore.odd_fixed
+#print axioms GenMoore.grid_pair
+#print axioms GenMoore.grid_in_plane
+#print axioms GenMoore.grid_deleted
+#print axioms GenMoore.herm_plane
+#print axioms GenMoore.dvd_of_dvd_sum
+#print axioms GenMoore.eq_two_of_const
+#print axioms GenMoore.orbits_dvd
+#print axioms GenMoore.not_transitive
+#print axioms GenMoore.same_triangles
+#print axioms GenMoore.transitive
