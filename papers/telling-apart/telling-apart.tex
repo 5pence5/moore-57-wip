@@ -60,7 +60,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-The metric dimension of a graph is the least number of vertices whose distances identify every vertex. We prove that a Moore graph of diameter two and degree $k\ge3$ has metric dimension exactly $2k-3$. A Moore graph of degree $57$, if one exists, therefore has metric dimension $111$; the published bounds were $107$ and $111$. If every vertex outside the chosen set must also have a neighbour in it, the least size at degree $57$ is $112$. Both results have been proved in the proof assistant Lean. We also note that known theorems on projective planes give the metric dimension of every polarity graph of a plane of order $q$: it is $2q-2$, except for one graph with $q=2$ and one with $q=4$. Together these results give the metric dimension of every graph of diameter two without $4$-cycles.
+The metric dimension of a graph is the least number of vertices whose distances identify every vertex. We prove that a Moore graph of diameter two and degree $k\ge3$ has metric dimension exactly $2k-3$. A Moore graph of degree $57$, if one exists, therefore has metric dimension $111$; the published bounds were $107$ and $111$. If every vertex outside the chosen set must also have a neighbour in it, the least size at degree $57$ is $112$. We also find the metric dimension of every polarity graph of a projective plane of order $q$: it is $2q-2$, except for one graph with $q=2$ and one with $q=4$. For $q\ge11$ we prove this directly, and for $5\le q\le10$ we use a published theorem on planes. Apart from that theorem and the list of polarities of the plane of order $4$, these results have been proved in the proof assistant Lean. Together these results give the metric dimension of every graph of diameter two without $4$-cycles.
 \end{abstract}
 
 \section{Results}
@@ -96,7 +96,7 @@ A \emph{polarity} of a finite projective plane is a map $\pi$ from points to lin
 Let $G$ be a polarity graph of a projective plane of order $q$. Its metric dimension is $2q-2$, with two exceptions: it is $3$ if $q=2$, and it is $5$ if $q=4$ and the polarity comes from a symmetric bilinear form.
 \end{theorem}
 
-The bounds in \cite[Theorem~13]{BHM} were $2q-5$ and $2q-1$. The lower bound here is an immediate consequence of the theorems of H\'eger, Szil\'ard and Tak\'ats \cite{HT12,HST20} on incidence graphs of planes. The set of $2q-2$ vertices is given in Section~\ref{sec:polarity}.
+The bounds in \cite[Theorem~13]{BHM} were $2q-5$ and $2q-1$. The lower bound is an immediate consequence of the theorems of H\'eger, Szil\'ard and Tak\'ats \cite{HT12,HST20} on incidence graphs of planes. For $q\ge11$ we also give a direct proof. The set of $2q-2$ vertices is given in Section~\ref{sec:polarity}.
 
 By a theorem of Bondy, Erd\H os and Fajtlowicz \cite{BEF}, a graph of diameter two without $4$-cycles is a Moore graph, a polarity graph, or has a vertex adjacent to all others. In the last case it consists of $t$ triangles and $\ell$ edges sharing one vertex, and one sees directly that its metric dimension is $t+\max(\ell-1,0)$, except that it is $2$ when $t=\ell=1$. The pentagon has metric dimension $2$. So the metric dimension is now known for every graph of diameter two without $4$-cycles.
 
@@ -180,7 +180,7 @@ Theorems~\ref{thm:moore} and~\ref{thm:ld} give no information on whether a Moore
 
 \section{Polarity graphs}\label{sec:polarity}
 
-Let $\pi$ be a polarity of a plane of order $q$, and $G$ its polarity graph. A point $x$ is \emph{absolute} if $x\in\pi(x)$. Every polarity has an absolute point \cite{Bae46}. Two lines meet in one point, so $G$ has diameter at most two, and $\pi(x)\cap\pi(y)$ is the only possible common neighbour of $x$ and $y$.
+Let $\pi$ be a polarity of a plane of order $q$, and $G$ its polarity graph. A point $x$ is \emph{absolute} if $x\in\pi(x)$. Every polarity has an absolute point \cite{Bae46}. We call the members of $S$ inner points and the other points outer. Two lines meet in one point, so $G$ has diameter at most two, and $\pi(x)\cap\pi(y)$ is the only possible common neighbour of $x$ and $y$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:polarity}, upper bound]
 Let $q\ge3$ and let $a$ be an absolute point. Let $b\ne a$ be a point of $\pi(a)$. Then $a\in\pi(b)$, and $b$ is not absolute, since otherwise $\pi(a)$ and $\pi(b)$ would share the points $a$ and $b$. Let $j\neq a$ be a point of $\pi(b)$. We show that
@@ -192,6 +192,8 @@ is resolving. It has $2q+1-3=2q-2$ points. The points outside $S$ are $a$, $b$, 
 The code of $a$ is $\pi(a)\setminus\{a,b\}$ and the code of $b$ is $\pi(b)\setminus\{a,j\}$. Each has $q-1\ge2$ points, all on one of the two lines. Let $x$ be a point not on $\pi(a)$. Then $a\notin\pi(x)$, so $\pi(x)$ meets $\pi(a)$ in a point $i\ne a$ and $\pi(b)$ in a point $m\ne a$. Since $x=\pi(i)\cap\pi(m)$, the pair $(i,m)$ determines $x$. If $x=j$, then $i=b$, so the code of $j$ is empty or consists of one point of $\pi(b)$. If $x$ is on neither line, then $i\ne b$. So its code is $\{i,m\}$ if $m\neq j$, and $\{i\}$ if $m=j$. These codes are all different. They differ from the codes of $a$ and $b$, which have at least two points on one line.
 \end{proof}
 
+\subsection{The lower bound from the theorems on planes}
+
 \begin{proof}[Proof of Theorem~\ref{thm:polarity}, lower bound]
 Let $S$ be a resolving set of $G$. In the incidence graph of the plane consider the set of all points in $S$ and all lines $\pi(x)$ with $x\in S$. Two points $u,v$ outside $S$ have different codes, so some line $\pi(x)$ with $x\in S$ contains one and not the other. Applying $\pi$, the lines $\pi(u)$ and $\pi(v)$ are distinguished by a point of $S$. Points and lines are distinguished by the parity of their distances. So this set of $2|S|$ elements is resolving, and $2|S|\ge\mu_q$, where $\mu_q$ is the metric dimension of the incidence graph.
 
@@ -200,9 +202,61 @@ H\'eger and Tak\'ats \cite{HT12} proved $\mu_q=4q-4$ for $q\ge23$, and H\'eger, 
 For $q=2$ and $q=4$ the plane is unique. Its polarities are given by nondegenerate symmetric bilinear forms, all equivalent to the standard one, and for $q=4$ also by nondegenerate Hermitian forms, again all equivalent. So there are three graphs to consider. A computer search gives the values $3$ for $q=2$, and $5$ and $6$ for the symmetric and the Hermitian form with $q=4$.
 \end{proof}
 
+\subsection{A direct proof for \texorpdfstring{$q\ge11$}{q at least 11}}
+
+We now prove $|S|\ge2q-2$ for $q\ge11$ without the theorems on planes. Suppose that a smaller resolving set exists. Adding points keeps it resolving, so let $S$ be one with $s=2q-3$ points. Call a line $\pi(v)$ inner if $v\in S$ and outer otherwise. A line is \emph{skew} if it has no point of $S$ and \emph{tangent} if it has one. Different outer lines meet $S$ in different sets. So
+\begin{equation}\label{eq:outer}
+\text{at most one outer line is skew, and outer tangents have different points of $S$.}
+\end{equation}
+There are $s$ inner lines. Hence at most $s+1$ lines are skew, and at most $2s+1$ are skew or tangent.
+
+\begin{lemma}\label{lem:long}
+A line with at least four points of $S$ has at most four outer points.
+\end{lemma}
+\begin{proof}
+Let $\ell=\pi(a)$ have $x\ge4$ points of $S$ and $k=q+1-x$ outer points, and suppose $k\ge5$. Through an outer point of $\ell$ there are $q$ other lines, and together they have $s-x$ points of $S$. Give a skew line deficit $2$ and a tangent deficit $1$. Then these $q$ lines have total deficit at least $2q-(s-x)=x+3$.
+
+Let $O$ be a set of outer points of $\ell$, and let $W$ be the set of lines other than $\ell$ through a point of $O$. Let $w$ be the number of inner lines in $W$. They have deficit at most $2w$. By \eqref{eq:outer} the outer lines in $W$ have deficit at most $2+(s-x)$, because an outer tangent in $W$ has its point of $S$ outside $\ell$. So
+\begin{equation}\label{eq:deficit}
+|O|\,(x+3)\le2w+2+s-x .
+\end{equation}
+Take all $k$ outer points for $O$ and use $w\le s$. This gives $k(x+3)+x\le6q-7$, which is the same as $(k-5)(x-3)\le2$. But $x-3\ge1$ and $(k-5)+(x-3)=q-7\ge4$. So $k=5$ and $x=q-4$, hence $s-x=q+1$.
+
+The $x$ inner lines $\pi(v)$ with $v\in S\cap\ell$ all pass through $a$. If $a\notin\ell$, they meet $\ell$ in different points, so at most five of them are in $W$ and $w\le(q+1)+5$. Then \eqref{eq:deficit} gives $5(q-1)\le3q+15$, so $q\le10$. If $a\in\ell$, take for $O$ the outer points of $\ell$ other than $a$; there are at least four. None of the $x$ lines is in $W$, so $w\le q+1$ and $4(q-1)\le3q+5$, so $q\le9$.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+At least two lines have four or more points of $S$.
+\end{lemma}
+\begin{proof}
+Suppose not. Let $\ell$ be a line with the largest number $x$ of points of $S$. Every other line has at most three. Write $n(m)$ for the number of points of $S$ on a line $m$. Counting incidences and ordered pairs gives $\sum n(m)=(q+1)s$ and $\sum n(m)^2=s^2+qs$ over all lines, so
+\[
+\sum_m(n(m)-2)(n(m)-3)=2q^2-4q+30 .
+\]
+For $m\ne\ell$ the summand is $6$ for a skew line, $2$ for a tangent and $0$ otherwise. Let $C$ be the sum over these lines.
+
+Suppose $x\le q-1$. Then $C\ge2q^2-4q+30-(q-3)(q-4)=q^2+3q+18$. On the other hand $C\le4(s+1)+2(2s+1)=16q-18$. So $(q-4)(q-9)\le0$.
+
+Suppose $x\ge q$. Then $C\ge2q^2-4q+30-(q-1)(q-2)=q^2-q+28$. Now $\ell$ has at most one outer point, and every skew line passes through it. So at most $q$ lines are skew, and $C\le4q+2(2s+1)=12q-10$. So $q^2-13q+38\le0$. Both are false for $q\ge11$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polarity} for $q\ge11$, lower bound]
+By Lemmas~\ref{lem:long} and~\ref{lem:two} there are two lines $\ell,m$ with at most four outer points each. Let $p$ be their common point, and let $I=1$ if $p\in S$ and $I=0$ otherwise. Let $A$ and $B$ be the sets of outer points other than $p$ on $\ell$ and on $m$, with $\alpha$ and $\beta$ points, and put $t=\alpha+\beta\le8$. The line $\ell$ has $q-\alpha+I$ points of $S$ and $m$ has $q-\beta+I$. So the set $Z$ of points of $S$ on neither line has $t-3-I$ points.
+
+Consider the lines other than $\ell,m$ through a point of $A\cup B\cup\{p\}$. There are $\alpha q$ through $A$ and $\beta q$ through $B$, at most $\alpha\beta$ of these are counted twice, and there are $q-1$ through $p$. At most $(t+1)|Z|$ of them meet $Z$. Each of the others has at most one point of $S$. Indeed a line through a point of $A$ can meet $S$ only on $m$, one through a point of $B$ only on $\ell$, and one through $p$ only in $p$. So each of the others is inner, or an outer skew line, or an outer tangent whose point is not in $Z$. By \eqref{eq:outer} there are at most $s+1+(s-|Z|)$ of them. Hence
+\[
+(t+1)q-\alpha\beta-1\le(t+1)|Z|+2s+1-|Z| ,
+\]
+which is the same as
+\[
+(t-3)q\le\alpha\beta+t(t-3-I)-4 .
+\]
+As $|Z|\ge0$ we have $t\ge3$. For $t=3$ the inequality fails, since $\alpha\beta\le2$. For $4\le t\le8$ use $\alpha\beta\le t^2/4$. The inequality gives $q\le t+\frac{t^2/4-4}{t-3}$, which is less than $11$.
+\end{proof}
+
 \section{Formal and computer checks}
 
-Theorems~\ref{thm:moore}, \ref{thm:ld} and~\ref{thm:general} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. In Theorem~\ref{thm:ld} the formal proof replaces the convexity argument at the end by chords of $g$. Theorem~\ref{thm:polarity} and the theorem of Bondy, Erd\H os and Fajtlowicz are not in Lean.
+Theorems~\ref{thm:moore}, \ref{thm:ld} and~\ref{thm:general} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. In Theorem~\ref{thm:ld} the formal proof replaces the convexity argument at the end by chords of $g$. Theorem~\ref{thm:polarity} is proved in Lean for $q=3$ and $q\ge11$ by the direct argument, and for $q=2$. This includes the existence of an absolute point. For $5\le q\le10$ the Lean statement has the lower bound of \cite{HST20} as a hypothesis, and everything else is proved. Without that hypothesis Lean proves that the value is $2q-3$ or $2q-2$. For $q=4$ Lean proves the values $5$ and $6$ for one explicit polarity with five absolute points and one with nine. That every polarity of this plane is equivalent to one of these is not in Lean, and neither is the theorem of Bondy, Erd\H os and Fajtlowicz.
 
 The supplied program \texttt{check\_apart.py} finds the values $3$, $5$ and $6$ for the three polarity graphs with $q=2$ and $q=4$, and the value $4$ for locating-dominating sets in the Petersen graph, by trying all smaller sets. It also tests the constructions, including the set of $2q-2$ points for $q=3,4,5,7,11,13$. The value $12$ for the Hoffman--Singleton graph was found with the constraint solver of Google OR-Tools by \texttt{solve\_hs.py}, and has not been checked by a second method.
 
