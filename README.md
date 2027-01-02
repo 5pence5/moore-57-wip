@@ -22,8 +22,8 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 2. Potential subgraphs | Which local constructions can we rule out as pieces of a full graph? | [PDF](papers/potential-subgraphs/potential-subgraphs.pdf) · [Source and checks](papers/potential-subgraphs/) |
 | 3. The critical group | What would the Laplacian rank modulo five determine? | [PDF](papers/critical-group/critical-group.pdf) · [Source and checks](papers/critical-group/) |
 | 4. Rank bounds | How small could the ranks in characteristics three and five be? | [PDF](papers/rank-bounds/rank-bounds.pdf) · [Source and checks](papers/rank-bounds/) |
-| 5. A planar formula for the swap | How can counts of planar patterns give the counts of all patterns? | [PDF](papers/planar-swap/planar-swap.pdf) · [Source and checks](papers/planar-swap/) |
-| 6. Nearby Moore graphs | Could two nonisomorphic degree-57 graphs share almost all of their edges? | [PDF](papers/rigidity/rigidity.pdf) · [Source and checks](papers/rigidity/) |
+| 5. A planar formula for the swap | How can counts of planar patterns give the counts of all patterns? | [PDF](papers/planar-swap/planar-swap.pdf) · [Source and checks](papers/planar-swap/) · [Lean proof](papers/planar-swap/lean/) |
+| 6. Nearby Moore graphs | Could two nonisomorphic degree-57 graphs share almost all of their edges? | [PDF](papers/rigidity/rigidity.pdf) · [Source and checks](papers/rigidity/) · [Lean proof](papers/rigidity/lean/) |
 | 7. Why it is hard to rule out | Which kinds of argument cannot settle degree 57 on their own? | [PDF](papers/ruling-out/ruling-out.pdf) · [Source and checks](papers/ruling-out/) |
 | 9. Cycles and deleted vertices | If the graph exists, which cycle lengths must it contain, and how many vertices can be deleted with a Hamilton cycle always left? | [PDF](papers/cycle-lengths/cycle-lengths.pdf) · [Source and checks](papers/cycle-lengths/) · [Lean proofs](papers/cycle-lengths/lean/) |
 | 12. Three branches | At which degrees can three branches be built with every edge that touches them? | [PDF](papers/three-branches/three-branches.pdf) · [Source and checks](papers/three-branches/) |
@@ -33,7 +33,7 @@ AI generated all of papers 9, 12 and 19, and Jack Eames claims no credit for the
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15 and 16, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16 and 17, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -44,6 +44,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 14. Five-cycles in the Hoffman–Singleton graph | Can some of its 5-cycles use every two-edge path exactly once? We have not settled whether the answer is already known. | [PDF](papers/pentagon-systems/pentagon-systems.pdf) · [Source and checks](papers/pentagon-systems/) |
 | 15. Independent sets just below the Hoffman bound | When must the largest independent set in a strongly regular graph be smaller than the standard limits allow? | [PDF](papers/independent-sets/independent-sets.pdf) · [Source and checks](papers/independent-sets/) · [Lean proof](papers/independent-sets/lean/) |
 | 16. Graphs that take turns | What if several graphs take turns, each joining the pairs with no common neighbour in the one before? | [PDF](papers/alternating-graphs/alternating-graphs.pdf) · [Source and checks](papers/alternating-graphs/) · [Lean proof](papers/alternating-graphs/lean/) |
+| 17. Automorphisms of order two | When must a symmetry of order two of a strongly regular graph fix a vertex? | [PDF](papers/order-two/order-two.pdf) · [Source and checks](papers/order-two/) · [Lean proof](papers/order-two/lean/) |
 
 ## A question to work on
 

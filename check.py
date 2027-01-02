@@ -40,6 +40,7 @@ CHECKS = {
     ),
     "small": ("papers/small-graphs/check_cases.py",),
     "turns": ("papers/alternating-graphs/check_alternating.py",),
+    "order-two": ("papers/order-two/check_order_two.py",),
 }
 
 
