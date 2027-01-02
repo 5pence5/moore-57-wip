@@ -41,7 +41,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42 and 43, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43 and 44, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -72,6 +72,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 41. Permutation codes of distance n − 1 | How many permutations of n symbols can be chosen so that any two agree in at most one position? At least n^(1.1−ε) for large n, where the bound from 2020 was n^1.0797. The proof uses a published theorem on primes in short intervals and the linear sieve. | [PDF](papers/permutation-codes/permutation-codes.pdf) · [Source](papers/permutation-codes/) · [Lean proof from one stated number-theory input](papers/permutation-codes/lean/) |
 | 42. The Petersen graph is not countable | Must a graph without 4-cycles contain about as many copies of a fixed graph as its edge densities predict? Conlon, Fox, Sudakov and Zhao asked in 2021 about the Petersen graph and the dodecahedron. It fails for the Petersen graph and for three more graphs that come from theorems of plane geometry. The dodecahedron is still open. | [PDF](papers/counting-petersen/counting-petersen.pdf) · [Source](papers/counting-petersen/) · [Lean proof](papers/counting-petersen/lean/) |
 | 43. Cops on graphs of small diameter | How many cops can always catch the robber on a graph with n vertices when the distances are bounded by a fixed number? A constant times √n · ln n · ln ln n are enough, where a November 2026 preprint by Erde had √n · (ln n)². | [PDF](papers/small-diameter/small-diameter.pdf) · [Source](papers/small-diameter/) · [Lean proof](papers/small-diameter/lean/) |
+| 44. How much of a structure determines the rest | Erase some lines of a projective plane, blocks of a design or lines of a generalised quadrangle, with a limit at each point but none on the total. When is there only one way back? One bound answers this for several families, with the examples that reach it. For planes, whether it can be reached leads to a question of Bruck from 1973. | [PDF](papers/forced-structure/forced-structure.pdf) · [Source and checks](papers/forced-structure/) · [Lean proof of the main bounds](papers/forced-structure/lean/) |
 
 ## A question to work on
 
@@ -89,7 +90,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all forty-five scripts, the NumPy or SymPy dependency for seventeen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all forty-seven scripts, the NumPy or SymPy dependency for seventeen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

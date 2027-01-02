@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={How much of a structure determines the rest},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 44}
+\fancyhead[R]{\small\sffamily\color{ink}How much of a structure determines the rest}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont How much of a structure\\determines the rest\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Take a highly regular structure, such as a projective plane, a block design, a strongly regular graph or a generalised quadrangle. Erase some of its blocks. When is there only one way back? We ask how many erased blocks are allowed at each point, and put no limit on their total number. One theorem on sets answers this for several families. If at most $m$ erased blocks pass through each point and any two share at most $M$ points, the erased blocks are determined as soon as they have more than $M(m^2-m+1)$ points. This cannot be improved if $m-1$ is a prime power. The examples are the points and the planes of a three-dimensional projective space, both seen as sets of lines, and for $M=1$ they are the only ones. For projective planes the bound can be attained only if an old question of Bruck on planes of order $q(q+1)$ has a positive answer, or if the planes have order two. For generalised quadrangles of order $(s,t)$ a different bound holds: fewer than half of the lines at each point may be missing. This is sharp for the orders $(3,5)$ and $(7,9)$. For generalised hexagons we prove that a third may be missing, up to a small constant. The main inequalities have been proved in the proof assistant Lean.
+\end{abstract}
+
+\section{Results}
+
+There are many theorems which say that a part of a structure determines the whole. Bruck \cite{Bru63} showed that a net of small deficiency can be completed to an affine plane in at most one way. Gray and Ramsay \cite{GR00} found the fewest blocks that can be exchanged in a Steiner system. Earlier notes in this series treat Moore graphs and strongly regular graphs \cite{Eam35,Eam40}. Most of these results limit the \emph{number} of erased blocks. Here we limit only how many are erased \emph{at each point}.
+
+Let $\mathcal T$ and $\mathcal T'$ be finite families of subsets (\emph{blocks}) of a finite set $X$. We say that they \emph{join the same pairs} if two points, equal or not, lie in a common block of $\mathcal T$ exactly when they lie in a common block of $\mathcal T'$. In applications $\mathcal T$ is what was erased, and $\mathcal T'$ is another way to fill the gap.
+
+\begin{theorem}\label{thm:main}
+Let $K\subseteq X$ be a set such that any two of its points, equal or not, lie in a common block of $\mathcal T$. Suppose that each point of $K$ lies in at most $m$ blocks of $\mathcal T$, and that two different blocks of $\mathcal T$ share at most $M$ points of $K$. Then $K$ is contained in a block of $\mathcal T$, or
+\[
+|K|\le M(m^2-m+1).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:unique}
+Let $\mathcal T$ and $\mathcal T'$ join the same pairs. Suppose that in both families each point lies in at most $m$ blocks, two different blocks share at most $M$ points, and every block has more than $M(m^2-m+1)$ points. Then $\mathcal T=\mathcal T'$.
+\end{corollary}
+
+\begin{proposition}\label{prop:sharp}
+If $m-1$ is a prime power and $M\ge1$, then there are $\mathcal T\ne\mathcal T'$ that satisfy all assumptions of Corollary~\ref{cor:unique}, except that the blocks have exactly $M(m^2-m+1)$ points.
+\end{proposition}
+
+For $M=1$ we can describe all such examples. Let $q\ge2$ be a prime power and $\mathrm{PG}(3,q)$ the projective space of dimension three over the field with $q$ elements. Its \emph{point--plane exchange} has the lines of the space as its points. The blocks of $\mathcal T$ are the sets of all lines through a point, and those of $\mathcal T'$ are the sets of all lines in a plane. For $q=1$ we use the same name for the edges of the complete graph $K_4$, with the four stars against the four triangles. This is the \emph{Pasch switch} of Steiner triple systems.
+
+\begin{theorem}\label{thm:equal}
+Let $\mathcal T$ and $\mathcal T'$ be two families without a common block that join the same pairs. Suppose that in both families two different blocks share at most one point, each point lies in at most $m\ge2$ blocks, and all blocks have exactly $m^2-m+1$ points. Then $m-1$ is $1$ or a prime power, and the two families are a disjoint union of point--plane exchanges with $q=m-1$.
+\end{theorem}
+
+So if $m-1$ is not $1$ or a prime power, uniqueness holds already for blocks of $m^2-m+1$ points.
+
+\subsection*{Designs and graphs}
+
+\begin{corollary}\label{cor:designs}
+Let $\mathcal D$ and $\mathcal D'$ be two designs on the same points, in which any two points lie in exactly $\lambda$ blocks, with blocks of size $n$, any two of which share at most $M$ points. If at each point at most $m$ blocks of $\mathcal D$ are missing from $\mathcal D'$, and $n>M(m^2-m+1)$, then $\mathcal D=\mathcal D'$.
+\begin{enumerate}
+\item[\textup{(a)}] For projective planes of order $N$ the condition is $N\ge m^2-m+1$.
+\item[\textup{(b)}] For Steiner systems with $\lambda=1$ the condition is $n>m^2-m+1$. If $m-1$ is $1$ or a prime power, this is sharp: there are two different Steiner systems with blocks of $m^2-m+1$ points in which at most $m$ blocks are changed at each point.
+\item[\textup{(c)}] If two Steiner triple systems differ in at most two triples at each point, they differ by Pasch switches on disjoint sets of points.
+\end{enumerate}
+\end{corollary}
+
+For projective planes, the question whether $N\ge m^2-m+1$ can be weakened leads to an old problem of Bruck \cite{Bru73}: can the points and lines of $\mathrm{PG}(3,q)$ be extended to a projective plane of order $q(q+1)$? Here the lines of the space become lines of the plane, and new points are added to them.
+
+\begin{theorem}\label{thm:planes}
+Let $m\ge2$ and $N=m^2-m$. The following are equivalent.
+\begin{enumerate}
+\item[\textup{(i)}] There are two different projective planes of order $N$ on the same points in which at most $m$ lines are changed at each point.
+\item[\textup{(ii)}] $m=2$, or $q=m-1$ is a prime power and the points and lines of $\mathrm{PG}(3,q)$ extend to a projective plane of order $q(q+1)$.
+\end{enumerate}
+\end{theorem}
+
+For $m=2$ two Fano planes on seven points that share exactly the three lines on one point are an example. So the bound is exact for $m=2$. It is not exact for $m=3$, because there is no plane of order $6$ \cite{Tar00}. It is not exact for $m=4$, because $\mathrm{PG}(3,3)$ does not extend to a plane of order $12$, by Hall and Roth \cite{HR84} with a correction by Prince \cite{Pri99}. For $m=6$ the order would be $30$, which the theorem of Bruck and Ryser excludes \cite{BR49}. The first open case is $m=5$, where $N=20$. Prince \cite{Pri01} has a partial result there. In all known planes of order $N>2$, no exchange reaches the bound, since $q(q+1)$ is not a prime power for $q\ge2$.
+
+\begin{theorem}\label{thm:srg}
+Let $A$ and $B$ be strongly regular graphs with the same parameters $(v,k,\lambda,\mu)$ on the same vertices and with the same edges outside a set $S$. Let $M=\max(\lambda,\mu)$, and suppose that each vertex has at most $m$ neighbours in $S$ in the graph $A$. If
+\[
+k-m>M(m^2-m+1),
+\]
+then some permutation that fixes each vertex outside $S$ is an isomorphism from $A$ to $B$. The same holds for $k$-regular graphs in which two adjacent vertices have $\lambda$ common neighbours and two nonadjacent ones have $\mu$ or none, provided that $m<\mu$. This includes all distance-regular graphs with $\mu>m$.
+\end{theorem}
+
+There is no condition on the size of $S$. The earlier condition was $Mm^2+1<k$ with $m\ge2$ \cite{Eam40}. The two agree if $M=1$, and the new one is weaker if $M>1$. In the Higman--Sims graph, with parameters $(100,22,0,6)$, we can now take $m=2$, which the old one did not allow. For a Moore graph of degree $57$ both give $m=7$.
+
+\subsection*{Generalised quadrangles and hexagons}
+
+Here two points that were on no common line can become collinear when lines are replaced. So it is not clear that $\mathcal T$ and $\mathcal T'$ join the same pairs. On the other hand there are no triangles, so a set of pairwise collinear points lies on a line. Only the first step is needed, and the bound does not involve $s$.
+
+\begin{theorem}\label{thm:gq}
+Let $s,t\ge1$. Let $\mathcal L$ and $\mathcal L'$ be the line sets of two generalised quadrangles of order $(s,t)$ on the same points. If at each point fewer than $(t+1)/2$ lines of $\mathcal L'$ are missing from $\mathcal L$, then $\mathcal L=\mathcal L'$.
+\end{theorem}
+
+\begin{proposition}\label{prop:gq}
+There are two different quadrangles of order $(s,t)$ on the same points with exactly $(t+1)/2$ lines changed at each point for $(s,t)=(3,5)$, $(7,9)$, for $s=1$ and every odd $t$, and for $t=1$ and every $s$.
+\end{proposition}
+
+\begin{theorem}\label{thm:gh}
+Let $s\ge2$. Let $\mathcal L$ and $\mathcal L'$ be the line sets of two generalised hexagons of order $(s,t)$ on the same points. If at each point at most $(t-1)/3$ lines of $\mathcal L'$ are missing from $\mathcal L$, then $\mathcal L=\mathcal L'$.
+\end{theorem}
+
+\subsection*{Nets and the theorem on 49 branches}
+
+If the blocks of $\mathcal T$ fall into $m$ parallel classes, one can do slightly better.
+
+\begin{proposition}\label{prop:net}
+Let $\mathcal T$ be a union of $m$ classes, each of which is a partition of $X$, and let two blocks share at most one point. If any two points of $K$ lie in a common block of $\mathcal T$, then $K$ is contained in a block of $\mathcal T$ or $|K|\le(m-1)^2$.
+\end{proposition}
+
+This is Bruck's bound for nets \cite{Bru63}. Equality is possible if $m-1$ is a prime power. Remove from $\mathrm{PG}(3,q)$ the points on a fixed line, the planes through it, and the lines that meet it. What is left of the point--plane exchange has blocks of $q^2$ lines, $q+1$ at each line. These are the derivable nets of Ostrom \cite{Ost64}, in the description by Johnson \cite{Joh90}.
+
+Erase $m$ branches at a vertex of a Moore graph of degree $57$. Two leaves of the remaining branches that are left without a common neighbour must have one in an erased branch. The neighbourhoods of the erased leaves are therefore blocks with $57-m$ points in $m$ classes, and Proposition~\ref{prop:net} gives uniqueness if $57-m>(m-1)^2$. This allows seven erased branches. For eight, $57-8=49=7^2$ is the case of equality. Nets alone do not decide it, and \cite{Eam35} settles it with the edges between erased vertices. So the theorem on $49$ kept branches lies one step beyond what the general theorem gives.
+
+\subsection*{Related work}
+For $M=1$ Theorem~\ref{thm:main} is known. The points of $K$ then correspond to sets of at most $m$ blocks that pairwise share exactly one element, and the bound is Deza's \cite{Dez74}. In the theory of intersection graphs of linear hypergraphs, cliques with at least $m^2-m+2$ vertices are called large, and it is known that they belong to every representation (see the survey \cite{NP18}). For general $M$ the theorem follows from a theorem of F\"uredi \cite{Fur81} on the largest degree of an intersecting hypergraph. We give a direct proof. Ray-Chaudhuri and Sprague \cite{RS76} characterised the structure of points and lines of projective spaces in similar terms, and Theorem~\ref{thm:equal} could probably be derived from their work. The designs that Theorem~\ref{thm:equal} asks for in the case of planes were studied by Bruck, Hall, Roth and Prince under the name of covering sets of spreads. That exchanges in triple systems with two blocks at each point are unions of Pasch switches may well be known. For $m=2$ it is close to Whitney's theorem that $K_3$ and $K_{1,3}$ are the only connected graphs with the same line graph that differ. An arc with more than $(q+2)/2$ points in $\mathrm{PG}(2,q)$, $q$ even, lies in at most one hyperoval; this is well known, and Theorem~\ref{thm:gq} gives another proof. We found no earlier version of Theorems~\ref{thm:equal}, \ref{thm:planes}, \ref{thm:srg}, \ref{thm:gq} and \ref{thm:gh} in a dozen searches, and we make no claim of priority. We have not seen the full text of \cite{Bru73,Dez74,Gan71,HR84,Joh90,Ost64,Pri99,Pri01,RS76}, and we rely on abstracts and on quotations by others.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Suppose that $K$ is not empty and not contained in a block. For a block $T$ let $a_T=|K\cap T|$. Choose $B\in\mathcal T$ with $a=a_B$ as large as possible. Then $a\ge1$. For $T\ne B$ let $d_T=|K\cap B\cap T|\le M$ and $g_T=|(K\cap T)\setminus B|$. So $d_T+g_T\le a$. Let $c=a/m$.
+
+Each point of $K\cap B$ is on at most $m-1$ blocks other than $B$. Hence
+\begin{equation}\label{eq:d}
+\sum_{T\ne B}d_T\le a(m-1).
+\end{equation}
+Let $z\in K\setminus B$. Each of the $a$ points of $K\cap B$ lies together with $z$ in some block, so $s_z=\sum_{T\ni z}d_T\ge a$. There are at most $m$ blocks on $z$. So $a\le Mm$, that is, $c\le M$, and $\sum_{T\ni z}d_T^2\ge s_z^2/m$. In particular $m\ge2$, because for $m=1$ all $d_T$ vanish by \eqref{eq:d}. As $a\ge2c$, it follows that
+\[
+\sum_{T\ni z}d_T(a-2c+d_T)\ \ge\ (a-2c)s_z+\frac{s_z^2}m\ \ge\ (a-2c)a+ca\ =\ a(a-c).
+\]
+We sum this over all $z\in K\setminus B$ and use $g_T\le a-d_T$:
+\[
+|K\setminus B|\,a(a-c)\le\sum_{T\ne B}d_T\,(a-2c+d_T)\,g_T\le\sum_{T\ne B}d_T\,(a-2c+d_T)(a-d_T)\le(a-c)^2\sum_{T\neq B}d_T .
+\]
+The last step holds because $(a-2c+d)(a-d)=(a-c)^2-(d-c)^2$. With \eqref{eq:d} we get $|K\setminus B|\le(m-1)(a-c)$. Since $a=cm$,
+\[
+|K|\le cm+(m-1)^2c=c(m^2-m+1)\le M(m^2-m+1).\qedhere
+\]
+\qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:unique}]
+By Theorem~\ref{thm:main} each block $T\in\mathcal T$ is contained in some $T'\in\mathcal T'$, and $T'$ is contained in some $T''\in\mathcal T$. Since $|T|>M$, we have $T''=T$ and so $T'=T$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+Let $q=m-1$ and consider the point--plane exchange. Two lines have a common point if and only if they lie in a common plane, and then both are unique. Each line has $q+1=m$ points and lies in $q+1$ planes. Each point is on $q^2+q+1=m^2-m+1$ lines, and each plane contains as many. For larger $M$ replace each element of $X$ by $M$ copies.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:net}]
+Suppose that $K$ is in no block. Let $B$ be a block and $z\in K\setminus B$. The block on $z$ in the class of $B$ is disjoint from $B$. The other $m-1$ blocks on $z$ cover $K\cap B$ and share at most one point with $B$. So $|K\cap B|\le m-1$. The $m$ blocks on a point of $K$ cover $K$, and therefore $|K|\le1+m(m-2)=(m-1)^2$.
+\end{proof}
+
+\section{The case of equality}
+
+We prove Theorem~\ref{thm:equal}. Let $q=m-1$. No block of one family is contained in a block of the other, as all sizes are equal.
+
+\medskip\noindent\textbf{Each block carries a projective plane.} Let $K\in\mathcal T'$. If $T\in\mathcal T$ and $z\in K\setminus T$, the blocks of $\mathcal T$ on $z$ cover $K\cap T$, and each shares at most one point with $T$. So $|K\cap T|\le m$. The at most $m$ blocks on a point $x\in K$ cover the other $m(m-1)$ points of $K$. Hence there are exactly $m$ of them, each meets $K$ in exactly $m$ points, and they share only $x$. So the sets $K\cap T$ with more than one point are the lines of a projective plane of order $q$ on $K$ (a triangle if $q=1$). In particular any two sets $K\cap T_1$ and $K\cap T_2$ that are not empty have a common point.
+
+\medskip\noindent\textbf{Meeting is transitive.} Let $T_1,T_2,T_3\in\mathcal T$, $x\in T_1\cap T_2$ and $y\in T_2\cap T_3$. Then $x$ and $y$ lie in some $K\in\mathcal T'$. Both $T_1$ and $T_3$ meet $K$, so they have a common point in $K$.
+
+\medskip\noindent\textbf{The space.} By the last step, $\mathcal T$ splits into parts such that two blocks in the same part always meet, and blocks in different parts are disjoint. Each block of $\mathcal T'$ lies in the union of one part. We consider one part, and we call its blocks \emph{points} and the elements of $X$ in their union \emph{lines}. Each line is on $q+1$ points, and two points are on exactly one line. Fix a point $T$. Each of the $q^2+q+1$ lines on it has $q$ other points. So the number of points is $1+q(q^2+q+1)=q^3+q^2+q+1$.
+
+Let $x$ and $y$ be two lines with a common point $T$, and let $K\in\mathcal T'$ contain both. Let $u$ be a line that meets $x$ and $y$ in points $D\ne T$ and $E\neq T$ with $D\ne E$. Then $D$ and $E$ meet in an element of $K$, and since $u$ is the only common element of $D$ and $E$, we get $u\in K$. Any two elements of $K$ have a common point. This proves the axiom of Veblen and Young: two lines that meet two sides of a triangle, each in two different points, meet each other.
+
+If $q=1$, we have four points, six lines and the graph $K_4$. If $q\ge2$, each line has at least three points, and the structure is a projective space. By the number of its points it has dimension three. So it is $\mathrm{PG}(3,q)$ and $q$ is a prime power \cite{VY10}. Each $K\in\mathcal T'$ is a set of $q^2+q+1$ lines any two of which meet. Such lines are all in a plane or all on a point. The second would make $K$ a block of $\mathcal T$. So $K$ consists of all lines in a plane. Every plane occurs, because two of its lines are joined by a block of $\mathcal T'$. \qed
+
+\section{Designs and graphs}
+
+\begin{proof}[Proof of Corollary~\ref{cor:designs}]
+Let $\mathcal T$ and $\mathcal T'$ be the blocks of $\mathcal D$ missing from $\mathcal D'$ and the reverse. Each pair of points lies in equally many blocks of both, and so does each point. So Corollary~\ref{cor:unique} applies, and shows that both are empty. Part~(a) is the case $n=N+1$, $M=1$.
+
+For (b), take a point--plane exchange with blocks of size $n=m^2-m+1$, let $G$ be the graph in which two elements are adjacent if they lie in a common block, and place $G$ on $v$ vertices, where $v\equiv1\pmod{n(n-1)}$ is large. In the complement of $G$ all degrees are divisible by $n-1$, the number of edges is divisible by $\binom n2$, and all but boundedly many pairs at each vertex are adjacent. Such a graph can be decomposed into complete graphs $K_n$ if $v$ is large enough, by a theorem of Gustavsson; a proof is in \cite{BKLO16}. Together with either side of the exchange, this gives two Steiner systems. (Ganter \cite{Gan71} studied such embeddings of partial Steiner systems earlier.)
+
+Part~(c) is Theorem~\ref{thm:equal} with $m=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:planes}]
+Assume (i), and let $\mathcal T$ and $\mathcal T'$ be the sets of changed lines. They have no common block, and all blocks have $N+1=m^2-m+1$ points. By Theorem~\ref{thm:equal} they form disjoint point--plane exchanges with $q=m-1$. Two lines of a plane always meet, so there is only one exchange. Suppose that $m\geq3$. The lines in $\mathcal T$ are the points of $\mathrm{PG}(3,q)$, and the points of the plane on them are the lines of $\mathrm{PG}(3,q)$. So the dual plane, which has order $N=q(q+1)$, contains the points and lines of $\mathrm{PG}(3,q)$ as required.
+
+Conversely, suppose that (ii) holds with $m\ge3$. In the dual of the plane, the points of $\mathrm{PG}(3,q)$ are a set $\mathcal T$ of lines. Each such line has $q^2+q+1$ points, and these are the lines of the space on the given point. So $\mathcal T$ is one side of a point--plane exchange. Replace it by the other side. Again any two points lie on exactly one line, and all lines have $N+1$ points, so we get a second plane of order $N$. At each point $0$ or $q+1=m$ lines are changed. For $m=2$ the four lines of the Fano plane that miss a given point form one side of a Pasch switch.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:srg}]
+Call the vertices outside $S$ \emph{kept}. The \emph{trace} of $a\in S$ is the set of its kept neighbours. The degree and the kept neighbours of a kept vertex $x$ are the same in $A$ and $B$, so $x$ has equally many neighbours in $S$ in both, at most $m$.
+
+Let $x\ne y$ be kept. We claim that they have equally many common neighbours in $S$ in both graphs. For strongly regular graphs this is clear, since the total number and the number of kept ones are the same. In the more general case let $x$ and $y$ be nonadjacent. If they have a kept common neighbour, there are $\mu$ in total in both graphs. If not, all common neighbours are in $S$, so there are at most $m<\mu$, hence none.
+
+So the traces in $A$ and those in $B$ join the same pairs. Two traces share at most $M$ points, and the traces in $A$ have at least $k-m$ points. By Theorem~\ref{thm:main}, each trace in $A$ is contained in a trace in $B$, which is therefore also large and contained in a trace in $A$. As before, all three are equal. Different vertices of $S$ have different traces in $A$. So we get an injective map from $S$ to $S$, which is a permutation. After we rename the vertices of $S$ in $B$, all traces are equal. By the degrees, each vertex now has at most $m$ neighbours in $S$ in $B$ too.
+
+Suppose that $a,b\in S$ are adjacent in $A$ and not in $B$. Let $y$ be in the trace of $a$. The argument above also shows that $y$ and $b$ have equally many common neighbours in $S$ in both graphs. In $A$ there is at least one, namely $a$. So in $B$ there is some $e\in S$ adjacent to $y$ and $b$, and $e\ne a$. There are at most $m$ choices for $e$, and $e$ and $a$ have at most $M$ common neighbours. So $a$ has at most $Mm$ kept neighbours. But $k-m>M(m^2-m+1)\ge Mm$. The case of an edge only in $B$ is the same. So $A=B$.
+\end{proof}
+
+\section{Quadrangles and hexagons}
+
+A \emph{kept} line is one in $\mathcal L\cap\mathcal L'$. Each point is on $t+1$ lines of both quadrangles or hexagons, so the numbers of lines missing in the two directions are equal at each point.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gq}]
+Let $x$ and $y$ be points on a line $\ell\in\mathcal L$. Suppose that no line of $\mathcal L'$ contains both. Then each line $a\in\mathcal L'$ on $x$ meets exactly one line $b\in\mathcal L'$ on $y$, and this gives a bijection between the lines on $x$ and those on $y$. If $a$ and $b$ are both kept, they form a triangle with $\ell$ in the first quadrangle, which is impossible. So for each of the $t+1$ pairs one of the two lines is missing from $\mathcal L$. But fewer than $(t+1)/2$ are missing at $x$, and the same is true at $y$. This is a contradiction.
+
+So the points of each $\ell\in\mathcal L$ are pairwise collinear in the second quadrangle. Since there are no triangles, they lie on one line of $\mathcal L'$, which is $\ell$ by its size. Hence $\mathcal L\subseteq\mathcal L'$, and the two are equal.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gq}]
+For $t=1$ the points form a square grid. Keep the rows, and shift the entries of one row cyclically. Then every column changes. For $s=1$ a quadrangle is a complete bipartite graph. Let $t+1=2m$. Keep two disjoint copies of $K_{m,m}$ and exchange the sides of one of them.
+
+Let $q$ be even, and let $O$ be a hyperoval of $\mathrm{PG}(2,q)$, that is, $q+2$ points no three of which are on a line. The points of the affine space of dimension three, with the lines whose direction is in $O$, form a generalised quadrangle $T_2^*(O)$ of order $(q-1,q+1)$ \cite{PT09}. Two hyperovals that share exactly half of their points give two quadrangles with exactly $(q+2)/2$ lines changed at each point. Such hyperovals exist for $q=4$ and $q=8$. They were found by computer. One of the two is $\{(1,x,x^2)\}\cup\{(0,1,0),(0,0,1)\}$, and the other is printed by the program \texttt{check\_hyperovals.py}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gh}]
+We use the incidence graph of points and lines. In a generalised hexagon it has diameter $6$ and girth $12$. So two vertices at distance less than $6$ are joined by only one path of length less than $6$. A point and a line that are not incident have distance $3$ or $5$. Two points are \emph{opposite} if their distance is $6$. If $u$ and $y$ are opposite, each line $c$ on $y$ has distance $5$ from $u$, and mapping $c$ to the first line on the path from $u$ to $c$ is a bijection from the lines on $y$ to the lines on $u$.
+
+Let $m$ be the largest number of missing lines at a point, so $3m+1\le t$. Let $x$ and $y$ be points on a line $\ell\in\mathcal L$, and suppose that no line of $\mathcal L'$ contains both. Let $\mathcal A$ and $\mathcal C$ be the sets of kept lines on $x$ and $y$, with sizes $p$ and $r$. Both are at least $t+1-m\ge2m+2$.
+
+\medskip\noindent\textbf{Paths with a missing line.} Let $u\ne x$ be a point on a line $a\in\mathcal A$, and let $c\in\mathcal C$. In the first hexagon $u,a,x,\ell,y,c$ is a path of length $5$, and it is the only one of length at most $5$ from $u$ to $c$. It contains $\ell$, which is not kept. So the shortest path from $u$ to $c$ in the second hexagon has a line that is not kept. If this path has length $5$, we write it $u,b,v,d,w,c$. So
+\begin{equation}\label{eq:miss}
+b\ \text{ or }\ d\ \text{ is missing from }\mathcal L.
+\end{equation}
+If the path has length $3$, we write it $u,b,w,c$ and put $d=b$. Length $1$ is impossible because then the path would consist of kept lines.
+
+From now on all distances are in the second hexagon. Let $U$ be a set of points $u$ as above that are opposite $y$, and $W$ a set of points $w\ne y$ on lines of $\mathcal C$ that are opposite $x$. Let $Q$ be a set of pairs $(u,c)$ with $u\in U$ and $c\in\mathcal C$ for which the point $w$ is in $W$. For fixed $u$ the line $c$ is determined by $b$. So at most $m|U|$ pairs in $Q$ have $b$ missing. For fixed $w$ the line $a$ and the point $u$ are determined by $d$, since $w$ is opposite $x$, and $c$ is the line on $w$ and $y$. So at most $m|W|$ pairs have $d$ missing. By \eqref{eq:miss},
+\begin{equation}\label{eq:Q}
+|Q|\le m(|U|+|W|).
+\end{equation}
+
+\medskip\noindent\textbf{First case: $x$ and $y$ have distance $4$.} Let $x,a_0,z,b_0,y$ be the path. If $u\ne x$ is on a line $a\neq a_0$ on $x$, then $u,a,x,a_0,z,b_0,y$ is a path of length $6$ without repetition, so $u$ is opposite $y$. In the same way all points $w\ne y$ on lines $c\ne b_0$ on $y$ are opposite $x$. Let $p'$ and $r'$ be the numbers of lines in $\mathcal A\setminus\{a_0\}$ and $\mathcal C\setminus\{b_0\}$. Take all pairs for $Q$. Here $w\ne y$, because $u$ is opposite $y$. Then \eqref{eq:Q} says $s\,p'r'\le ms(p'+r')$, that is, $(p'-m)(r'-m)\le m^2$. But $p',r'\ge2m+1$, a contradiction.
+
+\medskip\noindent\textbf{Second case: $x$ and $y$ are opposite.} On each line on $x$ there is exactly one point at distance $4$ from $y$. All others except $x$ are opposite $y$. So we can take $|U|=(s-1)p$ and $|W|=(s-1)r$. For $u\in U$ on $a\in\mathcal A$ and $c\in\mathcal C$, suppose that $w$ is not opposite $x$. Then $w$ has distance at most $4$ from the two points $x$ and $u$ of $a$, and so it has distance at most $2$ from some point of $a$. Hence $c$ is the line on $y$ that corresponds to the line $a$ on $x$. So for each $u$ at most one line $c$ is excluded, and $|Q|\ge(s-1)p(r-1)$. As $s\ge2$, \eqref{eq:Q} gives $p(r-1)\le m(p+r)$, or
+\[
+(p-m)(r-m)\le m^2+p .
+\]
+But $(p-m)(r-m)\ge(p-m)(m+2)=m^2+p+(m+1)(p-2m)>m^2+p$, a contradiction.
+
+\medskip
+So points that are collinear in the first hexagon are collinear in the second. As there are no triangles, we can finish as in the proof of Theorem~\ref{thm:gq}.
+\end{proof}
+
+For $s=1$ a bound of this kind would have to be a little different. The Heawood graph is a generalised hexagon of order $(1,2)$, with its vertices as points and its edges as lines. It consists of a cycle with $14$ vertices and seven chords. Another set of seven chords gives a second copy, and exactly one line is changed at each point.
+
+\section{Questions}
+
+\begin{enumerate}
+\item What is the right order of magnitude for projective planes? By Theorem~\ref{thm:planes} the bound $N\ge m^2-m+1$ can hardly be reached. Derivation changes $m=q+1$ lines at each affine point of a plane of order $N=q^2=(m-1)^2$, but many more at some points at infinity.
+\item For which orders are there two quadrangles with exactly half of the lines changed at each point? For $q=16$ a random search among the images of one regular hyperoval found no two that share $9$ of their $18$ points.
+\item What is the right constant for hexagons, and is there a bound for generalised octagons that depends on $t$ only?
+\item What can be said about distance-regular graphs with diameter at least three and $\mu\le m$? Theorem~\ref{thm:gh} treats one such family, with lines in place of vertices.
+\item Is Theorem~\ref{thm:srg} sharp for some strongly regular graphs?
+\end{enumerate}
+
+\section{Formal and computer checks}
+
+The following have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, without unproved assumptions and with only the three standard axioms: Theorem~\ref{thm:main} (\texttt{trace\_bound}), Corollary~\ref{cor:unique} (\texttt{same\_blocks}), Theorem~\ref{thm:srg} (\texttt{restore}), Theorem~\ref{thm:gq} (\texttt{quadrangle\_eq}), Theorem~\ref{thm:gh} (\texttt{hexagon\_eq}), Proposition~\ref{prop:net} (\texttt{net\_bound}), and Corollary~\ref{cor:designs} for designs and planes (\texttt{design\_eq}, \texttt{plane\_eq}), without the statement in (b) that the bound is sharp. Of Theorem~\ref{thm:equal} the case $m=2$ is in Lean, with the Pasch switch written out (\texttt{Ext.pasch}). For general $m$ the following steps are in Lean: any two blocks of a component meet, each element is in exactly $m$ blocks, a component has $q^3+q^2+q+1$ blocks, and the axiom of Veblen and Young holds. The theorem of Veblen and Young itself, which then gives $\mathrm{PG}(3,q)$, is cited. Theorem~\ref{thm:planes} and Propositions~\ref{prop:sharp} and~\ref{prop:gq} are not in Lean. They were proved by hand, and no person has checked them. The program \texttt{check\_exchange.py} checks the point--plane exchange, its doubled form and its form without a line for $q=2$ and $3$, the two Fano planes and the two Heawood graphs. The program \texttt{check\_hyperovals.py} finds the hyperovals for $q=4$ and $8$ and checks that they give quadrangles with half of the lines changed.
+
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{BKLO16} B.~Barber, D.~K\"uhn, A.~Lo and D.~Osthus, \href{https://doi.org/10.1016/j.aim.2015.09.032}{Edge-decompositions of graphs with high minimum degree}, \emph{Adv. Math.} 288 (2016), 337--385.
+\bibitem{BR49} R.~H. Bruck and H.~J. Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.
+\bibitem{Bru63} R.~H. Bruck, \href{https://doi.org/10.2140/pjm.1963.13.421}{Finite nets, II. Uniqueness and imbedding}, \emph{Pacific J. Math.} 13 (1963), 421--457.
+\bibitem{Bru73} R.~H. Bruck, Construction problems in finite projective spaces, in \emph{Finite Geometric Structures and Their Applications}, Cremonese, Rome, 1973, 107--188.
+\bibitem{Dez74} M.~Deza, Solution d'un probl\`eme de Erd\H{o}s--Lov\'asz, \emph{J. Combin. Theory Ser. B} 16 (1974), 166--167.
+\bibitem{Eam35} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/kept-branches}{How many branches determine a Moore graph}, Working Paper No.~35, 2027.
+\bibitem{Eam40} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/strongly-regular-erased}{Erased vertices of strongly regular graphs}, Working Paper No.~40, 2027.
+\bibitem{Fur81} Z.~F\"uredi, \href{https://doi.org/10.1007/BF02579271}{Maximum degree and fractional matchings in uniform hypergraphs}, \emph{Combinatorica} 1 (1981), 155--162.
+\bibitem{Gan71} B.~Ganter, \href{https://doi.org/10.1007/BF01222584}{Endliche Vervollst\"andigung endlicher partieller Steinerscher Systeme}, \emph{Arch. Math.} 22 (1971), 328--332.
+\bibitem{GR00} B.~D. Gray and C.~Ramsay, \href{https://combinatorialpress.com/jcmcc-articles/volume-034/on-the-spectrum-of-steiner-vkt-trades-1/}{On the spectrum of Steiner $(v,k,t)$ trades (I)}, \emph{J. Combin. Math. Combin. Comput.} 34 (2000), 133--158.
+\bibitem{HR84} M.~Hall, Jr. and R.~Roth, \href{https://doi.org/10.1016/0097-3165(84)90016-5}{On a conjecture of R.~H. Bruck}, \emph{J. Combin. Theory Ser. A} 37 (1984), 22--31.
+\bibitem{Joh90} N.~L. Johnson, Derivable nets and $3$-dimensional projective spaces. II. The structure, \emph{Arch. Math.} 55 (1990), 94--104.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{CADE-28}, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in \emph{CPP 2020}, ACM, 2020, 367--381.
+\bibitem{NP18} R.~N. Naik, \href{https://arxiv.org/abs/1809.08472}{Intersection graphs of graphs and hypergraphs: a survey}, arXiv:1809.08472, 2018, revised 2019.
+\bibitem{Ost64} T.~G. Ostrom, \href{https://doi.org/10.2140/pjm.1964.14.1381}{Nets with critical deficiency}, \emph{Pacific J. Math.} 14 (1964), 1381--1387.
+\bibitem{PT09} S.~E. Payne and J.~A. Thas, \emph{Finite Generalized Quadrangles}, 2nd ed., European Math. Soc., 2009.
+\bibitem{Pri99} A.~R. Prince, Projective planes of order $12$ and $\mathrm{PG}(3,3)$, \emph{Discrete Math.} 208/209 (1999), 477--483.
+\bibitem{Pri01} A.~R. Prince, \href{https://www.sciencedirect.com/science/article/pii/S0012365X00004167}{Covering sets of spreads in $\mathrm{PG}(3,q)$}, \emph{Discrete Math.} 238 (2001), 131--136.
+\bibitem{RS76} D.~K. Ray-Chaudhuri and A.~P. Sprague, Characterization of projective incidence structures, \emph{Geom. Dedicata} 5 (1976), 361--376.
+\bibitem{Tar00} G.~Tarry, Le probl\`eme des 36 officiers, \emph{C. R. Assoc. Franc. Av. Sci.} 29 (1900), part 2, 170--203.
+\bibitem{VY10} O.~Veblen and J.~W. Young, \emph{Projective Geometry}, vol.~1, Ginn, Boston, 1910.
+\end{thebibliography}
+\end{document}

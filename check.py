@@ -71,6 +71,10 @@ CHECKS = {
     "balance": ("papers/balanced-colourings/check_balance.py",),
     "conway": ("papers/vertex-transitive/check_conway.py",),
     "erased": ("papers/strongly-regular-erased/check_restore.py",),
+    "forced": (
+        "papers/forced-structure/check_exchange.py",
+        "papers/forced-structure/check_hyperovals.py",
+    ),
     "branches": ("papers/kept-branches/check_branches.py",),
 }
 
