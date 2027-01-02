@@ -17,31 +17,31 @@ noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] (G : Moore V)
 
 /-- How often the pair p meets the neighbours of r, or r itself. -/
-private def weight (p : V × V) (r : V) : ℕ :=
+def rootWeight (p : V × V) (r : V) : ℕ :=
   (if p.1 ∈ G.N r then 1 else 0) + (if p.2 ∈ G.N r then 1 else 0) +
   ((if p.1 = r then 1 else 0) + if p.2 = r then 1 else 0)
 
-private theorem weight_sum (p : V × V) : ∑ r, weight G p r = 116 := by
+theorem rootWeight_sum (p : V × V) : ∑ r, rootWeight G p r = 116 := by
   have one (x : V) : ∑ r, (if x ∈ G.N r then 1 else 0) = 57 := by
     rw [← card_filter,← G.reg x]
     congr 1
     ext r
     simp only [mem_filter,mem_univ,true_and]
     exact ⟨G.symm,G.symm⟩
-  simp only [weight,sum_add_distrib,one,sum_ite_eq,mem_univ,ite_true]
+  simp only [rootWeight,sum_add_distrib,one,sum_ite_eq,mem_univ,ite_true]
   norm_num
 
-private theorem goodRoot (E : Finset (V × V)) (hE : #E ≤ 55) : ∃ r, ∑ p ∈ E, weight G p r ≤ 1 := by
+theorem goodRoot (E : Finset (V × V)) (hE : #E ≤ 55) : ∃ r, ∑ p ∈ E, rootWeight G p r ≤ 1 := by
   by_contra! h
-  have h1 : ∑ r : V, 2 ≤ ∑ r, ∑ p ∈ E, weight G p r := sum_le_sum fun r _ => h r
+  have h1 : ∑ r : V, 2 ≤ ∑ r, ∑ p ∈ E, rootWeight G p r := sum_le_sum fun r _ => h r
   rw [sum_comm] at h1
-  simp only [weight_sum,sum_const,card_univ,G.order,smul_eq_mul] at h1
+  simp only [rootWeight_sum,sum_const,card_univ,G.order,smul_eq_mul] at h1
   omega
 
 /-- The branch of a leaf; any value elsewhere. -/
-private def br (r v : V) : Branch := (Function.invFun (G.leaf r) v).1
+def br (r v : V) : Branch := (Function.invFun (G.leaf r) v).1
 
-private theorem br_leaf (r : V) (x : Label) : br G r (G.leaf r x) = x.1 := by
+theorem br_leaf (r : V) (x : Label) : br G r (G.leaf r x) = x.1 := by
   rw [br,Function.leftInverse_invFun (G.leaf_injective r) x]
 
 /-- An order whose consecutive matchings avoid 54 given pairs of leaves. -/
@@ -53,7 +53,7 @@ private theorem orderFor (r : V) (F : Finset (V × V)) (hF : #F ≤ 54) :
   · exact mem_image.mpr ⟨_,h,by simp only [br_leaf,adv_fst]⟩
   · exact mem_image.mpr ⟨_,h,by simp only [br_leaf,adv_fst]⟩
 
-private theorem adv_turn (r : V) (e : Equiv.Perm Branch) (s : Fin 57) (x : Label) :
+theorem adv_turn (r : V) (e : Equiv.Perm Branch) (s : Fin 57) (x : Label) :
     adv G r (turn e s) x = adv G r e x := by rw [adv,adv,after_turn]
 
 /-- A Moore graph of degree 57 has a Hamilton cycle after any 55 edges
@@ -62,12 +62,12 @@ theorem hamilton_delete_edges (E : Finset (V × V)) (hE : #E ≤ 55) :
     ∃ C : Cycle G, C.S = univ ∧ ∀ p ∈ E, ¬ C.uses p.1 p.2 := by
   classical
   obtain ⟨r,hr⟩ := goodRoot G E hE
-  have each {p} (hp : p ∈ E) : weight G p r ≤ 1 :=
-    (single_le_sum (f := fun p => weight G p r) (fun _ _ => Nat.zero_le _) hp).trans hr
-  have pair {p q} (hp : p ∈ E) (hq : q ∈ E) (wp : 1 ≤ weight G p r) (wq : 1 ≤ weight G q r) :
+  have each {p} (hp : p ∈ E) : rootWeight G p r ≤ 1 :=
+    (single_le_sum (f := fun p => rootWeight G p r) (fun _ _ => Nat.zero_le _) hp).trans hr
+  have pair {p q} (hp : p ∈ E) (hq : q ∈ E) (wp : 1 ≤ rootWeight G p r) (wq : 1 ≤ rootWeight G q r) :
       p = q := by
     by_contra hne
-    have := sum_le_sum_of_subset (f := fun p => weight G p r)
+    have := sum_le_sum_of_subset (f := fun p => rootWeight G p r)
       (show {p,q} ⊆ E by intro z hz; rcases mem_insert.mp hz with rfl|hz
                          · exact hp
                          · exact (mem_singleton.mp hz) ▸ hq)
@@ -79,22 +79,22 @@ theorem hamilton_delete_edges (E : Finset (V × V)) (hE : #E ≤ 55) :
     have hm := G.centre_mem r i
     constructor <;> intro h
     · have := each h
-      simp only [weight,hm,ite_true] at this
+      simp only [rootWeight,hm,ite_true] at this
       split at this <;> omega
     · have := each h
-      simp only [weight,hm,ite_true] at this
+      simp only [rootWeight,hm,ite_true] at this
       split at this <;> omega
   suffices h : ∃ C : Cycle G, C.S = univ ∧ ∀ u v, C.uses u v → Q u v by
     obtain ⟨C,hC,h⟩ := h
     exact ⟨C,hC,fun p hp hu => (h _ _ hu).1 hp⟩
-  have w1 {i : Branch} {v : V} : 1 ≤ weight G (G.centre r i,v) r := by
-    simp only [weight,G.centre_mem r i,ite_true]; omega
-  have w2 {i : Branch} {v : V} : 1 ≤ weight G (v,G.centre r i) r := by
-    simp only [weight,G.centre_mem r i,ite_true]; omega
+  have w1 {i : Branch} {v : V} : 1 ≤ rootWeight G (G.centre r i,v) r := by
+    simp only [rootWeight,G.centre_mem r i,ite_true]; omega
+  have w2 {i : Branch} {v : V} : 1 ≤ rootWeight G (v,G.centre r i) r := by
+    simp only [rootWeight,G.centre_mem r i,ite_true]; omega
   by_cases hx : ∃ x : Label, ¬ Q (G.centre r x.1) (G.leaf r x)
   · -- one edge from a centre to a leaf
     obtain ⟨x,hx⟩ := hx
-    obtain ⟨p,hp,wp,hpx⟩ : ∃ p ∈ E, 1 ≤ weight G p r ∧
+    obtain ⟨p,hp,wp,hpx⟩ : ∃ p ∈ E, 1 ≤ rootWeight G p r ∧
         (p = (G.centre r x.1,G.leaf r x) ∨ p = (G.leaf r x,G.centre r x.1)) := by
       rcases not_and_or.mp hx with h|h
       · exact ⟨_,not_not.mp h,w1,.inl rfl⟩
@@ -113,7 +113,7 @@ theorem hamilton_delete_edges (E : Finset (V × V)) (hE : #E ≤ 55) :
     refine hamilton (G := G) (r := r) e' (Q := Q) (u₀ := G.leaf r x) symm root ?_ (e' 0,0) rfl (.inr ?_)
     · intro y hy
       by_contra hn
-      obtain ⟨q,hq,wq,hqy⟩ : ∃ q ∈ E, 1 ≤ weight G q r ∧
+      obtain ⟨q,hq,wq,hqy⟩ : ∃ q ∈ E, 1 ≤ rootWeight G q r ∧
           (q = (G.centre r y.1,G.leaf r y) ∨ q = (G.leaf r y,G.centre r y.1)) := by
         rcases not_and_or.mp hn with h|h
         · exact ⟨_,not_not.mp h,w1,.inl rfl⟩

@@ -60,7 +60,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Suppose that a Moore graph of diameter two and degree $57$ exists. We prove that it has a cycle of every length from $5$ to its order $3250$, and at least $57!/2$ Hamilton cycles. It still has a Hamilton cycle after any $55$ edges are deleted, which is best possible, and after any $18$ vertices are deleted. No such result can hold for more than $55$ vertices. In the Hoffman--Singleton graph, whose degree is $7$, a computer search finds that any $5=7-2$ vertices or edges can be deleted, which is best possible. The same happens with $k-2$ vertices in all $20$ small primitive strongly regular graphs of degree $k$ that we tried, including the Petersen graph, where deleting any one vertex \emph{creates} a Hamilton cycle. We conjecture that this is true of every primitive strongly regular graph. Lean has checked all of these results about degree $57$. None of this decides whether the degree-$57$ graph exists.
+Suppose that a Moore graph of diameter two and degree $57$ exists. We prove that it has a cycle of every length from $5$ to its order $3250$, and at least $57!/2$ Hamilton cycles. It still has a Hamilton cycle after any $55$ edges are deleted, which is best possible, and after any $18$ vertices are deleted. Many Hamilton cycles survive: at least $54!$ after any $55$ edges are deleted, and at least $37!/10$ after any $18$ vertices. No such result can hold for more than $55$ vertices. In the Hoffman--Singleton graph, whose degree is $7$, a computer search finds that any $5=7-2$ vertices or edges can be deleted, which is best possible. The same happens with $k-2$ vertices in all $20$ small primitive strongly regular graphs of degree $k$ that we tried, including the Petersen graph, where deleting any one vertex \emph{creates} a Hamilton cycle. We conjecture that this is true of every primitive strongly regular graph. Lean has checked all of these results about degree $57$. None of this decides whether the degree-$57$ graph exists.
 \end{abstract}
 
 \section{Introduction}
@@ -83,6 +83,14 @@ $G$ still has a Hamilton cycle after any $55$ edges are deleted.
 $G$ has at least $57!/2$ Hamilton cycles.
 \end{theorem}
 
+\begin{theorem}\label{thm:survive}
+\begin{enumerate}
+\item[(i)] After any $e\le28$ edges of $G$ are deleted, at least $\displaystyle\frac{57!}2\cdot\frac{(56-e)(55-e)}{56\cdot55}$ Hamilton cycles remain.
+\item[(ii)] After any $e$ edges are deleted, where $1\le e\le55$, at least $54!\binom{57-e}2$ Hamilton cycles remain.
+\item[(iii)] After any $s\le18$ vertices are deleted, the remaining graph has at least $(55-s)!/10$ Hamilton cycles.
+\end{enumerate}
+\end{theorem}
+
 Deleting $56$ of the $57$ neighbours of a vertex, or $56$ of the edges at it, leaves a vertex of degree one. So Theorem~\ref{thm:edges} is best possible, and $18$ in Theorem~\ref{thm:delete} cannot be replaced by any number above $55$. Much larger sets can be deleted if they are chosen well. For example, $G$ has a Hamilton cycle after a vertex and all its $57$ neighbours are deleted (Proposition~\ref{prop:ball}).
 
 \subsection*{Background}
@@ -91,7 +99,7 @@ Moore graphs of diameter two are strongly regular. Brouwer and Haemers \cite{BH0
 A $k$-regular graph that stays Hamiltonian after any $k-2$ vertices or edges are deleted is called optimal fault-tolerant Hamiltonian in the literature on networks \cite{CHHT}. We found no work on this property for strongly regular graphs in general or for Moore graphs in particular. We make no claim of priority for any result here.
 
 \subsection*{What a computer has checked}
-Lean~4 has checked Theorems~\ref{thm:main}, \ref{thm:delete}, \ref{thm:edges} and~\ref{thm:count}, the fact that $55$ is best possible for edges, and Proposition~\ref{prop:ball}. The proofs use only Lean's standard axioms. For Theorems~\ref{thm:edges} and~\ref{thm:count} they follow the written proofs below. For Theorem~\ref{thm:delete} the Lean proof is a different one. It chooses the root in another way, runs $56$ disjoint paths through the branches that meet the deleted set, and closes them through the other branches. The written proof in Section~\ref{sec:delete} has not been formalised. It rests on exact calculations for the numbers in Lemma~\ref{lem:return}. Most of the Lean proof of Theorem~\ref{thm:main} was written by the AI agent Astra, whose arguments for lengths from $687$ to $3248$ replace the longer ones in the first version of this note. An earlier version had $20$ edges in Theorem~\ref{thm:edges} and $56!/3$ in Theorem~\ref{thm:count}.
+Lean~4 has checked Theorems~\ref{thm:main}, \ref{thm:delete}, \ref{thm:edges}, \ref{thm:count} and~\ref{thm:survive}, the fact that $55$ is best possible for edges, and Proposition~\ref{prop:ball}. The proofs use only Lean's standard axioms. For Theorems~\ref{thm:edges}, \ref{thm:count} and~\ref{thm:survive}(i),~(ii) they follow the written proofs below. For Theorem~\ref{thm:delete} the Lean proof is a different one. It chooses the root in another way, runs $56$ disjoint paths through the branches that meet the deleted set, and closes them through the other branches. Theorem~\ref{thm:survive}(iii) rests on that proof, and we only outline it in Section~\ref{sec:survive}. The written proof in Section~\ref{sec:delete} has not been formalised. It rests on exact calculations for the numbers in Lemma~\ref{lem:return}. Most of the Lean proof of Theorem~\ref{thm:main} was written by the AI agent Astra, whose arguments for lengths from $687$ to $3248$ replace the longer ones in the first version of this note. An earlier version had $20$ edges in Theorem~\ref{thm:edges} and $56!/3$ in Theorem~\ref{thm:count}.
 
 \subsection*{Outline}
 We fix a vertex and follow matchings round its branches. This covers almost everything by disjoint cycles (Section~\ref{sec:laps}), and small changes merge them (Section~\ref{sec:tools}). With all $57$ branches this works for every cyclic order (Section~\ref{sec:ham}). That freedom gives the results on edges and on the number of Hamilton cycles. When vertices are deleted, a random order of the branches makes the cycles few. The new tool there is a change at three consecutive branches. It deletes a vertex and removes two cycles at once, so deletions help the merging.
@@ -288,6 +296,51 @@ A centre has only two neighbours on $H$. So every branch contains a leaf whose t
 \frac{57!\cdot3192}{114\cdot56}=\frac{57!}2 .\qedhere
 \]
 \end{proof}
+
+\section{How many Hamilton cycles survive}\label{sec:survive}
+
+Lemma~\ref{lem:order} gives one good order. We now count the good orders. Here an \emph{order} of $57$ objects is a list $v_0,\dots,v_{56}$, and $v_{56}$ and $v_0$ also count as consecutive.
+
+\begin{lemma}\label{lem:manyorders}
+Let $B$ be a set of $b\le54$ pairs from a set of $57$ objects. Then at least
+\[
+57!\cdot\frac{(56-b)(55-b)}{56\cdot55}
+\]
+orders have no consecutive pair in $B$. Equality holds if all pairs in $B$ contain the same object.
+\end{lemma}
+\begin{proof}
+We use induction on $b$. The case $b=0$ is clear. Let $B$ have $b\le53$ pairs, let $\{u,v\}\notin B$ be a further pair, and call an order \emph{good} if it has no consecutive pair in $B$. Let $n$ be the number of good orders in which $u$ and $v$ are not consecutive.
+
+Take a good order in which $v$ comes directly after $u$. Name the objects $u=w_0,v=w_1,w_2,\dots,w_{56}$ cyclically from $u$ on. For $2\le k\le55$, reverse $w_1,\dots,w_k$. This replaces the consecutive pairs $\{u,v\}$ and $\{w_k,w_{k+1}\}$ by $\{u,w_k\}$ and $\{v,w_{k+1}\}$. For different $k$ these new pairs are different. So for at least $54-b$ values of $k$ neither is in $B$, and the new order is one of the $n$ orders. The new order determines the old one: $u$ has not moved, the new place of $v$ gives $k$, and the reversal can be undone. So at most $n/(54-b)$ good orders have $v$ directly after $u$. By symmetry the same holds for $u$ directly after $v$. Hence the number of good orders is at most
+\[
+n+\frac{2n}{54-b}=n\cdot\frac{56-b}{54-b}.
+\]
+So adding the pair $\{u,v\}$ keeps at least a fraction $(54-b)/(56-b)$ of the good orders. By induction
+\[
+n\ge57!\cdot\frac{(56-b)(55-b)}{56\cdot55}\cdot\frac{54-b}{56-b}=57!\cdot\frac{(55-b)(54-b)}{56\cdot55},
+\]
+which is the claim for $b+1$.
+
+If all $b$ pairs contain the object $u$, an order is good when both neighbours of $u$ are among the other $56-b$ objects. The fraction of such orders is exactly $\frac{(56-b)(55-b)}{56\cdot55}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:survive}(i) and (ii)]
+(i) Give points as in the proof of Theorem~\ref{thm:edges}. As $28\cdot116=3248<3250$, some vertex $r$ gets no point. Take it as the root. Then all deleted edges join leaves of different branches. By Lemma~\ref{lem:manyorders} at least $57!\,(56-e)(55-e)/(56\cdot55)$ orders have no deleted edge in their $F$. For these orders every Hamilton cycle in Proposition~\ref{prop:ham} avoids the deleted edges. Now count as in the proof of Theorem~\ref{thm:count}, using only these orders.
+
+(ii) Choose the root as in the proof of Theorem~\ref{thm:edges}. That proof singles out one deleted edge: the edge between a centre and a leaf if there is one, and any deleted edge otherwise. It shows that every order of the branches for which none of the other $e-1$ deleted edges is in $F$ gives a Hamilton cycle without deleted edges, with all its edges between leaves in $F$. By Lemma~\ref{lem:manyorders} there are at least $57!\,(57-e)(56-e)/(56\cdot55)$ such orders, and each Hamilton cycle comes from at most $114$ of them. Since $57!=57\cdot56\cdot55\cdot54!$, this gives at least
+\[
+\frac{57!\,(57-e)(56-e)}{56\cdot55\cdot114}=54!\,\frac{(57-e)(56-e)}2
+\]
+Hamilton cycles.
+\end{proof}
+
+\begin{proof}[Outline of the proof of Theorem~\ref{thm:survive}(iii)]
+This follows the Lean proof of Theorem~\ref{thm:delete}. That proof chooses a root and covers the remaining vertices of at most $s+2$ branches, apart from one centre, by $56$ disjoint paths. These paths start in one branch, and can be continued into any branch $q$ that has not been used. At least $55-s$ branches are free, and we visit them in any order that starts with $q$. Each order closes the paths to at most $(56+\rho)/2$ cycles, where $\rho$ is the number of leaves of the starting branch that return after one round. The cycles can be merged as soon as there are fewer of them than branches available for merging, and for this $\rho\le18$ is enough.
+
+Fix $q$ and take a random order of the other free branches. The mean of $\rho$ is at most $56\cdot0.268<15.01$. So $\rho\ge19$ has probability less than $4/5$, and at least one fifth of the orders work. Together, for all $q$, at least $(55-s)!/5$ orders of the free branches each give a Hamilton cycle. Every free branch has a leaf that is not next to its centre on the cycle. So the cycle shows which free branches are consecutive, and it determines the order up to reversal. Hence there are at least $(55-s)!/10$ different Hamilton cycles.
+\end{proof}
+
+These numbers count only cycles that come from one root, so the true numbers are probably much larger. We do not know how many pairwise edge-disjoint Hamilton cycles $G$ must have. There are at most $28$, since the degree is $57$.
 
 \section{Deleting vertices}\label{sec:delete}
 

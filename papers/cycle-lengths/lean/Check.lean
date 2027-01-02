@@ -10,3 +10,7 @@ import MooreWindows
 #print axioms MooreWindows.Short.Moore.deleteEdges
 #print axioms MooreWindows.Short.no_hamilton_delete_star
 #print axioms MooreWindows.Short.Moore.halfFactorial
+#print axioms MooreWindows.Short.Ring.many_avoid
+#print axioms MooreWindows.Short.Moore.countFewEdges
+#print axioms MooreWindows.Short.Moore.countEdges
+#print axioms MooreWindows.Short.Moore.countVertices

@@ -14,10 +14,10 @@ open MooreWindows.Short.Ring
 noncomputable section
 variable {V : Type} [Fintype V] [DecidableEq V] {G : Moore V} {r : V}
 
-private theorem inFilter {α : Type*} [Fintype α] {p : α → Prop} [DecidablePred p] {x : α} :
+theorem inFilter {α : Type*} [Fintype α] {p : α → Prop} [DecidablePred p] {x : α} :
     x ∈ univ.filter p ↔ p x := by simp
 
-private theorem outside {α : Type*} [Fintype α] [DecidableEq α] {p : α → Prop} [DecidablePred p]
+theorem outside_filter {α : Type*} [Fintype α] [DecidableEq α] {p : α → Prop} [DecidablePred p]
     {S : Finset α} (h : ∀ x ∈ S, ¬ p x) : S ⊆ (univ.filter p)ᶜ :=
   fun x hx => mem_compl.mpr (fun hh => h x hx (inFilter.mp hh))
 
@@ -227,7 +227,7 @@ theorem after_determines {e d : Equiv.Perm Branch} (h : after e = after d) (h0 :
     rw [← after_e,← after_e,h]; exact congrArg _ hp)
 
 /-- Count pairs by the value of f: few first entries, then few second ones. -/
-private theorem double {α β γ : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
+theorem double {α β γ : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
     [DecidableEq γ] (f : α × β → γ) (m n : ℕ)
     (hm : ∀ p, #(univ.filter fun a => ∃ b, f (a,b) = f p) ≤ m)
     (hn : ∀ p, #(univ.filter fun b => f (p.1,b) = f p) ≤ n) :
@@ -291,7 +291,7 @@ theorem half_factorial (G : Moore V) (r : V) :
     (by
       intro p
       have sub : Fits.used G r p.1 (C p.1 p.2) ⊆ (univ.filter fun x => f (p.1,x) = f p)ᶜ := by
-        refine outside fun x hx h => ?_
+        refine outside_filter fun x hx h => ?_
         have same : (C p.1 x).uses = (C p.1 p.2).uses := h
         exact avoids p.1 x (same ▸ Fits.mem_used.mp hx)
       have h1 := (fit p.1 p.2).missing.trans (card_le_card sub)
