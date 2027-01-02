@@ -1,4 +1,4 @@
-"""Exact arithmetic certificate for Part IV of rank-bounds.tex. Run with python3, assertions enabled."""
+"""Exact arithmetic certificate for Section 9 of rank-bounds.tex. Run with python3, assertions enabled."""
 
 from collections import Counter, defaultdict
 from fractions import Fraction as F
