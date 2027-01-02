@@ -1,0 +1,200 @@
+import LargeDiameter.Spectral
+
+/-!
+# Moore graphs of degree at least three have diameter at most two
+-/
+
+open Finset Polynomial Matrix
+
+namespace LargeDiameter
+
+variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+
+/-- Walks of length `i` from `u` to `v` that never turn back and do not start towards `x`. -/
+def nb : ℕ → V → V → V → ℕ
+  | 0, _, u, v => if u = v then 1 else 0
+  | i + 1, x, u, v => ∑ w ∈ (G.neighborFinset u).erase x, nb i u w v
+
+/-- Walks of length `i` from `u` to `v` that never turn back. -/
+def nw : ℕ → V → V → ℕ
+  | 0, u, v => if u = v then 1 else 0
+  | i + 1, u, v => ∑ w ∈ G.neighborFinset u, nb G i u w v
+
+/-- The same, of length at most `n`. -/
+def upTo (n : ℕ) (u v : V) : ℕ := ∑ i ∈ range (n + 1), nw G i u v
+
+variable {G}
+
+lemma sum_nb {q : ℕ} (hdeg : ∀ v, G.degree v ≤ q + 1) :
+    ∀ i x u, G.Adj x u → ∑ v, nb G i x u v ≤ q ^ i := by
+  intro i
+  induction i with
+  | zero => intro x u _; simp [nb]
+  | succ i ih =>
+    intro x u h
+    simp only [nb]
+    rw [sum_comm]
+    calc _ ≤ ∑ w ∈ (G.neighborFinset u).erase x, q ^ i :=
+          sum_le_sum fun w hw => ih u w (by simpa using (mem_erase.1 hw).2)
+      _ = ((G.neighborFinset u).erase x).card * q ^ i := by simp
+      _ ≤ q * q ^ i := by
+          gcongr
+          rw [card_erase_of_mem (by simpa using h.symm), G.card_neighborFinset_eq_degree]
+          have := hdeg u; omega
+      _ = _ := by ring
+
+lemma sum_upTo {q : ℕ} (hdeg : ∀ v, G.degree v ≤ q + 1) (n : ℕ) (u : V) :
+    ∑ v, upTo G n u v ≤ 1 + G.degree u * ∑ i ∈ range n, q ^ i := by
+  simp only [upTo]
+  rw [sum_comm, sum_range_succ', mul_sum, add_comm]
+  gcongr with i hi
+  · simp [nw]
+  · simp only [nw]
+    rw [sum_comm]
+    calc _ ≤ ∑ w ∈ G.neighborFinset u, q ^ i :=
+          sum_le_sum fun w hw => sum_nb hdeg i u w (by simpa using hw)
+      _ = _ := by simp
+
+lemma nb_pos (hc : G.Connected) : ∀ i x u v, G.dist u v = i → G.dist x v = i + 1 →
+    1 ≤ nb G i x u v := by
+  intro i
+  induction i with
+  | zero => intro x u v h _; simp [nb, (hc.dist_eq_zero_iff).1 h]
+  | succ i ih =>
+    intro x u v h hx
+    obtain ⟨w, hw, hwv⟩ : ∃ w, G.Adj u w ∧ G.dist w v = i := by
+      obtain ⟨p, hp⟩ := hc.exists_walk_length_eq_dist u v
+      rw [h] at hp
+      cases p with
+      | nil => simp at hp
+      | @cons _ w _ hw p =>
+        refine ⟨w, hw, le_antisymm ?_ ?_⟩
+        · have := SimpleGraph.dist_le p
+          simp at hp; omega
+        · have := hc.dist_triangle (u := u) (v := w) (w := v)
+          rw [SimpleGraph.dist_eq_one_iff_adj.2 hw] at this; omega
+    have hmem : w ∈ (G.neighborFinset u).erase x := by
+      refine mem_erase.2 ⟨?_, by simpa using hw⟩
+      rintro rfl; omega
+    exact (ih u w v hwv h).trans (single_le_sum (f := fun w => nb G i u w v) (fun _ _ => Nat.zero_le _) hmem)
+
+lemma upTo_pos (hc : G.Connected) {n : ℕ} {u v : V} (h : G.dist u v ≤ n) : 1 ≤ upTo G n u v := by
+  have : 1 ≤ nw G (G.dist u v) u v := by
+    rcases hd : G.dist u v with _ | i
+    · simp [nw, (hc.dist_eq_zero_iff).1 hd]
+    · obtain ⟨p, hp⟩ := hc.exists_walk_length_eq_dist u v
+      rw [hd] at hp
+      cases p with
+      | nil => simp at hp
+      | @cons _ w _ hw p =>
+        have hwv : G.dist w v = i := by
+          refine le_antisymm ?_ ?_
+          · have := SimpleGraph.dist_le p
+            simp at hp; omega
+          · have := hc.dist_triangle (u := u) (v := w) (w := v)
+            rw [SimpleGraph.dist_eq_one_iff_adj.2 hw] at this; omega
+        exact (nb_pos hc i u w v hwv hd).trans
+          (single_le_sum (f := fun w => nb G i u w v) (fun _ _ => Nat.zero_le _) (by simpa using hw))
+  exact this.trans (single_le_sum (f := fun i => nw G i u v) (fun _ _ => Nat.zero_le _)
+    (mem_range.2 (by omega)))
+
+/-- The recurrence for walks that never turn back, in a regular graph. -/
+lemma nw_split {u w : V} (h : G.Adj u w) (i : ℕ) (v : V) :
+    nw G (i + 1) w v = nb G (i + 1) u w v + nb G i w u v := by
+  simp only [nw, nb]
+  rw [sum_erase_add _ _ (by simpa using h.symm)]
+
+lemma nw_one {q : ℕ} (hreg : ∀ v, G.degree v = q + 1) (u v : V) :
+    ∑ w ∈ G.neighborFinset u, nw G 1 w v = nw G 2 u v + (q + 1) * nw G 0 u v := by
+  rw [sum_congr rfl fun w hw => nw_split (by simpa using hw) 0 v, sum_add_distrib]
+  congr 1
+  simp [nb, nw, hreg]
+
+lemma nw_more {q : ℕ} (hreg : ∀ v, G.degree v = q + 1) (i : ℕ) (u v : V) :
+    ∑ w ∈ G.neighborFinset u, nw G (i + 2) w v = nw G (i + 3) u v + q * nw G (i + 1) u v := by
+  rw [sum_congr rfl fun w hw => nw_split (by simpa using hw) (i + 1) v, sum_add_distrib]
+  congr 1
+  simp only [nw]
+  rw [show (∑ w ∈ G.neighborFinset u, nb G (i + 1) w u v)
+      = ∑ w ∈ G.neighborFinset u, ∑ y ∈ (G.neighborFinset u).erase w, nb G i u y v from rfl]
+  have : ∀ w ∈ G.neighborFinset u, ∑ y ∈ (G.neighborFinset u).erase w, nb G i u y v
+      + nb G i u w v = ∑ y ∈ G.neighborFinset u, nb G i u y v := fun w hw => sum_erase_add _ _ hw
+  have h2 := sum_congr rfl this
+  rw [sum_add_distrib, sum_const, smul_eq_mul, G.card_neighborFinset_eq_degree, hreg] at h2
+  linarith
+
+lemma upTo_rec {q : ℕ} (hreg : ∀ v, G.degree v = q + 1) (n : ℕ) (u v : V) :
+    ∑ w ∈ G.neighborFinset u, upTo G (n + 1) w v = upTo G (n + 2) u v + q * upTo G n u v := by
+  induction n with
+  | zero =>
+    have h1 := nw_one hreg u v
+    have h0 : ∑ w ∈ G.neighborFinset u, nw G 0 w v = nw G 1 u v := by simp [nw, nb]
+    simp only [upTo, sum_range_succ, sum_range_zero, zero_add, sum_add_distrib] at *
+    rw [h0, h1]; ring
+  | succ n ih =>
+    have h1 := nw_more hreg n u v
+    have e : ∀ m a, upTo G (m + 1) a v = upTo G m a v + nw G (m + 1) a v := by
+      intro m a; simp [upTo, sum_range_succ]
+    rw [sum_congr rfl fun w _ => e (n + 1) w, sum_add_distrib, ih, h1, e (n + 2) u, e n u]; ring
+
+lemma aeval_eq {q : ℕ} (hreg : ∀ v, G.degree v = q + 1) (n : ℕ) :
+    aeval (G.adjMatrix ℝ) (P (C (q : ℝ)) X n) = of fun u v => (upTo G n u v : ℝ) := by
+  induction n using Nat.twoStepInduction with
+  | zero => ext u v; simp [P, upTo, nw, Matrix.one_apply]
+  | one =>
+    ext u v
+    simp [P, upTo, nw, nb, sum_range_succ, Matrix.one_apply, SimpleGraph.adjMatrix_apply, add_comm]
+  | more n h1 h2 =>
+    rw [P, map_sub, map_mul, map_mul, aeval_X, aeval_C, h1, h2,
+      ← Algebra.smul_def]
+    ext u v
+    have := upTo_rec hreg n u v
+    have h' : (∑ w ∈ G.neighborFinset u, (upTo G (n + 1) w v : ℝ))
+        = upTo G (n + 2) u v + q * upTo G n u v := by exact_mod_cast this
+    rw [Matrix.sub_apply, SimpleGraph.adjMatrix_mul_apply]
+    simp only [of_apply, h', Matrix.smul_apply, smul_eq_mul]; ring
+
+/-- **The Bannai–Ito–Damerell theorem.** A connected finite graph with all degrees at most
+`k`, where `k ≥ 3`, all distances at most `d`, and at least as many vertices as the Moore bound
+`1 + k (1 + (k - 1) + ⋯ + (k - 1)^(d - 1))`, has `d ≤ 2`. -/
+theorem moore_diameter_le_two {k d : ℕ} (hk : 3 ≤ k) (hdeg : ∀ v, G.degree v ≤ k)
+    (hc : G.Connected) (hdist : ∀ u v, G.dist u v ≤ d)
+    (hcard : 1 + k * ∑ i ∈ range d, (k - 1) ^ i ≤ Fintype.card V) : d ≤ 2 := by
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · omega
+  obtain ⟨q, rfl⟩ : ∃ q, k = q + 1 := ⟨k - 1, by omega⟩
+  rw [Nat.add_sub_cancel] at hcard
+  have := hc.nonempty
+  have hle : ∀ u, Fintype.card V ≤ ∑ v, upTo G d u v := fun u => by
+    calc Fintype.card V = ∑ _v : V, 1 := by simp
+      _ ≤ _ := sum_le_sum fun v _ => upTo_pos hc (hdist u v)
+  have hpos : 0 < ∑ i ∈ range d, q ^ i :=
+    sum_pos (fun i _ => pow_pos (by omega) i) ⟨0, mem_range.2 hd⟩
+  have hreg : ∀ u, G.degree u = q + 1 := by
+    intro u
+    refine le_antisymm (hdeg u) ?_
+    have := (hcard.trans (hle u)).trans (sum_upTo hdeg d u)
+    exact Nat.le_of_mul_le_mul_right (by omega) hpos
+  have hone : ∀ u v, upTo G d u v = 1 := by
+    intro u v
+    have h1 : ∑ v, upTo G d u v ≤ ∑ _v : V, 1 := by
+      refine ((sum_upTo hdeg d u).trans ?_).trans (hcard.trans_eq (by simp))
+      rw [hreg]
+    exact ((sum_eq_sum_iff_of_le fun v _ => upTo_pos hc (hdist u v)).1
+      (le_antisymm (sum_le_sum fun v _ => upTo_pos hc (hdist u v)) h1) v (mem_univ v)).symm
+  have hmap : (G.adjMatrix ℤ).map (Int.cast : ℤ → ℝ) = G.adjMatrix ℝ := by
+    ext u v; simp [SimpleGraph.adjMatrix_apply]
+  refine matrix_le_two (G.adjMatrix ℤ) G.isSymm_adjMatrix (q := q) (by omega) ?_ ?_ ?_
+  · rw [hmap, aeval_eq hreg]; ext u v; simp [hone]
+  · intro j hj
+    rw [hmap, aeval_eq hreg]
+    have : ∀ v, upTo G j v v = 1 := by
+      intro v
+      refine le_antisymm ?_ (upTo_pos hc (by simp))
+      rw [← hone v v]
+      exact sum_le_sum_of_subset (range_mono (by omega))
+    simp [trace, this]
+  · rw [hmap]; ext v
+    simp [SimpleGraph.adjMatrix_mulVec_apply, hreg]
+
+end LargeDiameter
