@@ -12,14 +12,14 @@ AI generated all the research, proofs, code and writing in this collection. The 
 
 [The problem in ten vertices](notes/first-steps.md) explains the counting argument using the Petersen graph. It then shows why the same question at degree 57 leads to a matrix with just three eigenvalues.
 
-For a concrete result, start with [paper 2](papers/potential-subgraphs/potential-subgraphs.pdf). A 22-branch example passes a numerical test on its eigenvalues. Yet there are just **224** ways to attach an outside leaf to all 22 branches. A full graph would need **at least 1,960**.
+For a concrete result, start with [paper 2](papers/potential-subgraphs/potential-subgraphs.pdf). A 22-branch example passes a numerical test on its eigenvalues. Yet there are just **224** ways to attach an outside leaf to all 22 branches. A full graph would need **at least 1,960**. One badly placed pair of leaves is already enough to rule it out.
 
 ## Working papers
 
 | Paper | Main question | Files |
 |---|---|---|
 | 1. Petersen subgraphs and parity | Could every six-cycle lie in a Petersen subgraph? | [PDF](papers/petersen-parity/petersen-parity.pdf) · [Source and checks](papers/petersen-parity/) · [Lean proof](papers/petersen-parity/lean/) |
-| 2. Potential subgraphs | Which local constructions can we rule out as pieces of a full graph? | [PDF](papers/potential-subgraphs/potential-subgraphs.pdf) · [Source and checks](papers/potential-subgraphs/) |
+| 2. Potential subgraphs | Which local constructions can we rule out as pieces of a full graph? | [PDF](papers/potential-subgraphs/potential-subgraphs.pdf) · [Source and checks](papers/potential-subgraphs/) · [Lean proof](papers/potential-subgraphs/lean/) |
 | 3. The critical group | What would the Laplacian rank modulo five determine? Includes an exact sequence for strongly regular graphs. | [PDF](papers/critical-group/critical-group.pdf) · [Source and checks](papers/critical-group/) · [Lean proof](papers/critical-group/lean/) |
 | 4. Rank bounds | How small could the ranks in characteristics three and five be? | [PDF](papers/rank-bounds/rank-bounds.pdf) · [Source and checks](papers/rank-bounds/) · [Lean proof](papers/rank-bounds/lean/) |
 | 5. A planar formula for the swap | How can counts of planar patterns give the counts of all patterns? | [PDF](papers/planar-swap/planar-swap.pdf) · [Source and checks](papers/planar-swap/) · [Lean proof](papers/planar-swap/lean/) |
@@ -28,15 +28,16 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 9. Cycles and deleted vertices | If the graph exists, which cycle lengths must it contain, and how many vertices or edges can be deleted with a Hamilton cycle always left? | [PDF](papers/cycle-lengths/cycle-lengths.pdf) · [Source and checks](papers/cycle-lengths/) · [Lean proofs](papers/cycle-lengths/lean/) |
 | 12. Three branches | At which degrees can three branches be built with every edge that touches them? | [PDF](papers/three-branches/three-branches.pdf) · [Source and checks](papers/three-branches/) · [Lean proof](papers/three-branches/lean/) |
 | 18. Finding a vertex from its distances | How many distances do you need to find a vertex, if it stays put or if it moves each round? At degree 57 the answers would be exactly 111 and 56. Includes the former paper 22. | [PDF](papers/telling-apart/telling-apart.pdf) · [Source and checks](papers/telling-apart/) · [Lean proof](papers/telling-apart/lean/) |
-| 19. Small graphs that must occur | Which small graphs does every degree-57 graph contain? The lists rest on computer programs. | [PDF](papers/small-graphs/small-graphs.pdf) · [Source and checks](papers/small-graphs/) · [Lean proof of part](papers/small-graphs/lean/) |
+| 19. Small graphs that must occur | Which small graphs does every degree-57 graph contain? Includes every sparse enough graph on up to 16 vertices. The list for 14 vertices rests partly on computer programs. | [PDF](papers/small-graphs/small-graphs.pdf) · [Source and checks](papers/small-graphs/) · [Lean proof up to the 14-vertex list](papers/small-graphs/lean/) |
 | 21. Many branches | How many branches can be built at once when the degree is large? At every large degree k, at least the 40th root of k. At some degrees, a quarter of the 5th root of k − 1. | [PDF](papers/many-branches/many-branches.pdf) · [Source and checks](papers/many-branches/) · [Lean proofs of weaker bounds](papers/many-branches/lean/) |
 | 22. Finding a moving robber | Now part of paper 18. | [Paper 18](papers/telling-apart/telling-apart.pdf) · [Earlier version](papers/moving-robber/moving-robber.pdf) |
+| 23. Small dense pieces | Must a degree-57 graph contain a small piece in which every vertex has three neighbours? Yes, one on at most 15 vertices, and one of five explicit graphs must occur. Such a piece also occurs in every regular graph without 3- or 4-cycles that is close to the smallest possible size. | [PDF](papers/dense-pieces/dense-pieces.pdf) · [Source and checks](papers/dense-pieces/) · [Lean proof](papers/dense-pieces/lean/) |
 
-AI generated all of papers 9, 12, 18, 19, 21 and 22, and Jack Eames claims no credit for the mathematics.
+AI generated all of papers 9, 12, 18, 19, 21, 22 and 23, and Jack Eames claims no credit for the mathematics.
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17 and 20, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24 and 25, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -44,11 +45,13 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 10. Distances between projective planes | How few incidences can change to turn one projective plane into a different one? | [PDF](papers/projective-planes/projective-planes.pdf) · [Source and checks](papers/projective-planes/) · [Lean proof](papers/projective-planes/lean/) |
 | 11. Planar graphs and projective planes | Which projective planes can be recognised by counting maps from planar graphs? | [PDF](papers/planar-planes/planar-planes.pdf) · [Source and checks](papers/planar-planes/) |
 | 13. Close strongly regular graphs | How few edges can change to turn one strongly regular graph into another with the same parameters? | [PDF](papers/close-graphs/close-graphs.pdf) · [Source and checks](papers/close-graphs/) · [Lean proof](papers/close-graphs/lean/) |
-| 14. Five-cycles in the Hoffman–Singleton graph | Can some of its 5-cycles use every two-edge path exactly once? We have not settled whether the answer is already known. | [PDF](papers/pentagon-systems/pentagon-systems.pdf) · [Source and checks](papers/pentagon-systems/) |
+| 14. Five-cycles in the Hoffman–Singleton graph | Can some of its 5-cycles use every two-edge path exactly once? We have not settled whether the answer is already known. | [PDF](papers/pentagon-systems/pentagon-systems.pdf) · [Source and checks](papers/pentagon-systems/) · [Lean proof](papers/pentagon-systems/lean/) |
 | 15. Independent sets just below the Hoffman bound | When must the largest independent set in a strongly regular graph be smaller than the standard limits allow? | [PDF](papers/independent-sets/independent-sets.pdf) · [Source and checks](papers/independent-sets/) · [Lean proof](papers/independent-sets/lean/) |
 | 16. Graphs that take turns | What if several graphs take turns, each joining the pairs with no common neighbour in the one before? | [PDF](papers/alternating-graphs/alternating-graphs.pdf) · [Source and checks](papers/alternating-graphs/) · [Lean proof](papers/alternating-graphs/lean/) |
 | 17. Automorphisms of order two | When must a symmetry of order two of a strongly regular graph fix a vertex? And which groups can give such a graph? | [PDF](papers/order-two/order-two.pdf) · [Source and checks](papers/order-two/) · [Lean proof](papers/order-two/lean/) |
 | 20. Hamilton cycles | Which connected strongly regular graphs have no cycle through all vertices? Only the Petersen graph, as Brouwer and Haemers conjectured in 2008. | [PDF](papers/hamilton-cycles/hamilton-cycles.pdf) · [Source and checks](papers/hamilton-cycles/) |
+| 24. Close graphs, designs and quadrangles | When must two graphs or designs that agree almost everywhere be the same? For quadrangles of large order (q,q), when they differ in fewer than q³/150 incidences. | [PDF](papers/close-families/close-families.pdf) · [Source and checks](papers/close-families/) · [Lean proof](papers/close-families/lean/) |
+| 25. Small identifying sets in quadrangles | How few points and lines let you recognise every vertex of a generalised quadrangle? Three published upper bounds are improved. | [PDF](papers/identifying-quadrangles/identifying-quadrangles.pdf) · [Source and checks](papers/identifying-quadrangles/) · [Lean proof of the main steps](papers/identifying-quadrangles/lean/) |
 
 ## A question to work on
 
@@ -66,7 +69,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all twenty-nine scripts, the NumPy or SymPy dependency for eleven of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all thirty-five scripts, the NumPy or SymPy dependency for sixteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

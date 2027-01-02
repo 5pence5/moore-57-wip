@@ -1,4 +1,4 @@
-"""Finite steps of Proposition 3.1, and its pairing statement in the Hoffman-Singleton graph. Needs NetworkX."""
+"""Finite steps of the first version's proof of Proposition 4.2, and its pairing statement in the Hoffman-Singleton graph. Needs NetworkX."""
 import itertools, networkx as nx
 F1 = nx.Graph([(0,5),(0,7),(0,8),(1,6),(1,7),(1,11),(2,6),(2,8),(2,10),(3,7),(3,9),(3,10),(4,8),(4,9),(4,11),(5,10),(5,11),(6,9)])
 # x in A, u in D, v in E; b2 = nbr of u in B, c1 = nbr of v in C, b2 ~ c1; c2 = nbr of u in C, b1 = nbr of v in B; x2 = nbr of c2 in A

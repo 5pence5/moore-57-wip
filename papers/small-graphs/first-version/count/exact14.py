@@ -1,4 +1,4 @@
-"""Theorem 1.1, part 4, counting step, in exact rationals: which 2-degenerate graphs on <= 14 vertices have a count that
+"""The counting step for 14 vertices, in exact rationals: which 2-degenerate graphs on <= 14 vertices have a count that
 is positive once those known from the first 13 vertices and from cases14.json are. The linear program only suggests the
 combination; the identity and signs are checked with Fractions. Usage: exact14.py c14.pkl (from counts.py 14 57)"""
 import pickle,json,os,sys,time,collections,numpy as np

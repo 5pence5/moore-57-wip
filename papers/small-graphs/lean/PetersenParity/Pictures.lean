@@ -1,5 +1,5 @@
 import PetersenParity.LongCycle
-/-! # Small induced subgraphs from pictures, and the graph `F₁` minus an edge (Proposition 3.1 of the paper) -/
+/-! # Small induced subgraphs from pictures, and the graph `F₁` minus an edge (Proposition 4.2 of the paper) -/
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 namespace PetersenParity
@@ -319,7 +319,7 @@ theorem transfer {E E' : List (Fin 12 × Fin 12)} {v p q s : Fin 12}
     have : z = f v := hG.uniq (f.injective.ne h3.2.2.2.1) z2 h ((hf _ _).2 h3.1) ((hf _ _).2 h3.2.1)
     exact h3.2.2.1 ((hf _ _).1 (this ▸ z1))
 
-/-- **Proposition 3.1 of the paper, and more.** If some return map is not an involution, all three kinds of `F₁`
+/-- **Proposition 4.2 of the paper, and more.** If some return map is not an involution, all three kinds of `F₁`
 minus an edge are induced subgraphs. -/
 theorem occurs_F1 (hI : ¬ Involutional G) : Occurs G F1_07 ∧ Occurs G F1_05 ∧ Occurs G F1_17 := by
   have h := hG.occurs_07 hI

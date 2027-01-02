@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Small dense pieces in graphs near the Moore bound},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 23}
+\fancyhead[R]{\small\sffamily\color{ink}Dense pieces near the Moore bound}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+\newcommand{\cn}{\operatorname{cn}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Small dense pieces in graphs\\near the Moore bound\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. The existence of a Moore graph of degree 57 remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+A $k$-regular graph of girth at least five has at least $k^2+1$ vertices. We show that if it has fewer than $(10k^2-14k)/9$ vertices, then some set of at most $15$ vertices induces a subgraph of minimum degree at least $3$. In particular every Moore graph of diameter two and degree at least $13$ has such a set, and so would a Moore graph of degree $57$, whose existence is open. For those graphs we list five graphs, the Petersen graph and four on $15$ vertices, of which one must occur. The proof is a short pigeonhole argument that uses no eigenvalues. We also give a version for every girth, with explicit sizes, for graphs of large degree whose degrees differ by a bounded factor, and one for bipartite graphs. The results are proved in Lean~4, with the list from degree $16$ on, except the bipartite version.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G$ be a $k$-regular graph of girth at least five. Counting vertices at distance at most two from a vertex gives $n\ge k^2+1$, the Moore bound. Equality holds only for the Moore graphs of diameter two. They exist for $k=2,3,7$, one may exist for $k=57$, and there are no others \cite{HS60}. See \cite{Dal19} for a survey.
+
+Call a nonempty set of vertices \emph{dense} if each of its vertices has at least three neighbours in the set. The smallest dense set in a graph of girth at least five has $10$ vertices and induces the Petersen graph.
+
+\begin{theorem}\label{thm:gap}
+Let $G$ be a $k$-regular graph of girth at least five on $n$ vertices with no dense set of at most $15$ vertices. Then $9n\ge 10k^2-14k$.
+\end{theorem}
+
+\begin{theorem}\label{thm:moore}
+Every Moore graph of diameter two and degree $k\ge13$ has a dense set of at most $15$ vertices.
+\end{theorem}
+
+Theorem~\ref{thm:moore} concerns only $k=57$, by \cite{HS60}, but the proof does not use this. For Moore graphs we can say which dense sets occur.
+
+\begin{theorem}\label{thm:list}
+Every Moore graph of diameter two and degree $k\ge7$ contains, as an induced subgraph, the Petersen graph or one of the four graphs $W_1,\dots,W_4$ on $15$ vertices in Section~\ref{sec:list}.
+\end{theorem}
+
+It is not known whether a Moore graph of degree $57$ must contain the Petersen graph \cite{Kov15}. Allowing one more vertex gives a better constant.
+
+\begin{theorem}\label{thm:sixteen}
+For every $\varepsilon<11/60$ there is $k_0$ such that every $k$-regular graph of girth at least five on at most $(1+\varepsilon)k^2$ vertices with $k\ge k_0$ has a dense set of at most $16$ vertices.
+\end{theorem}
+
+\subsection*{Larger girth}
+For girth at least $2D+1$ the Moore bound is about $k^D$. When $D\ge3$, minimum degree $3$ is too much to ask for by our method, and the following notion takes its place. A \emph{$D$-core} is a nonempty graph of minimum degree at least $2$ with no path of $D-1$ vertices that all have degree $2$. So a $2$-core in this sense has minimum degree at least $3$, and in a $3$-core no two vertices of degree $2$ are adjacent. Adding edges to a $D$-core on the same vertices keeps it a $D$-core, so a graph has a $D$-core as a subgraph exactly when some vertex set induces one. Graphs with no $D$-core are those that can be taken apart completely by removing vertices of degree at most $1$ and paths of $D-1$ vertices of degree $2$.
+
+\begin{theorem}\label{thm:girth}
+Let $D\ge2$ and $K\ge1$. Put $m=3$ if $D=2$ and $m=2$ if $D\ge3$. Let $h\ge4$ be an integer with $h(D-1)$ even and greater than $2D$, and let $C\ge1$ satisfy
+\[C^h<\frac{(h-1)!}{2(m-1)}.\]
+Then there is $k_0$ such that every graph of girth at least $2D+1$ with $n\le Ck^D$ vertices, all degrees between $k$ and $Kk$, and $k\ge k_0$, has a set of at most $h+mh(D-1)$ vertices that induces a $D$-core.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{cccc}\toprule
+girth at least & $h$ & size of the $D$-core at most & if $n\le Ck^D$ with \\\midrule
+5 & 6 & 24 & $C<1.76$\\
+7 & 4 & 20 & $C<1.31$\\
+9 & 4 & 28 & $C<1.31$\\
+11 & 4 & 36 & $C<1.31$\\\bottomrule
+\end{tabular}
+\end{center}
+Since $((h-1)!)^{1/h}$ grows like $h/e$, every constant $C$ is covered, with $h$ about $eC$ when $C$ is large. For bipartite graphs the natural count is per side.
+
+\begin{theorem}\label{thm:bip}
+Let $D\ge3$ and $K\geq 1$. Suppose $C^4<3$ and $s=4(2D-1)$ if $D$ is odd, and $C^6<6$ and $s=6(2D-1)$ if $D$ is even. Then there is $k_0$ such that every bipartite graph of girth at least $2D+2$ with at most $Ck^D$ vertices on each side, all degrees between $k$ and $Kk$, and $k\ge k_0$, has a set of at most $s$ vertices that induces a $D$-core. For $D=2$ the same holds with $C^6<3$ and $s=24$.
+\end{theorem}
+
+Incidence graphs of projective planes, generalised quadrangles and generalised hexagons have $D=2,3,5$ and about $k^D$ vertices on each side. So the sizes near those are $24$, $20$ and $36$.
+
+\subsection*{What was known}
+That some dense set of bounded size occurs is known, in far greater generality. Janzer \cite{Jan21} proved that for every $\varepsilon>0$ there is a $3$-regular graph $H$ such that every large $n$-vertex graph with more than $n^{4/3+\varepsilon}$ edges contains $H$. Graphs with $n\le Ck^2$ have about $n^{3/2}/(2\sqrt C)$ edges or more, so they contain such an $H$ once $k$ is large, for any constant $C$. Janzer, Sudakov and Tomon \cite{JST22} proved that average degree $n^{1-2/s+\varepsilon}$ forces a subgraph of average degree at least $s$ on a bounded number of vertices, for every real $s>2$. Jiang and Newman \cite{JN17} had done this for integers $s$. Hunter, B.~Janzer, O.~Janzer and Sudakov \cite{HJJS26} have the corresponding result for minimum degree $s$. These theorems hold for large $n$ and, in the form stated, give no explicit size.
+
+What we add is explicit and covers a narrow range. The size is $15$. The bound in Theorem~\ref{thm:gap} holds for every $k$, and it applies to a Moore graph of degree $57$. The price is that $n$ must be within about $11\%$ of the Moore bound. We looked for earlier statements of this kind in work on cages and graphs of small excess, on small subgraphs of given minimum degree (Feige and Wagner \cite{FW16} call the least size of such a subgraph the $\ell$-girth), and on theta graphs and even cycles. We found none, but we may have missed some. The method, counting extensions of a fixed part and finding two on the same part, is standard, and \cite{JST22} uses it too. In Theorem~\ref{thm:girth} it is the argument that bounds the extremal number of powers of a balanced rooted graph in work on rational exponents \cite{BC18}. There the exponent $1+1/D$ already appears. What we add there is the notion of a $D$-core, the treatment of overlapping copies, and the explicit sizes. For $D=2$ and large $C$ the result of Janzer is stronger, since one graph $H$ serves every $C$.
+
+\section{Proof of Theorems~\ref{thm:gap} and~\ref{thm:moore}}
+
+Let $G$ be $k$-regular of girth at least five on $n$ vertices. Two distinct vertices have at most one common neighbour, and adjacent ones have none. Write $\cn(x,y)$ for the common neighbour when there is one. Call an ordered pair of distinct nonadjacent vertices \emph{lost} if it has no common neighbour. Each vertex has $k$ neighbours and $k(k-1)$ vertices at distance two, so the number of lost pairs is $\ell=n(n-1-k^2)$.
+
+Let $Z=(a,b,c,d,e)$ consist of an edge $ab$ and a path $c\,d\,e$. There are at most $nk\cdot nk^2$ of these. A pentagon $p\,q\,r\,s\,t$ is \emph{attached} to $Z$ if
+\[p\sim a,\quad q\sim c,\quad r\sim e,\quad s\sim b,\quad t\sim d,\]
+and if at each of the ten vertices the neighbours named so far are distinct. So $p,q,r,s,t$ and $d$ have three named neighbours each, and $a,b,c,e$ have two. (When the ten vertices are distinct, this is the Petersen graph minus the edges $ae$ and $bc$.) It is attached \emph{in the second position} if this holds with $c$ and $e$ exchanged.
+
+\begin{lemma}\label{lem:many}
+In each position there are at least $nk(k-1)^2(k-2)^2-4\ell k^3$ pairs of a $Z$ and an attached pentagon.
+\end{lemma}
+
+\begin{proof}
+Exchanging $c$ and $e$ is a bijection, so take the first position. Choose an edge $ab$, a neighbour $p\ne b$ of $a$ and a neighbour $s\ne a$ of $b$, in $nk(k-1)^2$ ways. Let $t=\cn(p,s)$. Choose a neighbour $q\ne a,t$ of $p$ and a neighbour $d\ne p,s$ of $t$, in $(k-2)^2$ ways. Then put
+\[r=\cn(q,s),\qquad c=\cn(q,d),\qquad e=\cn(r,d).\]
+Girth five shows that the two vertices in each of these four pairs are distinct and nonadjacent, and that the result is an attached pentagon if all four common neighbours exist.
+
+It remains to bound the choices for which a pair is lost. If $(p,s)$ is lost, then $(p,s)$ and $a$ determine $b$, so there are at most $\ell k$ such $(a,b,p,s)$, and they account for at most $\ell k^3$ choices. If $(q,s)$ is lost, the choice is determined by $q$, $s$, $p\sim q$, $a\sim p$ and $d\sim\cn(p,s)$. If $(q,d)$ is lost, it is determined by $q$, $d$, $p\sim q$, $a\sim p$ and $s\sim t=\cn(p,d)$. If $(r,d)$ is lost, it is determined by $r$, $d$, $s\sim r$, $p\sim t=\cn(s,d)$ and $a\sim p$, as $q=\cn(p,r)$. Each of these three cases has at most $\ell k^3$ choices.
+\end{proof}
+
+\begin{lemma}\label{lem:overlap}
+Suppose that $G$ has no dense set of at most $15$ vertices.
+\begin{enumerate}
+\item Two different pentagons are never attached to the same $Z$ in the same position.
+\item In each position, at most $nk^4$ attached pentagons share their $Z$ with a pentagon attached in the other position.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $p\,q\,r\,s\,t$ and $p'q'r's't'$ be attached to $Z$, named so that $p,p'\sim a$, $q,q'\sim c$, $r,r'\sim e$, $s,s'\sim b$ and $t,t'\sim d$. Each vertex of a pentagon has three neighbours in its pentagon and $Z$, and so has $d$. If $p\ne p'$, $q\ne q'$, $r\ne r'$ and $s\ne s'$, then $a$, $b$, $c$ and $e$ also have three neighbours in the union. It has at most $15$ vertices, so it is dense. This is excluded.
+
+\emph{Same position.} If $p=p'$ then $q=\cn(p,c)=q'$. In the same way $q=q'$ gives $r=r'$, this gives $s=s'$, then $t=t'$, then $p=p'$. So the pentagons are equal.
+
+\emph{Different positions.} Now the second pentagon is $p'r'q's't'$ in cyclic order. If $p=p'$, then $t=\cn(p,d)=t'$ and $s=\cn(t,b)=s'$. If $s=s'$, then $t=t'$ and $p=p'$ in the same way. The ten vertices $c,d,e,p,s,t,q,r,q',r'$ then form a Petersen graph, which is excluded. So $p\neq p'$ and $s\ne s'$, and hence $q=q'$ or $r=r'$. As $r=\cn(q,e)$ and $r'=\cn(q',e)$, and similarly for $q$, both hold. Now $a,b,p,p',s'$ determine the rest:
+\begin{gather*}
+q=\cn(p,s'),\quad r=\cn(q,p'),\quad s=\cn(r,b),\quad t=\cn(p,s),\quad t'=\cn(p',s'),\\
+d=\cn(t,t'),\quad c=\cn(q,d),\quad e=\cn(r,d).
+\end{gather*}
+Since $b,p,p'$ are neighbours of $a$ and $s'$ is a neighbour of $b$, there are at most $nk^4$ choices.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:gap} and~\ref{thm:moore}]
+Suppose there is no dense set of at most $15$ vertices. By Lemma~\ref{lem:overlap}, all but at most $2nk^4$ of the attached pentagons in the two positions are alone on their $Z$. With Lemma~\ref{lem:many},
+\[2nk(k-1)^2(k-2)^2-8\ell k^3\ \le\ n^2k^3+2nk^4.\]
+Put $\ell=n(n-1-k^2)$ and divide by $nk$:
+\[2(k-1)^2(k-2)^2+8k^2(k^2+1)\le 9nk^2+2k^3 .\]
+The left side is $10k^4-12k^3+34k^2-24k+8$, and $34k^2-24k+8>0$. So $9n\ge10k^2-14k$.
+
+For a Moore graph $\ell=0$ and $n=k^2+1$, so the inequality becomes $2(k-1)^2(k-2)^2\le k^2(k^2+1)+2k^3$. This fails for $k\ge13$.
+\end{proof}
+
+\section{The list for Moore graphs}\label{sec:list}
+
+Let $G$ be a Moore graph of degree $k$ and $c_0=nk(k-1)^2(k-2)$. Let $p_0$ be the number of labelled Petersen subgraphs. Now take only the $Z$ that are induced. There are $c_0(k-3)$. Let $N(Z)$ be the number of pentagons attached to $Z$ in either position. Exact counting gives $\sum N=2c_0(k-4)+2p_0$, so the average of $N$ is at least $2(k-4)/(k-3)$. This is $1.963$ at $k=57$.
+
+Since $N$ is an integer, $N(N-1)\ge2N-2$. So the number of ordered pairs of different pentagons on the same $Z$ is at least
+\[2\textstyle\sum N-2c_0(k-3)=2c_0(k-5)+4p_0 .\]
+A computer listed all ways in which the two pentagons can overlap, with all possible further edges. The exceptional overlap of Lemma~\ref{lem:overlap} occurs for exactly $2c_0-2p_0$ pairs. In all other cases the union contains the Petersen graph or is one of the following, where hexadecimal digits name the $15$ vertices.
+\begin{center}\small
+\begin{tabular}{lcl}\toprule
+& edges & \\\midrule
+$W_1$ & 23 & 01 05 0a 16 1b 23 27 2c 34 38 3d 49 4e 57 58 68 69 79 ac ad bd be ce\\
+$W_2$ & 23 & 01 05 0a 16 1b 23 27 2c 34 38 3d 49 4e 57 58 68 69 79 ad ae bc bd ce\\
+$W_3$ & 24 & $W_1$ and 9a\\
+$W_4$ & 25 & $W_1$ and 6c, 7b\\\bottomrule
+\end{tabular}
+\end{center}
+So at least $2c_0(k-6)+6p_0$ pairs give a graph in the list, which proves Theorem~\ref{thm:list}. In the Hoffman--Singleton graph $p_0=c_0$ and $N(Z)=2$ for every $Z$, so the inequality is an equality there.
+
+\section{Sixteen vertices}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sixteen}]
+Let $Z$ be a vertex with five of its neighbours, in order. There are at most $nk^5$ of these. Consider pentagons with one vertex adjacent to each of the five neighbours, apart from the centre. There are $12$ possible cyclic orders. Fix one. Build a path of four vertices, close it to a pentagon by a common neighbour, add a neighbour of one vertex, a further neighbour of that as the centre, and then the other four neighbours of the centre as common neighbours. This uses five common neighbours. As in Lemma~\ref{lem:many}, each of them fails for at most a fraction $\varepsilon+O(1/k)$ of $nk^5$. Here one uses that the part built so far, with the pair in question fixed, can be taken apart through vertices of degree at most $2$. So the average number of pentagons on a $Z$ is at least $12(1-5\varepsilon)-O(1/k)$, which is more than $1$ for large $k$.
+
+Two different pentagons on one $Z$ can share at most three vertices. If they share none, the union has $16$ vertices and is dense. If they share one or two, it has a dense subset of $14$ or $12$ vertices. If they share three, the union has $13$ vertices and $20$ edges and can be built with at most two earlier neighbours at each step, so there are only $O(nk^4)$ such cases. This is less than the excess of the number of pentagons over the number of $Z$.
+\end{proof}
+
+\section{Larger girth}
+
+In this section $D$, $K$, $C$ and $h$ are fixed, and $O(\cdot)$ refers to $k\to\infty$. For a graph $H$ put $w(H)=D|V(H)|-(D-1)|E(H)|$.
+
+\begin{lemma}\label{lem:count}
+Let $G$ be as in Theorem~\ref{thm:girth}, and let $H$ be a fixed graph with no $D$-core as a subgraph. Then $G$ has $O(k^{w(H)})$ labelled copies of $H$.
+\end{lemma}
+\begin{proof}
+Use induction on $|V(H)|$. An isolated vertex can be placed in $n=O(k^D)$ ways and has $w=D$. A vertex of degree $1$ can be placed in at most $Kk$ ways once the rest is placed, and removing it lowers $w$ by $1$. Otherwise $H$ has a path of $D-1$ vertices of degree $2$. Its ends have neighbours $u$ and $v$ outside it. If $u=v$, or if $u$ and $v$ do not both exist, then $H$ has a cycle of length at most $D$ and has no copies. If $u\ne v$, the path is part of a path of length $D$ from $u$ to $v$. Two such paths would give a cycle of length at most $2D$, so there is at most one. Removing the path lowers $w$ by $D(D-1)-(D-1)D=0$.
+\end{proof}
+
+A \emph{hooked cycle} on a set $Z$ of $h$ vertices is a cycle $S$ of length $L=h(D-1)$, disjoint from $Z$, together with $h$ edges that join the vertices of $S$ at positions $0,D-1,2(D-1),\dots$ to the $h$ vertices of $Z$, one to each. It has $w(Z\cup S)=Dh$, because $S$ adds $h(D-1)$ vertices and $hD$ edges.
+
+\begin{lemma}\label{lem:hooked}
+If $G$ has no $D$-core on at most $L+h$ vertices, then the number of pairs of an ordered $h$-tuple $Z$ of distinct vertices and a hooked cycle on it is at least $\tfrac12(h-1)!\,k^{Dh}(1-O(1/k))$.
+\end{lemma}
+\begin{proof}
+As $L$ is even and the largest eigenvalue of $G$ is at least $k$, there are at least $k^L$ closed walks of length $L$ with a starting point. Consider those that do not trace a cycle of length $L$. Such a walk traces a connected graph $H$ with $e$ edges and $c=e-|V(H)|+1$, and $w(H)=D+e-Dc$. If $c=0$ then $H$ is a tree and every edge is used at least twice, so $w(H)=D+e\le D+L/2<L$, because $L>2D$. If $c=1$ then $w(H)=e$. Here $e=L$ would mean that each edge is used once, so all degrees in $H$ are even and $H$ is a cycle of length $L$. This was excluded, so $w(H)\le L-1$. If $c\ge2$ then $w(H)\le L-D$. By Lemma~\ref{lem:count} there are $O(k^{L-1})$ such walks. For each remaining walk choose a neighbour off the cycle at each of the $h$ positions, in at least $(k-L)^h$ ways. If two chosen vertices agree, the graph obtained has $L+h$ edges and fewer than $L+h$ vertices, so $w\le L+h-D$ and there are $O(k^{L+h-D})$ cases. So there are at least $k^{L+h}(1-O(1/k))$ hooked closed walks, and $L+h=Dh$. Each hooked cycle arises from $2h$ of them and is counted for $h!$ orders of $Z$.
+\end{proof}
+
+\begin{lemma}\label{lem:rare}
+If $G$ has no $D$-core on at most $h+2L$ vertices, then the number of triples of an ordered $h$-tuple $Z$ and two different hooked cycles $S,S'$ on it whose cycles share a vertex is $O(k^{Dh-1})$. Here two hooked cycles are different if they have different edges, so the cycle may be the same.
+\end{lemma}
+\begin{proof}
+Let $U$ be the union of $Z$, $S$, $S'$ and their edges. It has at most $h+2L$ vertices, so Lemma~\ref{lem:count} applies and it is enough to show $w(U)\le Dh-1$. Let $A$ be the set of vertices of $S'$ that lie in $S$. If $A$ is all of $S'$, then $U$ has no new vertices and at least one new edge. Otherwise $A$ splits into arcs, which are maximal runs of consecutive vertices of $S'$. Consider an arc with $a$ vertices, of which $b$ are joined to $Z$ in $S'$. It has $a-1+b$ edges in $S'$, and $a\ge(b-1)(D-1)+1$, which is clear if $b=0$. So it adds
+\[Da-(D-1)(a-1+b)=a-(b-1)(D-1)\ge1\]
+to $w$. All of $S'$ adds $DL-(D-1)hD=0$, so the vertices of $S'$ outside $A$, with the edges at them, add at most $-1$. Any further edges lower $w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:girth}]
+Suppose there is no such $D$-core. Remove all hooked cycles that share a vertex with another one on the same $Z$. By Lemmas~\ref{lem:hooked} and~\ref{lem:rare} at least $\frac12(h-1)!\,k^{Dh}(1-O(1/k))$ pairs remain. There are at most $n^h\le C^hk^{Dh}$ tuples $Z$. So for large $k$ some $Z$ has at least $m$ hooked cycles that are pairwise disjoint. Let $U$ be their union with $Z$. It has $h+mL$ vertices. In $U$, the vertices of the cycles that are joined to $Z$ have degree at least $3$, and between two of them on a cycle there are $D-2$ vertices. Each vertex of $Z$ has degree at least $m$ and all its neighbours on the cycles have degree at least $3$. If $D=2$ then $m=3$ and $U$ has minimum degree $3$. If $D\ge3$, a path of vertices of degree $2$ has at most $D-2$ vertices. So $U$ is a $D$-core, and adding the other edges of $G$ inside it keeps this property.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bip}]
+Let $N\le Ck^D$ bound the two sides. Lemmas~\ref{lem:count} and~\ref{lem:rare} use only the girth, the bounds on the degrees and $n=O(k^D)$, so they hold here. The errors in Lemma~\ref{lem:hooked} are bounded in the same way for walks that start on one side. The eigenvalues of a bipartite graph are symmetric about $0$, so there are at least $2k^L$ closed walks of length $L$, and half of them start on each side. If $D$ is odd, take $h=4$ and $Z$ on one side. The positions that are joined to $Z$ are all on the other side, and the average number of hooked cycles is at least $3C^{-4}-O(1/k)$. If $D$ is even, take $h=6$ and three vertices of $Z$ on each side. These alternate around the cycle. Each hooked cycle arises from $6$ of the walks that start on a given side and is counted for $(3!)^2$ orders of $Z$. There are at most $N^6$ tuples $Z$, so the average is at least $6C^{-6}-O(1/k)$. For large $k$ this exceeds $m-1$ in each case. The rest of the proof is the same.
+\end{proof}
+
+\section{How far the method goes}
+
+Consider two copies of a part $S$ attached to a common part $Z$, disjoint and with no edges between them. The pigeonhole step needs the average number of copies on a $Z$ not to tend to $0$. In a graph with $n\approx k^2$ this means that $S$ has at most $2|S|$ edges, counting those to $Z$.
+
+\begin{proposition}
+If such a union has minimum degree at least $3$ and girth at least five, then it has at least $15$ vertices.
+\end{proposition}
+
+\begin{proof}
+Let $S$ have $\sigma$ vertices, $\alpha$ inner edges and $\beta$ edges to $Z$. Then $\alpha+\beta\le2\sigma$ and $2\alpha+\beta\ge3\sigma$, so $\alpha\ge\sigma$. So $S$ contains a cycle and $\sigma\ge5$. If $\sigma=5$, then $S$ is a pentagon and $\beta=5$. No vertex of $Z$ has two neighbours in $S$, so $|Z|\ge5$. If $\sigma=6$, girth five gives $\alpha=6$, so $\beta=6$. A vertex of $Z$ has at most two neighbours in $S$, so $|Z|\ge3$. If $\sigma\ge7$ and $Z$ is not empty, the union has at least $15$ vertices. If $Z$ is empty, each copy has minimum degree $3$, so at least $10$ vertices.
+\end{proof}
+
+So this method does not find the Petersen graph, and we do not know whether $15$ can be lowered. Nor do we know whether Theorem~\ref{thm:gap} holds with a constant larger than $10/9$. The $k_0$ that the proof of Theorem~\ref{thm:girth} gives is far above $57$.
+
+\section{Checks}
+
+These results are proved in Lean~4 with Mathlib, from the definitions and with no extra axioms.
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+& Lean name & file \\\midrule
+Theorem~\ref{thm:gap} & \textsf{order\_bound} & \textsf{Crowding.lean}\\
+Theorem~\ref{thm:moore} & \textsf{dense\_piece} & \textsf{Crowding.lean}\\
+Theorem~\ref{thm:list} for $k\ge16$ & \textsf{five\_graphs} & \textsf{FiveGraphs.lean}\\
+Theorem~\ref{thm:sixteen} & \textsf{dense\_sixteen} & \textsf{Sixteen.lean}\\
+Theorem~\ref{thm:girth} & \textsf{exists\_small\_core} & \textsf{HookedCycles.lean}\\\bottomrule
+\end{tabular}
+\end{center}
+The Lean proof of Theorem~\ref{thm:list} does not use the computer list. It follows Section~2 and keeps track of the further edges. It covers $k\ge16$, hence degree $57$. For $7\le k\le15$ the theorem rests on the list, which two programs found separately. By \cite{HS60} only $k=7$ matters in that range, and the Hoffman--Singleton graph contains the Petersen graph.
+
+Theorem~\ref{thm:bip} is proved by hand. A second AI reader checked it and found it correct. A program sampled sets $Z$ in polarity graphs, in incidence graphs of planes and in the quadrangles $W(q)$. The average number of hooked cycles rose with $q$ towards the predicted $60$, $6$ and $3$, reaching $46$ and $4.6$ at $q=31$ and $1.9$ at $q=13$. Every union of disjoint ones was a $D$-core.
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{BC18} B.~Bukh and D.~Conlon, \href{https://arxiv.org/abs/1506.06406}{Rational exponents in extremal graph theory}, \emph{J. Eur. Math. Soc.} 20 (2018), 1747--1757.
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{FW16} U.~Feige and T.~Wagner, \href{https://www.wisdom.weizmann.ac.il/~feige/mypapers/TalWagner2016.pdf}{Generalized girth problems in graphs and hypergraphs}, manuscript (2016).
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{HJJS26} Z.~Hunter, B.~Janzer, O.~Janzer and B.~Sudakov, \href{https://arxiv.org/abs/2610.26763}{Small subgraphs of large minimum degree}, arXiv:2610.26763 (2026).
+\bibitem{Jan21} O.~Janzer, \href{https://arxiv.org/abs/2109.06110}{Disproof of a conjecture of Erd\H{o}s and Simonovits on the Tur\'an number of graphs with minimum degree 3}, arXiv:2109.06110 (2021).
+\bibitem{JST22} O.~Janzer, B.~Sudakov and I.~Tomon, \href{https://arxiv.org/abs/2207.02170}{Small subgraphs with large average degree}, arXiv:2207.02170 (2022).
+\bibitem{JN17} T.~Jiang and A.~Newman, Small dense subgraphs of a graph, \emph{SIAM J. Discrete Math.} 31 (2017), 124--142.
+\bibitem{Kov15} K.~Kov\'a\v{c}ikov\'a, \href{https://arxiv.org/abs/1812.05353}{Induced subgraphs in strongly regular graphs}, dissertation, Comenius University, Bratislava (2015), arXiv:1812.05353.
+\end{thebibliography}
+\end{document}

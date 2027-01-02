@@ -1,4 +1,4 @@
-"""Theorem 1.1, part 3, counting step, in exact rationals. Writes each count on <= 13 vertices as a nonnegative
+"""The counting step for 13 vertices, in exact rationals. Writes each count on <= 13 vertices as a nonnegative
 combination of known nonnegative counts plus a constant >= 0, with a positive part. The linear program only
 suggests the combination; the identity and signs are checked with Fractions. Usage: exact13.py c13.pkl (from counts.py 13 57)"""
 import pickle,numpy as np,time,sys
@@ -20,7 +20,7 @@ for a,z in zip(G,Z):
     if core(a)==0: tgt[row(z)]=tgt.get(row(z),0)+1
 al={row(z) for z in Z}
 u=lambda d:tuple(Fr(d.get(i,0)) for i in range(nf+1))
-S=[u({0:1,1:-1}),u({0:k-4,1:1,2:-1}),u({0:k-3,3:-1}),u({0:1,1:-1,4:-1}), # parity theorem, Propositions 3.1 and 3.2, Theorem 1.2
+S=[u({0:1,1:-1}),u({0:k-4,1:1,2:-1}),u({0:k-3,3:-1}),u({0:1,1:-1,4:-1}), # parity theorem, Propositions 4.2 and 4.3, Theorem 1.3 of the paper
    u({0:k-4,1:1,3:-1,4:1}),u({0:k-4,1:1,7:-1}),u({0:k-3,3:-1,6:-1}),u({0:k-5,1:2,6:-1}),u({0:k-5,1:2,4:1,7:-1})] # the new five
 assert all(s in al for s in S); ns=len(S)
 W=[u({i:1}) for i in range(1,nf+1)]+[r for r in al if len([x for x in r if x])<=5 and r[0]<=k and min(r[1:])<0 and r not in S]

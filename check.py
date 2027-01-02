@@ -51,7 +51,12 @@ CHECKS = {
         "papers/many-branches/check_join.py",
     ),
     "robber": ("papers/telling-apart/check_robber.py",),
+    "dense": ("papers/dense-pieces/check_dense.py",),
     "hamilton": ("papers/hamilton-cycles/check_cycles.py",),
+    "families": (
+        "papers/close-families/check_steps.py",
+        "papers/close-families/check_pairs.py",
+    ),
 }
 
 
@@ -65,8 +70,8 @@ def main():
     if sys.version_info < (3, 10):
         parser.error("Use Python 3.10 or later.")
     groups = list(CHECKS) if args.group == "all" else [args.group]
-    if {"subgraphs", "ranks", "planes", "distance", "turns", "apart", "many", "hamilton"}.intersection(groups) and find_spec("numpy") is None:
-        parser.error("The subgraph, rank, plane, distance, turns, apart, many and hamilton checks need NumPy. Run python3 -m pip install numpy.")
+    if {"subgraphs", "ranks", "planes", "distance", "turns", "apart", "many", "hamilton", "families"}.intersection(groups) and find_spec("numpy") is None:
+        parser.error("The subgraph, rank, plane, distance, turns, apart, many, hamilton and families checks need NumPy. Run python3 -m pip install numpy.")
     if "independent" in groups and find_spec("sympy") is None:
         parser.error("The independent set checks need SymPy. Run python3 -m pip install sympy.")
     if {"ranks", "turns"}.intersection(groups) and find_spec("sympy") is None:
