@@ -1,4 +1,4 @@
-# Lean proof of paper 36
+# Lean proof of paper 37
 
 This directory proves the theorems of [Distances, cuts and matchings](../antipodal.pdf).
 

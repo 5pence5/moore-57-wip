@@ -1,4 +1,4 @@
-# Lean proof of paper 35
+# Lean proof of paper 36
 
 This directory proves all the theorems of [Telling vertices apart by distance](../metric-dimension.pdf).
 
@@ -16,7 +16,7 @@ All names are in the namespace `Covers`.
 | Babai's bound, inequality (2) | `babai` | `Babai.lean` |
 | The inequality k₂² ≤ 216 L³ for diameter four | `second_class` | `Four.lean` |
 
-The definitions use the graph distance of Mathlib. To trust the result, read them and the statements of the theorems. Lean checks the rest. `Scheme.lean` shows that the numbers of vertices at given distances from two vertices depend only on the distance between the two. `Basic.lean`, `Hit.lean` and `Main.lean` are shared with [paper 36](../../antipodal/lean/README.md).
+The definitions use the graph distance of Mathlib. To trust the result, read them and the statements of the theorems. Lean checks the rest. `Scheme.lean` shows that the numbers of vertices at given distances from two vertices depend only on the distance between the two. `Basic.lean`, `Hit.lean` and `Main.lean` are shared with [paper 37](../../antipodal/lean/README.md).
 
 Not in Lean: the remark on Johnson graphs, and Section 5 on diameter three.
 
