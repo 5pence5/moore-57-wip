@@ -17,7 +17,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 62}
 \fancyhead[R]{\small\sffamily\color{ink}Almost projective planes}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 2\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -61,7 +61,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Take $n^2+n+1$ points and as many lines, with $n+1$ points on every line and $n+1$ lines on every point. Call a point wrong if it is not joined to some other point by exactly one line, and a line wrong if it does not meet some other line in exactly one point. If nothing is wrong, this is a projective plane of order $n$. We prove that otherwise at least $n+2$ points and at least $n+2$ lines are wrong, and at least $2n$ of one of the two kinds. The number $2n$ is best possible whenever a plane of order $n$ exists: exchanging two incidences of a plane gives exactly $2n$ wrong points and $2n$ wrong lines. We also give a theorem on repair. If the faults of a structure are covered by a small set in a suitable way, then changing incidences inside that set gives a projective plane, and in only one way. One statement about matrices contains this, the same result for symmetric designs, and one for strongly regular graphs. All of these theorems are proved in Lean.
+Take $n^2+n+1$ points and as many lines, with $n+1$ points on every line and $n+1$ lines on every point. Call a point wrong if it is not joined to some other point by exactly one line, and a line wrong if it does not meet some other line in exactly one point. If nothing is wrong, this is a projective plane of order $n$. We prove that otherwise at least $n+2$ points and at least $n+2$ lines are wrong, and at least $2n$ of one of the two kinds. If no two lines have the same points and no two points are on the same lines, then at least $2n$ of both kinds are wrong. The number $2n$ is best possible whenever a plane of order $n$ exists: exchanging two incidences of a plane gives exactly $2n$ wrong points and $2n$ wrong lines. We also give a theorem on repair. If the faults of a structure are covered by a small set in a suitable way, then changing incidences inside that set gives a projective plane, and in only one way. For planes it is enough that at most $n+1$ lines cover the faults between lines. One statement about matrices contains the repair, the same result for symmetric designs, and one for strongly regular graphs. All of these theorems are proved in Lean.
 \end{abstract}
 
 \section{Results}
@@ -76,11 +76,17 @@ A structure of order $n\ge2$ is a projective plane, or
 Take a projective plane of order $n\ge2$, points $p,q$ and lines $a,b$ with $p$ on $a$ but not on $b$, and $q$ on $b$ but not on $a$. Remove the incidences $(p,a)$ and $(q,b)$ and add $(p,b)$ and $(q,a)$. The result is a structure of order $n$ with $w_P=w_L=2n$. Every projective plane has such points and lines.
 \end{theorem}
 
+\begin{theorem}\label{both}
+Let a structure of order $n\ge2$ be given in which different lines have different sets of points and different points are on different sets of lines. It is a projective plane, or $w_P\ge2n$ and $w_L\ge2n$.
+\end{theorem}
+
+By Theorem~\ref{sharp}, both bounds of Theorem~\ref{both} are attained at once whenever a plane of order $n$ exists. We do not know whether the condition on equal sets is needed. The proof uses each half of it for one of the two bounds.
+
 Theorem~\ref{main} does not ask whether a plane of order $n$ exists. At orders such as $6$, $10$ and $14$, where there is none \cite{BR49,LTS89}, it bounds the faults of every attempt from below.
 
 \medskip\noindent\textbf{Related work.} Prince \cite{Pri13} studies structures of order $n$ in which two lines share at most two points and two points at most two lines. He calls a right line \emph{pure}, and constructs an example of order $6$ with $15$ pure lines. By Theorem~\ref{main}, a structure that is not a plane has at most $n^2-1$ right lines and at most $n^2-1$ right points, and at most $n^2-n+1$ of one kind. For $n=6$ much more is known: at most $25$ lines of seven points each, on $43$ points, can meet pairwise in exactly one point \cite{Pur16}.
 
-The right lines meet each other in one point. Families of this kind have been studied for a long time. If there are enough lines, they extend to a projective plane, and the extension is unique \cite{Dow83,Met88,Met91}. For example, $n^2$ sets of size $n+1$ that meet pairwise in exactly one point are always enough \cite[Section~2]{Dav26}. These results say when the right lines fit into some plane. Theorem~\ref{main} also concerns the other lines, and its proof does not use them. Extremal results on graphs without $4$-cycles near the size of a plane \cite{HMY21,Dav26} forbid two lines with two common points. Here such pairs are allowed, but all degrees are fixed.
+The right lines meet each other in one point. Families of this kind have been studied for a long time. If there are enough lines, they extend to a projective plane, and the extension is unique \cite{Dow83,Met88,Met91}. For example, $n^2$ sets of size $n+1$ that meet pairwise in exactly one point are always enough \cite[Section~2]{Dav26}. These results say when the right lines fit into some plane. Theorems~\ref{main} and~\ref{both} also concern the other lines, and their proofs do not use these results. Extremal results on graphs without $4$-cycles near the size of a plane \cite{HMY21,Dav26} forbid two lines with two common points. Here such pairs are allowed, but all degrees are fixed.
 
 \medskip
 The second subject is repair. A \emph{symmetric design} with parameters $(k,\lambda)$ has as many points as lines, $k$ points on every line, $k$ lines on every point, and exactly $\lambda$ lines through any two points. Then any two lines share exactly $\lambda$ points, and the number $v$ of points satisfies $k(k-1)=\lambda(v-1)$. A projective plane of order $n$ is the case $k=n+1$, $\lambda=1$.
@@ -96,6 +102,14 @@ Then there is a symmetric design with parameters $(k,\lambda)$ on the same point
 \end{theorem}
 
 So if no projective plane of order $n$ exists, then no structure of order $n$ has its faults covered in this way. If one exists, then Theorem~\ref{sharp} gives such a structure, with $P_0=\{p,q\}$ and $L_0=\{a,b\}$.
+
+For planes, few lines need no further condition.
+
+\begin{theorem}\label{lines}
+Let $L_0$ be a set of at most $n+1$ lines in a structure of order $n\ge2$, such that any two lines outside $L_0$ share exactly one point. Then there is a projective plane on the same points that contains all lines outside $L_0$, with the same points on them. Its set of lines is unique.
+\end{theorem}
+
+This is a direct consequence of a lemma of Davies \cite[Section~2]{Dav26}, which we have also put into Lean. So if no projective plane of order $n$ exists, then in every structure of order $n$ at least $n+2$ lines are needed to cover all pairs of lines that do not share exactly one point.
 
 A $k$-regular graph on $v$ vertices is \emph{strongly regular} with parameters $(v,k,\lambda,\mu)$ if two different vertices have $\lambda$ common neighbours when they are joined and $\mu$ when they are not. Then $k(k-\lambda-1)=(v-k-1)\mu$.
 
@@ -113,6 +127,15 @@ Let $G$ be a $k$-regular graph on $v$ vertices with $k(k-\lambda-1)=(v-k-1)\mu$ 
 \end{theorem}
 
 For $\lambda=\mu=1$ there are $k^2-k+1$ vertices, and the second bound is $w\ge k$. By the friendship theorem \cite{ERS66} no such graph with $k\ge3$ has $w=0$. So in every $k$-regular graph on $k^2-k+1$ vertices with $k\ge3$, at least $k$ vertices $x$ have some other vertex with which they do not share exactly one neighbour. For the parameters $(99,14,1,2)$, where existence is open, $w=0$ or $w\ge8$.
+
+The same method gives a bound for symmetric designs. Call a point wrong if the number of lines through it and some other point is not $\lambda$, and define wrong lines in the same way.
+
+\begin{theorem}\label{designs}
+Let $k(k-1)=\lambda(v-1)$ with $\lambda\ge1$. Take $v$ points and $v$ lines with $k$ points on every line and $k$ lines on every point. Let $w_P$ and $w_L$ be the numbers of wrong points and wrong lines. Then $w_P=w_L=0$, or
+\[\max(w_P,w_L)\ \ge\ 1+\frac{k-1}{\lambda}.\]
+\end{theorem}
+
+For $\lambda=1$ this is $n+1$, so it is weaker than Theorem~\ref{main}. The proof of the bound $2n$ uses that two points of a right line are on no other common line, which needs $\lambda=1$.
 
 \section{Proof of Theorem \ref{main}}
 Let $B$ be the matrix with a row for each point and a column for each line, with entry $1$ for an incident pair and $0$ otherwise. Let
@@ -166,6 +189,33 @@ because $(r-2)^2\ge0$. This is larger than $4(2n-1)(n-2)=4r^2(2r^2+3)$, because 
 
 Now suppose that $p>n$. Then $1\le u<r-2$, so $n\ge12$ and $n-u>n+2-\sqrt n\ge\frac n2+2$. So $S\ge p(n-u)^2>n(\frac n2+2)^2>2n^2$, which contradicts Step~1. The case $u>n$ is the same. \qed
 
+\section{Proof of Theorem \ref{both}}
+Suppose that different lines have different sets of points and that the structure is not a plane. We show that $w_L\ge2n$. Exchanging points and lines gives $w_P\ge2n$ from the other condition.
+
+Put $m=w_L$ and suppose that $m\le2n-1$. By Theorem~\ref{main}, $m\ge n+2$ and $w_P\ge2n$. So $n\ge3$. Put $e=m-n-2$, so $0\le e\le n-3$.
+
+\smallskip\noindent\emph{Step 1. Points on a wrong line.} Let $\beta$ be a wrong line. Every point $x$ on $\beta$ has $d(x)\ge2$. For wrong points this is Lemma~\ref{facts}(b), and for right points $d(x)\ne1$ by the dual of Lemma~\ref{facts}(a). The sum of $d(x)$ over $x\in\beta$ counts the common points of $\beta$ with all wrong lines. As the row of $\beta$ in $M'$ has sum $0$ and is $0$ at the right lines, this sum is $m+n$. So
+\begin{equation}\label{excess}
+\sum_{x\in\beta}(d(x)-2)=m+n-2(n+1)=e.
+\end{equation}
+
+\smallskip\noindent\emph{Step 2. Two lines share at most two points.} This is clear if one of them is right. Let $\beta\ne\gamma$ be wrong lines and let $j$ be the number of points of $\beta$ that are not on $\gamma$. By assumption $j\ge1$. Let $z$ be such a point. A right line through $z$ meets $\gamma$ in one point, and this point is not on $\beta$, because the right line meets $\beta$ only in $z$. Two right lines through $z$ share only $z$, so they give different points of $\gamma$. There are $j$ points of $\gamma$ that are not on $\beta$. So $n+1-d(z)\le j$, that is, $d(z)-2\ge n-1-j$. Summing over the $j$ points $z$ and using (\ref{excess}), whose terms are not negative, gives
+\[j(n-1-j)\le e\le n-3.\]
+For $1\le j\le n-2$ the left side is at least $n-2$. So $j\ge n-1$, and $\beta$ and $\gamma$ share at most two points.
+
+\smallskip\noindent\emph{Step 3. A row with few entries.} Let $x$ be a wrong point, and let $U,P,u,p$ be as in the proof of Theorem~\ref{main}. There we saw that $u+p$ is the number of pairs $(z,\beta)$ with $z\in P$ and $\beta$ a line through $x$ and $z$, and that all these lines are wrong. For each such pair there is another line $\gamma$ through $x$ and $z$, which is also wrong. By Step~2 the pair $(\beta,\gamma)$ determines $z$. So $u+p\le d(x)(d(x)-1)$.
+
+Summing (\ref{excess}) over the wrong lines gives
+\begin{equation}\label{total}
+\sum_{x}d(x)(d(x)-2)=me\le(2n-1)(n-3),
+\end{equation}
+where $x$ runs over all points. No term is negative, as $d(x)\ne1$. Since $w_P\ge2n$, there is a wrong point $x$ with $d(x)(d(x)-2)\le n-3$. So $d(x)-1\le r$ with $r=\sqrt{n-2}$, and
+\[s=u+p\le(d(x)-1)^2+(d(x)-1)\le n-2+r.\]
+
+\smallskip\noindent\emph{Step 4. Contradiction.} Fix this $x$ and let $S'$ be the sum of $(d(y)-1)^2$ over the $s$ points $y\in U\cup P$. By (\ref{total}),
+\[S'\le(2n-1)(n-3)+s\le(2n-1)(n-2).\]
+Step~4 of the proof of Theorem~\ref{main} uses only (\ref{deg}), the bound $2\le s\le n-2+r$ and the points of $U\cup P$. It shows that $S'>(2n-1)(n-2)$, a contradiction. \qed
+
 \section{Proof of Theorem \ref{sharp}}
 Two lines $a\ne b$ of a plane share one point, so each contains $n\ge2$ points that are not on the other. This gives $p$ and $q$.
 
@@ -198,6 +248,13 @@ All row sums of $B$ and $B^{\mathsf T}$ are $k$, so $AD=DA$. The matrix $M$ has 
 
 The matrix $E=LM$ joins points only to lines, so $N$ has the same shape as $A$, with a matrix $C$ of integers in place of $B$. We get $CC^{\mathsf T}=C^{\mathsf T}C=(k-\lambda)I+\lambda J$. The row sums of $E$ are row sums of $M$, so they are $0$, and the row sums of $C$ are $k$. The diagonal of $CC^{\mathsf T}$ shows that the squares of the entries in a row also have sum $k$. So the sum of $z^2-z$ over the entries $z$ of a row is $0$. For integers $z^2-z\ge0$, so every entry is $0$ or $1$. So $C$ is the matrix of a symmetric design. \qed
 
+\medskip\noindent\textbf{Proof of Theorem \ref{lines}.}
+Two lines outside $L_0$ share one point and have $n+1\ge2$ points, so they are different sets. So we have $n^2+n+1-i$ sets of size $n+1$ that meet pairwise in exactly one point, where $i=|L_0|\le n+1$. By the lemma of Davies, such a family is contained in the set of lines of exactly one projective plane on these points.
+
+Here is his argument. Let $i\ge1$, and let $c(x)$ be the number of sets on the point $x$. These sets share only $x$, so $c(x)\,n\le n^2+n$ and $c(x)\le n+1$. If $c(x)\ne n$ for all $x$, then $(n+1-c(x))(n-1-c(x))\ge0$ for all $x$. But counting gives that the sum of these products is
+\[i(i-n-2)<0\qquad(1\le i\le n+1).\]
+So some $x$ has $c(x)=n$. Let $N$ be the set of $x$ and the points that are not joined to $x$. It has $n^2+n+1-n^2=n+1$ points. A set of the family on $x$ meets $N$ only in $x$. Another one contains exactly one point joined to $x$ by each of the $n$ sets on $x$, so it has one further point, in $N$. So $N$ can be added. In a plane that contains the family, the one missing line on $x$ must be $N$. Repeat this until there are $n^2+n+1$ sets. Then $c(x)=n+1$ everywhere by the same counting, so any two points are joined. \qed
+
 \medskip\noindent\textbf{Proof of Theorem \ref{srg}.}
 Let $A$ be the adjacency matrix, $c=\lambda-\mu$, $e=k-\mu$ and $D=\mu J$. The entry $M(x,y)$ for $x\ne y$ is the number of common neighbours of $x$ and $y$ minus the right number. The diagonal of $M$ is $0$, and so are its row sums. As before, the rows of the vertices $\pi(h)$ give a left inverse, and $N=A-E$ has row sums $k$, where $E(h,h')=M(\pi(h),h')$ for $h,h'\in Q$. In particular $E(h,h)=0$, because $h$ and $\pi(h)$ have $\lambda$ common neighbours. So $N$ has zero diagonal, and the diagonal of $N^2=cN+eI+D$ is $k$. As before, all entries of $N$ are $0$ or $1$. So $N$ is the adjacency matrix of a strongly regular graph. \qed
 
@@ -212,15 +269,20 @@ If $x$ is not wrong, then the row of $x$ in $MA=AM$ is $0$. So the rows of its n
 \[\sum_{x\in W}\bigl(t(x)^2-c\,t(x)\bigr)\ \le\ \mu w^2-(k+\mu)w.\]
 Each term is at least $-c^2/4$, which gives the second bound. Each term is also at least $0$ if $c\le0$, and at least $-c(w-1)$ if $c>0$, since $0\le t(x)\le w-1$. So $\mu(w-1)\ge k$ in the first case and $(\mu+c)(w-1)\ge k$ in the second. Here $\mu+c=\lambda+2$. \qed
 
+\section{Proof of Theorem \ref{designs}}
+Let $M=BB^{\mathsf T}-(k-\lambda)I-\lambda J$ and $M'=B^{\mathsf T}B-(k-\lambda)I-\lambda J$. Their row sums are $0$, and $MB=BM'$. By exchanging points and lines, let $w=w_P\ge w_L$ and suppose $w>0$. Let $t(\beta)$ be the number of wrong points on the line $\beta$. If $\beta$ is right, then the rows in $M$ of its points have sum $0$, so $t(\beta)\ne1$ and $t(\beta)^2-2t(\beta)\ge0$. On the wrong lines $t^2-2t\ge-1$. The sum of $t^2$ over all lines is $(k-\lambda)w+\lambda w^2$, and the sum of $t$ is $kw$. So
+\[-w\le-w_L\le\lambda w^2+(k-\lambda)w-2kw=\lambda w^2-(k+\lambda)w,\]
+which gives $\lambda(w-1)\ge k-1$. \qed
+
 \section{What has been checked}
-All theorems of this note have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. Theorem~\ref{main} is \texttt{plane\_or\_many}, Theorem~\ref{sharp} is \texttt{exchange} and \texttt{exists\_cross}, Theorem~\ref{design} is \texttt{design\_repair}, Theorem~\ref{srg} is \texttt{srg\_repair}, Theorem~\ref{repair} is \texttt{repair}, and Theorem~\ref{many} is \texttt{none\_or\_many} and \texttt{none\_or\_many'}. The uniqueness in Theorems~\ref{design} and~\ref{srg} is in Lean only in the form of Theorem~\ref{repair}. The remark on the theorem of Bruck and Ryser and the remarks on related work are by hand.
+All theorems of this note have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. Theorem~\ref{main} is \texttt{plane\_or\_many}, Theorem~\ref{sharp} is \texttt{exchange} and \texttt{exists\_cross}, Theorem~\ref{both} is \texttt{plane\_or\_both}, Theorem~\ref{design} is \texttt{design\_repair}, Theorem~\ref{lines} is \texttt{repair\_lines} with \texttt{restore} for the uniqueness, Theorem~\ref{designs} is \texttt{design\_or\_many}, Theorem~\ref{srg} is \texttt{srg\_repair}, Theorem~\ref{repair} is \texttt{repair}, and Theorem~\ref{many} is \texttt{none\_or\_many} and \texttt{none\_or\_many'}. The uniqueness in Theorems~\ref{design} and~\ref{srg} is in Lean only in the form of Theorem~\ref{repair}. The remark on the theorem of Bruck and Ryser and the remarks on related work are by hand.
 
 We searched arXiv, Zenodo, two archives of recent automated work and the web on 2 January 2027. We did not find these statements. Of the older papers on extending families of lines we saw only what later papers quote. So we make no claim of priority.
 
 \begin{question}
-Are $w_P\ge2n$ and $w_L\ge2n$ for every structure of order $n$ that is not a plane?
+Does Theorem~\ref{both} hold for structures in which two lines may have the same points?
 \end{question}
-A random search at the orders $2$, $3$ and $4$ found no structure with $0<w_L<2n$ (\texttt{search\_small.py}). At $n=2$ the answer is yes by Theorem~\ref{main}, since $n+2=2n$.
+A random search at the orders $2$, $3$ and $4$, which allowed such lines, found no structure with $0<w_L<2n$ (\texttt{search\_small.py}). At $n=2$ the answer is yes by Theorem~\ref{main}, since $n+2=2n$.
 
 \begin{question}
 Let $w_P=w_L=2n$. Does the structure come from a projective plane by one exchange, as in Theorem~\ref{sharp}?
