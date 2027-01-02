@@ -12,6 +12,9 @@ open DensePieces
 #print axioms HookedCycles.bipartite_odd
 #print axioms HookedCycles.bipartite_even
 #print axioms HookedCycles.bipartite_two
+#print axioms UniversalCores.thirty
+#print axioms UniversalCores.thirty'
 #check @five_graphs_57
 #check @dense_sixteen
 #check @HookedCycles.exists_small_core
+#check @UniversalCores.thirty
