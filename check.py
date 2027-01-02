@@ -53,11 +53,13 @@ CHECKS = {
         "papers/many-branches/check_join.py",
     ),
     "robber": ("papers/telling-apart/check_robber.py",),
+    "target": ("papers/latin-target/check_ternary.py",),
     "dense": ("papers/dense-pieces/check_dense.py",),
     "hamilton": (
         "papers/hamilton-cycles/check_cycles.py",
         "papers/hamilton-cycles/games729/check.py",
     ),
+    "alike": ("papers/alike-edges/check_explicit.py",),
     "families": (
         "papers/close-families/check_steps.py",
         "papers/close-families/check_pairs.py",

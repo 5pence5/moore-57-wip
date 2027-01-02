@@ -1,6 +1,6 @@
 # Lean proofs for paper 20
 
-This directory proves both main theorems of [Hamilton cycles from few common neighbours](../hamilton-cycles.pdf).
+This directory proves the theorems of [Hamilton cycles from few common neighbours](../hamilton-cycles.pdf).
 
 Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames claims no credit for the mathematics. There is no `sorry`, no added axiom and no unproved hypothesis. Every theorem below depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), which `Check.lean` prints.
 
@@ -20,6 +20,9 @@ theorem isHamiltonian_iff (hs : G.IsSRGWith v k l μ) (hc : G.Connected) (hv : 3
 | Theorem 1.1, few common neighbours | `isHamiltonian_of_common_le` | `CommonNbrs.lean` |
 | Theorem 3.2, the version with connectivity | `isHamiltonian_of_common_le_of_connected` | `CommonNbrs.lean` |
 | Proposition 3.1, what a missed vertex costs | `Miss.few` | `CommonNbrs.lean` |
+| Theorem 3.4, Hamilton paths | `exists_hamiltonian_path` | `Paths.lean` |
+| Theorem 3.5, Hamilton cycles that survive deletions | `many_cycles_sub` | `Count.lean` |
+| The same count for any p, with no logarithms | `many_cycles` | `Count.lean` |
 | 729 vertices, every degree at least 103 | `isHamiltonian_729` | `CommonNbrs.lean` |
 | Theorem 1.2, the whole conjecture | `isHamiltonian_iff` | `TwoAll.lean` |
 | Theorem 6.1, μ ≥ 3 | `isHamiltonian_of_three_le` | `Main.lean` |

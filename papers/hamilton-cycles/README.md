@@ -2,14 +2,16 @@
 
 [Back to the collection](../../README.md)
 
-[The paper](hamilton-cycles.pdf) ([source](hamilton-cycles.tex)) has two main theorems. Both are [proved in Lean](lean/).
+[The paper](hamilton-cycles.pdf) ([source](hamilton-cycles.tex)) has two main theorems and two additions to the first. All four are [proved in Lean](lean/).
 
 1. Take a graph on n ≥ 3 vertices in which every vertex has degree at least d and any two vertices have at most μ common neighbours. If (2μ + 3)(n − 1) ≤ 3d², it has a Hamilton cycle. The graph need not be regular, and nothing is assumed about connectivity.
 2. The Petersen graph is the only connected strongly regular graph without a Hamilton cycle. Brouwer and Haemers conjectured this in 2008.
 
-Neither says anything about whether a graph of degree 57 exists.
+The additions say when any two vertices are the ends of a Hamilton path, and how many Hamilton cycles survive when edges are deleted at every vertex.
 
-AI generated all of the research, proofs, code and text. Nobody has reviewed the paper externally. The remarks in section 3 about the best constant are not in Lean and have had no second reader. We make no claim of priority. The nearest earlier result that we know of is in a 1987 paper by Thomason, which we have not read. The paper says what we know about it from a survey.
+None of this says anything about whether a graph of degree 57 exists.
+
+AI generated all of the research, proofs, code and text. Nobody has reviewed the paper externally. The remarks between the theorems of section 3 are not in Lean and have had no second reader. We make no claim of priority. The nearest earlier result that we know of is in a 1987 paper by Thomason, which we have not read. The paper says what we know about it from a survey.
 
 The proofs do not need a computer. The scripts test them.
 

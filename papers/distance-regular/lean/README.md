@@ -1,4 +1,4 @@
-# Lean proof of paper 30
+# Lean proof of paper 32
 
 This directory proves the theorems about families in [Order-two automorphisms of distance-regular graphs](../distance-regular.pdf), stated for intersection arrays.
 
