@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo,graphicx}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Restoring a Moore graph one vertex at a time},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 67}
+\fancyhead[R]{\small\sffamily\color{ink}One vertex at a time}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Restoring a Moore graph\\one vertex at a time\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Erase some vertices of a Moore graph of diameter two and keep the induced graph on the rest. When does the rest determine the whole graph? If a kept vertex has exactly one erased neighbour, that neighbour can be put back, and then others may follow. We show that every set of erased vertices that comes back in this way is determined, including the edges inside it. In graph theory the kept set is called a zero forcing set. For a Moore graph of degree $57$, whose existence is open, some $262$ vertices always come back one at a time, and never more than $750$ do. We also give a rule by which several erased neighbours of one vertex come back together. With an earlier theorem on whole branches it shows that some $657$ of the $3{,}250$ vertices can be erased and are still determined. All results except the upper bound are proved in Lean. They do not bear on whether the graph of degree $57$ exists.
+\end{abstract}
+
+\section{Results}
+A \emph{Moore graph} of degree $k$ and diameter two is a $k$-regular graph in which adjacent vertices have no common neighbour and distinct nonadjacent vertices have exactly one. It has $k^2+1$ vertices. Hoffman and Singleton proved that $k\in\{2,3,7,57\}$ and that the graph is unique for $k=2,3,7$ \cite{HS60}. No graph of degree $57$ is known, and none has been ruled out \cite{Dal19}.
+
+Let $G$ be a Moore graph of degree $k$ with vertex set $V$. Let $S\subseteq V$ be the set of \emph{kept} vertices, and call the others \emph{erased}. We say that $S$ \emph{determines} $G$ if, for every Moore graph $H$ of degree $k$, every isomorphism from $G[S]$ onto an induced subgraph of $H$ extends to an isomorphism from $G$ to $H$. So the erased vertices can be restored in only one way, up to their names.
+
+Any $2k-3$ erased vertices can be restored in one way, and some sets of $2k-2$ cannot \cite{Eam27}. Here we ask how large an erased set can be if it is chosen well.
+
+\begin{theorem}\label{zip}
+Suppose that the erased vertices can be ordered as $x_1,\dots,x_m$ so that for each $i$ some vertex $u_i$ outside $\{x_i,\dots,x_m\}$ is adjacent to $x_i$ and to none of $x_{i+1},\dots,x_m$. Then $S$ determines $G$.
+\end{theorem}
+
+The vertex $u_i$ singles out $x_i$. It may be a kept vertex or an erased vertex that is already back. In the language of zero forcing, where a coloured vertex with exactly one uncoloured neighbour colours it, the hypothesis says that $S$ is a zero forcing set. The largest number of erased vertices for which this works is therefore $|V|-Z(G)$, where $Z(G)$ is the zero forcing number.
+
+\begin{theorem}\label{bounds}
+In every Moore graph of degree $57$ some $262$ vertices can be erased and come back one at a time as in Theorem~\ref{zip}. No set of more than $750$ vertices does. That is, $2500\le Z(G)\le2988$.
+\end{theorem}
+
+\begin{theorem}\label{657}
+In every Moore graph of degree $57$ some set of $2{,}593$ vertices determines the graph. So $657$ vertices can be erased.
+\end{theorem}
+
+The earlier bound of this kind was $513$, for nine whole branches \cite{Eam27b}. We do not know how far $657$ is from the best possible number.
+
+\section{What the kept graph shows}
+Let $A$ be the adjacency matrix of $G$. The definition of a Moore graph is equivalent to $A^2+A=(k-1)I+J$, where $J$ is the all-ones matrix. Let $M$ be the adjacency matrix of $G[S]$, and $B$ the incidence matrix between kept and erased vertices. The kept block of the equation reads
+\begin{equation}\label{gram}
+BB^{\mathsf T}=(k-1)I+J-M-M^2 .
+\end{equation}
+So the kept graph shows two things. The diagonal gives the number of erased neighbours of each kept vertex. The other entries show which pairs of kept vertices have an erased common neighbour. These are the nonadjacent pairs without a kept common neighbour, and we call them \emph{sharing pairs}. Figure~\ref{fig} shows an example.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.52\linewidth]{surviving-matrix.png}
+\caption{The Moore graph of degree $7$ after erasing $25$ of its $50$ vertices: three whole branches and one leaf of each other branch. Each of the four vertices with one erased neighbour singles it out. When these four are back, the sharing pairs split into the $18$ remaining neighbourhoods in exactly one way.}\label{fig}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{zip}]
+Let $\varphi$ be an isomorphism from $G[S]$ onto an induced subgraph of a Moore graph $H$ of degree $k$, with image $S'$. By induction it is enough to extend $\varphi$ to $S\cup\{x\}$, where $x=x_1$ and $u=u_1$. The vertex $u$ has $k-1$ kept neighbours, so $\varphi(u)$ has exactly one neighbour $y$ outside $S'$. Let $w\in S$ with $w\ne u$. Then $w$ is adjacent to $x$ if and only if $u,w$ is a sharing pair, since $x$ is the only erased neighbour of $u$. In the same way $\varphi(w)$ is adjacent to $y$ if and only if $\varphi(u),\varphi(w)$ have a common neighbour outside $S'$. Whether a pair is sharing depends only on the kept graph, so these conditions agree. Hence $x\mapsto y$ extends $\varphi$.
+
+When all vertices of $G$ are back, $\varphi$ maps $G$ onto an induced $k$-regular subgraph of $H$. Since $H$ is connected and $k$-regular, this is all of $H$.
+\end{proof}
+Edges between erased vertices need no separate argument. When $x_i$ comes back, the erased vertices before it are already present, and the edges to them are read off in the same step.
+
+\section{One at a time: how many}
+\subsection{At least 262}
+We choose the erased set backwards, so that the vertex erased last comes back first. Call a kept vertex \emph{inner} if all its neighbours are kept. Let $u$ be an inner vertex, and let there be $p$ of them. If we erase a neighbour $q$ of $u$, then $u$ singles out $q$, and $q$ can come back at once. An inner vertex other than $u$ stops being inner only if it is $q$ or is adjacent to $q$. If it is adjacent to $u$, this happens for exactly one $q$, namely itself. If not, it also happens for exactly one $q$, its common neighbour with $u$. So the $k$ choices of $q$ share the other $p-1$ inner vertices among them, and some choice loses at most
+\[1+\Bigl\lfloor\frac{p-1}k\Bigr\rfloor\]
+inner vertices, counting $u$. For $k=57$ we start with $p=3250$ and can take $262$ such steps before this count reaches $0$.
+
+For comparison, erasing in random order as in \cite{GR16} gives $3250\bigl(1-\prod_{j=1}^{57}\tfrac{57j}{57j+1}\bigr)\approx252.8$ vertices on average. That argument works for every regular graph of girth at least five.
+
+\subsection{At most 750}
+A Moore graph of degree $57$ has eigenvalues $57$, $7$ and $-8$. Suppose that $x_1,\dots,x_m$ come back in this order, singled out by $u_1,\dots,u_m$. We may assume $m>375$. Let $X$ be the set of the last $375$ vertices $x_i$, and $U$ the set of the first $m-375$ vertices $u_i$. The $u_i$ are distinct, since $u_i$ has no erased neighbour left after step $i$. By definition $U$ and $X$ are disjoint and no edge joins them. Two such sets satisfy
+\begin{equation}\label{haemers}
+\frac{|U||X|}{(3250-|U|)(3250-|X|)}\le\Bigl(\frac{3}{23}\Bigr)^2 .
+\end{equation}
+This is a case of an inequality of Haemers \cite{Hae95}, and it has a short proof. Let $n=3250$, and let $f_7,f_{-8}$ and $g_7,g_{-8}$ be the projections of the indicator vectors of $U$ and $X$ to the two eigenspaces. Put $\pi=|U||X|/n$. Since the sets are disjoint, $\pi+\langle f_7,g_7\rangle+\langle f_{-8},g_{-8}\rangle=0$. Since no edge joins them, $57\pi+7\langle f_7,g_7\rangle-8\langle f_{-8},g_{-8}\rangle=0$. Hence $\langle f_{-8},g_{-8}\rangle=\frac{10}3\pi$ and $\langle f_7,g_7\rangle=-\frac{13}3\pi$. By Cauchy--Schwarz
+\[\tfrac{23}3\,\pi\le|f_7||g_7|+|f_{-8}||g_{-8}|\le\sqrt{|U|\bigl(1-\tfrac{|U|}n\bigr)\,|X|\bigl(1-\tfrac{|X|}n\bigr)},\]
+which is (\ref{haemers}). Since $375/2875=3/23$, we get $|U|/(3250-|U|)\le3/23$ and so $|U|\le375$. Hence $m\le750$.
+
+This splitting into two halves is the method of Kalinowski, Kam\v{c}ev and Sudakov \cite{KKS19}. Their bound for regular graphs gives $800$ here. The gain comes from using that the two sets are disjoint. The general lower bound of $Z(G)$ by the multiplicity of an eigenvalue gives only $3250-1729=1521$.
+
+In the same way a Moore graph with eigenvalues $r$ and $-r-1$ has at most $(2r+1)(r^2+1)$ vertices that come back one at a time. At degree $7$ this is $25$, and the multiplicity $28$ of the eigenvalue $2$ gives the better bound $22$. A short computer search found $21$.
+
+\section{Several at a time}
+\begin{theorem}\label{split}
+Let $u$ be a present vertex with $j$ missing neighbours, and let $c\ge0$. Suppose that every present vertex $w\ne u$ that is adjacent to a missing neighbour of $u$ has at most $c+1$ missing neighbours in all, and that every missing neighbour of $u$ has more than $jc$ present neighbours other than $u$. If the graph with the $j$ vertices put back determines $G$, then so does the present graph.
+\end{theorem}
+\begin{proof}
+For a missing neighbour $x$ of $u$ let $A_x$ be the set of its present neighbours other than $u$. Two sets $A_x$ are disjoint, since $u$ is the only common neighbour. Their union is the set of all vertices that form a sharing pair with $u$. Let $H$ and $\varphi$ be as before. Then $\varphi(u)$ has $j$ neighbours $y$ outside the image, and the corresponding sets $B_y$ split the same union.
+
+Fix $x$. Since $|A_x|>jc$, some $B_y$ meets $A_x$ in more than $c$ vertices. Suppose that some $b\in B_y$ is not in $A_x$. Then $b\in A_{x'}$ with $x'\ne x$. Each $a\in A_x\cap B_y$ forms a sharing pair with $b$, because $\varphi(a)$ and $\varphi(b)$ have the common neighbour $y$. So $a$ and $b$ have a missing common neighbour $z_a$ in $G$. It is not $x$, since $b\notin A_x$, and it is not $x'$, since $a\notin A_{x'}$. Two different $a$ have different $z_a$, since they already have the common neighbour $x$. Thus $b$ has more than $c+1$ missing neighbours, which is false.
+
+So $B_y\subseteq A_x$. In this way each of the $j$ sets $A_x$ contains a set $B_y$, and these are different for different $x$. As there are $j$ sets $B_y$ and both families have the same union, $A_x=B_y$ for each pair. So $x\mapsto y$ extends $\varphi$. There are no edges among the $j$ vertices, since they have a common neighbour.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{657}]
+Fix a vertex $r$. Each neighbour $a$ of $r$ gives a \emph{branch}, which consists of $a$ and its $56$ other neighbours, the \emph{leaves}. Erase nine branches. Let $y_1,y_2,y_3$ be three leaves of one of them. In each of the other $48$ branches erase the three leaves adjacent to $y_1$, $y_2$ and $y_3$. Each $y_i$ has exactly one neighbour in each of these branches, and the three leaves are different, since $y_1,y_2,y_3$ already have a common neighbour. Altogether $9\cdot57+48\cdot3=657$ vertices are erased.
+
+We put the $144$ leaves back branch by branch. Let $v$ be a leaf of one of the $48$ branches. It has at most one common neighbour with each of the nine erased neighbours of $r$, and at most one with each $y_i$. So at every stage it has at most $9+3=12$ missing neighbours. Now let $a$ be the neighbour of $r$ in the next branch. Its missing neighbours are the $j=3$ erased leaves of that branch. Each of them is itself a leaf of the kind just considered, so it has at least $57-12-1=44$ present neighbours other than $a$. All these are again such leaves, so $c=11$ is allowed. As $44>3\cdot11$, Theorem~\ref{split} applies.
+
+When all $144$ leaves are back, $48$ whole branches and $r$ are present. They determine the graph by \cite{Eam27b}.
+\end{proof}
+With four leaves in each branch the same count fails, because $4\cdot12=48$ is too large.
+
+\begin{question}
+What is the largest number of vertices of a Moore graph of degree $57$ that can be erased so that the rest still determines the graph?
+\end{question}
+
+\section{What has been checked}
+Theorems~\ref{zip}, \ref{split} and~\ref{657} and the lower bound of $262$ have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. They are \texttt{Zip.rebuilds}, \texttt{Rebuilds.split}, \texttt{erase657} and \texttt{zip57}. The files assume no unproved statement and use only the three standard axioms of Lean. They include the theorem on $48$ branches, which is also proved there in full. The upper bound of $750$ is proved by hand. The statements in Figure~\ref{fig} come from an exact computation. The number $21$ at degree $7$ comes from a random search and may not be the largest.
+
+We found no earlier work on restoring Moore graphs in this way, but our search of the literature was short.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{Eam27} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/erased-vertices}{Restoring erased vertices of a Moore graph}, Working Paper No.~27, 2027.
+\bibitem{Eam27b} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/kept-branches}{How many branches determine a Moore graph}, Working Paper No.~35, 2027.
+\bibitem{GR16} M.~Gentner and D.~Rautenbach, \href{https://arxiv.org/abs/1608.00747}{Some bounds on the zero forcing number of a graph}, arXiv:1608.00747, 2016.
+\bibitem{Hae95} W.~H. Haemers, \href{https://doi.org/10.1016/0024-3795(95)00199-2}{Interlacing eigenvalues and graphs}, \emph{Linear Algebra Appl.} 226--228 (1995), 593--616.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{KKS19} T.~Kalinowski, N.~Kam\v{c}ev and B.~Sudakov, \href{https://arxiv.org/abs/1705.10391}{The zero forcing number of graphs}, \emph{SIAM J. Discrete Math.} 33 (2019), 95--115.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+\end{document}
