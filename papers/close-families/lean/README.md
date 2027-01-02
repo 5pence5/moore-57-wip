@@ -1,4 +1,4 @@
-# Lean proof of paper 23
+# Lean proof of paper 24
 
 This directory proves Theorems 1.1 and 1.3 of [When close graphs, designs and quadrangles are the same](../close-families.pdf).
 

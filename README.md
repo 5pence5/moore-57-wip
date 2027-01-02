@@ -31,12 +31,13 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 19. Small graphs that must occur | Which small graphs does every degree-57 graph contain? The lists rest on computer programs. | [PDF](papers/small-graphs/small-graphs.pdf) · [Source and checks](papers/small-graphs/) · [Lean proof of part](papers/small-graphs/lean/) |
 | 21. Many branches | How many branches can be built at once when the degree is large? At infinitely many degrees k, at least the 16th root of k − 1. | [PDF](papers/many-branches/many-branches.pdf) · [Source and checks](papers/many-branches/) · [Lean proof](papers/many-branches/lean/) |
 | 22. Finding a moving robber | Now part of paper 18. | [Paper 18](papers/telling-apart/telling-apart.pdf) · [Earlier version](papers/moving-robber/moving-robber.pdf) |
+| 23. Small dense pieces | Must a degree-57 graph contain a small piece in which every vertex has three neighbours? Yes, one on at most 15 vertices, and one of five explicit graphs must occur. Such a piece also occurs in every regular graph without 3- or 4-cycles that is close to the smallest possible size. | [PDF](papers/dense-pieces/dense-pieces.pdf) · [Source and checks](papers/dense-pieces/) · [Lean proof](papers/dense-pieces/lean/) |
 
-AI generated all of papers 9, 12, 18, 19, 21 and 22, and Jack Eames claims no credit for the mathematics.
+AI generated all of papers 9, 12, 18, 19, 21, 22 and 23, and Jack Eames claims no credit for the mathematics.
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20 and 23, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20 and 24, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -49,7 +50,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 16. Graphs that take turns | What if several graphs take turns, each joining the pairs with no common neighbour in the one before? | [PDF](papers/alternating-graphs/alternating-graphs.pdf) · [Source and checks](papers/alternating-graphs/) · [Lean proof](papers/alternating-graphs/lean/) |
 | 17. Automorphisms of order two | When must a symmetry of order two of a strongly regular graph fix a vertex? And which groups can give such a graph? | [PDF](papers/order-two/order-two.pdf) · [Source and checks](papers/order-two/) · [Lean proof](papers/order-two/lean/) |
 | 20. Hamilton cycles | Which connected strongly regular graphs have no cycle through all vertices? Only the Petersen graph, as Brouwer and Haemers conjectured in 2008. | [PDF](papers/hamilton-cycles/hamilton-cycles.pdf) · [Source and checks](papers/hamilton-cycles/) |
-| 23. Close graphs, designs and quadrangles | When must two graphs or designs that agree almost everywhere be the same? For quadrangles of large order (q,q), when they differ in fewer than q³/150 incidences. | [PDF](papers/close-families/close-families.pdf) · [Source and checks](papers/close-families/) · [Lean proof](papers/close-families/lean/) |
+| 24. Close graphs, designs and quadrangles | When must two graphs or designs that agree almost everywhere be the same? For quadrangles of large order (q,q), when they differ in fewer than q³/150 incidences. | [PDF](papers/close-families/close-families.pdf) · [Source and checks](papers/close-families/) · [Lean proof](papers/close-families/lean/) |
 
 ## A question to work on
 
@@ -67,7 +68,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all thirty-four scripts, the NumPy or SymPy dependency for sixteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all thirty-five scripts, the NumPy or SymPy dependency for sixteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 
