@@ -26,7 +26,7 @@ and no unproved hypothesis. Every theorem below depends only on Lean's three sta
 `code/make_tree.py` writes the list of 4,426 graphs in `Data.lean` and the `Verify` files. Lean checks the list, so the program need not be trusted.
 
 Not in Lean: the theorem of Mančinska and
-Roberson on quantum isomorphism; Theorem 1.5 on affine planes; Theorem 1.6 and the reductions behind it; the planarity of the test graphs; and the counts for planes of order 9 and 16. The conjectures in the paper are open.
+Roberson on quantum isomorphism; Theorem 1.5 on affine planes; Theorem 1.6 and the reductions behind it; the planarity of the test graphs; and the counts for planes of order 9 and 16. The theorem of Section 6, on all projective planes, has its Lean proof with [paper 45](../../planes-and-spaces/lean/).
 
 To trust the result, read the statements of the theorems and the definitions of `Perspective`, `failures`, `inc`, `cubeG`, `homs`, `SameFive` and `oneG`.
 Lean checks the rest.
