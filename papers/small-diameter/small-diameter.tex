@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Cops on graphs of small diameter},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 43}
+\fancyhead[R]{\small\sffamily\color{ink}Cops on graphs of small diameter}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Nc}[1]{N[#1]}
+
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Cops on graphs of small diameter\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In November 2026 Erde proved that $O(D\sqrt n\,\ln n\,\ln(\Delta+1))$ cops can catch the robber on every connected graph with $n$ vertices, diameter $D$ and largest degree $\Delta$. We replace the factor $\ln n$ by $\ln\ln n$. So for each fixed diameter $O(\sqrt n\,\ln n\,\ln\ln n)$ cops are enough, where $O(\sqrt n\,\ln^2n)$ was known. Meyniel's conjecture says $O(\sqrt n)$. The theorem has been proved in the proof assistant Lean, with the constant $500$.
+\end{abstract}
+
+\section{The result}
+
+Cops and robbers is played on a connected graph $G$ with $n$ vertices. First each cop chooses a vertex, then the robber chooses one. The two sides then take turns, and the cops move first. In a turn each cop, or the robber, stays or moves to an adjacent vertex. Everybody sees everything. The cops win if a cop reaches the robber's vertex. The \emph{cop number} $c(G)$ is the least number of cops that can always win. Meyniel conjectured that $c(G)=O(\sqrt n)$; see the survey \cite{BB}.
+
+For a fixed diameter at least three, the best bounds used to be powers of $n$ above $\sqrt n$, such as $n^{4/7+o(1)}$ for diameter three and $n^{3/5+o(1)}$ for diameter four \cite{HKM}. Erde \cite{E} then proved
+\begin{equation}\label{eq:erde}
+c(G)=O\bigl(D\sqrt n\,\ln n\,\ln(\Delta+1)\bigr)
+\end{equation}
+for diameter $D$ and largest degree $\Delta$. This gives $c(G)=O(n^{3/4}\ln n)$ for all connected graphs. Geneson independently found a bound of the same order, and then $c(G)\le n^{2/3+o(1)}$ \cite{G}.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a connected graph with $n\ge16$ vertices, diameter at most $D$ and largest degree at most $\Delta$. Then
+\[
+c(G)\le 500\,D\sqrt n\,\ln(\Delta+1)\,\ln\ln n .
+\]
+\end{theorem}
+
+\begin{corollary}
+For graphs of any fixed diameter, $c(G)=O(\sqrt n\,\ln n\,\ln\ln n)$. The same holds for expanders of bounded degree.
+\end{corollary}
+
+The second part follows because such expanders have diameter $O(\ln n)$.
+
+At diameter two, and for bipartite graphs of diameter three, $O(\sqrt n)$ is known \cite{LP}; the constant is now about $1.213$ \cite{P}. For general graphs the theorem does not improve on \cite{G}.
+
+\subsection{The idea}
+Erde plays one cop against a random robber walk whose law the cop knows. The cop guesses where the robber will be at a later time and goes there. Then it walks back along its guess of the robber's path, to meet the robber halfway. The chance of success is about $n^{-1/2}$. The proof averages over attempts that reach up to $D\ln n$ steps ahead, and each cop makes one attempt. This is where the factor $\ln n$ comes from.
+
+We show that it is enough to look about $D\ln\ln n$ steps ahead (Lemma~\ref{lem:lag}). Looking further costs less at the moment when the cop sets out, and the amount still to be gained at least halves each time the bound fails. Each cop then makes many attempts one after the other.
+
+\section{One attempt}
+
+A \emph{walk} is a sequence $r=(r_0,r_1,\dots)$ of vertices with $r_{t+1}=r_t$ or $r_{t+1}$ adjacent to $r_t$. Let $R$ be a uniformly random element of a finite set $W$ of walks. Write $R_{<k}=(R_0,\dots,R_{k-1})$ and
+\[
+\gamma(k,t)=I(R_k;R_t\mid R_{<k})\ge0
+\]
+for the conditional mutual information, in natural logarithms. This is what the robber's move at time $k$ tells about its position at time $t$. By the chain rule
+\begin{equation}\label{eq:col}
+\sum_{k\ge0}\gamma(k,t)\le \ln n\qquad\text{for each }t .
+\end{equation}
+
+The position of a cop \emph{at time $t$} is where it stands when the robber arrives at $r_t$. So it may depend on $r_0,\dots,r_{t-1}$ only. If it is then at distance at most one from $r_t$, the cop captures the robber. We say that it \emph{catches} $r$.
+
+An \emph{attempt} at time $a\ge D$ with \emph{lag} $L\ge0$ lasts from time $a-D$ to time $b=a+\lfloor L/2\rfloor+1$. Its target time is $\tau(k)=a+L$ for $k\le a$. Then it goes down by one at each turn until it is $b-1$, and it is $b-1$ at time $b$.
+
+\begin{lemma}[after Erde \cite{E}]\label{lem:attempt}
+For each $a\ge D$ and $L\ge0$ there is a randomised attempt and a function $p:W\to(0,1]$ such that the cop catches $r$ with probability at least $p(r)$, for each $r\in W$, and
+\[
+\E\ln\frac1{p(R)}\ \le\ w(a,L):=\sum_{i=1}^{D}\gamma(a-i,a+L)+\sum_{0\le x\le L/2}\gamma(a+x,a+L-x) .
+\]
+\end{lemma}
+\begin{proof}
+For $a-D\le k\le b$ the cop has a guess $Y_k$ for $R_{\tau(k)}$, which depends on $r_{<k}$ and its own random choices. At first, $Y_{a-D}$ has the law of $R_{a+L}$ given $R_{<a-D}$. Given $Y_k=y$, the next guess $Y_{k+1}$ has the law of $R_{\tau(k+1)}$ given $R_{<k+1}$ and $R_{\tau(k)}=y$. If $R_{\tau(k)}=y$ is impossible, $Y_{k+1}=y$.
+
+The guess does not change until time $a$, so the cop has $D$ turns to walk to it, and is there at time $a$. Afterwards $Y_{k+1}$ is equal or adjacent to $Y_k$, because $R$ is a walk, and the cop follows its guess.
+
+Let $\rho_k$ be the law of $R_{\tau(k)}$ and $\mu_k$ the law of $Y_k$, both given $R_{<k}$. Put
+\[
+\Phi_k=\E\ln\frac{\rho_k(R_{\tau(k)})}{\mu_k(R_{\tau(k)})} .
+\]
+Then $\Phi_{a-D}=0$. When $R_k$ is revealed, the law of $R_{\tau(k)}$ changes from $\rho_k$ to some $\rho'$, and this adds $\gamma(k,\tau(k))$ to the average. After that the same transition takes $\rho'$ to $\rho_{k+1}$ and $\mu_k$ to $\mu_{k+1}$, up to the added mass of impossible guesses, which only helps. So by the data processing inequality $\Phi_{k+1}\le\Phi_k+\gamma(k,\tau(k))$. Adding up gives $\Phi_b\le w(a,L)$.
+
+At time $b$ the target time is $b-1$, and $R_{b-1}$ is known, so $\rho_b(R_{b-1})=1$. Put $p(R)=\mu_b(R_{b-1})$. With this probability $Y_b=R_{b-1}$, and then the cop is at distance at most one from $R_b$.
+\end{proof}
+
+\section{How far to look ahead}
+
+Write $\ell=\ln n$ and let $I$ be the least integer with $2^I\ge\ell+2$. Put $H=4(I+1)(D+1)$.
+
+\begin{lemma}\label{lem:lag}
+Let $N\ge H\ell$. There is a lag $L\le I(D+1)+1$ such that the average of $w(a,L)$ over the $N$ times $a=D,\dots,D+N-1$ is at most $\frac12\ell+1$.
+\end{lemma}
+\begin{proof}
+Put $K=N+D+I(D+1)+1$, and for $j\ge0$ and $m\ge0$
+\[
+g(j)=\frac1N\sum_{k<K}\gamma(k,k+j),\qquad F(m)=\sum_{j<m}g(j).
+\]
+By \eqref{eq:col}, $F(m)\le\frac{K+m}N\,\ell\le\ell+1$ for $m\le(I+1)(D+1)+1$. In $w(a,L)$, the first sum has the lags $L+1,\dots,L+D$ and the second has $L,L-2,L-4,\dots$ So the average $A(L)$ of $w(a,L)$ is at most
+\[
+F(L+D+1)-F(L+1)+\bigl(g(L)+g(L-2)+\cdots\bigr).
+\]
+For $L$ and $L+1$ together, the last brackets add up to $F(L+2)$. As $F$ increases, this gives
+\[
+A(L)+A(L+1)\le 2F(L+D+2)-F(L+1).
+\]
+Take $L=i(D+1)$ and put $F_i=F(i(D+1)+1)$. Then $A(L)+A(L+1)\le2F_{i+1}-F_i$. Suppose the lemma is false. Then $2F_{i+1}-F_i>\ell+2$ for $i=0,\dots,I-1$. So $u_i=\ell+2-F_i$ satisfies $u_{i+1}<\frac12u_i$. Since $u_0\le\ell+2$, we get $u_I<2^{-I}(\ell+2)\le1$. But $F_I\le\ell+1$, so $u_I\ge1$, a contradiction.
+\end{proof}
+
+\section{Many attempts}
+
+\begin{lemma}\label{lem:cop}
+Let $n\ge e^5$, $Q=\lceil\ell\rceil$ and $T=(Q+1)H$. For every finite nonempty set $W$ of walks there is a way for one cop to play that catches, by time $T$, at least a fraction $\delta=Q/(2e\sqrt n)$ of $W$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:lag} with $N=QH\ge H\ell$. Split the $N$ times into $H$ classes mod $H$. For some class the average of $w(a,L)$ over its $Q$ times $a_1<\dots<a_Q$ is at most $x:=\frac12\ell+1$. An attempt lasts at most $D+L/2+1<H$ steps. So one cop can make the $Q$ attempts one after the other, with independent random choices.
+
+Let $p_i$ be the function of Lemma~\ref{lem:attempt} for the $i$-th attempt. The walk $r$ is caught with probability at least
+\[
+1-\prod_i(1-p_i(r))\ \ge\ 1-e^{-s}\ \ge\ \tfrac12\min(1,s),\qquad s=\sum_ip_i(r).
+\]
+Put $C(r)=\frac1Q\sum_i\ln\frac1{p_i(r)}\ge0$. By Jensen's inequality $s\ge Qe^{-C(r)}\ge Qe^{-x}(1+x-C(r))$. Since $e^{-x}=1/(e\sqrt n)$ and $n\ge e^5$, we have $Qe^{-x}(1+x)\le1$. So also $1\ge Qe^{-x}(1+x-C(r))$, and $r$ is caught with probability at least $\frac12Qe^{-x}(1+x-C(r))$. As $\E C(R)\le x$, the average of this over $W$ is at least $\frac12Qe^{-x}=\delta$. Some fixed choice of all the random choices does at least as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $n<e^5$, the bound is larger than $n$, and there is nothing to prove. Let $n\ge e^5$. There are at most $n(\Delta+1)^T$ walks $(r_0,\dots,r_T)$. Choose the cops one after the other, each by Lemma~\ref{lem:cop} for the set of walks that the earlier ones do not catch. After $k$ cops at most $e^{-\delta k}n(\Delta+1)^T$ walks are left. This is less than $1$ if
+\[
+k>\frac{\ell+T\ln(\Delta+1)}{\delta}=2e\sqrt n\,\frac{\ell+(Q+1)H\ln(\Delta+1)}{Q}.
+\]
+Here $\ell/Q\le1$ and $(Q+1)/Q\le2$. Also $I+1\le\frac92\ln\ell$, so $H\le36D\ln\ln n$. So $k\ge500D\sqrt n\ln(\Delta+1)\ln\ln n$ is enough. Then every walk is caught by some cop by time $T$. The moves of each cop depend only on what the robber has done so far, so these $k$ cops win.
+\end{proof}
+
+\section{What was checked}
+
+Theorem~\ref{thm:main} has been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, from the rules of the game, with the constant $500$. The proof assumes no unproved statement and uses only the three standard axioms of Lean. It works with counts of walks in place of entropies.
+
+\section{What is left}
+
+Two factors above $\sqrt n$ remain at a fixed diameter.
+
+The factor $\ln\ln n$ comes from Lemma~\ref{lem:lag}. If what is still unknown about the robber's position halves every $D$ steps, all lags up to $D\ln\ln n$ do about equally well, and the lemma cannot do better. We do not know whether a graph can force this.
+
+The factor $\ln n$ comes from counting all walks. At diameter two it can be removed by cops that watch the robber's next options \cite{LP}. At a larger diameter a cop must set out for an option several turns early. Can such cops be added to this proof, already at diameter three?
+
+\begin{thebibliography}{9}
+\bibitem{BB} W.~Baird and A.~Bonato, \href{https://arxiv.org/abs/1308.3385}{Meyniel's conjecture on the cop number: a survey}, \emph{J. Comb.} 3 (2012), 225--238.
+\bibitem{E} J.~Erde, \href{https://arxiv.org/abs/2611.36721}{A proof of the weak Meyniel conjecture}, preprint, 2026.
+\bibitem{G} J.~Geneson, \href{https://github.com/jgeneson/weak-meyniel}{The weak Meyniel conjecture and a two-thirds exponent for the cop number}, Lean proof, Palomar Registry, 2026.
+\bibitem{HKM} S.~A. Hosseini, F.~Knox and B.~Mohar, \href{https://arxiv.org/abs/1912.07203}{Cops and robbers on graphs of bounded diameter}, \emph{SIAM J. Discrete Math.} 34 (2020), 1375--1384.
+\bibitem{LP} L.~Lu and X.~Peng, On Meyniel's conjecture of the cop number, \emph{J. Graph Theory} 71 (2012), 192--205.
+\bibitem{P} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/blob/main/papers/fewer-cops/fewer-cops.pdf}{Fewer cops on graphs of diameter two}, working paper 38, 2027.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+
+\end{document}
