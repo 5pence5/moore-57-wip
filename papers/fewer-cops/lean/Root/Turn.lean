@@ -34,27 +34,29 @@ lemma trim {α : Type*} (s : Finset α) (f : α → ℝ) (hf : ∀ a ∈ s, 0 �
         have := hκ a (mem_insert_self _ _)
         linarith
 
-theorem turn {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (L : ℕ) : ∃ κ₀ > (0 : ℝ),
+/-- Loads may differ, and each cop has its own set of allowed moves. -/
+theorem turn_sharp {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (L : ℕ) : ∃ κ₀ > (0 : ℝ),
     ∀ (V : Type*) [Fintype V] (G : SimpleGraph V) (K : ℕ) (P : Fin K → V) (W : Fin K → V → ℝ)
-      (X : Finset V) (ok : V → Prop) (δ κ : ℝ), κ ≤ κ₀ → 0 ≤ δ → 0 ≤ κ →
+      (X : Finset V) (ok : Fin K → V → Prop) (δ : V → ℝ) (κ : ℝ), κ ≤ κ₀ → (∀ u, 0 ≤ δ u) → 0 ≤ κ →
       (∀ i q, 0 ≤ W i q) → (∀ i, ∑ q, W i q = 1) → (∀ i q, W i q ≠ 0 → G.Adj (P i) q) →
-      (∀ q, ok q → #(X.filter fun u => G.Adj q u) ≤ L) →
-      (∀ u ∈ X, 1 - δ ≤ ∑ i, ∑ q, if P i ≠ u ∧ ok q ∧ G.Adj q u then W i q else 0) →
+      (∀ i q, ok i q → #(X.filter fun u => G.Adj q u) ≤ L) →
+      (∀ u ∈ X, 1 - δ u ≤ ∑ i, ∑ q, if P i ≠ u ∧ ok i q ∧ G.Adj q u then W i q else 0) →
       (∀ i, ∀ u ∈ X, P i ≠ u → ∑ q, (if G.Adj q u then W i q else 0) ≤ κ) →
       (∀ u ∈ X, ∀ v ∈ X, u ≠ v →
         ∑ i, ∑ q, (if G.Adj q u ∧ G.Adj q v then W i q else 0) ≤ κ) →
       ∃ f : Fin K → V, (∀ i, Cops.Step G (P i) (f i)) ∧
-        (#(X.filter fun u => ∀ i, ¬ G.Adj (f i) u) : ℝ) ≤ (6 * ε + 2 * (δ + κ)) * #X := by
-  obtain ⟨κ₀, hκ₀, main⟩ := exists_matching hε hε1 (L + 1)
+        (#(X.filter fun u => ∀ i, ¬ (ok i (f i) ∧ G.Adj (f i) u)) : ℝ)
+          ≤ 6 * ε * #X + (1 + ε) * ∑ u ∈ X, (δ u + κ) := by
+  obtain ⟨κ₀, hκ₀, main⟩ := exists_matching_sharp hε hε1 (L + 1)
   refine ⟨κ₀, hκ₀, ?_⟩
   intro V _ G K P W X ok δ κ hκκ hδ hκ0 hW0 hW1 hWadj hok hT hp1 hp2
   -- the pairs that may cover `u`
   let R₀ : V → Finset (Fin K × V) := fun u =>
-    univ.filter fun x => P x.1 ≠ u ∧ ok x.2 ∧ G.Adj x.2 u ∧ W x.1 x.2 ≠ 0
-  have hR₀ : ∀ u ∈ X, 1 - δ ≤ ∑ x ∈ R₀ u, W x.1 x.2 := by
+    univ.filter fun x => P x.1 ≠ u ∧ ok x.1 x.2 ∧ G.Adj x.2 u ∧ W x.1 x.2 ≠ 0
+  have hR₀ : ∀ u ∈ X, 1 - δ u ≤ ∑ x ∈ R₀ u, W x.1 x.2 := by
     intro u hu
     refine (hT u hu).trans (le_of_eq ?_)
-    rw [← Fintype.sum_prod_type' (fun i q => if P i ≠ u ∧ ok q ∧ G.Adj q u then W i q else 0),
+    rw [← Fintype.sum_prod_type' (fun i q => if P i ≠ u ∧ ok i q ∧ G.Adj q u then W i q else 0),
       sum_filter]
     refine sum_congr rfl fun x _ => ?_
     by_cases h : W x.1 x.2 = 0 <;> simp [h]
@@ -66,17 +68,17 @@ theorem turn {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (L : ℕ) : ∃ κ�
       (fun q _ => by split_ifs <;> [exact hW0 _ _; rfl]) (mem_univ x.2)
     simpa [hx.2.2.1] using this
   have hR : ∀ u, ∃ t ⊆ R₀ u, ∑ x ∈ t, W x.1 x.2 ≤ 1 ∧
-      (u ∈ X → 1 - δ - κ ≤ ∑ x ∈ t, W x.1 x.2) ∧ (u ∉ X → t = ∅) := by
+      (u ∈ X → 1 - δ u - κ ≤ ∑ x ∈ t, W x.1 x.2) ∧ (u ∉ X → t = ∅) := by
     intro u
     by_cases hu : u ∈ X
     · obtain ⟨t, h1, h2, h3⟩ := trim (R₀ u) (fun x => W x.1 x.2) (fun x _ => hW0 _ _)
-        (hsingle u hu) hκ0 hδ (hR₀ u hu)
+        (hsingle u hu) hκ0 (hδ u) (hR₀ u hu)
       exact ⟨t, h1, h2, fun _ => h3, fun h => absurd hu h⟩
     · exact ⟨∅, by simp, by simp, fun h => absurd h hu, fun _ => rfl⟩
   choose R hR1 hR2 hR3 hR4 using hR
   have hRX : ∀ u x, x ∈ R u → u ∈ X := by
     intro u x hx; by_contra h; rw [hR4 u h] at hx; simp at hx
-  have hRm : ∀ u x, x ∈ R u → P x.1 ≠ u ∧ ok x.2 ∧ G.Adj x.2 u ∧ W x.1 x.2 ≠ 0 := by
+  have hRm : ∀ u x, x ∈ R u → P x.1 ≠ u ∧ ok x.1 x.2 ∧ G.Adj x.2 u ∧ W x.1 x.2 ≠ 0 := by
     intro u x hx; simpa [R₀] using hR1 u hx
   -- the hypergraph
   let vs : (Fin K × V) ⊕ V → Finset (Fin K ⊕ V) := Sum.elim
@@ -107,8 +109,8 @@ theorem turn {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (L : ℕ) : ∃ κ�
     · rintro (x | u)
       · refine (card_insert_le _ _).trans (Nat.succ_le_succ ?_)
         rw [card_map]
-        by_cases hx : ok x.2
-        · refine (card_le_card ?_).trans (hok x.2 hx)
+        by_cases hx : ok x.1 x.2
+        · refine (card_le_card ?_).trans (hok x.1 x.2 hx)
           intro u hu
           simp only [mem_filter, mem_univ, true_and] at hu ⊢
           exact ⟨hRX u x hu, (hRm u x hu).2.2.1⟩
@@ -198,7 +200,7 @@ theorem turn {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (L : ℕ) : ∃ κ�
     · have h1 := hf i _ h.choose_spec.1 h.choose_spec.2
       rw [h1]; exact Or.inr (hWadj _ _ h.choose_spec.2)
     · left; simp only [f]; rw [dif_neg h]
-  · have h1 : X.filter (fun u => ∀ i, ¬ G.Adj (f i) u) ⊆
+  · have h1 : X.filter (fun u => ∀ i, ¬ (ok i (f i) ∧ G.Adj (f i) u)) ⊆
         (X.filter fun u => ∀ e ∈ M, Sum.inr u ∉ vs e) ∪ X.filter fun u => Sum.inr u ∈ M := by
       intro u hu
       rw [mem_filter] at hu
@@ -212,7 +214,7 @@ theorem turn {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (L : ℕ) : ∃ κ�
         · rw [hvr] at hue
           have h3 := hRm u _ hue
           have := hf i q he h3.2.2.2
-          exact absurd (this ▸ h3.2.2.1) (hu.2 i)
+          exact absurd ⟨this.symm ▸ h3.2.1, this.symm ▸ h3.2.2.1⟩ (hu.2 i)
         · rw [hvr'] at hue; subst hue; exact ⟨hu.1, he⟩
     have h2 := (card_le_card h1).trans (card_union_le _ _)
     have h3 : #((X.map Function.Embedding.inr).filter fun v => ∀ e ∈ M, v ∉ vs e)
@@ -222,15 +224,40 @@ theorem turn {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (L : ℕ) : ∃ κ�
         = #(X.filter fun u => (Sum.inr u : (Fin K × V) ⊕ V) ∈ M) := by
       rw [← filter_mem_eq_inter, filter_map, card_map]; rfl
     rw [h3, h4, sum_map, card_map] at hM2
-    have h5 : ∑ u ∈ X, w (Function.Embedding.inr u) ≤ ∑ u ∈ X, (δ + κ) := by
+    have h5 : ∑ u ∈ X, w (Function.Embedding.inr u) ≤ ∑ u ∈ X, (δ u + κ) := by
       refine sum_le_sum fun u hu => ?_
       have := hR3 u hu
       show 1 - ∑ x ∈ R u, W x.1 x.2 ≤ _
       linarith
-    rw [sum_const, nsmul_eq_mul] at h5
-    have h6 : (#(X.filter fun u => ∀ i, ¬ G.Adj (f i) u) : ℝ) ≤
+    have h6 : (#(X.filter fun u => ∀ i, ¬ (ok i (f i) ∧ G.Adj (f i) u)) : ℝ) ≤
         #(X.filter fun u => ∀ e ∈ M, (Sum.inr u : Fin K ⊕ V) ∉ vs e)
         + #(X.filter fun u => (Sum.inr u : (Fin K × V) ⊕ V) ∈ M) := by exact_mod_cast h2
     nlinarith
+
+theorem turn {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) (L : ℕ) : ∃ κ₀ > (0 : ℝ),
+    ∀ (V : Type*) [Fintype V] (G : SimpleGraph V) (K : ℕ) (P : Fin K → V) (W : Fin K → V → ℝ)
+      (X : Finset V) (ok : V → Prop) (δ κ : ℝ), κ ≤ κ₀ → 0 ≤ δ → 0 ≤ κ →
+      (∀ i q, 0 ≤ W i q) → (∀ i, ∑ q, W i q = 1) → (∀ i q, W i q ≠ 0 → G.Adj (P i) q) →
+      (∀ q, ok q → #(X.filter fun u => G.Adj q u) ≤ L) →
+      (∀ u ∈ X, 1 - δ ≤ ∑ i, ∑ q, if P i ≠ u ∧ ok q ∧ G.Adj q u then W i q else 0) →
+      (∀ i, ∀ u ∈ X, P i ≠ u → ∑ q, (if G.Adj q u then W i q else 0) ≤ κ) →
+      (∀ u ∈ X, ∀ v ∈ X, u ≠ v →
+        ∑ i, ∑ q, (if G.Adj q u ∧ G.Adj q v then W i q else 0) ≤ κ) →
+      ∃ f : Fin K → V, (∀ i, Cops.Step G (P i) (f i)) ∧
+        (#(X.filter fun u => ∀ i, ¬ G.Adj (f i) u) : ℝ) ≤ (6 * ε + 2 * (δ + κ)) * #X := by
+  obtain ⟨κ₀, hκ₀, h⟩ := turn_sharp hε hε1 L
+  refine ⟨κ₀, hκ₀, ?_⟩
+  intro V _ G K P W X ok δ κ hκκ hδ hκ0 hW0 hW1 hWadj hok hT hp1 hp2
+  obtain ⟨f, h1, h2⟩ := h V G K P W X (fun _ => ok) (fun _ => δ) κ hκκ (fun _ => hδ) hκ0 hW0 hW1
+    hWadj (fun _ => hok) hT hp1 hp2
+  refine ⟨f, h1, ?_⟩
+  have h3 : (#(X.filter fun u => ∀ i, ¬ G.Adj (f i) u) : ℝ)
+      ≤ #(X.filter fun u => ∀ i, ¬ (ok (f i) ∧ G.Adj (f i) u)) := by
+    exact_mod_cast card_le_card fun u hu => by
+      rw [mem_filter] at hu ⊢
+      exact ⟨hu.1, fun i h4 => hu.2 i h4.2⟩
+  rw [sum_const, nsmul_eq_mul] at h2
+  have h4 : (0 : ℝ) ≤ #X * (δ + κ) := by positivity
+  nlinarith
 
 end Nib
