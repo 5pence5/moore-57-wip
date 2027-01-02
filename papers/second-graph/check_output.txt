@@ -1,0 +1,6 @@
+(50, 7, 0, 1) independent sets of size 15 : 100 overlaps from one set [(0, 7), (3, 35), (5, 42), (8, 15), (15, 1)]
+   sets: 3 | planes 15 | planes meet in ((3, 105),) | designs 1 | (strongly regular, could be isomorphic) ((True, True),)
+(56, 10, 0, 2) independent sets of size 16 : 42 overlaps from one set [(0, 5), (4, 20), (6, 16), (16, 1)]
+   sets: 3 | planes 16 | planes meet in ((6, 120),) | designs 1 | (strongly regular, could be isomorphic) ((True, True),)
+(77, 16, 0, 4) independent sets of size 21 : 22 overlaps from one set [(5, 21), (21, 1)]
+   sets: 3 | planes 21 | planes meet in ((12, 210),) | designs 1 | (strongly regular, could be isomorphic) ((True, True),)
