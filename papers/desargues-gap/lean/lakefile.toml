@@ -8,4 +8,4 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "DesarguesGap"
-roots = ["Gap", "Plane", "Homology", "DesarguesGap"]
+roots = ["Gap", "Plane", "Homology", "DesarguesGap", "Interp", "Pln", "Frame", "Rigid", "Match", "Full", "Close", "Trim", "Prism", "PrismCount", "NearProjective", "NearGroup99", "PartialGroup", "Hom99", "Group", "Sub", "FieldK", "Scale", "Vect", "Vect2", "Lines", "Field3", "Geo", "Embed", "NearIso", "Closed", "Threshold"]

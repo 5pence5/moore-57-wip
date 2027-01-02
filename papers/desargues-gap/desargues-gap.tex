@@ -17,7 +17,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 59}
 \fancyhead[R]{\small\sffamily\color{ink}A gap in Desargues' theorem for finite planes}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 2\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -48,15 +48,17 @@
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
 \small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
-The main theorem is checked in Lean. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+The two main theorems are checked in Lean. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
 \end{minipage}\par
 \vspace{5pt}
 {\color{accent}\hrule height .7pt}
 \vspace{9pt}
 
 \begin{abstract}
-Can a finite projective plane satisfy Desargues' theorem almost always, but not always? We count the Desargues configurations whose centre is not on the axis. In a plane of order $n$ there are about $n^{11}$ of them. We show that either all of them close, or at least $n^2(n-1)^6(n+1)/8$ do not. So failures are never rarer than about $1/(8n^2)$. In the Hall planes the share of failures is at most about $10/\sqrt n$, so it can tend to zero. We do not determine the smallest possible share.
+Can a finite projective plane satisfy Desargues' theorem almost always, but not always? We count the Desargues configurations whose centre is not on the axis. In a plane of order $n$ there are about $n^{11}$ of them. We show that either all of them close, or a share of at least $c/\sqrt n$ does not, for an absolute constant $c>0$. In the Hall planes the share of failures is at most about $10/\sqrt n$. So no plane that is not Desarguesian fails less often than the Hall planes, except for a constant factor. A short argument also gives the explicit bound of $n^2(n-1)^6(n+1)/8$ failures.
 \end{abstract}
+
+\noindent The first version of this note had only the explicit bound, and left the smallest share open. This version adds Theorem \ref{order} and its proof in Section \ref{proof}.
 
 \section{Results}
 Let $P$ be a finite projective plane of order $n$. A \emph{configuration} consists of a point $C$ (the centre), a line $\ell$ not through $C$ (the axis), two points $A,A'$ on a line $c$ through $C$, which are not on $\ell$ and different from $C$, and points $X,Y$ that lie neither on $\ell$ nor on $c$, such that $Y$ is not on $CX$. Let $X'$ be the point of $CX$ for which $AX$ and $A'X'$ meet on $\ell$, and let $Y'$ be the point of $CY$ for which $AY$ and $A'Y'$ meet on $\ell$. Both exist and are unique. The configuration \emph{closes} if $XY$ and $X'Y'$ also meet on $\ell$, and otherwise it \emph{fails}. We allow $A=A'$, where it always closes. There are
@@ -73,7 +75,17 @@ If a configuration fails in a finite projective plane of order $n$, then at leas
 configurations fail.
 \end{theorem}
 
-This is a share of at least $(n-1)/(8n(n^2+n+1))$ of all configurations, which is about $1/(8n^2)$.
+This is a share of at least $(n-1)/(8n(n^2+n+1))$ of all configurations, which is about $1/(8n^2)$. The next theorem gives the true order of magnitude.
+
+\begin{theorem}\label{order}
+Let $F$ be the number of configurations that fail in a finite projective plane of order $n$. If $F>0$, then
+\[
+n^{21}\le10^{105}F^2 .
+\]
+If $n\ge10^{33}$ and $F>0$, then $n^{21}<10^{35}F^2$.
+\end{theorem}
+
+There are fewer than $n^{11}$ configurations. So if one of them fails, then a share of more than $10^{-53}/\sqrt n$ of them fails, and for $n\ge10^{33}$ a share of more than $10^{-18}/\sqrt n$. Put the other way round, a plane of order $n\ge10^{33}$ with $10^{35}F^2\le n^{21}$ is the plane over a field with $n$ elements. We made no effort to find good constants.
 
 \begin{proposition}\label{hall}
 Let $n=q^2$, where $q\ge3$ is a prime power. In the Hall plane of order $n$, which is not Desarguesian, at most a share
@@ -83,9 +95,9 @@ Let $n=q^2$, where $q\ge3$ is a prime power. In the Hall plane of order $n$, whi
 of the configurations fails.
 \end{proposition}
 
-So the share of failures can be as small as we like, but not zero, and how small it can be depends on the order. For small orders the bound of Proposition \ref{hall} says nothing. In random samples of 40,000 configurations, and 20,000 for the last order, the shares were $0.59$, $0.76$, $0.79$ and $0.75$ in the Hall planes of orders $9$, $16$, $25$ and $49$.
+So for these orders the smallest positive share of failures is $1/\sqrt n$ up to a constant factor. For small orders the bound of Proposition \ref{hall} says nothing. In random samples of 40,000 configurations, and 20,000 for the last order, the shares were $0.59$, $0.76$, $0.79$ and $0.75$ in the Hall planes of orders $9$, $16$, $25$ and $49$.
 
-Bagchi \cite{Bagchi} notes that, among planes of order $n$, the Desarguesian planes are those in which the number of Desargues configurations attains a certain bound. Theorem \ref{gap} says that no other plane comes very close.
+Bagchi \cite{Bagchi} notes that, among planes of order $n$, the Desarguesian planes are those in which the number of Desargues configurations attains a certain bound. Theorem \ref{order} says how close another plane can come.
 
 \section{One pair of points}
 Fix $C$, $\ell$, $A$ and $A'$. Let $D$ be the set of the $n^2-n$ points that are neither on $\ell$ nor on $c$. Then $\sigma\colon X\mapsto X'$ is a bijection from $D$ to $D$, since exchanging $A$ and $A'$ gives its inverse. We call the points of $\ell$ \emph{directions}. The direction of two different points of $D$ is the point where their line meets $\ell$. An ordered pair $(X,Z)$ is \emph{bad} if $X,Z$ and $X',Z'$ have different directions. If $Z$ is on $CX$, the pair is not bad, so the bad pairs are exactly the pairs for which the configuration fails.
@@ -112,7 +124,7 @@ There are no bad pairs if and only if a homology with centre $C$ and axis $\ell$
 A homology that takes $A$ to $A'$ takes $X$ to $X'$ for every $X\in D$ and preserves directions. Now suppose that there are no bad pairs. Then $\sigma$ takes the points of $D$ on a line, other than $\ell$ and not through $C$, to the points of $D$ on a line with the same direction. Let $p$ be a point of $c$ that is not $C$ and not on $\ell$. Consider two lines through $p$, other than $c$. Their points in $D$ go to points of two lines, which meet in a point $r$. This point is not on $\ell$, as the directions are different. It is not in $D$, since otherwise it would be the image of a point of $D$ on both lines. So $r$ is on $c$, and therefore it does not depend on the two lines. Put $\sigma(p)=r$. Let $\sigma$ also fix $C$ and the points of $\ell$. This is a homology. It takes $A$ to $A'$, because $AX$ goes to $A'X'$.
 \end{proof}
 
-\section{Proof of the theorem}
+\section{Proof of Theorem \ref{gap}}
 Call $(C,\ell)$ \emph{full} if for all $A,A'$ as above a homology with centre $C$ and axis $\ell$ takes $A$ to $A'$.
 
 \begin{lemma}\label{notfull}
@@ -143,16 +155,119 @@ The Hall plane of order $n=q^2$ arises from the Desarguesian plane $\Pi$ of orde
 A configuration in $\Pi$ has ten lines, namely $\ell$, $c$, $CX$, $CY$, $AX$, $AY$, $XY$, $A'X'$, $A'Y'$ and $X'Y'$. The collineations of $\Pi$ act transitively on its lines. So if we choose a configuration at random, then each of the ten lines is equally likely to be any line of $\Pi$. There are $(q+1)n+1$ lines that pass through a point of $\Delta$. So for all but a share of at most $10((q+1)n+1)/(n^2+n+1)$ of the configurations, none of the ten lines does. Such a configuration has no point in $\Delta$. So it is also a configuration of the Hall plane, with the same ten lines, and it closes there. Both planes have the same number of configurations.
 \end{proof}
 
+\section{Proof of Theorem \ref{order}}\label{proof}
+We give the proof without explicit constants. The Lean proof follows the same three steps with explicit ones, and differs in details.
+
+Let $P$ be a plane of order $n$ in which a share $\delta\le c/\sqrt n$ of the configurations fails. We show that $P$ is Desarguesian if $c$ is small enough. For bounded $n$ this follows from Theorem \ref{gap}, so let $n$ be large. We write $\kappa$ for constants that are as small as we like if $c$ is small, and $K_0$ for absolute constants. Both may change from line to line. ``Most'' means all but a share $K_0\delta$, or all but a small constant share where this is enough. We use that the ways of choosing a configuration at random that occur below hit every configuration about equally often. We also use a standard bound: in a plane of order $n$, a set $A$ of points and a set $B$ of lines have at most $2|A||B|/n+\sqrt{n|A||B|}$ incidences.
+
+\subsection{The plane is close to a plane over a field}
+\emph{Translations.} Fix a line $\ell$ such that a share of at most $K_0\delta$ of the configurations used below fails. Points off $\ell$ are called \emph{affine}. There are $n^2$ of them. The points of $\ell$ are the directions, and two lines are parallel if they meet on $\ell$. For affine $X,X',Y$ let $Y'$ be the point with $XX'\parallel YY'$ and $XY\parallel X'Y'$. We claim that $YZ\parallel Y'Z'$ for most $X,X',Y,Z$.
+
+Take an affine point $C$ and a point $X''$ on $CX$. Let $Y''$ on $CY$ and $Z''$ on $CZ$ have $X''Y''\parallel XY$ and $X''Z''\parallel XZ$. Then $Y''Z''\parallel YZ$, by a configuration with centre $C$ and axis $\ell$. Let $C'$ be the common point of $X''X'$ and the line through $C$ in direction $XX'$. Let $Y^*$ on $C'Y''$ have $X'Y^*\parallel XY$. The triangles $X,X'',X'$ and $Y,Y'',Y^*$ are in perspective from a direction. Two pairs of their sides meet in $C$ and $C'$. So $XX'$ and $YY^*$ meet on $CC'$, by a configuration with axis $CC'$. Hence $YY^*\parallel XX'$ and $Y^*=Y'$. The same holds for $Z$, and a configuration with centre $C'$ gives $Y'Z'\parallel Y''Z''$.
+
+\emph{Addition.} Fix a good affine point $O$, and let $X+Y$ be the fourth corner of the parallelogram on $O,X,Y$. By the claim, for most triples both $(X+Y)+Z$ and $(Y+Z)+X$ are the common point of the line through $Y+Z$ in direction $OX$ and the line through $X+Z$ in direction $OY$. So the addition is associative for most triples. A partial addition of this kind comes from a group \cite[Section 5]{P51}. There are an abelian group $Q$ with $|Q|=n^2+O(\delta n^2)$ and an injection $\varphi$ into $Q$, defined on all but $K_0\delta n^2$ affine points, that respects most sums.
+
+\emph{Lines through $O$.} For a direction $D$ let $S_D$ be the image under $\varphi$ of the line $OD$. If $a,b$ are on $OD$ and $Y$ is general, then $(a+Y)+b$ is on the line through $Y$ in direction $D$, so it is $Y+c$ with $c$ on $OD$. So for most $D$, most sums of two elements of $S_D$ are in $S_D$. Such a set differs from a subgroup $H_D$ in few elements. For most pairs $D,D'$, most elements of $Q$ are sums of an element of $S_D$ and one of $S_{D'}$ in only one way. So $H_D\cap H_{D'}=0$ and $H_D+H_{D'}=Q$ for most pairs. Hence these subgroups all have the same order $s$, with $|Q|=s^2$ and $|s-n|\le K_0\delta n$.
+
+\emph{The field.} Take $O$ as centre and $\ell$ as axis. For most $A,A'$ on a line through $O$ the map $X\mapsto X'$ respects most sums. So it agrees at most places with an endomorphism of $Q$, which maps at least $99\%$ of the $H_D$ into themselves. An endomorphism $\lambda$ that maps more than $90\%$ of the $H_D$ into themselves is $0$ or injective. Indeed, let $\lambda(h)=0$ with $h\ne0$. For more than three quarters of the $z\in Q$, both $z$ and $z+h$ are in subgroups that $\lambda$ maps into themselves. For at most $s$ of these $z$ the two subgroups are the same. For all others $\lambda(z)=\lambda(z+h)$ is in both subgroups, so it is $0$. So the kernel of $\lambda$ has more than half of the elements of $Q$, and $\lambda=0$.
+
+Choose $D$ and $h\in H_D$ such that most of the maps with $\varphi(A)=h$ preserve $H_D$. Their values at $h$ are more than half of $H_D$. So every element of $H_D$ is the value at $h$ of a difference of two of them. Such a difference preserves at least $98\%$ of the subgroups. A sum or product of two such differences preserves at least $96\%$, and it is equal to another such difference, since both have the same value at $h$. So the differences form a ring $K$ with $s$ elements, in which every nonzero element is injective. This is a field. The elements of $K$ that preserve $H_D$ form a subgroup of $K$, so a subgroup $H_D$ that is preserved by more than half of $K$ is preserved by $K$. This holds for most $D$. So $Q$ is a plane over $K$, and these $H_D$ are lines through $0$.
+
+Let $\Pi$ be the projective plane over $K$, which has order $s$. Match the affine point $X$ with $\varphi(X)$, and the line through $X$ in direction $D$ with $\varphi(X)+H_D$. This gives the following, where $|s-n|\le\kappa\sqrt n$.
+\begin{quote}
+There are bijections between all but $\kappa n^{3/2}$ points of $P$ and of $\Pi$, and between all but $\kappa n^{3/2}$ lines, such that at most $\kappa n^{5/2}$ pairs of a matched point and a matched line are incident in only one of the planes.
+\end{quote}
+
+\subsection{Everything can be matched}
+For a matched point $x$ let $r(x)$ be the number of lines of $P$ through $x$ that have no partner or whose partner does not contain the partner of $x$. Let $r'(x)$ be the same number with $P$ and $\Pi$ exchanged. Define $t(m),t'(m)$ for matched lines in the same way. The sums of $r,r',t,t'$ are at most $\kappa n^{5/2}$.
+
+Drop all matched points and lines for which one of these numbers is at least $n/20$. There are at most $\kappa n^{3/2}$ of them. This can raise the numbers of others. Drop again all points and lines for which a number rises by $n/20$ or more. By the bound for incidences at most $\kappa\sqrt n$ are dropped now. So afterwards all numbers are at most $n/5$. Now add pairs as long as possible, such that all numbers, also those of the new pairs, stay at most $n/5$. Adding a pair never raises the numbers of the others, and the sums stay at most $\kappa n^{5/2}$.
+
+Let $V,V'$ be the sets of points of $P$ and $\Pi$ without partner, and $W,W'$ those of lines. All have at most $\kappa n^{3/2}$ elements.
+
+\begin{lemma}\label{meet}
+Take a set of at least $n/2$ lines of a plane of order $n$ or $s$, of which at most $95\%$ pass through any one point, and let $a_p$ be the number of them through $p$. Then $\sum_p\max(a_p-1,0)\ge n^{3/2}/K_0$.
+\end{lemma}
+\begin{proof}
+Let $k$ be the largest $a_p$. If $k\le\sqrt n$, use $\sum a_p(a_p-1)\ge n^2/5$. If $k>\sqrt n$, then each of the at least $n/40$ lines that miss the point with $a_p=k$ meets the $k$ lines through it in different points.
+\end{proof}
+
+\begin{lemma}\label{tau}
+Let $m$ be a matched line, and let $\tau(m)$ be the number of matched points $y$ for which only one of two things holds: $y$ is on $m$, and the partner of $y$ is on the partner of $m$. Then $\tau(m)\,n\le K_0\sum(r+r')(z)$, over the matched points $z$ for which both hold.
+\end{lemma}
+\begin{proof}
+We identify matched points with their partners. Let $y$ be on $m$ but not on its partner $m'$. At least $3n/4$ matched points $z$ are on both. The lines of $\Pi$ through $y$ and $z$ are different for different $z$. At most $r'(y)\le n/5$ of them have no partner or a partner that misses $y$. The partner of any other one contains $y$ and is not $m$, so it misses $z$, and the line counts for $r'(z)$. Such a line determines $y$, because its partner meets $m$ only once. So $y$ adds at least $n/2$ to the sum, and different $y$ add different lines. If $y$ is on $m'$ but not on $m$, exchange $P$ and $\Pi$.
+\end{proof}
+
+\begin{lemma}
+$V,V',W,W'$ are empty, and $s=n$.
+\end{lemma}
+\begin{proof}
+Let $M$ be the largest of their sizes, and suppose that $M=|V|>0$. The other cases are the same by duality or by exchanging $P$ and $\Pi$. Let $V_1$ be the set of the $x\in V$ with at least $n/20$ lines in $W$. By the bound for incidences, $|V_1|n/20\le\kappa\sqrt n\,|V_1|+\sqrt{n|V_1|M}$. So $|V_1|\le K_0M/n$.
+
+Let $V_2$ be the set of all other $x\in V$. At least $0.95n$ lines through $x\in V_2$ have partners. No point $q$ of $\Pi$ is on $95\%$ of these partners. If $q$ were the partner of a point $y$, then $y$ would be on at most one of the lines through $x$, and $r'(y)>n/5$. If $q\in V'$, we could have added the pair $x,q$. So Lemma \ref{meet} gives $\sum_p\max(a_p-1,0)\ge n^{3/2}/K_0$ for these partners. A matched point $p$ is on only one line through $x$ in $P$, so it adds at least $a_p-1$ to the sum of $\tau(m)$ over the lines $m$ through $x$. By Lemma \ref{tau} this sum is at most $(K_0/n)\,\kappa n^{5/2}=\kappa n^{3/2}$, since each $z$ is on only one of these lines. So the points of $V'$ contribute at least half. Write $V_2(m)$ for the number of points of $V_2$ on $m$, and $V'(m')$ in the same way. Then
+\[
+|V_2|\,\frac{n^{3/2}}{K_0}\le\sum_mV_2(m)V'(m')\le K_0|V_2||V'|+2n\sqrt{|V_2||V'|}.
+\]
+For the second inequality, as functions on the lines, $V_2(m)$ and $V'(m')$ are constants of size about $|V_2|/n$ and $|V'|/n$ plus vectors of length at most $\sqrt{n|V_2|}$ and $\sqrt{s|V'|}$, which are orthogonal to the constants. The lines without partner change the sum by little. As $|V'|\le\kappa n^{3/2}$, we get $|V_2|\le K_0M/n$.
+
+Together $|V|\le K_0M/n<M$, a contradiction.
+\end{proof}
+
+Now $r=r'$ and $t=t'$. Lemma \ref{tau} and its dual give $t(m)\le(K_0/n)\sum_{z\in m}r(z)$ and $r(x)\le(K_0/n)\sum_{m\ni x}t(m)$. So $r(x)\le(K_0/n^2)\bigl(n\,r(x)+\sum_zr(z)\bigr)$, and
+\begin{equation}\label{local}
+r(x),\,t(m)\le\kappa\sqrt n\quad\text{for every point $x$ and every line $m$.}
+\end{equation}
+
+\subsection{Nothing differs}
+From now on $P$ and $\Pi$ have the same points, $\Pi$ is the plane over a field with $n$ elements, and each line $m$ of $\Pi$ has a partner $\tilde m$ in $P$. We say that $x$ \emph{gains} $k$ if $x\in\tilde k$ but $x\notin k$. Let $G_x$ be the set of the lines that $x$ gains, so $|G_x|=r(x)$. Let $O_m=m\setminus\tilde m$, so $|O_m|=t(m)$.
+
+\begin{lemma}\label{same}
+For all but a share $\kappa$ of the pairs $x\in m$, the lines of $G_x$ meet $m$ exactly in the points of $O_m$, one in each. So there is a number $t$ with $r(x)=t$ and $t(m)=t$ for most $x$ and most $m$.
+\end{lemma}
+\begin{proof}
+Let $x\in m\cap\tilde m$ and $o\in O_m$. Let $\tilde k$ be the line of $P$ through $o$ and $x$. Then $k\ne m$, so $k$ misses $x$ or $o$. If $k$ contains $o$, then it misses $x$, so $x$ gains $k$, and $k$ meets $m$ in $o$. The exceptions are the $x$ for which $o$ gains $k$. For given $o$ there are at most $r(o)$ such $k$, and each gives one $x$ on $\tilde m$. So at most $t(m)\,\kappa\sqrt n\le\kappa n$ points $x$ on $m$ are exceptional for some $o$. For the others $r(x)\ge t(m)$. The dual statement gives $r(x)\le t(m)$ for most pairs. So $r(x)=t(m)$ for most pairs.
+\end{proof}
+
+\emph{The case $t=0$.} Let $S$ be the set of the $x$ with $r(x)>0$ and $T$ the set of the $m$ with $t(m)>0$. By the last proof, more than half of the points of each $m\in T$ are in $S$, and dually. As $S$ is a small share of all points, the bound for incidences gives $|T|\le K_0|S|/n$, and dually $|S|\le K_0|T|/n$. So $S$ and $T$ are empty, and $P=\Pi$.
+
+\emph{The case $t\ge1$.} By \eqref{local}, $t\le\kappa\sqrt n$. Fix a vector for each point. For a point $x$ with $r(x)=t$ let $F_x$ be the product of the linear forms of the lines in $G_x$. It is a form of degree $t$ that is not $0$ at $x$. By Lemma \ref{same}, for most pairs $w\ne x$ the restrictions of $F_w$ and $F_x$ to the line $wx$ are multiples of one form, whose zeros are $O_{wx}$. So
+\begin{equation}\label{recip}
+F_w(x)\,F_x(w)=F_w(w)\,F_x(x)\ne0 .
+\end{equation}
+
+Choose general lines $u$ and $m_0$ of $\Pi$. Then \eqref{recip} holds for all but $\kappa n^2$ pairs $(w,x)\in u\times m_0$, most $x\in m_0$ satisfy Lemma \ref{same} on $m_0$, and for most $x\in m_0$ the lines of $G_x$ meet $u$ in $t$ different points. Use affine coordinates on $u$ and $m_0$ in which their common point is at infinity. It is not in $O_{m_0}$, so no $x$ that satisfies Lemma \ref{same} on $m_0$ gains a line through it. Let $X$ be the set of the $x\in m_0$ with these properties for which \eqref{recip} fails for at most $\kappa n$ points $w$. Then $|X|\ge0.9n$. Write $c_x=F_x(x)$.
+
+\emph{Interpolation.} Let $f$ be the integer part of $8\kappa(t+2)$, and put $N=t+2f+2$. Then $f\le t/8$. Take $N$ points $x_1,\dots,x_N$ of $X$. At least $n/2$ points $w\in u$ have at most $f$ failures of \eqref{recip} with them. For such $w$ let $e$ be the product of $x-x_i$ over the failures, and $p(x)=e(x)F_w(x)/F_w(w)$. Then
+\begin{equation}\label{system}
+e(x_i)\,c_{x_i}=F_{x_i}(w)\,p(x_i)\quad(i=1,\dots,N),\qquad\deg e\le f,\quad\deg p\le t+f .
+\end{equation}
+This is a system of $N$ linear equations for the $N$ coefficients of $e$ and $p$, and it has a nonzero solution. So its determinant is $0$. The determinant is a polynomial in $w$ of degree at most $(t+f+1)t<n/2$ with at least $n/2$ zeros. So it is the zero polynomial. Hence \eqref{system} has a nonzero solution over the field of rational functions in $w$. In it $e\ne0$, since otherwise $p$ would have $N$ zeros.
+
+For two sets of $N$ points with $N-1$ in common and solutions $(e,p)$ and $(e^*,p^*)$, the polynomial $ep^*-e^*p$ has degree at most $t+2f=N-2$ in $x$ and $N-1$ zeros, so it is $0$. So the quotient $p/e$ is the same for all sets. Write it as $\bar p/\bar e$ without common factor in $x$, with coefficients that are polynomials in $w$. In each set of $N$ points, $\bar e(x)c_x=F_x(w)\bar p(x)$ fails for at most $f$ points, the zeros of the common factor of $e$ and $p$. So for all $x\in X$ but at most $f$,
+\begin{equation}\label{poly}
+\bar e(x)\,c_x=F_x(w)\,\bar p(x)\quad\text{as polynomials in $w$.}
+\end{equation}
+
+\emph{Zeros.} Let $g$ be an affine point of $u$. Divide $\bar e$ and $\bar p$ by the power of $w-g$ that they have in common, and put $w=g$. If $\bar e$ does not become $0$, then by \eqref{poly} $F_x(g)=0$ for at most $f$ of these $x$. If $\bar e$ becomes $0$, then $\bar p$ does not, and $F_x(g)=0$ for all but at most $t+f$ of these $x$. In this case call $g$ \emph{universal}. Each $x\in X$ has $t$ different zeros of $F_x$ on $u$. If no point were universal, we would get $0.8nt\le nf\le nt/8$, a contradiction.
+
+So let $g$ be universal. At least $n/2$ points $x\in X$ gain a line through $g$. By Lemma \ref{same} this line meets $m_0$ in a point of $O_{m_0}$, so it is one of at most $t$ lines. So some line $k$ is gained by at least $n/(2t)$ points, and $t(k)\ge n/(2t)$. But $t(k)$ and $t$ are at most $\kappa\sqrt n$, a contradiction if $\kappa<1/2$. So $P=\Pi$, and Theorem \ref{order} is proved. \qed
+
+\begin{remark}
+Only the first step is about Desargues' theorem. The third step shows that two planes of order $n$ on the same points, one of them over a field, are equal if their lines can be matched such that each line and each pencil changes in at most $\kappa\sqrt n$ places. In Lean this is a separate theorem, called \texttt{rigid}.
+\end{remark}
+
 \section{What was checked, and what is left}
-Theorem \ref{gap} is proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, for Mathlib's finite projective planes and with nothing assumed. The number of all configurations, Proposition \ref{hall} and the sampled shares are not in Lean. We quote Baer's theorem and the construction of the Hall planes from the literature. We do not use them in the proof of Theorem \ref{gap}.
+Theorems \ref{gap} and \ref{order} are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, for Mathlib's finite projective planes and with nothing assumed. So is the statement that a plane of order $n\ge10^{33}$ with $10^{35}F^2\le n^{21}$ is the plane over a field. The number of all configurations, Proposition \ref{hall} and the sampled shares are not in Lean. So the lower bound is in Lean, and the fact that its order of magnitude is right is proved by hand. We quote Baer's theorem and the construction of the Hall planes from the literature. We do not use them in the proofs of Theorems \ref{gap} and \ref{order}.
 
 On 2 January 2027 we looked for earlier counts of failing Desargues configurations on arXiv, Hexagon, Palomar, Lax, Zenodo and the web, and found none. We make no claim of priority.
 
-For orders $n=q^2$ the smallest positive share of failures lies between about $1/(8n^2)$ and $10/\sqrt n$. This note does not settle where. It also leaves open whether a plane with a small fixed share of failures must have prime power order. If so, then Desargues' theorem would fail for a fixed share of the configurations in every plane of any other order.
+Three questions are left. What is the right constant for the orders $n=q^2$? Can the share of failures be as small as a constant times $1/\sqrt n$ for other orders? And must a plane with a small fixed share of failures have prime power order? If so, then Desargues' theorem would fail for a fixed share of the configurations in every plane of any other order. Our third step does not help there, since it needs a share of at most a constant times $1/\sqrt n$.
 
 \begin{thebibliography}{9}
 \bibitem{Baer} R.~Baer, \href{https://doi.org/10.2307/2371674}{Homogeneity of projective planes}, \emph{Amer. J. Math.} 64 (1942), 137--152.
 \bibitem{Bagchi} B.~Bagchi, \href{https://arxiv.org/abs/1801.07038}{A coding theoretic approach to the uniqueness conjecture for projective planes of prime order}, arXiv:1801.07038, 2018.
+\bibitem{P51} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/near-projective}{Steiner triple systems close to projective spaces}, working paper no.~51, AI-generated, 2 January 2027.
 \bibitem{Hall} M.~Hall, \href{https://doi.org/10.1090/S0002-9947-1943-0008892-4}{Projective planes}, \emph{Trans. Amer. Math. Soc.} 54 (1943), 229--277.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
