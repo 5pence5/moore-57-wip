@@ -15,12 +15,14 @@ and no unproved hypothesis. Every theorem below depends only on Lean's three sta
 | Lemma 3.1, five conditions are enough | `nondegenerate` | `Desargues.lean` |
 | Proposition 3.2, the blind graphs | `Data.tree_ok`, `exchange` | `Verify.lean`, `Exchange.lean` |
 | The four sums in the proof of Theorem 1.3 | `PlaneLike`, `PlaneLike.transfer` | `Small.lean` |
+| Theorem 1.3, last sentence: isomorphic to the graph of PG(2,q) | `seven_counts` | `Classical.lean` |
+| A finite Desarguesian plane is the plane over a finite field | `exists_iso`, `exists_field` | `Classical.lean`, using `Affine.lean` and `Maps.lean` |
 | Desargues' theorem holds in the plane over any field | `desarguesian_field` | `Field.lean` |
 | A plane and its dual have equally many failures | `failures_dual` | `Desargues.lean` |
 
 `code/make_tree.py` writes the list of 4,426 graphs in `Data.lean` and the `Verify` files. Lean checks the list, so the program need not be trusted.
 
-Not in Lean: that a finite Desarguesian plane of order q is PG(2,q), a classical theorem that Mathlib does not have; the theorem of Mančinska and
+Not in Lean: the theorem of Mančinska and
 Roberson on quantum isomorphism; the planarity of the seven graphs; and the counts for planes of order 9 and 16. The conjectures in the paper are open.
 
 To trust the result, read the statements of the theorems and the definitions of `Perspective`, `failures`, `inc`, `cubeG`, `homs` and `SameCounts`.

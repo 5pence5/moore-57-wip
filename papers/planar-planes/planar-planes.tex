@@ -306,7 +306,7 @@ This holds for the chamfered cube by Remark~\ref{rem:poly}.
 
 \section{Lean and computer checks}
 
-Theorem~\ref{thm:count}, Lemma~\ref{lem:five}, Proposition~\ref{prop:u} with all its blind graphs, and Theorem~\ref{thm:seven} are proved in Lean~4 with Mathlib, in the folder \texttt{lean}. The proofs assume no earlier result and use only the three standard axioms. The Lean version of Theorem~\ref{thm:seven} ends with ``a Desarguesian plane of order $q$''. That a finite Desarguesian plane is $\PG(2,q)$ is a classical theorem that Mathlib does not have. Lean also proves Desargues' theorem for the plane over any field. The planarity of $\CC$, the theorem of Man\v{c}inska and Roberson, and the counts for orders $9$ and $16$ are not in Lean.
+Theorem~\ref{thm:count}, Lemma~\ref{lem:five}, Proposition~\ref{prop:u} with all its blind graphs, and Theorem~\ref{thm:seven} are proved in Lean~4 with Mathlib, in the folder \texttt{lean}. The proofs assume no earlier result and use only the three standard axioms. The last sentence of Theorem~\ref{thm:seven} uses the classical fact that a finite Desarguesian plane is the plane over a finite field. This is in Lean too. Mathlib has Wedderburn's theorem, that a finite division ring is a field. We added the coordinates, following Artin: Desargues' theorem gives enough translations, and the field consists of the maps from the group of translations to itself that keep directions. Lean also proves Desargues' theorem for the plane over any field. The planarity of $\CC$, the theorem of Man\v{c}inska and Roberson, and the counts for orders $9$ and $16$ are not in Lean.
 
 These programs are supplied with this note.
 \begin{itemize}
