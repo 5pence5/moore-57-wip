@@ -1,3 +1,4 @@
+import MetricDimension.Alternating
 import MetricDimension.Symmetric
 import MetricDimension.FourGroup
 import MetricDimension.LargeCyclic
@@ -79,3 +80,5 @@ import MetricDimension.Place
 #print axioms MetricDimension.sym_rich
 #print axioms MetricDimension.sign_lower
 #print axioms MetricDimension.symmetric_number
+#print axioms MetricDimension.group_upper
+#print axioms MetricDimension.alternating_number
