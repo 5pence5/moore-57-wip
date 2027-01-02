@@ -1,4 +1,4 @@
-"""The proof of Theorem 1.2: the stated adjacencies force a 4-cycle or triangle; Step 1 and the symmetry. Needs NetworkX."""
+"""The proof of Theorem 1.3: the stated adjacencies force a 4-cycle or triangle; Step 1 and the symmetry. Needs NetworkX."""
 import networkx as nx
 E = "u-β β-γ γ-v v-β' β'-γ' γ'-u x-u x-v b-β b-β' c-γ c-γ' r-b r-c".split()
 g = nx.Graph([tuple(e.split('-')) for e in E]); P = g.copy(); P.add_edge('r','x')
@@ -13,4 +13,4 @@ assert all(frozenset(sym[z] for z in e.split('-')) in {frozenset(f.split('-')) f
 # Step 1 in the new roles: d* = cn(r, x) = a; t* = cn(a, β); y* = cn(v, d)
 assert (role['u'], role['γ'], role['x'], role['b']) == ('x', 'β', 'v', 'd')
 g.add_edges_from([('a','r'),('a','x')]); assert nx.girth(g) >= 5
-print('Theorem 1.2: steps hold; configuration has girth', nx.girth(g))
+print('Theorem 1.3: steps hold; configuration has girth', nx.girth(g))

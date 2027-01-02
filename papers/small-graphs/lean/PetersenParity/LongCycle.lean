@@ -1,5 +1,5 @@
 import PetersenParity.Main
-/-! # Some return map has a cycle of length at least four (Theorem 1.2 of the paper) -/
+/-! # Some return map has a cycle of length at least four (Theorem 1.3 of the paper) -/
 set_option linter.unusedSectionVars false
 namespace PetersenParity
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ}

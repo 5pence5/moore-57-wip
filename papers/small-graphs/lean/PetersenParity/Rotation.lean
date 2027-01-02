@@ -1,6 +1,6 @@
 import PetersenParity.Pictures
 import PetersenParity.Ident
-/-! # `F₂` minus an edge occurs at degree 57 (Proposition 3.2 of the paper)
+/-! # `F₂` minus an edge occurs at degree 57 (Proposition 4.3 of the paper)
 
 The group of order 120 used in the paper is replaced by a short identity in two generators. -/
 set_option linter.unusedSectionVars false

@@ -1,6 +1,6 @@
 import PetersenParity.Rotation
 import PetersenParity.Colouring
-/-! # `F₂` minus an edge occurs at degree 57: counting (Proposition 3.2 of the paper) -/
+/-! # `F₂` minus an edge occurs at degree 57: counting (Proposition 4.3 of the paper) -/
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 namespace PetersenParity
@@ -268,7 +268,7 @@ theorem twentyfive_dvd (hF : ¬ Occurs G F2_0A) (hF' : ¬ Occurs G F2_04) (r : V
   · rintro ⟨x, hx⟩ e
     exact h4 x (congrArg Subtype.val e)
 
-/-- **Proposition 3.2 of the paper.** If 25 does not divide `k(k-1)²(k-2)(k-3)`, both kinds of `F₂` minus an edge
+/-- **Proposition 4.3 of the paper.** If 25 does not divide `k(k-1)²(k-2)(k-3)`, both kinds of `F₂` minus an edge
 are induced subgraphs. -/
 theorem occurs_F2 [Nonempty V] (hk : ¬ 25 ∣ k.descFactorial 4 * (k - 1)) :
     Occurs G F2_0A ∧ Occurs G F2_04 := by
