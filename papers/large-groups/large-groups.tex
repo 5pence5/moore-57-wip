@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Large groups do not help the cops},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 61}
+\fancyhead[R]{\small\sffamily\color{ink}Large groups do not help the cops}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\F}{\mathbb F_q}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Large groups do not help the cops\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+Theorems \ref{thm:main}, \ref{thm:q} and \ref{thm:p} and Corollary \ref{cor:false} are checked in Lean from its library Mathlib alone. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In the game of cops and robbers on a hypergraph, every player moves between vertices that share a hyperedge. Erde, Kang, Lehner, Mohar and Schmid conjectured that $O(\sqrt{n/k})$ cops are enough on every connected $k$-uniform hypergraph with $n$ vertices, where $k$ may grow with $n$. We show that this is false. For every $k\ge3$ there are connected $k$-uniform hypergraphs with arbitrarily many vertices on which $\sqrt n/20$ cops do not win. So the conjectured bound fails for every constant once $k$ is large. For fixed $k$ with a constant that may depend on $k$, the question stays open and contains Meyniel's conjecture.
+\end{abstract}
+
+\section{The conjecture and the results}
+
+Let $H$ be a hypergraph. The cops choose vertices, then the robber chooses one. Then the sides take turns, cops first. In his turn a player may stay or go to any vertex that lies in a common hyperedge with his own. All cops may move in one turn. Everybody sees everything. The cops win if one of them is ever at the robber's vertex, and $c(H)$ is the least number of cops who can always win. So this is the usual game on the graph in which every hyperedge is replaced by a clique. A hypergraph is $k$-uniform, or a $k$-graph, if all its hyperedges have $k$ vertices.
+
+Erde, Kang, Lehner, Mohar and Schmid \cite[Conjecture 1.4]{EKLMS} conjectured:
+\begin{quote}
+``Let $H$ be a connected $k$-graph on $n$ vertices. Then $c(H)=O\bigl(\sqrt{\tfrac nk}\bigr)$.''
+\end{quote}
+No other condition is made. They note that it generalises Meyniel's conjecture, the case $k=2$, and they apply it with $k=n^\alpha$ for $\alpha<1$. So the constant is meant not to depend on $k$. They proved the bound up to a factor $\ln n$ for random hypergraphs in a wide range, and Dias do Couto \cite{DC} removed the logarithm in part of it. These theorems are not affected by what follows.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge3$ and every $N$ there is a connected $k$-uniform hypergraph with $n\ge N$ vertices on which no team of at most $\sqrt n/20$ cops can win.
+\end{theorem}
+
+\begin{corollary}\label{cor:false}
+Let $C$ be a real number and let $k\ge3$ with $k\ge400C^2$. Then for every $N$ there is a connected $k$-uniform hypergraph with $n\ge N$ vertices on which no team of at most $C\sqrt{n/k}$ cops can win.
+\end{corollary}
+\begin{proof}
+If $k\ge400C^2$, then $C\sqrt{n/k}\le\sqrt n/20$.
+\end{proof}
+
+The hypergraphs are explicit.
+
+\begin{theorem}\label{thm:q}
+Let $q$ be an odd prime and $s\ge1$. There is a connected $(s+2)$-uniform hypergraph with $sq^3+2q^4$ vertices on which no team of $m$ cops with $6m<q(q-1)$ can win.
+\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:q}]
+Let $s=k-2$ and take a prime $q\ge N+k+10$. Then $N\le n\le4q^4$, so $\sqrt n/20\le q^2/10$. If $m\le q^2/10$, then $6m<q(q-1)$.
+\end{proof}
+
+\section{Where the truth lies}\label{sec:range}
+
+Let $c_k(n)$ be the largest value of $c(H)$ over all connected $k$-uniform hypergraphs with $n$ vertices.
+
+\begin{proposition}\label{prop:lower}
+There is a constant $c>0$ such that for all $3\le k\le n$
+\[
+c_k(n)\ge c\,\min\bigl(\sqrt n,\,(n/k)^{2/3}\bigr)\qquad\text{and}\qquad c_k(n)\ge c\,\min\bigl(\sqrt k,\,n/k\bigr).
+\]
+\end{proposition}
+\begin{proof}
+First, $c_k(n)$ does not fall when $n$ grows. Let $w$ be a vertex of $H$ and $e$ a hyperedge with $w\in e$. Add a hyperedge that consists of $w$, of $t$ new vertices with $1\le t\le k-1$, and of $k-1-t$ other vertices of $e$. Do this as often as needed. Send every new vertex to $w$ and every old vertex to itself. If two vertices are equal or lie in a common hyperedge, then so do their images. So if a team wins on the larger hypergraph, then the images of its cops win on $H$.
+
+Now let $q$ be the largest odd prime with $q^3\le n/(2k)$ and $q^4\le n/4$. Then $(k-2)q^3+2q^4\le n$, and Theorem~\ref{thm:q} gives more than $q^2/10$ cops. By Bertrand's postulate $q^2$ is at least a constant times $\min(\sqrt n,(n/k)^{2/3})$. If there is no such $q$, this minimum is bounded, and $c_k(n)\ge1$ is enough. The second bound follows in the same way from Theorem~\ref{thm:p}, with the largest prime $p\le\min(\sqrt k,n/(2k))$.
+\end{proof}
+
+Hence
+\[
+\frac{c_k(n)}{\sqrt{n/k}}\ \ge\ c\,\min\bigl(\sqrt k,\,(n/k)^{1/6}\bigr),
+\]
+and the conjectured bound fails for every choice of $k=k(n)$ for which $k$ and $n/k$ both tend to infinity.
+
+Two known bounds hold from above for every $k$. By the theorem of Siebertz and Wesolek \cite{SW} for all connected graphs,
+\[
+c_k(n)\le\sqrt n\,\ln n+O(\ln^2n).
+\]
+And every vertex has at least $k-1$ neighbours, so some set of at most $(n/k)(1+\ln k)$ vertices contains or is next to every vertex \cite[Theorem 1.2.2]{AS}. Cops who stand there win in one move. So
+\[
+c_k(n)\le\frac nk(1+\ln k).
+\]
+
+Together these settle two ranges up to one logarithm.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range of $k$ & $c_k(n)$ is at least a constant times & and at most about\\
+\midrule
+$3\le k\le n^{1/4}$ & $\sqrt n$ & $\sqrt n\,\ln n$\\
+$n^{1/4}\le k\le n^{2/3}$ & $\max\bigl((n/k)^{2/3},\sqrt k\bigr)$ & $\min\bigl(\sqrt n\,\ln n,\,(n/k)(1+\ln k)\bigr)$\\
+$n^{2/3}\le k\le n$ & $n/k$ & $(n/k)(1+\ln k)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+So for small $k$ the cops gain nothing of note from the large hyperedges. We do not know the truth in the middle range.
+
+For fixed $k$ one may also ask for $c(H)\le C_k\sqrt n$, with a constant that depends on $k$. This follows from Meyniel's conjecture. It also implies it, by the construction in \cite{EKLMS}: replace every vertex $v$ of a graph by a set $B_v$ of $\lceil k/2\rceil$ vertices, and for every edge $uv$ take as hyperedges the sets of $k$ vertices that consist of one of $B_u$, $B_v$ and of $\lfloor k/2\rfloor$ vertices of the other. This does not change the cop number. Nothing here bears on that question.
+
+\section{The hypergraph}\label{sec:construction}
+
+Let $q$ be an odd prime, $\F$ the field with $q$ elements, and $\theta\in\F$ not a square.
+
+\emph{Vertices.} For every $(A,M,T)\in\F^3$ there is a \emph{kernel} $K(A,M,T)$, a set of $s$ vertices. There are $q^4$ \emph{left leaves} $u=(a_1,a_2,b_1,b_2)$ and $q^4$ \emph{right leaves} $w=(m_1,m_2,c_1,c_2)$.
+
+\emph{Hyperedges.} Join $u$ and $w$ if
+\begin{equation}\label{eq:join}
+b_1+c_1=a_1m_1+\theta a_2m_2,\qquad b_2+c_2=a_1m_2+a_2m_1 .
+\end{equation}
+For every joined pair, $\{u,w\}\cup K(a_2,\,m_2,\,b_2-a_1m_2)$ is a hyperedge. There are no others.
+
+Say that the \emph{ends} of $u$ are the $q$ kernels $K(a_2,M,b_2-a_1M)$ with $M\in\F$, and the ends of $w$ are the $q$ kernels $K(A,m_2,m_1A-c_2)$ with $A\in\F$. By the second equation in \eqref{eq:join}, the kernel of a hyperedge is an end of both of its leaves. Conversely, let $K$ be an end of $u$ with second coordinate $M$. For every $m_1\in\F$ there is exactly one $w$ joined to $u$ with $m_2=M$ and this $m_1$. So every leaf has $q^2$ neighbours among the leaves, $q$ through each of its ends.
+
+Thus a leaf is next to all vertices of its ends and to the leaves joined to it. A vertex of a kernel $K$ is next to the rest of $K$ and to the leaves with end $K$, and to nothing else. Two kernels are never next to each other.
+
+Exchanging left and right, and $K(A,M,T)$ with $K(M,A,-T)$, is a symmetry. So below we may take the robber to be on a left leaf.
+
+\emph{The hypergraph is connected.} Every leaf is next to its ends. A left leaf with $a_2=A$ and $b_2=T+a_1M$ has the ends $K(A,M,T)$ and $K(A,M',T+a_1(M-M'))$. If $M'\ne M$, then $a_1$ can be chosen so that the last coordinate is any given one. In two such steps every $K(A,M',T')$ is reached from $K(A,M,T)$. By a right leaf with $m_1=0$, $K(A,M,T)$ and $K(A',M,T)$ are connected.
+
+\begin{lemma}\label{lem:codeg}
+Two different leaves of the same side have at most one common neighbour among the leaves.
+\end{lemma}
+\begin{proof}
+Write $a=a_1+a_2\sqrt\theta$ and so on in the field with $q^2$ elements. Then \eqref{eq:join} says $b+c=am$. If $u\ne u'$ are both joined to $w$, then $(a-a')m=b-b'$. So $a\ne a'$, as otherwise also $b=b'$. Hence $m$ is determined, and then $c$.
+\end{proof}
+
+\section{Why the robber escapes}
+
+The idea is this. A cop inside a kernel guards all leaves with this end. But the robber's leaf has $q$ ends, and a cop can enter a kernel only if he already \emph{touches} it, that is, if he is in it or on a leaf that has it as an end. So the robber goes to leaves of which at most about half of the ends are touched. Then after the next move of the cops about half of his ways out are still open.
+
+Let the robber be on the left leaf $u=(a_1,a_2,b_1,b_2)$, and suppose that it is his turn. His \emph{options} are the leaves $w$ joined to $u$ such that no cop is in the kernel of the hyperedge through $u$ and $w$. An option is given by $(m_1,m_2)$.
+
+\begin{lemma}\label{lem:near}
+Suppose that the robber has not been caught. Then every cop is at or next to at most one option.
+\end{lemma}
+\begin{proof}
+For a cop on a right leaf this can only be the option on which he stands. For a cop on a left leaf $u'\ne u$ it is Lemma~\ref{lem:codeg}. Let the cop be in $K(A,M,T)$. If he is next to $w$, then $m_2=M$ and $T=m_1A-c_2=m_1(A-a_2)-a_1m_2+b_2$. If $A=a_2$, this is the kernel of the hyperedge through $u$ and $w$, and then $w$ is not an option. So $A\ne a_2$, and $m_1$ is determined.
+\end{proof}
+
+\begin{lemma}\label{lem:touch}
+For every cop there are at most $q$ pairs $(w,K)$ such that $w$ is joined to $u$, $K$ is an end of $w$ but not of $u$, and the cop touches $K$.
+\end{lemma}
+\begin{proof}
+The end $K(A,m_2,m_1A-c_2)$ of $w$ has last coordinate $m_1(A-a_2)-a_1m_2+b_2$. It is an end of $u$ exactly if $A=a_2$. So the pairs are given by triples $(m_1,m_2,A)$ with $A\ne a_2$.
+
+If the cop is in the kernel $K(A_0,M_0,T_0)$, then $A=A_0$ and $m_2=M_0$, and $m_1$ is determined because $A\ne a_2$. If he is on a left leaf $(a_1',a_2',b_1',b_2')$, then $A=a_2'$ and $m_1(A-a_2)-a_1m_2+b_2=b_2'-a_1'm_2$, so for each $m_2$ there is at most one $m_1$. If he is on a right leaf $(m_1',m_2',c_1',c_2')$, then $m_2=m_2'$ and $m_1(A-a_2)-a_1m_2+b_2=m_1'A-c_2'$, so for each $A$ there is at most one $m_1$.
+\end{proof}
+
+Call the robber's place \emph{good} if it is a leaf, no cop is at it or next to it, and at most $(q+1)/2$ of its ends are touched.
+
+\begin{proposition}\label{prop:step}
+Let there be $m$ cops with $6m<q(q-1)$. Let no cop be at the leaf $u$, and let at most $(q+1)/2$ ends of $u$ contain a cop. Then some option $w$ of $u$ is a good place.
+\end{proposition}
+\begin{proof}
+At least $(q-1)/2$ ends are free of cops, so there are at least $q(q-1)/2>3m$ options. By Lemma~\ref{lem:near} at most $m$ of them have a cop at them or next to them. Call an option bad if more than $(q-1)/2$, so at least $q/2$, of its ends other than the one shared with $u$ are touched. By Lemma~\ref{lem:touch} there are at most $mq$ pairs of an option and such a touched end. So at most $2m$ options are bad. An option remains that is not bad and has no cop near. At most $(q-1)/2+1$ of its ends are touched.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q}]
+\emph{Start.} The $q^2$ left leaves $(0,x,0,y)$ have the ends $K(x,M,y)$, and no two of them share an end. So every cop is at one of these leaves or in an end of it for at most one pair $(x,y)$. There are fewer than $q^2$ cops, so for some $(x,y)$ there is no cop at the leaf or in its ends. By Proposition~\ref{prop:step} some leaf is a good place, and the robber starts there.
+
+\emph{Going on.} Let the robber be at a good place $u$ and let the cops move. None of them was next to $u$, so none is at $u$ now. A cop who is now in an end of $u$ touched it before. So at most $(q+1)/2$ ends contain a cop. By the proposition and the symmetry, the robber can go to a good place again. He is never caught.
+\end{proof}
+
+\section{A simpler example for very large groups}
+
+When $k$ is larger than $n^{4/7}$, a simpler hypergraph does better.
+
+\begin{theorem}\label{thm:p}
+Let $p\ge3$ be a prime and $s\ge1$. There is a connected $(s+2)$-uniform hypergraph with $ps+p^2(p-1)/2$ vertices on which no team of $m$ cops with $2m+2<p$ can win.
+\end{theorem}
+\begin{proof}
+Take $p$ kernels $K_0,\dots,K_{p-1}$ of $s$ vertices. For $0\le i<j<p$ and every $a$ modulo $p$ take a leaf with ends $i$ and $j$ and label $a$. If two leaves have a common end $j$, other ends $l\ne m$, and labels with $a+a'\equiv lm$ modulo $p$, then they form a hyperedge with $K_j$. It is easy to see that the hypergraph is connected.
+
+Call a place of the robber good if it is a leaf, no cop is at it or next to it, and no cop touches one of its two ends. Let the robber be at a good leaf $y$ with ends $i,j$ and label $a$, where nobody touches $j$, and let the cops move. Now nobody is at $y$ or in $K_j$. For $l\ne i,j$ let $y_l$ be the leaf with ends $j,l$ and label $il-a$. It is next to $y$. We claim that every cop spoils at most two values of $l$, where he spoils $l$ if he touches $l$ or is at $y_l$ or next to it. A cop in $K_m$ spoils only $m$. A cop on a leaf that does not have the end $j$ can only be next to $y_l$ if he touches $l$, so he spoils at most his two ends. Let a cop be on a leaf $z\ne y$ with ends $j,m$ and label $c$. He touches only $m$. If $l\ne m$ and he is next to $y_l$, then $c+il-a\equiv ml$, so $l(m-i)\equiv c-a$. If $m\ne i$, this is one value of $l$. If $m=i$, then $c\equiv a$ and $z=y$, which is excluded.
+
+So at most $2m+2<p$ values are spoiled or equal to $i$ or $j$. The robber goes to $y_l$ for another value $l$, and this place is good. At the start he takes $j$ and $l$ that no cop touches and any leaf with these ends.
+\end{proof}
+
+With one cop in every kernel $p$ cops win, so the cop number of this hypergraph is between $(p-2)/2$ and $p$.
+
+\section{What was checked, and what is left}
+
+Theorems \ref{thm:main}, \ref{thm:q} and \ref{thm:p} and Corollary \ref{cor:false} are proved in Lean~4 \cite{Lean} from Mathlib \cite{Mathlib}, with the rules of the game and the connectedness of the hypergraphs. In Lean, Theorem \ref{thm:p} has the number of vertices only as an upper bound. Nothing is assumed beyond Lean's three standard axioms. Section~\ref{sec:range} is by hand and is not in Lean. We have not checked the proofs of the published results that we cite. We searched arXiv and several other archives on 2 January 2027 and found no earlier counterexample, but we cannot exclude one.
+
+Two questions stay open.
+\begin{itemize}
+\item How large is $c_k(n)$ for $n^{1/4}\le k\le n^{2/3}$?
+\item Is the logarithm needed in the two outer ranges? For bounded $k$ this contains Meyniel's conjecture.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{AS} N.~Alon and J.~H. Spencer, \emph{The Probabilistic Method}, 4th ed., Wiley, 2016.
+\bibitem{DC} G.~Dias do Couto, \href{https://arxiv.org/abs/2606.27066}{On Meyniel's conjecture in random hypergraphs}, arXiv:2606.27066, 2026.
+\bibitem{EKLMS} J.~Erde, M.~Kang, F.~Lehner, B.~Mohar and D.~Schmid, \href{https://doi.org/10.4153/S0008414X24000270}{Catching a robber on a random $k$-uniform hypergraph}, \emph{Canad. J. Math.} 77 (2025), 1135--1162. \href{https://arxiv.org/abs/2307.15512}{arXiv:2307.15512}.
+\bibitem{SW} S.~Siebertz and A.~Wesolek, \href{https://zenodo.org/records/25604552}{Meyniel's conjecture up to a logarithmic factor}, preprint, 24 December 2026, with a \href{https://github.com/sebastian-siebertz/meyniel-deterministic}{Lean proof}.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+
+\end{document}
