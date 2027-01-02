@@ -40,9 +40,9 @@ theorem Cycle.listing (C : Cycle G) : ∃ l : List V, l.Nodup ∧ l.toFinset = C
 namespace Moore
 variable (G : Moore V)
 
-/-- After any 18 vertices are deleted, the rest can be listed in cyclic order with
+/-- After any 26 vertices are deleted, the rest can be listed in cyclic order with
 consecutive vertices adjacent. -/
-theorem deleteVertices (S : Finset V) (hS : #S ≤ 18) :
+theorem deleteVertices (S : Finset V) (hS : #S ≤ 26) :
     ∃ l : List V, l.Nodup ∧ (∀ v, v ∈ l ↔ v ∉ S) ∧
       ∀ i j (hi : i < l.length) (hj : j < l.length), j = (i+1) % l.length → l[j] ∈ G.N l[i] := by
   obtain ⟨C,hC⟩ := hamilton_delete_vertices G S hS
@@ -82,10 +82,15 @@ theorem countEdges (E : Finset (V × V)) (hE : #E ≤ 55) (ne : E.Nonempty) :
       Nat.factorial 54 * ((57 - #E) * (56 - #E)) ≤ 2 * #H :=
   count_edges G E hE ne
 
-/-- With s ≤ 18 deleted vertices, the rest has at least (55-s)!/10 Hamilton cycles. -/
-theorem countVertices (S : Finset V) (hS : #S ≤ 18) : ∃ H : Finset (V → V → Prop),
-    (∀ U ∈ H, ∃ C : Cycle G, C.S = Sᶜ ∧ U = C.uses) ∧ Nat.factorial (55 - #S) ≤ 10 * #H :=
+/-- With s ≤ 26 deleted vertices, the rest has at least (55-s)!/18 Hamilton cycles. -/
+theorem countVertices (S : Finset V) (hS : #S ≤ 26) : ∃ H : Finset (V → V → Prop),
+    (∀ U ∈ H, ∃ C : Cycle G, C.S = Sᶜ ∧ U = C.uses) ∧ Nat.factorial (55 - #S) ≤ 18 * #H :=
   count_vertices G S hS
+
+/-- With s ≤ 18 deleted vertices, the rest has at least 2(55-s)!/5 Hamilton cycles. -/
+theorem countFewVertices (S : Finset V) (hS : #S ≤ 18) : ∃ H : Finset (V → V → Prop),
+    (∀ U ∈ H, ∃ C : Cycle G, C.S = Sᶜ ∧ U = C.uses) ∧ 2 * Nat.factorial (55 - #S) ≤ 5 * #H :=
+  count_few_vertices G S hS
 
 end Moore
 end MooreWindows.Short

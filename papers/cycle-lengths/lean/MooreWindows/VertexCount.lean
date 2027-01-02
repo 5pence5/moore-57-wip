@@ -3,10 +3,10 @@ import MooreWindows.VertexDeletion
 /-!
 # How many Hamilton cycles survive the deletion of s vertices
 
-For s at most 18 at least (55-s)!/10 remain. The detour through the deleted
-vertices uses at most s+2 branches. At least one fifth of the orders of the
-other branches have few enough returns, and each of these gives a
-Hamilton cycle. The cycle determines the order up to direction.
+For s at most 26 at least (55-s)!/18 remain, and for s at most 18 at least
+2(55-s)!/5. The detour through the deleted vertices uses at most s+2 branches. A fixed
+part of the orders of the other branches have few enough returns, and each of
+these gives a Hamilton cycle. The cycle determines the order up to direction.
 -/
 namespace MooreWindows.Short
 open Finset Laps
@@ -18,14 +18,16 @@ namespace Detour
 variable (D : Detour G r S) {l : List Branch}
 
 open Classical in
-/-- At least one fifth of the orders have at most 58 - 2 #J returns. -/
-theorem many_orders (hJ : #D.J ≤ 20) : Nat.factorial (56 - #D.J) ≤
-    5 * #((orders (D.Jᶜ.erase D.q)).filter fun l => #(D.returns l) ≤ 58 - 2 * #D.J) := by
+/-- Most orders have at most 58 - 2 #J returns when J is small: a random order has
+at most 2.64 returns on average. -/
+theorem many_orders {c d t : ℕ} (hJ : #D.J ≤ 28) (ht : t + 2 * #D.J ≤ 59)
+    (hc : 100 * (c * t) + 264 * d ≤ 100 * (d * t)) (t0 : 0 < t) :
+    c * Nat.factorial (56 - #D.J) ≤ d * #((orders (D.Jᶜ.erase D.q)).filter fun l => #(D.returns l) ≤ 58 - 2 * #D.J) := by
   let R := D.Jᶜ.erase D.q
   have cR : #R = 56 - #D.J := by
     rw [card_erase_of_mem (mem_compl.mpr D.qJ),card_compl,Fintype.card_fin]; omega
   have hh := sum_le_sum (s := (univ : Finset (Fin 56)))
-    (fun b _ => cap35 (G := G) (r := r) R (by omega) (D.q,D.exit b) (D.p,b) (notMem_erase _ _)
+    (fun b _ => cap28 G r R (by omega) (D.q,D.exit b) (D.p,b) (notMem_erase _ _)
       (fun h => (mem_compl.mp (mem_of_mem_erase h)) D.pJ))
   rw [sum_comm,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at hh
   have same : ∀ l, (#(D.returns l) : ℚ) = ∑ b : Fin 56,
@@ -38,20 +40,29 @@ theorem many_orders (hJ : #D.J ≤ 20) : Nat.factorial (56 - #D.J) ≤
   let good := (orders R).filter fun l => #(D.returns l) ≤ 58 - 2 * #D.J
   let bad := (orders R).filter fun l => ¬ #(D.returns l) ≤ 58 - 2 * #D.J
   have split : #good + #bad = #(orders R) := card_filter_add_card_filter_not _
-  have h1 : (19:ℚ) * #bad ≤ ∑ l ∈ orders R, (#(D.returns l) : ℚ) := by
-    have a : ∑ l ∈ bad, (19:ℚ) ≤ ∑ l ∈ bad, (#(D.returns l) : ℚ) := by
+  have h1 : (t:ℚ) * #bad ≤ ∑ l ∈ orders R, (#(D.returns l) : ℚ) := by
+    have a : ∑ l ∈ bad, (t:ℚ) ≤ ∑ l ∈ bad, (#(D.returns l) : ℚ) := by
       refine sum_le_sum fun l hl => ?_
       have := (mem_filter.mp hl).2
-      exact_mod_cast (show 19 ≤ #(D.returns l) by omega)
+      exact_mod_cast (show t ≤ #(D.returns l) by omega)
     rw [sum_const,nsmul_eq_mul,mul_comm] at a
     exact a.trans (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => by positivity))
   rw [← cR,← order_size R,← split]
   have h2 : ((#good + #bad : ℕ) : ℚ) = #(orders R) := by rw [split]
   push_cast at h2
-  have h3 : (#(orders R) : ℚ) ≤ 5 * #good := by
-    have p : (0:ℚ) ≤ #good := by positivity
-    have q : (0:ℚ) ≤ #bad := by positivity
-    norm_num at hh
+  have h3 : (c:ℚ) * #(orders R) ≤ d * #good := by
+    have t1 : (0:ℚ) < t := by exact_mod_cast t0
+    have hc' : 100 * ((c:ℚ) * t) + 264 * d ≤ 100 * (d * t) := by exact_mod_cast hc
+    have n0 : (0:ℚ) ≤ #(orders R) := by positivity
+    have d0 : (0:ℚ) ≤ d := by positivity
+    have few : (t:ℚ) * #bad ≤ 264/100 * #(orders R) := by
+      norm_num at hh
+      linarith
+    have g : (#good:ℚ) = #(orders R) - #bad := by linarith
+    have a1 := mul_le_mul_of_nonneg_left few d0
+    have a2 := mul_le_mul_of_nonneg_right hc' n0
+    refine le_of_mul_le_mul_left ?_ t1
+    rw [g]
     linarith
   rw [split]
   exact_mod_cast h3
@@ -290,10 +301,11 @@ theorem first_end {D' : Detour G r S} {l' : List Branch} (hJ : D'.J = D.J)
 
 end Detour
 
-/-- After any s ≤ 18 deleted vertices at least (55-s)!/10 Hamilton cycles remain. -/
-theorem count_vertices (G : Moore V) (S : Finset V) (hS : #S ≤ 18) :
+/-- The common count: a part c/d of all orders gives Hamilton cycles, each at most twice. -/
+theorem count_orders (G : Moore V) (S : Finset V) (hS : #S ≤ 26) {c d : ℕ}
+    (hc : 100 * (c * (55 - 2 * #S)) + 264 * d ≤ 100 * (d * (55 - 2 * #S))) :
     ∃ H : Finset (V → V → Prop), (∀ U ∈ H, ∃ C : Cycle G, C.S = Sᶜ ∧ U = C.uses) ∧
-      Nat.factorial (55 - #S) ≤ 10 * #H := by
+      c * Nat.factorial (55 - #S) ≤ 2 * d * #H := by
   classical
   obtain ⟨r,hr,good⟩ := G.exists_root S hS
   obtain ⟨p,J,pJ,E,size,hp,rest⟩ := exists_detour (G := G) (r := r) hS
@@ -315,9 +327,9 @@ theorem count_vertices (G : Moore V) (S : Finset V) (hS : #S ≤ 18) :
   choose! D Dp DJ Dq using exD
   let F : Branch → Finset (List Branch) := fun q =>
     (orders (Jᶜ.erase q)).filter fun l => #((D q).returns l) ≤ 58 - 2 * #J
-  have hF (q) (hq : q ∈ Jᶜ) : Nat.factorial (56 - #J) ≤ 5 * #(F q) := by
+  have hF (q) (hq : q ∈ Jᶜ) : c * Nat.factorial (56 - #J) ≤ d * #(F q) := by
     have q' := mem_compl.mp hq
-    have := (D q).many_orders (by rw [DJ q q']; omega)
+    have := (D q).many_orders (t := 55 - 2 * #S) (by rw [DJ q q']; omega) (by rw [DJ q q']; omega) hc (by omega)
     rw [DJ q q',Dq q q'] at this
     exact this
   have ex (z : Σ _ : Branch, List Branch) (hz : z ∈ Jᶜ.sigma F) : ∃ C : Cycle G, C.S = Sᶜ ∧
@@ -373,15 +385,32 @@ theorem count_vertices (G : Moore V) (S : Finset V) (hS : #S ≤ 18) :
         (by rw [DJ _ qJ,Dq _ qJ]; exact (mem_filter.mp h3).1)
       exact congrArg (Sigma.mk q) this.symm)
   rw [card_sigma] at mult
-  have low := card_nsmul_le_sum Jᶜ (fun q => 5 * #(F q)) _ hF
+  have low := card_nsmul_le_sum Jᶜ (fun q => d * #(F q)) _ hF
   rw [← mul_sum,smul_eq_mul,cJ] at low
   have f : (57 - #J) * Nat.factorial (56 - #J) = Nat.factorial (57 - #J) := by
     rw [show 57 - #J = (56 - #J) + 1 by omega,Nat.factorial_succ]
   have g : Nat.factorial (55 - #S) ≤ Nat.factorial (57 - #J) := Nat.factorial_le (by omega)
-  rw [f] at low
-  generalize Nat.factorial (55 - #S) = N at *
-  generalize Nat.factorial (57 - #J) = N' at *
-  omega
+  have l1 : c * Nat.factorial (57 - #J) ≤ d * ∑ q ∈ Jᶜ, #(F q) := by
+    rw [← f]
+    exact (le_of_eq (by ring)).trans low
+  calc c * Nat.factorial (55 - #S) ≤ c * Nat.factorial (57 - #J) := Nat.mul_le_mul_left _ g
+    _ ≤ d * ∑ q ∈ Jᶜ, #(F q) := l1
+    _ ≤ d * (2 * #((Jᶜ.sigma F).image fun z => (C z).uses)) := Nat.mul_le_mul_left _ mult
+    _ = _ := by ring
+
+/-- After any s ≤ 26 deleted vertices at least (55-s)!/18 Hamilton cycles remain. -/
+theorem count_vertices (G : Moore V) (S : Finset V) (hS : #S ≤ 26) :
+    ∃ H : Finset (V → V → Prop), (∀ U ∈ H, ∃ C : Cycle G, C.S = Sᶜ ∧ U = C.uses) ∧
+      Nat.factorial (55 - #S) ≤ 18 * #H := by
+  obtain ⟨H,h1,h2⟩ := count_orders G S hS (c := 1) (d := 9) (by omega)
+  exact ⟨H,h1,by omega⟩
+
+/-- After any s ≤ 18 deleted vertices at least 2(55-s)!/5 Hamilton cycles remain. -/
+theorem count_few_vertices (G : Moore V) (S : Finset V) (hS : #S ≤ 18) :
+    ∃ H : Finset (V → V → Prop), (∀ U ∈ H, ∃ C : Cycle G, C.S = Sᶜ ∧ U = C.uses) ∧
+      2 * Nat.factorial (55 - #S) ≤ 5 * #H := by
+  obtain ⟨H,h1,h2⟩ := count_orders G S (by omega) (c := 4) (d := 5) (by omega)
+  exact ⟨H,h1,by omega⟩
 
 end
 end MooreWindows.Short
