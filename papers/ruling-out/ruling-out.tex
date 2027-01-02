@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 07}
 \fancyhead[R]{\small\sffamily\color{ink}Why it is hard to rule out}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -87,7 +87,7 @@ Table~\ref{tab:main} lists the kinds of information. \emph{Proved} means that a 
 \toprule
 Information used & Why it does not suffice & Status\\
 \midrule
-The equation \eqref{eq:moore} and the spectrum, over $\mathbb R$ or modulo $m$ (\S\ref{sec:equation}) & A stand-in exists over $\mathbb R$ and for every $m$ & Proved\\[3pt]
+The equation \eqref{eq:moore} and the spectrum, over $\mathbb R$ or modulo $m$ (\S\ref{sec:equation}) & A stand-in with zero diagonal exists over $\mathbb Q$ and for every $m$ & Proved\\[3pt]
 Spectra and intersection numbers with at most a vertex or an edge fixed (\S\ref{sec:tables}) & Everything is determined by $k$ & Proved; the Krein test, for the whole graph only, is computed\\[3pt]
 Ranks modulo $p$ and Smith forms of polynomials in $A$, on vectors of sum zero (\S\ref{sec:ranks}) & Fixed by two integers, one for $p=3$ and one for $p=5$ & Proved\\[3pt]
 Counts of subgraphs (\S\ref{sec:counts}) & The local rules are consistent for every $k$; nonnegativity excludes nothing up to $14$ vertices & Proved; computed for $14$ vertices (program not included)\\[3pt]
@@ -109,14 +109,14 @@ We use three companion papers from the same collection: \cite{WP1} on Petersen s
 \section{The matrix equation}\label{sec:equation}
 
 \begin{theorem}\label{thm:local}
-Let $n=3250$. For every integer $m\ge1$ there is a symmetric integer matrix $M$ of order $n$ with
+Let $n=3250$. For every integer $m\ge1$ there is a symmetric integer matrix $M$ of order $n$ with zero diagonal and
 \[
 M^2+M\equiv56I+J,\quad M\mathbf1\equiv57\cdot\mathbf1,\quad \det(xI-M)\equiv(x-57)(x-7)^{1729}(x+8)^{1520}\ (\mathrm{mod}\ m).
 \]
-There is also a real symmetric matrix with zero diagonal that satisfies the three conditions exactly.
+There is also a rational symmetric matrix with zero diagonal that satisfies the three conditions exactly.
 \end{theorem}
 
-So no argument that uses only these conditions, over the reals or modulo an integer, proves nonexistence. Over the reals the zero diagonal may be used as well. What is missing from the list is that the entries of $A$ are $0$ and $1$ and, modulo $m$, that its diagonal is zero. The next statement shows how much the integers themselves add.
+So no argument that uses only these conditions, over the rational or real numbers or modulo an integer, proves nonexistence, even if it also uses the zero diagonal. What is missing from the list is that the entries of $A$ are $0$ and $1$. The next statement shows how much the integers themselves add.
 
 \begin{proposition}\label{prop:integers}
 A symmetric integer matrix $M$ with $M^2+M=56I+J$ and $M\mathbf1=57\cdot\mathbf1$ is the adjacency matrix of a Moore graph.
@@ -127,38 +127,31 @@ Compare the diagonal entry $\sum_jM_{ij}^2+M_{ii}=57$ with the row sum $\sum_jM_
 $\sum_{j\ne i}M_{ij}(M_{ij}-1)+M_{ii}^2=0$. Every term is a nonnegative integer, so $M_{ii}=0$ and $M_{ij}\in\{0,1\}$. The off-diagonal entries of the equation then say that adjacent vertices have no common neighbour and nonadjacent vertices have one.
 \end{proof}
 
-There is a real version: a symmetric matrix with the spectrum of a Moore graph and no negative entry is the adjacency matrix of a Moore graph. A short proof is in the notes of the collection \cite{WPnotes}. The difficulty is therefore to have true integers, or true signs, in all positions at once. Theorem~\ref{thm:local} says that it cannot be seen at one modulus, or over the reals without signs.
+There is a real version. \emph{A real symmetric matrix $M$ with trace $0$, no negative entry, $M^2+M=56I+J$ and $M\mathbf1=57\cdot\mathbf1$ is the adjacency matrix of a Moore graph.} Indeed the diagonal is zero, so for $i\ne j$ we have $M_{ij}=1-(M^2)_{ij}\le1$. The same comparison as before gives $\sum_jM_{ij}(1-M_{ij})=0$, where now no term is negative, so every entry is $0$ or $1$. The difficulty is therefore to have true integers, or true signs, in all positions at once. Theorem~\ref{thm:local} says that it cannot be seen at one modulus, or over the reals without signs.
 
 \begin{proof}[Proof of Theorem~\ref{thm:local}]
-For the real matrix take $\frac{57}nJ+7E-8(I-\frac1nJ-E)$, where $E$ is an orthogonal projection of rank $1729$ with $E\mathbf1=0$. To obtain zero diagonal, let $E$ project to the span of the vectors $\bigl(\cos\frac{2\pi ai}{n}\bigr)_i$ and $\bigl(\sin\frac{2\pi ai}{n}\bigr)_i$ for $1\le a\le864$ and of $\bigl((-1)^i\bigr)_i$. Then $E$ is invariant under cyclic shifts, so the matrix has constant diagonal, and its trace is $57+7\cdot1729-8\cdot1520=0$.
+We give two symmetric integer matrices $N_1$ and $N_2$ of order $n$ with zero diagonal, such that $N_1/325$ and $N_2/56$ have the eigenvectors and eigenvalues of a Moore graph: $57$ on $\mathbf1$, and $7$ and $-8$ with multiplicities $1729$ and $1520$ on the orthogonal complement of $\mathbf1$. Each of them then satisfies the three conditions exactly, and is the rational matrix we want. Now let $m\ge1$ and write $m=ab$, where $b$ is the largest divisor of $m$ with no prime factor other than $5$ and $13$. Then $325=5^2\cdot13$ is invertible modulo $a$, and $56=2^3\cdot7$ is invertible modulo $b$. By the Chinese remainder theorem there is a symmetric integer matrix $M$ with zero diagonal, $325M\equiv N_1\pmod a$ and $56M\equiv N_2\pmod b$, and it has the required properties.
 
-By the Chinese remainder theorem it suffices to find, for each prime $p$, a symmetric matrix over the $p$-adic integers $\mathbb Z_p$ that satisfies the three conditions exactly. A \emph{model} at $p$ consists of a $\mathbb Z_p$-lattice $\Lambda$ of rank $n$ with a symmetric bilinear form of determinant $1$, a vector $j\in\Lambda\setminus p\Lambda$ with $j\cdot j=n$, and a self-adjoint operator $A$ on $\Lambda$ with $Aj=57j$ and $(A-7)(A+8)x=(j\cdot x)j$ for all $x$, and with the required characteristic polynomial. If $p=2$ we also require $x\cdot x\equiv x\cdot j\pmod2$ for all $x$. We first show that a model can be moved to $\mathbb Z_p^n$, and then give models.
+Write $I_d$ and $J_d$ for the identity and the all-one matrix of order $d$, and $U_d=dI_d-J_d$. This matrix is $0$ on constant vectors and $d$ on vectors of sum zero, and $J_d$ is $d$ on constant vectors and $0$ on vectors of sum zero. So the eigenvalues of a Kronecker product of such matrices can be read off factor by factor.
 
-\emph{Moving a model.} We claim that any two pairs $(\Lambda,j)$ as above are isometric. The pair $(\mathbb Z_p^n,\mathbf1)$ is one of them, so an isometry turns $A$ into the matrix we want. Since the form is unimodular and $j\notin p\Lambda$, there is $u\in\Lambda$ with $u\cdot j=1$.
-
-Let $p$ be odd. We choose $u$ with $u\cdot u=0$ as well. Modulo $p$ this asks for a zero of a quadratic polynomial on an affine hyperplane. Its quadratic part has rank at least $n-2$, so a nonsingular zero exists, and it lifts by Hensel's lemma. The plane $\langle j,u\rangle$ has a fixed Gram matrix of determinant $-1$. Its orthogonal complement is unimodular of fixed rank and determinant, and for odd $p$ these determine it.
-
-Let $p=2$. Then $u\cdot u\equiv u\cdot j=1$ is odd, so $\langle j,u\rangle$ has odd determinant $3250(u\cdot u)-1$. On its complement $K$ we have $x\cdot x\equiv x\cdot j=0\pmod 2$, so $K$ is even and unimodular. As its rank is large it contains a hyperbolic plane, and hence vectors of every even norm. Adding such a vector to $u$ we may assume $u\cdot u=1$. Now the plane is fixed, and $K$ is determined by its rank and determinant.
-
-\emph{A model for $p\ne5$.} Let $\Lambda=\mathbb Z^{10}\oplus E_8^{405}$, which has rank $3250$ and determinant $1$. In $\mathbb Z^{10}$ put $v=(7,-7,3,3,-3,1,-1,-1,-1,-1)$ and $e=(1,\dots,1)$, and let $j=5v$. Then $v\cdot v=130$, $v\cdot e=0$ and $j\cdot j=3250$. Let $A$ act on $\mathbb Z^{10}$ as
+\emph{The matrix $N_1$.} Let $P=U_5\otimes U_5\otimes U_5+U_5\otimes J_5\otimes J_5+J_5\otimes U_5\otimes J_5$ and
 \[
--8I+\tfrac12\bigl(vv^{\mathsf T}+3ee^{\mathsf T}\bigr),
+N_1=3\,I_2\otimes P\otimes U_{13}+(3I_2+5J_2)\otimes J_{125}\otimes J_{13}-2600\,I .
 \]
-which is integral because the entries of $v$ and $e$ are odd. It has eigenvalue $57$ on $v$, $7$ on $e$, and $-8$ on their complement, so $(A-7)(A+8)=jj^{\mathsf T}$ there. Let $A$ be $7$ on $216$ of the copies of $E_8$ and $-8$ on the other $189$. The multiplicities are $1+1728=1729$ and $8+1512=1520$. Since the entries of $j$ are odd and $E_8$ is even, the condition at $p=2$ holds.
+The matrix $P$ is $125$ on a space of dimension $64+4+4=72$ and $0$ on its complement. So the first term is $3\cdot125\cdot13=15\cdot325$ on a space of dimension $2\cdot72\cdot12=1728$ and $0$ on its complement. The second term is $13\cdot1625=65\cdot325$ on $\mathbf1$, is $3\cdot1625=15\cdot325$ on one further vector, and is $0$ on the rest. These spaces are orthogonal, and $2600=8\cdot325$. So $N_1/325$ is $57$ on $\mathbf1$, $7$ on a space of dimension $1729$, and $-8$ on the rest. The diagonal entries of $P$ are $64+4+4=72$, and those of $N_1$ are $3\cdot72\cdot12+8-2600=0$.
 
-\emph{A model for $p=5$.} Here $5v$ is divisible by $p$, so we need another block. Let $H$ have basis $p_1,q_1,p_2,q_2$ with $p_i\cdot q_i=1$ and all other products $0$. Put
-\[
-j=p_1+1625q_1,\qquad w=-130q_1+p_2+2q_2,\qquad e=j+25w .
-\]
-Then $j\cdot j=3250$, $e\cdot j=0$ and $e\cdot e=-750$. Define
-\[
-Ax=-8x+\tfrac1{50}\bigl((j\cdot x)j-(e\cdot x)e\bigr)=-8x-\tfrac12\bigl((w\cdot x)j+(j\cdot x)w+25(w\cdot x)w\bigr).
-\]
-The second form is integral over $\mathbb Z_5$. The eigenvalues are $57$ on $j$, $7$ on $e$, and $-8$ twice, and $(A-7)(A+8)x=(j\cdot x)j$. Add an orthogonal $\mathbb Z_5^{3246}$ on which $A$ is diagonal with $1728$ entries $7$ and $1518$ entries $-8$.
+\emph{The matrix $N_2$.} Index the rows by a root, $57$ neighbours, and $57$ fibres of $56$ leaves, one fibre for each neighbour. Let $N_2/56$ have the entries of a Moore graph in the rows of the root and of its neighbours. Between two leaves let $N_2$ have the entries of
+\begin{multline*}
+L=J_{3192}+7\,I_{57}\otimes J_{56}+420\,I_{57}\otimes U_2\otimes I_{28}+15\,I_{57}\otimes J_2\otimes U_2\otimes J_{14}\\
++5\,J_3\otimes I_{19}\otimes J_4\otimes U_2\otimes J_7-448\,I ,
+\end{multline*}
+where the first factors, of total order $57$, number the fibres. The diagonal entries are $1+7+420+15+5-448=0$. The third, fourth and fifth terms are $840=15\cdot56$ on three orthogonal spaces of dimensions $57\cdot28=1596$, $57$ and $19$, and $0$ on their complements. The three spaces consist of vectors with sum zero on every fibre, and on all such vectors the first two terms are $0$. Since $448=8\cdot56$, on vectors with sum zero on every fibre $N_2/56$ is $7$ on a space of dimension $1672$ and $-8$ on the rest, of dimension $57\cdot55-1672=1463$. On vectors that are constant on every fibre, $L/56$ is $56$ on $\mathbf1$ and $(7\cdot56-448)/56=-1$ on vectors of sum zero. This is how the leaves act in a Moore graph. So on the vectors given by a value at the root, a value at each neighbour and a value on each fibre, $N_2/56$ acts as the adjacency matrix of a Moore graph would. There it has the eigenvalue $57$ once, on $\mathbf1$, and $7$ and $-8$ with multiplicity $57$ each. Altogether $7$ has multiplicity $1672+57=1729$ and $-8$ has multiplicity $1463+57=1520$.
 \end{proof}
 
+The matrix $N_2/56$ has the true entries at a root and its neighbours. Since $56$ is invertible modulo every $m$ prime to $14$, for such $m$ an argument modulo $m$ may also use these.
+
 \begin{remark}
-The theorem does not cover an argument modulo $m$ that also uses the zero diagonal, or any argument that uses the size of the entries or a rule about which vertices are adjacent.
+The theorem does not cover an argument that uses the size of the entries or, apart from the last observation, a rule about which vertices are adjacent.
 \end{remark}
 
 \section{Spectra and intersection numbers}\label{sec:tables}
@@ -212,12 +205,12 @@ Hence the $p$-rank and the Smith form on $Y_p$ of $h(A)$, for every integer poly
 \begin{proof}
 If $p\ne3,5$, then $15=7-(-8)$ is invertible in $\mathbb Z_p$, and $(A+8)/15$ and $(7-A)/15$ are complementary projections of $Y_p$.
 
-Let $p$ be $3$ or $5$, so that $15$ is $p$ times a unit. Let $V_7$ and $V_{-8}$ be the eigenspaces in $Y\otimes\mathbb Q_p$, with projections $\pi_1,\pi_2$, and put $M_1=Y_p\cap V_7$ and $M_2=Y_p\cap V_{-8}$. For $y\in Y_p$ we have $(A+8)y=15\,\pi_1(y)\in M_1$, so $p\,\pi_1(Y_p)\subseteq M_1$, and similarly $p\,\pi_2(Y_p)\subseteq M_2$. By Goursat's lemma $Y_p$ consists of the pairs $(x,y)\in\pi_1(Y_p)\oplus\pi_2(Y_p)$ whose classes correspond under an isomorphism $\varphi\colon\pi_1(Y_p)/M_1\to\pi_2(Y_p)/M_2$ of vector spaces over $\mathbb F_p$. Let $\gamma$ be their dimension. Choose a basis $(x_i)$ of $\pi_1(Y_p)$ such that $px_1,\dots,px_\gamma,x_{\gamma+1},\dots$ is a basis of $M_1$, and a basis $(y_i)$ of $\pi_2(Y_p)$ with the same property for $M_2$ such that $y_i$ represents $\varphi(x_i)$ for $i\le\gamma$. Then $Y_p$ is the direct sum of the modules spanned by $x_i+y_i$ and $px_i$ for $i\le\gamma$, each isomorphic to $R_p$, and of the lines spanned by the other basis vectors. On $R_p$ the map $A-7$ has rank one modulo $p$, and on the lines it is $0$ modulo $p$. So $\gamma=\gamma_p$.
+Let $p$ be $3$ or $5$, so that $15$ is $p$ times a unit. Let $E$ be the kernel of $A-7$ on $Y_p$. The quotient $Y_p/E$ has no torsion, so $Y_p=E\oplus C$ for some submodule $C$. Since $(A-7)(A+8)=0$, the map $A+8$ sends $C$ to $E$. By the Smith normal form of this map there are bases $(e_i)$ of $E$ and $(c_j)$ of $C$ such that $Ac_j=-8c_j+d_je_j$ for some $d_j\in\mathbb Z_p$, where $d_j=0$ if there is no $e_j$. Replacing $c_j$ by $c_j+te_j$ adds $15t$ to $d_j$, so we may assume that $d_j$ is $0$ or a unit, and after multiplying $e_j$ by a unit, that $d_j$ is $0$ or $1$. If $d_j=1$, then $e_j$ and $c_j$ span a module isomorphic to $R_p$, by $c_j\mapsto(1,1)$ and $e_j\mapsto(15,0)$. The other basis vectors span copies of $\mathbb Z_p(7)$ and $\mathbb Z_p(-8)$. On $R_p$ the map $A-7$ has rank one modulo $p$, and on the lines it is $0$ modulo $p$. So the number of copies of $R_p$ is $\gamma_p$. The multiplicities of $7$ and $-8$ give the numbers of lines.
 
 The last statement follows, since $h(A)$ acts on each summand in a way that depends only on $h$.
 \end{proof}
 
-So the whole family of such invariants reduces to two integers. If $p$ does not divide $3250=2\cdot5^3\cdot13$, in particular if $p=3$, then $\mathbb Z_p^{3250}$ is the direct sum of $Y_p$ and the constant vectors, and the same holds for the whole space and for all polynomials in $A$ and $J$. For $p=2,5,13$ the constant vectors do not split off, and we make no claim about the whole space.
+The same proof works over every principal ideal domain, in particular over $\mathbb Z$ itself, and for any two eigenvalues; there the $d_j$ cannot always be made $0$ or $1$. So the whole family of such invariants reduces to two integers. If $p$ does not divide $3250=2\cdot5^3\cdot13$, in particular if $p=3$, then $\mathbb Z_p^{3250}$ is the direct sum of $Y_p$ and the constant vectors, and the same holds for the whole space and for all polynomials in $A$ and $J$. For $p=2,5,13$ the constant vectors do not split off, and we make no claim about the whole space.
 
 Clearly $\gamma_p\le1520$. In the other direction \cite{WP4} proves $\gamma_3\ge430$ and $\gamma_5\ge438$, by an argument that uses the matchings of the graph and not only the algebra of $A$ and $J$. It also proves that $\gamma_3$ is even, by using the bilinear form on $Y$ as well as the module. The modules in Theorem~\ref{thm:module} exist for every $\gamma_p$ between $0$ and $1520$, so the module structure alone gives no contradiction. A lower bound above $1520$ would give one, and so would an upper bound below the known lower bounds. The critical group, the torsion of $\mathbb Z^{3250}/(57I-A)\mathbb Z^{3250}$, is closely related and is worked out in \cite{WP3}.
 
@@ -426,7 +419,7 @@ since $ADJ=(Ax)\mathbf1^{\mathsf T}$ and the two terms $ADA$ cancel. Together th
 On an edge $X_{pq}=0$, so the left side of \eqref{eq:sign} is $(AX+XA)_{pq}$ and equals $1+x_p+x_q$. So the matrix $C$ computed from $X$ is the one we started with. If $p\not\sim q$ have common neighbour $w$, the right side is $x_p+x_q=C_{wp}+C_{wq}$, which is (S1). On a pentagon each $x_v$ occurs twice in the sum of $C$, which is therefore $5=1$. This is (S2).
 \end{proof}
 
-Theorem~\ref{thm:signs} concerns these two identities only. Signs are also tied to the graph in other ways. The cycle lengths of a return map determine its sign, and \cite{WP1} proves relations between signs and cycle lengths. We do not claim that the matrices $X$ respect them, and Section~\ref{sec:combine} gives a case in which they do not. A new identity for signs could fail for the matrices $X$ constructed here, and the theorem gives a quick way to test one.
+The proof uses only that the degree is odd, so the theorem also holds for the Petersen and Hoffman--Singleton graphs. It concerns these two identities only. Signs are also tied to the graph in other ways. The cycle lengths of a return map determine its sign, and \cite{WP1} proves relations between signs and cycle lengths. We do not claim that the matrices $X$ respect them, and Section~\ref{sec:combine} gives a case in which they do not. A new identity for signs could fail for the matrices $X$ constructed here, and the theorem gives a quick way to test one.
 
 \section{Petersen subgraphs: bounds in one direction}\label{sec:petersen}
 
@@ -498,7 +491,11 @@ If the answer to every question is no, we know of no result in this paper that s
 \appendix
 \section{Checks}\label{app:check}
 
-The script \texttt{check\_obstacles.py} accompanies this paper and uses only the Python standard library. It checks in exact arithmetic the two lattice models in the proof of Theorem~\ref{thm:local}; the numbers $3$, $15$ and $35$ and the displayed products in the proof of Theorem~\ref{thm:tables}, on the Hoffman--Singleton graph; the Krein parameters at degree $57$; the result of applying rules 1--4 in random orders to random patterns, for several $k$; the values of reduced patterns on the Petersen graph; equation \eqref{eq:sign}, (S1) and (S2) on the Petersen and Hoffman--Singleton graphs, where it holds because their degrees are also odd; and the arithmetic of Theorem~\ref{thm:completion} and Proposition~\ref{prop:average}. The proofs do not depend on these checks. The exact windows are checked by the program in \cite{WPnotes}. The computation with subgraphs of up to $14$ vertices is not part of the script.
+The script \texttt{check\_obstacles.py} accompanies this paper and uses only the Python standard library. It checks in exact arithmetic the matrices $N_1$ and $N_2$ in the proof of Theorem~\ref{thm:local}, by applying them to random integer vectors; the numbers $3$, $15$ and $35$ and the displayed products in the proof of Theorem~\ref{thm:tables}, on the Hoffman--Singleton graph; the Krein parameters at degree $57$; the result of applying rules 1--4 in random orders to random patterns, for several $k$; the values of reduced patterns on the Petersen graph; equation \eqref{eq:sign}, (S1) and (S2) on the Petersen and Hoffman--Singleton graphs, where it holds because their degrees are also odd; and the arithmetic of Theorem~\ref{thm:completion} and Proposition~\ref{prop:average}. The proofs do not depend on these checks.
+
+Theorem~\ref{thm:local}, Proposition~\ref{prop:integers} and its real version, the normal form in the proof of Theorem~\ref{thm:module}, and Theorem~\ref{thm:signs} have also been proved in Lean~4 with its library Mathlib. The files are in the directory \texttt{lean} supplied with this paper, and they assume no unproved statement. There Proposition~\ref{prop:integers} is proved for every degree, the normal form over every principal ideal domain, and Theorem~\ref{thm:signs} for every odd degree. The other results are not in Lean. Theorems~\ref{thm:positive} and~\ref{thm:large} use published theorems that we did not prove again, and Proposition~\ref{prop:windows} and the counts up to $14$ vertices rest on computation.
+
+The exact windows are checked by the program in \cite{WPnotes}. The computation with subgraphs of up to $14$ vertices is not part of the script.
 
 \begin{thebibliography}{99}
 \bibitem{BKLOT} B.~Barber, D.~K\"uhn, A.~Lo, D.~Osthus and A.~Taylor, \href{https://arxiv.org/abs/1603.01043}{Clique decompositions of multipartite graphs and completion of Latin squares}, \emph{J. Combin. Theory Ser. A} 151 (2017), 146--201.
