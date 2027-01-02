@@ -12,9 +12,9 @@
 
 None of them says anything about whether a graph of degree 57 exists.
 
-Groups 1 and 2 use a theorem of Müyesser ([arXiv 2609.35766](https://arxiv.org/abs/2609.35766)). Section 9 proves it again with every constant written out, and for bipartite graphs too. The method is Müyesser's. Group 3 and the theorems behind it rest on a theorem of Bradač and Janzer ([arXiv 2605.15043](https://arxiv.org/abs/2605.15043)). We have read its statement and not its proof.
+Groups 1 and 2 use a theorem of Müyesser ([arXiv 2609.35766](https://arxiv.org/abs/2609.35766)). Section 9 proves it again with every constant written out, and for bipartite graphs too. The method is Müyesser's. Group 3 and the theorems behind it use special cases of a theorem of Bradač and Janzer ([arXiv 2605.15043](https://arxiv.org/abs/2605.15043)). Section 10 proves these cases in another way, so nothing rests on that preprint. Theorem 1.4 also uses a theorem of Liebeck and Shalev (2001) on finite simple groups.
 
 AI generated all of the research, proofs, code and text. Nobody has reviewed the paper externally. Our searches found no earlier proof of the other results, and we make no claim of priority.
 
 - `check_explicit.py` checks the numerical conditions of section 9, the two small gadgets used there, and the sizes for each diameter. It takes less than a second and needs only Python.
-- [lean](lean/) has Lean proofs of our own steps. The theorems of others are hypotheses there.
+- [lean](lean/) has Lean proofs of the main theorems, with larger exponents than on paper. The only hypothesis left is the theorem of Liebeck and Shalev, for Theorem 1.4. The numbers such as 10⁷⁹ are proved by hand.

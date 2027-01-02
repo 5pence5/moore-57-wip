@@ -1,6 +1,6 @@
 # Lean proofs for paper 30
 
-Lean and Mathlib v4.37.1. Build with `lake exe cache get` and then `lake build`. `UniformPaths/Axioms.lean` prints the axioms of each theorem: `propext`, `Classical.choice` and `Quot.sound`.
+Lean and Mathlib v4.37.1. Build with `lake exe cache get` and then `lake build`. `UniformPaths/Axioms.lean` and `HamJoin/Classes.lean` print the axioms of each theorem: `propext`, `Classical.choice` and `Quot.sound`.
 
 | Lean name | Statement |
 |---|---|
@@ -18,13 +18,23 @@ Lean and Mathlib v4.37.1. Build with `lake exe cache get` and then `lake build`.
 
 `transitive_hamiltonian_bipartite` assumes only `PathCoverBip a`. The proof of Theorem 8.1 is in `Cuts.lean` (Lemma 8.2), `Random.lean` (Lemma 8.3), `Balance.lean` (Hall's theorem), `Double.lean` (the double cover), `Select.lean`, `BipJoin.lean` and `Bipartite.lean`. The numbers differ slightly from the paper.
 
-## What is assumed
+## What was assumed, and where it is proved
 
-Theorems of others appear as hypotheses of these statements. Nothing is added as an axiom.
+The theorems in `UniformPaths/` take results about expanders as hypotheses. The other two folders prove them, and `HamJoin/Classes.lean` states the final results without them.
 
-- `SpectralHam a b` and `SpectralHamBip a b`: Theorem 2.1 of the paper, for graphs that are not bipartite and for bipartite graphs, with the exponents of 1/δ and log n left free. Section 9 proves them on paper.
-- `PathCover a`: a special case of Theorem 6.5 of Bradač and Janzer, arXiv 2605.15043.
-- `PathCoverBip a`: a special case of Theorem 6.4 of the same paper.
-- `ClassWidth c`: a theorem of Liebeck and Shalev (2001) on products of conjugacy classes in finite simple groups.
+- `SpectralHam 12 8` and `SpectralHamBip 12 8`: Theorem 2.1 with the condition k ≥ 10⁴⁷ δ⁻¹² (log n)⁸, for graphs that are not bipartite and for bipartite graphs. Proved in `HamExp/`, following the method of Müyesser, arXiv 2609.35766.
+- `PathCover 24` and `PathCoverBip 24`: the two cases of Theorem 10.1. Proved in `HamJoin/Cover.lean` and `HamJoin/CoverBip.lean`. They are weaker forms of Theorems 6.5 and 6.4 of Bradač and Janzer, arXiv 2605.15043, with a different proof.
 
-Not in Lean: section 9, the bipartite case of Theorem 6.2, Theorem 5.1, and the facts about Q-polynomial graphs that Theorem 1.2 takes from the survey.
+| Name in `HamJoin` | Statement with nothing assumed |
+|---|---|
+| `distanceRegular_fixed_diameter`, `distanceRegular`, `distanceRegular_recurrence` | The results on distance-regular graphs in the first table. |
+| `edgeTransitive`, `vertexTransitive` | Theorem 1.3 with exponent 24 for D and 8 for log n. |
+| `expander_path`, `expander_path_bipartite` | Theorem 10.1 for one pair: a path through all vertices with given ends. |
+| `transitive`, `transitive_bipartite` | Theorems 7.1 and 8.1, with exponents 49 and 99. |
+| `normal` | Theorem 6.2, when the expander is far from bipartite, with exponent 25. |
+
+`HamJoin.cayley` is Theorem 1.4 with exponent 100. It keeps one hypothesis, `ClassWidth c`: a theorem of Liebeck and Shalev (2001) on products of conjugacy classes in finite simple groups.
+
+Nothing is added as an axiom. The build takes about 15 minutes after Mathlib.
+
+Not in Lean: section 9 with its own numbers, the bipartite case of Theorem 6.2, Theorem 5.1, and the facts about Q-polynomial graphs that Theorem 1.2 takes from the survey.
