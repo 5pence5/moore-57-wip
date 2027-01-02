@@ -60,7 +60,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-In the localization game a target moves on a graph. In each round we choose $m$ vertices and learn the distance from the target to each. The localization number is the least $m$ with which the target can always be found. For the graph of a Latin square of order $n$, Ahirwar et al.\ proved that it lies between $2(n-1)/3$ and $n+O(\log n/\log\log n)$. We prove that it is $(1+o(1))n$ for almost every Latin square, and for the multiplication tables of the groups $PSL(2,q)$. For the addition table of $(\mathbb Z/3)^k$ it is at most $2n/3+2$. So both known bounds are asymptotically tight. For group tables we find the rule: along a sequence of groups the number is $(1+o(1))n$ exactly when the smallest degree of a nontrivial representation tends to infinity. So for cyclic groups it stays below $n$ by a fixed fraction. The first two theorems, and the strategy behind the third, have been proved in the proof assistant Lean.
+In the localization game a target moves on a graph. In each round we choose $m$ vertices and learn the distance from the target to each. The localization number is the least $m$ with which the target can always be found. For the graph of a Latin square of order $n$, Ahirwar et al.\ proved that it lies between $2(n-1)/3$ and $n+O(\log n/\log\log n)$. We prove that it is $(1+o(1))n$ for almost every Latin square, and for the multiplication tables of the groups $PSL(2,q)$. For the addition table of $(\mathbb Z/3)^k$ it is at most $2n/3+2$. So both known bounds are asymptotically tight. For group tables we find the rule: along a sequence of groups the number is $(1+o(1))n$ exactly when the smallest degree of a nontrivial representation tends to infinity. For cyclic groups, and all groups with a large cyclic quotient, it is $(\frac23+o(1))n$. The general lower bound and the result for $(\mathbb Z/3)^k$ have been proved in the proof assistant Lean. So have the strategies for the upper bounds for other groups, with the facts about placing the probes as hypotheses.
 \end{abstract}
 
 \section{Results}
@@ -121,7 +121,17 @@ Let $G_1,G_2,\dots$ be finite groups whose orders $n_i$ tend to infinity, and le
 \end{enumerate}
 \end{corollary}
 
-Groups with (b) are called quasirandom. If $G$ has a nontrivial abelian quotient, for instance if $G$ is cyclic or solvable, then $\zeta(G(L))\le(1-\frac1{16000})n$ for large $n$. The constant is far from the truth. It would be interesting to know whether the value is $(\frac23+o(1))n$ for all cyclic groups.
+Groups with (b) are called quasirandom. If $G$ has a nontrivial abelian quotient, for instance if $G$ is cyclic or solvable, then $\zeta(G(L))\le(1-\frac1{16000})n$ for large $n$. The constant is far from the truth. For cyclic groups the lower bound in \eqref{eq:known} is right.
+
+\begin{theorem}\label{thm:cyclic}
+For every $\varepsilon>0$ there is an $m_0$ such that the table $L$ of every group of order $n$ with a cyclic quotient of order at least $m_0$ satisfies
+\[
+\frac{2(n-1)}3\ \le\ \zeta(G(L))\ \le\ \Bigl(\frac23+\varepsilon\Bigr)n .
+\]
+In particular $\zeta(G(L))=(\frac23+o(1))n$ for the addition table of $\mathbb Z/n$. The target can be found within four rounds.
+\end{theorem}
+
+So along groups $\zeta/n$ has limit $1$ for quasirandom groups and limit $\frac23$ for cyclic groups. We do not know the value for $(\mathbb Z/p)^k$ with a fixed prime $p\ne3$.
 
 
 \section{Proof of the theorem}
@@ -230,9 +240,88 @@ Corollary~\ref{cor:group} and \eqref{eq:known} show that (b) implies (a). If (b)
 
 If $G$ has a nontrivial abelian quotient, it has a homomorphism onto $\mathbb Z/q$ for a prime $q$. Let $k=\lfloor(q+1)/3\rfloor$, so $k\ge q/4$. Take the rows and the columns that map to $\{0,\dots,k-1\}$ and the symbols that map to $\{2k-1,\dots,3k-2\}$. This box is empty and its sides are at least $n/4$, which gives the constant $\frac1{16000}$ above.
 
+\section{Groups with a large cyclic quotient}
+
+Let $\pi$ be a homomorphism from a group $G$ of order $n$ onto $\mathbb Z/m$. Write $m=3q+\rho$ with $\rho\in\{0,1,2\}$, and put $\kappa=1$ if $\rho=0$ and $\kappa=0$ otherwise. We give a cell with row $x$, column $y$ and symbol $xy$ the \emph{coordinates} $\pi(x)$, $\pi(y)$ and $\kappa-\pi(xy)$ in $\mathbb Z/m$. Their sum is $\kappa$. So each line has a coordinate. Take representatives in $\{1,\dots,m\}$, and let a line have colour
+\[
+0\ \text{on}\ [1,q],\qquad 1\ \text{on}\ [q+1,2q+\lfloor\rho/2\rfloor],\qquad 2\ \text{on}\ [2q+1+\lfloor\rho/2\rfloor,\,3q+\lfloor\rho/2\rfloor].
+\]
+If $\rho\ne0$, the lines with coordinate $m$ are left over. We call them blank.
+
+\begin{lemma}\label{lem:colours}
+A cell without a blank line has lines of exactly two colours. If a cell has a blank line, its other two lines have colours $0$ and $2$, or both have colour $1$, or all three lines are blank.
+\end{lemma}
+
+\begin{proof}
+For $\rho\le1$ three numbers of colour $0$ have a sum in $[3,3q]$, three of colour $1$ in $[3q+3,6q]$, three of colour $2$ in $[6q+3,9q]$, and three with different colours in $[3q+3,6q]$. None of these intervals contains a number that is $\kappa$ modulo $m$, as these are $1,3q+1,6q+1$ for $\rho=0$ and $3q+1,6q+2$ for $\rho=1$. For $\rho=2$ the intervals are $[3,3q]$, $[3q+3,6q+3]$, $[6q+6,9q+3]$ and $[3q+4,6q+2]$, and the numbers are $3q+2$ and $6q+4$. The second statement holds since $y\mapsto m-y$ exchanges the colours $0$ and $2$.
+\end{proof}
+
+\subsection*{The strategy} A \emph{pattern} $W=(W_1,W_2,W_3)$ has a colour in $\{0,1,2\}$ for each direction. A set of probes \emph{serves} $W$ if every line whose colour differs from that of $W$ in its direction has a probe. We say that a line is \emph{hit once} if it has exactly one probe. We use four facts about $m'=\lfloor(\frac23+\varepsilon)n\rfloor$ probes, which we prove below.
+\begin{enumerate}
+\item[(F1)] Some set of $m'$ probes hits every line that is not of colour $1$ once.
+\item[(F2)] Let $W$ have $W_i=b$ in one direction $i$ and $a$ in the other two, where $\{a,b\}=\{0,2\}$. Let $\ell,\ell'$ be lines in these other two directions whose colour is not $a$. Some set of $m'$ probes serves $W$, hits $\ell$, $\ell'$ and all lines of direction $i$ and colour $1$ once, and has no probe on two of these lines.
+\item[(F3)] For every $W$ some set of $m'$ probes serves $W$.
+\item[(F4)] For every set $K$ of at most six cells, $m'$ probes give different answers for all cells that are in $K$ or adjacent to a cell of $K$.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclic} from the four facts]
+The lower bound is \eqref{eq:known}. As in the proof of Theorem~\ref{thm:empty}, after a round the target is in a known set of at most six cells, or it has one line with a probe and two lines without. In the first case we use (F4) and finish. We say that a line is \emph{alone} if in the second case it can be the line with the probe. If every line that can be alone is hit once, then in the second case exactly one probe $p$ is at distance at most one from the target.
+
+\emph{Round one.} Use (F1). No cell has three lines of colour $1$, so the target has a line with a probe. In the second case the target is on a line through a known probe $p$, and its other two lines have colour $1$.
+
+\emph{Round two.} After the move the target has a line through $p$ or a line of colour $1$. Choose $W$ as in (F2) so that no line of $p$ has the colour of $W$ in its direction. This is possible by Lemma~\ref{lem:colours}. By symmetry let $W=(a,a,b)$, and let $\ell,\ell'$ be the row and the column of $p$. Use (F2). By the choice of $W$ the target has a line with a probe. Suppose that the other two have none. If the line with the probe is a row, the other two have colours $a$ and $b$, so the row has not colour $1$ and it is $\ell$. In the same way a column must be $\ell'$. If it is a symbol, the other two have colour $a$, so its colour is not $a$. It is not blank. If it goes through $p$, its colour is not $b$. So it has colour $1$. All these lines are hit once, and no probe is on two of them. So we know which line $k$ it is.
+
+\emph{Round three.} There are two cases. If $k$ is a symbol, it has colour $1$, and after the move the target is on $k$ or has a row or a column of colour $a$. We use (F3) with $W=(1,1,b)$. If the target had at most one line with a probe, two of its lines would have the colours of $W$. If it is on $k$, they are not both row and column, since the three lines would have colour $1$, and $k$ has not colour $b$. If it has a row or column of colour $a$, this line has a probe and the other two would have the colours $1$ and $b$, which gives three colours. Now let $k$ be a row. Its colour is neither $a$ nor $1$. After the move the target is on $k$, or has a column of colour $a$, or a symbol of colour $b$. We use (F3) with $W=(a,1,a)$. On $k$ the other two lines would have colours $1$ and $a$. Then $k$ would have colour $1$ or $a$. With a column of colour $a$ the other two would both have colour $a$, and with a symbol of colour $b$ they would have colours $a$ and $1$. All of this is impossible. The case of a column is symmetric. So the target has two lines with probes, and it is in a known set of at most six cells.
+
+\emph{Round four.} Use (F4).
+\end{proof}
+
+\subsection*{The first three facts} Let $\theta$ be the coordinate divided by $m$, as an element of $\mathbb R/\mathbb Z$. So the colours are three intervals of length $\frac13$, up to $O(1/m)$. We always let $m$ be large in terms of $\varepsilon$ and of all other constants.
+
+\begin{lemma}\label{lem:near}
+For every $\eta>0$, every large $m$ and every pattern $W$ there is a set $M$ of cells, no two on a line, such that no line of a cell of $M$ is blank or has the colour of $W$ in its direction, and all but $\eta n$ lines with other colours are lines of cells of $M$.
+\end{lemma}
+
+\begin{proof}
+First we find random variables $U_1,U_2,U_3$ in $\mathbb R/\mathbb Z$ with sum $0$, where $U_i$ is uniform on the interval $I_i$ of length $\frac23$ that is left when we remove the colour $W_i$. Let $u_i$ be the centre of $I_i$ and $U_i=u_i+A_i$. We need $A_i$ uniform on $[-\frac13,\frac13]$ with sum congruent to some given $\sigma\in[0,1)$. With probability $1-\sigma$ let all $A_i$ be uniform on $[\frac{2\sigma}3-\frac13,\frac13]$ with sum $\sigma$, and with probability $\sigma$ let them be uniform on $[-\frac13,\frac{2\sigma}3-\frac13]$ with sum $\sigma-1$. These sums are three times the centres of the intervals. So it is enough to have three uniform variables on $[-\frac12,\frac12]$ with sum zero, and then to scale them. Let $T$ be uniform there, and take $T$, $T\pm\frac12$ and $-2T\mp\frac12$ with the upper sign for $T<0$ and the lower one for $T>0$.
+
+Let $B_1,B_2$ be independent and uniform on $[0,\delta]$. The pair $(U_1+B_1,U_2+B_2)$ has the density
+\[
+f(s,t)=\delta^{-2}\,\Pr\bigl(U_1\in[s-\delta,s],\ U_2\in[t-\delta,t]\bigr).
+\]
+It is at most $\delta^{-2}$, and it changes by at most $3\delta^{-2}\tau$ if $s$ or $t$ changes by $\tau$, since $U_1$ and $U_2$ have densities at most $\frac32$. The densities of $U_1+B_1$, $U_2+B_2$ and $U_3-B_1-B_2$ are at most $\frac32$. They are equal to $\frac32$ on $I_i$ and zero outside, except within $2\delta$ of the ends of $I_i$.
+
+Take each cell with probability $\delta^2f(\theta(x),\theta(y))$, independently, where $x$ and $y$ are its row and column. The cells on a line $k$ take the values of $\theta$ for another direction equally often. So the expected number of chosen cells on $k$ is $\delta^2n$ times the density at $\theta(k)$, up to $O(n/m)$, where the constant depends on $\delta$. With positive probability all these numbers are within $o(n)$ of their expectations. So we have a $3$-uniform hypergraph on the lines with $(1+o(1))\delta^2n^2$ edges and all degrees at most $(\frac32+o(1))\delta^2n$, and two vertices are in at most one edge. By \cite[Theorem~1.2]{EGJ} it has $(\frac23-o(1))n$ disjoint edges. Remove the cells with a line that is blank or has the colour of $W$. These lines are within $3\delta$ of the ends of $I_i$, so there are $O(\delta n)$ of them. For small $\delta$ we are done, because there are only $(\frac23+o(1))n$ lines of the other colours in each direction.
+\end{proof}
+
+Fact (F3) follows at once. Take $M$ and one more probe for each line that still needs one.
+
+For (F2) take $M$ for the pattern $W$ and remove the probes on $\ell$ and $\ell'$. By symmetry let $i$ be the direction of symbols. Each remaining line that must be served gets its own probe, as follows. A symbol gets a probe with row $\ne\ell$ and column $\ne\ell'$. A row or a column, also $\ell$ or $\ell'$, gets a probe with a symbol that has not colour $1$, and not on the other one of $\ell,\ell'$. So no line that has to be hit once gets a second probe. We have added at most $3\eta n+O(n/m)$ probes.
+
+For (F1) take $M$ for $W=(1,1,1)$. Let $N$ be the set of lines without a probe whose colour is not $1$. It has at most $4\eta n$ lines. Call a line \emph{poor} if its colour is not $1$ and it has fewer than $\gamma n$ cells whose other two lines have colour $1$. These are only lines with $\theta$ within $2\gamma$ of $\frac13$ or $\frac23$, so there are at most $20\gamma n$ of them. A line in $N$ that is not poor can get a probe whose other lines have colour $1$. This does no harm, since lines of colour $1$ may have any number of probes. Consider a poor line $k$ in $N$, and let its colour be $a$. For the other colour $b\in\{0,2\}$ it has at least $n/4$ cells whose other lines $k',k''$ both have colour $b$. We choose such a cell for which $k'$, $k''$ and the lines of the probes on $k'$ and $k''$ are not poor and were not used in an earlier step. At most $O((\gamma+\eta)n)$ cells are excluded, so this is possible. We remove the probes on $k'$ and $k''$, if there are any, and add the chosen cell. Then $k$, $k'$ and $k''$ are hit once. At most four other lines lose their probe. They are not poor, and we add them to $N$. At the end $N$ has at most $20\eta n$ lines and none is poor, and each gets a probe whose other lines have colour $1$. \hfill$\qed$
+
+\subsection*{The last round} Here we prove (F4). There are at most $18$ lines through cells of $K$. Call them special. Let $\theta$ now be $\pi(x)/m$, $\pi(y)/m$ and $-\pi(xy)/m$ for rows, columns and symbols, so that the sum for a cell is zero. Fix a small $\delta>0$. By Dirichlet's theorem there is a positive integer $d\le\delta^{-18}$ such that $d\,\theta(k)$ is within $2\delta$ of $0$ for all special lines $k$. Put $\theta'=d\,\theta$. The values of $\theta'$ for the lines of one direction are all multiples of $1/\mu$, equally often, for some $\mu\geq m/d$, which is still large.
+
+Divide $\mathbb R/\mathbb Z$ into $2N$ intervals $J_i=[\frac i{2N},\frac{i+1}{2N})$, so $-J_i$ is $J_{-1-i}$ up to ends. Colour the intervals with $R$, $C$, $S$ such that $J_i$ and $J_{-1-i}$ have the same colour and, for $i\ne0,-1$, each of the following holds. For each $c\in\{1,2\}$ and each two different colours $A,B$ the number of $j$ for which $J_j$ has colour $A$ and $J_{-i-j-c}$ has colour $B$ is $(\frac19+o(1))2N$ as $N\to\infty$. A random colouring does this. For such $i$ all but $O(1)$ of the $j$ involve two different pairs, and if we change the colour of one pair the number changes by at most $4$, so it is concentrated. Each line gets the colour of the interval that contains its $\theta'$.
+
+Let $H_1$ be the set of cells whose row, column and symbol have colours $C,S,R$, and $H_2$ the set for $S,R,C$. Consider $H_1$ as a $3$-uniform hypergraph on the lines. A row of colour $C$ with $\theta'\in J_i$ has $(\frac19+o(1))n$ cells in $H_1$ if $i\ne0,-1$, where $m$ is large in terms of $N$: the symbol of a cell with column in $J_j$ has $\theta'$ in $J_{-i-j-1}$ or $J_{-i-j-2}$, and the shares of these two are $\lambda$ and $1-\lambda$ with $\lambda$ independent of $j$. The same holds for columns and symbols. Remove the cells on lines with $\theta'$ in $J_0\cup J_{-1}$. By \cite[Theorem~1.2]{EGJ} there are $M_1\subseteq H_1$ and $M_2\subseteq H_2$, each of at most $\frac n3+o(n)$ cells and without two cells on a line, such that all but $o(n)$ lines of the colours involved are lines of cells of $M_1$, and of $M_2$. Here $o(n)$ means at most $\eta n$ with $\eta\to0$ as $N\to\infty$. So no two cells of $M_1\cup M_2$ are on a common line, and the rows of colour $R$, the columns of colour $C$ and the symbols of colour $S$ have no cell of $M_1\cup M_2$.
+
+Let $k$ be a special line and let $v$ be a cell on $k$. The values $\theta'$ of its other two lines have a sum within $2\delta$ of $0$. So these two lines have the same colour, unless one of the values is within $2\delta$ of an end of an interval. Call $v$ \emph{regular} on $k$ if they have the same colour and each of them has a cell of $M_1\cup M_2$, unless it is a row of colour $R$, a column of colour $C$ or a symbol of colour $S$. Let $P$ consist of $M_1\cup M_2$, all cells on special lines that are not regular, and three more cells on each special line. Then $|P|\le(\frac23+O(\eta+\delta N))n$, which is at most $(\frac23+\varepsilon)n$ if $N$ is large and then $\delta$ is small.
+
+Let $v\ne v'$ be two cells on special lines with the same answers. Then neither is in $P$. A cell that is not on $k$ is adjacent to only two cells of $k$, so three probes on $k$ show if the target is on $k$. Hence $v$ and $v'$ are on the same special line $k$, and both are regular on it. The colour of the other two lines of $v$ determines through which of them it is adjacent to a cell of $M_1$ outside $k$, and through which to a cell of $M_2$ outside $k$:
+\begin{center}
+\begin{tabular}{l|ccc}
+$k$ is a & $R$ & $C$ & $S$\\\hline
+row & symbol $M_1$, column $M_2$ & symbol $M_2$ & column $M_1$\\
+column & symbol $M_1$ & row $M_1$, symbol $M_2$ & row $M_2$\\
+symbol & column $M_2$ & row $M_1$ & column $M_1$, row $M_2$
+\end{tabular}
+\end{center}
+In each row of the table the three entries use the sets $\{M_1,M_2\}$, $\{M_1\}$ and $\{M_2\}$ in some order. So the answers for the cells of $M_1\cup M_2$ outside $k$ show the colour. Then $v$ and $v'$ are adjacent to the same cell through lines of the same direction, other than that of $k$. So they share this line and $k$, and $v=v'$. \hfill$\qed$
+
 \section{Checks}
 
-Theorems~\ref{thm:main} and~\ref{thm:ternary} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, as \texttt{latin\_lower} and \texttt{ternary\_bounds} in the files supplied with working paper~18. This includes the lower bound in \eqref{eq:known}, for every Latin square. The proofs assume no unproved statement and use only the three standard axioms of Lean. Lean also has the strategy of Theorem~\ref{thm:empty}, as \texttt{empty\_box\_win}. There the statements of Lemmas~\ref{lem:cover} and~\ref{lem:last} are hypotheses, since the theorem of Ehard, Glock and Joos is not in Mathlib. A program also played the strategy of Theorem~\ref{thm:ternary} for $n=27$ against every position, and for $n=81$ in the first two rounds and $15$ of the $1080$ cases of the last. The corollaries and the two lemmas use the cited theorems and are not in Lean. No separate reader has checked them.
+Theorems~\ref{thm:main} and~\ref{thm:ternary} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, as \texttt{latin\_lower} and \texttt{ternary\_bounds} in the files supplied with working paper~18. This includes the lower bound in \eqref{eq:known}, for every Latin square. The proofs assume no unproved statement and use only the three standard axioms of Lean. Lean also has the strategies of Theorem~\ref{thm:empty}, as \texttt{empty\_box\_win}, and of Theorem~\ref{thm:cyclic}, as \texttt{colour\_win}. There the statements of Lemmas~\ref{lem:cover} and~\ref{lem:last} and the facts (F1) to (F4) are hypotheses, since the theorem of Ehard, Glock and Joos is not in Mathlib. A program also played the strategy of Theorem~\ref{thm:ternary} for $n=27$ against every position, and for $n=81$ in the first two rounds and $15$ of the $1080$ cases of the last. A program checked Lemma~\ref{lem:colours} for $4\le m\le119$, and the argument for the last round of Theorem~\ref{thm:cyclic} in nine small cases. The corollaries, the two lemmas and the four facts use the cited theorems and are not in Lean. No separate reader has checked them.
 
 We searched for later work on the localization number of Latin square graphs and found no improvement of \eqref{eq:known}. We may have missed some.
 

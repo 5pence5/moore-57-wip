@@ -53,7 +53,7 @@ CHECKS = {
         "papers/many-branches/check_join.py",
     ),
     "robber": ("papers/telling-apart/check_robber.py",),
-    "target": ("papers/latin-target/check_ternary.py",),
+    "target": ("papers/latin-target/check_ternary.py", "papers/latin-target/check_cyclic.py"),
     "dense": ("papers/dense-pieces/check_dense.py",),
     "hamilton": (
         "papers/hamilton-cycles/check_cycles.py",
