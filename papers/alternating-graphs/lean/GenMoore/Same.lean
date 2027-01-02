@@ -26,14 +26,14 @@ theorem search0 : ∀ E < 8, 1 ≤ E → 15 % (2 * E + 1) = 0 → E = 1 ∨ E = 
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {k : ℤ} {A B : Matrix V V ℤ}
 
-theorem trace_DD_const (h : Pair k A B) {c : ℕ} (hc : ∀ x, tri (graph A) x = c) :
+theorem trace_DD_const (h : Pair k A B) {c : ℕ} (hc : ∑ x, tri (graph A) x = Fintype.card V * c) :
     trace ((A - B) * (A - B)) = 4 * ((k ^ 2 + 1) * c) ∧ (k ^ 2 + 1) * (2 * c) ≤ (k ^ 2 + 1) * k := by
   have h1 : trace ((A - B) * (A - B)) = trace (A * A) + trace (B * B) - 2 * trace (A * B) := by
     rw [sub_mul, mul_sub, mul_sub, trace_sub, trace_sub, trace_sub, trace_mul_comm B A]; ring
   have h2 := trace_AAA h.toHalf
   have h3 := trace_AB h
   have h4 := sum_tri (graph A)
-  simp only [hc, sum_const, card_univ, smul_eq_mul] at h4
+  rw [hc] at h4
   have h5 : (k ^ 2 + 1) * c = 3 * (((graph A).cliqueFinset 3).card : ℤ) := by
     rw [← h.card]; exact_mod_cast h4
   rw [h1, trace_AA h.toHalf, trace_AA h.swap.toHalf]
@@ -53,9 +53,11 @@ theorem eq_of_trace_DD (h : Pair k A B) (h0 : trace ((A - B) * (A - B)) = 0) : A
   have h3 := (sum_eq_zero_iff_of_nonneg fun y _ => sq_nonneg _).1 h2 y (mem_univ y)
   exact sub_eq_zero.1 (pow_eq_zero_iff (two_ne_zero)|>.1 h3)
 
-/-- **If every vertex lies in the same number `c` of triangles, then either the two graphs are equal (so
-they are a Moore graph) and the degree is 2, 3, 7 or 57, or the degree is 993 and `c = 183`.** -/
-theorem same_triangles (h : Pair k A B) (hk : 2 ≤ k) {c : ℕ} (hc : ∀ x, tri (graph A) x = c) :
+/-- **If the average number of triangles through a vertex is a whole number `c`, then either the two graphs
+are equal (so they are a Moore graph) and the degree is 2, 3, 7 or 57, or the degree is 993 and
+`c = 183`.** -/
+theorem average_triangles (h : Pair k A B) (hk : 2 ≤ k) {c : ℕ}
+    (hc : ∑ x, tri (graph A) x = Fintype.card V * c) :
     (A = B ∧ c = 0 ∧ (k = 2 ∨ k = 3 ∨ k = 7 ∨ k = 57)) ∨ (k = 993 ∧ c = 183) := by
   obtain ⟨ht, hb⟩ := trace_DD_const h hc
   have hb' : 2 * (c : ℤ) ≤ k := le_of_mul_le_mul_left hb (by positivity)
@@ -172,6 +174,105 @@ theorem same_triangles (h : Pair k A B) (hk : 2 ≤ k) {c : ℕ} (hc : ∀ x, tr
     subst hc0
     exact ⟨eq_of_trace_DD h (by rw [ht]; simp), rfl, Or.inl rfl⟩
 
+/-- The special case in which every vertex lies in the same number of triangles. -/
+theorem same_triangles (h : Pair k A B) (hk : 2 ≤ k) {c : ℕ} (hc : ∀ x, tri (graph A) x = c) :
+    (A = B ∧ c = 0 ∧ (k = 2 ∨ k = 3 ∨ k = 7 ∨ k = 57)) ∨ (k = 993 ∧ c = 183) :=
+  average_triangles h hk (by simp [hc])
+
+/-- **Only finitely many degrees for each denominator.** If `r` times the average number of triangles
+through a vertex is a whole number `C`, then `4 k - 3 ≤ (4875 r)²`. -/
+theorem average_bound (h : Pair k A B) (hk : 2 ≤ k) {r C : ℕ} (hr0 : 0 < r)
+    (hC : r * ∑ x, tri (graph A) x = Fintype.card V * C) : 4 * k - 3 ≤ (4875 * r) ^ 2 := by
+  have hr1 : (1 : ℤ) ≤ r := by exact_mod_cast hr0
+  obtain ⟨T, hT⟩ : ∃ T : ℕ, T = ∑ x, tri (graph A) x := ⟨_, rfl⟩
+  have hC' : (r : ℤ) * T = (k ^ 2 + 1) * C := by rw [← h.card, hT]; exact_mod_cast hC
+  have hDD : trace ((A - B) * (A - B)) = 4 * T ∧ 2 * (T : ℤ) ≤ (k ^ 2 + 1) * k := by
+    have h1 : trace ((A - B) * (A - B)) = trace (A * A) + trace (B * B) - 2 * trace (A * B) := by
+      rw [sub_mul, mul_sub, mul_sub, trace_sub, trace_sub, trace_sub, trace_mul_comm B A]; ring
+    have h2 := trace_AAA h.toHalf
+    have h3 := trace_AB h
+    have h5 : (T : ℤ) = 3 * (((graph A).cliqueFinset 3).card : ℤ) := by
+      rw [hT]; exact_mod_cast sum_tri (graph A)
+    rw [h1, trace_AA h.toHalf, trace_AA h.swap.toHalf]
+    have h6 : (0 : ℤ) ≤ ((graph A ⊓ graph B).edgeFinset.card : ℤ) := by positivity
+    constructor <;> linarith
+  obtain ⟨ht, hb⟩ := hDD
+  have hb' : 2 * (C : ℤ) ≤ r * k := by
+    refine le_of_mul_le_mul_left (a := k ^ 2 + 1) ?_ (by positivity)
+    nlinarith
+  have hk' : (2 : ℝ) ≤ k := by exact_mod_cast hk
+  have hq : 4 * (k : ℝ) - 7 ≠ 0 := by intro h; linarith
+  by_cases hs : IsSquare (4 * k - 3)
+  · obtain ⟨D₀, hD₀⟩ := hs
+    obtain ⟨D, hD⟩ : ∃ D : ℕ, (D : ℤ) ^ 2 = 4 * k - 3 := ⟨D₀.natAbs, by rw [Int.natAbs_sq, hD₀]; ring⟩
+    have hD0 : 0 < D := by
+      rcases Nat.eq_zero_or_pos D with h0 | h0
+      · rw [h0] at hD; norm_num at hD; omega
+      · exact h0
+    obtain ⟨w, hw⟩ : ∃ w : ℕ, (w : ℤ) * (4 * k - 7) = 2 * T := by
+      have hr : √(4 * (k : ℝ) - 7) ^ 2 = 4 * k - 7 := Real.sq_sqrt (by linarith)
+      have h1 := second_kind h hk (θ := (1 + √(4 * (k : ℝ) - 7)) / 2) (by linear_combination hr / 4)
+      generalize Module.finrank ℝ (Module.End.eigenspace (toLin' (re A)) _) = w at h1
+      refine ⟨w, ?_⟩
+      rw [ht] at h1
+      have h2 : (w : ℝ) * (4 * k - 7) = 2 * T := by
+        push_cast at h1; field_simp at h1; linarith
+      exact_mod_cast h2
+    obtain ⟨m, hm⟩ : ∃ m : ℕ, (2 * (m : ℤ) - k ^ 2 + 2 * w) * D = k ^ 2 - 2 * k - 4 * w := by
+      have hDr : (D : ℝ) ^ 2 = 4 * k - 3 := by exact_mod_cast hD
+      have h1 := first_kind h hk (θ := ((D : ℝ) - 1) / 2) (by linear_combination hDr / 4)
+      generalize Module.finrank ℝ (Module.End.eigenspace (toLin' (re A)) _) = m at h1
+      refine ⟨m, ?_⟩
+      have h2 : (4 * (k : ℝ) - 7)⁻¹ * ((trace ((A - B) * (A - B)) : ℤ) : ℝ) = 2 * w := by
+        rw [inv_mul_eq_iff_eq_mul₀ hq, ht]
+        have := congrArg (Int.cast : ℤ → ℝ) hw
+        push_cast at this ⊢; linarith
+      have hE : (D : ℝ) ≠ 0 := by positivity
+      rw [(trace_aQ h hk).2, trace_Q h, h2, show 2 * (((D : ℝ) - 1) / 2) + 1 = D by ring] at h1
+      have h3 : (2 * (m : ℝ) - k ^ 2 + 2 * w) * D = k ^ 2 - 2 * k - 4 * w := by
+        field_simp at h1; linear_combination h1
+      exact_mod_cast h3
+    have hqpos : (0 : ℤ) < 4 * k - 7 := by omega
+    obtain ⟨i, hi⟩ : ∃ i : ℤ, 65 * (C : ℤ) = (4 * k - 7) * i := by
+      have h1 : (4 * k - 7) ∣ 2 * (65 * (C : ℤ)) :=
+        ⟨16 * r * w - 2 * C * (4 * k + 7), by linear_combination -16 * r * hw - 32 * hC'⟩
+      have h2 : IsCoprime (4 * k - 7) 2 := ⟨1, -(2 * k - 4), by ring⟩
+      exact h2.dvd_of_dvd_mul_left h1
+    have hi0 : 0 ≤ i := by
+      by_contra h0
+      nlinarith [mul_pos hqpos (by omega : 0 < -i)]
+    have h65 : 65 * (r : ℤ) * w = 2 * (k ^ 2 + 1) * i := by
+      refine mul_right_cancel₀ hqpos.ne' ?_
+      linear_combination 65 * r * hw + 130 * hC' + 2 * (k ^ 2 + 1) * hi
+    have hdvd : (D : ℤ) ∣ 975 * r + 200 * i := by
+      refine ⟨65 * r * (-16 * (2 * (m : ℤ) - k ^ 2 + 2 * w) + D * (D ^ 2 - 2)) -
+        8 * i * D * (D ^ 2 + 6), ?_⟩
+      have hk4 : 4 * k = (D : ℤ) ^ 2 + 3 := by linarith
+      have e1 : 16 * k ^ 2 = ((D : ℤ) ^ 2 + 3) ^ 2 := by rw [← hk4]; ring
+      linear_combination 65 * r * 16 * hm - 64 * h65 + (65 * r - 8 * i) * e1 - 65 * r * 8 * hk4
+    have hk3 : 3 ≤ k := by
+      by_contra h0
+      obtain rfl : k = 2 := by omega
+      have h1 : (D : ℤ) ^ 2 = 5 := by rw [hD]; norm_num
+      have h2 : D ^ 2 = 5 := by exact_mod_cast h1
+      have h3 : D ≤ 2 := by nlinarith
+      interval_cases D <;> omega
+    have hi20 : 2 * i ≤ 39 * r := by nlinarith [mul_pos hqpos (by omega : (0 : ℤ) < r)]
+    have h7 := Int.le_of_dvd (by positivity) hdvd
+    have h8 : (D : ℤ) ≤ 4875 * r := by linarith
+    rw [← hD]
+    exact pow_le_pow_left₀ (by positivity) h8 2
+  · have h1 := trace_DD h hk hs
+    rw [ht] at h1
+    have h2 : k ^ 2 + 1 ∣ r * (10 * k + 15) :=
+      ⟨8 * C - r * (4 * k - 15), by linear_combination -(r : ℤ) * h1 + 8 * hC'⟩
+    have h3 := Int.le_of_dvd (by positivity) h2
+    have h4 : k ≤ 18 * r := by
+      by_contra h0
+      push Not at h0
+      nlinarith
+    nlinarith
+
 /-- **A pair with a vertex-transitive symmetry group is a Moore graph of degree 2, 3, 7 or 57 taken twice,
 or has degree 993.** -/
 theorem transitive (h : Pair k A B) (hk : 2 ≤ k) {G : Type*} [Group G] [MulAction G V]
@@ -190,8 +291,3 @@ theorem transitive (h : Pair k A B) (hk : 2 ≤ k) {G : Type*} [Group G] [MulAct
   exacts [Or.inl ⟨h1, h2⟩, Or.inr h1]
 
 end GenMoore
-
-
-
-
-

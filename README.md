@@ -32,12 +32,13 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 21. Many branches | How many branches can be built at once when the degree is large? At every large degree k, at least the 40th root of k. At some degrees, a quarter of the 5th root of k − 1. | [PDF](papers/many-branches/many-branches.pdf) · [Source and checks](papers/many-branches/) · [Lean proofs of weaker bounds](papers/many-branches/lean/) |
 | 22. Finding a moving robber | Now part of paper 18. | [Paper 18](papers/telling-apart/telling-apart.pdf) · [Earlier version](papers/moving-robber/moving-robber.pdf) |
 | 23. Small dense pieces | Must a degree-57 graph contain a small piece in which every vertex has three neighbours? Yes, one on at most 15 vertices, and one of five explicit graphs must occur. Such a piece also occurs in every regular graph without 3- or 4-cycles that is close to the smallest possible size. | [PDF](papers/dense-pieces/dense-pieces.pdf) · [Source and checks](papers/dense-pieces/) · [Lean proof](papers/dense-pieces/lean/) |
+| 27. Erased vertices | If some vertices of the graph are erased, can they be restored in only one way? Any 111 can. Some sets of 112 cannot, and the paper says which. | [PDF](papers/erased-vertices/erased-vertices.pdf) · [Source and checks](papers/erased-vertices/) · [Lean proof](papers/erased-vertices/lean/) |
 
-AI generated all of papers 9, 12, 18, 19, 21, 22 and 23, and Jack Eames claims no credit for the mathematics.
+AI generated all of papers 9, 12, 18, 19, 21, 22, 23 and 27, and Jack Eames claims no credit for the mathematics.
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24 and 25, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26 and 28, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -52,6 +53,8 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 20. Hamilton cycles | When do few common neighbours force a cycle through all vertices? An explicit condition for every graph. Among connected strongly regular graphs only the Petersen graph has no such cycle, as Brouwer and Haemers conjectured in 2008. | [PDF](papers/hamilton-cycles/hamilton-cycles.pdf) · [Source and checks](papers/hamilton-cycles/) · [Lean proof](papers/hamilton-cycles/lean/) |
 | 24. Close graphs, designs and quadrangles | When must two graphs or designs that agree almost everywhere be the same? For quadrangles of large order (q,q), when they differ in fewer than q³/150 incidences. | [PDF](papers/close-families/close-families.pdf) · [Source and checks](papers/close-families/) · [Lean proof](papers/close-families/lean/) |
 | 25. Small identifying sets in quadrangles | How few points and lines let you recognise every vertex of a generalised quadrangle? Three published upper bounds are improved. | [PDF](papers/identifying-quadrangles/identifying-quadrangles.pdf) · [Source and checks](papers/identifying-quadrangles/) · [Lean proof of the main steps](papers/identifying-quadrangles/lean/) |
+| 26. Recovering sets | When can you recover a list of sets from how often each pair of points occurs together? Gives an exact limit, and uses it to restore erased blocks of designs and erased vertices of strongly regular graphs. | [PDF](papers/recovering-sets/recovering-sets.pdf) · [Source and checks](papers/recovering-sets/) · [Lean proof](papers/recovering-sets/lean/) |
+| 28. A moving target in a Latin square | A target moves among the cells of an n × n Latin square. How many distances must you learn each round to find it? About n, for almost every square. | [PDF](papers/latin-target/latin-target.pdf) · [Source and notes](papers/latin-target/) · [Lean proof of the main theorem](papers/telling-apart/lean/) |
 
 ## A question to work on
 
