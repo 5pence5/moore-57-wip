@@ -12,7 +12,7 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All forty-three scripts
+## All forty-four scripts
 
 Sixteen of the scripts use NumPy. Two of them also need SymPy. A seventeenth script uses SymPy alone. To run everything in a fresh environment on macOS or Linux, use
 
@@ -55,6 +55,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py hamilton -v` | [Paper 20](papers/hamilton-cycles/check_cycles.py) · The five cycles of Lemma 4.1, all 219 arrangements for Lemma 4.2, the main inequality for 4,271 parameter sets, and the sharper inequalities for 56 and 352 vertices. Uses NumPy and about 1 GB of memory. Also the [graph on 729 vertices](papers/hamilton-cycles/games729/check.py) and its 56 Hamilton cycles. Takes a few seconds. | Only 16, 56 and 352 vertices are left for section 7, and both sharper inequalities hold. The 56 cycles use each of the 40,824 edges once. |
 | `python3 check.py alike -v` | [Paper 30](papers/alike-edges/check_explicit.py) · The numerical conditions in section 8, the comparators for cycles of length 4 to 298, the router for every permutation of up to seven tracks, and the sizes for each diameter. Takes less than a second. | All conditions hold, and more than 10⁷⁹ vertices are enough for diameter three. |
 | `python3 check.py families -v` | Paper 24 · [The two lemmas on lost edges](papers/close-families/check_steps.py) on relabelled small examples, the Latin square graphs of orders 8, 12 and 16, and [the two close quadrangles](papers/close-families/check_pairs.py) of order 8. Uses NumPy. Takes a few seconds. | The quadrangles differ in 896 incidences. |
+| `python3 check.py four-hundred -v` | [Paper 29](papers/graph-400/check_parameters.py) · The table of parameters up to 3,000,000 vertices, and the test for a square. Takes under a second. | Eight parameter sets, none with a square |
 | `python3 check.py balance -v` | [Paper 34](papers/balanced-colourings/check_balance.py) · The table for projective planes, the comparison numbers for quadrangles and degree 57, and the law of the majority colouring against integer arithmetic at orders 9, 16 and 25. Uses NumPy. Takes a few seconds. | `all checks passed` |
 | `python3 check.py branches -v` | [Paper 35](papers/kept-branches/check_branches.py) · The symmetries and completions of the kept part in the graph of degree 7, the erased vertices found by integer vectors, and the arithmetic for 48 branches at degree 57. Takes less than a second. | `all checks passed` |
 
