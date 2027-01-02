@@ -56,6 +56,32 @@ def check_system(nbrs, system, times):
     assert set(count) == set(all_paths(nbrs)) and set(count.values()) == {times}
 
 
+BASE = [
+    "P10 P11 P12 L24 L22",
+    "P10 P11 L12 P34 L33",
+    "P10 P11 L34 P42 L11",
+    "P10 P11 L40 L42 L44",
+    "P10 L11 L13 P21 L44",
+    "P10 L11 L14 P22 L33",
+]
+
+
+def formula_system():
+    """The images of six 5-cycles under (x, y) -> (ax, a^2 y + t).
+
+    The point (x, y) is vertex 5x + y and the line [m, b] is vertex 25 + 5m + b.
+    """
+    return [
+        [
+            25 * (v[0] == "L") + 5 * (a * int(v[1]) % 5) + (a * a * int(v[2]) + t) % 5
+            for v in line.split()
+        ]
+        for line in BASE
+        for a in range(1, 5)
+        for t in range(5)
+    ]
+
+
 def all_systems(nbrs):
     """Every set of 5-cycles using each two-edge path once, by complete search."""
     cycles = five_cycles(nbrs)
@@ -159,6 +185,12 @@ def main():
 
     for key in ("forty_stabiliser_240", "forty_stabiliser_40"):
         check_system(h, data[key], 1)
+    # Here the points with x = 0 and the lines with m = 0 are left out.
+    outside = [v for v in range(50) if v % 25 >= 5]
+    place = {v: i for i, v in enumerate(outside)}
+    h0 = [{place[w] for w in g[v] if w in place} for v in outside]
+    check_system(h0, [[place[v] for v in c] for c in formula_system()], 1)
+    print("The 120 five-cycles given by the formula use every path of the 40-vertex graph once")
     systems = all_systems(h)
     group = automorphisms(h)
     assert len(systems) == len(set(systems)) == 14 and len(group) == 480
