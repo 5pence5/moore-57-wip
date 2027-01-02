@@ -180,7 +180,7 @@ theorem block (hA : Moore A k) (hB : Moore B k) {x : V} {Z : Finset V} (hZ : ∀
       · rw [h]; simpa using hg
       · rw [h] at h1 ⊢; linarith
 
-/-- **Pair lemma** (Lemma 2.3 of the paper). If every `u ≠ x` has at most `q` neighbours of `B` in `L`, then `L` loses many
+/-- **Pair lemma.** If every `u ≠ x` has at most `q` neighbours of `B` in `L`, then `L` loses many
 neighbours. -/
 theorem pair_lemma (hA : Moore A k) (hB : Moore B k) {x : V} {L : Finset V} (hL : ∀ y ∈ L, A.Adj x y)
     {q : ℤ} (hq : ∀ u, u ≠ x → cz B u L ≤ q) :
