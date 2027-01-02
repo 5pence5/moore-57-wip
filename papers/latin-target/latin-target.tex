@@ -60,7 +60,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-In the localization game a target moves on a graph. In each round we choose $m$ vertices and learn the distance from the target to each. The localization number is the least $m$ with which the target can always be found. For the graph of a Latin square of order $n$, Ahirwar et al.\ proved that it lies between $2(n-1)/3$ and $n+O(\log n/\log\log n)$. We prove that it is $(1+o(1))n$ for almost every Latin square, and for the multiplication tables of the groups $PSL(2,q)$. For the addition table of $(\mathbb Z/3)^k$ it is at most $2n/3+2$. So both known bounds are asymptotically tight. The two main theorems have been proved in the proof assistant Lean.
+In the localization game a target moves on a graph. In each round we choose $m$ vertices and learn the distance from the target to each. The localization number is the least $m$ with which the target can always be found. For the graph of a Latin square of order $n$, Ahirwar et al.\ proved that it lies between $2(n-1)/3$ and $n+O(\log n/\log\log n)$. We prove that it is $(1+o(1))n$ for almost every Latin square, and for the multiplication tables of the groups $PSL(2,q)$. For the addition table of $(\mathbb Z/3)^k$ it is at most $2n/3+2$. So both known bounds are asymptotically tight. For group tables we find the rule: along a sequence of groups the number is $(1+o(1))n$ exactly when the smallest degree of a nontrivial representation tends to infinity. So for cyclic groups it stays below $n$ by a fixed fraction. The first two theorems, and the strategy behind the third, have been proved in the proof assistant Lean.
 \end{abstract}
 
 \section{Results}
@@ -102,7 +102,26 @@ Let $L$ be the addition table of $(\mathbb Z/3)^k$ with $k\ge2$, so $n=3^k$. The
 The target can be found within three rounds.
 \end{theorem}
 
-The lower bound is the one in \eqref{eq:known}. Such a table has empty boxes with all sides $n/3$, so Theorem~\ref{thm:main} cannot give more than about $2n/3$ for it. It would be interesting to know the value for cyclic groups and for $(\mathbb Z/2)^k$.
+The lower bound is the one in \eqref{eq:known}. Such a table has empty boxes with all sides $n/3$, so Theorem~\ref{thm:main} cannot give more than about $2n/3$ for it.
+
+We call a box \emph{empty} if it has no cells. Large empty boxes always help.
+
+\begin{theorem}\label{thm:empty}
+For every $\beta>0$ there is an $n_0$ such that every Latin square $L$ of order $n\ge n_0$ that has an empty box with all sides at least $\beta n$ satisfies $\zeta(G(L))\le(1-\beta^2/1000)\,n$.
+\end{theorem}
+
+For groups this gives a converse of Corollary~\ref{cor:group}. Gowers \cite[Theorem~4.6]{Gow} proved that a group of order $n$ with a nontrivial representation of degree $d$ has a set $X$ of at least $c^dn$ elements without solutions of $xy=z$, where $c>0$ is an absolute constant. Then the box $(X,X,X)$ is empty.
+
+\begin{corollary}\label{cor:rule}
+Let $G_1,G_2,\dots$ be finite groups whose orders $n_i$ tend to infinity, and let $\zeta_i$ be the localization number for the table of $G_i$. The following are equivalent.
+\begin{enumerate}
+\item[(a)] $\zeta_i/n_i\to1$.
+\item[(b)] The smallest degree of a nontrivial complex representation of $G_i$ tends to infinity.
+\item[(c)] For every $m$ and all large $i$, each nontrivial quotient of $G_i$ is nonabelian and has more than $m$ elements.
+\end{enumerate}
+\end{corollary}
+
+Groups with (b) are called quasirandom. If $G$ has a nontrivial abelian quotient, for instance if $G$ is cyclic or solvable, then $\zeta(G(L))\le(1-\frac1{16000})n$ for large $n$. The constant is far from the truth. It would be interesting to know whether the value is $(\frac23+o(1))n$ for all cyclic groups.
 
 
 \section{Proof of the theorem}
@@ -169,15 +188,58 @@ modulo $3$, and by no others. So for $\tau=i+1$ it is seen by one probe, of type
 
 On each line through the possible places the last round groups the cells in threes. In each group two probes see two cells each, and share one. The count that gives the lower bound in \eqref{eq:known} shows that no pattern does better.
 
+\section{Squares with a large empty box}
+
+We say that a probe is \emph{on} its three lines. The proof of Theorem~\ref{thm:empty} uses two lemmas on covering lines. Both come from a theorem of Ehard, Glock and Joos \cite[Theorem~1.2]{EGJ}, which we use in the following form. Fix $\alpha>0$ and $r$. Let $H$ be an $r$-uniform hypergraph with at most $n^2$ edges, all degrees at most $\Delta$, where $\alpha n\le\Delta\le n$, and at most two edges through any two vertices. Then there is a set $M$ of disjoint edges such that $|M|=(1+o(1))|H|/\Delta$ if $|H|\ge\alpha n^2$, and $|M\cap W|=(1+o(1))|W|/\Delta$ for each of a bounded number of given sets $W$ of at least $\alpha n^2$ edges. The cells of a Latin square are the edges of a $3$-uniform hypergraph whose vertices are the $3n$ lines. All its degrees are $n$.
+
+\begin{lemma}\label{lem:cover}
+Let $\alpha>0$, and let $R,C,S$ be sets of at least $\alpha n$ rows, columns and symbols. There is a set of at most $(1-\alpha^2+o(1))n$ probes such that every line outside $R$, $C$ and $S$ has a probe.
+\end{lemma}
+
+\begin{proof}
+We may assume that the three sets have size $\lceil\alpha n\rceil$. Let $W_1$ be the set of cells with row in $R$ and symbol in $S$, and $W_2$ the set of cells with column in $C$ and symbol in $S$. Each has $\lceil\alpha n\rceil^2$ cells. Apply the theorem to all cells, with $\Delta=n$. We get a set $M$ of $(1-o(1))n$ cells, no two on a line, that meets each of $W_1,W_2$ in $(\alpha^2+o(1))n$ cells. Remove $M\cap(W_1\cup W_2)$ from $M$. Apart from $o(n)$ lines, the lines outside $R,C,S$ that now have no probe are the columns of the cells of $M\cap(W_1\setminus W_2)$ and the rows of the cells of $M\cap(W_2\setminus W_1)$. Pair these columns and rows as far as possible, and add a probe where they meet. Then add one probe for each line that is left. We have saved $\min(|M\cap W_1|,|M\cap W_2|)-o(n)$ probes.
+\end{proof}
+
+\begin{lemma}\label{lem:last}
+For large $n$ and every set $K$ of at most six cells there is a set of at most $(1-\frac1{80})n$ probes such that any two cells that are in $K$ or adjacent to a cell of $K$ get different answers.
+\end{lemma}
+
+\begin{proof}
+There are at most $18$ lines through cells of $K$. Call them special. A cell $p$ that is not on a special line $\ell$ is adjacent to exactly two cells $x,x'$ of $\ell$, and there is exactly one other cell $q$ that is adjacent to both and not on $\ell$. We call $p$ and $q$ partners for $\ell$.
+
+Consider the hypergraph whose vertices are the $3n$ lines and one further vertex for each special line $\ell$ and each pair of partners for $\ell$. The edge of a cell $p$ consists of its three lines and the at most $18$ further vertices of the pairs that contain $p$. Add new vertices, each in one edge, so that all edges have $21$ vertices. The lines have degree $n$ and the other vertices at most $2$, and at most two edges contain two given vertices. So there is a set $M$ of $(1-o(1))n$ cells with no two on a line and no two partners.
+
+For a special line $\ell$ call two cells of $M$ outside $\ell$ linked if they are adjacent to a common cell of $\ell$. Each cell of $\ell$ is adjacent to at most two cells of $M$ outside $\ell$, so each cell of $M$ is linked to at most two others. Call two cells close if for some special line they are linked or both linked to a third cell. Each cell is close to at most $18\cdot4=72$ others. So we can choose greedily a set $Q\subseteq M$ of at least $|M|/73$ cells, no two of them close. Let $P$ consist of $M\setminus Q$, all cells of each special line $\ell$ that are adjacent to fewer than two cells of $M$ outside $\ell$, and three more cells on each special line. Since $M$ misses only $o(n)$ lines, $P$ has at most $(1-\frac1{73}+o(1))n$ cells.
+
+Now let $y$ be on a special line. If $y$ is not on the special line $\ell$, it is adjacent to only two cells of $\ell$, so the answers show which special lines contain $y$. Let $\ell$ be one of them, and suppose that $x\ne y$ on $\ell$ gets the same answers. Then neither is in $P$, so both are adjacent to two cells of $M$ outside $\ell$. The two at $y$ are linked, so at least one of them, $p$, is in $P$. As the answers agree, $p$ is adjacent to $x$ too. Let $q$ be the other one at $y$ and $q'$ the other one at $x$. Then $q\ne q'$, since $p$ and $q$ are not partners. Both $q$ and $q'$ are linked to $p$, so they are not both in $Q$. But $q$ is not adjacent to $x$ and $q'$ is not adjacent to $y$, so the answers differ.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:empty}]
+Let $(R_0,C_0,S_0)$ be the empty box and let $a=\lfloor(\beta n-14)/30\rfloor$. Split each of the three sets into two parts of at least $15a+7$ lines, $R_0=R_1\cup R_2$ and so on. In all rounds we use at most $(1-\beta^2/1000)n$ probes. For large $n$ this is possible by the two lemmas, since $a^2/n^2\to\beta^2/900$.
+
+\emph{Round one.} Probe so that each line outside $R_1,C_1,S_1$ has a probe. As the box is empty, the target is on a line with a probe. Suppose that it is not itself a probe, let $D$ be the set of probes adjacent to it, and fix $p\in D$. The target is on one of the three lines through $p$, say $\ell$. If some $q\in D$ is not on $\ell$, then the target is one of the two cells of $\ell$ adjacent to $q$. If $D\subseteq\ell$, then the other two lines of the target have no probe. So there is a set $K$ of at most six cells such that the target is in $K$, or two of its lines have no probe and the third goes through $p$. In both cases each of its lines is in $R_1\cup C_1\cup S_1$ or goes through a cell of $K\cup\{p\}$. Let $E$ be the set of lines through cells of $K\cup\{p\}$. It has at most seven rows, seven columns and seven symbols.
+
+\emph{Round two.} After the move the target is on a line in $R_1\cup C_1\cup S_1\cup E$. Choose sets $R'\subseteq R_2\setminus E$, $C'\subseteq C_2\setminus E$ and $S'\subseteq S_2\setminus E$ of size $a$ such that there is no cell with one line in $E$ and the other two in $R'\cup C'\cup S'$. This is possible. Choose $C'$ first. At most $7a$ symbols occur where a row of $E$ meets a column of $C'$, so we can choose $S'$ without them. In the same way at most $14a$ rows are excluded for $R'$. Now probe so that each line outside $R',C',S'$ has a probe. The target has a line $\ell$ in $R_1\cup C_1\cup S_1\cup E$, and this line has a probe. If its other two lines had none, they would be in $R'\cup C'\cup S'$. This is impossible for $\ell\in E$ by our choice. Otherwise all three lines would be in $R_0\cup C_0\cup S_0$, and the box would not be empty. So the target has two lines with probes, and by the argument of round one it is now in a known set of at most six cells.
+
+\emph{Round three.} Use Lemma~\ref{lem:last}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rule}]
+Corollary~\ref{cor:group} and \eqref{eq:known} show that (b) implies (a). If (b) fails, then infinitely many $G_i$ have a nontrivial representation of the same degree $d$. By the theorem of Gowers and Theorem~\ref{thm:empty} with $\beta=c^d$ the ratio $\zeta_i/n_i$ is at most $1-c^{2d}/1000$ for large $i$ among these. So (a) implies (b). The equivalence of (b) and (c) is also due to Gowers \cite[Theorem~4.8]{Gow}.
+\end{proof}
+
+If $G$ has a nontrivial abelian quotient, it has a homomorphism onto $\mathbb Z/q$ for a prime $q$. Let $k=\lfloor(q+1)/3\rfloor$, so $k\ge q/4$. Take the rows and the columns that map to $\{0,\dots,k-1\}$ and the symbols that map to $\{2k-1,\dots,3k-2\}$. This box is empty and its sides are at least $n/4$, which gives the constant $\frac1{16000}$ above.
+
 \section{Checks}
 
-Theorems~\ref{thm:main} and~\ref{thm:ternary} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, as \texttt{latin\_lower} and \texttt{ternary\_bounds} in the files supplied with working paper~18. This includes the lower bound in \eqref{eq:known}, for every Latin square. The proofs assume no unproved statement and use only the three standard axioms of Lean. A program also played the strategy of Theorem~\ref{thm:ternary} for $n=27$ against every position, and for $n=81$ in the first two rounds and $15$ of the $1080$ cases of the last. The two corollaries use the cited theorems and are not in Lean. No separate reader has checked them.
+Theorems~\ref{thm:main} and~\ref{thm:ternary} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, as \texttt{latin\_lower} and \texttt{ternary\_bounds} in the files supplied with working paper~18. This includes the lower bound in \eqref{eq:known}, for every Latin square. The proofs assume no unproved statement and use only the three standard axioms of Lean. Lean also has the strategy of Theorem~\ref{thm:empty}, as \texttt{empty\_box\_win}. There the statements of Lemmas~\ref{lem:cover} and~\ref{lem:last} are hypotheses, since the theorem of Ehard, Glock and Joos is not in Mathlib. A program also played the strategy of Theorem~\ref{thm:ternary} for $n=27$ against every position, and for $n=81$ in the first two rounds and $15$ of the $1080$ cases of the last. The corollaries and the two lemmas use the cited theorems and are not in Lean. No separate reader has checked them.
 
 We searched for later work on the localization number of Latin square graphs and found no improvement of \eqref{eq:known}. We may have missed some.
 
 \begin{thebibliography}{9}
 \bibitem{ABGHMZ} S.~Ahirwar, A.~Bonato, L.~Gittins, A.~Huang, T.~G. Marbach and T.~Zaidman, \href{https://arxiv.org/abs/2109.14669}{Pursuit-evasion games on Latin square graphs}, preprint, 2021.
 \bibitem{BNP} L.~Babai, N.~Nikolov and L.~Pyber, Product growth and mixing in finite groups, \emph{Proc. 19th Annual ACM--SIAM Symposium on Discrete Algorithms} (2008), 248--257.
+\bibitem{EGJ} S.~Ehard, S.~Glock and F.~Joos, \href{https://arxiv.org/abs/1907.09946}{Pseudorandom hypergraph matchings}, \emph{Combin. Probab. Comput.} 29 (2020), 868--885.
 \bibitem{Gow} W.~T. Gowers, \href{https://doi.org/10.1017/S0963548307008826}{Quasirandom groups}, \emph{Combin. Probab. Comput.} 17 (2008), 363--387.
 \bibitem{KS} M.~Kwan and B.~Sudakov, \href{https://arxiv.org/abs/1607.04981}{Intercalates and discrepancy in random Latin squares}, \emph{Random Structures Algorithms} 52 (2018), 181--196.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
