@@ -1,7 +1,7 @@
 import DensePieces.Crowding
 /-! # The list of five graphs
 
-A Moore graph of degree `k ≥ 16` contains, as an induced subgraph, the Petersen graph or one of four graphs
+A Moore graph of degree `k ≥ 7` contains, as an induced subgraph, the Petersen graph or one of four graphs
 `W₁, …, W₄` on 15 vertices. -/
 set_option linter.unusedSectionVars false
 namespace DensePieces
@@ -551,32 +551,15 @@ end
 end FiveGraphs
 
 open FiveGraphs in
-/-- **The list of five graphs.** A Moore graph of degree `k ≥ 16` contains, as an induced subgraph, the Petersen
+/-- **The list of five graphs.** A Moore graph of degree `k ≥ 7` contains, as an induced subgraph, the Petersen
 graph or one of the graphs `W₁, …, W₄` on 15 vertices. -/
 theorem five_graphs {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ}
-    (hk : 16 ≤ k) (hreg : G.IsRegularOfDegree k) (hcard : Fintype.card V = k ^ 2 + 1) (hgirth : 5 ≤ G.egirth) :
+    (hk : 7 ≤ k) (hreg : G.IsRegularOfDegree k) (hcard : Fintype.card V = k ^ 2 + 1) (hgirth : 5 ≤ G.egirth) :
     HasListed G := by
   by_contra hD
   have hG := Five.of_girth hreg hgirth
-  have h := hG.crowding_gen True (fun h hz h' n => hD (listed_same hG h (hz trivial) h' n))
+  exact hG.crowding_moore hk hcard (fun h hz h' n => hD (listed_same hG h hz h' n))
     (fun h h' n => hD (listed_opp hG h h' n)) (fun h h' n => hD (listed_share hG h h' n))
-  have h0 := hG.card_lost
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
-  have e1 : 16 + m - 1 = 15 + m := by omega
-  have e2 : 16 + m - 2 = 14 + m := by omega
-  have hl : (Five.lost G).card = 0 := by
-    have : 1 + (16 + m) + (16 + m) * (16 + m - 1) = Fintype.card V := by rw [hcard, e1]; ring
-    rw [this] at h0; omega
-  rw [hl, hcard] at h
-  simp only [Nat.zero_mul, Nat.mul_zero, Nat.add_zero, ite_true] at h
-  rw [e1, e2] at h
-  have h' : ((16 + m) ^ 2 + 1) * (16 + m) * (2 * ((15 + m) * (15 + m) * (14 + m) * (14 + m))) ≤
-      ((16 + m) ^ 2 + 1) * (16 + m) * (((16 + m) ^ 2 + 1) * (16 + m) * (16 + m) +
-        2 * ((16 + m) * (16 + m) * (16 + m)) + 4 * ((15 + m) * (15 + m) * (14 + m))) := by
-    linarith
-  have h'' := Nat.le_of_mul_le_mul_left h' (by positivity)
-  ring_nf at h''
-  nlinarith [Nat.zero_le m, Nat.zero_le (m ^ 2), Nat.zero_le (m ^ 3), Nat.zero_le (m ^ 4)]
 
 theorem five_graphs_57 {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hreg : G.IsRegularOfDegree 57) (hcard : Fintype.card V = 57 ^ 2 + 1) (hgirth : 5 ≤ G.egirth) :

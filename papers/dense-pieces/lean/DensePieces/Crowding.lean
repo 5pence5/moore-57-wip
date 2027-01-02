@@ -4,7 +4,7 @@ import Mathlib
 Pentagons attached to an edge `a b` and a path `c d e` are more numerous than such edge-and-path pairs, so two of
 them share a pair. Together they give a set of at most 15 vertices in which every vertex has three neighbours.
 `order_bound`: a `k`-regular graph of girth at least five without such a set has at least `(10 k² - 14 k) / 9` vertices.
-`dense_piece`: a Moore graph of degree at least 13 has such a set. This file uses Mathlib only. -/
+`dense_piece`: a Moore graph of degree at least 7 has such a set. This file uses Mathlib only. -/
 set_option linter.unusedSectionVars false
 namespace DensePieces
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : ℕ}
@@ -339,6 +339,93 @@ theorem card_lost : (lost G).card + Fintype.card V * (1 + k + k * (k - 1)) ≤ F
   rw [Finset.sum_add_distrib, ← e] at this
   simpa [mul_comm] using this
 
+/-- An edge `a b` and a path `c d e`, listed as `((a, b), (d, c), e)`. With `J` there is no edge between them. -/
+noncomputable def Zs (G : SimpleGraph V) [DecidableRel G.Adj] (J : Prop) : Finset ((Σ _ : V, V) × (Σ _ : (Σ _ : V, V), V)) := by
+  classical exact Finset.univ.filter fun x => G.Adj x.1.1 x.1.2 ∧ G.Adj x.2.1.1 x.2.1.2 ∧ G.Adj x.2.1.1 x.2.2 ∧ x.2.1.2 ≠ x.2.2 ∧
+    (J → (¬ G.Adj x.1.1 x.2.1.1 ∧ ¬ G.Adj x.1.2 x.2.1.1) ∧ (¬ G.Adj x.1.1 x.2.1.2 ∧ ¬ G.Adj x.1.2 x.2.1.2) ∧
+      (¬ G.Adj x.1.1 x.2.2 ∧ ¬ G.Adj x.1.2 x.2.2))
+
+omit hG in
+theorem mem_Zs {J : Prop} {x : (Σ _ : V, V) × (Σ _ : (Σ _ : V, V), V)} : x ∈ Zs G J ↔ G.Adj x.1.1 x.1.2 ∧ G.Adj x.2.1.1 x.2.1.2 ∧ G.Adj x.2.1.1 x.2.2 ∧ x.2.1.2 ≠ x.2.2 ∧
+    (J → (¬ G.Adj x.1.1 x.2.1.1 ∧ ¬ G.Adj x.1.2 x.2.1.1) ∧ (¬ G.Adj x.1.1 x.2.1.2 ∧ ¬ G.Adj x.1.2 x.2.1.2) ∧
+      (¬ G.Adj x.1.1 x.2.2 ∧ ¬ G.Adj x.1.2 x.2.2)) := by
+  simp [Zs]
+
+/-- All such pairs. -/
+theorem card_Zs (J : Prop) : (Zs G J).card ≤ Fintype.card V * k * (Fintype.card V * k * k) := by
+  classical
+  let E : Finset (Σ _ : V, V) := Finset.univ.sigma fun a => G.neighborFinset a
+  have cE : E.card = Fintype.card V * k := card_sigma_const _ _ _ fun a _ => hG.card_nb a
+  have cF := card_sigma_const E (fun x => G.neighborFinset x.1) k fun _ _ => hG.card_nb _
+  rw [← cE, ← cF, ← Finset.card_product]
+  refine Finset.card_le_card fun x hx => ?_
+  have h := mem_Zs.1 hx
+  simp [E, h.1, h.2.1, h.2.2.1]
+
+/-- The pairs with no edge between them in a Moore graph. -/
+theorem card_Zs_moore (hk : 3 ≤ k) (hn : Fintype.card V = k ^ 2 + 1) (hl : ∀ p q, ¬ Lost G p q) :
+    (Zs G True).card ≤ Fintype.card V * k * ((k - 1) * (k - 1)) * (k - 2) * (k - 3) := by
+  classical
+  let E : Finset (Σ _ : V, V) := Finset.univ.sigma fun a => G.neighborFinset a
+  have cE : E.card = Fintype.card V * k := card_sigma_const _ _ _ fun a _ => hG.card_nb a
+  let E1 := E.sigma fun x => Finset.univ \ (G.neighborFinset x.1 ∪ G.neighborFinset x.2)
+  have c1 : E1.card = Fintype.card V * k * ((k - 1) * (k - 1)) := by
+    rw [← cE]
+    refine card_sigma_const _ _ _ fun x hx => ?_
+    have hx : G.Adj x.1 x.2 := by simpa [E] using hx
+    have hd : Disjoint (G.neighborFinset x.1) (G.neighborFinset x.2) := by
+      rw [Finset.disjoint_left]; intro y h1 h2
+      exact hG.tri hx ((G.mem_neighborFinset _ _).1 h2) ((G.mem_neighborFinset _ _).1 h1).symm
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_union_of_disjoint hd, hG.card_nb, hG.card_nb,
+      Finset.card_univ, hn]
+    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
+    rw [show 3 + m - 1 = 2 + m by omega]
+    have : (3 + m) ^ 2 + 1 = (2 + m) * (2 + m) + (3 + m + (3 + m)) := by ring
+    omega
+  have near : ∀ x ∈ E1, (G.Adj x.1.1 x.1.2 ∧ x.2 ≠ x.1.1 ∧ x.2 ≠ x.1.2) ∧ (∃ w, G.Adj w x.1.1 ∧ G.Adj w x.2) ∧ (∃ w, G.Adj w x.1.2 ∧ G.Adj w x.2) := by
+    intro x hx
+    simp only [E1, E, Finset.mem_sigma, Finset.mem_univ, true_and, Finset.mem_sdiff, Finset.mem_union,
+      SimpleGraph.mem_neighborFinset, not_or] at hx
+    have n1 : x.2 ≠ x.1.1 := fun h => hx.2.2 (h ▸ hx.1.symm)
+    have n2 : x.2 ≠ x.1.2 := fun h => hx.2.1 (h ▸ hx.1)
+    refine ⟨⟨hx.1, n1, n2⟩, ?_, ?_⟩
+    · by_contra h; exact hl _ _ ⟨n1.symm, hx.2.1, h⟩
+    · by_contra h; exact hl _ _ ⟨n2.symm, hx.2.2, h⟩
+  have two : ∀ x ∈ E1, G.Adj x.2 (com G x.1.1 x.2) ∧ G.Adj x.2 (com G x.1.2 x.2) ∧ com G x.1.1 x.2 ≠ com G x.1.2 x.2 := by
+    intro x hx
+    obtain ⟨⟨h0, -, -⟩, h1, h2⟩ := near x hx
+    have g1 := com_spec h1
+    have g2 := com_spec h2
+    exact ⟨g1.2.symm, g2.2.symm, fun h => hG.tri h0 (h ▸ g2.1.symm) g1.1⟩
+  let E2 := E1.sigma fun x => ((G.neighborFinset x.2).erase (com G x.1.1 x.2)).erase (com G x.1.2 x.2)
+  have c2 : E2.card = Fintype.card V * k * ((k - 1) * (k - 1)) * (k - 2) := by
+    rw [← c1]
+    exact card_sigma_const _ _ _ fun x hx => hG.card_nb2 (two x hx).1 (two x hx).2.1 (two x hx).2.2
+  let E3 := E2.sigma fun x => (((G.neighborFinset x.1.2).erase (com G x.1.1.1 x.1.2)).erase (com G x.1.1.2 x.1.2)).erase x.2
+  have c3 : E3.card = Fintype.card V * k * ((k - 1) * (k - 1)) * (k - 2) * (k - 3) := by
+    rw [← c2]
+    refine card_sigma_const _ _ _ fun x hx => ?_
+    obtain ⟨hx1, hx2⟩ := Finset.mem_sigma.1 hx
+    rw [Finset.card_erase_of_mem hx2, hG.card_nb2 (two _ hx1).1 (two _ hx1).2.1 (two _ hx1).2.2]; omega
+  rw [← c3]
+  refine Finset.card_le_card_of_injOn (fun x => ⟨⟨⟨x.1, x.2.1.1⟩, x.2.1.2⟩, x.2.2⟩) ?_ ?_
+  · intro x hx
+    obtain ⟨h1, h2, h3, h4, h5⟩ := mem_Zs.1 (Finset.mem_coe.1 hx)
+    obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩, c1, c2⟩ := h5 trivial
+    have m1 : (⟨x.1, x.2.1.1⟩ : Σ _ : (Σ _ : V, V), V) ∈ E1 := by simp [E1, E, h1, a1, a2]
+    obtain ⟨-, w1, w2⟩ := near _ m1
+    have w1 := (com_spec w1).1
+    have w2 := (com_spec w2).1
+    have q1 : ∀ y, ¬ G.Adj x.1.1 y → y ≠ com G x.1.1 x.2.1.1 := fun y h e => h (e ▸ w1.symm)
+    have q2 : ∀ y, ¬ G.Adj x.1.2 y → y ≠ com G x.1.2 x.2.1.1 := fun y h e => h (e ▸ w2.symm)
+    refine Finset.mem_coe.2 (Finset.mem_sigma.2 ⟨Finset.mem_sigma.2 ⟨m1, ?_⟩, ?_⟩)
+    · simp [q1 _ b1, q2 _ b2, h2]
+    · simp [q1 _ c1, q2 _ c2, h3, h4.symm]
+  · rintro ⟨x, ⟨⟨d, c⟩, e⟩⟩ _ ⟨x', ⟨⟨d', c'⟩, e'⟩⟩ _ h
+    simp only [Sigma.mk.injEq, heq_eq_eq] at h
+    obtain ⟨⟨⟨rfl, rfl⟩, rfl⟩, rfl⟩ := h
+    rfl
+
 /-- The crowding count, when two pentagons on the same five vertices overlap only in the last way.
 With `J`, only pentagons for which `b c` and `a e` are not edges are used. -/
 theorem crowding_gen (J : Prop) [Decidable J]
@@ -349,7 +436,7 @@ theorem crowding_gen (J : Prop) [Decidable J]
     (hP : ∀ {a b c d e p q r s t p' q' r' s' t' : V}, Pat G a b c d e p q r s t →
       Pat G a b e d c p' r' q' s' t' → p = p' ∨ s = s' → False) :
     2 * (Fintype.card V * k * (k - 1) * (k - 1) * (k - 2) * (k - 2)) ≤
-      Fintype.card V * k * (Fintype.card V * k * k) + 2 * (Fintype.card V * k * k * k * k) +
+      (Zs G J).card + Fintype.card V * k * (k - 1) * (k - 2) * (k - 1) +
       2 * ((lost G).card * k * (k - 2) * (k - 2) + 3 * ((lost G).card * k * k * k)) +
       4 * (if J then Fintype.card V * k * (k - 1) * (k - 1) * (k - 2) else 0) := by
   classical
@@ -569,14 +656,12 @@ theorem crowding_gen (J : Prop) [Decidable J]
   let f : {x // x ∈ T5} × Bool → V × V × V × V × V := fun x =>
     (x.1.1.1.1.1.1.1, x.1.1.1.1.1.1.2, cond x.2 (e x.1) (c x.1), x.1.1.2, cond x.2 (c x.1) (e x.1))
   let K : Finset (Σ _ : (Σ _ : (Σ _ : (Σ _ : V, V), V), V), V) :=
-    ((E.sigma fun x => G.neighborFinset x.1).sigma fun x => G.neighborFinset x.1.1).sigma fun x => G.neighborFinset x.1.1.2
-  have cK : K.card = Fintype.card V * k * k * k * k := by
-    rw [← cE, ← card_sigma_const E (fun x => G.neighborFinset x.1) k fun _ _ => hG.card_nb _,
-      ← card_sigma_const _ (fun x => G.neighborFinset x.1.1) k fun _ _ => hG.card_nb _]
-    exact card_sigma_const _ _ _ fun _ _ => hG.card_nb _
-  let B : Finset ((Σ _ : V, V) × (Σ _ : (Σ _ : V, V), V)) := E ×ˢ (E.sigma fun x => G.neighborFinset x.1)
-  have cB : B.card = Fintype.card V * k * (Fintype.card V * k * k) := by
-    rw [Finset.card_product, card_sigma_const E (fun x => G.neighborFinset x.1) k fun _ _ => hG.card_nb _, cE]
+    (T1.sigma fun x => ((G.neighborFinset x.1.1).erase x.1.2).erase x.2).sigma fun x => (G.neighborFinset x.1.1.2).erase x.1.1.1
+  have mT1 : ∀ x, x ∈ T1 ↔ G.Adj x.1.1 x.1.2 ∧ x.2 ≠ x.1.2 ∧ G.Adj x.1.1 x.2 := fun x => by simp [T1, E]
+  have cK : K.card = Fintype.card V * k * (k - 1) * (k - 2) * (k - 1) := by
+    rw [← c1, ← card_sigma_const T1 (fun x => ((G.neighborFinset x.1.1).erase x.1.2).erase x.2) (k - 2) fun x hx =>
+      hG.card_nb2 ((mT1 x).1 hx).1 ((mT1 x).1 hx).2.2 ((mT1 x).1 hx).2.1.symm]
+    exact card_sigma_const _ _ _ fun x hx => hG.card_nb1 ((mT1 _).1 (Finset.mem_sigma.1 hx).1).1.symm
   -- both readings of a pentagon
   have hf : ∀ x y, f x = f y → x ≠ y → x.1.1.1.1.1.2 ≠ y.1.1.1.1.1.2 ∧ x.1.1.1.1.2 ≠ y.1.1.1.1.2 ∧ x.2 ≠ y.2 ∧
       ∃ q' r', Pat G x.1.1.1.1.1.1.1 x.1.1.1.1.1.1.2 (e x.1) x.1.1.2 (c x.1) y.1.1.1.1.1.2 r' q' y.1.1.1.1.2
@@ -605,45 +690,62 @@ theorem crowding_gen (J : Prop) [Decidable J]
       by_contra h
       push Not at h
       exact hO h1 h2 ⟨hps.1, h.1, h.2, hps.2⟩
-  let W : Finset ({x // x ∈ T5} × Bool) := Finset.univ.filter fun x => ∃ y, f x = f y ∧ x ≠ y
-  have hW : ∀ x : {x // x ∈ W}, ∃ y, f x.1 = f y ∧ x.1 ≠ y := fun x => (Finset.mem_filter.1 x.2).2
+  let W : Finset ({x // x ∈ T5} × Bool) := Finset.univ.filter fun x => x.2 = false ∧ ∃ y, f x = f y ∧ x ≠ y
+  have hW : ∀ x : {x // x ∈ W}, ∃ y, f x.1 = f y ∧ x.1 ≠ y := fun x => (Finset.mem_filter.1 x.2).2.2
   choose w hw1 hw2 using hW
-  have b1 : Wᶜ.card ≤ B.card := by
+  have b1 : Wᶜ.card ≤ (Zs G J).card := by
     refine Finset.card_le_card_of_injOn (fun x => (⟨(f x).1, (f x).2.1⟩, ⟨⟨(f x).2.2.2.1, (f x).2.2.1⟩, (f x).2.2.2.2⟩)) ?_ ?_
     · rintro ⟨x, i⟩ -
       have h := hp x
-      cases i <;> simp [B, E, f, h.ab, h.cd.symm, h.de]
+      have T : ∀ {x y z}, G.Adj x y → G.Adj y z → G.Adj z x → False := hG.tri
+      have U : ∀ {p q w w'}, p ≠ q → G.Adj w p → G.Adj w q → G.Adj w' p → G.Adj w' q → w = w' := hG.uniq
+      have n1 : ¬ G.Adj x.1.1.1.1.1.1 x.1.2 := fun i => h.n2.2.1 (U h.n2.2.2.2.2.2.2.2.2.2.symm h.ap i h.tp h.dt.symm)
+      have n2 : ¬ G.Adj x.1.1.1.1.1.2 x.1.2 := fun i => h.n2.2.2.2.2.2.2.2.1 (U h.n2.2.2.2.2.2.2.2.2.1.symm h.bs i h.st.symm h.dt.symm)
+      have n3 : ¬ G.Adj x.1.1.1.1.1.1 (c x) := fun i => h.n2.1 (U h.n2.2.2.1.symm h.ap i h.pq.symm h.cq.symm)
+      have n4 : ¬ G.Adj x.1.1.1.1.1.2 (e x) := fun i => h.n2.2.2.2.2.2.2.1 (U h.n2.2.2.2.2.2.1.symm h.bs i h.rs h.er.symm)
+      refine Finset.mem_coe.2 (mem_Zs.2 ?_)
+      cases i
+      · exact ⟨h.ab, h.cd.symm, h.de, h.n1.1, fun hJ => ⟨⟨n1, n2⟩, ⟨n3, ((hpp x).2 hJ).1⟩, ((hpp x).2 hJ).2, n4⟩⟩
+      · exact ⟨h.ab, h.de, h.cd.symm, h.n1.1.symm, fun hJ => ⟨⟨n1, n2⟩, ⟨((hpp x).2 hJ).2, n4⟩, n3, ((hpp x).2 hJ).1⟩⟩
     · intro x hx y hy hxy
       by_contra hne
       have hx' : x ∈ Wᶜ := hx
-      refine (Finset.mem_compl.1 hx') (Finset.mem_filter.2 ⟨Finset.mem_univ _, y, ?_, hne⟩)
+      have hy' : y ∈ Wᶜ := hy
       simp only [Prod.mk.injEq, Sigma.mk.injEq, heq_eq_eq] at hxy
       obtain ⟨⟨a1, a2⟩, ⟨a3, a4⟩, a5⟩ := hxy
-      exact Prod.ext a1 (Prod.ext a2 (Prod.ext a4 (Prod.ext a3 a5)))
-  have b2 : W.card ≤ (K ×ˢ (Finset.univ : Finset Bool)).card := by
+      have hfe : f x = f y := Prod.ext a1 (Prod.ext a2 (Prod.ext a4 (Prod.ext a3 a5)))
+      obtain ⟨-, -, hb, -⟩ := hf x y hfe hne
+      cases hx2 : x.2
+      · exact (Finset.mem_compl.1 hx') (Finset.mem_filter.2 ⟨Finset.mem_univ _, hx2, y, hfe, hne⟩)
+      · refine (Finset.mem_compl.1 hy') (Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_, x, hfe.symm, Ne.symm hne⟩)
+        rw [hx2] at hb
+        cases hy2 : y.2
+        · rfl
+        · exact absurd hy2.symm hb
+  have b2 : W.card ≤ K.card := by
     rw [← Finset.card_attach]
-    refine Finset.card_le_card_of_injOn (fun x => (⟨⟨⟨⟨x.1.1.1.1.1.1.1.1, x.1.1.1.1.1.1.1.2⟩, x.1.1.1.1.1.1.2⟩,
-      (w x).1.1.1.1.1.2⟩, (w x).1.1.1.1.2⟩, x.1.2)) ?_ ?_
+    refine Finset.card_le_card_of_injOn (fun x => ⟨⟨⟨⟨x.1.1.1.1.1.1.1.1, x.1.1.1.1.1.1.1.2⟩, x.1.1.1.1.1.1.2⟩,
+      (w x).1.1.1.1.1.2⟩, (w x).1.1.1.1.2⟩) ?_ ?_
     · intro x _
-      obtain ⟨-, -, -, q', r', g, -⟩ := hf _ _ (hw1 x) (hw2 x)
+      obtain ⟨g1, -, -, q', r', g, -⟩ := hf _ _ (hw1 x) (hw2 x)
       have h := hp x.1.1
-      simp [K, E, h.ab, h.ap, g.ap, g.bs]
+      simp [K, mT1, h.ab, h.ap, g.ap, g.bs, h.n1.2.1, g.n1.2.1, g.n1.2.2.1, Ne.symm g1]
     · intro x _ y _ hxy
       obtain ⟨-, -, -, q', r', g, gn⟩ := hf _ _ (hw1 x) (hw2 x)
       obtain ⟨-, -, -, q'', r'', g', gn'⟩ := hf _ _ (hw1 y) (hw2 y)
       have h := hp x.1.1
       have h' := hp y.1.1
-      simp only [Prod.mk.injEq, Sigma.mk.injEq, heq_eq_eq] at hxy
-      obtain ⟨⟨⟨⟨⟨a1, a2⟩, a3⟩, a4⟩, a5⟩, a6⟩ := hxy
+      simp only [Sigma.mk.injEq, heq_eq_eq] at hxy
+      obtain ⟨⟨⟨⟨a1, a2⟩, a3⟩, a4⟩, a5⟩ := hxy
       rw [← a1, ← a2, ← a4, ← a5] at g'
       rw [← a1, ← a2] at h'
       rw [← a3] at h'
       obtain ⟨-, g2, -, g4, -, g6, -⟩ := hG.weak_det h g gn h' g' gn'
-      exact Subtype.ext (Prod.ext (ext _ _ a1 a2 g2 a3 g4 g6) a6)
+      exact Subtype.ext (Prod.ext (ext _ _ a1 a2 g2 a3 g4 g6)
+        ((Finset.mem_filter.1 x.2).2.1.trans (Finset.mem_filter.1 y.2).2.1.symm))
   have tot := Finset.card_add_card_compl W
   rw [Fintype.card_prod, Fintype.card_coe, Fintype.card_bool] at tot
-  rw [Finset.card_product, cK, Finset.card_univ, Fintype.card_bool] at b2
-  rw [cB] at b1
+  rw [cK] at b2
   have m := Nat.mul_le_mul_right (k - 2) (Nat.mul_le_mul_right (k - 2) c2')
   rw [Nat.add_mul, Nat.add_mul, ← c4, c2] at m
   omega
@@ -653,8 +755,47 @@ theorem crowding (hD : ¬ HasDense G 15) :
     2 * (Fintype.card V * k * (k - 1) * (k - 1) * (k - 2) * (k - 2)) ≤
       Fintype.card V * k * (Fintype.card V * k * k) + 2 * (Fintype.card V * k * k * k * k) +
       2 * ((lost G).card * k * (k - 2) * (k - 2) + 3 * ((lost G).card * k * k * k)) := by
-  simpa using hG.crowding_gen False (fun h _ h1 n => hD (hG.dense_disjoint h (Or.inl h1) n))
+  have h := hG.crowding_gen False (fun h _ h1 n => hD (hG.dense_disjoint h (Or.inl h1) n))
     (fun h h1 n => hD (hG.dense_disjoint h (Or.inr h1) n)) (fun h h1 n => hD (hG.dense_opposite h h1 n))
+  have h1 := hG.card_Zs False
+  have h2 : Fintype.card V * k * (k - 1) * (k - 2) * (k - 1) ≤ Fintype.card V * k * k * k * k := by gcongr <;> omega
+  simp only [ite_false, Nat.mul_zero, Nat.add_zero] at h
+  omega
+
+/-- In a Moore graph of degree `k ≥ 7` some two pentagons on the same five vertices overlap in another way. -/
+theorem crowding_moore (hk : 7 ≤ k) (hn : Fintype.card V = k ^ 2 + 1)
+    (hS : ∀ {a b c d e p q r s t p' q' r' s' t' : V}, Pat G a b c d e p q r s t → ¬ G.Adj b c ∧ ¬ G.Adj a e →
+      Pat G a b c d e p' q' r' s' t' → p ≠ p' ∧ q ≠ q' ∧ r ≠ r' ∧ s ≠ s' → False)
+    (hO : ∀ {a b c d e p q r s t p' q' r' s' t' : V}, Pat G a b c d e p q r s t →
+      Pat G a b e d c p' r' q' s' t' → p ≠ p' ∧ q ≠ q' ∧ r ≠ r' ∧ s ≠ s' → False)
+    (hP : ∀ {a b c d e p q r s t p' q' r' s' t' : V}, Pat G a b c d e p q r s t →
+      Pat G a b e d c p' r' q' s' t' → p = p' ∨ s = s' → False) : False := by
+  have h := hG.crowding_gen True (fun h hz h' n => hS h (hz trivial) h' n) hO hP
+  have h0 := hG.card_lost
+  have hl : (lost G).card = 0 := by
+    have : 1 + k + k * (k - 1) = Fintype.card V := by
+      rw [hn]; obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
+      have : 7 + m - 1 = 6 + m := by omega
+      rw [this]; ring
+    rw [this] at h0; omega
+  have hl' : ∀ p q, ¬ Lost G p q := by
+    intro p q hpq
+    have : (⟨p, q⟩ : Σ _ : V, V) ∈ lost G := by simpa [lost] using hpq
+    rw [Finset.card_eq_zero.1 hl] at this; simp at this
+  have h1 := hG.card_Zs_moore (by omega) hn hl'
+  rw [hl] at h
+  simp only [Nat.zero_mul, Nat.mul_zero, Nat.add_zero, ite_true] at h
+  have hN : 0 < Fintype.card V := by rw [hn]; omega
+  generalize Fintype.card V = N at *
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
+  rw [show 7 + m - 1 = 6 + m by omega, show 7 + m - 2 = 5 + m by omega] at h h1
+  rw [show 7 + m - 3 = 4 + m by omega] at h1
+  have h2 := h.trans (Nat.add_le_add_right (Nat.add_le_add_right h1 _) _)
+  have hc : 0 < N * (7 + m) * (6 + m) * (6 + m) * (5 + m) := by positivity
+  have h3 : (N * (7 + m) * (6 + m) * (6 + m) * (5 + m)) * (2 * (5 + m)) ≤
+      (N * (7 + m) * (6 + m) * (6 + m) * (5 + m)) * (4 + m + 5) := by linarith
+  have := Nat.le_of_mul_le_mul_left h3 hc
+  omega
 end Five
 /-- **A gap above the Moore bound.** A `k`-regular graph of girth at least five in which no nonempty set of at most 15
 vertices has three neighbours inside for each of its vertices has at least `(10 k² - 14 k) / 9` vertices. -/
@@ -692,31 +833,14 @@ theorem order_bound [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] (hreg 
     subst hN; nlinarith [h5]
   exact Nat.le_of_mul_le_mul_left h6 (by positivity)
 
-/-- **Dense pieces are forced.** A Moore graph of degree `k ≥ 13` has a nonempty set of at most 15 vertices in which
+/-- **Dense pieces are forced.** A Moore graph of degree `k ≥ 7` has a nonempty set of at most 15 vertices in which
 every vertex has at least three neighbours. -/
-theorem dense_piece (G : SimpleGraph V) [DecidableRel G.Adj] (hk : 13 ≤ k)
+theorem dense_piece (G : SimpleGraph V) [DecidableRel G.Adj] (hk : 7 ≤ k)
     (hreg : G.IsRegularOfDegree k) (hcard : Fintype.card V = k ^ 2 + 1) (hgirth : 5 ≤ G.egirth) : HasDense G 15 := by
   by_contra hD
-  have h := (Five.of_girth hreg hgirth).crowding hD
-  have h0 := (Five.of_girth hreg hgirth).card_lost
-  have hl : (Five.lost G).card = 0 := by
-    have : 1 + k + k * (k - 1) = Fintype.card V := by
-      rw [hcard]; obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
-      have : 13 + m - 1 = 12 + m := by omega
-      rw [this]; ring
-    rw [this] at h0; omega
-  rw [hl, hcard] at h
-  simp only [Nat.zero_mul, Nat.mul_zero, Nat.add_zero] at h
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
-  have e1 : 13 + m - 1 = 12 + m := by omega
-  have e2 : 13 + m - 2 = 11 + m := by omega
-  rw [e1, e2] at h
-  have h' : ((13 + m) ^ 2 + 1) * (13 + m) * (2 * ((12 + m) * (12 + m) * (11 + m) * (11 + m))) ≤
-      ((13 + m) ^ 2 + 1) * (13 + m) * (((13 + m) ^ 2 + 1) * (13 + m) * (13 + m) + 2 * ((13 + m) * (13 + m) * (13 + m))) := by
-    linarith
-  have h'' := Nat.le_of_mul_le_mul_left h' (by positivity)
-  ring_nf at h''
-  nlinarith [Nat.zero_le m, Nat.zero_le (m ^ 2), Nat.zero_le (m ^ 3), Nat.zero_le (m ^ 4)]
+  have hG := Five.of_girth hreg hgirth
+  exact hG.crowding_moore hk hcard (fun h _ h1 n => hD (hG.dense_disjoint h (Or.inl h1) n))
+    (fun h h1 n => hD (hG.dense_disjoint h (Or.inr h1) n)) (fun h h1 n => hD (hG.dense_opposite h h1 n))
 
 theorem dense_piece_57 (G : SimpleGraph V) [DecidableRel G.Adj]
     (hreg : G.IsRegularOfDegree 57) (hcard : Fintype.card V = 57 ^ 2 + 1) (hgirth : 5 ≤ G.egirth) : HasDense G 15 :=

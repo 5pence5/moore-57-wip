@@ -60,7 +60,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-In the localization game a target moves on a graph. In each round we choose $m$ vertices and learn the distance from the target to each. The localization number is the least $m$ with which the target can always be found. For the graph of a Latin square of order $n$, Ahirwar et al.\ proved that it lies between $2(n-1)/3$ and $n+O(\log n/\log\log n)$. We prove that it is $(1+o(1))n$ for almost every Latin square, and for the multiplication tables of the groups $PSL(2,q)$. The main step is a lower bound for every Latin square without large sparse boxes. It has been proved in the proof assistant Lean.
+In the localization game a target moves on a graph. In each round we choose $m$ vertices and learn the distance from the target to each. The localization number is the least $m$ with which the target can always be found. For the graph of a Latin square of order $n$, Ahirwar et al.\ proved that it lies between $2(n-1)/3$ and $n+O(\log n/\log\log n)$. We prove that it is $(1+o(1))n$ for almost every Latin square, and for the multiplication tables of the groups $PSL(2,q)$. For the addition table of $(\mathbb Z/3)^k$ it is at most $2n/3+2$. So both known bounds are asymptotically tight. The two main theorems have been proved in the proof assistant Lean.
 \end{abstract}
 
 \section{Results}
@@ -71,7 +71,7 @@ Ahirwar, Bonato, Gittins, Huang, Marbach and Zaidman \cite{ABGHMZ} proved
 \begin{equation}\label{eq:known}
 \frac{2(n-1)}3\ \le\ \zeta(G(L))\ \le\ n+O\Bigl(\frac{\log n}{\log\log n}\Bigr)
 \end{equation}
-for every Latin square of order $n$. We show that the upper bound is asymptotically right for most of them.
+for every Latin square of order $n$, and wrote that they do not know if these bounds are tight. We show that the upper bound is asymptotically right for most squares, and that the lower bound is right up to a constant for some.
 
 For sets $R,C,S$ of rows, columns and symbols, the \emph{box} $(R,C,S)$ is the set of cells that have their row in $R$, their column in $C$ and their symbol in $S$.
 
@@ -94,9 +94,16 @@ Let $L$ be the multiplication table of a group of order $n$ whose nontrivial com
 
 For $PSL(2,q)$ with $q\geq5$ an odd prime power we have $d\ge(q-1)/2$ and $n<q^3/2$, so the localization number is $n-O(n^{11/12})$ at least. With \eqref{eq:known} it is $(1+o(1))n$ in both cases.
 
-\begin{question}
-Is $\zeta(G(L))=(1+o(1))n$ for every Latin square? In the table of $(\mathbb Z/3)^k$ there are empty boxes with all sides $n/3$, so there the theorem cannot give more than about $2n/3$, which is the known bound.
-\end{question}
+\begin{theorem}\label{thm:ternary}
+Let $L$ be the addition table of $(\mathbb Z/3)^k$ with $k\ge2$, so $n=3^k$. Then
+\[
+\frac{2n}3\ \le\ \zeta(G(L))\ \le\ \frac{2n}3+2 .
+\]
+The target can be found within three rounds.
+\end{theorem}
+
+The lower bound is the one in \eqref{eq:known}. Such a table has empty boxes with all sides $n/3$, so Theorem~\ref{thm:main} cannot give more than about $2n/3$ for it. It would be interesting to know the value for cyclic groups and for $(\mathbb Z/2)^k$.
+
 
 \section{Proof of the theorem}
 
@@ -130,9 +137,41 @@ at^2\ \ge\ \frac{t^4}{4n}\ >\ \frac{4n^3}d ,
 which is the same as $\sqrt{n\,at^2/d}<at^2/(2n)$. So every box with sides $a,t,t$ has more than $at^2/(2n)$ cells, and $\zeta(G(L))\ge n-t+1\geq n-2n/d^{1/4}$.
 \end{proof}
 
+\section{\texorpdfstring{The table of $(\mathbb Z/3)^k$}{The table of (Z/3)\textasciicircum k}}
+
+Let $V=\mathbb F_3^k$. We write a cell as a triple $(x,y,z)$ of members of $V$ with $x+y+z=0$, where $x$ is the row, $y$ the column and $-z$ the symbol. Two cells are equal or adjacent exactly when they agree in some coordinate. We say that a probe \emph{sees} the cells that agree with it in some coordinate. Since $3y=0$, there is a cell $(y,y,y)$ for each $y\in V$, and it sees the cells in which $y$ occurs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ternary}]
+The lower bound \eqref{eq:known} gives $\zeta(G(L))\ge2n/3$, since $2n/3$ is an integer. For the upper bound let $\varphi:V\to\mathbb F_3$ be linear and not zero.
+
+\emph{Rounds one and two.} In round one probe the $2n/3$ cells $(y,y,y)$ with $\varphi(y)\ne0$. The answers tell which vectors with $\varphi\neq0$ occur in the target $(x,y,z)$. Since $\varphi(x)+\varphi(y)+\varphi(z)=0$, if one of these three values is not zero, then at least two are not. Two equal coordinates force the third to be the same. So in this case we know the set $\{x,y,z\}$: either one vector, and the target is found, or three different ones in an unknown order.
+
+Otherwise $\varphi(x)=\varphi(y)=\varphi(z)=0$. After the move some coordinate still has $\varphi=0$. In round two probe the cells $(y,y,y)$ with $\varphi(y)\ne1$. The coordinates of the target do not all have $\varphi=1$, so as before we learn the set of its coordinates.
+
+\emph{The last round.} Now we know a set $\{x,y,z\}$ of three different vectors with sum zero that contained the coordinates of the target before its last move. It is $\{u,u+d,u-d\}$ for some $u$ and some $d\ne0$. Translation of all three coordinates by $u$ is a symmetry, since $3u=0$, so let $u=0$. After the move some coordinate of the target is in $N=\{0,d,-d\}$. Write $V=\langle e\rangle\oplus\langle d\rangle\oplus W$ and write vectors as $(f,b,w)$ with $f,b\in\mathbb F_3$ and $w\in W$. Choose a function $s:W\setminus\{0\}\to\{1,-1\}$ with $s(-w)=-s(w)$. For all $b\in\mathbb F_3$ and $w\ne0$ use the two probes
+\begin{align*}
+P_0(b,w)&=\bigl((0,b,w),\ (s(w),b,w),\ (-s(w),b,w)\bigr),\\
+P_1(b,w)&=\bigl((s(w),b,w),\ (-s(w),b,w),\ (0,b,w)\bigr).
+\end{align*}
+These are $2(n/3-3)=2n/3-6$ probes. Add eight probes in the subsquare of order $9$ in which all coordinates have $w=0$. With vectors written as $fb$, their first two coordinates are
+\[
+(01,01),\ (11,12),\ (02,00),\ (21,20),\ (21,21),\ (22,11),\ (01,00),\ (00,10).
+\]
+A short computation shows two things about these eight. Any two cells of the subsquare with a coordinate in $N$ have different distances to some of them. And for the nine lines given by a coordinate and a value in $N$, the sets of those of the eight cells that lie on the line are different.
+
+Suppose first that the target has all coordinates in the subsquare. Then no $P_i(b,w)$ sees it, and the eight probes find it. Otherwise one coordinate is $(0,a,0)\in N$ and the next one, in cyclic order, is $(f,b,w)$ with $w\ne0$. The third is $(-f,-a-b,-w)$. Among the eight probes it is seen by those on its line with value in $N$, so we know which coordinate is in $N$, and $a$. Put $\tau=f\,s(w)$, and let $\kappa=(b,w)$ and $\kappa'=(-a-b,-w)$, which are different. Number the coordinates $0,1,2$ and let the one in $N$ be number $i$. Coordinate $j$ of $P_c(b,w)$ has first entry $(c+j)s(w)$. As $s(-w)=-s(w)$, the target is seen by
+\begin{align*}
+&P_0(\kappa) \text{ if }\tau=i+1, && P_0(\kappa') \text{ if }\tau=i+2,\\
+&P_1(\kappa) \text{ if }\tau=i+2, && P_1(\kappa') \text{ if }\tau=i,
+\end{align*}
+modulo $3$, and by no others. So for $\tau=i+1$ it is seen by one probe, of type $0$, for $\tau=i$ by one of type $1$, and for $\tau=i+2$ by one of each type. This tells us $\tau$, and then $\kappa$. So the target is found. We used $2n/3+2$ probes.
+\end{proof}
+
+On each line through the possible places the last round groups the cells in threes. In each group two probes see two cells each, and share one. The count that gives the lower bound in \eqref{eq:known} shows that no pattern does better.
+
 \section{Checks}
 
-Theorem~\ref{thm:main} has been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, as \texttt{latin\_lower} in the file \texttt{ProbeLatin.lean} supplied with working paper~18. The proof assumes no unproved statement and uses only the three standard axioms of Lean. The two corollaries use the cited theorems and are not in Lean. No separate reader has checked them.
+Theorems~\ref{thm:main} and~\ref{thm:ternary} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, as \texttt{latin\_lower} and \texttt{ternary\_bounds} in the files supplied with working paper~18. This includes the lower bound in \eqref{eq:known}, for every Latin square. The proofs assume no unproved statement and use only the three standard axioms of Lean. A program also played the strategy of Theorem~\ref{thm:ternary} for $n=27$ against every position, and for $n=81$ in the first two rounds and $15$ of the $1080$ cases of the last. The two corollaries use the cited theorems and are not in Lean. No separate reader has checked them.
 
 We searched for later work on the localization number of Latin square graphs and found no improvement of \eqref{eq:known}. We may have missed some.
 
