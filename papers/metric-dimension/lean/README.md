@@ -4,7 +4,7 @@ This directory proves all the theorems of [Telling vertices apart by distance](.
 
 Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames claims no credit for the mathematics. There is no `sorry`, no added axiom and no unproved hypothesis. `Check.lean` prints the axioms used, which are Lean's three standard ones.
 
-All names are in the namespace `Covers`, except those of Theorem 5.2.
+All names are in the namespace `Covers`, except those of Section 5.
 
 | Paper | Lean name | File |
 |---|---|---|
@@ -16,6 +16,8 @@ All names are in the namespace `Covers`, except those of Theorem 5.2.
 | Babai's bound, inequality (2) | `babai` | `Babai.lean` |
 | The inequality k₂² ≤ 216 L³ for diameter four | `second_class` | `Four.lean` |
 | Theorem 5.2 | `Three.family`, `Three.power`, `Three.no_cube_root` | `Three.lean` |
+| Proposition 5.4 | `Lines.exists_line`, `Lines.line_unique` | `Lines.lean` |
+| Theorem 5.3 | `Lines.no_graph` | `Exclude.lean` |
 
 The definitions use the graph distance of Mathlib. To trust the result, read them and the statements of the theorems. Lean checks the rest. `Scheme.lean` shows that the numbers of vertices at given distances from two vertices depend only on the distance between the two. `Basic.lean`, `Hit.lean` and `Main.lean` are shared with [paper 37](../../antipodal/lean/README.md).
 
