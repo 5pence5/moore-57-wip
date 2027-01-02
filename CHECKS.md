@@ -62,7 +62,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py erased -v` | [Paper 40](papers/strongly-regular-erased/check_restore.py) · Symplectic graphs in which 2q erased vertices can be restored in two ways, in four cases, and the numbers in the text. Takes a few seconds. | `all checks passed` |
 | `python3 check.py forced -v` | Paper 44 · [The exchange of points and planes](papers/forced-structure/check_exchange.py) in the space of dimension three over the fields with 2 and 3 elements, two Fano planes and two Heawood graphs. Also [two pairs of quadrangles](papers/forced-structure/check_hyperovals.py) of orders (3, 5) and (7, 9). Takes a few seconds. | `all checks passed`, twice. |
 
-The [programs for paper 25](papers/identifying-quadrangles/README.md) need the package `galois` and are not part of `check.py`. Neither are the programs for [paper 26](papers/recovering-sets/README.md), which need SciPy and NetworkX, or for [paper 27](papers/erased-vertices/README.md), which need `python-sat`, or the [search for paper 36](papers/metric-dimension/README.md), which needs a C++ compiler.
+The [programs for paper 25](papers/identifying-quadrangles/README.md) need the package `galois` and are not part of `check.py`. Neither are the programs for [paper 26](papers/recovering-sets/README.md), which need SciPy and NetworkX, or for [paper 27](papers/erased-vertices/README.md), which need `python-sat`, or the [programs for paper 36](papers/metric-dimension/README.md), which need a C++ compiler and SymPy.
 
 ## What remains to check by hand
 
