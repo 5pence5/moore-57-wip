@@ -10,28 +10,39 @@ def Forced {U : Type} (F : SimpleGraph U) (s t : U) : Prop :=
   ∃ P : ℕ, ∀ p : ℕ, p.Prime → P ≤ p → ∃ σ : ZMod p, ∀ a b : U → ZMod p, Function.Injective a →
     (∀ u v, F.Adj u v → ¬ ((u = s ∧ v = t) ∨ (u = t ∧ v = s)) → b u + b v = a u * a v) → b s + b t ≠ a s * a t + σ
 
-theorem Forced.lift {U W : Type} {F₀ : SimpleGraph U} {F : SimpleGraph W} {s t : U} (h : Forced F₀ s t) (f : U → W) (hf : Function.Injective f)
-    (ha : ∀ i j, F₀.Adj i j → F.Adj (f i) (f j)) : Forced F (f s) (f t) := by
+/-- The same for infinitely many primes only. This is all that is needed. -/
+def ForcedOften {U : Type} (F : SimpleGraph U) (s t : U) : Prop :=
+  ∀ N : ℕ, ∃ p : ℕ, p.Prime ∧ N ≤ p ∧ ∃ σ : ZMod p, ∀ a b : U → ZMod p, Function.Injective a →
+    (∀ u v, F.Adj u v → ¬ ((u = s ∧ v = t) ∨ (u = t ∧ v = s)) → b u + b v = a u * a v) → b s + b t ≠ a s * a t + σ
+
+theorem Forced.often {U : Type} {F : SimpleGraph U} {s t : U} (h : Forced F s t) : ForcedOften F s t := by
   obtain ⟨P, h⟩ := h
-  refine ⟨P, fun p pp hp => (h p pp hp).imp fun σ h a b inj e => h (a ∘ f) (b ∘ f) (inj.comp hf) fun u v uv n => e _ _ (ha u v uv) ?_⟩
+  intro N
+  obtain ⟨p, hp, pp⟩ := Nat.exists_infinite_primes (P + N)
+  exact ⟨p, pp, by omega, h p pp (by omega)⟩
+
+theorem ForcedOften.lift {U W : Type} {F₀ : SimpleGraph U} {F : SimpleGraph W} {s t : U} (h : ForcedOften F₀ s t) (f : U → W) (hf : Function.Injective f)
+    (ha : ∀ i j, F₀.Adj i j → F.Adj (f i) (f j)) : ForcedOften F (f s) (f t) := by
+  intro N
+  obtain ⟨p, pp, hp, h⟩ := h N
+  refine ⟨p, pp, hp, h.imp fun σ h a b inj e => h (a ∘ f) (b ∘ f) (inj.comp hf) fun u v uv n => e _ _ (ha u v uv) ?_⟩
   simpa only [hf.eq_iff] using n
 
-theorem forced_core {W : Type} [Fintype W] {F : SimpleGraph W} (hF : NoFour F) {s₀ t₀ : W} (st : F.Adj s₀ t₀) (fo : Forced F s₀ t₀) : ¬ IsCountable F := by
-  obtain ⟨P, fo⟩ := fo
+theorem forced_core {W : Type} [Fintype W] {F : SimpleGraph W} (hF : NoFour F) {s₀ t₀ : W} (st : F.Adj s₀ t₀) (fo : ForcedOften F s₀ t₀) : ¬ IsCountable F := by
   have : Nonempty W := ⟨s₀⟩
   set h := Fintype.card W
   have h0 : 0 < h := Fintype.card_pos
   have h0' : (0 : ℝ) < h := by exact_mod_cast h0
   intro cnt
   obtain ⟨δ, δ0, H⟩ := cnt ((1 / (2 * h : ℝ)) ^ h / 2) (by positivity)
-  obtain ⟨p, hp, pp⟩ := Nat.exists_infinite_primes (P + 2 * h + ⌈(h : ℝ) ^ 4 / δ ^ 2⌉₊)
+  obtain ⟨p, pp, hp, fo⟩ := fo (2 * h + ⌈(h : ℝ) ^ 4 / δ ^ 2⌉₊)
   have := Fact.mk pp
   have p0 : (0 : ℝ) < p := by exact_mod_cast pp.pos
   have pδ : (h : ℝ) ^ 4 ≤ δ ^ 2 * p := by
     have : (h : ℝ) ^ 4 / δ ^ 2 ≤ p := (Nat.le_ceil _).trans (by exact_mod_cast (Nat.le_add_left _ _).trans hp)
     rw [div_le_iff₀ (by positivity)] at this; linarith
   obtain ⟨c, hc⟩ := classes (W := W) p
-  obtain ⟨σ, fo⟩ := fo p pp (by omega)
+  obtain ⟨σ, fo⟩ := fo
   let s : W → W → ZMod p := fun u v => if (u = s₀ ∧ v = t₀) ∨ (u = t₀ ∧ v = s₀) then σ else 0
   have hs : ∀ u v, s u v = s v u := fun u v => by simp only [s]; congr 1; exact propext ⟨fun h => h.symm.imp And.symm And.symm, fun h => h.symm.imp And.symm And.symm⟩
   have cV : (Fintype.card (ZMod p × ZMod p) : ℝ) = (p : ℝ) ^ 2 := by rw [Fintype.card_prod, ZMod.card]; push_cast; ring
@@ -100,11 +111,14 @@ theorem forced_core {W : Type} [Fintype W] {F : SimpleGraph W} (hF : NoFour F) {
   linarith
 
 /-- **If all edges but one force the last one, a graph without 4-cycles is not countable,** and neither is any larger graph without 4-cycles. -/
-theorem forced_not_countable {U W : Type} [Fintype W] {F₀ : SimpleGraph U} {F : SimpleGraph W} (hF : NoFour F) (hP : F₀.IsContained F)
-    {s t : U} (st : F₀.Adj s t) (fo : Forced F₀ s t) : ¬ IsCountable F := by
+theorem often_not_countable {U W : Type} [Fintype W] {F₀ : SimpleGraph U} {F : SimpleGraph W} (hF : NoFour F) (hP : F₀.IsContained F)
+    {s t : U} (st : F₀.Adj s t) (fo : ForcedOften F₀ s t) : ¬ IsCountable F := by
   obtain ⟨f⟩ := hP
   have ha : ∀ i j, F₀.Adj i j → F.Adj (f i) (f j) := fun i j h => f.toHom.map_adj h
   exact forced_core hF (ha s t st) (fo.lift f f.injective ha)
+
+theorem forced_not_countable {U W : Type} [Fintype W] {F₀ : SimpleGraph U} {F : SimpleGraph W} (hF : NoFour F) (hP : F₀.IsContained F)
+    {s t : U} (st : F₀.Adj s t) (fo : Forced F₀ s t) : ¬ IsCountable F := often_not_countable hF hP st fo.often
 
 /-- The graph with the given list of edges. -/
 def ofList {n : ℕ} (l : List (Fin n × Fin n)) (h : ∀ q ∈ l, q.1 ≠ q.2) : SimpleGraph (Fin n) where
