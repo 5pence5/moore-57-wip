@@ -220,12 +220,13 @@ theorem sum_deg (k : ℤ) : ∑ x, (dg X x - k) * (dg X x - k) =
     ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun x _ => by ring
 
-/-- **The six counts carry the conditions over from one graph to another.** -/
-theorem PlaneLike.transfer {W : Type*} [Fintype W] {Y : SimpleGraph W} {n : ℤ} (_ : 0 ≤ n) (h : PlaneLike Y n)
+/-- Five of the six counts carry over everything but the absence of triangles. -/
+theorem half_transfer {W : Type*} [Fintype W] {Y : SimpleGraph W} {n : ℤ} (_ : 0 ≤ n) (h : PlaneLike Y n)
     (h1 : homs vertexG X = homs vertexG Y) (h2 : homs edgeG X = homs edgeG Y) (h3 : homs pathG X = homs pathG Y)
-    (h4 : homs (SimpleGraph.cycleGraph 3) X = homs (SimpleGraph.cycleGraph 3) Y)
     (h5 : homs (SimpleGraph.cycleGraph 4) X = homs (SimpleGraph.cycleGraph 4) Y)
-    (h6 : homs (SimpleGraph.cycleGraph 6) X = homs (SimpleGraph.cycleGraph 6) Y) : PlaneLike X n := by
+    (h6 : homs (SimpleGraph.cycleGraph 6) X = homs (SimpleGraph.cycleGraph 6) Y) : (∀ x, dg X x = n + 1) ∧
+    (∀ x y, x ≠ y → cn X x y * (cn X x y - 1) = 0) ∧
+    ∀ x y z, cn X x y * cn X y z * (1 + (if z = x then n else 0) - cn X z x) = 0 := by
   have deg : ∀ x, dg X x = n + 1 := by
     have e : ∑ x, (dg X x - (n + 1)) * (dg X x - (n + 1)) = 0 := by
       rw [sum_deg, h1, h2, h3, ← sum_deg]
@@ -250,14 +251,7 @@ theorem PlaneLike.transfer {W : Type*} [Fintype W] {Y : SimpleGraph W} {n : ℤ}
     have e1 := (Finset.sum_eq_zero_iff_of_nonneg fun x _ => Finset.sum_nonneg fun y _ => nn x y).1 e x (Finset.mem_univ x)
     have e2 := (Finset.sum_eq_zero_iff_of_nonneg fun y _ => nn x y).1 e1 y (Finset.mem_univ y)
     rwa [ite_eq_right hxy] at e2
-  refine ⟨deg, one, ?_, ?_⟩
-  · have nn : ∀ x y, 0 ≤ adj X x y * cn X y x := fun x y => mul_nonneg (adj_nonneg _ _) (cn_nonneg _ _)
-    have e : ∑ x, ∑ y, adj X x y * cn X y x = 0 := by
-      rw [← homs_c3, h4, homs_c3]
-      exact Finset.sum_eq_zero fun x _ => Finset.sum_eq_zero fun y _ => h.tri x y
-    intro x y
-    have e1 := (Finset.sum_eq_zero_iff_of_nonneg fun x _ => Finset.sum_nonneg fun y _ => nn x y).1 e x (Finset.mem_univ x)
-    exact (Finset.sum_eq_zero_iff_of_nonneg fun y _ => nn x y).1 e1 y (Finset.mem_univ y)
+  refine ⟨deg, one, ?_⟩
   · have nn : ∀ x y z, 0 ≤ cn X x y * cn X y z * (1 + (if z = x then n else 0) - cn X z x) := by
       intro x y z
       refine mul_nonneg (mul_nonneg (cn_nonneg _ _) (cn_nonneg _ _)) ?_
@@ -273,5 +267,21 @@ theorem PlaneLike.transfer {W : Type*} [Fintype W] {Y : SimpleGraph W} {n : ℤ}
     have e2 := (Finset.sum_eq_zero_iff_of_nonneg fun y _ => Finset.sum_nonneg fun z _ => nn x y z).1 e1 y
       (Finset.mem_univ y)
     exact (Finset.sum_eq_zero_iff_of_nonneg fun z _ => nn x y z).1 e2 z (Finset.mem_univ z)
+
+/-- **The six counts carry the conditions over from one graph to another.** -/
+theorem PlaneLike.transfer {W : Type*} [Fintype W] {Y : SimpleGraph W} {n : ℤ} (n0 : 0 ≤ n) (h : PlaneLike Y n)
+    (h1 : homs vertexG X = homs vertexG Y) (h2 : homs edgeG X = homs edgeG Y) (h3 : homs pathG X = homs pathG Y)
+    (h4 : homs (SimpleGraph.cycleGraph 3) X = homs (SimpleGraph.cycleGraph 3) Y)
+    (h5 : homs (SimpleGraph.cycleGraph 4) X = homs (SimpleGraph.cycleGraph 4) Y)
+    (h6 : homs (SimpleGraph.cycleGraph 6) X = homs (SimpleGraph.cycleGraph 6) Y) : PlaneLike X n := by
+  obtain ⟨deg, one, trans⟩ := half_transfer n0 h h1 h2 h3 h5 h6
+  refine ⟨deg, one, ?_, trans⟩
+  have nn : ∀ x y, 0 ≤ adj X x y * cn X y x := fun x y => mul_nonneg (adj_nonneg _ _) (cn_nonneg _ _)
+  have e : ∑ x, ∑ y, adj X x y * cn X y x = 0 := by
+    rw [← homs_c3, h4, homs_c3]
+    exact Finset.sum_eq_zero fun x _ => Finset.sum_eq_zero fun y _ => h.tri x y
+  intro x y
+  have e1 := (Finset.sum_eq_zero_iff_of_nonneg fun x _ => Finset.sum_nonneg fun y _ => nn x y).1 e x (Finset.mem_univ x)
+  exact (Finset.sum_eq_zero_iff_of_nonneg fun y _ => nn x y).1 e1 y (Finset.mem_univ y)
 
 end Planes

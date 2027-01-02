@@ -65,7 +65,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Two graphs are quantum isomorphic exactly when every planar graph has the same number of homomorphisms to both. We show that the incidence graph of $\PG(2,q)$ is determined up to isomorphism by these planar counts, so no other graph is quantum isomorphic to it. Seven explicit planar graphs are enough, the largest with $32$ vertices. The key is an exact formula. Among the planes of one order, the number of homomorphisms from this graph falls by exactly two for every pair of triangles in perspective for which Desargues' theorem fails. So planar counts determine the order of any plane and its number of failures. By computer, this separates the three incidence graphs of planes of order $9$ and the $13$ incidence graphs of the $22$ known planes of order $16$. The formula and the recognition theorem have been checked in Lean~4. We conjecture that planar counts determine every plane, and that $\PG(2,q)$ has quantum symmetry for every $q\ge3$.
+Two graphs are quantum isomorphic exactly when every planar graph has the same number of homomorphisms to both. We show that the incidence graph of $\PG(2,q)$ is determined up to isomorphism by these planar counts, so no other graph is quantum isomorphic to it. Five explicit planar graphs are enough, the largest with $32$ vertices, and for each $q$ they can be combined into one. The key is an exact formula. Among the planes of one order, the number of homomorphisms from this graph falls by exactly two for every pair of triangles in perspective for which Desargues' theorem fails. So planar counts determine the order of any plane and its number of failures. By computer, this separates the three incidence graphs of planes of order $9$ and the $13$ incidence graphs of the $22$ known planes of order $16$. Planar counts also determine the affine plane over $\F_q$. They need not be polynomials in $q$: one planar graph with $32$ vertices has a count in $\PG(2,q)$ that depends on $q$ modulo $3$. The formula and the recognition theorem for projective planes have been checked in Lean~4. We conjecture that planar counts determine every plane, and that $\PG(2,q)$ has quantum symmetry for every $q\ge3$.
 \end{abstract}
 
 \section{Introduction}
@@ -78,7 +78,7 @@ A \emph{projective plane} of order $n$ has $n^2+n+1$ points and as many lines. E
 If a graph $X$ is quantum isomorphic to the incidence graph of $\PG(2,q)$, then $X$ is isomorphic to it.
 \end{theorem}
 
-The proof uses only seven planar graphs, and no quantum theory. Let $\CC$ be the \emph{chamfered cube} (Figure~\ref{fig:cc}). It is planar and $3$-regular, with $32$ vertices, $6$ square faces and $12$ hexagonal faces. The \emph{seven test graphs} are one vertex, one edge, the path on three vertices, the cycles of lengths $3$, $4$ and $6$, and $\CC$.
+The proof uses only five planar graphs, and no quantum theory. Let $\CC$ be the \emph{chamfered cube} (Figure~\ref{fig:cc}). It is planar and $3$-regular, with $32$ vertices, $6$ square faces and $12$ hexagonal faces. The \emph{five test graphs} are one vertex, one edge, the cycles of lengths $4$ and $6$, and $\CC$.
 
 A \emph{pair of triangles in perspective} in a plane $\Pi$ consists of a point $O$, three different lines $m_1,m_2,m_3$ through $O$, and points $A_i,B_i$ on $m_i$, such that $O,A_i,B_i$ are different for each $i$ and neither $A_1,A_2,A_3$ nor $B_1,B_2,B_3$ are collinear. For $\{i,j,k\}=\{1,2,3\}$ let $a_k=A_iA_j$ and $b_k=B_iB_j$ be the sides, and let $C_k$ be the point where $a_k$ and $b_k$ meet. Desargues' theorem \emph{fails} for the pair if $C_1,C_2,C_3$ are not collinear. Let $\fail(\Pi)$ be the number of pairs for which it fails. So $\Pi$ is Desarguesian if and only if $\fail(\Pi)=0$.
 
@@ -92,11 +92,28 @@ is the same.
 
 So among the planes of one order, the Desarguesian ones have the most homomorphisms from $\CC$.
 
-\begin{theorem}\label{thm:seven}
-Let $G$ be the incidence graph of a projective plane $\Pi$, and let $X$ be a finite graph with $\hm(F,X)=\hm(F,G)$ for the seven test graphs $F$. Then $X$ is the incidence graph of a projective plane $\Pi'$ of the same order, and $\fail(\Pi')=\fail(\Pi)$. In particular, if $\Pi$ is $\PG(2,q)$, then $X$ is isomorphic to $G$.
+\begin{theorem}\label{thm:five}
+Let $G$ be the incidence graph of a projective plane $\Pi$, and let $X$ be a finite graph with $\hm(F,X)=\hm(F,G)$ for the five test graphs $F$. Then $X$ is the incidence graph of a projective plane $\Pi'$ of the same order, and $\fail(\Pi')=\fail(\Pi)$. In particular, if $\Pi$ is $\PG(2,q)$, then $X$ is isomorphic to $G$.
 \end{theorem}
 
-All seven graphs are planar, so Theorem~\ref{thm:main} follows from Theorem~\ref{thm:seven} and the theorem of Man\v{c}inska and Roberson.
+All five graphs are planar, so Theorem~\ref{thm:main} follows from Theorem~\ref{thm:five} and the theorem of Man\v{c}inska and Roberson.
+
+\begin{theorem}\label{thm:one}
+For every $n$ there is one planar graph $F_n$, a disjoint union of copies of the five test graphs, that can replace all five in Theorem~\ref{thm:five} for planes of order $n$. In particular, a graph $X$ with $\hm(F_q,X)=\hm(F_q,G)$, where $G$ is the incidence graph of $\PG(2,q)$, is isomorphic to $G$.
+\end{theorem}
+
+The incidence graph of an affine plane is defined in the same way. The \emph{classical} affine plane over $\F_q$ is $\PG(2,q)$ without one line and its points.
+
+\begin{theorem}\label{thm:affine}
+If a graph has the same planar counts as the incidence graph of the classical affine plane over $\F_q$, then it is isomorphic to it.
+\end{theorem}
+
+\begin{theorem}\label{thm:poly}
+There is a planar $3$-regular graph $F$ with $32$ vertices such that $\hm(F,\PG(2,q))$ is not a polynomial in the prime power $q$. It is a polynomial plus
+\[
+2\,|\mathrm{PGL}(3,q)|\cdot\#\{t\in\F_q:\ t^2+t+1=0\}.
+\]
+\end{theorem}
 
 \begin{figure}[t]
 \centering
@@ -210,23 +227,40 @@ The graph $\CC$ is connected, so every homomorphism to $G$ either respects the c
 Lemma~\ref{lem:red} also gives the constant in Theorem~\ref{thm:count}. It is a polynomial in $n$ of degree $18$, which \texttt{check\_planar.py} computes.
 \end{remark}
 
-\section{Seven planar graphs are enough}
+\section{Five planar graphs are enough, and one}
 
-\begin{proof}[Proof of Theorem~\ref{thm:seven}]
-Let $n$ be the order of $\Pi$ and let $k=n+1$. For vertices $x,y$ of a graph let $d(x)$ be the degree of $x$ and $c(x,y)$ the number of common neighbours, so $c(x,x)=d(x)$. Write $N_v,N_e,N_p,N_3,N_4,N_6$ for the numbers of homomorphisms from one vertex, one edge, the path on three vertices, and the cycles of lengths $3$, $4$ and $6$. Consider four sums, where $[x=z]$ is $1$ if $x=z$ and $0$ otherwise.
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+Let $n$ be the order of $\Pi$ and let $k=n+1$. For vertices $x,y$ of a graph let $d(x)$ be the degree of $x$ and $c(x,y)$ the number of common neighbours, so $c(x,x)=d(x)$. Write $N_v,N_e,N_p,N_4,N_6$ for the numbers of homomorphisms from one vertex, one edge, the path on three vertices, and the cycles of lengths $4$ and $6$. Consider three sums, where $[x=z]$ is $1$ if $x=z$ and $0$ otherwise.
 \begin{align*}
 \textstyle\sum_x (d(x)-k)^2 &= N_p-2kN_e+k^2N_v,\\
 \textstyle\sum_{x\ne y} c(x,y)\bigl(c(x,y)-1\bigr)&=N_4-2N_p+N_e,\\
-\textstyle\sum_{x\sim y} c(x,y)&=N_3,\\
 \textstyle\sum_{x,y,z} c(x,y)\,c(y,z)\bigl(1+n[x=z]-c(z,x)\bigr)&=N_vk^4+nN_4-N_6 .
 \end{align*}
-The first three hold in every finite graph. The last holds in every graph that is regular of degree $k$. In $G$ all four sums are $0$, since there $c(x,y)=1$ for two points or two lines $x\ne y$, and $c(x,y)=0$ for a point and a line. So they are $0$ for $X$ as well.
+The first two hold in every finite graph. The last holds in every graph that is regular of degree $k$. In $G$ all three sums are $0$, since there $c(x,y)=1$ for two points or two lines $x\ne y$, and $c(x,y)=0$ for a point and a line.
 
-The terms of the first sum are nonnegative, so $X$ is regular of degree $k$. The terms of the second are nonnegative, so $c(x,y)\le1$ for $x\ne y$. Then the terms of the last sum are nonnegative too, so each of them is $0$. This means that if $x,y$ have a common neighbour and $y,z$ have a common neighbour, then so do $x,z$. So having a common neighbour is an equivalence relation. Since $\sum_y c(x,y)=k^2$ and $c(x,x)=k$, each class has $1+k^2-k=n^2+n+1$ vertices. As $X$ has $2(n^2+n+1)$ vertices, there are two classes. By the third sum, adjacent vertices are in different classes.
+The graph $X$ has the same numbers as $G$, except that we do not yet know this for $N_p$. The second sum is never negative, because all its terms are nonnegative. So $N_p(X)\le\frac12(N_4+N_e)=N_p(G)$. The first sum is never negative, so $N_p(X)\ge 2kN_e-k^2N_v=N_p(G)$. Hence $N_p(X)=N_p(G)$, and both sums are $0$ for $X$. So $X$ is regular of degree $k$, and $c(x,y)\le1$ for $x\ne y$. Then the third sum is also $0$ for $X$, and its terms are nonnegative, so each of them is $0$. This means that if $x,y$ have a common neighbour and $y,z$ have a common neighbour, then so do $x,z$. So having a common neighbour is an equivalence relation. Since $\sum_y c(x,y)=k^2$ and $c(x,x)=k$, each class has $1+k^2-k=n^2+n+1$ vertices. As $X$ has $2(n^2+n+1)$ vertices, there are two classes.
+
+Adjacent vertices are in different classes. Suppose that $x\sim y$ lie in one class $S$. All neighbours of $x$ have the common neighbour $x$, so they are in the class of $y$, which is $S$. If $z\in S$, then $z$ and $x$ have a common neighbour, which is in $S$ and is a neighbour of $z$, so all neighbours of $z$ are in $S$. So $S$ induces a regular graph of degree $n+1$ on $n^2+n+1$ vertices in which any two vertices have exactly one common neighbour. The friendship theorem \cite{ERS66} excludes this. Here is the short argument. Let $p$ be a prime that divides $n$, let $M$ be the adjacency matrix modulo $p$ and $J$ the all-ones matrix. Then $M^2=nI+J=J$ and $MJ=(n+1)J=J$, so $M^p=J$. Its trace is $n^2+n+1=1$. But $\operatorname{tr}(M^p)=(\operatorname{tr}M)^p=0$ modulo $p$.
 
 Call one class points and the other lines. Two points have exactly one common neighbour, which is a line, and two lines have exactly one common point. Every line has $n+1\ge3$ points and every point is on $n+1$ lines. So $X$ is the incidence graph of a projective plane $\Pi'$ of order $n$. By Theorem~\ref{thm:count} and the equality of the counts for $\CC$, $\fail(\Pi')=\fail(\Pi)$.
 
 If $\Pi=\PG(2,q)$, then $\fail(\Pi')=0$ and $\Pi'$ is Desarguesian of order $q$. So $\Pi'$ is $\PG(2,q)$, and $X$ is isomorphic to $G$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Let $F_n$ consist of $a$ vertices, $b$ edges, $c$ cycles of length $4$, $d$ cycles of length $6$ and one $\CC$. The number of homomorphisms from a disjoint union is the product of the numbers for its parts. We use one remark. Let $x\ne y$ and $g,h\ge1$ be integers with $x,y\ge0$. If $x^ag=y^ah$ and $x<y$, then $x\geq 1$ and $(1+1/x)^a\le g$, so $a\le xg$. So if $a$ is large compared with the smaller base and the factor next to it, then $x^ag=y^ah$ implies $x=y$, and then $g=h$.
+
+Apply this first to the $a$ vertices, where $x$ and $y$ are the numbers of vertices of $X$ and $G$. The smaller of them is at most $|G|$, and the factor next to it is at most $|G|^m$, where $m$ is the number of vertices in the rest of $F_n$. So if $a$ is large in terms of $n$, $b$, $c$ and $d$, then $X$ has as many vertices as $G$, and the counts for the rest agree. Now all counts are bounded in terms of $n$. So if $b$ is large in terms of $n,c,d$, then $c$ in terms of $n,d$, and $d$ in terms of $n$, the remark separates the other factors one after another. Choose $d,c,b,a$ in this order. None of the counts for $G$ is $0$, so the same holds for $X$ whenever the products agree. So the five counts agree, and Theorem~\ref{thm:five} applies.
+\end{proof}
+
+A connected graph with an edge cannot do this alone, because an isolated vertex added to $X$ does not change its count.
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}]
+Let $X$ have the same planar counts as the incidence graph of an affine plane of order $n\ge2$. That graph has $n^2$ points of degree $n+1$ and $n^2+n$ lines of degree $n$. If we hang $m$ new leaves on a vertex of $F$, then $F$ stays planar, and a homomorphism that sends this vertex to $x$ is counted $d(x)^m$ times. So planar counts determine every sum over homomorphisms from a planar graph in which the terms are polynomials in the degrees of the images. We find that $X$ has the same list of degrees, and that $\sum_{x\sim y}\bigl(1-(d(x)-d(y))^2\bigr)=0$. The terms are nonnegative, so every edge joins a \emph{point} of degree $n+1$ to a \emph{line} of degree $n$. Also $\sum_{x\ne y}c(x,y)(c(x,y)-1)=0$, so two points are on at most one line. The lines contain $(n^2+n)\,n(n-1)=n^2(n^2-1)$ ordered pairs of points, which is all of them. So $X$ is the incidence graph of an affine plane. Let $\Pi$ be the projective plane that we get by adding a point for each parallel class and a line $\ell$ through the new points.
+
+Let $F$ be planar and bipartite, with coloured vertices. We claim that $h(F,\Pi)$ is a combination of planar counts of $X$, with coefficients that depend only on $n$. Sort the homomorphisms by the set $S$ of point vertices that go to $\ell$ and the set $T$ of line vertices that go to $\ell$ itself. All neighbours of $T$ must be in $S$, and then $T$ can be deleted. A vertex in $S$ that has the remaining neighbours $l_1,\dots,l_r$, in cyclic order, says that these lines are parallel or equal. This is the product of the conditions that $l_i$ and $l_{i+1}$ are parallel or equal, for $i<r$. If $r=0$ it gives a factor $n+1$. The condition for $l$ and $m$ is the number $1-c(l,m)+n[l=m]$. The three terms omit the pair, join it by a path of length two, or identify it. All this can be drawn next to the old vertex, so planarity is kept. The factors $d(x)-n$ and $n+1-d(x)$ pick out the points and the lines of $X$. This proves the claim.
+
+So the number of homomorphisms from $\CC$ to the completion is determined, and by Theorem~\ref{thm:count} so is the number of failures of Desargues' theorem in it. If we start with the classical plane, then $\Pi$ is $\PG(2,q)$. Its automorphism group is transitive on lines, so the affine plane is the classical one.
 \end{proof}
 
 \section{Planes of order 9 and 16}
@@ -298,26 +332,77 @@ For the swap the left side is $1$. So if \eqref{eq:test} holds for all planar pa
 
 We tested \eqref{eq:test} on random pieces of planar $3$-regular graphs with six square faces and hexagons otherwise, with $32$ to $48$ vertices before cutting. There were $924$ tests for $q=3$, $223$ for $q=4$ and $136$ for $q=5$, and no failure. For $q=4$ and $q=5$ we also varied the fourth of four distinct collinear points, and the value never changed. As a control, we exchanged two random edges in each pattern first, which allows nonplanar graphs. Then $113$ of $861$ tests failed for $q=3$. These tests are evidence and not a proof.
 
-\begin{question}
-Is $\hm(F,\PG(2,q))$ a polynomial in $q$ for every planar graph $F$?
-\end{question}
+\section{A count that is not a polynomial}\label{sec:poly}
 
-This holds for the chamfered cube by Remark~\ref{rem:poly}.
+Lemma~\ref{lem:red} can be used until no vertex has degree $0$, $1$ or $2$ and there is no $4$-cycle. So every $h(F)$ is a combination, with coefficients that depend only on the order, of counts of such \emph{irreducible} graphs, one of which is the empty graph. A nonempty irreducible graph has at least $14$ vertices: a point vertex has three neighbours, these have six further neighbours, and the same holds for a line vertex. So every graph with at most $13$ vertices is blind.
+
+We did this by computer for the $2{,}306$ planar graphs with at most $32$ vertices that are bipartite, $3$-regular and $3$-connected, listed with \texttt{plantri} \cite{BM07}. For all but four of them only the empty graph is left, so they are blind. In each of the four cases $h(F)\equiv h(K)$ for one configuration $K$, where the incidence graph of the configuration is also called $K$. Table~\ref{tab:four} lists them. The \emph{M\"obius--Kantor configuration} has points $p_0,\dots,p_7$ and lines $\{p_i,p_{i+1},p_{i+3}\}$, with indices modulo $8$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+Vertices & Faces & Configuration\\
+\midrule
+$30$ & $6$ squares, $11$ hexagons & $9$ points: two triangles whose corresponding sides\\
+&& meet on the lines that join the opposite vertices\\
+$32$ & $6$ squares, $12$ hexagons (the graph $\CC$) & Desargues\\
+$32$ & $6$ squares, $12$ hexagons & another configuration with $10$ points and $10$ lines\\
+$32$ & $8$ squares, $8$ hexagons, $2$ octagons & M\"obius--Kantor\\
+\bottomrule
+\end{tabular}
+\caption{The planar, bipartite, $3$-regular, $3$-connected graphs with at most $32$ vertices that Lemma~\ref{lem:red} does not show to be blind.}\label{tab:four}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poly}]
+Let $F$ be the last graph in Table~\ref{tab:four} and $K$ the M\"obius--Kantor graph. Since $\PG(2,q)$ is isomorphic to its dual, $\hm(F,\PG(2,q))=2h(F)$, and $h(F)\equiv h(K)$. Lemma~\ref{lem:red} shows that the count of a blind graph is a polynomial in the order. If a homomorphism from $K$ is not injective, it comes from a proper quotient of $K$. All of these are blind, by the remark above if they have at most $13$ vertices, and by computer for the other $47$. So $h(F)$ is a polynomial plus the number $N(q)$ of injective homomorphisms from $K$.
+
+We compute $N(q)$. In the image, $p_0,p_1,p_2$ are not collinear, $p_3$ is a further point of the line $p_0p_1$ and $p_4$ is a further point of $p_1p_2$. The group $\mathrm{PGL}(3,q)$ acts regularly on such lists of five points. So we may take
+\[
+p_0=(1,0,0),\quad p_1=(0,1,0),\quad p_2=(0,0,1),\quad p_3=(1,1,0),\quad p_4=(0,1,1).
+\]
+The lines $p_7p_0p_2$, $p_2p_3p_5$ and $p_3p_4p_6$ give $p_7=(1,0,t)$, $p_5=(1,1,s)$ and $p_6=(1,1+a,a)$. The lines $p_4p_5p_7$, $p_6p_7p_1$ and $p_5p_6p_0$ then say that $s=t+1$, $a=t$ and $a=s(1+a)$. Together they say that $t^2+t+1=0$. Conversely, $0$ and $-1$ are not roots, and each root gives eight different points and eight different lines. This proves the formula.
+
+The number of roots is $1$, $2$ or $0$ when $q$ is $0$, $1$ or $2$ modulo $3$. If $\hm(F,\PG(2,q))$ were a polynomial, then so would be $N(q)$. It would agree with $|\mathrm{PGL}(3,q)|$ at all powers of $3$, so everywhere. But $N(2)=0$.
+\end{proof}
+
+These counts also tell planes apart. Table~\ref{tab:nine} gives two of them at order $9$. Among these planes $\PG(2,9)$ has the most Desargues configurations and the fewest of the other two.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Plane & $9$ points & M\"obius--Kantor\\
+\midrule
+$\PG(2,9)$ & $254{,}741{,}760$ & $42{,}456{,}960$\\
+Hall, and its dual & $369{,}515{,}520$ & $55{,}520{,}640$\\
+Hughes & $332{,}478{,}432$ & $56{,}609{,}280$\\
+\bottomrule
+\end{tabular}
+\caption{The number of injective homomorphisms, respecting colours, from two configurations to the planes of order $9$.}\label{tab:nine}
+\end{table}
+
+\begin{question}
+Can the graph with $30$ vertices replace $\CC$ in the recognition of $\PG(2,q)$?
+\end{question}
 
 \section{Lean and computer checks}
 
-Theorem~\ref{thm:count}, Lemma~\ref{lem:five}, Proposition~\ref{prop:u} with all its blind graphs, and Theorem~\ref{thm:seven} are proved in Lean~4 with Mathlib, in the folder \texttt{lean}. The proofs assume no earlier result and use only the three standard axioms. The last sentence of Theorem~\ref{thm:seven} uses the classical fact that a finite Desarguesian plane is the plane over a finite field. This is in Lean too. Mathlib has Wedderburn's theorem, that a finite division ring is a field. We added the coordinates, following Artin: Desargues' theorem gives enough translations, and the field consists of the maps from the group of translations to itself that keep directions. Lean also proves Desargues' theorem for the plane over any field. The planarity of $\CC$, the theorem of Man\v{c}inska and Roberson, and the counts for orders $9$ and $16$ are not in Lean.
+Theorem~\ref{thm:count}, Lemma~\ref{lem:five}, Proposition~\ref{prop:u} with all its blind graphs, and Theorems~\ref{thm:five} and~\ref{thm:one} are proved in Lean~4 with Mathlib, in the folder \texttt{lean}. The proofs assume no earlier result and use only the three standard axioms. The last sentence of Theorem~\ref{thm:five} uses the classical fact that a finite Desarguesian plane is the plane over a finite field. This is in Lean too. Mathlib has Wedderburn's theorem, that a finite division ring is a field. We added the coordinates, following Artin: Desargues' theorem gives enough translations, and the field consists of the maps from the group of translations to itself that keep directions. Lean also proves Desargues' theorem for the plane over any field. Theorems~\ref{thm:affine} and~\ref{thm:poly}, the planarity of $\CC$, the theorem of Man\v{c}inska and Roberson, and the counts for orders $9$ and $16$ are not in Lean.
 
 These programs are supplied with this note.
 \begin{itemize}
 \item \texttt{check\_planar.py} carries out Lemma~\ref{lem:red} with exact polynomials, which the proof above does not need. It also counts homomorphisms directly. For order $2$ it finds $h(\CC)=40{,}442{,}139{,}297$, in agreement with its polynomial.
 \item \texttt{count\_by\_centre.cpp} and \texttt{count\_by\_axis.c} count the Desargues configurations of a plane given as a list of lines. They were written separately, one by centre and one by axis, and agree on all planes in Table~\ref{tab:sixteen} that are not $\PG(2,q)$. The lists for order $16$ are from \cite{Moo}. The older \texttt{count\_closed.cpp} does order $9$ and counts ordered pairs of triangles, so its totals are twice as large.
+\item \texttt{small\_graphs.py} reduces the graphs of Section~\ref{sec:poly}. For the four graphs in Table~\ref{tab:four} its result agrees with a direct count at order $2$. \texttt{count\_93.c} and \texttt{count\_83.c} find the numbers in Table~\ref{tab:nine}, and the second confirms the formula for $N(q)$ for all prime powers $q\le9$.
 \item \texttt{test\_patterns.py} runs the random tests of \eqref{eq:test}.
 \end{itemize}
 
 \begin{thebibliography}{99}
 \bibitem{AMRSSV19} A.~Atserias, L.~Man\v{c}inska, D.~E. Roberson, R.~\v{S}\'amal, S.~Severini and A.~Varvitsiotis, \href{https://arxiv.org/abs/1611.09837}{Quantum and non-signalling graph isomorphisms}, \emph{J. Combin. Theory Ser. B} 136 (2019), 289--328.
+\bibitem{BM07} G.~Brinkmann and B.~D. McKay, Fast generation of planar graphs, \emph{MATCH Commun. Math. Comput. Chem.} 58 (2007), 323--357.
 \bibitem{CM24} A.~Chan and W.~J. Martin, \href{https://arxiv.org/abs/2209.04581}{Quantum isomorphism of graphs from association schemes}, \emph{J. Combin. Theory Ser. B} 164 (2024), 340--363.
+\bibitem{ERS66} P.~Erd\H{o}s, A.~R\'enyi and V.~T. S\'os, On a problem of graph theory, \emph{Studia Sci. Math. Hungar.} 1 (1966), 215--235.
 \bibitem{FP23} S.~Fomin and P.~Pylyavskyy, \href{https://arxiv.org/abs/2305.07728}{Incidences and tilings}, arXiv:2305.07728.
 \bibitem{Izo26} A.~Izosimov, \href{https://arxiv.org/abs/2603.00288}{Surface topology and incidence theorems over division rings}, arXiv:2603.00288.
 \bibitem{LKT91} C.~W.~H. Lam, G.~Kolesova and L.~Thiel, \href{https://doi.org/10.1016/0012-365X(91)90280-F}{A computer search for finite projective planes of order $9$}, \emph{Discrete Math.} 92 (1991), 187--195.
