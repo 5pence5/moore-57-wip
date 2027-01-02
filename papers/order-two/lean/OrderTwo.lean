@@ -3,3 +3,7 @@ import OrderTwo.InvolutionMatrix
 import OrderTwo.Involution
 import OrderTwo.FreeInvolution
 import OrderTwo.Cayley
+import OrderTwo.FixedCount
+import OrderTwo.FixedParity
+import OrderTwo.Graph162
+import OrderTwo.PrimeCount
