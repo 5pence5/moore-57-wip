@@ -52,9 +52,9 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 
 The papers and code are fully AI-generated work in progress. Running the scripts is no substitute for external peer review or formal verification.
 
-## Lean proof of paper 8
+## Lean proofs
 
-The two theorems of paper 8 have a formal proof in Lean 4. [Its README](papers/latin-square-parity/lean/README.md) explains what is proved and how to check it. It is the only paper here with a formal proof, and `check.py` does not run it.
+Papers 1, 8 and 13 come with formal proofs in Lean 4. The READMEs for [paper 1](papers/petersen-parity/lean/README.md), [paper 8](papers/latin-square-parity/lean/README.md) and [paper 13](papers/close-graphs/lean/README.md) explain what is proved and how to check it. `check.py` does not run them.
 
 ## Rebuilding a PDF
 
