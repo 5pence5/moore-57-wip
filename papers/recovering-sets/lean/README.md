@@ -1,6 +1,6 @@
 # Lean proof of paper 26
 
-This directory proves Theorems 1.1 and 4.1, Proposition 1.2 and Corollary 3.1 of [Sets determined by their pair counts](../recovering-sets.pdf).
+This directory proves Theorems 1.1, 4.1 and 5.1, Proposition 1.2 and Corollaries 3.1 and 4.2 of [Sets determined by their pair counts](../recovering-sets.pdf).
 
 Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames claims no credit for the mathematics. There is no `sorry`, no added axiom
 and no unproved hypothesis. The theorems depend only on Lean's three standard axioms
@@ -13,9 +13,11 @@ and no unproved hypothesis. The theorems depend only on Lean's three standard ax
 | Proposition 1.2 | `sharp` | `Unique.lean` |
 | Proposition 2.1 | `two_mul_le` | `Core.lean` |
 | Corollary 3.1 | `restore_design` | `Unique.lean` |
-| Theorem 4.1 | `restore_srg` | `Graphs.lean` |
+| Theorem 4.1 | `unique_partial` | `Partial.lean` |
+| Corollary 4.2 | `words_unique` | `Partial.lean` |
+| Theorem 5.1 | `restore_srg` | `Graphs.lean` |
 
-Proposition 4.2 and the examples are not in Lean.
+Proposition 5.2 and the examples are not in Lean.
 
 To trust the result, read the statements of the theorems and these definitions. Lean checks the rest.
 

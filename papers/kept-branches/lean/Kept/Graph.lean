@@ -173,6 +173,41 @@ noncomputable def sys {t : ℕ} (ht : k - #E = t) :
       · exact ⟨⟨w, isLeaf hG hE x hw h2⟩, h2, h3⟩
       · exact absurd ⟨⟨w, hw, fun h4 => leaf_E hG hE p h4 h3⟩, h2, h3⟩ h1
 
+theorem sys_tight {t : ℕ} (ht : k - #E = t) : (sys hG hE ht).Tight where
+  tri x y z h1 h2 := hG.tri y.1 x.1 z.1 h1.symm h2
+  sqr x y z w h h1 h2 h3 h4 := Subtype.ext ((hG.quad x.1 y.1 z.1 w.1 h1 h2.symm h3 h4.symm).resolve_left
+    fun h5 => h (Subtype.ext h5))
+  mix x y p z h h1 h2 h3 h4 := (hG.quad x.1 y.1 p.1 z.1 h1 h2.symm h3 h4.symm).elim
+    (fun h5 => h (Subtype.ext h5)) fun h5 => z.2.1 (h5 ▸ p.2.1)
+
+/-- The number of kept leaves. -/
+theorem card_leaf : Fintype.card (Leaf G r E) = (k - #E) * (k - 1) := by
+  have h0 : #(({a | G.Adj r a} : Finset V) \ E) = k - #E := by
+    rw [card_sdiff_of_subset (fun e he => by simpa using hE e he), hG.deg]
+  have hpar : ∀ p : Leaf G r E, ∃ a, G.Adj r a ∧ G.Adj a p.1 := fun p =>
+    hG.diam r p.1 (Ne.symm p.2.2.1) p.2.2.2
+  choose a ha1 ha2 using hpar
+  rw [← card_univ, card_eq_sum_card_fiberwise (f := a) (t := ({a | G.Adj r a} : Finset V) \ E) (fun p _ => by
+    simp only [coe_sdiff, Set.mem_sdiff, mem_coe, mem_filter, mem_univ, true_and]
+    exact ⟨ha1 p, fun h => leaf_E hG hE p h (ha2 p)⟩), ← h0, ← smul_eq_mul]
+  refine sum_eq_card_nsmul fun c hc => ?_
+  simp only [mem_sdiff, mem_filter, mem_univ, true_and] at hc
+  have h1 : #(({w | G.Adj c w} : Finset V).erase r) = k - 1 := by
+    rw [card_erase_of_mem (by simpa using hc.1.symm), hG.deg]
+  rw [← h1]
+  refine card_bij (fun p _ => p.1) ?_ (fun _ _ _ _ h => Subtype.ext h) ?_
+  · intro p hp
+    simp only [mem_filter, mem_univ, true_and] at hp
+    simp only [mem_erase, mem_filter, mem_univ, true_and]
+    exact ⟨p.2.2.1, hp ▸ ha2 p⟩
+  · intro w hw
+    simp only [mem_erase, mem_filter, mem_univ, true_and] at hw
+    have hrw := hG.tri r c w hc.1 hw.2
+    refine ⟨⟨w, .inr ⟨fun h => hrw (hE w h), fun e he h =>
+      hc.2 (par_eq hG hE hw.1 hc.1 hw.2 (hE e he) h ▸ he)⟩, hw.1, hrw⟩, ?_, rfl⟩
+    simp only [mem_filter, mem_univ, true_and]
+    exact par_eq hG hE hw.1 (ha1 _) (ha2 _) hc.1 hw.2
+
 theorem leaf_nonempty (h1 : #E < k) (h2 : 2 ≤ k) : Nonempty (Leaf G r E) := by
   obtain ⟨a, ha, haE⟩ : ∃ a ∈ ({a | G.Adj r a} : Finset V), a ∉ E := by
     by_contra h; push Not at h
@@ -210,6 +245,13 @@ def Sys.pull {L L' X E : Type*} [Fintype L] [Fintype L'] [Fintype X] [Fintype E]
     exact ⟨fun ⟨q, h1, h2⟩ => ⟨e q, h1, (hN _ _).2 h2⟩,
       fun ⟨q, h1, h2⟩ => ⟨e.symm q, by simpa using h1, (hN _ _).1 (by simpa using h2)⟩⟩
 
+theorem Sys.Tight.pull {L L' X E : Type*} [Fintype L] [Fintype L'] [Fintype X] [Fintype E]
+    {J N : L → L → Prop} {J' N' : L' → L' → Prop} {t : ℕ} {S : Sys L' X E J' N' t} (T : S.Tight) (e : L ≃ L')
+    (hJ : ∀ p q, J' (e p) (e q) ↔ J p q) (hN : ∀ p q, N' (e p) (e q) ↔ N p q) : (S.pull e hJ hN).Tight where
+  tri := T.tri
+  sqr := T.sqr
+  mix x y p z := T.mix x y (e p) z
+
 variable {V' : Type*} [Fintype V'] {G' : SimpleGraph V'} {r' : V'} {E' : Finset V'}
 
 /-- The bijection of kept leaves. -/
@@ -235,12 +277,15 @@ def leafEquiv (φ : G.induce {v | IsKept G r E v} ≃g G'.induce {v | IsKept G' 
   left_inv p := by ext; simp
   right_inv p := by ext; simp
 
-/-- **Main theorem.** Let `G` and `G'` be Moore graphs of degree `k`. Erase `m` whole branches at a
-vertex of each, where `m + (m-1)² ≤ k` and `2m < k`. Every isomorphism between the kept parts which
-maps root to root extends to an isomorphism of the whole graphs. -/
-theorem extends_iso (hG : Moore G k) (hG' : Moore G' k) (hE : ∀ e ∈ E, G.Adj r e)
-    (hE' : ∀ e ∈ E', G'.Adj r' e) (hc : #E = #E') (hk : 2 ≤ k) (h1 : #E + (#E - 1) ^ 2 ≤ k)
-    (h2 : 2 * #E < k) (φ : G.induce {v | IsKept G r E v} ≃g G'.induce {v | IsKept G' r' E' v})
+/-- From systems to graphs: if the erased part is determined as a system, then every isomorphism between
+the kept parts which maps root to root extends. -/
+theorem extends_of (hG : Moore G k) (hG' : Moore G' k) (hE : ∀ e ∈ E, G.Adj r e)
+    (hE' : ∀ e ∈ E', G'.Adj r' e) (hc : #E = #E') (hk : 2 ≤ k) (h1 : #E < k)
+    (U : ∀ (S : Sys (Leaf G r E) (Lost G r E) E (JJ G r E) (fun p q => G.Adj p.1 q.1) (k - #E))
+      (S' : Sys (Leaf G r E) (Lost G' r' E') E' (JJ G r E) (fun p q => G.Adj p.1 q.1) (k - #E)),
+      S.Tight → S'.Tight → ∃ (ψ : Lost G r E ≃ Lost G' r' E') (ε : E ≃ E'), (∀ x p, S'.I (ψ x) p ↔ S.I x p) ∧
+      (∀ x y, S'.M (ψ x) (ψ y) ↔ S.M x y) ∧ ∀ x, S'.br (ψ x) = ε (S.br x))
+    (φ : G.induce {v | IsKept G r E v} ≃g G'.induce {v | IsKept G' r' E' v})
     (hr : (φ ⟨r, .inl rfl⟩).1 = r') :
     ∃ ψ : G ≃g G', ∀ v : {v | IsKept G r E v}, ψ v.1 = (φ v).1 := by
   have hN : ∀ p q : Leaf G r E, G'.Adj (leafEquiv φ hr p).1 (leafEquiv φ hr q).1 ↔ G.Adj p.1 q.1 :=
@@ -256,10 +301,9 @@ theorem extends_iso (hG : Moore G k) (hG' : Moore G' k) (hE : ∀ e ∈ E, G.Adj
       have e : w = (φ ⟨u, hu⟩).1 := (congrArg Subtype.val huw).symm
       subst e
       exact h u hu (φ.map_rel_iff.1 h3) (φ.map_rel_iff.1 h4)
-  have hN' : Nonempty (Leaf G r E) := leaf_nonempty hG hE (by omega) hk
-  obtain ⟨ψ, ε, hI, hM, hb⟩ := (sys hG hE (t := k - #E) rfl).unique
-    ((sys hG' hE' (t := k - #E) (by rw [hc])).pull (leafEquiv φ hr) hJ hN)
-    (by simpa using hc) (by simp only [Fintype.card_coe]; omega) (by simp only [Fintype.card_coe]; omega)
+  obtain ⟨ψ, ε, hI, hM, hb⟩ := U (sys hG hE (t := k - #E) rfl)
+    ((sys hG' hE' (t := k - #E) (by rw [hc])).pull (leafEquiv φ hr) hJ hN) (sys_tight hG hE rfl)
+    ((sys_tight hG' hE' _).pull (leafEquiv φ hr) hJ hN)
   have hI : ∀ (x : Lost G r E) (p : Leaf G r E), G'.Adj (ψ x).1 (leafEquiv φ hr p).1 ↔ G.Adj x.1 p.1 := hI
   have hM : ∀ x y : Lost G r E, G'.Adj (ψ x).1 (ψ y).1 ↔ G.Adj x.1 y.1 := hM
   have hb : ∀ x : Lost G r E, brr hG' hE' (ψ x) = ε (brr hG hE x) := hb
@@ -344,6 +388,18 @@ theorem extends_iso (hG : Moore G k) (hG' : Moore G' k) (hE : ∀ e ∈ E, G.Adj
     obtain ⟨a, ha, h4⟩ := mem_image.1 h3
     rw [← inj h4]; simpa using ha
   exact ⟨⟨Equiv.ofBijective F ⟨inj, surj⟩, fun {u v} => ⟨back u v, hom u v⟩⟩, fun v => F1 v.1 v.2⟩
+
+/-- **Main theorem.** Let `G` and `G'` be Moore graphs of degree `k`. Erase `m` whole branches at a
+vertex of each, where `m + (m-1)² ≤ k` and `2m < k`. Every isomorphism between the kept parts which
+maps root to root extends to an isomorphism of the whole graphs. -/
+theorem extends_iso (hG : Moore G k) (hG' : Moore G' k) (hE : ∀ e ∈ E, G.Adj r e)
+    (hE' : ∀ e ∈ E', G'.Adj r' e) (hc : #E = #E') (hk : 2 ≤ k) (h1 : #E + (#E - 1) ^ 2 ≤ k)
+    (h2 : 2 * #E < k) (φ : G.induce {v | IsKept G r E v} ≃g G'.induce {v | IsKept G' r' E' v})
+    (hr : (φ ⟨r, .inl rfl⟩).1 = r') :
+    ∃ ψ : G ≃g G', ∀ v : {v | IsKept G r E v}, ψ v.1 = (φ v).1 :=
+  have hN' : Nonempty (Leaf G r E) := leaf_nonempty hG hE (by omega) hk
+  extends_of hG hG' hE hE' hc hk (by omega) (fun S S' _ _ => S.unique S' (by simpa using hc)
+    (by simp only [Fintype.card_coe]; omega) (by simp only [Fintype.card_coe]; omega)) φ hr
 
 /-- **Symmetries extend.** -/
 theorem extends_aut (hG : Moore G k) (hE : ∀ e ∈ E, G.Adj r e) (hk : 2 ≤ k)
