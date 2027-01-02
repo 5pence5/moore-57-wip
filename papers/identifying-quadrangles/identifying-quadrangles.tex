@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Small identifying sets in generalised quadrangles},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 25}
+\fancyhead[R]{\small\sffamily\color{ink}Identifying sets in generalised quadrangles}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Small identifying sets in\\generalised quadrangles\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We improve three published upper bounds on sets that tell the vertices of a generalised quadrangle apart. The incidence graph of $W(q)$ has metric dimension at most $6q-6$ for even $q\ge4$ and at most $7q-7$ for odd $q\ge5$; the bounds of Bartoli, H\'eger, Kiss and Tak\'ats were $8q$ and $8q-1$. The same graph has an identifying code of size $4q^2+4$ for even $q$ and $4q^2+q+1$ for odd $q$, where Beke had about $5q^2$. With Beke's lower bound the least size is $4q^2+O(q)$. The collinearity graph of the Hermitian quadrangle $H(4,q^2)$ has an identifying code of at most $6q^2$ points, where Beke had $(13q^2+13)/2$. The main arguments have been proved in the proof assistant Lean.
+\end{abstract}
+
+\section{Results}
+
+A \emph{generalised quadrangle} of order $(s,t)$ consists of points and lines. Each line has $s+1$ points, each point is on $t+1$ lines, and two points are on at most one common line. If a point $x$ is not on a line $\ell$, exactly one point of $\ell$ is collinear with $x$. We call it the \emph{foot} of $x$ on $\ell$. There are $(s+1)(st+1)$ points and $(t+1)(st+1)$ lines. We write $x\sim y$ if $x$ and $y$ are collinear, and count $x\sim x$. The \emph{incidence graph} has the points and lines as vertices, with a point joined to the lines through it. The \emph{collinearity graph} has the points as vertices.
+
+Let $G$ be a graph. A set $S$ of vertices is \emph{resolving} if the distances to the members of $S$ determine every vertex, and the \emph{metric dimension} $\mu(G)$ is the least size of such a set. A set $C$ is an \emph{identifying code} if the sets $N[v]\cap C$ are distinct and nonempty, where $N[v]$ consists of $v$ and its neighbours. Its least size is $\gamma(G)$.
+
+We use the quadrangle $W(q)$ of order $(q,q)$, formed by the points of $PG(3,q)$ and the totally isotropic lines of a symplectic form. The others are $T_2^*(O)$ of order $(q-1,q+1)$ for even $q$, and $H(4,q^2)$ of order $(q^2,q^3)$.
+
+\begin{theorem}\label{thm:res}
+Let $G$ be the incidence graph of $W(q)$. Then $\mu(G)\le 6q-6$ if $q\ge4$ is even, and $\mu(G)\le7q-7$ if $q\ge5$ is odd.
+\end{theorem}
+
+\begin{theorem}\label{thm:inc}
+Let $G$ be the incidence graph of $W(q)$. Then $\gamma(G)\le4q^2+4$ if $q$ is even, and $\gamma(G)\le 4q^2+q+1$ if $q$ is odd. If $G$ is the incidence graph of $T_2^*(O)$, with $q\ge4$ even, then $\gamma(G)\le4q^2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:herm}
+Let $G$ be the collinearity graph of $H(4,q^2)$. Then $\gamma(G)\le6q^2$.
+\end{theorem}
+
+\begin{center}\footnotesize
+\begin{tabular}{llll}
+\toprule
+quantity & lower bound & earlier upper bound & here\\
+\midrule
+$\mu$, $W(q)$, $q$ even & $6q-27$ \cite{BHKT} & $8q$ \cite{BHKT} & $6q-6$\\
+$\mu$, $W(q)$, $q$ odd & $6q-27$ \cite{BHKT} & $8q-1$ \cite{BHKT} & $7q-7$\\
+$\gamma$, incidence graph, $W(q)$ & $4q^2-16q+84-\frac{416}{q+5}$ \cite{Bek} & about $5q^2$ \cite{Bek} & $4q^2+4$ or $4q^2+q+1$\\
+$\gamma$, incidence graph, $T_2^*(O)$ & $\frac{4q^3(q+2)}{q^2+6q+4}$ \cite{Bek} & about $5q^2$ \cite{Bek} & $4q^2$\\
+$\gamma$, collinearity graph, $H(4,q^2)$ & $4q^2-11q+1$ \cite{Bek} & $(13q^2+13)/2$ \cite{Bek} & $6q^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The earlier upper bounds of \cite{Bek} hold for every quadrangle of the given order. For $H(4,q^2)$ the bound before \cite{Bek} was $8q^2+q-5$ \cite{HKNS}.
+
+\section{Resolving sets}
+
+For a set $X$ of points let $X^\perp$ be the set of points collinear with every member of $X$. A point $O$ is \emph{regular} if $|\{O,T\}^{\perp\perp}|=t+1$ for every $T\not\sim O$, and \emph{antiregular} if $|\{O,T,T'\}^\perp|\le2$ for all pairwise noncollinear $O,T,T'$. The same words are used for lines. All points of $W(q)$ are regular. Its lines are all regular for even $q$ and all antiregular for odd $q$ \cite{PT}. So Theorem~\ref{thm:res} follows from the next one.
+
+\begin{theorem}\label{thm:chain}
+\textup{(a)} A quadrangle of order $(q,q)$, $q\ge3$, with a regular point and a regular line has an incidence graph with $\mu\le6q-6$. \textup{(b)} If it has a regular point on an antiregular line and $q\ge4$, then $\mu\le7q-7$.
+\end{theorem}
+
+Both parts use a chain $b,O,a,A,m,B$ of lines and points in which consecutive members are incident and nothing repeats. In (a) the chain can be chosen so that $O$ or $A$ is a regular point and $a$ or $m$ a regular line. In (b) it starts from the given $O$ and $a$.
+
+\paragraph{The set for (a).} Take all points of $b$, $a$ and $m$ except $O$, $A$, one more point of $b$ and one more point of $m$. Take all lines through $O$, $A$ and $B$ except $a$, $m$, one more line through $O$ and one more through $B$. These are $3(q-1)$ points and $3(q-1)$ lines, and the description is self-dual. The distances from a point $T$ say which chosen points are collinear with $T$ and which chosen lines contain $T$. So it suffices to tell points apart, and lines follow by duality.
+
+\begin{proof}[Main step for \textup{(a)}]
+Let $T$ be on none of $b,a,m$, with feet $x,y,z$ on them, and let $T'\ne T$ have the same feet. Suppose first that $T$ is collinear with neither $O$ nor $A$. If $O$ is regular, then $O,T,T'$ are all collinear with $x$ and $y$, so every point collinear with $T$ and $T'$ is collinear with $O$. In particular $z\sim O$. The only point of $m$ collinear with $O$ is $A$, so $z=A$ and $T\sim A$, a contradiction. If $A$ is regular, use $y$ and $z$ to get $x\sim A$, so $x=O$, again a contradiction.
+
+Now let $T\sim O$. Then the feet of $T$ on $b$ and $a$ are both $O$, and do not show which line through $O$ contains $T$. The chosen lines through $O$ do show it, and the foot $z$ then fixes $T$. The case $T\sim A$ is the same with $b$ in place of $m$.
+\end{proof}
+
+The lines through $O$ and $A$ are in the set anyway, to tell lines apart. The construction in \cite{BHKT} used a further line of points for the last step. The omitted points and lines, and the points of $b$, $a$ and $m$ themselves, are dealt with in the Lean proof.
+
+\paragraph{The set for (b).} Let $X$ be a third point of $a$. Take the points of $b$ except $O$, of $a$ except $O,A,X$, and of $m$ except $A$ and one more point $m_1$. Take the lines through $O,A,X,B$ except $a$, $m$ and one more line at each of $O,X,B$. These are $3q-3$ points and $4q-4$ lines. Points are told apart as in (a), since $O$ is regular. For lines, suppose that $\ell\ne\ell'$ do not meet $a$ and meet the same lines through $O$, $A$ and $X$. Then three lines meet all of $a,\ell,\ell'$, which antiregularity forbids. This part is the semi-resolving set of \cite{BHKT}. Lines that meet $a$ are told apart with the help of the chosen points and the lines through $B$. The point $m_1$ must avoid at most one bad choice. The full proof is in Lean.
+
+\section{Identifying codes of incidence graphs}\label{sec:inc}
+
+An \emph{$m$-ovoid} is a set of points meeting every line in exactly $m$ points. Dually, an \emph{$m$-cover} is a set of lines with exactly $m$ through every point. A $1$-ovoid is an ovoid, and a $1$-cover is a spread.
+
+\begin{lemma}\label{lem:size}
+In a quadrangle of order $(s,t)$ an $m$-ovoid has $m(st+1)$ points and an $m$-cover has $m(st+1)$ lines.
+\end{lemma}
+\begin{proof}
+Fix a line $\ell$ and an $m$-ovoid $A$. A point of $A$ off $\ell$ lies on exactly one line that meets $\ell$. Counting over the $(s+1)t$ lines that meet $\ell$, $|A\setminus\ell|=(s+1)tm-t|A\cap\ell|=stm$. The second statement is dual.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+In a quadrangle of order $(s,t)$, a $2$-ovoid $A$ and a $2$-cover $B$ form an identifying code $A\cup B$ of the incidence graph, of size $4(st+1)$.
+\end{proposition}
+\begin{proof}
+Two points determine the line through them, so the points of $A$ tell lines apart. Dually the lines of $B$ tell points apart. For a line $\ell$ the set $N[\ell]$ contains two points of $A$. For a point $x$ the set $N[x]$ contains at most one, namely $x$. So no line is confused with a point, and no trace is empty.
+\end{proof}
+
+\begin{proposition}\label{prop:repair}
+Let $s\ge2$. Suppose a quadrangle of order $(s,t)$ has a $2$-ovoid $A$ and two spreads sharing exactly one line $\ell_0$. Then its incidence graph has an identifying code of size $4st+s+1$.
+\end{proposition}
+\begin{proof}
+Let $B$ be the union of the spreads. Every point off $\ell_0$ is on two lines of $B$, and the points of $\ell_0$ are on $\ell_0$ only. Add to $A$ all but one of the $s-1$ points of $\ell_0$ outside $A$. Then at most one point of $\ell_0$ is outside the enlarged set, so the points of $\ell_0$ are told apart. The rest of the proof is as before. The size is $2(st+1)+(s-2)+2(st+1)-1$.
+\end{proof}
+
+It is known that $W(q)$ has $2$-ovoids \cite{BLP,CCEM}. We give a short proof for all $q$ together. Take $GF(q^4)$ as the vector space over $GF(q)$, with the form $\operatorname{Tr}(a\,x\,y^{q^2})$, where $a^{q^2}=-a\ne0$. For even $q$ take $a=1$. Put $N(x)=x^{q^2+1}\in GF(q^2)$. The points fall into $q+1$ classes of $q^2+1$ points each, according to $c=N(x)^{q-1}$, which satisfies $c^{q+1}=1$. Put $K=a^{2-2q}$.
+
+\begin{lemma}\label{lem:classes}
+If $cc'=K$ and $c\ne c'$, the union of the classes $c$ and $c'$ is a $2$-ovoid of $W(q)$. For odd $q$ these pairs use every class.
+\end{lemma}
+\begin{proof}
+Consider a totally isotropic line, spanned by $x$ and $y$. Put $z=xy^{q^2}$ and $\bar z=z^{q^2}$. On this line $N$ is the binary form $F=As^2+Bt^2+Tst$ with $A=N(x)$, $B=N(y)$ and $T=z+\bar z$. Let $\sigma$ raise coefficients to the power $q$. The points of class $c$ on the line are the zeros of $F^\sigma-cF$.
+
+\emph{Odd $q$.} Put $d=a(z-\bar z)=az+(az)^{q^2}$. This lies in $GF(q^2)$, and $d^q=-d$ because $x$ and $y$ are perpendicular. So $D=T^2-4AB$ satisfies $a^2D=d^2\in GF(q)$, whence $D^q=KD$. Choose $w\in GF(q^2)$ with $w^{q-1}=-c$. Then $w(F^\sigma-cF)$ has coefficients in $GF(q)$. Its discriminant is $e=w^2P(c)$, where $P(c)=D^q-2cE+c^2D$ for some $E$ depending only on $F$.
+
+This form is not identically zero. Otherwise $F=hG$ for some $h\in GF(q^2)$ and a form $G$ over $GF(q)$ without zeros. The discriminant $g$ of $G$ is not $0$, and $a^2h^2g\in GF(q)$. Elements of $GF(q)$ are squares in $GF(q^2)$, so $a^2$ would be a square in $GF(q^2)$ and $a$ would lie in $GF(q^2)$. This is false, as $a^{q^2}=-a$. So the line has two, one or no points of class $c$ according as $e$ is a nonzero square, zero or a nonsquare in $GF(q)$.
+
+For $c'=K/c$ we have $P(c')=(K/c^2)P(c)$. If $w'$ and $e'$ belong to $c'$, then $(ww')^{q-1}=K$, so $ww'=ra^{-2}$ with $r\in GF(q)^*$. Let $n$ be the norm from $GF(q^2)$ to $GF(q)$. Since $c^2w^4=n(w)^2$ and $a^{-4}K=n(a^2)^{-1}$,
+\[
+ee'=(ww')^2\,\frac{K}{c^2}\,P(c)^2=\frac{r^2e^2}{n(w)^2\,n(a^2)} .
+\]
+As $a^2$ is a nonsquare in $GF(q^2)$, $n(a^2)$ is a nonsquare in $GF(q)$. So either $e=e'=0$, and each class has one point on the line, or exactly one of $e,e'$ is a square, and the classes have two points and none. Finally $c^2=K$ would give $c=\pm a^{1-q}$ and $c^{q+1}=a^{1-q^2}=-1$, so $c\ne c'$ always.
+
+\emph{Even $q$.} Now $K=1$, and $T\in GF(q)$ because $x$ and $y$ are perpendicular. Let $c\ne1$ and write $c=u^{1-q}$ with $u+u^q=1$. Let $\operatorname{tr}$ be the trace from $GF(q^2)$ to $GF(q)$. The points of class $c$ are the zeros of $\operatorname{tr}(uA)s^2+\operatorname{tr}(uB)t^2+Tst$, and $c'=1/c$ corresponds to $u+1$. Suppose $T\ne0$. Then $z\notin GF(q^2)$ is a root of $X^2+TX+AB$, so $AB/T^2$ has absolute trace $1$. One computes
+\[
+\operatorname{tr}(uA)\operatorname{tr}(uB)+\operatorname{tr}((u+1)A)\operatorname{tr}((u+1)B)=\operatorname{tr}(AB).
+\]
+So one of the two forms has two zeros on the line and the other has none. If $T=0$, each form is the square of a linear form and has one zero, unless it vanishes identically. In that case $A/B$ lies in $GF(q)$, where it is a square, and $F$ has a zero on the line, which is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inc}]
+\emph{$W(q)$, $q$ even.} This quadrangle is self-dual \cite{PT}, so it has a $2$-cover as well. Use Proposition~\ref{prop:two}.
+
+\emph{$W(q)$, $q$ odd.} The dual of $W(q)$ is the quadrangle $Q(4,q)$ of points and lines of a parabolic quadric in $PG(4,q)$ \cite{PT}. So we need two ovoids of $Q(4,q)$ sharing one point. Let $R$ be a point of the quadric, and $\pi$ a plane through $R$ in the tangent space at $R$ that meets the quadric only in $R$. Of the $q+1$ hyperplanes through $\pi$, $q$ are not the tangent space at $R$. Such a hyperplane meets the quadric in an elliptic quadric. Otherwise the section would be a hyperbolic quadric or a cone with a vertex other than $R$, and its tangent plane at $R$, which is $\pi$, would contain a line of the quadric. An elliptic section is an ovoid. Two such sections share only the points of the quadric in $\pi$, that is, $R$. Use Proposition~\ref{prop:repair}.
+
+\emph{$T_2^*(O)$.} The points are those of $AG(3,q)$, and the lines are those whose point at infinity is on a hyperoval $O$. Two parallel planes whose common line at infinity misses $O$ form a $2$-ovoid. Two parallel classes of lines form a $2$-cover. Use Proposition~\ref{prop:two}.
+\end{proof}
+
+\section{Six lines of the Hermitian quadrangle}
+
+Beke \cite{Bek} takes six random lines. About $q^2/2$ pairs of points are then expected to have the same traces, and he repairs each pair with one more point. But these pairs come in bunches. If $x\not\sim y$ have the same neighbour $u$ on a line, then all points of $\{x,y\}^{\perp\perp}$ are collinear with $u$. We count these spans in place of pairs.
+
+\begin{theorem}\label{thm:six}
+Let $q\ge4$. In a quadrangle of order $(q^2,q^3)$ suppose that $|\{x,y\}^{\perp\perp}|\ge q+1$ for all $x\not\sim y$. Then its collinearity graph has an identifying code with at most $6q^2$ points.
+\end{theorem}
+\begin{proof}
+Say that a line \emph{confuses} $x$ and $y$ if it contains a point collinear with both. If $x$ and $y$ have the same neighbours on a line, it confuses them. If $x\not\sim y$, at most $(q^3+1)^2$ lines confuse them, since $x$ and $y$ have $q^3+1$ common neighbours. If $x\sim y$ and $x\ne y$, their common neighbours are the points of the line $xy$, and at most $(q^2+1)(q^3+1)$ lines confuse them.
+
+Suppose every choice of six lines $(\ell_1,\dots,\ell_6)$ leaves two different points confused by all six. If a line confuses $x\not\sim y$, it confuses any two points of $\{x,y\}^{\perp\perp}$, and different points of this set are not collinear. So each choice leaves at least $(q+1)q$ ordered noncollinear pairs, or a collinear pair. Let $v=(q^2+1)(q^5+1)$ and $\beta=(q^3+1)(q^5+1)$ be the numbers of points and lines. Counting choices and pairs,
+\[
+q(q+1)\,\beta^6\le v^2(q^3+1)^{12}+q(q+1)\,v^2\bigl((q^2+1)(q^3+1)\bigr)^6 .
+\]
+This is false for $q\ge4$. So for some six lines, no two points have the same neighbours on all of them.
+
+Now drop one point $z_i$ from each $\ell_i$. The points with no neighbour among the remaining points of $\ell_i$ are exactly those off $\ell_i$ with foot $z_i$, so points are still told apart. A point is left with no neighbour at all only if it is on no $\ell_i$ and its feet are $z_1,\dots,z_6$. So each point rules out at most one choice of $(z_1,\dots,z_6)$. There are $(q^2+1)^6>v$ choices, and some choice leaves no such point.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:herm}]
+The points and lines of $H(4,q^2)$ are those of a Hermitian variety in $PG(4,q^2)$, and collinearity is perpendicularity. If $x\not\sim y$, the line of $PG(4,q^2)$ through them meets the variety in $q+1$ points, all perpendicular to $\{x,y\}^\perp$. So Theorem~\ref{thm:six} applies for $q\ge4$. For $q=2$ and $q=3$ a computer search gives six lines and codes of $24$ and $54$ points. They were tested on all $165$ and $2440$ points.
+\end{proof}
+
+\section{What was checked}
+
+Theorem~\ref{thm:chain}, Lemma~\ref{lem:size}, Propositions~\ref{prop:two} and~\ref{prop:repair} and Theorem~\ref{thm:six} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The proofs assume no unproved statement and use only the three standard axioms of Lean. They are about abstract quadrangles. The facts about $W(q)$, $Q(4,q)$, $T_2^*(O)$ and $H(4,q^2)$, including Lemma~\ref{lem:classes}, are not in Lean.
+
+The Lean files and the programs are supplied with this note. The programs built the sets and tested the definitions directly. For Theorem~\ref{thm:res} this was done at $q=3,4,5,7,8,9$, for $W(q)$ in Theorem~\ref{thm:inc} at $q=3,4,5,7$, for $T_2^*(O)$ at $q=4,8$, and for Theorem~\ref{thm:herm} at $q=2,3,4$.
+
+\section{Open questions}
+
+The bound in Theorem~\ref{thm:chain}(a) is not always sharp. At $q=4$ it gives $18$, and a computer search found a resolving set of $17$ vertices. For odd $q$ we do not know whether $\mu$ is closer to $6q$ or to $7q$. For incidence graphs of quadrangles of order $(q,q^2)$ the bounds of \cite{Bek} are about $4q^3$ and $5q^3$, and we do not know which is nearer the truth. For $H(4,q^2)$ the gap between $4q^2$ and $6q^2$ remains.
+
+\begin{thebibliography}{9}
+\bibitem{BLP} J.~Bamberg, M.~Law and T.~Penttila, \href{https://doi.org/10.1007/s00493-009-2179-x}{Tight sets and $m$-ovoids of generalised quadrangles}, \emph{Combinatorica} 29 (2009), 1--17.
+\bibitem{BHKT} D.~Bartoli, T.~H\'eger, G.~Kiss and M.~Tak\'ats, \href{https://arxiv.org/abs/1706.06583}{On the metric dimension of affine planes, biaffine planes and generalized quadrangles}, \emph{Australas. J. Combin.} 72 (2018), 226--248.
+\bibitem{Bek} \'A.~Beke, \href{https://arxiv.org/abs/2612.06483}{New results on identifying codes in generalized quadrangles}, preprint, 2026.
+\bibitem{CCEM} A.~Cossidente, C.~Culbert, G.~L. Ebert and G.~Marino, On $m$-ovoids of $W_3(q)$, \emph{Finite Fields Appl.} 14 (2008), 76--84.
+\bibitem{HKNS} T.~H\'eger, G.~Kiss, A.~Naki\'c and L.~Storme, \href{https://doi.org/10.1007/s00022-023-00707-0}{Identifying codes for generalized quadrangles}, \emph{J. Geom.} 115 (2024), article 9.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{PT} S.~E. Payne and J.~A. Thas, \emph{Finite Generalized Quadrangles}, 2nd ed., European Mathematical Society, 2009.
+\end{thebibliography}
+
+\end{document}
