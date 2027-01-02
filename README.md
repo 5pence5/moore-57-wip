@@ -41,7 +41,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39 and 40, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41 and 42, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -70,6 +70,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 39. Vertex-transitive graphs in Conway's family | Conway asked for a graph on 99 vertices where adjacent vertices have one common neighbour and all others have two. Such graphs can only have 9, 99, 243, 6,273 or 494,019 vertices. Which of them can look the same from every vertex? Only those with 9 or 243. Also settles one open table entry and six sizes of mixed Moore graph. | [PDF](papers/vertex-transitive/vertex-transitive.pdf) · [Source and checks](papers/vertex-transitive/) · [Lean proof of the main steps](papers/vertex-transitive/lean/) |
 | 40. Erased vertices of strongly regular graphs | How many erased vertices can always be restored in only one way, and which larger sets can? One inequality answers the first question for all strongly regular graphs and gives 111 at degree 57. Sets of any size can be restored if no vertex has many neighbours in them. | [PDF](papers/strongly-regular-erased/strongly-regular-erased.pdf) · [Source and checks](papers/strongly-regular-erased/) · [Lean proof](papers/strongly-regular-erased/lean/) |
 | 41. Permutation codes of distance n − 1 | How many permutations of n symbols can be chosen so that any two agree in at most one position? At least n^(1.1−ε) for large n, where the bound from 2020 was n^1.0797. The proof uses a published theorem on primes in short intervals and the linear sieve. | [PDF](papers/permutation-codes/permutation-codes.pdf) · [Source](papers/permutation-codes/) · [Lean proof from one stated number-theory input](papers/permutation-codes/lean/) |
+| 42. The Petersen graph is not countable | Must a graph without 4-cycles contain about as many copies of a fixed graph as its edge densities predict? Conlon, Fox, Sudakov and Zhao asked in 2021 about the Petersen graph and the dodecahedron. It fails for the Petersen graph and for three more graphs that come from theorems of plane geometry. The dodecahedron is still open. | [PDF](papers/counting-petersen/counting-petersen.pdf) · [Source](papers/counting-petersen/) · [Lean proof](papers/counting-petersen/lean/) |
 
 ## A question to work on
 
