@@ -49,7 +49,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 15. Independent sets just below the Hoffman bound | When must the largest independent set in a strongly regular graph be smaller than the standard limits allow? | [PDF](papers/independent-sets/independent-sets.pdf) · [Source and checks](papers/independent-sets/) · [Lean proof](papers/independent-sets/lean/) |
 | 16. Graphs that take turns | What if several graphs take turns, each joining the pairs with no common neighbour in the one before? | [PDF](papers/alternating-graphs/alternating-graphs.pdf) · [Source and checks](papers/alternating-graphs/) · [Lean proof](papers/alternating-graphs/lean/) |
 | 17. Automorphisms of order two | When must a symmetry of order two of a strongly regular graph fix a vertex? And which groups can give such a graph? | [PDF](papers/order-two/order-two.pdf) · [Source and checks](papers/order-two/) · [Lean proof](papers/order-two/lean/) |
-| 20. Hamilton cycles | Which connected strongly regular graphs have no cycle through all vertices? Only the Petersen graph, as Brouwer and Haemers conjectured in 2008. | [PDF](papers/hamilton-cycles/hamilton-cycles.pdf) · [Source and checks](papers/hamilton-cycles/) |
+| 20. Hamilton cycles | When do few common neighbours force a cycle through all vertices? An explicit condition for every graph. Among connected strongly regular graphs only the Petersen graph has no such cycle, as Brouwer and Haemers conjectured in 2008. | [PDF](papers/hamilton-cycles/hamilton-cycles.pdf) · [Source and checks](papers/hamilton-cycles/) · [Lean proof](papers/hamilton-cycles/lean/) |
 | 24. Close graphs, designs and quadrangles | When must two graphs or designs that agree almost everywhere be the same? For quadrangles of large order (q,q), when they differ in fewer than q³/150 incidences. | [PDF](papers/close-families/close-families.pdf) · [Source and checks](papers/close-families/) · [Lean proof](papers/close-families/lean/) |
 | 25. Small identifying sets in quadrangles | How few points and lines let you recognise every vertex of a generalised quadrangle? Three published upper bounds are improved. | [PDF](papers/identifying-quadrangles/identifying-quadrangles.pdf) · [Source and checks](papers/identifying-quadrangles/) · [Lean proof of the main steps](papers/identifying-quadrangles/lean/) |
 
@@ -69,7 +69,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all thirty-five scripts, the NumPy or SymPy dependency for sixteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all thirty-six scripts, the NumPy or SymPy dependency for sixteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

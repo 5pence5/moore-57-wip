@@ -63,7 +63,7 @@ def lemma2():
                     assert pattern(b, aw, first, 1, q, i, q2, i2, 1), (b, aw, first, q, i, q2, i2)
                     n += 1
     assert not pattern(3, 1, 0, 1, 1, 0, 2, 1, 0)        # without the edge zz' there is none
-    print('Lemma 3.2:', n, 'patterns, a Hamilton cycle in each')
+    print('Lemma 4.2:', n, 'patterns, a Hamilton cycle in each')
 
 def lemma3():
     n = 0
@@ -71,10 +71,10 @@ def lemma3():
         for aw, first in places(b):
             got = pattern(b, aw, first, 2, 1 % b, 0, (aw + 1) % b, aw, 2)
             assert got == (not (aw == 0 and not first)); n += 1
-    print('Proposition 6.5, neighbours of a pair:', n, 'patterns; second zero of a full pair: only earlier zeros of its own arc remain')
+    print('Proposition 7.5, neighbours of a pair:', n, 'patterns; second zero of a full pair: only earlier zeros of its own arc remain')
 
 def switches():
-    """The five cycles in the proof of Lemma 3.1, carried out on every cyclic order that they are used for."""
+    """The five cycles in the proof of Lemma 4.1, carried out on every cyclic order that they are used for."""
     n = 0
     for order, steps in (('zPpZ', "z+ >aP h ap <sP Z+ >z Z <sp"), ('zPZp', "z+ >aP h ap <Z+ sP >Z z <sp"),
                          ('ZPzq', "Z+ >aP h aq <z Z <sq z- <sP"), ('ZzPq', "Z+ >z- sq >Z z >aP h aq <sP"),
@@ -94,10 +94,10 @@ def switches():
         for x, y in zip(walk, walk[1:] + walk[:1]):
             assert 'h' in (x, y) or (at[x] - at[y]) % L in (1, L - 1) or frozenset((x, y)) in new, (order, x, y)
         n += 1
-    print('Lemma 3.1:', n, 'cycles followed step by step')
+    print('Lemma 4.1:', n, 'cycles followed step by step')
 
 def theorem(K=700):
-    """The inequality of Proposition 4.2 against all feasible parameters with mu >= 2, 2k < v, k <= K."""
+    """The inequality of Proposition 5.2 against all feasible parameters with mu >= 2, 2k < v, k <= K."""
     left = []; n = 0
     for mu in range(2, 41):
         for r in range(1, K):
@@ -114,7 +114,7 @@ def theorem(K=700):
                 ok = L > v + al - 4
                 if mu == 2 and l == 0 and k >= 12: ok = ok or L + F(2 * (k + 1), 3) > v + al - 2
                 if not ok: left.append((v, k, l, mu))
-    print('Proposition 4.2:', n, 'parameter sets; left for section 6:', left)
+    print('Proposition 5.2:', n, 'parameter sets; left for section 7:', left)
     assert left == [(16, 5, 0, 2), (56, 10, 0, 2), (352, 26, 0, 2)]
 
 def certificate(W, u, c1, c2, den):

@@ -52,7 +52,10 @@ CHECKS = {
     ),
     "robber": ("papers/telling-apart/check_robber.py",),
     "dense": ("papers/dense-pieces/check_dense.py",),
-    "hamilton": ("papers/hamilton-cycles/check_cycles.py",),
+    "hamilton": (
+        "papers/hamilton-cycles/check_cycles.py",
+        "papers/hamilton-cycles/games729/check.py",
+    ),
     "families": (
         "papers/close-families/check_steps.py",
         "papers/close-families/check_pairs.py",
