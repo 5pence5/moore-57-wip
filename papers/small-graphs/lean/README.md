@@ -1,6 +1,6 @@
 # Lean proof of paper 19
 
-This directory proves Theorem 1.1, parts 1 to 3 of Theorem 1.2, Theorem 1.3, and Propositions 4.2 and 4.3 of
+This directory proves Theorem 1.1, parts 1 to 3 of Theorem 1.2, Theorems 1.3, 1.4 and 1.5, and Propositions 4.2, 4.3 and 10.2 of
 [Small graphs that a Moore graph of degree 57 must contain](../small-graphs.pdf), from the definition of the graph alone.
 **Part 4 of Theorem 1.2, on 14 vertices, is not fully proved in Lean.** Lean checks that 368 listed graphs occur. That these and the graphs covered
 by the two rules are all but 22 of the 347,160 rests on the programs in [`../rules`](../rules/).
@@ -19,6 +19,13 @@ no added axiom and no unproved hypothesis. `Check.lean` and `CheckForced.lean` p
 | Lemmas 2.1 and 2.2 | `Moore.put_back`, `Moore.attach` | `Forced/Apart.lean` |
 | Theorem 1.3, any degree | `Moore.long_cycle` | `LongCycle.lean` |
 | Theorem 1.3, degree 57 | `long_cycle_57` | `LongCycle.lean` |
+| Theorem 1.4, part 1 | `Forced.patterns_31` | `Forced/Large.lean` |
+| Theorem 1.4, part 2 | `Forced.patterns_22` | `Forced/Large.lean` |
+| Theorem 1.5, part 1 | `Near.at_least`, `Near.occurs` | `NearExtremal.lean`, with `Sparse1` to `Sparse4` |
+| Theorem 1.5, part 2, and regular graphs | `Near.exactly`, `Near.regular` | `NearExtremal.lean` |
+| Theorem 1.5, last part | `Near.sharp` | `NearSharp.lean` |
+| Lemma 10.1 | `Near.peel_two`, `Near.peel_none` | `Sparse1.lean` |
+| Proposition 10.2 | `Polarity.closes`, `Polarity.no_induced_minusEdge` | `Polarity.lean` |
 | Proposition 4.2, and the third kind of F₁ minus an edge | `Moore.occurs_F1` | `Pictures.lean` |
 | Proposition 4.3, any degree | `Moore.occurs_F2` | `Count.lean` |
 | Propositions 4.2 and 4.3, degree 57 | `forced_57` | `Count.lean` |
@@ -41,7 +48,7 @@ lake build
 lake env lean Check.lean
 ```
 
-These commands cover Theorem 1.3 and the two propositions. The next one covers Theorems 1.1 and 1.2. It takes about 30 minutes on four cores and needs 12 GB of memory.
+These commands cover Theorems 1.3 and 1.5 and the propositions. The next one covers Theorems 1.1, 1.2 and 1.4. It takes about 30 minutes on four cores and needs 12 GB of memory.
 
 ```sh
 bash build_forced.sh
@@ -50,4 +57,6 @@ bash build_forced.sh
 ## Where the Lean proof differs from the paper
 
 - Proposition 4.3 uses a short identity between two permutations in place of the group of order 120.
+- Lemma 10.1 is proved directly, without the table of largest numbers of edges.
+- In Theorem 1.5 the condition on H is `Near.Three`, where `Near.e H S` counts the lines inside `S`.
 - In `ShortCycles` a cycle of length at most three is written as a walk `w0, ..., w9` through the three branches.

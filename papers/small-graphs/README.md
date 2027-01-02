@@ -1,7 +1,7 @@
 # Programs for paper 19
 
 [Small graphs that a Moore graph of degree 57 must contain](small-graphs.pdf) uses these programs. AI wrote all of them. [`lean/`](lean/) has formal
-proofs of Theorem 1.1, parts 1 to 3 of Theorem 1.2, and Theorem 1.3. Part 4 of Theorem 1.2, on 14 vertices, is only partly in Lean.
+proofs of Theorems 1.1, 1.3, 1.4 and 1.5, and of parts 1 to 3 of Theorem 1.2. Part 4 of Theorem 1.2, on 14 vertices, is only partly in Lean.
 
 | Program | What it does | Needs |
 |---|---|---|
