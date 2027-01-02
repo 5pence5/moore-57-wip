@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Fewer cops on graphs of diameter two},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 38}
+\fancyhead[R]{\small\sffamily\color{ink}Fewer cops on graphs of diameter two}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Nc}[1]{N[#1]}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Fewer cops on graphs\\of diameter two\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In the game of cops and robbers, Wagner showed in 2013 that $\sqrt{2n}$ cops can catch the robber on every connected graph with $n$ vertices that has diameter two, or is bipartite of diameter three. We show that $(2/\sqrt e+o(1))\sqrt n$ cops are enough in both cases, so $1.4143$ becomes $1.2131$. For diameter two, Wagner conjectured $\sqrt n$. The proof fixes the moves of about half of the cops in advance, against all walks of the robber at once. The theorem has been proved in the proof assistant Lean.
+\end{abstract}
+
+\section{The result}
+
+Cops and robbers is played on a connected graph $G$ with $n$ vertices. First each cop chooses a vertex, then the robber chooses one. The two sides then take turns, and the cops move first. In a turn each cop, or the robber, stays or moves to an adjacent vertex. Everybody sees everything. The cops win if a cop reaches the robber's vertex. The \emph{cop number} $c(G)$ is the least number of cops that can always win. The game goes back to Nowakowski and Winkler \cite{NW} and Quilliot \cite{Q}, and the cop number to Aigner and Fromme \cite{AF}.
+
+Meyniel conjectured that $c(G)=O(\sqrt n)$ for every connected graph. The best general bound now known is $n^{3/4}$ up to logarithms, in a recent preprint of Erde \cite{E}. For connected graphs of diameter two, and connected bipartite graphs of diameter three, Lu and Peng \cite{LP} proved $c(G)\le2\sqrt n-1$. Wagner \cite{W} improved this to $\sqrt{2n}$, and conjectured $c(G)\le\sqrt n$ for diameter two.
+
+\begin{theorem}\label{thm:main}
+For every $\eta>0$ there is an $n_0$ such that $c(G)\le(2/\sqrt e+\eta)\sqrt n$ for every graph $G$ with $n\ge n_0$ vertices that is
+\begin{enumerate}
+\item[(a)] connected of diameter at most two, or
+\item[(b)] connected and bipartite of diameter at most three.
+\end{enumerate}
+\end{theorem}
+
+Here $2/\sqrt e=1.2130\ldots$ From below, the polarity graphs of projective planes have diameter two and need at least about $\frac12\sqrt n$ cops \cite{BB}. The incidence graphs of projective planes need about $\sqrt{n/2}$, which bounds (b). The Moore graphs of diameter two have $c(G)=\sqrt{n-1}$ \cite{W}, but they exist only for degrees $2$, $3$, $7$ and perhaps $57$.
+
+\subsection{The idea}
+Put some cops on random vertices for good. Let the others, the guards, each move next to one of the robber's options. At diameter two a cop can always do this in one move. Suppose every vertex has $d$ neighbours and there are $s$ random cops. A given option is free of random cops with probability about $e^{-sd/n}$. So about $de^{-sd/n}\le n/(es)$ options need a guard, and $s+n/(es)$ is least at $s=\sqrt{n/e}$, where it is $2\sqrt{n/e}$.
+
+This only bounds the average number of free options. When neighbourhoods overlap a lot, the true number at some vertex can be much larger than the average, and the robber will go there. So we do not look at one position. We count robber walks of length about $(\ln n)^2$, and choose the cops one by one so that few walks escape all of them. The guards then take the options through which most of these walks go. Erde \cite{E} also fixes cops one by one against all robber walks, and we take that idea from there. In that proof the cops must stop every walk, which costs a logarithm. Here they stop enough of them for the guards to finish.
+
+\section{Diameter two}
+
+Write $\Nc v$ for the set of $v$ and its neighbours. Let $G$ have diameter at most two, and let $n$ be large. Put $\ell=\ln n$ and
+\[
+T=\lceil \ell^2\rceil,\quad D=2\sqrt n\,\ell^2,\quad \kappa=\frac{\sqrt n}{T^2},\quad s_0=\Bigl\lceil\frac{\sqrt n}{\ell}\Bigr\rceil,\quad s=\Bigl\lceil\sqrt{\frac ne}\,\Bigr\rceil,\quad m=\Bigl\lfloor\sqrt{\frac ne}\;e^{2/\ell}\Bigr\rfloor .
+\]
+We use $s_0+s+m+2=(2/\sqrt e+o(1))\sqrt n$ cops. Let $r_0,r_1,\dots$ be the positions of the robber, $r_t$ being the one after $t$ of its turns.
+
+\subsection{Vertices of large degree}
+The first $s_0$ cops never move. We choose their places so that every $v$ with $|\Nc v|\ge D$ has one of them in $\Nc v$. This is possible. A random vertex lies in such an $\Nc v$ with probability at least $D/n$, so some vertex deals with a fraction $D/n$ of the sets that are left. After $s_0$ steps fewer than $ne^{-s_0D/n}\le ne^{-2\ell}<1$ are left. The robber can never go to a vertex $v$ with $|\Nc v|\ge D$.
+
+\subsection{Two chasers}
+One chaser deals with the even $i$ and one with the odd $i$. When the robber has just come to $r_i$, its chaser is within distance two, and moves to a vertex of $\Nc{r_i}$. If the robber now stays, it is caught. So it moves to some $r_{i+1}$, and the chaser moves to $r_i$. If the robber then goes to a vertex of $\Nc{r_i}$, it is caught. So, unless it is to be caught in the next turn, the robber must always choose
+\begin{equation}\label{eq:rule}
+r_{t+1}\text{ adjacent to }r_t,\qquad r_{t+1}\notin \Nc{r_{t-1}}\ \text{ if }t\ge1 .
+\end{equation}
+Call $w=(r_0,\dots,r_T)$ a \emph{walk} if it satisfies \eqref{eq:rule} and $|\Nc{r_t}|< D$ for all $t$. Put
+\[
+d_0=|\Nc{r_0}|,\qquad d_t=|\Nc{r_t}\setminus \Nc{r_{t-1}}|\quad(t\ge1).
+\]
+Two facts are behind the whole proof. First, after $r_0,\dots,r_t$ there are at most $d_t$ choices for $r_{t+1}$. Second,
+\begin{equation}\label{eq:union}
+\Bigl|\bigcup_{t<T}\Nc{r_t}\Bigr|\ \ge\ \sum_{t<T}d_t-\sum_{i+2\le j<T}|\Nc{r_i}\cap \Nc{r_j}| ,
+\end{equation}
+because a vertex of $\Nc{r_j}\setminus \Nc{r_{j-1}}$ that is not new in step $j$ lies in some $\Nc{r_i}$ with $i\le j-2$. So when successive neighbourhoods overlap, the robber is harder to catch, but it has fewer choices by the same amount.
+
+\subsection{Plans}
+A \emph{plan} tells one cop where to be at each time, given the walk of the robber so far. It \emph{catches} $w$ if a robber that follows $w$ comes within distance one of this cop at some time $t\le T$, as the cop then captures it. Put
+\[
+q(w)=\frac1n\Bigl(\sum_{t<T}d_t-T^2\kappa\Bigr)\le\frac{TD}n,\qquad \theta=\frac{2T^3D^2}{\kappa n},\qquad \varepsilon=\theta\,\frac{TD}n .
+\]
+
+\begin{lemma}\label{lem:plan}
+Let $W$ be a set of walks with weights $a_w\ge0$. There is a plan such that the walks in $W$ it catches have total weight at least $\sum_{w\in W}a_w(q(w)-\varepsilon)$.
+\end{lemma}
+\begin{proof}
+Let $A=\sum_{w\in W}a_w$. Call $w$ \emph{overlapping} if $|\Nc{r_i}\cap \Nc{r_j}|\ge\kappa$ for some $i+2\le j<T$.
+
+Suppose first that the overlapping walks have weight at least $\theta A$. Then for some pair $(i,j)$ the walks that overlap at $(i,j)$ have weight at least $\theta A/T^2$. Consider those with $r_i=v$. If $z$ is a random vertex of $\Nc v$, then $z\in \Nc{r_j}$ with probability at least $\kappa/D$. So some $z=z(v)$ lies in $\Nc{r_j}$ for a fraction $\kappa/D$ of their weight. The plan is as follows. The cop waits anywhere until the robber is at $r_i$, and goes to $z(r_i)$ in its next two turns. It is there when the robber comes to $r_{i+2}$, and stays. The weight it catches is at least $\frac{\kappa}{D}\cdot\frac{\theta}{T^2}A=\frac{2TD}nA\ge\sum_wa_wq(w)$.
+
+Suppose now that the overlapping walks have weight less than $\theta A$. Put the cop on a random vertex for good. It catches $w$ with probability at least $\frac1n|\bigcup_{t<T}\Nc{r_t}|$. By \eqref{eq:union} this is at least $q(w)$ if $w$ is not overlapping. The overlapping walks contribute at most $\theta A\cdot TD/n=\varepsilon A$ to $\sum a_wq(w)$. So the expected weight caught is at least $\sum a_wq(w)-\varepsilon A$, and some vertex does at least as well.
+\end{proof}
+
+\begin{lemma}\label{lem:few}
+There are $s$ plans that together catch all but at most $e^{3}\,n\,(n/(es))^T$ walks, if $n$ is large.
+\end{lemma}
+\begin{proof}
+Choose the plans one after the other. When $j$ plans are still to be chosen, including the present one, let $W$ be the set of walks not caught so far and $\Phi_j=\sum_{w\in W}e^{-jq(w)}$. Apply Lemma~\ref{lem:plan} with $a_w=e^{-(j-1)q(w)}$. The walks that remain satisfy
+\[
+\Phi_{j-1}\le\sum_{w\in W}a_w\bigl(1-q(w)+\varepsilon\bigr)\le\sum_{w\in W}a_we^{-q(w)+\varepsilon}=e^\varepsilon\,\Phi_j .
+\]
+So the number $\Phi_0$ of walks that escape all plans is at most
+\[
+e^{s\varepsilon}\sum_we^{-sq(w)}=e^{s\varepsilon+sT^2\kappa/n}\sum_w\prod_{t<T}e^{-(s/n)d_t}.
+\]
+Here $sT^2\kappa/n=s/\sqrt n\le2$, and $s\varepsilon$ is $n^{-1/2}$ times a power of $\ln n$, so at most $1$. In the last sum choose $r_0,r_1,\dots,r_T$ in turn. There are $n$ choices for $r_0$, and at most $d_t$ for $r_{t+1}$, where $d_t$ is already known. So the sum is at most $n\bigl(\max_{x\ge0}xe^{-(s/n)x}\bigr)^T=n(n/(es))^T$.
+\end{proof}
+
+\subsection{The guards}
+Let $s$ cops follow the plans of Lemma~\ref{lem:few}. The last $m$ cops are guards. After $r_0,\dots,r_t$, let the \emph{value} of a vertex $u$ be the number of walks that start with $r_0,\dots,r_t,u$ and escape all plans. In each turn the guards take $m$ vertices next to $r_t$ with the largest values, and each guard moves to a vertex in $\Nc u$ for one of these $u$. It can, as its distance from $u$ is at most two. If the robber goes to a guarded vertex it is caught. If it goes to another vertex $u$, then $m$ options have at least the value of $u$. So the number of walks that escape all plans and agree with the robber so far is divided by at least $m+1$.
+
+At the start this number is at most $e^3n(n/(es))^T\le e^{3+\ell}(n/e)^{T/2}$. We have $m+1>\sqrt{n/e}\,e^{2/\ell}$ and $2T/\ell\ge2\ell>3+\ell$. So after $T$ turns the number is less than $1$, hence $0$. But if the robber has not been caught by then, its own walk escapes all plans. This contradiction proves Theorem~\ref{thm:main}(a).
+
+\section{Bipartite graphs of diameter three}
+
+The same proof works with small changes. Two vertices on one side are at distance at most two. Let $N(v)$ be the set of neighbours of $v$. Now $N(r_t)$ and $N(r_{t+1})$ are disjoint, so we need no chasers. In place of \eqref{eq:rule} we only ask that $r_{t+1}$ is adjacent to $r_t$, we use $N(v)$ for $\Nc v$ throughout, and $d_t=|N(r_t)|$. Four points need care.
+
+\emph{Passes.} One spare cop walks towards the robber. Whenever the robber stays where it is, only the spare cop moves. So the robber can stay only a bounded number of times in a row, and we may count only its real moves.
+
+\emph{Guards.} At each turn of the cops, the guards must be on the side opposite to the robber. Then they are on the side of its options, and can move next to them. After that they are on the side of the robber. When it moves, the sides are right again.
+
+\emph{The start.} All guards start at one vertex. If the robber starts on the same side, every cop but the spare one waits until the robber moves for the first time, and the count starts there.
+
+\emph{Overlapping walks.} If $|N(r_i)\cap N(r_j)|\ge\kappa$, then $r_i$ and $r_j$ are on one side. The waiting cop must be on the other side, to reach $z\in N(r_i)$ in two turns. So we fix this side together with the pair $(i,j)$. This costs a factor $2$, which the definition of $\theta$ leaves room for. This proves Theorem~\ref{thm:main}(b).
+
+\section{What was checked}
+
+Both parts of Theorem~\ref{thm:main} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, from the rules of the game to the limit. The proofs assume no unproved statement and use only the three standard axioms of Lean.
+
+\section{Open questions}
+
+Wagner's conjecture $c(G)\le\sqrt n$ for diameter two remains open. Our count is tight only if nearly every $d_t$ is close to $n/s\approx\sqrt{en}$. In a regular graph with about $\sqrt{en}$ neighbours at each vertex, two vertices have about $e$ common neighbours on average. Then a guard will often be able to move next to two options at once, which the proof does not use. Can this be made to work for all graphs?
+
+Our proof gives no explicit $n_0$ of a useful size. We do not know whether $c(G)\le\frac54\sqrt n$ for all graphs of diameter two, for instance.
+
+\begin{thebibliography}{9}
+\bibitem{AF} M.~Aigner and M.~Fromme, A game of cops and robbers, \emph{Discrete Appl. Math.} 8 (1984), 1--12.
+\bibitem{BB} A.~Bonato and A.~Burgess, Cops and robbers on graphs based on designs, \emph{J. Combin. Des.} 21 (2013), 404--418.
+\bibitem{E} J.~Erde, \href{https://arxiv.org/abs/2611.36721}{A proof of the weak Meyniel conjecture}, preprint, 2026.
+\bibitem{LP} L.~Lu and X.~Peng, On Meyniel's conjecture of the cop number, \emph{J. Graph Theory} 71 (2012), 192--205.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{NW} R.~Nowakowski and P.~Winkler, Vertex-to-vertex pursuit in a graph, \emph{Discrete Math.} 43 (1983), 235--239.
+\bibitem{Q} A.~Quilliot, Jeux et pointes fixes sur les graphes, Th\`ese de 3\`eme cycle, Universit\'e de Paris VI, 1978.
+\bibitem{W} Z.~A. Wagner, \href{https://arxiv.org/abs/1312.7555}{Cops and robbers on diameter two graphs}, \emph{Discrete Math.} 338 (2015), 107--109.
+\end{thebibliography}
+
+\end{document}
