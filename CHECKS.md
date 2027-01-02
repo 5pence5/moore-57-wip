@@ -12,9 +12,9 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All twenty scripts
+## All twenty-one scripts
 
-Five of the scripts use NumPy, and one of them also needs NumPy 2 and SymPy. To run everything in a fresh environment on macOS or Linux, use
+Six of the scripts use NumPy. One of them needs NumPy 2 and SymPy, and another needs SymPy. To run everything in a fresh environment on macOS or Linux, use
 
 ```sh
 python3 -m venv .venv
@@ -42,6 +42,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py pentagons -v` | [Paper 14](papers/pentagon-systems/check_pentagons.py) · Crossing paths in all 1,260 five-cycles of the Hoffman–Singleton graph, the three stored sets of 5-cycles, and a complete search on the 40-vertex graph. Takes about a minute. | Every 5-cycle has 0 or 3 crossing paths, and the 40-vertex graph has exactly 14 systems. |
 | `python3 check.py windows -v` | [Window data](examples/windows/check.py) · Permutations, route counts, pentagons, swaps and the two Petersen-free examples | Every required pair has a unique short route. |
 | `python3 check.py classes -v` | [Parallel classes](examples/parallel-classes/check.py) · Expanded row orbits and exact coverage by two weight systems | After 21 classes, each of the 34,104 remaining pairs has weight 1 in each system. |
+| `python3 check.py turns -v` | [Paper 16](papers/alternating-graphs/check_alternating.py) · The two known solutions, the grid description, the spectrum and triangle count at degree 4, and the algebra for three graphs. Needs NumPy and SymPy. | `all checks passed` |
 
 ## What remains to check by hand
 
@@ -49,12 +50,13 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 - The estimate of the spectrum of $X_{22}$ uses floating point. Its obstruction by counting transversals uses exact integers.
 - The critical-group script checks the arithmetic and a smaller graph. The argument about the two vertex lattices is in the paper.
 - The windows specify only some matchings. The two weight systems for the parallel classes are separate relaxations of a single requirement.
+- The searches in [paper 16](papers/alternating-graphs/search/README.md) at degrees 5 and 6 are not part of `check.py`. The result at degree 6 rests on one program and one solver.
 
 The papers and code are fully AI-generated work in progress. Running the scripts is no substitute for external peer review or formal verification.
 
 ## Lean proofs
 
-Papers 1, 8 and 13 come with formal proofs in Lean 4. The READMEs for [paper 1](papers/petersen-parity/lean/README.md), [paper 8](papers/latin-square-parity/lean/README.md) and [paper 13](papers/close-graphs/lean/README.md) explain what is proved and how to check it. `check.py` does not run them.
+Papers 1, 8, 13 and 16 come with formal proofs in Lean 4. The READMEs for [paper 1](papers/petersen-parity/lean/README.md), [paper 8](papers/latin-square-parity/lean/README.md), [paper 13](papers/close-graphs/lean/README.md) and [paper 16](papers/alternating-graphs/lean/README.md) explain what is proved and how to check it. `check.py` does not run them.
 
 ## Rebuilding a PDF
 
@@ -65,4 +67,4 @@ cd papers/potential-subgraphs
 latexmk -pdf -interaction=nonstopmode -halt-on-error potential-subgraphs.tex
 ```
 
-Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex), [paper 6](papers/rigidity/rigidity.tex), [paper 7](papers/ruling-out/ruling-out.tex), [paper 8](papers/latin-square-parity/latin-square-parity.tex), [paper 9](papers/cycle-lengths/cycle-lengths.tex), [paper 10](papers/projective-planes/projective-planes.tex), [paper 11](papers/planar-planes/planar-planes.tex), [paper 12](papers/three-branches/three-branches.tex), [paper 13](papers/close-graphs/close-graphs.tex) or [paper 14](papers/pentagon-systems/pentagon-systems.tex).
+Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex), [paper 6](papers/rigidity/rigidity.tex), [paper 7](papers/ruling-out/ruling-out.tex), [paper 8](papers/latin-square-parity/latin-square-parity.tex), [paper 9](papers/cycle-lengths/cycle-lengths.tex), [paper 10](papers/projective-planes/projective-planes.tex), [paper 11](papers/planar-planes/planar-planes.tex), [paper 12](papers/three-branches/three-branches.tex), [paper 13](papers/close-graphs/close-graphs.tex), [paper 14](papers/pentagon-systems/pentagon-systems.tex) or [paper 16](papers/alternating-graphs/alternating-graphs.tex).
