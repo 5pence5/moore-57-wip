@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Erased vertices of strongly regular graphs},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 40}
+\fancyhead[R]{\small\sffamily\color{ink}Erased vertices of strongly regular graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Erased vertices of\\strongly regular graphs\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Erase a set $S$ of vertices from a strongly regular graph with parameters $(v,k,\lambda,\mu)$, together with all edges at them. When is there only one way to restore the graph? We prove that any set of at most $2k/(M+2)-2$ vertices can be restored in only one way, where $M=\max(\lambda,\mu)$. Nothing is assumed about the edges inside $S$. The exact inequality gives $|S|\le 2k-3$ for Moore graphs, which is $111$ at degree $57$. For symplectic graphs of rank at least three over the field with $q$ elements it gives $2q-3$, and some sets of $2q$ vertices fail. Much larger sets can be restored if they are spread out: it is enough that every vertex has at most $t$ neighbours in $S$, where $Mt^2+1<k$. A third theorem contains this statement and also allows a few erased vertices with many erased neighbours. It covers the removal of up to seven whole branches from a Moore graph of degree $57$, which is $399$ vertices. The three theorems have been proved in the proof assistant Lean. They do not bear on whether a Moore graph of degree $57$ exists.
+\end{abstract}
+
+\section{Results}
+
+A \emph{strongly regular graph} with parameters $(v,k,\lambda,\mu)$ is a $k$-regular graph on $v$ vertices in which two adjacent vertices have $\lambda$ common neighbours and two distinct nonadjacent vertices have $\mu$. A \emph{Moore graph} of degree $k$ and diameter two is the case $\lambda=0$, $\mu=1$. Hoffman and Singleton proved that then $k\in\{2,3,7,57\}$ \cite{HS60}, and the case $k=57$ is open \cite{Dal19}.
+
+Let $A$ and $B$ be strongly regular graphs on the same vertex set $V$ with the same parameters, and let $S\subseteq V$. We say that $B$ \emph{restores} $A$ on $S$ if $A$ and $B$ have the same edges outside $S$. We say that $A$ \emph{is restored in only one way} on $S$ if, for every such $B$, some permutation of $V$ that fixes each vertex outside $S$ is an isomorphism from $A$ to $B$. So the erased vertices are restored without their names. Put
+\[
+M=\max(\lambda,\mu),\qquad \delta=\max(0,\lambda+2-M)\in\{0,1,2\},\qquad\text{but }\delta=0\text{ for Moore graphs.}
+\]
+
+\begin{theorem}\label{thm:one}
+Let $A$ be a strongly regular graph and let $S$ be a set of $s$ vertices. If
+\begin{equation}\label{eq:one}
+M(s+2)+(2-\delta)\min\Bigl(\lambda,\frac{s-2}2\Bigr)+\delta(s-1)<2k ,
+\end{equation}
+then $A$ is restored in only one way on $S$.
+\end{theorem}
+
+If $\lambda=0$ and $\mu\ge2$ the condition is $\mu(s+2)<2k$. For a Moore graph it is $s+2<2k$, that is, $s\le2k-3$. This is the bound of \cite{Eam27}, and it cannot be improved for $k\geq7$. In general \eqref{eq:one} holds if $(M+2)(s+2)\le2k$. The next statement shows that the ratio $2k/M$ is right.
+
+\begin{proposition}\label{prop:sp}
+Let $q$ be a prime power and $d\ge3$. In the symplectic graph on the points of the projective space of dimension $2d-1$ over the field with $q$ elements, every set of $2q-3$ vertices is restored in only one way, and some set of $2q$ vertices is not. Here $k=q\mu$ and $\lambda=\mu-2$.
+\end{proposition}
+
+Large sets can still be restored if no vertex sees many of them.
+
+\begin{theorem}\label{thm:sparse}
+Let $A$ be a strongly regular graph with $M\ge1$, and let $t\ge2$ satisfy $Mt^2+1<k$. If every vertex of $A$ has at most $t$ neighbours in $S$, then $A$ is restored in only one way on $S$.
+\end{theorem}
+
+There is no condition on the size of $S$. In a Moore graph of degree $57$ we can take $t=7$, and in the Hoffman--Singleton graph $t=2$. Theorem~\ref{thm:sparse} is a special case of the next one. For $y\notin S$ and $j\in S$ let $w(y,j)$ be the number of walks $y,i,x,j$ in the graph with $i\in S$ and $x\notin S$.
+
+\begin{theorem}\label{thm:thin}
+Let $A$ and $B$ be strongly regular graphs with the same parameters and the same edges outside $S$. Let $t\ge0$ and $d\ge1$ be such that, in both graphs, every vertex outside $S$ has at most $t$ neighbours in $S$, and $w(y,j)\le d$ whenever $y\notin S$ and $j\in S$ are not adjacent. Let
+\[
+n>t(d-1)+1,\qquad n>M,\qquad n>M(k-n),
+\]
+and let $T$ be the set of vertices of $S$ that have fewer than $n$ neighbours outside $S$ in $A$. If \eqref{eq:one} holds for $s=|T|$, then some permutation of $V$ that fixes each vertex outside $S$ is an isomorphism from $A$ to $B$.
+\end{theorem}
+
+So the erased vertices with many neighbours outside $S$ are restored first, whatever their number, and Theorem~\ref{thm:one} does the rest. If $n$ is large, then $T=S$ and this is Theorem~\ref{thm:one}. In the other direction, $T=\varnothing$ gives Theorem~\ref{thm:sparse}. Sets that mix the two kinds occur naturally. For a vertex $r$ of a Moore graph, the \emph{branch} of a neighbour $c$ of $r$ consists of $c$ and its $k-1$ other neighbours.
+
+\begin{corollary}\label{cor:branches}
+Let $A$ be a Moore graph of degree $k\ge7$, and let $S$ consist of $b$ branches at one vertex. If $(b-1)^2<k-b$, then $A$ is restored in only one way on $S$. For $k=57$ this allows $b=7$, which is $399$ vertices.
+\end{corollary}
+
+An earlier note \cite{Eam35} proves this with $\le$ in place of $<$ if also $2b<k$. At degree $57$ that gives one branch more, eight branches or $456$ vertices. The case of equality needs an argument that uses more of the structure, and our theorem does not contain it.
+
+\subsection*{Related work}
+For designs the corresponding questions concern defining sets and trades \cite{DMRS03}. Gray and Ramsay found the smallest Steiner trades \cite{GR00}, and \cite{Eam26} extends this to sets that share up to $M$ points. Theorem~\ref{thm:one} adds the edges inside $S$ to the argument of \cite{Eam26}. The counting for spread-out sets goes back to Bruck's theorem that a net of small deficiency is completed to an affine plane in at most one way \cite{Bru63}. Changing the edges at a small set to get another strongly regular graph is known as switching. The switching in Section~\ref{sec:sp} is of the kind introduced by Wang, Qiu and Hu \cite{WQH19}, and it has been applied to the graphs of polar spaces \cite{Ihr17,IM19}. West and Zhu study the reconstruction of strongly regular graphs when the remaining vertices lose their names \cite{WZ22}. We found no earlier version of the theorems above. Our searches were short, and we make no claim of priority.
+
+\section{Sets with the same pair counts}
+
+We begin with a statement on sets only. Let $(N_a)_{a\in I}$ and $(N'_b)_{b\in J}$ be finite families of subsets of a finite set $X$. For $x\in X$ let $T(x)=\{a:x\in N_a\}$ and $T'(x)=\{b:x\in N'_b\}$. The families have \emph{the same pair counts} if $|T(x)\cap T(y)|=|T'(x)\cap T'(y)|$ for all $x,y\in X$. The case $x=y$ is included.
+
+\begin{lemma}\label{lem:two}
+Suppose that the families have the same pair counts, that no $N_a$ is equal to an $N'_b$, and that $I\neq\varnothing$. Then one of the following holds.
+\begin{enumerate}
+\item[\textup{(a)}] There are $a\in I$ and $Z\subseteq I\setminus\{a\}$ with $|Z|\le3$ such that $|T(x)\setminus\{a\}|+|T(x)\cap Z|\ge2$ for all $x\in N_a$.
+\item[\textup{(b)}] There are disjoint sets $P,Q\subseteq I$ and disjoint sets $P',Q'\subseteq J$ with $|P|=|P'|\ge2$ and $|Q|=|Q'|\ge2$, and a point $y\in X$, such that $P\subseteq T(y)$ and $Q'\subseteq T'(y)$, and
+\begin{align*}
+&\text{if } x\in N_a,\ a\in P,\text{ then } P\subseteq T(x)\ \text{ or }\ |T(x)\setminus P|+|T(x)\cap Q|\ge2;\\
+&\text{if } x\in N'_b,\ b\in Q',\text{ then } Q'\subseteq T'(x)\ \text{ or }\ |T'(x)\setminus Q'|+|T'(x)\cap P'|\ge2.
+\end{align*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+No $T(x)$ has exactly one element. If $T(x)=\{a\}$, then $T'(x)=\{b\}$ for some $b$, and $y\in N_a$ if and only if $|T(x)\cap T(y)|=1$, which is equivalent to $y\in N'_b$. So $N_a=N'_b$, which was excluded.
+
+Call $a,b\in I$ \emph{linked} if $T(x)=\{a,b\}$ for some $x$. If some $a$ is linked to at most three others, let $Z$ be the set of these. For $x\in N_a$ either $|T(x)|\ge3$, or $T(x)=\{a,b\}$ with $b\in Z$. This gives (a).
+
+Now suppose that each $a$ is linked to at least four others. For each $a$ consider the points $x$ with $T(x)=\{a,b\}$ for some $b$. The corresponding sets $T'(x)$ are pairs, two different ones share exactly one element, and there are at least four. So they all share one element, which we call $f(a)$. If $a\ne b$ and $f(a)=f(b)$, choose $c\notin\{a,b\}$ linked to $a$ and $e\notin\{a,b,c\}$ linked to $b$. The two pairs $\{a,c\}$ and $\{b,e\}$ are disjoint but the corresponding pairs in $J$ share $f(a)$, a contradiction. So $f$ is injective, and $T(x)=\{a,b\}$ implies $T'(x)=\{f(a),f(b)\}$.
+
+For $a\in I$ and $y\in X$ let $s_a(y)=[y\in N_a]-[y\in N'_{f(a)}]$. If $a$ and $b$ are linked, comparing the pair counts of $x$ and $y$ with $T(x)=\{a,b\}$ gives $s_a+s_b=0$. No $s_a$ is identically zero, because $N_a\ne N'_{f(a)}$. Choose linked $a_0$ and $b_0$ and a point $y$ with $s_{a_0}(y)\ne0$. After exchanging $a_0$ and $b_0$ if necessary, $s_{a_0}(y)=1$. Let
+\[
+P=\{a:s_a=s_{a_0}\},\quad Q=\{a:s_a=-s_{a_0}\},\quad P'=f(P),\quad Q'=f(Q).
+\]
+These sets have at least two elements, as $b_0$ is linked to some $a\ne a_0$, and similarly for $Q$. Also $P\subseteq T(y)$, $P'\cap T'(y)=\varnothing$, $Q\cap T(y)=\varnothing$ and $Q'\subseteq T'(y)$.
+
+Let $a\in P$ and $x\in N_a$. Then $s_a(x)\ge0$. If $s_a(x)=1$, then $P\subseteq T(x)$. Suppose that $s_a(x)=0$. Then for $c\in P\cup Q$ we have $c\in T(x)$ if and only if $f(c)\in T'(x)$. We claim that $|T(x)\setminus P|+|T(x)\cap Q|\ge2$. Otherwise $T(x)\cap Q=\varnothing$ and $|T(x)\setminus P|\le1$. If $|T(x)|=2$, the two elements are linked and one of them is in $Q$, a contradiction. So $|T(x)|\ge3$, and $K=T(x)\cap P$ has at least two elements. Now $K\subseteq T(x)\cap T(y)$. On the other hand, $f(K)$ is contained in $T'(x)$ and disjoint from $T'(y)$, so $|T'(x)\cap T'(y)|\le|T'(x)|-|K|=|T(x)|-|K|\le1$, a contradiction.
+
+The same argument shows that $|T(x)\setminus Q|+|T(x)\cap P|\ge2$ if $T(x)$ meets $Q$ and $s_{a_0}(x)=0$. Here $K=T(x)\cap Q$ is disjoint from $T(y)$ and $f(K)\subseteq T'(x)\cap T'(y)$. Finally let $b=f(c)\in Q'$ and $x\in N'_b$. Then $s_c(x)\le0$. If $s_c(x)=-1$, then $Q'\subseteq T'(x)$. If $s_c(x)=0$, then $c\in T(x)$, and $|T'(x)\setminus Q'|+|T'(x)\cap P'|=|T(x)\setminus Q|+|T(x)\cap P|\ge2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:one}}
+
+Moore graphs are treated in \cite{Eam27} for $k\ge7$. For $k=3$ the condition is $s\le3$, and for $k=2$ it is $s\le1$. Any three erased vertices of a strongly regular graph are restored in only one way \cite{Eam26}. So we may assume that $\delta=\max(0,\lambda+2-M)$, even if $A$ is a Moore graph. In particular $M+\delta\ge\lambda+2$.
+
+For a vertex $a\in S$, its \emph{trace} $N_A(a)$ is the set of its neighbours outside $S$. Since $A$ and $B$ agree outside $S$, and have the same parameters, two vertices $x,y\notin S$ have the same number of common neighbours in $S$ in the two graphs. Also each $x\notin S$ has the same number of neighbours in $S$ in both. So the traces in $A$ and the traces in $B$, as families indexed by $S$, have the same pair counts.
+
+\subsection{Counting with weights}
+
+\begin{lemma}\label{lem:count}
+Let $a\in S$, and give each $j\in S$ a weight $w_j\in\{0,1,2,\dots\}$ with $w_a=0$. Let $F$ be a set of vertices such that the neighbours in $S$ of each $x\in N_A(a)\setminus F$ have total weight at least $2$. Let $E$ be the set of neighbours $p\in S$ of $a$ with $w_p=0$, and $R$ the set of those with $w_p>0$. Then
+\[
+2k\le M\sum_{j\in S}w_j+2|F|+2|E|+\delta|R| .
+\]
+\end{lemma}
+
+\begin{proof}
+For $j\in S\setminus\{a\}$ let $c_j$ be the number of common neighbours of $a$ and $j$. If $j\notin R\cup E$ then $c_j=\mu\leq M$, and if $j\in R\cup E$ then $c_j+(M-\lambda)=M$. Hence
+\[
+\sum_{p\sim a}\ \sum_{j\in S,\,j\sim p}w_j+\sum_{p\in R}(M-\lambda)w_p\ \le\ M\sum_{j\in S} w_j .
+\]
+Each of the $k$ neighbours $p$ of $a$ contributes at least $2$ to the left side plus the remaining terms of the statement. For $p\in F$ and $p\in E$ this is clear, and for $p\in N_A(a)\setminus F$ it is the hypothesis. For $p\in R$ it follows from $(M-\lambda)w_p+\delta\ge M-\lambda+\delta\ge2$.
+\end{proof}
+
+The gain $M-\lambda$ for an inside neighbour is what pays for the edges inside $S$.
+
+\begin{lemma}\label{lem:est}
+Let $S_1,S_1'\subseteq S$ be nonempty. Suppose that the traces in $A$ of the vertices of $S_1$ and the traces in $B$ of the vertices of $S_1'$ have the same pair counts, and that no trace occurs in both families. Then \eqref{eq:one} is false.
+\end{lemma}
+
+\begin{proof}
+We apply Lemma~\ref{lem:two}. In case (a), give weight $1$ to all vertices of $S\setminus\{a\}$ and one more to those of $Z$. The total is at most $s+2$. Lemma~\ref{lem:count} with $F=E=\varnothing$ gives $2k\le M(s+2)+\delta(s-1)$.
+
+In case (b), choose $a\in P$. Give weight $0$ to the vertices of $P$, weight $2$ to those of $Q$ and weight $1$ to all others of $S$. The total is $s-|P|+|Q|$. Let $F$ be the set of common neighbours of all vertices of $P$. As $|P|\ge2$, we have $|F|\le M$. The set $E$ consists of the neighbours of $a$ in $P$. So $|E|\le|P|-1$, and $|E|\le\lambda$ because all vertices of $P$ are adjacent to $y$. Also $|E|+|R|\le s-1$. So Lemma~\ref{lem:count} gives
+\[
+2k\le M(s-|P|+|Q|+2)+(2-\delta)\min(\lambda,|P|-1)+\delta(s-1).
+\]
+In the same way, $B$ and a vertex of $Q'$ give the inequality with $P$ and $Q$ exchanged. Add the two. Since $|P|+|Q|\le s$, the two minima have a sum of at most $2\min(\lambda,(s-2)/2)$, and half of the result contradicts \eqref{eq:one}.
+\end{proof}
+
+Now assume \eqref{eq:one}. Apply Lemma~\ref{lem:est} with $S_1=S_1'=S$. If $s>0$, some trace $N_A(a)$ is equal to some trace $N_B(a')$. Remove $a$ from $S_1$ and $a'$ from $S_1'$. The pair counts remain equal, so we can repeat this until both sets are empty. Hence there is a bijection of $S$ that takes the traces of $A$ to those of $B$. We rename the vertices of $S$ in $B$ accordingly, so that $N_A(a)=N_B(a)$ for all $a\in S$.
+
+\subsection{The edges inside \texorpdfstring{$S$}{S}}
+
+It remains to show that $A=B$. Suppose that $a\in S$ has different neighbours in $S$ in the two graphs. Let $D^+$ be the set of vertices adjacent to $a$ in $A$ only, and $D^-$ the set of those adjacent to $a$ in $B$ only. Both are subsets of $S$, and they have the same size $f\geq1$, because $a$ has degree $k$ in both graphs. Choose $c\in D^+$.
+
+Let $x\in N_A(c)$. Then $x$ has the same neighbours in $S$ in both graphs. The vertices $a$ and $x$ have the same number of common neighbours in both graphs, and the same common neighbours outside $S$. So $x$ is adjacent to equally many vertices of $D^+$ and $D^-$. As it is adjacent to $c$, it is adjacent in $A$ to some $e\in D^-$.
+
+So each neighbour of $c$ in $A$ is a neighbour of some $e\in D^-$, or belongs to $D^-$, or belongs to $D^+$, or is $a$, or is one of the other $s-1-2f$ vertices of $S$. For each $e\in D^-$, the number of common neighbours of $c$ and $e$, increased by one if they are adjacent, is at most $\max(\lambda+1,\mu)\le M+\varepsilon$, where $\varepsilon=1$ if $\delta=2$ and $\varepsilon=0$ otherwise. In $D^+$ there are at most $\min(\lambda,f-1)$ neighbours of $c$, as all of them are also adjacent to $a$. Hence
+\[
+k\le(M+\varepsilon)f+\min(\lambda,f-1)+1+(s-1-2f).
+\]
+Put $u=s-2f\ge1$. Doubling this inequality and comparing it with \eqref{eq:one} gives
+\[
+M(u+2)+(2-\delta)\min\bigl(\lambda,\tfrac{s-2}2\bigr)+\delta(s-1)<2\varepsilon f+2\min(\lambda,f-1)+2u .
+\]
+Here $f-1\le(s-2)/2$. If $\delta=0$, then $M\ge2$ and the left side is at least $2u+4+2\min(\lambda,f-1)$, a contradiction. If $\delta=1$, then $M\ge1$, and we obtain $(u+2)+(u+2f-1)<(f-1)+2u$, which is false. If $\delta=2$, then $\varepsilon=1$ and we obtain $2u+4f-2<2f+2(f-1)+2u$, which is false too. So $A=B$, and Theorem~\ref{thm:one} is proved. \qed
+
+\section{Two ways for symplectic graphs}\label{sec:sp}
+
+We prove Proposition~\ref{prop:sp}. The vertices are the points of the projective space, and two points are adjacent if they are perpendicular for a fixed nondegenerate alternating form. Here $\mu=(q^{2d-2}-1)/(q-1)$, $\lambda=\mu-2$ and $k=q\mu$. So $M=\mu$ and $\delta=0$. For $s=2q-3$ condition \eqref{eq:one} follows from $(2q-1)\mu+2q-5<2q\mu$, that is, $2q-5<\mu$. This is true for $d\ge3$.
+
+Let $H$ and $K$ be two different lines through a point $z$, neither of which is totally isotropic. Let $C_1=H\setminus\{z\}$, $C_2=K\setminus\{z\}$ and $S=C_1\cup C_2$. Then $|S|=2q$. The points perpendicular to a given point $u$ form a hyperplane $u^\perp$, which contains a given line or meets it in one point.
+\begin{itemize}
+\item No two points of $C_1$ are adjacent, and none is adjacent to $z$. If $u\in C_1$, then $u^\perp$ meets $K$ in one point, which is not $z$. So $u$ has exactly one neighbour in $C_2$. The same holds with $C_1$ and $C_2$ exchanged.
+\item If $u\notin S$ is not perpendicular to $z$, then $u$ has exactly one neighbour in $C_1$ and one in $C_2$.
+\item If $u\notin S$ is perpendicular to $z$, then $u$ is adjacent to all or none of $C_1$, and to all or none of $C_2$.
+\end{itemize}
+Obtain $B$ from $A$ as follows. If $u\notin S$ is adjacent to all of one of $C_1,C_2$ and to none of the other, exchange its neighbours and non-neighbours in $S$. Let $g$ be the vector that is $1$ on $C_1$, $-1$ on $C_2$ and $0$ elsewhere, and let $U=I-\frac1q gg^{\mathsf T}$. Since $g^{\mathsf T}g=2q$, $U$ is symmetric and $U^2=I$. The list above shows that the adjacency matrices satisfy $B=UAU$. Indeed the part of $Ag$ in $S$ is $-g$, so the block of $S$ does not change. As $U$ fixes the all-ones vector, $B$ satisfies the same quadratic equation as $A$, so $B$ is strongly regular with the same parameters.
+
+It remains to show that no permutation of $S$ takes $A$ to $B$. Let $a\in C_1$. In $B$ the trace of $a$ consists of the points $u\notin S$ with $u\perp a$, $u\not\perp z$, and the points $u\notin S$ with $u\perp K$. Suppose that this is the trace in $A$ of some $a'\in S$. If $a'\in C_1$, a point of $H^\perp\setminus K^\perp$ is in the second trace and not in the first. Such points exist, and they are not in $S$. If $a'\in C_2$, then outside $S$ the points that are perpendicular to $a$ and not to $z$ are also perpendicular to $a'$. But $a^\perp\setminus z^\perp$ has $q^{2d-2}$ points, at most $q^{2d-3}$ of them are in $a'^\perp$, and only two are in $S$, namely $a$ and its neighbour in $C_2$. This is impossible since $q^{2d-3}(q-1)>2$. \qed
+
+\section{Proof of Theorem~\ref{thm:thin}}\label{sec:thin}
+
+Let $a\in S$ have at least $n$ neighbours outside $S$ in $A$. We call such a vertex \emph{big}.
+
+\medskip\noindent\textbf{The trace $N_A(a)$ is contained in a trace of $B$.} Two points of $N_A(a)$ have a common neighbour in $S$ in $A$, and so also in $B$. Fix $x\in N_A(a)$. In $B$ it has at most $t$ neighbours in $S$, and their traces cover the other points of $N_A(a)$. There are at least $n-1>t(d-1)$ of these. So some $j\in S$ is adjacent to $x$ in $B$ and has at least $d$ other points of $N_A(a)$ in its trace, which makes $|N_A(a)\cap N_B(j)|\ge d+1$. Suppose that $y\in N_A(a)$ is not in $N_B(j)$. For each $x'\in N_A(a)\cap N_B(j)$ there is $i\in S$ adjacent to $x'$ and $y$ in $B$. This gives $d+1$ different walks $y,i,x',j$, a contradiction. So $N_A(a)\subseteq N_B(j)$.
+
+\medskip\noindent\textbf{It is a trace of $B$.} The trace $N_B(j)$ also has at least $n$ points. So we can exchange the two graphs and find $a'\in S$ with $N_A(a)\subseteq N_B(j)\subseteq N_A(a')$. As $n>M$, this implies $a=a'$, and $N_A(a)=N_B(j)$. For the same reason different big vertices have different traces. So after we rename the vertices of $S$ in $B$, all big vertices have the same trace in both graphs.
+
+\medskip\noindent\textbf{The edges between big vertices agree.} Let $a$ and $b$ be big, adjacent in $A$ and not in $B$. Let $y\in N_A(b)=N_B(b)$. As in the last section, $a$ and $y$ have the same number of common neighbours in $S$ in both graphs. In $A$ this number is positive because of $b$. So some $i\in S$ is adjacent to $a$ and $y$ in $B$, and $i\ne b$. In $B$ the vertex $a$ has at most $k-n$ neighbours in $S$, and each shares at most $M$ neighbours with $b$. So $n\le|N_B(b)|\le M(k-n)$, a contradiction. The case that $a$ and $b$ are adjacent in $B$ only is the same.
+
+\medskip
+Now $A$ and $B$ agree outside $T$. By Theorem~\ref{thm:one}, a permutation that fixes every vertex outside $T$ takes one to the other. \qed
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse}]
+Let $B$ restore $A$ on $S$. Each vertex outside $S$ has equally many neighbours in $S$ in both graphs. If $y\notin S$ and $j\in S$ are not adjacent, there are at most $t$ choices for $i$ in a walk $y,i,x,j$, and $i\ne j$, so there are at most $M$ choices for $x$. So we can take $d=Mt$ in Theorem~\ref{thm:thin}. Let $n=k-t$. By hypothesis each vertex of $S$ has at least $n$ neighbours outside $S$, so $T=\varnothing$. The first condition on $n$ is $k-t>t(Mt-1)+1$, which is the hypothesis $Mt^2+1<k$. Since $t\ge2$, we have $Mt+t\le 2Mt\le Mt^2<k$ and $M+t<k$, which are the other two. Finally, \eqref{eq:one} for $s=0$ follows from $M<k$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:branches}]
+Let $S$ consist of $b$ branches at $r$, and let $B$ restore $A$ on $S$. Then $S$ also consists of $b$ branches at $r$ in the graph $B$. Indeed, every vertex $v\ne r$ outside $S$ is adjacent to $r$ or has a common neighbour with $r$ outside $S$, and both can be seen outside $S$. So $v$ is in none of the branches of erased neighbours of $r$. Conversely, a neighbour $c\notin S$ of $r$ has no neighbour in $S$ in the graph $A$, and by its degree the same is true in $B$.
+
+In each of the graphs a vertex $y\ne r$ has at most one neighbour in each branch, unless it is the neighbour of $r$ in that branch. So every vertex outside $S$ has at most $b$ neighbours in $S$, and a vertex of $S$ not adjacent to $r$ has at least $n=k-b$ outside. Let $y\notin S$ and $j\in S$ be nonadjacent, and consider a walk $y,i,x,j$ with $i\in S$ and $x\notin S$. If $y=r$, then $i$ is adjacent to $r$ and $x=r$, as all other neighbours of $i$ are in $S$. This is impossible. So $y\ne r$, and then $i$ is not adjacent to $r$, $x\neq r$ and $j$ is not adjacent to $r$ either. The vertices $i\ne j$ are in different branches, since otherwise they would have two common neighbours. So there are at most $b-1$ choices for $i$, and $i$ determines $x$. We can take $t=b$ and $d=b-1$ in Theorem~\ref{thm:thin}, or $d=1$ if $b\leq1$. Then $n>t(d-1)+1$ says that $k-b>(b-1)^2$ if $b\ge2$, and the other conditions follow from this and $k\ge7$. The set $T$ consists of at most $b\le k-1\le2k-3$ vertices.
+\end{proof}
+
+\section{Spread-out sets are common}
+
+Theorem~\ref{thm:sparse} gives more than Theorem~\ref{thm:one} when $k/M$ is large.
+
+\begin{proposition}\label{prop:random}
+Let $A$ be a strongly regular graph with $\mu\ge1$ and $\sqrt{k/M}\geq9\log v+1$, where $v\ge3$. Then some set of $\lfloor v/(3\sqrt{kM})\rfloor$ vertices is restored in only one way. This is true for all but a proportion of at most $v\exp(-\frac19\sqrt{k/M})$ of the sets of this size.
+\end{proposition}
+
+\begin{proof}
+Choose $S$ at random among the sets of this size and let $m=\frac13\sqrt{k/M}$. A vertex has on average at most $m$ neighbours in $S$. By the Chernoff bound, which also holds for sampling without replacement \cite{Hoe63}, it has more than $2m$ with probability at most $e^{-m/3}$. So with the stated proportion of exceptions, each vertex has at most $t=\lfloor2m\rfloor$ neighbours in $S$. Here $t\ge2$ and $Mt^2+1\le\frac49k+1<k$.
+\end{proof}
+
+For example, the symplectic graphs with $d=2$ have $v=(q+1)(q^2+1)$, $k=q(q+1)$ and $\mu=q+1$. For large $q$ almost all sets of about $\frac13q^{3/2}$ vertices are restored in only one way, while by Section~\ref{sec:sp} some sets of $2q$ vertices are not. (The argument there also works for $d=2$ and $q\ge3$.) At degree $57$ the proposition says nothing, because $\sqrt{57}$ is too small.
+
+\begin{question}
+Is $M(s+2)<2k$ sufficient in Theorem~\ref{thm:one} for all strongly regular graphs? The smallest set that fails has $2k-2$ vertices in a Moore graph of degree $k\geq7$, and in the $4\times4$ rook graph, with $k=6$ and $\lambda=\mu=2$, it has four \cite{Eam27}. Both agree with this inequality, and we know no counterexample.
+\end{question}
+
+\section{Formal and computer checks}
+
+Theorems~\ref{thm:one}, \ref{thm:sparse} and \ref{thm:thin} and Corollary~\ref{cor:branches} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The names are \texttt{restore\_all}, \texttt{restore\_sparse}, \texttt{restore\_thin} and \texttt{restore\_branches}. The files include the proof for Moore graphs from \cite{Eam27} and a proof that no Moore graph has degree $4$, $5$ or $6$. Propositions~\ref{prop:sp} and~\ref{prop:random} are not in Lean.
+
+The program \texttt{check\_restore.py} carries out the construction of Section~\ref{sec:sp} for $(d,q)=(2,3),(2,5),(3,2),(3,3)$. It confirms that $B$ is strongly regular with the same parameters and that no permutation of $S$ takes $A$ to $B$. It also checks the numbers in the text.
+
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{Bru63} R.~H. Bruck, \href{https://doi.org/10.2140/pjm.1963.13.421}{Finite nets, II. Uniqueness and imbedding}, \emph{Pacific J. Math.} 13 (1963), 421--457.
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{DMRS03} D.~M. Donovan, E.~S. Mahmoodian, C.~Ramsay and A.~P. Street, \href{https://doi.org/10.1017/CBO9781107359970.006}{Defining sets in combinatorics: a survey}, in \emph{Surveys in Combinatorics 2003}, Cambridge Univ. Press, 2003, 115--174.
+\bibitem{Eam26} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/recovering-sets}{Sets determined by their pair counts}, Working Paper No.~26, 2027.
+\bibitem{Eam27} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/erased-vertices}{Restoring erased vertices of a Moore graph}, Working Paper No.~27, 2027.
+\bibitem{Eam35} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/kept-branches}{How many branches determine a Moore graph}, Working Paper No.~35, 2027.
+\bibitem{GR00} B.~D. Gray and C.~Ramsay, \href{https://combinatorialpress.com/jcmcc-articles/volume-034/on-the-spectrum-of-steiner-vkt-trades-1/}{On the spectrum of Steiner $(v,k,t)$ trades (I)}, \emph{J. Combin. Math. Combin. Comput.} 34 (2000), 133--158.
+\bibitem{Hoe63} W.~Hoeffding, \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}, \emph{J. Amer. Statist. Assoc.} 58 (1963), 13--30.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Ihr17} F.~Ihringer, \href{https://arxiv.org/abs/1606.05898}{A switching for all strongly regular collinearity graphs from polar spaces}, \emph{J. Algebraic Combin.} 46 (2017), 263--274.
+\bibitem{IM19} F.~Ihringer and A.~Munemasa, \href{https://arxiv.org/abs/1904.03680}{New strongly regular graphs from finite geometries via switching}, \emph{Linear Algebra Appl.} 580 (2019), 464--474.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{WQH19} W.~Wang, L.~Qiu and Y.~Hu, \href{https://doi.org/10.1016/j.laa.2018.10.027}{Cospectral graphs, GM-switching and regular rational orthogonal matrices of level $p$}, \emph{Linear Algebra Appl.} 563 (2019), 154--177.
+\bibitem{WZ22} D.~B. West and X.~Zhu, \href{https://arxiv.org/abs/2210.11742}{2-Reconstructibility of weakly distance-regular graphs}, preprint, 2022.
+\end{thebibliography}
+\end{document}
