@@ -10,6 +10,7 @@ import MetricDimension.Furedi
 import MetricDimension.ProbeLatin
 import MetricDimension.TernaryGame
 import MetricDimension.EmptyBox
+import MetricDimension.Colour
 
 #print axioms MetricDimension.resolving_bound
 #print axioms MetricDimension.metric_dimension
@@ -43,3 +44,4 @@ import MetricDimension.EmptyBox
 #print axioms MetricDimension.latin_two_thirds
 #print axioms MetricDimension.Ternary.ternary_bounds
 #print axioms MetricDimension.empty_box_win
+#print axioms MetricDimension.colour_win
