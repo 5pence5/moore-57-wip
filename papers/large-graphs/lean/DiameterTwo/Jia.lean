@@ -151,7 +151,7 @@ theorem almostAll_of_jia (J : JiaTheorem) (β : ℝ) (hβ : 1 / 20 < β) : Almos
       _ ≤ _ := by nlinarith
   exact le_of_mul_le_mul_right this (by linarith)
 
-/-- **Theorem 1.1**, from Jia's theorem: for every `ε > 0` and all large `D` there is a `D`-regular
+/-- **Theorem 1.2**, from Jia's theorem: for every `ε > 0` and all large `D` there is a `D`-regular
 graph of diameter two with at least `D ^ 2 - D ^ (59 / 39 + ε)` vertices. -/
 theorem diameter_two_of_jia (J : JiaTheorem) (ε : ℝ) (e0 : 0 < ε) :
     ∃ D₀ : ℕ, ∀ D ≥ D₀, ∃ n, HasRegular D n ∧ (D : ℝ) ^ 2 - (D : ℝ) ^ (59 / 39 + ε) ≤ n := by

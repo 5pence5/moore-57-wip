@@ -388,7 +388,7 @@ theorem rel_of_jia (J : Copies.JiaTheorem) (D : ℕ) (hD : 2 ≤ D) (ε : ℝ) (
       rw [← rpow_add (by linarith), add_comm]
     _ ≤ _ := rpow_le_rpow_of_exponent_le x1 ex
 
-/-- **Theorem 1.3, every fixed diameter, from Jia's theorem.** For every `ε > 0` and all large `Δ` there
+/-- **Theorem 1.4, every fixed diameter, from Jia's theorem.** For every `ε > 0` and all large `Δ` there
 is a graph of diameter at most `D` and maximum degree at most `Δ` on at least
 `Δ ^ D (1 - Δ ^ (-19 / (39 j) + ε))` vertices, with `j = D / 2` for even `D` and `j = D` for odd `D`. -/
 theorem every_diameter (J : Copies.JiaTheorem) (D : ℕ) (hD : 2 ≤ D) (ε : ℝ) (e0 : 0 < ε) :
@@ -427,7 +427,7 @@ theorem walk_double {V : Type} (Q : V → V → Prop) (sQ : ∀ a b, Q a b → Q
         simp [e, this]
     exact ⟨p.concat ad, (SimpleGraph.Walk.length_concat _ _).trans (by rw [hp])⟩
 
-/-- **Theorem 1.4 for every diameter `D + 1 ≥ 3`, from Jia's theorem.** For every `ε > 0` and all large
+/-- **Theorem 1.5 for every diameter `D + 1 ≥ 3`, from Jia's theorem.** For every `ε > 0` and all large
 `Δ` there is a bipartite graph of diameter at most `D + 1` and maximum degree at most `Δ` on at least
 `2 Δ ^ D (1 - Δ ^ (-19 / (39 j) + ε))` vertices, with `j` as before for `D`. -/
 theorem every_bipartite (J : Copies.JiaTheorem) (D : ℕ) (hD : 2 ≤ D) (ε : ℝ) (e0 : 0 < ε) :

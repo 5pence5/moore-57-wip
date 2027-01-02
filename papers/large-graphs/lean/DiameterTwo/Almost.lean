@@ -9,7 +9,7 @@ neighbour, on at least `D ^ 2 - D ^ e` vertices. -/
 def Good (e : ℝ) (D : ℕ) : Prop := ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),
   (∀ v, G.degree v ≤ D) ∧ DiamTwo G ∧ (D : ℝ) ^ 2 - (D : ℝ) ^ e ≤ Fintype.card V
 
-/-- **Theorem 1.2, almost every degree, from Jia's theorem.** For every `ε > 0` and all large `X`, all but at most
+/-- **Theorem 1.3, almost every degree, from Jia's theorem.** For every `ε > 0` and all large `X`, all but at most
 `2 X / (log X) ^ 2` of the degrees `D ≤ X` have a graph of diameter two and maximum degree at most `D`
 on at least `D ^ 2 - D ^ (21 / 20 + ε)` vertices. -/
 theorem almost_every_degree (J : JiaTheorem) (ε : ℝ) (e0 : 0 < ε) :
