@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Nearly balanced two-colourings of sets that meet in few points},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 34}
+\fancyhead[R]{\small\sffamily\color{ink}Nearly balanced two-colourings}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Nearly balanced two-colourings\\of sets that meet in few points\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. The existence of a Moore graph of degree 57 remains open.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Take $m$ sets of $k$ points, any two of which meet in at most $\mu$ points. We show that the points can be coloured red and blue so that in every set the numbers of red and blue points differ by less than $\sqrt{2k\ln(5m\mu/k)}+2$. Under a mild condition the two colours can also be used equally often. The proof takes the colouring of least exponential weight and recolours one point. For projective planes a better starting colouring gives more: in every plane of order $101$ some colouring has difference at most $28$ on each line, where independent random colours and a union bound give $38$. Results of Spencer and of Potukuchi are stronger for very large planes, but we found no explicit constants for them. For a Moore graph of degree $57$, should one exist, a separate argument finds equal halves with difference at most $19$ at each vertex, and the largest difference is never below $7$. The main statements are proved in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+Colour the points of a set system red and blue. How close to equal can the two colours be in every set at once? This is the \emph{discrepancy} problem. For $m$ sets of $k$ points, independent fair coins and a union bound give a colouring in which every difference is at most about $\sqrt{2k\ln 2m}$. We gain a factor of about $k/(2\mu)$ inside the logarithm when any two sets share at most $\mu$ points.
+
+\begin{theorem}\label{thm:main}
+Let $E_1,\dots,E_m$ be sets of $k\ge1$ points with $|E_i\cap E_j|\le\mu$ for $i\ne j$, and suppose $3k\le10m\mu$. The points have a two-colouring in which the numbers of red and blue points of each $E_i$ differ by less than
+\[\sqrt{2k\ln(5m\mu/k)}+2 .\]
+\end{theorem}
+
+\begin{theorem}\label{thm:half}
+Suppose in addition that there are $2h$ points, and let $M\ge m\mu$ satisfy $M(2h-k)\ge mk^2$. Then some colouring with exactly $h$ points of each colour has all differences less than $\sqrt{2k\ln(5M/k)}+2$.
+\end{theorem}
+
+The neighbourhoods of the vertices of a $k$-regular graph are one example. There $\mu$ is the largest number of common neighbours of two vertices, and $m$ is the number of vertices. The lines of a projective plane of order $q$ are another, with $k=q+1$, $\mu=1$ and $m=q^2+q+1$.
+
+Both theorems come from a sharper statement, Theorem~\ref{thm:weight}, which should be used for numbers. Section~\ref{sec:planes} improves the numbers for projective planes, and Section~\ref{sec:known} says where other methods do better.
+
+\section{The colouring of least weight}
+
+Fix an integer $P\ge0$ and a real number $\rho>0$. A \emph{weight} is an increasing function $g\colon\{0,1,2,\dots\}\to[0,\infty)$ with
+\[g(i+1)-g(i)\le\rho\,g(i)\ \text{ for all }i,\qquad g(i+1)-g(i)\ge\rho\ \text{ for }i\ge P .\]
+The main example is $g(i)=(1+\rho)^{i-P}$. A slightly better one keeps these values up to $P$ and continues as $1+\rho(i-P)$.
+
+For a colouring, let $r_i$ be the number of red points of $E_i$, and put $\Phi=\sum_i\bigl(g(r_i)+g(k-r_i)\bigr)$.
+
+\begin{theorem}\label{thm:weight}
+Let the sets be as in Theorem~\ref{thm:main}. If some colouring has
+\begin{equation}\label{eq:light}
+\mu\,\Phi<(P+1)\bigl(1-g(k-P-1)\bigr),
+\end{equation}
+then some colouring has at most $P$ points of each colour in every set. Here $g(k-P-1)$ means $g(0)$ if $k\le P$.
+\end{theorem}
+
+\begin{proof}
+Take a colouring with $\Phi$ as small as possible. It also satisfies \eqref{eq:light}. Suppose a set $E_w$ has $p\ge P+1$ red points. The other colour is the same by symmetry. Recolour one of these $p$ points blue, and add up the changes in $\Phi$ over the $p$ choices.
+
+Each choice changes the two terms of $E_w$ by at most $-\rho+\rho\,g(k-p)$. In another set $E_i$ the red term does not rise, and the blue term rises by at most $\rho\,g(k-r_i)$ when the point lies in $E_i$. That happens for at most $\mu$ of the choices. The sum of all changes is therefore at most
+\[-\rho\,p\bigl(1-g(k-p)\bigr)+\rho\mu\Phi .\]
+As $p\ge P+1$ and $g$ is increasing, \eqref{eq:light} makes this negative. So some choice lowers $\Phi$, a contradiction.
+\end{proof}
+
+With independent fair colours, $r_i$ has the law of the number $H_k$ of heads in $k$ tosses. So \eqref{eq:light} can be met whenever
+\begin{equation}\label{eq:coins}
+2m\mu\,\mathbf E\,g(H_k)<(P+1)\bigl(1-g(k-P-1)\bigr).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $F=5m\mu/k\ge3/2$, $t=\sqrt{2k\ln F}$, $\lambda=t/k$ and $P=\lceil(k+t)/2\rceil$, and use $g(i)=e^{2\lambda(i-P)}$. If $k\le P$ there is nothing to prove. Otherwise,
+\[\mathbf E\,g(H_k)=e^{-2\lambda P}(e^{\lambda}\cosh\lambda)^k\le e^{-\lambda(k+t)}\,e^{\lambda k+\lambda^2k/2}=e^{-\lambda t+\lambda^2k/2}=1/F ,\]
+so the left side of \eqref{eq:coins} is at most $2m\mu/F=2k/5$. Also $g(k-P-1)\le e^{-2\lambda t}=F^{-4}<1/5$ and $P+1>k/2$, so the right side is more than $2k/5$. Thus each set has at most $P$ points of each colour, and the difference is at most $2P-k<t+2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:half}]
+Consider only colourings with $h$ points of each colour, and take one with $\Phi$ least. If $E_w$ has $p>P$ red points, exchange the colours of one of them and of a blue point outside $E_w$. There are $h-k+p$ such blue points. Averaged over all exchanges, the red points contribute at most $\rho\mu/p$ times the blue part of $\Phi$, as before. Each other set contains at most $k$ of the blue points used, so they contribute at most $\rho k/(h-k+p)$ times the red part. Hence it is enough that
+\begin{equation}\label{eq:half}
+\mu\Phi<(P+1)\bigl(1-g(k-P-1)\bigr)\quad\text{and}\quad k\Phi<(h-k+P+1)\bigl(1-g(k-P-1)\bigr).
+\end{equation}
+For a starting colouring, split the points into $h$ pairs, and colour the two points of each pair differently by independent fair coins. For $b=1+\rho$, a pair inside $E_i$ contributes the factor $b\le((1+b)/2)^2$ to the mean of $b^{r_i}$, so this mean is at most $((1+b)/2)^k$, as for independent colours. Now use the choices of the last proof with $F=5M/k$. The bound $M(2h-k)\ge mk^2$ gives the second inequality of \eqref{eq:half} in the same way as $M\ge m\mu$ gives the first.
+\end{proof}
+
+The proof also gives a deterministic algorithm. Start from the colouring that the method of conditional expectations finds, and recolour points as long as $\Phi$ falls.
+
+\section{Projective planes}\label{sec:planes}
+
+In a projective plane of order $q$ there are $m=q^2+q+1$ lines and as many points, and each line has $k=q+1$ points. Theorem~\ref{thm:weight} accepts any starting colouring, and here there is a better one than coins. Choose a set $S$ of $(m-1)/2$ lines at random. Colour a point red if more than half of its lines are in $S$, and blue if fewer than half are. Settle ties by fair coins.
+
+Fix a line $\ell$. Every other line meets $\ell$ in exactly one point, so the other lines split into $k$ pencils of $q$ lines, one for each point of $\ell$. Apart from the fixed size of $S$, these pencils are independent, and the number of red points on $\ell$ has an exact law. Put
+\[G_e(z)=\sum_{j=0}^{q}\binom qj z^j\,w(j+e),\qquad w(t)=\begin{cases}2b&2t>k\\1+b&2t=k\\2&2t<k,\end{cases}\]
+where $e$ says whether $\ell$ itself is in $S$.
+
+\begin{proposition}\label{prop:law}
+The mean of $b^{r_\ell}$ is $2^{-k}\binom m{(m-1)/2}^{-1}$ times the coefficient of $z^{(m-1)/2}$ in $G_0(z)^k+z\,G_1(z)^k$. The mean of $b^{k-r_\ell}$ is given by the same formula with $2b$ and $2$ exchanged in $w$.
+\end{proposition}
+
+This start helps for the following reason. The root mean square difference on a line is about $\sqrt k$, as for coins. But most of it is now a shift of about $0.8\sqrt k$ towards the colour given by $\ell$ itself. Around that shift the spread is only about $0.6\sqrt k$, because the fixed size of $S$ makes the pencils negatively correlated. So large differences are much rarer. No colouring can do much better in the mean square. For any colouring, if $f_\ell$ is the difference on $\ell$ and $T$ the difference over the whole plane, then
+\begin{equation}\label{eq:sq}
+\sum_\ell f_\ell^2=qm+T^2,
+\end{equation}
+so some line always has $|f_\ell|\ge\sqrt q$.
+
+\begin{theorem}\label{thm:planes}
+Every projective plane of order $q$ has a two-colouring of its points in which the numbers of red and blue points on each line differ by at most $D$, where
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$q$&$49$&$64$&$81$&$101$&$128$\\
+\midrule
+$D$&$18$&$21$&$26$&$28$&$33$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Use $g(i)=b^{i-P}$ with $P=(k+D)/2$, and $b=4,4,4,3,3$ respectively. By Proposition~\ref{prop:law}, condition \eqref{eq:light} for the average colouring is an inequality between integers. Lean's kernel checks it. The coefficient is read off as one digit of an integer with up to about $3\cdot10^8$ bits.
+\end{proof}
+
+Table~\ref{tab:planes} compares several bounds. They depend only on $q$. The first four columns of bounds use floating-point arithmetic. The column ``majority'' uses the weight that is linear beyond $P$. It is smaller than Theorem~\ref{thm:planes} at two of the orders. For $q=9,16,25$ we compared its law with exact integer arithmetic.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rccccccc}
+\toprule
+&\multicolumn{2}{c}{coins}&\multicolumn{2}{c}{least weight, from}&&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$q$&union bound&local lemma&coins \eqref{eq:coins}&majority&Theorem~\ref{thm:planes}&$\sqrt q$\\
+\midrule
+49&24&26&22&18&18&7.0\\
+64&29&31&25&21&21&8.0\\
+81&34&36&30&24&26&9.0\\
+101&38&42&34&28&28&10.0\\
+128&45&47&37&31&33&11.3\\
+256&69&73&57&45&&16.0\\
+1009&156&162&122&96&&31.8\\
+\bottomrule
+\end{tabular}
+\caption{Largest difference on a line that each argument guarantees, for every projective plane of order $q$. Order $1009$ is prime, so a plane of that order exists.}\label{tab:planes}
+\end{table}
+
+Below $q$ of about $40$ the gain from the last step disappears. There the majority colouring with a plain union bound is as good or better. For $q=25$ it gives $12$, where coins give $16$.
+
+\begin{question}
+Is there an explicit constant $K$, of size about $3$ or less, such that every projective plane of order $q$ has a two-colouring with difference at most $K\sqrt q$ on each line?
+\end{question}
+
+\section{A Moore graph of degree 57}
+
+A Moore graph of degree $57$ would be a $57$-regular graph on $3250$ vertices in which adjacent vertices have no common neighbour and other pairs have exactly one. It is not known whether one exists \cite{HS60}. For a two-colouring let $f(v)$ be the difference between the numbers of red and blue neighbours of $v$.
+
+\begin{theorem}\label{thm:moore}
+In a Moore graph of degree $57$, every two-colouring has a vertex with $|f(v)|\ge7$. If $|f(v)|\le7$ for every $v$, then there are $1625$ vertices of each colour, and each vertex has $32$ neighbours of its own colour and $25$ of the other. Some colouring with $1625$ vertices of each colour has $|f(v)|\le19$ for every $v$.
+\end{theorem}
+
+Coins with a union bound give $27$ when the two colours need not be used equally often. Theorem~\ref{thm:weight} gives $23$ in that setting, and \eqref{eq:half} gives $25$ for equal halves. The bound $19$ starts from a majority colouring, as for planes. It then follows the changes one at a time instead of taking a least weight. It also needs few vertices just inside the limit. Appendix~\ref{app} gives the argument. The lower bound comes from an identity like \eqref{eq:sq}. Write $x_v=\pm1$ for the colour of $v$, $n=3250$ and $T=\sum_vx_v$. Then
+\[15\Bigl(\sum_vf(v)^2-49n\Bigr)=14\,T^2+\sum_v\bigl(7x_v-f(v)\bigr)^2 .\]
+
+We do not know whether $17$ can be reached. None of this bears on whether the graph exists.
+
+\section{Known bounds and where they are better}\label{sec:known}
+
+\textbf{Bounded degree.} If each point lies in at most $d$ sets, Beck and Fiala \cite{BF81} give a difference of at most $2d-1$, and Bukh \cite{Buk16} improves this slightly. These bounds are larger than ours in every case above. Banaszczyk \cite{Ban98} gives $O(\sqrt{d\log m})$. The random walk of Bansal, Dadush, Garg and Lovett \cite{BDGL}, with the sharp constant of Harshaw, S\"avje, Spielman and Zhang \cite{HSSZ}, gives about $\sqrt{2d\ln2m}$. For $d=k$ this is the same size as the bound from coins.
+
+\textbf{Large $k$.} Bansal and Jiang \cite{BJ25} prove $O(\sqrt d)$ when $d\ge\log^2n$ for $n$ points. This has the best possible order, and it removes the logarithm that our bound keeps. Spencer \cite{Spe88} proved $K\sqrt q$ for every projective plane of order $q$. Matou\v sek \cite{Mat95} extended this to systems of bounded VC dimension. Potukuchi \cite{Pot20} proved $O(\sqrt d+\lambda)$ for $d$-regular systems, where $\lambda$ is the largest value of $\|Av\|$ for the incidence matrix $A$ and unit vectors $v$ orthogonal to the all-ones vector. For planes and generalized quadrangles $\lambda$ is at most about $\sqrt{2d}$, so this covers them too. Pesenti and Vladu \cite{PV23} give a related bound by a potential function. All of these are better than ours once $k$ is large enough. We found no explicit constants for them, so we cannot say from which $k$ on.
+
+\textbf{Many sets.} If each point is in $k$ sets of size $k$, the local lemma with independent coins gives about $\sqrt{2k\ln(2ek^2)}$, whatever $m$ is. Our bound is smaller when $m\mu$ is about $k^2$. It is not smaller when $m$ is about $k^3$ or more. For generalized quadrangles of order $(s,s)$, where $m\approx k^3$, the local lemma gives $26$ at $s=49$ and $73$ at $s=256$. Condition \eqref{eq:coins} with the better weight gives $28$ and $77$.
+
+\textbf{Large intersections.} When $\mu$ is near $k/2$, as in Paley graphs, there is nothing to gain from \eqref{eq:coins}.
+
+\textbf{Square systems.} For $n$ sets on $n$ points the constant in Spencer's theorem \cite{Spe85} has been brought below $3$ by Reis and Song \cite{RS26}, who prove $2.9992\sqrt n+4$. For sets of size $k\approx\sqrt n$ this is larger than the trivial bound $k$.
+
+\textbf{The method.} Exponential weights with conditional expectations are standard, see \cite{AS16}. The extra factor $k/(2\mu)$ comes from recolouring at the minimum. We looked for an earlier version of Theorem~\ref{thm:weight} by searching the web for discrepancy of projective planes, linear hypergraphs, sets with small intersections and least-weight colourings, and in the text of \cite{Pot20,PV23,RS26,BKMSW} and the survey \cite{BN26}. We did not find one. The step is short, and it may well have been noticed before. We have not read \cite{Spe88} or \cite{Mat95} themselves, and describe them as later papers do. The recent paper \cite{BKMSW} on two-colourings of projective planes studies how many lines can be exactly balanced, which is a different question.
+
+\section{Checks}
+
+Theorems~\ref{thm:main}, \ref{thm:half}, \ref{thm:planes} and \ref{thm:moore} are proved in Lean~4 with Mathlib. So are Theorem~\ref{thm:weight} and the corollary of Theorem~\ref{thm:half} for regular graphs. The proofs use only Lean's three standard axioms, and the program \texttt{leanchecker} accepts all the files. Proposition~\ref{prop:law} appears there as an identity between sums. The entries of Table~\ref{tab:planes} outside the column for Theorem~\ref{thm:planes}, and the numbers for quadrangles, are computed by the program \texttt{check\_balance.py} and are not part of the Lean proof. Nor is the text of Appendix~\ref{app} itself, but the Lean proof of the bound $19$ follows it. Identity \eqref{eq:sq} is not in Lean.
+
+\appendix
+\section{The bound 19 at degree 57}\label{app}
+
+Let $G$ be a Moore graph of degree $57$, and $n=3250$. We write colours as signs, so $f(w)=\sum_{u\sim w}x_u$. This is always odd.
+
+\textbf{The start.} Choose signs $s$ uniformly among those with $\sum_us_u=0$. Let $x_u$ be the sign of $2s_u+\sum_{v\sim u}s_v$, which is odd and so never zero. For a vertex $w$, the sets $\{u\}\cup N(u)\setminus\{w\}$ with $u\sim w$ are disjoint and cover everything except $w$. So the law of $f(w)$ is exact, as in Section~\ref{sec:planes}. Given $s_w=1$ it has mean about $5.8$ and standard deviation about $4.6$. Put $T=\sum_ux_u$.
+
+\textbf{Repairs.} Suppose $f(w)\ge21$. At least $39$ neighbours $u$ of $w$ have $x_u=1$. Call $y$ \emph{low} if $f(y)\le-19$. Changing $x_u$ to $-1$ lowers $f(w)$ by $2$, and it does harm only if $u$ has a low neighbour. Each vertex other than $w$ is next to at most one of the candidates $u$. So if fewer than $39$ vertices are low, some $u$ has no low neighbour. Vertices with $f(w)\le-21$ are treated in the same way with signs exchanged.
+
+\textbf{Balance.} If $T>0$, at least $1625$ vertices have $x=1$, and each low vertex is next to at most $19$ of them. So with at most $85$ low vertices we can change some sign from $1$ to $-1$ without harm. We repeat this until $T=0$.
+
+\textbf{Few low vertices.} Put $q(f)=1$ for $f\le-19$. Above that let $q(f)=q(f-2)/\bigl(1+160/(57+f)\bigr)$, but never less than $10^{-6}$. So $q(-17)=1/5$, and $q$ is constant from $f=1$ on. Let $Q_-$ be the sum of $q(f(y))$ over all $y$. It is at least the number $a$ of low vertices.
+
+In a repair the vertices other than $w$ are next to at most one candidate each, and $w$ itself is in the constant range. So some harmless choice raises $Q_-$ by at most $4(Q_--a)/(39-a)$, which is at most $4Q_-/39$ while $Q_-<39$. Each repair multiplies $Q_-$ by at most $43/39$. In a balancing change, $y$ is next to $(57+f(y))/2$ candidates. So some harmless choice raises $Q_-$ by at most $80(Q_--a)/(1625-19a)\le80Q_-/1625$ while $19Q_-\le1625$. Each balancing change multiplies $Q_-$ by at most $341/325$.
+
+Let $M_+$ and $M_-$ be the sums of $\max(0,(|f|-19)/2)$ over the vertices with $f>0$ and with $f<0$. Let $Q_+$ be the mirror image of $Q_-$, let $B$ be the number of vertices with $|f|>19$, and let $t=|T|/2$. At most $M_++M_-$ repairs and $t+M_++M_-$ balancing changes are needed. A finite table shows that everything goes through if
+\[J=\frac{M_++M_-}{16}+\frac{Q_-+Q_+-B}{38}+\frac{t^2}{1842.4}<1 .\]
+The mean of $J$ over the start is about $0.884$, so some start has $J<1$.
+
+\textbf{The mean.} As $\sum_wf(w)^2=56n+T^2-\sum_wx_wf(w)$, the mean of $T^2$ needs only the laws for one vertex and for one edge. Lean checks that the mean of $J$ is below $1$ as an inequality between integers.\qed
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{AS16} N.~Alon and J.~H. Spencer, \emph{The Probabilistic Method}, 4th ed., Wiley, 2016.
+\bibitem{Ban98} W.~Banaszczyk, Balancing vectors and Gaussian measures of $n$-dimensional convex bodies, \emph{Random Structures Algorithms} 12 (1998), 351--360.
+\bibitem{BDGL} N.~Bansal, D.~Dadush, S.~Garg and S.~Lovett, \href{https://arxiv.org/abs/1708.01079}{The Gram--Schmidt walk: a cure for the Banaszczyk blues}, preprint, 2017.
+\bibitem{BJ25} N.~Bansal and H.~Jiang, \href{https://arxiv.org/abs/2508.03961}{Decoupling via affine spectral-independence: Beck--Fiala and Koml\'os bounds beyond Banaszczyk}, preprint, 2025.
+\bibitem{BN26} N.~Bansal and A.~Nikolov, \href{https://arxiv.org/abs/2608.00140}{Discrepancy theory: an algorithmic and geometric perspective}, preprint, 2026.
+\bibitem{BF81} J.~Beck and T.~Fiala, ``Integer-making'' theorems, \emph{Discrete Appl. Math.} 3 (1981), 1--8.
+\bibitem{BKMSW} A.~Blokhuis, \'A.~Mark\'o, T.~Sz\H onyi and Zs.~Weiner, \href{https://arxiv.org/abs/2610.41357}{Two-coloring the points of a projective plane}, preprint, 2026.
+\bibitem{Buk16} B.~Bukh, An improvement of the Beck--Fiala theorem, \emph{Combin. Probab. Comput.} 25 (2016), 380--398.
+\bibitem{HSSZ} C.~Harshaw, F.~S\"avje, D.~A. Spielman and P.~Zhang, \href{https://arxiv.org/abs/1911.03071}{Balancing covariates in randomized experiments with the Gram--Schmidt walk design}, preprint, 2019.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Mat95} J.~Matou\v sek, Tight upper bounds for the discrepancy of half-spaces, \emph{Discrete Comput. Geom.} 13 (1995), 593--601.
+\bibitem{PV23} L.~Pesenti and A.~Vladu, \href{https://arxiv.org/abs/2211.05509}{Discrepancy minimization via regularization}, \emph{Proc. SODA}, 2023.
+\bibitem{Pot20} A.~Potukuchi, \href{https://arxiv.org/abs/1907.04117}{A spectral bound on hypergraph discrepancy}, \emph{Proc. ICALP}, 2020.
+\bibitem{RS26} V.~Reis and Z.~Song, \href{https://arxiv.org/abs/2609.34471}{Three standard deviations suffice while one does not}, preprint, 2026.
+\bibitem{Spe85} J.~Spencer, Six standard deviations suffice, \emph{Trans. Amer. Math. Soc.} 289 (1985), 679--706.
+\bibitem{Spe88} J.~Spencer, Coloring the projective plane, \emph{Discrete Math.} 73 (1988), 213--220.
+\end{thebibliography}
+
+\end{document}
