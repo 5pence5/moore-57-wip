@@ -1,4 +1,4 @@
-# Lean proof of paper 32
+# Lean proof of paper 33
 
 This directory proves Theorems 1.1 and 1.2 of [Graphs of girth five that split into few blocks](../block-patterns.pdf).
 
