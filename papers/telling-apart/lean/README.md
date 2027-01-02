@@ -5,6 +5,7 @@ It also proves the main results of paper 28, [Finding a moving target in a Latin
 
 Theorem 1.8 for abelian groups is `abelian_number` in `AllAbelian.lean`. It combines four cases: a large cyclic quotient (`large_cyclic`), a large quotient (Z/2)^k (`abelian_two`), a quotient Z/3 (`abelian_three`) and a quotient Z/p for a bounded prime p ≥ 5 (`abelian_prime`).
 The limit 3/4 for symmetric groups is `symmetric_number` in `Symmetric.lean`. The upper bound is `sign_upper`, for large groups with a homomorphism onto two elements and few elements with x² = 1. Its strategy is in the files `Sign*.lean`. The lower bound is `sign_lower`, and `sym_rich` in `SymRich.lean` has the fact about symmetric groups that it needs. `place` in `Place.lean` and `deal` in `Deal.lean` place the probes in any Latin square, and `last_pair` in `LastGroup.lean` is the last round for two cells on a line.
+For alternating groups the limit is 1, which is `alternating_number` in `Alternating.lean`.
 
 Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames claims no credit for the mathematics. There is no `sorry` and no added axiom.
 The theorem `polarity_dimension_of` takes a published result as a hypothesis, as explained below. The theorem `group_lower` for paper 28 takes a condition on products of sets as a hypothesis. The theorems depend only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), which `Check.lean` prints.
