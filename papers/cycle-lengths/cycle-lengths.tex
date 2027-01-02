@@ -9,14 +9,14 @@
 \definecolor{accent}{HTML}{12615F}
 \definecolor{ink}{HTML}{152E40}
 \hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
-  pdftitle={A Moore graph of degree 57 has cycles of every length from 5 to 3250},pdfauthor={Jack Eames},
+  pdftitle={Cycles in a Moore graph of degree 57, before and after deleting vertices},pdfauthor={Jack Eames},
   pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
 \urlstyle{same}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 09}
-\fancyhead[R]{\small\sffamily\color{ink}Cycles of every length}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyhead[R]{\small\sffamily\color{ink}Cycles of every length, and after deletions}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -37,6 +37,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
@@ -44,8 +45,9 @@
 
 
 
+
 \begin{document}
-\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont A Moore graph of degree 57 has\\cycles of every length from 5 to 3250\par}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Cycles in a Moore graph of degree 57,\\before and after deleting vertices\par}
 \vspace{6pt}
 \noindent{\sffamily\textbf{Jack Eames}}\par
 \vspace{4pt}
@@ -58,26 +60,41 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Brouwer and Haemers conjectured that the Petersen graph is the only connected strongly regular graph without a Hamilton cycle. Pyber proved this for all sufficiently large graphs. We prove it for the one undecided Moore graph: if a Moore graph of diameter two and degree $57$ exists, it has a Hamilton cycle. More strongly, it has a cycle of every length from $5$ to its order $3250$. No shorter cycle is possible. The proof joins perfect matchings around the $57$ branches at a vertex into a few long cycles, then uses the remaining vertices to merge them and to adjust the length. The one input from probability is a bound on how often a random order of the branches gives short cycles. The result does not decide whether the graph exists.
+Suppose that a Moore graph of diameter two and degree $57$ exists. We prove that it has a cycle of every length from $5$ to its order $3250$, and at least $56!/3$ Hamilton cycles. It still has a Hamilton cycle after any $18$ vertices are deleted, and after any $20$ edges are deleted. No such result can hold for more than $55$ vertices or edges. In the Hoffman--Singleton graph, whose degree is $7$, a computer search finds that any $5=7-2$ vertices or edges can be deleted, which is best possible. The same happens with $k-2$ vertices in all $20$ small primitive strongly regular graphs of degree $k$ that we tried, including the Petersen graph, where deleting any one vertex \emph{creates} a Hamilton cycle. We conjecture that this is true of every primitive strongly regular graph. Lean has checked the result on cycle lengths and several of its companions. None of this decides whether the degree-$57$ graph exists.
 \end{abstract}
 
 \section{Introduction}
 
-A Moore graph of diameter two and degree $k$ is a $k$-regular graph on $k^2+1$ vertices with no triangles and no $4$-cycles. Adjacent vertices have no common neighbour, and distinct nonadjacent vertices have exactly one. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. The pentagon, the Petersen graph and the Hoffman--Singleton graph are the unique examples for $k=2,3,7$. Whether there is one of degree $57$ is open \cite{Dal19}.
+A Moore graph of diameter two and degree $k$ is a $k$-regular graph on $k^2+1$ vertices with no triangles and no $4$-cycles. Adjacent vertices have no common neighbour, and distinct nonadjacent vertices have exactly one. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. The pentagon, the Petersen graph and the Hoffman--Singleton graph are the unique examples for $k=2,3,7$. Whether there is one of degree $57$ is open \cite{Dal19}. Throughout, $G$ is a Moore graph of diameter two and degree $57$.
 
 \begin{theorem}\label{thm:main}
-Let $G$ be a Moore graph of diameter two and degree $57$. Then $G$ contains a cycle of length $\ell$ for every $5\le\ell\le3250$. In particular, $G$ has a Hamilton cycle.
+$G$ contains a cycle of length $\ell$ for every $5\le\ell\le3250$.
 \end{theorem}
 
-Since $G$ has no cycles of length $3$ or $4$, this is every length that could occur.
+\begin{theorem}\label{thm:delete}
+Let $S$ be a set of at most $18$ vertices of $G$. Then $G-S$ has a Hamilton cycle.
+\end{theorem}
+
+\begin{theorem}\label{thm:edges}
+$G$ still has a Hamilton cycle after any $20$ edges are deleted.
+\end{theorem}
+
+\begin{theorem}\label{thm:count}
+$G$ has at least $56!/3$ Hamilton cycles.
+\end{theorem}
+
+Deleting $56$ of the $57$ neighbours of a vertex, or $56$ of the edges at it, leaves a vertex of degree one. So $18$ and $20$ cannot be replaced by any number above $55$. Much larger sets can be deleted if they are chosen well. For example, $G$ has a Hamilton cycle after a vertex and all its $57$ neighbours are deleted (Proposition~\ref{prop:ball}).
 
 \subsection*{Background}
-Moore graphs of diameter two are strongly regular. Brouwer and Haemers \cite{BH08} conjectured that the Petersen graph is the only connected strongly regular graph with no Hamilton cycle, and proved this for fewer than $99$ vertices. Pyber \cite{Pyb14} proved that every sufficiently large connected strongly regular graph is Hamiltonian, by showing that most of these graphs satisfy a spectral condition of Krivelevich and Sudakov \cite{KS03}. He notes that the resulting bound on the order is astronomical, and that a proof for all graphs with at least $1000$ vertices seems to be a challenging task. Dragani\'c, Montgomery, Munh\'a Correia, Pokrovskiy and Sudakov \cite{DMMPS} proved that graphs with sufficiently good expansion are Hamiltonian, with a constant that is not made explicit. In our case the degree is $57$ and the other eigenvalues are $7$ and $-8$, so the ratio is only about $7.1$. Moore graphs are also cages (see \cite{EJ13}), and it is a folklore conjecture that the Petersen graph is the only cage without a Hamilton cycle. We found no earlier proof for the degree-$57$ Moore graph, and make no claim of priority.
+Moore graphs of diameter two are strongly regular. Brouwer and Haemers \cite{BH08} conjectured that the Petersen graph is the only connected strongly regular graph with no Hamilton cycle, and proved this for fewer than $99$ vertices. Pyber \cite{Pyb14} proved that every sufficiently large connected strongly regular graph is Hamiltonian, by showing that most of these graphs satisfy a spectral condition of Krivelevich and Sudakov \cite{KS03}. He notes that the resulting bound on the order is astronomical, and that a proof for all graphs with at least $1000$ vertices seems to be a challenging task. He also observes that, outside three well-understood families, large strongly regular graphs stay Hamiltonian when up to about half of the edges at every vertex are deleted. This follows from a theorem of Sudakov and Vu \cite{SV08}. Dragani\'c, Montgomery, Munh\'a Correia, Pokrovskiy and Sudakov \cite{DMMPS} proved that graphs with sufficiently good expansion are Hamiltonian, with a constant that is not made explicit. None of these results gives information at degree $57$, where the other eigenvalues are $7$ and $-8$ and the ratio is only about $7.1$.
 
-The Petersen graph has cycles of lengths $5$, $6$, $8$ and $9$ only. A computer search finds cycles of all lengths from $5$ to $50$ in the Hoffman--Singleton graph. So Theorem~\ref{thm:main} says that a degree-$57$ graph would behave like the second of these.
+A $k$-regular graph that stays Hamiltonian after any $k-2$ vertices or edges are deleted is called optimal fault-tolerant Hamiltonian in the literature on networks \cite{CHHT}. We found no work on this property for strongly regular graphs in general or for Moore graphs in particular. We make no claim of priority for any result here.
+
+\subsection*{What a computer has checked}
+Lean~4 has checked Theorem~\ref{thm:main}, the case of one deleted vertex in Theorem~\ref{thm:delete}, the case of two adjacent vertices, Proposition~\ref{prop:ball}, and the weaker bound $17\cdot56!/1000$ in place of Theorem~\ref{thm:count}. These proofs use only Lean's standard axioms. Most of them were written by the AI agent Astra, whose arguments for lengths from $687$ to $3248$ replace the longer ones in the first version of this note. Theorems~\ref{thm:delete}, \ref{thm:edges} and~\ref{thm:count} as stated have not been formalised. They rest on the written proofs below, and on exact calculations for the numbers in Lemma~\ref{lem:return}.
 
 \subsection*{Outline}
-Lengths up to $1430$ follow from a counting argument that lengthens a cycle by one vertex (Section~\ref{sec:short}). For the rest, we fix a vertex and follow matchings round $m$ of its $57$ branches, with $54\le m\le57$. This gives disjoint cycles that cover $56m$ vertices. Section~\ref{sec:laps} shows that at most $29$ cycles arise for a suitable order of the branches. Section~\ref{sec:tools} gives ways to merge cycles and to add or remove an exact number of vertices. Sections~\ref{sec:middle} and~\ref{sec:top} combine them.
+We fix a vertex and follow matchings round its branches. This covers almost everything by disjoint cycles, and a random order of the branches makes them few (Section~\ref{sec:laps}). Small changes then merge the cycles (Section~\ref{sec:tools}). The new tool is a change at three consecutive branches. It deletes a vertex and removes two cycles at once, so deletions help the merging.
 
 \section{Lengths up to 1430}\label{sec:short}
 
@@ -96,225 +113,288 @@ A shortest cycle in a graph of diameter two that is not a tree has length at mos
 If some such $y$ and $z$ both lie outside $C$, replace $x'$ by $y,z$ to get a cycle of length $\ell+1$. Otherwise each of the $56$ paths has an interior vertex in $C$. Write $d(v)$ for the number of neighbours of $v$ in $C$. Then $(d(x)-1)+(d(x'')-1)\ge56$. If this holds for all consecutive triples, adding these $\ell$ inequalities shows that the average of $d$ over $C$ is at least $29$. By \eqref{eq:avg} the average is at most $7+50\cdot1429/3250<29$, a contradiction. So $C$ can be lengthened by one, and the claim follows by induction.
 \end{proof}
 
+
 \section{Following the matchings round the branches}\label{sec:laps}
 
-Fix a vertex $r$ with neighbours $a_0,\dots,a_{56}$, the \emph{centres}. Let $L_i$ be the set of the $56$ other neighbours of $a_i$, called \emph{leaves}. The set $L_i$ together with $a_i$ is \emph{branch} $i$. There are no edges inside $L_i$. A leaf $v\in L_i$ and a centre $a_j$ with $j\ne i$ are nonadjacent, and their common neighbour lies in $L_j$. So $v$ has exactly one neighbour in $L_j$, which we write $N_j(v)$, and the edges between $L_i$ and $L_j$ form a perfect matching.
-
-We use the following fact many times.
+Fix a vertex $r$, the \emph{root}, with neighbours $a_1,\dots,a_{57}$, the \emph{centres}. Let $L_i$ be the set of the $56$ other neighbours of $a_i$, called \emph{leaves}. The set $L_i$ is \emph{branch} $i$. There are no edges inside $L_i$. A leaf $v\in L_i$ and a centre $a_j$ with $j\ne i$ are nonadjacent, and their common neighbour lies in $L_j$. So $v$ has exactly one neighbour in $L_j$, which we write $N_j(v)$, and the edges between $L_i$ and $L_j$ form a perfect matching. We use the following fact many times.
 \begin{equation}\label{eq:distinct}
-\text{If $v,v'$ are adjacent or have a common neighbour outside $L_s$, then $N_s(v)\ne N_s(v')$.}
+\parbox{.82\linewidth}{If $v,v'$ are distinct leaves, there is at most one branch $j$ containing neither of them with $N_j(v)=N_j(v')$.}
 \end{equation}
-Here $v,v'$ are distinct leaves not in $L_s$. Otherwise $G$ would contain a triangle or a $4$-cycle.
+This holds since $v$ and $v'$ have at most one common neighbour.
 
-Choose $m$ of the branches with $54\le m\le57$ and put them in a cyclic order. Relabel so that they are $0,1,\dots,m-1$ in this order, with indices read modulo $m$. The other $57-m$ branches are \emph{spare}. Let $M_i$ be the matching between $L_i$ and $L_{i+1}$, and let $F$ be the union of $M_0,\dots,M_{m-1}$. Every one of the $56m$ leaves in the chosen branches has degree two in $F$. So $F$ is a union of disjoint cycles, which we call \emph{$F$-cycles}. For such a leaf $v\in L_i$ write $v^+=N_{i+1}(v)$ and $v^-=N_{i-1}(v)$. We direct $F$ from $v$ to $v^+$. An $F$-cycle of length $hm$ goes round the branches $h$ times, and we say that it has $h$ \emph{laps}. The laps of all $F$-cycles add up to $56$. Let $c$ be the number of $F$-cycles, and $f$ the number with just one lap.
+Choose $m\in\{56,57\}$ of the branches and put them in a cyclic order. Relabel them as $1,\dots,m$ in this order, with indices read modulo $m$. Let $M_i$ be the matching between $L_i$ and $L_{i+1}$, and let $F$ be the union of $M_1,\dots,M_m$. Then $F$ is a union of disjoint cycles through all leaves of the chosen branches, which we call \emph{$F$-cycles}. For $v\in L_i$ write $v^+=N_{i+1}(v)$ and $v^-=N_{i-1}(v)$. An $F$-cycle of length $hm$ goes round the branches $h$ times, and we say that it has $h$ \emph{laps}. The laps add up to $56$. Let $c$ be the number of $F$-cycles, and $f$ the number with just one lap. Since $56\ge f+2(c-f)$,
+\begin{equation}\label{eq:few}
+\text{if }f\le3\text{ then }c\le29.
+\end{equation}
 
-\begin{proposition}\label{prop:few}
-For each $m$ with $54\le m\le57$ there is an ordered choice of $m$ branches with $f\le3$. In that case $c\le29$, and if $c=29$ then $f\in\{2,3\}$.
-\end{proposition}
+A leaf $s$ \emph{returns} if it is on an $F$-cycle with one lap. For a random order, this has probability about $1/56$. To prove a bound we use the eigenvalues once more.
 
-The second statement follows from the first, as $56\ge f+2(c-f)$ gives $c\le\lfloor(56+f)/2\rfloor$. This is $28,28,29,29$ for $f=0,1,2,3$. To prove the first, we study a walk through the branches in random order.
+\begin{lemma}\label{lem:spec}
+Let $z,z'$ be real vectors supported on disjoint sets of leaves, each with sum zero on every branch. Then $|z^{\mathsf T}Az'|\le\frac{15}2\|z\|\,\|z'\|$.
+\end{lemma}
+\begin{proof}
+The vector $Az$ is zero at the root and the centres, and $z$ is orthogonal to the constant vector. So $(A^2+A)z=56z$, and hence $\|(A+\frac12)z\|=\frac{15}2\|z\|$. Since $z^{\mathsf T}z'=0$, we have $z^{\mathsf T}Az'=z^{\mathsf T}(A+\frac12)z'$.
+\end{proof}
 
-Let $R$ be a set of $n$ branches, and let $s,w$ be leaves in branches outside $R$. We allow $s=w$. Put the branches of $R$ in a uniformly random order. Start at $s$, and move in each step to the neighbour in the next branch. Let $p(s,w;R)$ be the probability that the last leaf reached is adjacent to $w$. Let $\pi_n$ be the maximum of $p(s,w;R)$ over all $s$, $w$ and $R$ with $|R|=n$, and put $\pi_0=1$. Reversing the order shows that $p(s,w;R)=p(w,s;R)$. Conditioning on the first branch gives $\pi_n\le\pi_{n-1}$.
-
-\begin{lemma}\label{lem:rec}
-Let $n=j+j'$ with $j,j'\ge1$, and put $a=\pi_{j-1}/j$ and $b=\pi_{j'-1}/j'$. Then
-\[
-\pi_n\le\tfrac12\bigl(a+\sqrt{a^2+4b}\bigr).
-\]
+\begin{lemma}\label{lem:return}
+\begin{enumerate}
+\item[(i)] Let $m\in\{56,57\}$, and put $m$ given branches in a uniformly random cyclic order. Each leaf returns with probability less than $1/50$.
+\item[(ii)] Let $m=57$ and $0\le x\le18$. Let $x$ of the branches be \emph{special}. Put them in random order at the positions $2,5,\dots,3x-1$, and the other branches in random order at the other positions. Then the expected number of $F$-cycles with one lap is less than $3/2$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Fix $s,w,R$, and condition on the set $S$ of the first $j$ branches. Let $u$ be the leaf reached by the walk from $s$ at the end of $S$. Let $v$ be the leaf reached from $w$ by going backwards through the other $j'$ branches. Given $S$, the orders inside $S$ and inside $R\setminus S$ are independent, so $u$ and $v$ are independent. Let $\mu$ and $\nu$ be their distributions. The event in question is that $u$ and $v$ are adjacent. Let $p$ be its conditional probability.
+We treat both cases together, with no special branches in (i). Position $m$ is ordinary. We condition on the branch there, and call it branch~$0$. Fix a leaf $s$ in it. In case (ii) the number $f$ counts the leaves of branch $0$ that return, so its expectation is the sum of $56$ such probabilities.
 
-For a leaf $u_0$ in a branch $x\in S$, we have $u=u_0$ only if $x$ comes last in $S$ and the walk through the other $j-1$ branches ends at a neighbour of $u_0$. Hence $\mu(u_0)\le\pi_{j-1}/j=a$. In the same way $\nu(v_0)\le b$ for every $v_0$. Let $d(v)$ be the sum of $\mu$ over the neighbours of $v$. By the Cauchy--Schwarz inequality,
+Split the other positions into a front part $1,\dots,27$ and a back part $28,\dots,m-1$. Condition on the set of branches in each part. Let $u$ be the leaf reached from $s$ by going forwards through the front part, and $v$ the leaf reached from $s$ by going backwards through the back part. They are independent, and $s$ returns exactly when $u$ and $v$ are adjacent. Let $\mu$ and $\nu$ be their distributions, as vectors. Positions $27$ and $28$ are ordinary. So $\mu$ gives the same mass $1/q$ to each of the $q$ ordinary branches in the front part, and $\nu$ gives $1/q'$ to each of the $q'$ ordinary ones in the back part. Write $\mu=\bar\mu+\mu_0$, where $\bar\mu$ is constant on each branch and $\mu_0$ has sum zero on each branch, and do the same for $\nu$. Since each pair of branches is joined by a perfect matching, $\bar\mu^{\mathsf T}A\bar\nu=1/56$ and the mixed terms vanish. By Lemma~\ref{lem:spec},
+\begin{equation}\label{eq:p}
+\Pr(u\sim v)\le\tfrac1{56}+\tfrac{15}2\|\mu_0\|\,\|\nu_0\|,\qquad \|\mu_0\|^2=\|\mu\|^2-\tfrac1{56q}.
+\end{equation}
+
+\emph{Two walks.} Next we bound the average of $\|\mu\|^2$. This is the probability that two independent orders of the same front part end at the same leaf. They have the same last branch with probability $1/q$. Given this, let $1\le k\le25$, and look at what follows the first $k$ positions. The conditional distribution of $u$ is an average over the possible continuations, and $\|\cdot\|^2$ is convex. So we may assume that the two walks use the same set $K$ of branches in the first $k$ positions, in independent orders, and then continue in the same way. Identical steps never bring two different leaves together unless they have a common neighbour in the next branch. Once the next step has been taken, we bound the probability that the walks are then at the same leaf, and call the bound $E_k$. Since the map from there to the end is a bijection, this leads to
 \[
-p^2=\Bigl(\sum_v\nu(v)d(v)\Bigr)^2\le\sum_v\nu(v)d(v)^2=\sum_{u,u'}\mu(u)\mu(u')\sum_{v\sim u,u'}\nu(v).
+\mathbb E\|\mu\|^2\le E_k/q .
 \]
-The terms with $u=u'$ contribute at most $a\sum_u\mu(u)\sum_{v\sim u}\nu(v)=ap$. If $u\ne u'$ then there is at most one common neighbour $v$, so the other terms contribute at most $b$. Thus $p^2\le ap+b$, which gives the bound for each $S$, and hence on average.
+
+Let $D_k$ bound the probability that the two walks agree after the first $k$ positions. If they do not agree, then by \eqref{eq:distinct} at most one choice of the next branch brings them together. That branch is uniformly random among the $p_k$ branches of its type, special or ordinary, that are not in $K$ and not branch~$0$. So we may take
+\[
+E_0=1,\qquad E_k=\min\bigl(1,\;D_k+1/p_k\bigr).
+\]
+For the walks to agree after $k$ positions, the last branch must be the same. This has probability $1/n_k$, where $n_k$ is the number of positions among the first $k$ of the same type as position $k$. Given this, the walks must meet when they enter that branch. So we may take
+\[
+D_k=E_{k-1}/n_k .
+\]
+The same holds for the back part, read backwards.
+
+\emph{Numbers.} In case (i), $D_k=E_{k-1}/k$ and $p_k=m-1-k$. For $m=57$ this gives
+\[
+D_1,\dots,D_8\le1,\ .5,\ .173,\ .048,\ .014,\ .006,\ .004,\ .003,\qquad E_8\le .0239,
+\]
+and for $m=56$ it gives $E_8\le.0244$. In \eqref{eq:p} this yields $\frac1{56}+\frac{15}2\cdot\frac{.0244-1/56}{27}<\frac1{50}$. In case (ii) we take the best $k$ for each part and each $x$. The script evaluates the recursion in exact fractions. The bound on the expected number of returning leaves in branch $0$ increases from $1.090$ at $x=0$ to $1.489$ at $x=18$. Here we used $\mathbb E(\|\mu_0\|\|\nu_0\|)\le(\mathbb E\|\mu_0\|^2\,\mathbb E\|\nu_0\|^2)^{1/2}$.
 \end{proof}
+
+In particular, in both cases some order has $f\le3$ and so $c\le29$. In case (i) the expected value of $f$ is less than $1.12$. So, by Markov's inequality, $f\ge4$ has probability less than $.28$.
+
+\section{Tools for merging}\label{sec:tools}
+
+We start from $F$ and change it step by step. At each stage we have a \emph{cycle system}, that is, a set of disjoint cycles in $G$. An edge of $F$ is \emph{present} if it still belongs to the system. A \emph{strand} at $L_k$ is a path $w^-,w,w^+$ with $w\in L_k$ and both edges present. The position indices are read modulo $m$.
+
+\begin{lemma}[Pairs]\label{lem:pairs}
+Suppose that the centres $a_i,a_{i+1}$ are not on the cycle system.
+\begin{enumerate}
+\item[(i)] If two cycles have present edges of $M_i$, we can merge these cycles and the two centres into one cycle.
+\item[(ii)] If some cycle has three present edges of $M_i$, we can add the two centres to it.
+\end{enumerate}
+Only edges of $M_i$ are removed, and exactly two of them.
+\end{lemma}
+\begin{proof}
+Choose present edges $xx^+$ and $yy^+$ of $M_i$, on different cycles in (i). In (ii) choose two which are traversed in the same direction. Remove them and add the paths $x,a_i,y$ and $x^+,a_{i+1},y^+$. In (i) this clearly gives one cycle. In (ii) the removal leaves a path from $x^+$ to $y$ and a path from $y^+$ to $x$, and the new paths join them into one cycle.
+\end{proof}
+
+\begin{lemma}[Triples]\label{lem:triples}
+Suppose that $a_{k-1},a_k,a_{k+1}$ are not on the system. Let the system consist of cycles and one path $P$ with ends $X\in L_{k-1}$ and $Y\in L_{k+1}$.
+\begin{enumerate}
+\item[(i)] If there are strands at $L_k$ on two different cycles, we can merge $P$, these two cycles and the three centres into one cycle.
+\item[(ii)] If $P$ has two strands at $L_k$ that do not contain $X$ or $Y$, we can turn $P$ and the three centres into one cycle.
+\end{enumerate}
+Only one edge of $M_{k-1}$ and one of $M_k$ are removed.
+\end{lemma}
+\begin{proof}
+Let $w_1,w_2\in L_k$ be the middle vertices of the strands. We remove $w_i^-w_i$ and $w_jw_j^+$, where $\{i,j\}=\{1,2\}$, and add the paths
+\[
+X,a_{k-1},w_i^-,\qquad w_i,a_k,w_j,\qquad w_j^+,a_{k+1},Y .
+\]
+In (i) this gives one cycle for either choice. In (ii) let $w_1$ come first on $P$, going from $Y$ to $X$. The removal cuts $P$ into three paths. We write each new path as a bar.
+
+If both strands run forwards along $P$, take $j=1$ and $i=2$. The three pieces run from $Y$ to $w_1$, from $w_1^+$ to $w_2^-$, and from $w_2$ to $X$. The new cycle is $Y\cdots w_1\,|\,w_2\cdots X\,|\,w_2^-\cdots w_1^+\,|\,Y$.
+
+In the other cases take $i=1$ and $j=2$. The new cycle is
+\begin{align*}
+Y\cdots w_1^-\,|\,X\cdots w_2\,|\,w_1\cdots w_2^+\,|\,Y&\quad\text{if $w_1$ runs forwards and $w_2$ backwards,}\\
+Y\cdots w_1\,|\,w_2\cdots w_1^-\,|\,X\cdots w_2^+\,|\,Y&\quad\text{if $w_1$ runs backwards and $w_2$ forwards,}\\
+Y\cdots w_1\,|\,w_2\cdots X\,|\,w_1^-\cdots w_2^+\,|\,Y&\quad\text{if both run backwards.}\qedhere
+\end{align*}
+\end{proof}
+
+The typical use is to delete a leaf $v\in L_k$ whose edges $v^-v$ and $vv^+$ are present. This opens its cycle to a path with ends $X=v^-$ and $Y=v^+$. Then part (i) reduces the number of cycles by two.
+
+\begin{lemma}[Root]\label{lem:root}
+Suppose that $r$ and the centres named below are not on the system.
+\begin{enumerate}
+\item[(i)] If an edge of $M_i$ is present, we can add $r,a_i,a_{i+1}$ to its cycle. This removes only that edge.
+\item[(ii)] Suppose that an edge of $M_i$ and an edge of $M_{i+1}$ are present on different cycles, or on one cycle that traverses them in opposite directions. Then we can merge the cycles concerned with $r,a_i,a_{i+1},a_{i+2}$ into one cycle. This removes only these two edges.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In (i) replace the edge $zz^+$ by the path $z,a_i,r,a_{i+1},z^+$. In (ii) let the edges be $qq^+$ and $tt^+$, where $q\in L_i$ and $t\in L_{i+1}$. Remove them and add the paths $q,a_i,r,a_{i+2},t^+$ and $q^+,a_{i+1},t$. If the edges are on one cycle and have opposite directions, the removal leaves a path from $q^+$ to $t^+$ and a path from $t$ to $q$. In all cases we get one cycle.
+\end{proof}
+
+\section{Hamilton cycles}\label{sec:ham}
+
+\begin{proposition}\label{prop:ham}
+Take all $57$ branches in an order with $f\le3$. Then $G$ has a Hamilton cycle that contains at least $54$ edges of every $M_i$ and no other edges between leaves.
+\end{proposition}
+\begin{proof}
+There are $c\le29$ $F$-cycles, and each has an edge of every $M_i$. We use the $27$ pairs of positions $(1,2),\dots,(53,54)$ in Lemma~\ref{lem:pairs} and the positions $55,56,57$ in Lemma~\ref{lem:root}(ii). These steps involve different matchings, so none of them affects the edges needed by another.
+
+If $c\ge2$, use Lemma~\ref{lem:root}(ii) first, on two different cycles. At most $28$ cycles remain. Then the $27$ pairs merge these into one and add all their centres. Once there is a single cycle we continue with Lemma~\ref{lem:pairs}(ii).
+
+If $c=1$, the $F$-cycle has $56$ laps. Use the pair $(1,2)$ first, with edges $xx^+$ and $yy^+$ that are one lap apart. This reverses the path from $x^+$ to $y$ relative to the rest. So the edge of $M_{55}$ on this path and an edge of $M_{56}$ elsewhere have opposite directions, and Lemma~\ref{lem:root}(ii) applies. Then use the other pairs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Fix the branch at position $57$. By Lemma~\ref{lem:return}, more than $.72\cdot56!$ of the $56!$ orders of the others have $f\le3$. In the Hamilton cycle of Proposition~\ref{prop:ham}, two branches are joined by an edge between leaves exactly when they are consecutive. So the cycle determines the cyclic order up to reversal, and arises from at most two of the orders. This gives at least $.36\cdot56!>56!/3$ Hamilton cycles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:edges}]
+Let $E$ be a set of $20$ edges. They have at most $40$ ends, and each end is equal or adjacent to $58$ vertices. As $40\cdot58<3250$, we can choose the root $r$ so that no end of an edge in $E$ is $r$ or a centre. Then each edge in $E$ joins two leaves, and these lie in different branches. Take a random order of the branches. Two given branches are consecutive with probability $2/56$. So the probability that $f\ge4$ or some edge in $E$ lies in $F$ is less than $.28+20/28<1$. For some order neither happens. By Proposition~\ref{prop:ham} there is a Hamilton cycle whose edges between leaves all lie in $F$. It contains no edge of $E$.
+\end{proof}
+
+\section{Deleting vertices}\label{sec:delete}
+
+Now we prove Theorem~\ref{thm:delete}. Let $S$ be a set of $s$ vertices, where $1\le s\le18$.
+
+\subsection*{Choice of the root}
+We choose $r$ outside $S$ and not adjacent to any vertex of $S$. Then $S$ consists of leaves. Let $x$ be the number of branches that meet $S$, and $y=s-x$. If $m_i$ vertices of $S$ are in $L_i$, then $y=\sum(m_i-1)\le\sum\binom{m_i}2$, where the sums are over branches that meet $S$. So $y$ is at most the number of pairs in $S$ that lie in the same branch. Such a pair is not adjacent, and $r$ is a neighbour of its common neighbour. For each pair in $S$ at most $55$ vertices outside $S$ have this property. On average over the at least $3250-58s$ possible roots, we get
+\[
+y\le\frac{55\,s(s-1)}{2(3250-58s)}\le\frac{55\cdot17}{2\cdot2206}\,s<\frac s4 .
+\]
+We fix a root for which $y$ is at most this average. Then $y<s/4$. The average is less than $3.9$ for $s=18$ and smaller for smaller $s$, so $y\le3$.
+
+From each branch that meets $S$ we pick one vertex of $S$ and call it \emph{primary}. The other $y$ vertices of $S$ are \emph{secondary}.
+
+\subsection*{Choice of the order}
+We divide the positions $1,\dots,3s$ into $s$ \emph{blocks} of three consecutive positions. By Lemma~\ref{lem:return}(ii) we can choose an order with $f\le3$ in which the $x$ branches that meet $S$ are the middle branches of the first $x$ blocks. Each of these blocks belongs to the primary vertex in its middle branch. The other $y$ blocks belong to the secondary vertices, one each. The remaining $57-3s$ positions are consecutive. We divide them as follows.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item If $s$ is even, the last three positions $55,56,57$ are kept for the root, and the others form $(54-3s)/2$ pairs.
+\item If $s$ is odd, they form $(57-3s)/2$ pairs. One pair is used for the root, as in Lemma~\ref{lem:root}(i). This leaves $(55-3s)/2\ge2$ pairs.
+\end{itemize}
+Each step below uses one block or pair, and removes only edges of matchings inside that block or pair, apart from edges at a deleted vertex. No two branches that meet $S$ are consecutive. So deleting a vertex of $S$ removes edges only from the two matchings inside the block that contains its branch. In particular, a cycle always has a present edge of each matching inside an unused pair, inside an unused block of a secondary vertex, and inside the positions kept for the root. We will also see that no step increases the number of cycles.
+
+\subsection*{Primary vertices, while there are many cycles}
+Let $v\in L_k$ be primary. We call a strand at $L_k$ \emph{good} if its middle vertex is not in $S$. Delete $v$, and apply Lemma~\ref{lem:triples}(i) with good strands on two other cycles. We call this a \emph{double merge}. It removes two cycles. A cycle without $v$ that has no good strand at $L_k$ contains a secondary vertex in $L_k$. If there are $y_v$ secondary vertices in $L_k$, a double merge is therefore possible whenever there are at least $3+y_v$ cycles. The edges at secondary vertices stay present.
+
+We first treat each primary vertex with $y_v>0$. If there are at least $3+y_v$ cycles, we make a double merge, and otherwise we postpone the vertex. Then we treat the primary vertices with $y_v=0$ by double merges, as long as there are at least three cycles.
+
+\subsection*{Reaching a single cycle}
+If at least two cycles are left, we use the positions kept for the root if $s$ is even, with Lemma~\ref{lem:root}(ii), and then the pairs with Lemma~\ref{lem:pairs}(i). Each step removes one cycle. We claim that this gives a single cycle.
+
+Suppose first that no vertex was postponed and that the double merges did not stop early. Then there were $x=s-y$ of them. The number of cycles that can be removed is, for even and odd $s$ respectively,
+\[
+2(s-y)+1+\tfrac{54-3s}2=28+\tfrac s2-2y,\qquad
+2(s-y)+\tfrac{55-3s}2=27+\tfrac{s+1}2-2y .
+\]
+As $y<s/4$, these are at least $28$, which suffices since $c\le29$. (If $s$ is odd then $4y\le s-1$.)
+
+Next suppose that some vertex was postponed. Then at that moment there were at most $2+y_v\le5$ cycles. At least $x-y=s-2y>s/2$ primary vertices have $y_v=0$, and $s\ge5$ because $y\ge1$. So there are at least three of them, and double merges bring the number of cycles to at most two. If two are left, one more step is enough. It is available, by the positions of the root if $s$ is even and by one of the two or more pairs if $s$ is odd. The same step is enough if the double merges stopped early.
+
+\subsection*{Finishing with a single cycle}
+Now there is one cycle. We use up what is left, in the following order, and always keep a single cycle.
+
+\emph{The root, if $s$ is even and its positions are unused.} There are two ways in which this can happen.
+
+If a double merge was made, then so far only double merges were made. Each of them opens every cycle involved at one place, so each $F$-cycle is still traversed in one direction, apart from deleted vertices. In the last double merge, in the notation of Lemma~\ref{lem:triples}, the new cycle runs from $v^+$ along $P$ to $v^-$ and then from $w_i^-$ away from $w_i$. So it traverses the $F$-cycles of $v$ and of $w_i$ in opposite directions. Both have edges of $M_{55}$ and $M_{56}$. So Lemma~\ref{lem:root}(ii) applies.
+
+If no double merge was made, then $c=1$. Choose a primary vertex $v\in L_k$ and two good strands at $L_k$ that are consecutive on the $F$-cycle. Delete $v$ and apply Lemma~\ref{lem:triples}(ii). Both strands run forwards, and the path from $w_1^+$ to $w_2^-$ is reversed relative to the rest. It passes through every branch other than $L_k$ once. So some edge of $M_{55}$ on this path and some edge of $M_{56}$ elsewhere have opposite directions, and Lemma~\ref{lem:root}(ii) applies.
+
+\emph{The remaining pairs and primary vertices.} For the pairs, and for the root if $s$ is odd, use Lemmas~\ref{lem:pairs}(ii) and~\ref{lem:root}(i). For each remaining primary vertex, delete it and apply Lemma~\ref{lem:triples}(ii) with good strands. There are at least $56-4$ of these.
+
+\emph{The secondary vertices.} Let $v\in L_k$ be secondary, and let its block have the positions $i-1,i,i+1$. The edges at $v$ are still present. Delete $v$. This gives a path with ends $v^-$ and $v^+$. Neither end is in $L_{i-1}$, $L_i$ or $L_{i+1}$, since these belong to another block.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Put $p=N_i(v^-)$. Both edges $p^-p$ and $pp^+$ are on the path. Add the edge $v^-p$, and remove the edge from $p$ towards $v^-$. This gives a path on the same vertices with ends $v^+$ and $e\in\{p^-,p^+\}$.
+\item Put $p'=N_i(v^+)$. Then $p'\ne p$, since $v$ is the only common neighbour of $v^-$ and $v^+$. Both edges $p'^-p'$ and $p'p'^+$ are on the path. Add $v^+p'$, and remove the edge from $p'$ towards $v^+$. The path now has ends $e$ and $e'\in\{p'^-,p'^+\}$.
+\end{itemize}
+If $e$ and $e'$ are in different branches, they are in $L_{i-1}$ and $L_{i+1}$. Then Lemma~\ref{lem:triples}(ii) applies at $L_i$, with two strands whose middle vertices are not $p$ or $p'$. If they are in the same branch $L_j$, where $j=i\pm1$, add the path $e,a_j,e'$. This gives one cycle. The other two centres of the block form a pair of consecutive positions, and no edge of the matching between them was removed. So Lemma~\ref{lem:pairs}(ii) applies.
+
+At the end there is one cycle. It contains the root, all centres, and all leaves outside $S$. This proves Theorem~\ref{thm:delete}. \qed
+
+\section{Cycles of every length}\label{sec:all}
+
+The constructions for lengths from $687$ to $3248$ in this section are due to Astra.
+
+\begin{proposition}\label{prop:ball}
+For every vertex $a$, the graph obtained from $G$ by deleting $a$ and its $57$ neighbours has a Hamilton cycle. It has length $3192$.
+\end{proposition}
+\begin{proof}
+Choose a neighbour $r$ of $a$ as the root. Then $a$ is a centre. Take the other $56$ branches in an order with $f\le3$. There are at most $29$ $F$-cycles, and the $28$ pairs $(1,2),\dots,(55,56)$ in Lemma~\ref{lem:pairs} merge them into one cycle. It contains $56\cdot56$ leaves and $56$ centres, which are all vertices except $a$ and its neighbours.
+\end{proof}
+
+\begin{proposition}\label{prop:middle}
+Let $C$ be a cycle of length $L$ that contains neither the vertex $a$ nor any of its neighbours. Then $G$ has a cycle of every length $n$ with $687\le n\le L+3$.
+\end{proposition}
+\begin{proof}
+Keep a path on $n-3$ consecutive vertices of $C$. Each of its ends has a unique common neighbour with $a$, and this is not on the path. If these two vertices $y,y'$ are different, close the path through $y,a,y'$. This gives length $n$. If they are equal, close the path through $y$. This gives a cycle of length $n-2\ge685$ that contains $y$ but not $a$. There are at most $116$ choices of consecutive vertices $t,w,t'$ on it with $t$ or $t'$ equal or adjacent to $y$. So we can choose three consecutive vertices where this is not so. Then $t$ and $a$ have a common neighbour, $t'$ and $a$ have a common neighbour, and neither is $y$, so neither is on the cycle. They are different, since $w$ is the only common neighbour of $t$ and $t'$ and is not adjacent to $a$. Replace $w$ by these two vertices with $a$ between them. This increases the length by two.
+\end{proof}
+
+\begin{proposition}\label{prop:high}
+$G$ has a cycle of every length $n$ with $3196\le n\le3248$.
+\end{proposition}
+\begin{proof}
+Take all $57$ branches in an order with $f\le3$. Remove $d$ consecutive vertices from an $F$-cycle, where $1\le d\le54$, so that each branch loses at most one leaf. The rest of this cycle is a path. Let $e\in L_x$ be the leaf before the gap and $e'\in L_z$ the leaf after it. Then $x\ne z$. Divide the $56$ positions after $x$ into consecutive pairs, and let $z'$ be the partner of $z$.
+
+\emph{If $c\ge2$}, put $d=3250-n$. Choose an edge $gg'$ on another $F$-cycle with $g\in L_z$ and $g'\in L_{z'}$. Remove it, and add the paths $e',a_z,g$ and $e,a_x,r,a_{z'},g'$. This merges the two cycles. At most $28$ are left, and each of them contains all edges of some $F$-cycle except perhaps one edge between $L_z$ and $L_{z'}$. So the other $27$ pairs merge them into one. The length is $57\cdot56-d+4+54=n$.
+
+\emph{If $c=1$}, put $d=3249-n$. Close the path by $e,a_x,r,a_z,e'$, and use the $27$ pairs other than $\{z,z'\}$ with Lemma~\ref{lem:pairs}(ii). The length is $57\cdot56-d+3+54=n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lengths from $5$ to $1430$ are covered by Proposition~\ref{prop:short}. Propositions~\ref{prop:ball} and~\ref{prop:middle} give lengths from $687$ to $3195$. Proposition~\ref{prop:high} covers $3196$ to $3248$. Length $3249$ is the case of one deleted vertex in Theorem~\ref{thm:delete}, and $3250$ follows from Proposition~\ref{prop:ham}.
+\end{proof}
+
+\section{Other strongly regular graphs}\label{sec:srg}
+
+The arguments above use the perfect matchings between branches and the absence of $4$-cycles. Among strongly regular graphs, only Moore graphs have both. So the proofs do not carry over. But the statement may. A strongly regular graph is \emph{primitive} if it and its complement are connected.
+
+\begin{conjecture}\label{conj}
+Let $H$ be a primitive strongly regular graph of degree $k$. Then $H-S$ has a Hamilton cycle for every set $S$ of vertices with $1\le|S|\le k-2$.
+\end{conjecture}
+
+This would be best possible, since deleting $k-1$ neighbours of a vertex leaves it with one neighbour. The Petersen graph is not an exception here. It has no Hamilton cycle, but it has one after any vertex is deleted. Together with the conjecture of Brouwer and Haemers, Conjecture~\ref{conj} would say that the Petersen graph fails only for the empty set. Complete multipartite graphs must be left out, as $K_{k,k}$ has no Hamilton cycle after one vertex is deleted.
+
+We checked the conjecture by computer for the $20$ graphs in Table~\ref{tab:srg}. For each set $S$ with $|S|\le k-2$ that contains a given vertex, the program found a Hamilton cycle in $H-S$. This is enough, because all these graphs are vertex-transitive. For the Hoffman--Singleton graph we also checked all sets of at most five \emph{edges}.
 
 \begin{table}[t]
 \centering\small
-\begin{tabular}{@{}lcccccccccc@{}}
+\begin{tabular}{@{}lll@{}}
 \toprule
-$n$ & $5$ & $6$ & $7$ & $8$ & $11$ & $14$ & $15$ & $24$ & $37$ & $53$\\
-$(j,j')$ & $(2,3)$ & $(3,3)$ & $(3,4)$ & $(4,4)$ & $(4,7)$ & $(6,8)$ & $(6,9)$ & $(8,16)$ & $(12,25)$ & $(15,38)$\\
-$\pi_n\le$ & $0.880$ & $0.768$ & $0.694$ & $0.641$ & $0.480$ & $0.377$ & $0.351$ & $0.198$ & $0.112$ & $0.069$\\
+Graph & Order & Degree, and degree of the complement\\
+\midrule
+Triangular graphs $T(5),T(6),T(7)$ & $10,15,21$ & $(6,3),\ (8,6),\ (10,10)$\\
+Lattice graphs $L_2(3),L_2(4),L_2(5)$ & $9,16,25$ & $(4,4),\ (6,9),\ (8,16)$\\
+Paley graphs & $13,17$ & $(6,6),\ (8,8)$\\
+Shrikhande graph & $16$ & $(6,9)$\\
+Clebsch graph & $16$ & $(5,10)$\\
+Schl\"afli graph & $27$ & $(10,16)$\\
+Hoffman--Singleton graph & $50$ & $7$ (complement not tried)\\
 \bottomrule
 \end{tabular}
-\caption{Bounds from Lemma~\ref{lem:rec}, starting from $\pi_n\le1$ for $n\le4$. Each entry uses earlier ones and is rounded up.}
-\label{tab:pi}
+\caption{Graphs for which Conjecture~\ref{conj} holds by computer. Both the graph and its complement were tried, except in the last row. The complement of $T(5)$ is the Petersen graph. The complements of $L_2(3)$ and of the Paley graphs are isomorphic to the graphs themselves, and were run as a test of the program.}
+\label{tab:srg}
 \end{table}
 
-\begin{proof}[Proof of Proposition~\ref{prop:few}]
-The bound in Lemma~\ref{lem:rec} increases with $a$ and $b$, so upper bounds for $\pi_{j-1}$ and $\pi_{j'-1}$ may be used. Table~\ref{tab:pi} gives $\pi_{53}\le0.069$, and so $\pi_{m-1}\le0.069$ for $m\ge54$. Choose $m$ branches, call one of them $0$, and put the others in random order. A leaf $s\in L_0$ lies on an $F$-cycle with one lap exactly when the walk from $s$ through the other $m-1$ branches ends at a neighbour of $s$. So the expected value of $f$ is at most $56\cdot0.069<4$, and some order has $f\le3$.
-\end{proof}
-
-\section{Merging cycles and adjusting lengths}\label{sec:tools}
-
-Fix $m$ and an order as in Proposition~\ref{prop:few}. We will change $F$ step by step. At each stage we have a \emph{cycle system}, that is, a set of disjoint cycles in $G$. A vertex is \emph{unused} if it lies on none of them. To \emph{remove} an edge or vertex means to remove it from the cycle system. An edge of $M_i$ is \emph{present} if it still belongs to the cycle system.
-
-\begin{lemma}[Pairs of centres]\label{lem:pairs}
-Let $(i_1,i_1+1),\dots,(i_q,i_q+1)$ be disjoint pairs of consecutive branches whose centres are unused. Suppose that each cycle of the system has a present edge of each of $M_{i_1},\dots,M_{i_q}$, and that each of these matchings has at least three present edges. If there are at most $q+1$ cycles, then there is a single cycle on the same vertices and the $2q$ centres.
-\end{lemma}
-
-\begin{proof}
-Take the pairs in turn. For a pair $(i,i+1)$ we choose two present edges $xx^+$ and $yy^+$ of $M_i$, with $x,y\in L_i$. We remove them and add the paths $x,a_i,y$ and $x^+,a_{i+1},y^+$.
-
-If there are at least two cycles, choose the two edges on different cycles. Each of these cycles becomes a path when its edge is removed, and the added paths join the two into one cycle. If there is only one cycle, go round it in some direction. Of three edges of $M_i$, two are traversed in the same direction, say from $x$ to $x^+$ and from $y$ to $y^+$. Removing them leaves a path from $x^+$ to $y$ and a path from $y^+$ to $x$. The added paths join these into one cycle.
-
-Only edges of $M_i$ were removed, so the hypothesis continues to hold for the later pairs. Each step lowers the number of cycles by one until it is one.
-\end{proof}
-
-Let $s$ be a spare branch. For distinct leaves $x,x'$ in the chosen branches, the path
-\[
-x,\;N_s(x),\;a_s,\;N_s(x'),\;x'
-\]
-\emph{links} $x$ to $x'$ \emph{through} $s$. It adds three vertices. If $N_s(x)=N_s(x')$ we use the path $x,N_s(x),x'$ instead. This adds only one vertex and leaves $a_s$ unused. We then add two more vertices through the same branch $s$ at the end, by the next lemma. So a link always counts as three vertices.
-
-\begin{lemma}[Extra vertices]\label{lem:extra}
-Let the cycle system be a single cycle with at least $1300$ leaves in the chosen branches, and suppose that at most $150$ edges of $F$ at these leaves have been removed. Let $s$ be a spare branch with $a_s$ unused and at most two used leaves. Then the length can be increased by exactly two, and it can be increased by exactly three, using only $a_s$ and two leaves of $L_s$ as new vertices.
-\end{lemma}
-
-\begin{proof}
-To gain three, take a present edge $zz^+$ and replace it by a link from $z$ to $z^+$ through $s$. To gain two, take consecutive present edges $zz^+$ and $z^+z^{++}$, remove $z^+$, and link $z$ to $z^{++}$ through $s$. By \eqref{eq:distinct} the two new leaves are distinct in each case. We need them to be unused. A removed edge spoils at most two choices of $z$. A used leaf $y\in L_s$ spoils $z$ only if $z$ or $z^{+}$ or $z^{++}$ is a neighbour of $y$, which happens for at most $3\cdot57$ values of $z$. At least $1300-300-342>0$ choices remain.
-\end{proof}
-
-\begin{lemma}[Shortening]\label{lem:cut}
-Let $Z$ be an $F$-cycle with $h$ laps in the cycle system, with all its edges present. Let $1\le D\le hm-3$, and let $t$ be a spare branch with all vertices unused. Remove $D$ consecutive vertices from $Z$, and close the remaining path to a cycle by linking its ends through $t$. If at least $m+1$ vertices of $Z$ remain, the new cycle has a present edge of every $M_i$.
-\end{lemma}
-
-\begin{proof}
-At least three vertices remain, so the ends are distinct and the link gives a cycle. The last statement holds since $q$ consecutive vertices of $Z$ span $q-1$ consecutive edges, which lie in consecutive matchings.
-\end{proof}
-
-When $c=29$ we need one more merging step, which also uses a spare branch.
-
-\begin{lemma}[Shortening and merging]\label{lem:special}
-Let $Z$ be an $F$-cycle with exactly two laps, and suppose that the cycle system is $F$. Let $t$ and $s$ be two spare branches, and $1\le D\le2m-3$. Then we can remove $D$ consecutive vertices of $Z$ and obtain a cycle system with $c-1$ cycles by adding seven vertices, where links count as three. There is an index $i'$ such that every cycle has a present edge of every $M_i$ with $i\ne i'$.
-\end{lemma}
-
-\begin{proof}
-First shorten $Z$ by $D$ vertices, using $t$. Let $u_1,u_2,u_3$ be three consecutive vertices of the part of $Z$ that remains. By \eqref{eq:distinct} the leaves $y_j=N_s(u_j)$ are distinct. Each $y_j$ has one neighbour in each of $L_0,\dots,L_{m-1}$, and no leaf in these sets is adjacent to two of the $y_j$, since each has only one neighbour in $L_s$. But the whole of $Z$, including the removed vertices, has just two vertices in each $L_i$. So for some $j$ the leaf $y=y_j$ has a neighbour $x'$ in the chosen branches outside $Z$. Put $x=u_j$.
-
-The vertex $x'$ lies on another $F$-cycle $Z'$, with all edges present. Let $e$ be a present edge of $Z$ at $x$, which exists since $u_1,u_2,u_3$ are consecutive, and let $w$ be its other end. Let $w'=x'^+$, and let $i'$ be the branch of $x'$. Remove the edges $xw$ and $x'w'$. Add the path $x,y,x'$, and link $w$ to $w'$ through $s$. By \eqref{eq:distinct}, neither $N_s(w)$ nor $N_s(w')$ is equal to $y$. So the added paths are disjoint, and they join the two cycles into one. We have added $3+1+3$ vertices.
-
-The cycle $Z'$ lost only an edge of $M_{i'}$, so the merged cycle has a present edge of every other $M_i$. The other $F$-cycles are unchanged.
-\end{proof}
-
-\section{Lengths from 1431 to 3194}\label{sec:middle}
-
-In this section $m\in\{54,55,56\}$, so there are $57-m\ge1$ spare branches. We fix an order with $f\le3$, and let $h_1\ge h_2\ge\dots\ge h_c$ be the laps of the $F$-cycles. Since $f\le3$ and the laps add up to $56$, we have $h_1\ge2$.
-
-Each construction below has the same form. We may first drop some $F$-cycles. We shorten one or more of the others, possibly using Lemma~\ref{lem:special} once. Then we apply Lemma~\ref{lem:pairs} with $q=\lfloor m/2\rfloor$ pairs, which merges up to $q+1$ cycles into one and adds $2q$ centres. Finally we apply Lemma~\ref{lem:extra} to spare branches where a link added one vertex instead of three, and to further spare branches when stated. We check the hypotheses once for all. We use these constructions only for final lengths of at least $1431$.
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item \emph{Every cycle has a present edge of each matching needed.} If Lemma~\ref{lem:special} is not used, every shortened cycle will keep at least $m+1$ vertices. By Lemma~\ref{lem:cut} each cycle then has a present edge of every $M_i$, and we take the $q$ pairs $(0,1),(2,3),\dots,(2q-2,2q-1)$. If Lemma~\ref{lem:special} is used, then $m\in\{54,55\}$, and we take the pairs $(i'+1,i'+2),(i'+3,i'+4),\dots$. There are $q$ of them, and $M_{i'}$ is not needed.
-\item \emph{Each matching has three present edges.} The final cycle contains at most $57$ centres and at most $12$ leaves of spare branches, as at most four are used in each. So it has at least $1362$ leaves in the chosen branches. No step adds such a leaf, so this holds at every earlier stage too. An unchanged $F$-cycle with $h$ laps has $h$ edges in each $M_i$. A shortened one with $v$ remaining vertices has at least $v/m-1$. At most three cycles are shortened, and Lemma~\ref{lem:special} removes two more edges. So each $M_i$ has at least $1362/56-5>3$ present edges.
-\item \emph{Lemma~\ref{lem:extra} applies.} By the same count, the cycle has more than $1300$ leaves in the chosen branches whenever the lemma is used. Pairs of centres remove at most $56$ edges. At the remaining leaves, each shortening, each use of Lemma~\ref{lem:extra} and the merging in Lemma~\ref{lem:special} remove at most two. So fewer than $150$ edges at these leaves have been removed. A spare branch has at most two used leaves when its centre is unused.
-\end{itemize}
-
-\begin{proposition}\label{prop:54}
-$G$ has a cycle of every length from $1431$ to $3084$.
-\end{proposition}
-
-\begin{proof}
-Take $m=54$, with three spare branches and $q=27$.
-
-\emph{Case 1: $c=29$ and $3031\le\ell\le3084$.} By Proposition~\ref{prop:few}, $f\in\{2,3\}$. The other $F$-cycles number $27$ or $26$, and have $54$ or $53$ laps in total, so at least one has exactly two laps. Apply Lemma~\ref{lem:special} to it with $D=3085-\ell$, which lies between $1$ and $54$. This leaves $28$ cycles, and Lemma~\ref{lem:pairs} gives one cycle of length $54\cdot56-D+7+54=\ell$.
-
-\emph{Case 2: $h_3\ge2$, and $c\le28$ or $\ell\le3030$.} If $c=29$, drop an $F$-cycle with one lap. So we have $N\le28$ cycles with laps $h_1\ge\dots\ge h_N$, where $\sum h_i$ is $56$ if $c\le28$ and $55$ if $c=29$. For $3\le j\le N$ let $H_j=h_1+\dots+h_j$. Keep the first $j$ cycles only. Shorten the first three by $D_1,D_2,D_3$ vertices, using one spare branch for each, where $1\le D_i\le54(h_i-1)-1$. Each keeps at least $55$ vertices. After merging with the pairs of centres the length is $54H_j-(D_1+D_2+D_3)+9+54$. So we get every length in the interval
-\[
-I_j=\bigl[\,54(H_j-h_1-h_2-h_3)+228,\;54H_j+60\,\bigr].
-\]
-For $j\ge4$ we have $h_j\le h_3$ and $h_1+h_2\ge4$, so the lower end of $I_j$ is at most $54(H_j-h_j-4)+228=54H_{j-1}+12$. Hence there is no gap between $I_{j-1}$ and $I_j$. Together the intervals cover everything from $228$ to $54H_N+60$, which is $3084$ if $c\le28$ and $3030$ if $c=29$.
-
-\emph{Case 3: $h_3\le1$ or $c\le2$.} At most two $F$-cycles have two or more laps, so $c\le5$. Let $g\in\{1,2\}$ be their number. Keep all cycles, and shorten these $g$ by $D_1,\dots,D_g$ vertices with $1\le D_i\le54(h_i-1)-1$, using one spare branch each. At least one spare branch is left. The total $D$ of the $D_i$ takes every value from $g$ to $54(56-f-g)-g$. After merging, the length is $54\cdot56-D+3g+54$. This covers every value from $3078+4g-54(56-f-g)\le332$ to $3078+2g$. If $g=1$ we have two more spare branches, and adding three vertices once or twice with Lemma~\ref{lem:extra} gives all lengths up to $3086$. If $g=2$ we have one more, and adding three gives all lengths up to $3085$.
-\end{proof}
-
-\begin{proposition}\label{prop:55}
-$G$ has a cycle of every length from $3085$ to $3139$.
-\end{proposition}
-
-\begin{proof}
-Take $m=55$, with two spare branches and $q=27$. If $c=29$, there is again an $F$-cycle with exactly two laps. Apply Lemma~\ref{lem:special} to it with $D=3141-\ell$, which lies between $2$ and $56$. This leaves $28$ cycles, and the final length is $55\cdot56-D+7+54=\ell$.
-
-If $c\le28$, shorten the first $F$-cycle by $D$ vertices with $1\le D\le54$, using one spare branch. At least $56$ of its vertices remain. After merging, the length is $55\cdot56-D+3+54=3137-D$. Use the other spare branch to add three vertices, which gives $3086$ to $3139$. Adding two instead, with $D=54$, gives $3085$.
-\end{proof}
-
-\begin{proposition}\label{prop:56}
-$G$ has a cycle of every length from $3140$ to $3194$.
-\end{proposition}
-
-\begin{proof}
-Take $m=56$, with one spare branch and $q=28$. Shorten the first $F$-cycle by $D$ vertices with $1\le D\le55$, which leaves at least $57$. There are at most $29=q+1$ cycles, and the final length is $56\cdot56-D+3+56=3195-D$.
-\end{proof}
-
-\section{Lengths from 3195 to 3250}\label{sec:top}
-
-Now take $m=57$. There are no spare branches, and indices are read modulo $57$. We close the gap in a shortened cycle with a centre instead.
-
-\begin{proposition}\label{prop:57a}
-$G$ has a cycle of length $3250-d$ for $2\le d\le55$.
-\end{proposition}
-
-\begin{proof}
-If $c=29$ let $Z$ be an $F$-cycle with one lap, and otherwise let $Z$ be one with at least two laps. For $v\in Z$ write $v^{+d}$ for the vertex $d$ steps after $v$ on $Z$. There is a vertex $e\in Z$ that is not adjacent to $e^{+d}$. Otherwise $e,\,e^{+},\,e^{+(d+1)},\,e^{+d}$ would be a $4$-cycle. Its vertices are distinct because $2\le d\le55$.
-
-Remove the $d$ vertices $e^{+1},\dots,e^{+d}$ from $Z$, and let $e'=e^{+(d+1)}$. What remains of $Z$ is a path from $e'$ to $e$. Let $b$ be the branch of $e'$. The branch of $e$ is $b-d-1$, which is neither $b$ nor $b-1$, so we may put $v=N_{b-1}(e)$. Among the removed vertices only $e^{+d}$ is in $L_{b-1}$, and $v\ne e^{+d}$. So $v$ has not been removed, and neither has $v^+\in L_b$, since no removed vertex is in $L_b$. Also $v^+\ne e'$ because $v\neq e^{+d}$. The edge $ev$ is not in $F$, because $d\ne1$ and $d\neq56$ show that the branches $b-d-1$ and $b-1$ are not consecutive in the order. Remove the edge $vv^+$, and add the edge $ev$ and the path $v^+,a_b,e'$.
-
-If $v$ lies on another $F$-cycle, this joins that cycle and the path into one cycle. If $v$ lies on $Z$, then the path runs from $e'$ to $v$, then $v^+$, and then to $e$. After the change it runs from $e'$ to $v$, then to $e$, backwards to $v^+$, and through $a_b$ to $e'$. So we still have one cycle. In all cases the number of cycles is at most $c$. If $c=29$, then $Z$ had one vertex in $L_{b-1}$, and that was $e^{+d}$, so $v$ is on another cycle and $28$ cycles remain. Thus we have at most $28$ cycles in every case.
-
-We claim that every cycle has a present edge of every $M_i$ with $i\ne b-1$. An unchanged $F$-cycle does. A cycle containing another $F$-cycle minus an edge of $M_{b-1}$ does. In the remaining case the cycle contains all edges, except one of $M_{b-1}$, of a path of at least $114-55=59$ consecutive vertices of $Z$.
-
-Apply Lemma~\ref{lem:pairs} to the $27$ pairs $(b+1,b+2),\dots,(b+53,b+54)$. Since $d\le55$, at most one vertex was removed from each $L_i$. So each $M_i$ has lost at most three of its $56$ edges. This gives a single cycle. It contains all leaves except the $d$ removed ones, and $55$ centres. Finally take a present edge $zz^+$ of $M_{b+55}$, and replace it by the path $z,a_{b+55},r,a_{b+56},z^+$. The cycle now contains every vertex except the $d$ removed ones.
-\end{proof}
-
-\begin{proposition}\label{prop:57b}
-$G$ has cycles of lengths $3249$ and $3250$.
-\end{proposition}
-
-\begin{proof}
-For $u\in L_k$ let $w=N_{k-1}(u^+)$ and $\rho_k(u)=w^+\in L_k$. This defines a bijection $\rho_k$ of $L_k$. It has no fixed point, since $w^+=u$ would give a triangle $u,u^+,w$. Put $v=\rho_k(u)$. Remove the edges $uu^+$ and $wv$ from $F$, and add the edge $wu^+$ and the path $u,a_k,v$. The edge $wu^+$ is not in $F$, because branches $k-1$ and $k+1$ are not consecutive in the order. If $u$ and $v$ lie on different $F$-cycles, this joins them. If they lie on the same one, it splits that cycle into two, one running from $u^+$ forwards to $w$ and the other from $v$ forwards to $u$.
-
-\emph{We can choose $k$ and $u$ so that at most $28$ cycles result.} This is clear if $u$ and $\rho_k(u)$ are on different $F$-cycles for some $k$ and $u$, as $c\le29$. Suppose they never are. Then an $F$-cycle with one lap would give a fixed point of $\rho_k$, so $f=0$ and $c\le28$. If $c\le27$, any choice will do. Suppose that $c=28$. Then every $F$-cycle has exactly two laps. Let $t_i,t'_i$, for $0\le i\le3$, be the vertices of one of them in $L_i$, named so that $t_{i+1}=t_i^+$ and $t'_{i+1}=(t'_i)^+$ for $i\le2$. For $k=i+1$ and $u=t_{i+1}$, the vertex $\rho_k(u)$ must be $t'_{i+1}$, so $w=t'_i$. So $t'_i$ is adjacent to $t_{i+2}$. In the same way $t_i$ is adjacent to $t'_{i+2}$. Then $t_0,t_1,t'_3,t'_2$ is a $4$-cycle, which is impossible.
-
-Relabel so that $k=56$. The edge $wu^+$ joins $L_{55}$ to $L_0$. Every cycle has a present edge of each of $M_0,\dots,M_{54}$. Indeed, only an edge of $M_{55}$ and one of $M_{56}$ have been removed, and if a cycle was split, the first part runs from $L_0$ to $L_{55}$ and the second from $L_{56}$ round to $L_{56}$. Each of these matchings has all its $56$ edges present.
-
-For length $3249$, apply Lemma~\ref{lem:pairs} to the $28$ pairs $(0,1),(2,3),\dots,(54,55)$. The result contains every vertex except $r$. For length $3250$, first replace the edge $wu^+$ by the path $w,a_{55},r,a_0,u^+$. Then apply Lemma~\ref{lem:pairs} to the $27$ pairs $(1,2),(3,4),\dots,(53,54)$. The result is a Hamilton cycle.
-\end{proof}
-
-Propositions~\ref{prop:short}, \ref{prop:54}, \ref{prop:55}, \ref{prop:56}, \ref{prop:57a} and~\ref{prop:57b} together prove Theorem~\ref{thm:main}.
-
-\section{Remarks}
-
-\begin{remark}[Many Hamilton cycles]
-By Markov's inequality, at least $3.4\%$ of the $56!$ cyclic orders of the $57$ branches have $f\le3$. Reversing an order does not change $f$. In the Hamilton cycle built from such an order, no edge joins leaves in branches that are not consecutive, and consecutive branches are joined by at least $54$ edges. So the cycle determines the cyclic order up to reversal. Hence $G$ has at least $56!/60$ Hamilton cycles.
-\end{remark}
-
-\begin{remark}[Why the Petersen graph escapes]
-With $57$ branches the single centre in Proposition~\ref{prop:57b} can split a cycle, and the pairs of centres then mend the damage. In the Petersen graph there are three branches, $F$ is a $6$-cycle, and $wu^+$ already belongs to $F$. There are no pairs to use either.
-\end{remark}
-
 \begin{question}
-Does every connected strongly regular graph other than the Petersen graph have a Hamilton cycle and, if it is not bipartite, cycles of every length between its girth and its order?
+Can any $55$ vertices be deleted from a Moore graph of degree $57$ so that a Hamilton cycle remains?
 \end{question}
+
+The number $18$ comes from the construction, since each deleted vertex uses three of the $57$ centres. A way to delete a vertex with two centres, without creating new cycles, would lead to a larger number.
 
 \begin{question}
 Can the edges of a Moore graph of degree $57$ be coloured with $57$ colours, so that edges of the same colour never meet? This is a case of a conjecture of Cioab\u{a}, Guo and Haemers \cite{CGH21} on strongly regular graphs of even order.
 \end{question}
 
 \section*{Ancillary files}
-The script \texttt{check\_cycles.py} uses only the Python standard library. It recomputes Table~\ref{tab:pi} in exact arithmetic with upward rounding, and checks that the intervals in Section~\ref{sec:middle} cover the stated lengths. It carries out the constructions of Sections~\ref{sec:tools}--\ref{sec:top} on artificial systems of matchings with $57$ branches and prescribed laps, and verifies each resulting cycle. These systems can contain triangles and $4$-cycles, so they test the constructions but not the lemmas that use girth. It also finds cycles of every length from $5$ to $50$ in the Hoffman--Singleton graph.
+The script \texttt{check\_deletions.py} uses only the Python standard library. It evaluates the recursion in Lemma~\ref{lem:return} in exact fractions. It also carries out the construction of Section~\ref{sec:delete} for every $s\le18$ and a range of values of $y$ and lists of laps, on artificial systems of matchings with $57$ branches, and verifies that each result is one cycle through all remaining vertices. These systems can contain $4$-cycles, so they test the construction but not the lemmas that use girth. The C++ programs \texttt{small\_graphs.cpp}, \texttt{hoffman\_singleton\_vertices.cpp} and \texttt{hoffman\_singleton\_edges.cpp} carry out the searches in Section~\ref{sec:srg}. The folder \texttt{lean} contains the Lean proofs.
 
 \begin{thebibliography}{99}
 \bibitem{BH08} A.~E. Brouwer and W.~H. Haemers, Hamiltonian strongly regular graphs, CentER Discussion Paper 2008--28, Tilburg University, 2008.
 \bibitem{CGH21} S.~M. Cioab\u{a}, K.~Guo and W.~H. Haemers, The chromatic index of strongly regular graphs, \emph{Ars Math. Contemp.} 20 (2021), 187--194.
+\bibitem{CHHT} Y-C.~Chen, Y-Z.~Huang, L-H.~Hsu and J.~J.~M. Tan, A family of Hamiltonian and Hamiltonian connected graphs with fault tolerance, \emph{J. Supercomput.} 54 (2010), 229--238.
 \bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
 \bibitem{DMMPS} N.~Dragani\'c, R.~Montgomery, D.~Munh\'a Correia, A.~Pokrovskiy and B.~Sudakov, Hamiltonicity of expanders: optimal bounds and applications, \href{https://arxiv.org/abs/2402.06603}{arXiv:2402.06603}, 2024.
-\bibitem{EJ13} G.~Exoo and R.~Jajcay, Dynamic cage survey, \emph{Electron. J. Combin.}, Dynamic Survey DS16, 2013.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
 \bibitem{KS03} M.~Krivelevich and B.~Sudakov, Sparse pseudo-random graphs are Hamiltonian, \emph{J. Graph Theory} 42 (2003), 17--33.
 \bibitem{Pyb14} L.~Pyber, Large connected strongly regular graphs are Hamiltonian, \href{https://arxiv.org/abs/1409.3041}{arXiv:1409.3041}, 2014.
+\bibitem{SV08} B.~Sudakov and V.~H. Vu, Local resilience of graphs, \emph{Random Structures Algorithms} 33 (2008), 409--433.
 \end{thebibliography}
 
 \end{document}

@@ -25,7 +25,7 @@ CHECKS = {
     "rigidity": ("papers/rigidity/check_rigidity.py",),
     "obstacles": ("papers/ruling-out/check_obstacles.py",),
     "latin": ("papers/latin-square-parity/check_parity.py",),
-    "cycles": ("papers/cycle-lengths/check_cycles.py",),
+    "cycles": ("papers/cycle-lengths/check_deletions.py",),
     "planes": ("papers/projective-planes/check_planes.py",),
     "planar": ("papers/planar-planes/check_planar.py",),
     "three": ("papers/three-branches/check_three.py",),
