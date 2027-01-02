@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Almost projective planes},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 62}
+\fancyhead[R]{\small\sffamily\color{ink}Almost projective planes}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Almost projective planes\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Take $n^2+n+1$ points and as many lines, with $n+1$ points on every line and $n+1$ lines on every point. Call a point wrong if it is not joined to some other point by exactly one line, and a line wrong if it does not meet some other line in exactly one point. If nothing is wrong, this is a projective plane of order $n$. We prove that otherwise at least $n+2$ points and at least $n+2$ lines are wrong, and at least $2n$ of one of the two kinds. The number $2n$ is best possible whenever a plane of order $n$ exists: exchanging two incidences of a plane gives exactly $2n$ wrong points and $2n$ wrong lines. We also give a theorem on repair. If the faults of a structure are covered by a small set in a suitable way, then changing incidences inside that set gives a projective plane, and in only one way. One statement about matrices contains this, the same result for symmetric designs, and one for strongly regular graphs. All of these theorems are proved in Lean.
+\end{abstract}
+
+\section{Results}
+Let $n\ge2$. A \emph{structure of order $n$} consists of $n^2+n+1$ points and $n^2+n+1$ lines, where every line contains $n+1$ points and every point is on $n+1$ lines. Different lines may contain the same points. A point is \emph{wrong} if the number of lines through it and some other point is not $1$. A line is wrong if the number of points on it and some other line is not $1$. Other points and lines are \emph{right}. Let $w_P$ and $w_L$ be the numbers of wrong points and wrong lines. So $w_P=w_L=0$ means that the structure is a projective plane.
+
+\begin{theorem}\label{main}
+A structure of order $n\ge2$ is a projective plane, or
+\[w_P\ge n+2,\qquad w_L\ge n+2\qquad\text{and}\qquad\max(w_P,w_L)\ge2n.\]
+\end{theorem}
+
+\begin{theorem}\label{sharp}
+Take a projective plane of order $n\ge2$, points $p,q$ and lines $a,b$ with $p$ on $a$ but not on $b$, and $q$ on $b$ but not on $a$. Remove the incidences $(p,a)$ and $(q,b)$ and add $(p,b)$ and $(q,a)$. The result is a structure of order $n$ with $w_P=w_L=2n$. Every projective plane has such points and lines.
+\end{theorem}
+
+Theorem~\ref{main} does not ask whether a plane of order $n$ exists. At orders such as $6$, $10$ and $14$, where there is none \cite{BR49,LTS89}, it bounds the faults of every attempt from below.
+
+\medskip\noindent\textbf{Related work.} Prince \cite{Pri13} studies structures of order $n$ in which two lines share at most two points and two points at most two lines. He calls a right line \emph{pure}, and constructs an example of order $6$ with $15$ pure lines. By Theorem~\ref{main}, a structure that is not a plane has at most $n^2-1$ right lines and at most $n^2-1$ right points, and at most $n^2-n+1$ of one kind. For $n=6$ much more is known: at most $25$ lines of seven points each, on $43$ points, can meet pairwise in exactly one point \cite{Pur16}.
+
+The right lines meet each other in one point. Families of this kind have been studied for a long time. If there are enough lines, they extend to a projective plane, and the extension is unique \cite{Dow83,Met88,Met91}. For example, $n^2$ sets of size $n+1$ that meet pairwise in exactly one point are always enough \cite[Section~2]{Dav26}. These results say when the right lines fit into some plane. Theorem~\ref{main} also concerns the other lines, and its proof does not use them. Extremal results on graphs without $4$-cycles near the size of a plane \cite{HMY21,Dav26} forbid two lines with two common points. Here such pairs are allowed, but all degrees are fixed.
+
+\medskip
+The second subject is repair. A \emph{symmetric design} with parameters $(k,\lambda)$ has as many points as lines, $k$ points on every line, $k$ lines on every point, and exactly $\lambda$ lines through any two points. Then any two lines share exactly $\lambda$ points, and the number $v$ of points satisfies $k(k-1)=\lambda(v-1)$. A projective plane of order $n$ is the case $k=n+1$, $\lambda=1$.
+
+\begin{theorem}\label{design}
+Let $k(k-1)=\lambda(v-1)$. Take $v$ points and $v$ lines with $k$ points on every line and $k$ lines on every point. Let $P_0$ be a set of points and $L_0$ a set of lines, such that
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item any two points outside $P_0$ are on exactly $\lambda$ common lines, and any two lines outside $L_0$ share exactly $\lambda$ points;
+\item each point of $P_0$ is on a line outside $L_0$ that contains no other point of $P_0$;
+\item each line of $L_0$ contains a point outside $P_0$ that is on no other line of $L_0$.
+\end{itemize}
+Then there is a symmetric design with parameters $(k,\lambda)$ on the same points and lines that has the same incidences, except between $P_0$ and $L_0$.
+\end{theorem}
+
+So if no projective plane of order $n$ exists, then no structure of order $n$ has its faults covered in this way. If one exists, then Theorem~\ref{sharp} gives such a structure, with $P_0=\{p,q\}$ and $L_0=\{a,b\}$.
+
+A $k$-regular graph on $v$ vertices is \emph{strongly regular} with parameters $(v,k,\lambda,\mu)$ if two different vertices have $\lambda$ common neighbours when they are joined and $\mu$ when they are not. Then $k(k-\lambda-1)=(v-k-1)\mu$.
+
+\begin{theorem}\label{srg}
+Let $G$ be a $k$-regular graph on $v$ vertices, and let $k(k-\lambda-1)=(v-k-1)\mu$. Let $Q$ be a set of vertices such that any two vertices outside $Q$ have the right number of common neighbours, $\lambda$ or $\mu$. Suppose that each $h\in Q$ has a neighbour $\pi(h)$ outside $Q$ that has no other neighbour in $Q$ and has exactly $\lambda$ common neighbours with $h$. Then there is a strongly regular graph with parameters $(v,k,\lambda,\mu)$ on the same vertices that has the same edges, except inside $Q$.
+\end{theorem}
+
+Theorems~\ref{design} and~\ref{srg} follow from one statement about matrices, Theorem~\ref{repair}. It also shows that the repaired structure is unique. For Moore graphs, where $\lambda=0$ and $\mu=1$, the repair theorem is in \cite{Eam58}.
+
+There is also a version of Theorem~\ref{main} for these parameters. It is weaker, but it holds for all of them. Call a vertex of $G$ wrong if the number of common neighbours with some other vertex is not the right one.
+
+\begin{theorem}\label{many}
+Let $G$ be a $k$-regular graph on $v$ vertices with $k(k-\lambda-1)=(v-k-1)\mu$ and $\mu\ge1$. Let $w$ be the number of wrong vertices. Then $w=0$, or
+\[w\ \ge\ 1+\frac{k}{\max(\lambda+2,\mu)}\qquad\text{and}\qquad4\mu w\ \ge\ 4(k+\mu)-(\lambda-\mu+2)^2.\]
+\end{theorem}
+
+For $\lambda=\mu=1$ there are $k^2-k+1$ vertices, and the second bound is $w\ge k$. By the friendship theorem \cite{ERS66} no such graph with $k\ge3$ has $w=0$. So in every $k$-regular graph on $k^2-k+1$ vertices with $k\ge3$, at least $k$ vertices $x$ have some other vertex with which they do not share exactly one neighbour. For the parameters $(99,14,1,2)$, where existence is open, $w=0$ or $w\ge8$.
+
+\section{Proof of Theorem \ref{main}}
+Let $B$ be the matrix with a row for each point and a column for each line, with entry $1$ for an incident pair and $0$ otherwise. Let
+\[M=BB^{\mathsf T}-nI-J,\qquad M'=B^{\mathsf T}B-nI-J,\]
+where $J$ is the all-ones matrix. For points $x\ne y$, the entry $M(x,y)$ is the number of lines through $x$ and $y$, minus one. So it is at least $-1$. The diagonal is $0$. A point is wrong exactly when its row in $M$ is not $0$. Each row of $M$ has sum $(n+1)^2-n-(n^2+n+1)=0$. The same holds for $M'$ and the lines. Since $BJ=JB$, we have
+\begin{equation}\label{link}
+MB=BM'.
+\end{equation}
+Let $W_P$, $W_L$ be the sets of wrong points and wrong lines. For a line $\beta$ let $t(\beta)$ be the number of wrong points on it, and for a point $x$ let $d(x)$ be the number of wrong lines on it. Put $D=\sum_{x\in W_P}d(x)=\sum_{\beta\in W_L}t(\beta)$.
+
+\begin{lemma}\label{facts}
+\begin{enumerate}
+\item[(a)] Let $\beta$ be a right line. Then $\sum_{y\in\beta}M(x,y)=0$ for every point $x$. Two points of $\beta$ are on no other common line. Moreover $t(\beta)\ne1$.
+\item[(b)] Every wrong point is on at least two wrong lines, so $d(x)\ge2$ for $x\in W_P$.
+\item[(c)] $\displaystyle\sum_{\beta\in W_L}\bigl(t(\beta)^2-2t(\beta)\bigr)\le w_P^2-(n+2)w_P$.
+\end{enumerate}
+The statements with points and lines exchanged also hold.
+\end{lemma}
+\begin{proof}
+(a) The column of $\beta$ in $M'$ is $0$, so the first claim is (\ref{link}). If two points of $\beta$ were on another line, that line would share two points with $\beta$. Suppose that $y$ is the only wrong point on $\beta$. Then the first claim gives $M(x,y)=0$ for all $x$, but the row of $y$ is not $0$.
+
+(b) The row of $x$ in $M$ is not $0$ and has sum $0$. So $M(x,y)\ge1$ for some $y$. Then $x$ and $y$ are on at least two common lines. These are wrong by (a).
+
+(c) The sum of $t(\beta)^2$ over all lines is the sum of the entries of $BB^{\mathsf T}$ over $W_P\times W_P$. The entries of $M$ there have sum $0$. So $\sum t(\beta)^2=nw_P+w_P^2$. Also $\sum t(\beta)=(n+1)w_P$. So the sum of $t^2-2t$ over all lines is $w_P^2-(n+2)w_P$. By (a), the right lines contribute nothing negative.
+\end{proof}
+
+\noindent\textbf{The bound $n+2$.} Suppose that the structure is not a plane. By exchanging points and lines if necessary, let $w_P>0$. By (b), $w_L>0$, and $\sum_{W_P}(d^2-2d)\ge0$. So (c) for lines gives $w_L(w_L-n-2)\ge0$ and $w_L\ge n+2$. The same argument, starting from $w_L>0$, gives $w_P\ge n+2$.
+
+\medskip\noindent\textbf{The bound $2n$.} Exchange points and lines, if necessary, so that $w_L\le w_P$. Write $w=w_P$ and suppose that $n+2\le w_L\le w\le2n-1$. So $n\ge3$. Put $S=\sum_{x\in W_P}(d(x)-1)^2$.
+
+\smallskip\noindent\emph{Step 1. Bounds for $S$ and $D$.} By (c) for lines, $S\le w_L^2-(n+2)w_L+w$. The right side increases with $w_L\ge n+2$, so
+\[S\ \le\ w(w-n-1)\ \le\ (2n-1)(n-2).\]
+By Cauchy's inequality $(D-w)^2\le wS$, so $D/w\le1+\sqrt{w-n-1}\le1+\sqrt{n-2}$.
+
+\smallskip\noindent\emph{Step 2. One row of $M$.} For $x\in W_P$ let $U$ be the set of $y$ with $M(x,y)=-1$ and $P$ the set of $z$ with $M(x,z)\ge1$. Both are nonempty sets of wrong points. Put $u=|U|$ and $p=|P|$. Then
+\begin{equation}\label{deg}
+d(y)\ge n+1-p\ \text{ for }y\in U,\qquad d(z)\ge n+1-u\ \text{ for }z\in P.
+\end{equation}
+Let $y\in U$. By (a), each right line through $y$ contains a point of $P$. Two right lines through $y$ share only $y$, so these points are different. There are $n+1-d(y)$ right lines through $y$, which proves the first claim. The second has the same proof.
+
+\smallskip\noindent\emph{Step 3. A row with few entries.} As the row sum is $0$, we have $u=\sum_{z\in P}M(x,z)$. So $u+p=\sum_{z\in P}(M(x,z)+1)$ is the number of pairs $(z,\beta)$ with $z\in P$ and $\beta$ a line through $x$ and $z$. All these lines are wrong by (a), and $\beta$ contains $t(\beta)-1$ wrong points other than $x$. So $u+p\le\sum(t(\beta)-1)$ over the wrong lines $\beta$ on $x$. Sum this over $x\in W_P$. By (c) the total is at most
+\[\sum_{\beta\in W_L}t(\beta)(t(\beta)-1)\le w^2-(n+2)w+D.\]
+So for some $x$ we have, with $s=u+p$ and $r=\sqrt{n-2}$,
+\[s\ \le\ w-n-2+\frac Dw\ \le\ n-2+r.\]
+
+\smallskip\noindent\emph{Step 4. Contradiction.} Fix this $x$. Suppose first that $u,p\le n$. By (\ref{deg}),
+\[S\ \ge\ u(n-p)^2+p(n-u)^2=n^2s-up(4n-s)\ \ge\ n^2s-\tfrac14s^2(4n-s)=s\bigl(n-\tfrac s2\bigr)^2.\]
+The function $g(s)=s(n-s/2)^2$ has derivative $(n-\frac s2)(n-\frac{3s}2)$. So on the interval $2\le s\le n-2+r$ it is smallest at an end. At $s=2$ we have $g=2(n-1)^2>(2n-1)(n-2)$. At the other end $n=r^2+2$ and $s=r^2+r$, so
+\[4g=(r^2+r)(r^2-r+4)^2\ \ge\ 3r\,(r^2+r)(r^2-r+4)=3r^2(r^3+3r+4),\]
+because $(r-2)^2\ge0$. This is larger than $4(2n-1)(n-2)=4r^2(2r^2+3)$, because $3r^3-8r^2+9r>0$ for $r>0$. Both cases contradict Step~1.
+
+Now suppose that $p>n$. Then $1\le u<r-2$, so $n\ge12$ and $n-u>n+2-\sqrt n\ge\frac n2+2$. So $S\ge p(n-u)^2>n(\frac n2+2)^2>2n^2$, which contradicts Step~1. The case $u>n$ is the same. \qed
+
+\section{Proof of Theorem \ref{sharp}}
+Two lines $a\ne b$ of a plane share one point, so each contains $n\ge2$ points that are not on the other. This gives $p$ and $q$.
+
+Let $\chi(p)=1$, $\chi(q)=-1$ and $\chi(x)=0$ for other points, and $\psi(a)=1$, $\psi(b)=-1$ and $\psi(\beta)=0$ for other lines. The new matrix is $B-\chi\psi^{\mathsf T}$. Its row and column sums are those of $B$. Let $g=B\psi$, so $g(x)$ is $1$ if $x$ is only on $a$, $-1$ if $x$ is only on $b$, and $0$ otherwise. In the plane $M=0$, and $\psi^{\mathsf T}\psi=2$. So for the new structure
+\[M(x,y)=2\chi(x)\chi(y)-\chi(x)g(y)-g(x)\chi(y).\]
+If $x$ is not $p$ or $q$, the row of $x$ is $-g(x)\chi$, so $x$ is wrong exactly when it is on exactly one of $a,b$. There is a point $z\ne p$ that is on $a$ and not on $b$. Since $\chi(z)=0$ and $g(z)=1$, we have $M(p,z)=-1$ and $M(q,z)=1$, so $p$ and $q$ are wrong. So the wrong points are those on exactly one of $a,b$, and there are $2n$ of them. By exchanging points and lines, there are $2n$ wrong lines, namely those on exactly one of $p,q$. \qed
+
+\section{Repair}
+\begin{theorem}\label{repair}
+Let $A$ and $D$ be symmetric matrices over a commutative ring with $AD=DA$, and let $c,e$ be elements of the ring. Let $M=A^2-cA-eI-D$ and suppose that $MD=0$. Let $Q$ be a set of indices such that $M(x,y)=0$ for all $x,y\notin Q$. Suppose that the block of $A$ with rows outside $Q$ and columns in $Q$ has a left inverse. Then there is exactly one matrix $N$ that satisfies
+\[N^2=cN+eI+D\]
+and agrees with $A$ outside $Q\times Q$. It is symmetric.
+\end{theorem}
+\begin{proof}
+Order the indices so that those outside $Q$ come first, and write
+\[A=\begin{pmatrix}*&R\\R^{\mathsf T}&*\end{pmatrix},\qquad M=\begin{pmatrix}0&X\\X^{\mathsf T}&*\end{pmatrix},\qquad LR=I.\]
+The matrices $A$ and $M$ commute. Comparing the first blocks of $AM$ and $MA$ gives $RX^{\mathsf T}=XR^{\mathsf T}$. Put $F=LX$. Multiplying by $L$ gives $X^{\mathsf T}=FR^{\mathsf T}$, so $X=RF^{\mathsf T}$ and $F=LX=F^{\mathsf T}$. So $F$ is symmetric and $X=RF$.
+
+Let $E$ be the matrix with $F$ in the block $Q\times Q$ and $0$ elsewhere, and $N=A-E$. The rows of $E$ in $Q$ are combinations of rows of $M$, so $ED=0$, and $DE=0$ by symmetry. So $N$ commutes with $D$. The error of $N$ is
+\[Z=N^2-cN-eI-D=M-AE-EA+E^2+cE.\]
+Its first block is $0$, and its block in the place of $X$ is $X-RF=0$. So only the block $Y$ of $Z$ in $Q\times Q$ can be nonzero. As $Z$ commutes with $N$, comparing $NZ$ and $ZN$ in the place of $X$ gives $RY=0$. So $Y=LRY=0$ and $Z=0$.
+
+Let $N'=A-E'$ be another solution, with $E'$ zero outside $Q\times Q$. Comparing its error in the place of $X$ gives $X=RE'$, where $E'$ also denotes its block in $Q\times Q$. So $E'=LX=F$.
+\end{proof}
+
+\noindent\textbf{Proof of Theorem \ref{design}.}
+Let $B$ be the matrix of incidences. Use Theorem~\ref{repair} over the integers with
+\[A=\begin{pmatrix}0&B\\B^{\mathsf T}&0\end{pmatrix},\quad D=\lambda\begin{pmatrix}J&0\\0&J\end{pmatrix},\quad c=0,\quad e=k-\lambda,\quad Q=P_0\cup L_0.\]
+All row sums of $B$ and $B^{\mathsf T}$ are $k$, so $AD=DA$. The matrix $M$ has the blocks $BB^{\mathsf T}-(k-\lambda)I-\lambda J$ and $B^{\mathsf T}B-(k-\lambda)I-\lambda J$ on the diagonal and $0$ elsewhere. Their row sums are $k^2-(k-\lambda)-\lambda v=0$, so $MD=0$. The first condition of the theorem says that $M$ is $0$ outside the rows and columns of $Q$. For $h\in Q$ let $\pi(h)$ be the line or point given by the second or third condition. In the block of $A$ with rows outside $Q$ and columns in $Q$, the row of $\pi(h)$ has a single $1$, in the column $h$. So picking out these rows is a left inverse $L$.
+
+The matrix $E=LM$ joins points only to lines, so $N$ has the same shape as $A$, with a matrix $C$ of integers in place of $B$. We get $CC^{\mathsf T}=C^{\mathsf T}C=(k-\lambda)I+\lambda J$. The row sums of $E$ are row sums of $M$, so they are $0$, and the row sums of $C$ are $k$. The diagonal of $CC^{\mathsf T}$ shows that the squares of the entries in a row also have sum $k$. So the sum of $z^2-z$ over the entries $z$ of a row is $0$. For integers $z^2-z\ge0$, so every entry is $0$ or $1$. So $C$ is the matrix of a symmetric design. \qed
+
+\medskip\noindent\textbf{Proof of Theorem \ref{srg}.}
+Let $A$ be the adjacency matrix, $c=\lambda-\mu$, $e=k-\mu$ and $D=\mu J$. The entry $M(x,y)$ for $x\ne y$ is the number of common neighbours of $x$ and $y$ minus the right number. The diagonal of $M$ is $0$, and so are its row sums. As before, the rows of the vertices $\pi(h)$ give a left inverse, and $N=A-E$ has row sums $k$, where $E(h,h')=M(\pi(h),h')$ for $h,h'\in Q$. In particular $E(h,h)=0$, because $h$ and $\pi(h)$ have $\lambda$ common neighbours. So $N$ has zero diagonal, and the diagonal of $N^2=cN+eI+D$ is $k$. As before, all entries of $N$ are $0$ or $1$. So $N$ is the adjacency matrix of a strongly regular graph. \qed
+
+\begin{remark}
+Over the rational numbers a left inverse exists as soon as the block has independent columns. The theorem of Bruck and Ryser excludes rational matrices $C$ with $CC^{\mathsf T}=nI+J$ too \cite{BR49}. So at an order $n$ that it excludes, such as $6$ or $14$, every set $P_0\cup L_0$ that covers the faults of a structure, as in the first condition of Theorem~\ref{design}, gives a block with dependent columns.
+\end{remark}
+
+\section{Proof of Theorem \ref{many}}
+Let $M=A^2-(\lambda-\mu)A-(k-\mu)I-\mu J$. It is symmetric, commutes with $A$, and has row sums $0$. A vertex is wrong exactly when its row is not $0$. Let $W$ be the set of wrong vertices, suppose $w=|W|>0$, and let $t(x)$ be the number of neighbours of $x$ in $W$.
+
+If $x$ is not wrong, then the row of $x$ in $MA=AM$ is $0$. So the rows of its neighbours in $M$ have sum $0$, and $t(x)\ne1$. So $t(x)^2\ge2t(x)$ for these $x$. The sum of $t(x)^2$ over all vertices is the sum of the entries of $A^2$ over $W\times W$. As $M$ has sum $0$ there, this is $(\lambda-\mu)\sum_Wt+(k-\mu)w+\mu w^2$. The sum of $t(x)$ over all vertices is $kw$. With $c=\lambda-\mu+2$ we get
+\[\sum_{x\in W}\bigl(t(x)^2-c\,t(x)\bigr)\ \le\ \mu w^2-(k+\mu)w.\]
+Each term is at least $-c^2/4$, which gives the second bound. Each term is also at least $0$ if $c\le0$, and at least $-c(w-1)$ if $c>0$, since $0\le t(x)\le w-1$. So $\mu(w-1)\ge k$ in the first case and $(\mu+c)(w-1)\ge k$ in the second. Here $\mu+c=\lambda+2$. \qed
+
+\section{What has been checked}
+All theorems of this note have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. Theorem~\ref{main} is \texttt{plane\_or\_many}, Theorem~\ref{sharp} is \texttt{exchange} and \texttt{exists\_cross}, Theorem~\ref{design} is \texttt{design\_repair}, Theorem~\ref{srg} is \texttt{srg\_repair}, Theorem~\ref{repair} is \texttt{repair}, and Theorem~\ref{many} is \texttt{none\_or\_many} and \texttt{none\_or\_many'}. The uniqueness in Theorems~\ref{design} and~\ref{srg} is in Lean only in the form of Theorem~\ref{repair}. The remark on the theorem of Bruck and Ryser and the remarks on related work are by hand.
+
+We searched arXiv, Zenodo, two archives of recent automated work and the web on 2 January 2027. We did not find these statements. Of the older papers on extending families of lines we saw only what later papers quote. So we make no claim of priority.
+
+\begin{question}
+Are $w_P\ge2n$ and $w_L\ge2n$ for every structure of order $n$ that is not a plane?
+\end{question}
+A random search at the orders $2$, $3$ and $4$ found no structure with $0<w_L<2n$ (\texttt{search\_small.py}). At $n=2$ the answer is yes by Theorem~\ref{main}, since $n+2=2n$.
+
+\begin{question}
+Let $w_P=w_L=2n$. Does the structure come from a projective plane by one exchange, as in Theorem~\ref{sharp}?
+\end{question}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{BR49} R.~H. Bruck and H.~J. Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.
+\bibitem{Dav26} J.~Davies, \href{https://hexagonmath.org/2612.04037}{Completing rectangle-free arrays to projective planes}, Hexagon 2612.04037, 2026.
+\bibitem{Dow83} S.~Dow, An improved bound for extending partial projective planes, \emph{Discrete Math.} 45 (1983), 199--207.
+\bibitem{Eam58} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/central-vertices}{Central vertices in radial Moore graphs of radius two}, working paper 58, 2027.
+\bibitem{ERS66} P.~Erd\H os, A.~R\'enyi and V.~T. S\'os, On a problem of graph theory, \emph{Studia Sci. Math. Hungar.} 1 (1966), 215--235.
+\bibitem{HMY21} J.~He, J.~Ma and T.~Yang, \href{https://arxiv.org/abs/1912.00986}{Some exact results on 4-cycles: stability and supersaturation}, \emph{CSIAM Trans. Appl. Math.} 4 (2023), 74--128.
+\bibitem{LTS89} C.~W.~H. Lam, L.~Thiel and S.~Swiercz, The non-existence of finite projective planes of order 10, \emph{Canad. J. Math.} 41 (1989), 1117--1123.
+\bibitem{Met88} K.~Metsch, An improved bound for the embedding of linear spaces into projective planes, \emph{Geom. Dedicata} 26 (1988), 333--340.
+\bibitem{Met91} K.~Metsch, \emph{Linear spaces with few lines}, Lecture Notes in Mathematics 1490, Springer, 1991.
+\bibitem{Pri13} A.~R. Prince, \href{https://msp.org/iig/2013/13-1/p05.xhtml}{A near projective plane of order 6}, \emph{Innov. Incidence Geom.} 13 (2013), 97--105.
+\bibitem{Pur16} Y.~Gao, \href{https://arxiv.org/abs/1611.00084}{The largest pure partial planes of order 6 have size 25}, arXiv:1611.00084, 2016.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+\end{document}

@@ -91,6 +91,7 @@ CHECKS = {
     ),
     "coverings": ("papers/extremal-coverings/check_coverings.py",),
     "central": ("papers/central-vertices/check_central.py",),
+    "almost": ("papers/almost-planes/search_small.py",),
 }
 
 
