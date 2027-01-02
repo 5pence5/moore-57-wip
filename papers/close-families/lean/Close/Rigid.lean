@@ -89,8 +89,8 @@ theorem exchange {x u : V} (hxu : x ≠ u) :
   simp only [row, col, pt, a_self, a_symm u x]; ring
 
 /-- Exchanges of two points, or of two lines, lead from `B` to `A`. -/
-theorem descend (hA : Quad A s q) (hq : 100000 ≤ q) : ∀ (n : ℕ) (B : SimpleGraph V) [DecidableRel B.Adj], Quad B s q →
-    lost A B ≤ n → 150 * n < q ^ 3 →
+theorem descend (hA : Quad A s q) (hq : 300 ≤ q) : ∀ (n : ℕ) (B : SimpleGraph V) [DecidableRel B.Adj], Quad B s q →
+    lost A B ≤ n → 100 * n < q ^ 3 →
     ∃ σ : Perm V, (∀ v, s (σ v) = s v) ∧ ∀ p r, A.Adj p r ↔ B.Adj (σ p) (σ r) := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -113,7 +113,7 @@ theorem descend (hA : Quad A s q) (hq : 100000 ≤ q) : ∀ (n : ℕ) (B : Simpl
     · have hpos : 0 < ∑ x, f A B x := lt_of_le_of_ne (sum_nonneg fun x _ => f_nonneg x) (Ne.symm h0)
       have h3 : ¬ ∀ x u, x ≠ u → s x = s u → cr A B x u + cr A B u x ≤ cr A B x x + cr A B u u := fun h => by
         have h4 := hA.far hB hq (T := lost A B) (fun x => by have := hA.halves (B := B) x; omega) h2.symm (by omega) h
-        have h5 : (150 * n : ℤ) < q ^ 3 := by exact_mod_cast hN
+        have h5 : (100 * n : ℤ) < q ^ 3 := by exact_mod_cast hN
         have h6 : (lost A B : ℤ) ≤ n := by exact_mod_cast hn
         linarith
       push Not at h3
@@ -131,9 +131,9 @@ theorem descend (hA : Quad A s q) (hq : 100000 ≤ q) : ∀ (n : ℕ) (B : Simpl
       exact ⟨swap x u * σ, fun v => (sw _).trans (h9 v), fun p r => (h10 p r).trans Iff.rfl⟩
 
 /-- **Close quadrangles are isomorphic.** `A` and `B` are generalised quadrangles of order `(q,q)` with the
-same points and the same lines. If fewer than `q³/150` incidences of `A` are missing from `B`, then `B`
+same points and the same lines. If fewer than `q³/100` incidences of `A` are missing from `B`, then `B`
 is `A` with the points and the lines relabelled. -/
-theorem close_quadrangles (hA : Quad A s q) (hB : Quad B s q) (hq : 100000 ≤ q) (h : 150 * lost A B < q ^ 3) :
+theorem close_quadrangles (hA : Quad A s q) (hB : Quad B s q) (hq : 300 ≤ q) (h : 100 * lost A B < q ^ 3) :
     ∃ σ : A ≃g B, ∀ v, s (σ v) = s v := by
   obtain ⟨σ, h1, h2⟩ := descend hA hq _ B hB le_rfl h
   exact ⟨⟨σ, fun {p r} => (h2 p r).symm⟩, h1⟩

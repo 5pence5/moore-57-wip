@@ -63,6 +63,9 @@ CHECKS = {
     "families": (
         "papers/close-families/check_steps.py",
         "papers/close-families/check_pairs.py",
+        "papers/close-families/check_sharp.py",
+        "papers/close-families/check_regular.py",
+        "papers/close-families/check_hexagon.py",
     ),
     "four-hundred": ("papers/graph-400/check_parameters.py",),
     "balance": ("papers/balanced-colourings/check_balance.py",),
