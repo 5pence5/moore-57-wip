@@ -12,9 +12,9 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All twenty-nine scripts
+## All thirty-one scripts
 
-Ten of the scripts use NumPy. Two of them also need SymPy. An eleventh script uses SymPy alone. To run everything in a fresh environment on macOS or Linux, use
+Twelve of the scripts use NumPy. Two of them also need SymPy. A thirteenth script uses SymPy alone. To run everything in a fresh environment on macOS or Linux, use
 
 ```sh
 python3 -m venv .venv
@@ -50,6 +50,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py many -v` | [Paper 21](papers/many-branches/check_many.py) · Carries out the construction for 3, 4 and 5 branches and compares every changed class with the target. Uses NumPy. Takes about half a minute. | Three lines ending in `ok`. |
 | `python3 check.py robber -v` | [Paper 22](papers/moving-robber/check_robber.py) · Plays the strategy for Moore graphs on the Hoffman–Singleton graph, with the free choices made at random, and follows every answer. Takes a few seconds. The values for [polarity graphs of order 2 to 5](papers/moving-robber/small_orders.cpp) need a C++ compiler and are not part of the full run. | The robber is always found, within 14 rounds. |
 | `python3 check.py hamilton -v` | [Paper 20](papers/hamilton-cycles/check_cycles.py) · The five cycles of Lemma 3.1, all 219 arrangements for Lemma 3.2, the main inequality for 4,271 parameter sets, and the sharper inequalities for 56 and 352 vertices. Uses NumPy and about 1 GB of memory. Takes a few seconds. | Only 16, 56 and 352 vertices are left for section 6, and both sharper inequalities hold. |
+| `python3 check.py families -v` | Paper 23 · [The two lemmas on lost edges](papers/close-families/check_steps.py) on relabelled small examples, the Latin square graphs of orders 8, 12 and 16, and [the two close quadrangles](papers/close-families/check_pairs.py) of order 8. Uses NumPy. Takes a few seconds. | The quadrangles differ in 896 incidences. |
 
 ## What remains to check by hand
 

@@ -36,7 +36,7 @@ AI generated all of papers 9, 12, 18, 19, 21 and 22, and Jack Eames claims no cr
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17 and 20, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20 and 23, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -49,6 +49,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 16. Graphs that take turns | What if several graphs take turns, each joining the pairs with no common neighbour in the one before? | [PDF](papers/alternating-graphs/alternating-graphs.pdf) · [Source and checks](papers/alternating-graphs/) · [Lean proof](papers/alternating-graphs/lean/) |
 | 17. Automorphisms of order two | When must a symmetry of order two of a strongly regular graph fix a vertex? And which groups can give such a graph? | [PDF](papers/order-two/order-two.pdf) · [Source and checks](papers/order-two/) · [Lean proof](papers/order-two/lean/) |
 | 20. Hamilton cycles | Which connected strongly regular graphs have no cycle through all vertices? Only the Petersen graph, as Brouwer and Haemers conjectured in 2008. | [PDF](papers/hamilton-cycles/hamilton-cycles.pdf) · [Source and checks](papers/hamilton-cycles/) |
+| 23. Close graphs, designs and quadrangles | When must two graphs or designs that agree almost everywhere be the same? For quadrangles of large order (q,q), when they differ in fewer than q³/150 incidences. | [PDF](papers/close-families/close-families.pdf) · [Source and checks](papers/close-families/) · [Lean proof](papers/close-families/lean/) |
 
 ## A question to work on
 
@@ -66,7 +67,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all twenty-nine scripts, the NumPy or SymPy dependency for eleven of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all thirty-one scripts, the NumPy or SymPy dependency for thirteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

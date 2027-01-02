@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={When close graphs and designs are the same},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 23}
+\fancyhead[R]{\small\sffamily\color{ink}Close graphs, designs and quadrangles}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont When close graphs, designs\\and quadrangles are the same\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+How many incidences must change to turn one generalised quadrangle into a different one? We show that two generalised quadrangles of order $(q,q)$ on the same points and lines, with $q\ge100{,}000$, are isomorphic if fewer than $q^3/150$ incidences of the first are missing from the second. The size $q^3$ is right: for $q=2^h\ge8$ we describe two nonisomorphic quadrangles of order $(q,q)$ with exactly $2q^3-2q^2$ incidences missing. We also show that if two strongly regular graphs with the same parameters, or two symmetric designs, are not isomorphic, then every vertex must on average lose almost one neighbour, when the degree is large and the numbers of common neighbours stay bounded. Both theorems have been proved in the proof assistant Lean. Some bound on the common neighbours is needed: nonisomorphic Latin square graphs can be much closer.
+\end{abstract}
+
+\section{Results}
+
+Two graphs with the same parameters can look alike almost everywhere and still be different. For some families this cannot happen: two members that agree on enough edges are isomorphic. This is known for the multiplication tables of groups, where two nonisomorphic groups of order $n$ differ in at least $2n^2/9$ products \cite{ILY12}. It also holds for Moore graphs of degree $57$, if there are any \cite{Eam6}, and for projective planes \cite{Eam10}. This note extends the last two results.
+
+Let $A$ and $B$ be $k$-regular graphs on the same vertices. We say that a vertex $x$ \emph{loses} its neighbour $y$ if $xy$ is an edge of $A$ and not of $B$, and \emph{gains} $y$ in the opposite case. Every vertex gains as many neighbours as it loses. Let $f(x)$ be this number, and let $L$ be the number of edges of $A$ that are missing from $B$. So $\sum_xf(x)=2L$.
+
+A design or a quadrangle is given by its incidence graph, which joins each point to the blocks or lines on it. We call the points and the blocks the two \emph{kinds} of vertices. In these cases $A$ and $B$ have the same points and the same blocks, and $L$ counts incidences.
+
+\begin{theorem}\label{thm:quad}
+Let $q\ge100{,}000$, and let $A$ and $B$ be generalised quadrangles of order $(q,q)$ with the same points and lines. If $L<q^3/150$, then $B$ is obtained from $A$ by relabelling the points and the lines. In particular they are isomorphic.
+\end{theorem}
+
+\begin{theorem}\label{thm:pair}
+For every $q=2^h\ge8$ there are two nonisomorphic generalised quadrangles of order $(q,q)$ with $L=2q^3-2q^2$.
+\end{theorem}
+
+A quadrangle of order $(q,q)$ has $(q+1)(q^2+1)$ points. So for large powers of two, the least distance between two different quadrangles is a constant number of incidences for each point, and only the constant is open.
+
+\begin{theorem}\label{thm:few}
+Let $m\ge1$ and $k\ge80{,}000\,m^3$.
+\begin{enumerate}
+\item Let $A$ and $B$ be strongly regular graphs with the same parameters $(v,k,\lambda,\mu)$, where $\lambda,\mu\le m$. If $2\mu L\le k^2-(7m+3)k$, then $A$ and $B$ are isomorphic.
+\item Let $A$ and $B$ be symmetric $(v,k,\lambda)$ designs with the same points and blocks, where $\lambda\le m$. If $\lambda L\le k^2-(7m+3)k$, then $B$ is obtained from $A$ by relabelling the points and the blocks.
+\end{enumerate}
+\end{theorem}
+
+Counting paths of length two gives $\mu v=k^2+O(mk)$ in (1) and $\lambda v=k^2+O(k)$ in (2). So for nonisomorphic pairs with $\mu\ge1$,
+\[
+L\ge\Bigl(1-O\bigl(\tfrac mk\bigr)\Bigr)\frac v2\quad\text{in (1)},\qquad L\ge\Bigl(1-O\bigl(\tfrac mk\bigr)\Bigr)v\quad\text{in (2)}.
+\]
+In both cases $f$ is at least about $1$ on average. We do not know whether this is the right size. For $m\ge2$ we know of no infinite family of graphs or designs to which Theorem~\ref{thm:few} applies. Quadrangles are the case with many examples.
+
+\begin{proposition}\label{prop:latin}
+For every $n\ge8$ divisible by $4$ there are two nonisomorphic Latin square graphs, with parameters $(n^2,3n-3,n,6)$, for which $L=4(n-2)$.
+\end{proposition}
+Here $L=2(k-\lambda-1)$, which is the cost of exchanging two adjacent vertices, while $v=n^2$. So Theorem~\ref{thm:few} fails if $\lambda$ may grow like $k/3$.
+
+\subsection*{Earlier work}
+We found no earlier theorem that close strongly regular graphs, symmetric designs or quadrangles are isomorphic, but our search may have missed one. Sun and Vagnozzi \cite{SV26} prove that for nonisomorphic strongly regular graphs with $\lambda\ge\mu$ some vertex always has at least $\lambda-\mu+1$ changed edges, and apply it to Latin square graphs. Their bound concerns the worst vertex and grows with $\lambda-\mu$, so it is useful where Theorem~\ref{thm:few} is not. For any two different graphs with the same parameters, isomorphic or not, see \cite{Eam13}. The pair in Theorem~\ref{thm:pair} comes from a known construction, the switching of Thas \cite{Tha03}. We have not seen the distance recorded.
+
+\section{Exchanging two labels}\label{sec:plan}
+
+For vertices $x,u$ of the same kind let $c(x,u)$ be the number of neighbours of $x$ in $A$ that are neighbours of $u$ in $B$. So $c(x,x)=k-f(x)$. For a graph, all vertices are of the same kind.
+
+Exchanging the labels $x$ and $u$ in $B$ gives an isomorphic graph. A direct count shows that $L$ falls by
+\[
+c(x,u)+c(u,x)-c(x,x)-c(u,u)+2\varepsilon ,
+\]
+where $\varepsilon$ is $1$ if $xu$ is an edge of both graphs and $0$ otherwise. So if $c(x,u)+c(u,x)>c(x,x)+c(u,u)$, the exchange makes $L$ smaller. Repeat this as long as possible. Either $L$ reaches $0$, and $A$ and $B$ were isomorphic, or we reach a graph $B\ne A$ that is \emph{stable}:
+\[
+c(x,u)+c(u,x)\le c(x,x)+c(u,u)\qquad\text{for all }x\ne u\text{ of the same kind.}
+\]
+Since $L$ only falls, it is enough to show that \textbf{if $B$ is stable and $B\ne A$, then $L$ is large}.
+
+Suppose that two vertices have at most $m$ common neighbours in $A$. The neighbours of $x$ in $A$ and the neighbours of $u$ in $A$ then share at most $m$ elements, so $c(x,u)+c(u,u)\le k+m$. Adding this to the stability condition gives
+\begin{equation}\label{eq:stable}
+2c(x,u)\le2k-f(x)+m\qquad(u\ne x).
+\end{equation}
+So if $x$ loses many neighbours, no other vertex can have taken over almost all of them.
+
+\section{Few common neighbours}\label{sec:few}
+
+We prove Theorem~\ref{thm:few}. For a strongly regular graph,
+\begin{equation}\label{eq:square}
+A^2=(k-\mu)I+(\lambda-\mu)A+\mu J .
+\end{equation}
+For the incidence graph of a symmetric design the same equation holds with $\mu=\lambda$ if $J$ is replaced by the matrix that joins vertices of the same kind. We write $T$ for the sum of $f$ over the vertices of one kind, so $T=2L$ for graphs and $T=L$ for designs. In both cases we assume $\mu T\le k^2-(7m+3)k$ and that $B\neq A$ is stable, and look for a contradiction. Sums over $y\sim x$ are over the neighbours of $x$ in $A$.
+
+\begin{lemma}\label{lem:flow}
+$\displaystyle\sum_{y\sim x}f(y)\ge f(x)\bigl(k-1-2m-mf(x)\bigr)$.
+\end{lemma}
+\begin{proof}
+By symmetry we may prove this for the sum over the neighbours of $x$ in $B$. For $w\ne x$ let $\ell(w)$ be the number of paths $x,y,w$ in $A$ whose first edge is lost. Then $\sum_w\ell(w)=f(x)(k-1)$.
+
+Call $w$ special if it is joined in $A$ to a vertex gained by $x$. A lost neighbour and a gained neighbour of $x$ have at most $m$ common neighbours in $A$, so special $w$ contribute at most $mf(x)^2$ to the sum. Let $w$ not be special. By \eqref{eq:square} the numbers of common neighbours of $x$ and $w$ in $A$ and in $B$ are equal, unless $xw$ is lost or gained, and then they differ by at most $m$. So at least $\ell(w)$ paths $x,y,w$ of $B$ are not paths of $A$, or $\ell(w)-m$ if $xw$ has changed. Since $w$ is not special, the edge $yw$ of such a path is gained: if only $xy$ were gained, $w$ would be joined in $A$ to a gained neighbour of $x$. So each such path counts one for $f(y)$ with $y$ a neighbour of $x$ in $B$. At most $2f(x)$ vertices $w$ have $xw$ changed.
+\end{proof}
+
+By \eqref{eq:square}, the sum of $f$ over the ends of all paths and returns of length two from $x$ is
+\begin{equation}\label{eq:two}
+\sum_{y\sim x}\sum_{z\sim y}f(z)=(k-\mu)f(x)+(\lambda-\mu)\sum_{y\sim x}f(y)+\mu T .
+\end{equation}
+
+Call $x$ \emph{heavy} if $f(x)\ge k/(8m)$ and \emph{light} otherwise.
+
+\subsection*{No heavy vertex}
+Let $r\ge1$ be the largest value of $f$, attained at $x$, and put $K=k-1-2m-mr$. By Lemma~\ref{lem:flow} the left side of \eqref{eq:two} is at least $K\sum_{y\sim x}f(y)$, and the sum is at least $rK$. So \eqref{eq:two} gives
+\[
+rK(K-m)\le kr+\mu T .
+\]
+If $r=1$, this says $\mu T\ge(k-1-3m)(k-1-4m)-k>k^2-(7m+3)k$, a contradiction. If $r\ge2$, then $mr<k/8$ gives $K-m\ge\frac34k$, so $\mu T\ge r(\frac9{16}k^2-k)\ge\frac98k^2-2k>k^2$, again a contradiction.
+
+\subsection*{A heavy vertex whose neighbours lose little}
+Now suppose there are heavy vertices. Let $h(x)$ be the number of heavy neighbours of $x$ in $A$. The number of heavy vertices of one kind is at most $8mT/k$. Sum $h(x)^2$ over all vertices. This counts paths of length two between heavy vertices, so by \eqref{eq:square} it is at most
+\[
+\sum_{x\text{ heavy}}\bigl(k+m\,h(x)+\mu\cdot8mT/k\bigr).
+\]
+So some heavy $x$ has $h(x)^2\le k+m\,h(x)+8mk$, since $\mu T\le k^2$. As $k\ge80{,}000m^3$, this implies $h(x)\le k/(64m)$. We fix this $x$.
+
+Let $Y$ be the set of light neighbours of $x$ in $A$, so $s:=|Y|=k-h(x)$, and let $W=\sum_{y\in Y}f(y)$. For light $y$, Lemma~\ref{lem:flow} gives $\sum_{z\sim y}f(z)\ge\frac34kf(y)$. The right side of \eqref{eq:two} is at most $2k^2+m(W+h(x)k)$. Hence
+\[
+W\le4k .
+\]
+So the vertex $x$ loses at least $k/(8m)$ neighbours, but on average its neighbours lose at most about four.
+
+\subsection*{Who has taken over the neighbours of $x$?}
+For a vertex $t$ let $a_t$ and $b_t$ be the numbers of vertices of $Y$ joined to $t$ in $A$ and in $B$. Then $a_x=s$ and $a_t\le m$ for $t\ne x$. Let $g_t$ be the number of vertices of $Y$ that gain $t$. So $b_t\le a_t+g_t$ and $\sum_tg_t=W$. Let $M=b_z$ be the largest of the numbers $b_t$ with $t\ne x$.
+
+First count all pairs in $Y$ with their common neighbours. The number of common neighbours of a pair changes by at most $m$, and only if its adjacency changes, which happens for at most $2W$ ordered pairs. So $\sum a_t^2\le\sum b_t^2+2mW$, and therefore
+\begin{equation}\label{eq:first}
+s^2\le b_x^2+\sum_{t\ne x}(b_t^2-a_t^2)+2mW\le b_x^2+(M+3m)W .
+\end{equation}
+Here $b_x\le c(x,x)\le k-k/(8m)$ and $s\ge k-k/(64m)$. With $W\le4k$ this gives $M\ge k/(20m)$. So some vertex $z\ne x$ has taken over a good share of $Y$.
+
+Next count only the pairs with one end in $C$ and one in $D$, where $C$ consists of the $M$ vertices of $Y$ joined to $z$ in $B$ and $D=Y\setminus C$. In $A$ they all have $x$ as a common neighbour. In $B$ the vertex $z$ contributes nothing, and every other vertex is joined to at most $m$ vertices of $C$. So $x$ contributes at most $mk$, and the increase at any other vertex $t$ is at most $mg_t$. We get
+\begin{equation}\label{eq:second}
+M(s-M)\le mk+mW+2mW\le13mk .
+\end{equation}
+By \eqref{eq:stable}, $M\le c(x,z)\le k-k/(16m)+m/2$. (For designs $z$ is of the same kind as $x$, because $M>0$.) So $s-M\ge5k/(128m)$, and the left side of \eqref{eq:second} is at least $k^2/(512m^2)$. This gives $k\le6656m^3$, a contradiction. \qed
+
+\medskip
+In words, \eqref{eq:second} says that another vertex can take over almost none or almost all of $Y$. By \eqref{eq:first} it takes more than almost none, and then exchanging it with $x$ would have helped.
+
+\section{Generalised quadrangles}\label{sec:quad}
+
+In a \emph{generalised quadrangle} of order $(q,q)$ every line has $q+1$ points, every point is on $q+1$ lines, two points are on at most one line, and a point $x$ and a line $w$ not on $x$ are joined in the incidence graph by exactly one path of length three. So
+\begin{equation}\label{eq:cube}
+A^3=2qA+J',
+\end{equation}
+where $J'$ joins every point to every line. The degree is $q+1$.
+
+We prove Theorem~\ref{thm:quad}. Two points need not be on a common line, so a lost line need not be replaced at once. The losses must be followed over two steps. Put
+\[
+\Phi(x)=q\sum_{y\sim x}f(y)+\sum_{d(x,y)=2}f(y),
+\]
+with neighbours and distances taken in $A$.
+
+\begin{lemma}\label{lem:qflow}
+$\Phi(x)\ge f(x)\bigl(q^2-1-(q+1)f(x)\bigr)$.
+\end{lemma}
+\begin{proof}
+By symmetry we may use the neighbours and distances of $B$ in $\Phi$. We let $x$ be a point; lines are treated in the same way. Let $r=f(x)$. Each of the $r$ lost lines $y$ has $q$ other points in $A$, and each of these is on $q$ other lines $w$. The $rq^2$ lines $w$ are different. In $B$, each $w$ is on $x$, which happens for at most $r$ of them, or there is a unique path $x,y',p,w$.
+
+If $y'p$ is gained, charge $w$ to it. A gained incidence $y'p$ is charged at most $q$ times. If not, but $pw$ is gained, charge $w$ to $pw$, which is charged once. In total these charges are at most $\Phi(x)$. In the remaining case $y'p$ and $pw$ are both in $A$. Then $xy'$ is gained, since in $A$ the only path of this kind from $x$ to $w$ starts with $y$. So $w$ meets both $y$ and $y'$ in $A$. For a given pair $(y,y')$ there are at most $q+1$ such lines $w$, hence at most $(q+1)r^2$ in total.
+\end{proof}
+
+Let $F_1=\sum_{y\sim x}f(y)$ and $F_2=\sum_{d(x,y)=2}f(y)$. The sum of $f$ over the points is $L$, and so is the sum over the lines. From \eqref{eq:cube} one gets
+\begin{align}
+\sum_{y\sim x}\Phi(y)&=L+qF_2+q(q+1)f(x)+(q-1)F_1,\label{eq:ring1}\\
+\sum_{d(x,y)=2}\Phi(y)&=(2q+1)L+q(q-1)F_1-2F_2+(q^2-1)f(x).\label{eq:ring2}
+\end{align}
+
+Suppose that $L<q^3/150$ and that $B\ne A$ is stable. Call $x$ heavy if $f(x)\ge q/5$. By Lemma~\ref{lem:qflow} a light vertex satisfies $\Phi(y)\ge0.79q^2f(y)$.
+
+\subsection*{No heavy vertex}
+Take any $x$ with $r=f(x)\ge1$. Then $qF_1+F_2\ge0.79q^2r$. Add $q$ times \eqref{eq:ring1} to twice \eqref{eq:ring2}, and use $\Phi\ge0.79q^2f$ on the left. Then
+\[
+0.79q^3F_1+1.58q^2F_2\le(5q+2)L+q^2F_2+3q^2F_1+(q^3+3q^2)r .
+\]
+Since $L<q^3r/150$, moving the terms with $F_1$ and $F_2$ to the left gives
+$0.58q^2(qF_1+F_2)\le0.04q^4r$, whereas the left side is at least $0.45q^4r$.
+
+\subsection*{A heavy vertex with few heavy vertices around it}
+The number $n$ of heavy vertices is at most $2L/(q/5)\le q^2/15$. The eigenvalues of $A$ are $\pm(q+1)$, $\pm\sqrt{2q}$ and $0$. Let $h_1(x)$ and $h_2(x)$ be the numbers of heavy vertices at distance one and two from $x$. The sum of $h_1(x)^2$ over all $x$ is at most $2qn+n^2/(q+1)$ by the eigenvalues. It is also the sum of $h_2(x)+q+1$ over the heavy $x$. So some heavy $x$ has
+\[
+h_1^2+h_2+q+1\le4q+\frac{2n}{q+1},
+\]
+and hence $h_1^2+h_2\le3.14q$ and $h_1\le q/178$. We fix this $x$. Say that it is a point.
+
+Let $W$ and $V$ be the sums of $f$ over the light vertices at distance one and two from $x$. Then $F_1\le W+(q+1)h_1$ and $F_2\le V+(q+1)h_2$. In \eqref{eq:ring1} and \eqref{eq:ring2} the left sides are at least $0.79q^2W$ and $0.79q^2V$. Starting from $F_1\le(q+1)^2$ and inserting the bounds into each other, we get
+\begin{equation}\label{eq:light}
+W\le5.4q,\qquad V\le0.0245q^2 .
+\end{equation}
+
+\subsection*{Many pairs of lines no longer meet}
+Let $Y$ be the set of light lines on $x$ in $A$, so $s:=|Y|=q+1-h_1$. Let $U$ be the number of ordered pairs of different lines in $Y$ that have no common point in $B$. Let $b_t$ be the number of lines of $Y$ on the point $t$ in $B$, and let $M=b_z$ be the largest of these numbers with $t\ne x$. In $A$ a point $t\ne x$ is on at most one line of $Y$. Counting as in Section~\ref{sec:few},
+\[
+U\ge s^2-s-b_x^2-MW,\qquad U\ge2\bigl(M(s-M)-W-q-1\bigr).
+\]
+Here $b_x\le0.8q+1$, and $M\le0.9q+2$ by \eqref{eq:stable} with $m=1$. If $M\le0.0475q$, the first inequality gives $U>0.083q^2$. Otherwise the second does.
+
+\subsection*{Each such pair is expensive}
+Let $y_1,y_2\in Y$ have no common point in $B$. In $B$ every point $p$ of $y_1$ is joined to $y_2$ by a unique path $p,\ell,u,y_2$, and different $p$ give different $u$. At least $q-1-f(y_1)-f(y_2)\ge\frac35q-1$ of these paths have $p,u\ne x$, with $p$ on $y_1$ and $u$ on $y_2$ also in $A$. In $A$ the points $p$ and $u$ lie on two different lines through $x$, so they are not on a common line. Hence $p\ell$ or $\ell u$ is gained.
+
+Read the paths in both directions. In total, at least $\frac12U(\frac35q-1)$ of them have $p\ell$ gained. The point $p$ determines $y_1$, and $p$ and $y_2$ determine the path. So paths with $p$ heavy number at most $(q+1)h_2$. If $p$ is light, then the gained incidence $p\ell$ and the point $u$ on $\ell$ determine the path, so $p\ell$ is used at most $q+1$ times. Therefore
+\[
+U\bigl(\tfrac35q-1\bigr)\le2(q+1)(h_2+V).
+\]
+By \eqref{eq:light} and $h_2\le3.14q$ this gives $U\le0.083q^2$, a contradiction. \qed
+
+\section{Two quadrangles from one hyperoval}\label{sec:pair}
+
+We prove Theorem~\ref{thm:pair}. Let $q=2^h\ge8$. Let $C$ be a conic in the projective plane over the field of $q$ elements, and let $N$ be its nucleus, the point where all its tangents meet. Then no three of the $q+2$ points of $H=C\cup\{N\}$ are on a line. Removing any point $P$ from $H$ leaves an oval $O_P$, a set of $q+1$ points with no three on a line. Its tangents are the $q+1$ lines through $P$.
+
+Take the plane of $H$ as the plane at infinity of affine space of dimension three. The quadrangle $T_2(O_P)$ of Tits \cite[3.1.2]{PT09} has
+\begin{itemize}
+\item as points: the $q^3$ affine points, the affine planes that meet the plane at infinity in a line $XP$ with $X\in O_P$, and one more point $\infty$;
+\item as lines: the affine lines with direction in $O_P$, and the points of $O_P$.
+\end{itemize}
+Incidence is containment, and $\infty$ is on all points of $O_P$.
+
+The oval $O_N$ is the conic $C$, so $T_2(O_N)$ is isomorphic to the classical quadrangle $Q(4,q)$. Choose $R\in C$. The oval $O_R$ has $q\ge5$ points in common with $C$ and is different from $C$. Five points, no three on a line, are on only one conic, so $O_R$ is not a conic. Therefore $T_2(O_R)$ is not isomorphic to $Q(4,q)$ \cite[3.2.2]{PT09}.
+
+Now lay one quadrangle over the other. The affine points, $\infty$, the affine lines with direction in $C\setminus\{R\}$, the points of $C\setminus\{R\}$ and the planes over the line $NR$ belong to both, and we leave them in place. The point $N$ takes the place of $R$. In each of the $q$ planes over $NR$, match the $q$ lines with direction $R$ to the $q$ lines with direction $N$ in any way. For each $X\in C\setminus\{R\}$ match the $q$ planes over $XN$ to the $q$ planes over $XR$ in any way.
+
+A line of direction $R$ and its partner of direction $N$ have one affine point in common. So each of these $q^2$ lines loses $q-1$ of its points. A plane over $XN$ and its partner over $XR$ have one line in common, and its direction is $X$. So each of these $q^2$ planes loses $q-1$ of its lines. All other incidences are kept. Hence $L=2q^2(q-1)$. \qed
+
+\medskip
+Every affine point loses exactly one line here, and the other half of the loss is concentrated on $q^2$ planes that lose almost everything. We do not know whether another labelling, or another pair, is closer.
+
+\section{Latin square graphs}
+
+We prove Proposition~\ref{prop:latin}. The Latin square graph of a Latin square of order $n$ has the $n^2$ cells as vertices. Two cells are joined if they have the same row, column or symbol.
+
+Let $n\ge8$ be divisible by $4$ and let $h=n/2$. In the addition table of the integers modulo $n$, the cells $(0,0),(0,h),(h,0),(h,h)$ contain $0,h,h,0$. Exchange $0$ and $h$ in these four cells. The result is again a Latin square. Each of the four cells loses the $n-2$ other cells with its old symbol outside the four, and no other edges are lost. So $L=4(n-2)$.
+
+In the table of a group, the permutation that takes one row to another has all its cycles of the same length. This remains true when rows, columns and symbols are renamed or exchange their roles. In the new square the permutation that takes row $0$ to row $2$ has two cycles of length $n/4$ and one of length $n/2$. For $n\ge5$ the sets of $n$ pairwise adjacent vertices are exactly the rows, the columns and the symbols, so the graph determines the square up to these changes. Hence the two graphs are not isomorphic. \qed
+
+\section{Questions}
+
+\begin{question}
+What is the least distance between two nonisomorphic quadrangles of order $(q,q)$? For large $q=2^h$ it is between $q^3/150$ and $2q^3-2q^2$.
+\end{question}
+\begin{question}
+For odd $q$ the quadrangle $W(q)$ of the symplectic form is not isomorphic to its dual. How close can they be laid?
+\end{question}
+\begin{question}
+In Theorem~\ref{thm:few}, can every vertex lose exactly one neighbour? For Moore graphs of degree $57$ this is impossible \cite{Eam6}.
+\end{question}
+
+\section{Formal and computer checks}
+
+Theorems~\ref{thm:quad} and~\ref{thm:few} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. They follow Sections~\ref{sec:plan} to~\ref{sec:quad}. Theorem~\ref{thm:pair} and Proposition~\ref{prop:latin} are not in Lean.
+
+The program \texttt{check\_pairs.py} builds both quadrangles of Section~\ref{sec:pair} for $q=8$, or for $q=16$ on request. It verifies the axioms and the distance, which is $896$ or $7{,}680$, and tells the two apart by counting, for two points not on a common line, the points collinear with every point that is collinear with both. The program \texttt{check\_steps.py} tests Lemmas~\ref{lem:flow} and~\ref{lem:qflow} on relabelled small examples and Proposition~\ref{prop:latin} for $n=8,12,16$.
+
+\begin{thebibliography}{99}
+\bibitem{Eam6} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/rigidity}{Moore graphs of degree 57 that share most of their edges}, Working Paper No.~6, 2027.
+\bibitem{Eam10} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/projective-planes}{Different projective planes differ in many incidences}, Working Paper No.~10, 2027.
+\bibitem{Eam13} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/close-graphs}{How close can two strongly regular graphs be?}, Working Paper No.~13, 2027.
+\bibitem{ILY12} G.~Ivanyos, F.~Le Gall and Y.~Yoshida, \href{https://arxiv.org/abs/1107.0133}{On the distance between non-isomorphic groups}, \emph{European J. Combin.} 33 (2012), 474--476.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{PT09} S.~E. Payne and J.~A. Thas, \emph{Finite Generalized Quadrangles}, second edition, European Mathematical Society, 2009.
+\bibitem{SV26} H.~Sun and D.~Vagnozzi, \href{https://arxiv.org/abs/2309.03810}{Three hardness results for graph similarity problems}, \emph{Discrete Math. Theor. Comput. Sci.} 28:2 (2026), \#36.
+\bibitem{Tha03} J.~A. Thas, Switching of generalized quadrangles of order $s$ and applications, \emph{Adv. Geom.} 3 (2003), suppl., S105--S112.
+\end{thebibliography}
+
+\end{document}
