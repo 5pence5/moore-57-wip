@@ -61,14 +61,14 @@
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
 \small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
-It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Theorems~\ref{thm:few}, \ref{thm:conn} and~\ref{thm:main} are proved in Lean, including everything they use from the literature, and the files come with this paper (Section~\ref{sec:lean}). Some proofs in Lean differ from the text. Other AI sessions have read the text on strongly regular graphs, or an earlier version of it, and found no mistakes. The remarks in Section~\ref{sec:few} are not in Lean and have had no second reader.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Theorems~\ref{thm:few}, \ref{thm:main}, \ref{thm:conn}, \ref{thm:path} and~\ref{thm:count} are proved in Lean, including everything they use from the literature, and the files come with this paper (Section~\ref{sec:lean}). Some proofs in Lean differ from the text. Other AI sessions have read the text on strongly regular graphs, or an earlier version of it, and found no mistakes. The remarks between the theorems of Section~\ref{sec:few} are not in Lean and have had no second reader.
 \end{minipage}\par
 \vspace{5pt}
 {\color{accent}\hrule height .7pt}
 \vspace{9pt}
 
 \begin{abstract}
-Let $G$ be a graph on $n\ge3$ vertices in which every vertex has degree at least $d$ and any two vertices have at most $\mu$ common neighbours. We prove that $G$ has a Hamilton cycle if $(2\mu+3)(n-1)\le3d^2$. The graph need not be regular, and we do not assume that it is connected. The constant is explicit and there is no condition that $n$ is large. The same method, with more care, shows that the Petersen graph is the only connected strongly regular graph without a Hamilton cycle. Brouwer and Haemers conjectured this in 2008, and Pyber proved it in 2014 for all sufficiently large graphs. We take a longest cycle and follow how the neighbours of its vertices move along it. They move backwards, and this leaves too little room for all the edges. Both theorems are proved in Lean.
+Let $G$ be a graph on $n\ge3$ vertices in which every vertex has degree at least $d$ and any two vertices have at most $\mu$ common neighbours. We prove that $G$ has a Hamilton cycle if $(2\mu+3)(n-1)\le3d^2$. The graph need not be regular, and we do not assume that it is connected. The constant is explicit and there is no condition that $n$ is large. The same method, with more care, shows that the Petersen graph is the only connected strongly regular graph without a Hamilton cycle. Brouwer and Haemers conjectured this in 2008, and Pyber proved it in 2014 for all sufficiently large graphs. When $\mu$ is large compared with $\log n$ and the condition holds with a little room, there are very many Hamilton cycles, and very many survive when we delete a fixed fraction of the edges at every vertex. We take a longest cycle and follow how the neighbours of its vertices move along it. They move backwards, and this leaves too little room for all the edges. All of this is proved in Lean.
 \end{abstract}
 
 \section{Introduction}
@@ -97,7 +97,7 @@ Every connected strongly regular graph except the Petersen graph has a Hamilton 
 
 The statement covers graphs whose existence is unknown, such as a graph with parameters $(99,14,1,2)$ and a Moore graph of degree $57$. It does not help to decide whether they exist.
 
-Section~\ref{sec:chain} describes a longest cycle that misses a vertex, in any graph. Section~\ref{sec:few} proves Theorem~\ref{thm:few} and a version with connectivity. The rest is about strongly regular graphs. Section~\ref{sec:restart} says more about the longest cycle, and Section~\ref{sec:ineq} draws one inequality from this for every $\mu\ge2$. Sections~\ref{sec:three} and~\ref{sec:two} apply it to $\mu\ge3$ and $\mu=2$. Section~\ref{sec:one} treats $\mu=1$. Table~\ref{tab:dep} lists what each case uses. Section~\ref{sec:lean} describes the Lean proofs.
+Section~\ref{sec:chain} describes a longest cycle that misses a vertex, in any graph. Section~\ref{sec:few} proves Theorem~\ref{thm:few} and a version with connectivity. It also gives a Hamilton path between any two vertices (Theorem~\ref{thm:path}) and counts the Hamilton cycles that survive deletions (Theorem~\ref{thm:count}). The rest is about strongly regular graphs. Section~\ref{sec:restart} says more about the longest cycle, and Section~\ref{sec:ineq} draws one inequality from this for every $\mu\ge2$. Sections~\ref{sec:three} and~\ref{sec:two} apply it to $\mu\ge3$ and $\mu=2$. Section~\ref{sec:one} treats $\mu=1$. Table~\ref{tab:dep} lists what each case uses. Section~\ref{sec:lean} describes the Lean proofs.
 
 \begin{table}[h]
 \centering\small
@@ -217,6 +217,44 @@ The Games graph is the strongly regular graph with parameters $(729,112,1,20)$. 
 
 The same reasoning applies to any strongly regular graph with $\lambda\le\mu$ that satisfies \eqref{eq:few} with room to spare. It also applies to graphs that are not regular. For example, take a symmetric design with a polarity, block size $K$ and index $\mu\ge4$, and join two points when one lies on the block of the other. The degrees are $K$ and $K-1$, two points have at most $\mu$ common neighbours, and \eqref{eq:few} holds for large $K$.
 
+
+\subsection*{Hamilton paths}
+
+\begin{theorem}\label{thm:path}
+Let $G$ be a graph on $n\ge3$ vertices in which every vertex has degree at least $d$ and any two vertices have at most $\mu$ common neighbours. If $(2\mu+4)n\le3d^2$, then any two vertices $u\ne w$ are the ends of a Hamilton path.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:few}, $G$ has a Hamilton cycle, so it is connected, and $d\ge2$, $\mu\ge1$ as before. Add a vertex $o$ and join it to $u$ and $w$. A path from $u$ to $w$ closes to a cycle through $o$. Let $C$ be a longest cycle among those through $o$. If $C$ contains all vertices, we delete $o$ and are done. Suppose that $C$ misses a vertex. Every longer cycle in the proof of Lemma~\ref{lem:chain} contains all of $C$, and so also $o$. Hence the lemma holds for $C$. Note that $o,u,w\notin H$, and so $o$ is not one of the $a_i$.
+
+\emph{The count.} Keep only the indices with $s_i\ne o$, and let $b'\ge b-1$ be their number. We claim that
+\[3d^2b'^2\le n\bigl(3db'+\mu(2b'-1)(b'-1)\bigr).\]
+Let $b'\ge1$ and $t=db'/n$. If $t\le1$ this is clear. If $t>1$, argue as for Proposition~\ref{prop:few} over the $n+1$ vertices. The upper bound is $\frac34t^2n$. In the lower bound we count degrees and common neighbours in $G$, and $o$ contributes $W(A_o)$ separately. As $|A_o|\le2$, this is $0$, $\frac{3t}2-\frac34$, or at least $3t-3$, and so not negative.
+
+\emph{The cut.} Let $K=\{a_1,\dots,a_b\}$ and let $R$ be the set of vertices of $G$ outside $H\cup K$. If $b'\ge1$, then some $s_i\ne o$ lies in $R$. Its neighbours in $G$ avoid $H$ and the other kept $s_j$, so $n\ge d+b'+|H|\ge2d$, because $|H|+b\ge d+1$. If $b'=0$, then $b\le1$, and $R$ contains $u$ or $w$. Then $|H|\ge d$ and $|R|\ge d$. So $n\ge2d$ and $R$ is not empty in both cases, and $(2\mu+4)2d\le3d^2$ gives $3d\ge4\mu+8$. Let $e=d-\mu$. The proof of $b\ge e+1$ for Theorem~\ref{thm:few} now applies to $H$, $K$ and $R$ in $G$, since $N=3d^2/(2\mu+3)\ge n\ge2d$.
+
+\emph{End.} So $b'\ge e\ge\frac13(\mu+8)$. The count and the condition give $(2\mu+4)b'^2\le3db'+\mu(2b'^2-3b'+1)$, that is, $4b'^2\le3eb'+\mu\le3b'^2+\mu$. So $b'^2\le\mu$. But $9b'^2\ge(\mu+8)^2>9\mu$.
+\end{proof}
+
+\subsection*{How many Hamilton cycles survive deletions}
+
+\begin{theorem}\label{thm:count}
+Let $G$ be a graph on $n\ge3$ vertices in which any two vertices have at most $\mu$ common neighbours. Let $H$ be a subgraph of $G$ on the same vertices in which every degree is at least $d$, and let $0<\varepsilon\le1$. If
+\[2(1+\varepsilon)\mu n\le3d^2\qquad\text{and}\qquad\varepsilon^2\mu\ge400\log n,\]
+then $H$ has at least $\displaystyle\frac12\Bigl(\frac{\varepsilon^2\mu}{400\log n}\Bigr)^{n/2}$ Hamilton cycles.
+\end{theorem}
+\begin{proof}
+Two vertices have at most $\mu$ common neighbours in $H$ too. Keep each edge of $H$ independently with probability $p\le1$, where $p^2=400\log n/(\varepsilon^2\mu)$. Put $M=p^2\mu$ and $D=pd$, so $\varepsilon^2M=400\log n$. Since $d<n$, the condition gives $2\mu\le3d$, and so $2M\le3D$.
+
+The number of kept edges at a vertex is a sum of at least $d$ independent variables with mean $p$. By Chernoff's bound it is below $(1-\frac\varepsilon8)D$ with probability at most $e^{-\varepsilon^2D/128}\le n^{-2}$. Two vertices keep a common neighbour when both edges are kept, which has probability $p^2$, and this is independent for different common neighbours. So they keep more than $(1+\frac\varepsilon4)M$ with probability at most $e^{-\varepsilon^2M/36}\le n^{-4}$. As $n\cdot n^{-2}+\binom n2n^{-4}\le\frac12$, with probability at least $\frac12$ neither happens anywhere.
+
+In that case Theorem~\ref{thm:few} applies to the kept graph. Indeed $3\le\frac1{100}\varepsilon M$, because $\varepsilon M\ge400$, and $p^2$ times the condition is $2(1+\varepsilon)Mn\le3D^2$. So
+\[\bigl(2(1+\tfrac\varepsilon4)M+3\bigr)n\le2\bigl(1+\tfrac\varepsilon2\bigr)Mn\le2(1+\varepsilon)\bigl(1-\tfrac\varepsilon4\bigr)Mn\le3\bigl(1-\tfrac\varepsilon8\bigr)^2D^2 .\]
+So the kept graph has a Hamilton cycle with probability at least $\frac12$. Each Hamilton cycle of $H$ is kept with probability $p^n$. If there are $h$ of them, then $hp^n\ge\frac12$.
+\end{proof}
+
+Suppose that $G$ is regular of degree $k$ and $n$ is close to $k^2/\mu$, as for strongly regular graphs with $\mu$ and $k/\mu$ large. Then one can remove any edges, up to almost a fraction $1-\sqrt{2/3}\approx0.18$ of those at each vertex, and the bound holds for what remains. If $\mu$ is a fixed power $n^a$, the bound is $n^{(a/2-o(1))n}$. A graph with degrees about $\sqrt{\mu n}$ has at most $n^{((1+a)/2+o(1))n}$ Hamilton cycles, so the exponent is right up to a constant factor. For graphs whose eigenvalues other than $k$ are small, Krivelevich \cite{Kri12} found the number much more precisely. The constant $400$ is not optimised. The Lean file also has a version with any $p$ and no logarithms.
+
+For small graphs one can count choices directly. Suppose that $(2\mu+4)(n-s)\le3(d-s)^2$. Then Theorem~\ref{thm:path} holds after we delete any $s$ vertices. Start at a vertex and choose the first $s+1$ steps of a cycle one after another. There are at least $d,d-1,\dots,d-s$ choices. Theorem~\ref{thm:path} closes each choice to a Hamilton cycle through the remaining vertices. So there are at least $\frac12d(d-1)\cdots(d-s)$ Hamilton cycles.
 
 \section{Where a run can restart}\label{sec:restart}
 
@@ -448,7 +486,7 @@ Theorem~\ref{thm:main} follows from Theorems~\ref{thm:three}, \ref{thm:two} and~
 
 \section{The Lean proofs}\label{sec:lean}
 
-The directory \texttt{lean} contains proofs of Theorems~\ref{thm:few}, \ref{thm:conn} and~\ref{thm:main} in Lean~4 with Mathlib. They use Mathlib's definitions of a strongly regular graph and of a Hamilton cycle, Lean's three standard axioms, and nothing else. The facts that we quote from the literature are proved there as well: $b\ge k$ for strongly regular graphs, the Hoffman bound and its case of equality, the uniqueness of the Petersen graph and of the Hoffman--Singleton graph, and a Hamilton cycle in every Moore graph of degree $57$. To trust the results one has to read only the statements. The main ones are as follows.
+The directory \texttt{lean} contains proofs of Theorems~\ref{thm:few}, \ref{thm:main}, \ref{thm:conn}, \ref{thm:path} and~\ref{thm:count} in Lean~4 with Mathlib. They use Mathlib's definitions of a strongly regular graph and of a Hamilton cycle, Lean's three standard axioms, and nothing else. The facts that we quote from the literature are proved there as well: $b\ge k$ for strongly regular graphs, the Hoffman bound and its case of equality, the uniqueness of the Petersen graph and of the Hoffman--Singleton graph, and a Hamilton cycle in every Moore graph of degree $57$. To trust the results one has to read only the statements. The main ones are as follows.
 
 \begin{small}
 \begin{verbatim}
@@ -473,6 +511,8 @@ Here & Lean name & File\\
 Theorem \ref{thm:few} & \texttt{isHamiltonian\_of\_common\_le} & \texttt{CommonNbrs.lean}\\
 Theorem \ref{thm:conn} & \texttt{isHamiltonian\_of\_common\_le\_of\_connected} & \texttt{CommonNbrs.lean}\\
 Proposition \ref{prop:few} & \texttt{Miss.few} & \texttt{CommonNbrs.lean}\\
+Theorem \ref{thm:path} & \texttt{exists\_hamiltonian\_path} & \texttt{Paths.lean}\\
+Theorem \ref{thm:count} & \texttt{many\_cycles\_sub} & \texttt{Count.lean}\\
 Theorem \ref{thm:main} & \texttt{isHamiltonian\_iff} & \texttt{TwoAll.lean}\\
 Theorem \ref{thm:three} & \texttt{isHamiltonian\_of\_three\_le} & \texttt{Main.lean}\\
 Theorem \ref{thm:two} & \texttt{isHamiltonian\_two} & \texttt{Two352.lean}\\
@@ -496,6 +536,7 @@ The proofs do not need a computer. As a check, \texttt{check\_cycles.py} verifie
 \bibitem{DMMPS} N.~Dragani\'c, R.~Montgomery, D.~Munh\'a Correia, A.~Pokrovskiy and B.~Sudakov, Hamiltonicity of expanders: optimal bounds and applications, \href{https://arxiv.org/abs/2402.06603}{arXiv:2402.06603}, 2024.
 \bibitem{P9} J.~Eames, Cycles in a Moore graph of degree 57, before and after deleting vertices, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/cycle-lengths}{Moore 57 working paper 9}, 2027.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Kri12} M.~Krivelevich, On the number of Hamilton cycles in pseudo-random graphs, \emph{Electron. J. Combin.} 19(1) (2012), P25.
 \bibitem{KS06} M.~Krivelevich and B.~Sudakov, Pseudo-random graphs, in \emph{More Sets, Graphs and Numbers}, Bolyai Soc. Math. Stud. 15, Springer, 2006, 199--262, \href{https://arxiv.org/abs/math/0503745}{arXiv:math/0503745}.
 \bibitem{Mue26} A.~M\"uyesser, Hamiltonicity of mildly pseudorandom regular graphs, \href{https://arxiv.org/abs/2609.35766}{arXiv:2609.35766}, 2026.
 \bibitem{Pyb14} L.~Pyber, Large connected strongly regular graphs are Hamiltonian, \href{https://arxiv.org/abs/1409.3041}{arXiv:1409.3041}, 2014.
