@@ -1,5 +1,9 @@
 import MetricDimension.LocDom
 import MetricDimension.Four
+import MetricDimension.Probe
+import MetricDimension.ProbePolar
+import MetricDimension.ProbeGeneral
+import MetricDimension.OneRound
 
 #print axioms MetricDimension.resolving_bound
 #print axioms MetricDimension.metric_dimension
@@ -11,3 +15,16 @@ import MetricDimension.Four
 #print axioms MetricDimension.polarity_dimension_of
 #print axioms MetricDimension.Four.sym_dimension
 #print axioms MetricDimension.Four.herm_dimension
+#print axioms MetricDimension.IsMoore.localization
+#print axioms MetricDimension.localization_7
+#print axioms MetricDimension.localization_57
+#print axioms MetricDimension.polarity_win
+#print axioms MetricDimension.polarity_evade
+#print axioms MetricDimension.round_bound
+#print axioms MetricDimension.IsMoore.round_lower
+#print axioms MetricDimension.IsMoore.round_end
+#print axioms MetricDimension.IsMoore.round_upper
+#print axioms MetricDimension.probes_general
+#print axioms MetricDimension.probes_diam_two
+#print axioms MetricDimension.probes_regular
+#print axioms MetricDimension.IsMoore.round_hub

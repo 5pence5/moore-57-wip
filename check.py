@@ -40,9 +40,14 @@ CHECKS = {
     "small": ("papers/small-graphs/check_cases.py",),
     "turns": ("papers/alternating-graphs/check_alternating.py",),
     "order-two": ("papers/order-two/check_order_two.py",),
-    "apart": ("papers/telling-apart/check_apart.py",),
+    "apart": (
+        "papers/telling-apart/check_apart.py",
+        "papers/telling-apart/check_one_round.py",
+        "papers/telling-apart/check_families.py",
+        "papers/telling-apart/check_half.py",
+    ),
     "many": ("papers/many-branches/check_many.py",),
-    "robber": ("papers/moving-robber/check_robber.py",),
+    "robber": ("papers/telling-apart/check_robber.py",),
     "dense": ("papers/dense-pieces/check_dense.py",),
     "hamilton": ("papers/hamilton-cycles/check_cycles.py",),
 }
