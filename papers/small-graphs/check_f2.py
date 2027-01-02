@@ -1,4 +1,4 @@
-"""Finite steps of Proposition 3.2. Needs NetworkX and SymPy."""
+"""Finite steps of Proposition 4.3. Needs NetworkX and SymPy."""
 import itertools, networkx as nx
 from sympy.combinatorics.free_groups import free_group
 from sympy.combinatorics.fp_groups import FpGroup

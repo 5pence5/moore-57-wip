@@ -1,31 +1,18 @@
 # Programs for paper 19
 
 [Small graphs that a Moore graph of degree 57 must contain](small-graphs.pdf) uses these programs. AI wrote all of them. [`lean/`](lean/) has formal
-proofs of Theorem 1.2 and Propositions 3.1 and 3.2. Theorem 1.1 is not proved in Lean.
+proofs of Theorem 1.1, parts 1 to 3 of Theorem 1.2, and Theorem 1.3. Part 4 of Theorem 1.2, on 14 vertices, is only partly in Lean.
 
 | Program | What it does | Needs |
 |---|---|---|
-| `check_cases.py` | The five case analyses on 13 vertices, in a second or two. `python3 check_cases.py all` runs all 67 with `cases.cpp`, in under a minute. | Python 3.10, and g++ for all 67 |
-| `check_f1.py`, `check_f2.py`, `check_cycle.py` | The finite steps in the proofs of Propositions 3.1 and 3.2 and Theorem 1.2 | NetworkX, SymPy |
-| `count/counts.py M 57 out.pkl` | The count of every graph on at most M vertices | pynauty, and `geng` from nauty |
-| `count/forced.py`, `count/exact13.py`, `count/exact14.py` | The counting steps for 12, 13 and 14 vertices, in exact arithmetic | SciPy, and NetworkX for 14 |
-| `count/hs_check.py`, `count/hs_check13.py` | Compares the formulas at degree 7 with direct counts in the Hoffman–Singleton graph | NetworkX |
-| `search/search.py` | The search that found the case analyses | NumPy, python-sat, a C++ compiler |
-
-To repeat the counting, run these from `count/`. Everything up to 13 vertices takes a few minutes. The step to 14 takes longer and more memory.
-
-```sh
-python3 counts.py 12 57 c12.pkl && python3 forced.py c12.pkl
-python3 counts.py 13 57 c13.pkl && python3 exact13.py c13.pkl
-python3 counts.py 14 57 c14.pkl && python3 exact14.py c14.pkl
-python3 counts.py 12 7 c12_7.pkl && python3 hs_check.py c12_7.pkl
-python3 counts.py 13 7 c13_7.pkl && python3 hs_check13.py c13_7.pkl
-```
-
-Expected: four graphs marked `undecided` at 12 vertices, which Propositions 3.1 and 3.2 settle, one graph left at 13, and 38 left on at most 14 vertices.
+| `check_cases.py` | The 23 case analyses on 13 vertices. `python3 check_cases.py all` also checks the 368 on 14 vertices. Takes a few seconds. | Python 3.10 |
+| `check_f2.py`, `check_cycle.py` | The finite steps in the proofs of Proposition 4.3 and Theorem 1.3 | NetworkX, SymPy |
+| [`rules/`](rules/) | The searches for stiff graphs, the case analyses, and the programs that write the generated Lean files | pynauty, g++ |
+| [`first-version/`](first-version/) | The programs of the first version of the paper, which counted copies. They reach the same result on 13 vertices in another way. | See its README |
 
 ## What has not been checked
 
-- No person or second AI has read the argument for 13 and 14 vertices.
-- The formulas on 14 vertices come from one program. Those on at most 13 were compared with direct counts at degree 7.
-- The floating-point linear program on 15 vertices in Section 6 is a remark, and its code is not here.
+- No person has read the proofs.
+- On 14 vertices, Lean checks that 368 listed graphs occur. That the list of 379 stiff graphs is complete rests on two programs that agree. That 11 further graphs reduce only to X rests on one program, `rules/u14.py`.
+- The numbers of graphs, such as 347,160, come from programs.
+- The floating-point linear program on 15 vertices in Section 8 is a remark, and its code is not here.
