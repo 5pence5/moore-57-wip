@@ -121,11 +121,37 @@ def swap_patterns(k):
     yield Fraction(-1), dict(x='x', y='y', z='z', w='w'), e('xy', 'yz', 'zw', 'wx')
     for s, f, E in patterns(): yield Fraction(s, k - 1), f, E
 
-def crossed_cycle(A, k, n):
+def short_patterns(k):
+    """The 20 planar patterns of the shorter formula, with their coefficients."""
+    from fractions import Fraction
+    e = lambda text: {frozenset(p.split('-')) for p in text.split()}
+    def pattern(c, labels, text=''):
+        fixed = dict(zip('xyzw', labels))
+        return Fraction(c), fixed, {frozenset(fixed.get(v, v) for v in p) for p in e(text)}
+    star = 'x-m y-m z-m w-m'
+    yield pattern(1, 'xyxw', 'x-y x-w')
+    yield pattern(1, 'xyzy', 'x-y y-z')
+    yield pattern(-1, 'xyzw', 'x-y y-z z-w w-x')
+    for c, labels in [(1, 'xyzw'), (1, 'xxzw'), (1, 'xyzz'), (5 - 2*k, 'xyzx'), (-1, 'xxxw'),
+                      (-1, 'xyyy'), (k - 4, 'xxzx'), (k - 4, 'xyxx')]:
+        yield pattern(c, labels, star)
+    yield pattern(k - 3, 'xyzw', 'x-m y-m z-m x-n z-n w-n')
+    yield pattern(3 - k, 'xyxw', 'x-m y-m x-n w-n')
+    yield pattern(k - 3, 'xyzw', 'y-m z-m w-m x-n y-n w-n')
+    yield pattern(3 - k, 'xyzy', 'x-m y-m y-n z-n')
+    yield pattern(2*k + 1, 'xxxx')
+    arms = 'x-m1 y-m1 y-m2 z-m2 z-m3 w-m3 f1-b1 b1-f2 f2-b2 b2-f1 x-f1 w-b2 '
+    for y_end, z_end in itertools.product((0, 1), repeat=2):
+        more = 'y1-m1 y1-m2 y1-b1 ' if y_end else 'y-b1 '
+        more += 'z1-m2 z1-m3 z1-f2' if z_end else 'z-f2'
+        sign = 1 if y_end == z_end else -1
+        yield pattern(Fraction(-sign, k - 1), 'xyzw', arms + more)
+
+def crossed_cycle(A, k, n, rule):
     """hom(C_n, A) from planar counts only, with C_n drawn so that edges ab and cd cross.
     The cycle is a b c d (path of length n-3 back to a)."""
     total = 0
-    for c, fixed, E in swap_patterns(k):
+    for c, fixed, E in rule(k):
         name = lambda v: ('s', v)
         rest = {('u', i) for i in range(n - 4)}
         # x, y are a, c; z, w are their far ends, joined to b, d
@@ -150,6 +176,7 @@ if __name__ == '__main__':
     try: planar = all(planar_in_disc(f, E) for _, f, E in pats)
     except ImportError: print('planar in the disc: not tested (networkx missing)')
     else:
+        planar = planar and all(planar_in_disc(f, E) for _, f, E in short_patterns(7))
         print('planar in the disc:', planar)
         assert planar
 
@@ -178,15 +205,27 @@ if __name__ == '__main__':
         print(f'{name}: {len(seen)} boundary choices, {hits} nonzero, {bad} failures')
         assert not bad
 
+    def is_swap(rule, A, k, points):
+        net = list(rule(k))
+        return all(sum(c * value(f, E, A, dict(zip('xyzw', p))) for c, f, E in net)
+                   == (p[0] == p[2] and p[1] == p[3]) for p in points)
+
+    rules = [(31, swap_patterns), (20, short_patterns)]
     for name, A, k in [('pentagon', cycle(5), 2), ('Petersen', petersen(), 3)]:
-        bad = 0
-        for p in itertools.product(range(len(A)), repeat=4):
-            pt = dict(zip('xyzw', p))
-            bad += sum(c * value(f, E, A, pt) for c, f, E in swap_patterns(k)) != (p[0] == p[2] and p[1] == p[3])
-        print(f'{name}: full swap from 31 planar patterns, {bad} failures')
-        assert not bad
-        for n in (5, 6):
-            C = {frozenset((i, (i + 1) % n)) for i in range(n)}
-            want, got = value({}, C, A, {}), crossed_cycle(A, k, n)
-            print(f'{name}: maps from the {n}-cycle, directly {want}, from a drawing with one crossing {got}')
-            assert want == got
+        for count, rule in rules:
+            assert len(list(rule(k))) == count
+            assert max(len(vertices(f, E)) for _, f, E in rule(k)) == 13
+            assert is_swap(rule, A, k, itertools.product(range(len(A)), repeat=4))
+            print(f'{name}: full swap from {count} planar patterns, 0 failures')
+            for n in (5, 6):
+                C = {frozenset((i, (i + 1) % n)) for i in range(n)}
+                want, got = value({}, C, A, {}), crossed_cycle(A, k, n, rule)
+                print(f'{name}: maps from the {n}-cycle, directly {want}, from a drawing with one crossing {got}')
+                assert want == got
+    A = hoffman_singleton()
+    points = [tuple(rng.randrange(50) for _ in range(4)) for _ in range(150)]
+    for _ in range(250):
+        m = rng.randrange(50)
+        points.append(tuple(rng.choice(sorted(A[m] | {m})) for _ in range(4)))
+    assert is_swap(short_patterns, A, 7, points)
+    print('Hoffman-Singleton: swap from 20 planar patterns, 400 sampled choices, 0 failures')
