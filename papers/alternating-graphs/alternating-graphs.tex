@@ -58,7 +58,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. If every vertex is in the same number of triangles, for example if the symmetries move any vertex to any other, then the two graphs are one Moore graph, or the degree is $993$. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The degree $4$ solution sits inside the projective plane of order $4$, and we show that no solution of degree $7$ or more comes from a plane of similar order in this way. We also confirm a remark of the same authors on the possible numbers of vertices.
+A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. If the average number of triangles at a vertex is a whole number, for example if the symmetries move any vertex to any other, then the two graphs are one Moore graph, or the degree is $993$. In degree $993$ no solvable group of symmetries moves every vertex to every other. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The degree $4$ solution sits inside the projective plane of order $4$, and we show that no solution of degree $7$ or more comes from a plane of similar order in this way. We also confirm a remark of the same authors on the possible numbers of vertices.
 \end{abstract}
 
 \section{Introduction}
@@ -88,10 +88,14 @@ Let $k$ be even and let $N,M$ be the two graphs of a solution with $m=2$. Then $
 \end{theorem}
 
 \begin{theorem}\label{thm:same}
-Let $N,M$ be the two graphs of a solution with $m=2$, of any degree $k\ge2$, and suppose that every vertex is in exactly $c$ triangles of $N$. Then either $N=M$ is a Moore graph and $k\in\{2,3,7,57\}$, or $k=993$ and $c=183$.
+Let $N,M$ be the two graphs of a solution with $m=2$, of any degree $k\ge2$, and suppose that the average number of triangles of $N$ at a vertex is a whole number $c$. Then either $N=M$ is a Moore graph and $k\in\{2,3,7,57\}$, or $k=993$ and $c=183$.
 \end{theorem}
 
-In particular, the conclusion holds if $N$ is vertex-transitive. Here $N=M$ is allowed, so the theorem contains the degrees of Hoffman and Singleton as the case $c=0$. We do not know whether degree $993$ occurs.
+In particular, the conclusion holds if every vertex is in the same number of triangles, and so if $N$ is vertex-transitive. Here $N=M$ is allowed, so the theorem contains the degrees of Hoffman and Singleton as the case $c=0$. We do not know whether degree $993$ occurs.
+
+\begin{theorem}\label{thm:solv}
+Let $N,M$ be the two graphs of a solution with $m=2$ and $k=993$. Then no solvable group of automorphisms of $N$ is transitive on the vertices. In particular, $N$ is not a Cayley graph.
+\end{theorem}
 
 \begin{theorem}[computer-assisted]\label{thm:comp}
 For $k=5$, equation \eqref{eq:main} has no solution for any $m$. For $k=6$ it has none with $m=2$.
@@ -169,10 +173,10 @@ So a solution of larger degree would have to be a dense graph without $4$-cycles
 
 \section{Symmetries}
 
-We first prove Theorem~\ref{thm:same}, which applies when there are many symmetries, and then look at single ones.
+We first prove Theorem~\ref{thm:same}, then look at degree $993$, and then at single symmetries.
 
 \begin{proof}[Proof of Theorem~\ref{thm:same}]
-Put $n=k^2+1$ and $E=N-M$. Since $M=(k-1)I+J-N^2$, we have $\operatorname{tr}NM=kn-\operatorname{tr}N^3=kn-2nc$, and so $\operatorname{tr}E^2=4nc$. As $\operatorname{tr}NM\ge0$, we have $2c\le k$. As in the proof of Theorem~\ref{thm:even}, $E^2=(4k-7)P$ for a projection $P$ with $\operatorname{tr}NP=\frac12\operatorname{tr}P$. On the image of $P$ we have $(2N-1)^2=4k-7$ and $2N-1$ has trace $0$, so $\operatorname{tr}P=2w$, where $w$ is the multiplicity of each root of $x^2-x=k-2$. Therefore
+Put $n=k^2+1$ and $E=N-M$. Since $M=(k-1)I+J-N^2$, we have $\operatorname{tr}NM=kn-\operatorname{tr}N^3=kn-2nc$, as $\operatorname{tr}N^3$ is twice the sum over the vertices of their numbers of triangles, and so $\operatorname{tr}E^2=4nc$. As $\operatorname{tr}NM\ge0$, we have $2c\le k$. As in the proof of Theorem~\ref{thm:even}, $E^2=(4k-7)P$ for a projection $P$ with $\operatorname{tr}NP=\frac12\operatorname{tr}P$. On the image of $P$ we have $(2N-1)^2=4k-7$ and $2N-1$ has trace $0$, so $\operatorname{tr}P=2w$, where $w$ is the multiplicity of each root of $x^2-x=k-2$. Therefore
 \begin{equation}\label{eq:w}
 w(4k-7)=2nc.
 \end{equation}
@@ -187,7 +191,30 @@ If $c=0$, then $E=0$ and $N=M$.
 Multiply by $16$ and use $4k=D^2+3$. Modulo $D$ this says that $D$ divides $15+64w$. Multiplying by $65$ and using $65w=2ni$ and $16n\equiv25$, we find that $D$ divides $975+200i$. So there are finitely many possibilities. If $i=0$, then $c=w=0$ and $D$ divides $15$, so $k\in\{3,7,57\}$. If $1\le i<20$, the only pair for which $D$ divides $975+200i$, $65$ divides $(4k-7)i$ and $2c\le k$ is $i=3$, $D=63$. Then $k=993$ and $c=183$.
 \end{proof}
 
-In the remaining case $n=986050$. Each vertex would be in $183$ triangles of each graph and on $627$ common edges. Apart from $993$, the eigenvalues would be $31$ and $-32$ with multiplicities $406925$ and $397084$, and $(1\pm\sqrt{3965})/2$, each with multiplicity $91020$. So for two graphs with this symmetry, degree $993$ stands where degree $57$ stands for one.
+If the average is a fraction with denominator $r$, similar steps apply. Either $k^2+1$ divides $65r$, or $4k-3=D^2$ and $D$ divides $975r+200i$ with $0\le2i\le39r$. So $4k-3\le(4875r)^2$, and each denominator leaves finitely many degrees. A short program lists them. For $r=2$ they are $13$, $31$, $57$ and $1123$, and for $r=3$ and $r=4$ there are none.
+
+For $k=993$ and a whole average we have $n=986050=2\cdot5^2\cdot13\cdot37\cdot41$. A vertex would be in $183$ triangles of each graph on average. Apart from $993$, the eigenvalues would be $31$ and $-32$ with multiplicities $406925$ and $397084$, and $(1\pm\sqrt{3965})/2$, each with multiplicity $91020$. So for two graphs with a whole average, degree $993$ stands where degree $57$ stands for one.
+
+\begin{lemma}\label{lem:free}
+Let an integer matrix $A$ commute with a permutation $\sigma$ whose cycles all have the same length, a multiple of a prime $q$. Let $P_0,P_1$ be integer polynomials with $P_0(A)P_1(A)=0$ that generate the unit ideal modulo $q$. Then the kernel of $P_0(A)$ on the rational functions constant on the cycles of $\sigma^q$ has $q$ times the dimension of its kernel on those constant on the cycles of $\sigma$.
+\end{lemma}
+\begin{proof}
+Let $S$ and $T$ be the spaces of functions constant on the cycles of $\sigma^q$ and of $\sigma$, over $\mathbb Q$ or over $\mathbb F_q$. All cycles have the same length, so $\dim S=q\dim T$. Let $x_i$ and $z_i$ be the dimensions of $\ker P_i(A)$ on $S$ and on $T$. In both fields $x_0+x_1=\dim S$ and $z_0+z_1=\dim T$. Passing from $\mathbb Q$ to $\mathbb F_q$ cannot make the kernel of an integer matrix smaller, and the sums are the same, so the $x_i$ and $z_i$ are the same in both fields. Over $\mathbb F_q$ let $u=\sigma-1$. Then $u^q=\sigma^q-1$ is $0$ on $S$. So $x_i\le q z_i$, as each of the $q$ steps $\ker u^{j+1}/\ker u^j$ embeds in $\ker u$. As $x_0+x_1=q(z_0+z_1)$, both are equalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:solv}]
+Suppose that $G$ is a transitive group of automorphisms of $N$. Then every vertex is in $183$ triangles.
+
+\emph{No automorphism $\sigma$ has all its cycles of length $37\cdot41$.} Modulo $37$ the eigenvalues $993$ and $31$ agree, and they differ from $-32$ and from the roots of $x^2-x=991$. Apply Lemma~\ref{lem:free} to $\sigma^{41}$ with $q=37$. The eigenvalues $993$ and $31$ together have multiplicity $406926$, so on functions constant on the cycles of $\sigma^{41}$ the eigenvalue $31$ has multiplicity $406926/37-1=10997$. Modulo $41$ the eigenvalue $31$ differs from all others. Apply the lemma to $\sigma$ with $q=41$. It shows that $41$ divides $10997$, which is false.
+
+\emph{A normal subgroup $R$ of $G$ acts faithfully on each of its orbits.} Let $h\in R$ fix every vertex of the orbit $X$. Suppose that $h$ moves a vertex $y$ that is adjacent to some $x\in X$. The stabilisers of $x$ and $y$ in $R$ are conjugate in $G$, so they have the same order. As $h$ is only in the first, some $t\in R$ fixes $y$ and moves $x$. Then $h$ fixes $x$ and $tx$. So $x,y,tx,hy$ is a $4$-cycle, which is impossible. So $h$ fixes all neighbours of $X$ and, in the same way, every vertex of their orbits. As $N$ is connected, $h=1$.
+
+\emph{Suppose now that $G$ is solvable.} Let $R$ be a normal $p$-subgroup. Its orbits have the same length, a power of $p$ dividing $n$, so at most $p$, or $25$ for $p=5$. As $R$ is faithful on an orbit, its order is $1$, $p$ or a divisor of $5^6$. Let $q\in\{37,41\}$ with $q\ne p$, and let $g\in G$ have order $q$. The number of elements of $R$ that commute with $g$ is a power of $p$ and is congruent to $|R|$ modulo $q$. But $q$ divides no $p^i-1$ with $p^i$ at most $|R|$ and $i\ge1$. So $g$ commutes with $R$. Hence if the Fitting subgroup $F$ of $G$ had order prime to $q$, then $g$ would centralise it. In a solvable group the centraliser of $F$ is in $F$, so this cannot happen. So $G$ has a non-trivial normal $q$-subgroup. By the above it has order $q$, and it is faithful on each orbit, so its non-trivial elements fix no vertex. The subgroups for $37$ and $41$ commute, as they are normal and meet trivially. The product of two generators has all its cycles of length $37\cdot41$, a contradiction.
+
+If $N$ is a Cayley graph, then $G$ can be taken of order $n$, which is twice an odd number. An element of order $2$ acts on $G$ by multiplication as an odd permutation. So $G$ has a subgroup of index $2$ and odd order, which is solvable by the theorem of Feit and Thompson \cite{FT63}.
+\end{proof}
+
+We do not know whether a group that is not solvable can be transitive in degree $993$.
 
 For even $k$ there is a little more.
 
@@ -229,17 +256,18 @@ If $N$ has no centre, every vertex is in at least one triangle. Since $3$ divide
 All cases were given to a SAT solver and are unsatisfiable, which proves Theorem~\ref{thm:comp} up to the correctness of the programs. For $k=5$ two solvers, CaDiCaL and Glucose, agree, and so does a second program with a separately written encoding. For $k=6$ a second program, which shares no code with the first and has its own encoding, also finds every case unsatisfiable. Both programs used versions of CaDiCaL. We did not store certificates of unsatisfiability. The same programs, with the same case split, find the known solutions for $k=3$ and $k=4$.
 
 \begin{question}
-Is there a proper solution of \eqref{eq:main} with $k\ge6$? For two graphs, the first open degrees are $7$ and $8$.
+Is there a proper solution of \eqref{eq:main} with $k\ge6$? For two graphs, the first open degrees are $7$ and $8$. Is there one with two graphs, $k=993$ and a transitive group of automorphisms?
 \end{question}
 
 Theorem~\ref{thm:deg} allows $k=57$, so these results give no information about a Moore graph of that degree.
 
 \section*{Ancillary files}
-The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}. Every theorem, proposition and lemma here except Theorem~\ref{thm:comp} has also been checked in Lean, with the two descriptions of the solution of degree $4$. The folder \texttt{lean} has these proofs. The computations behind Theorem~\ref{thm:comp} are not formalised.
+The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}, and the program \texttt{average\_triangles.py} for the list of degrees in Section 5. Every theorem, proposition and lemma here except Theorem~\ref{thm:comp} has also been checked in Lean, with the two descriptions of the solution of degree $4$. The folder \texttt{lean} has these proofs. For Cayley graphs in Theorem~\ref{thm:solv}, the theorem of Feit and Thompson is an assumption there, as it is not in Lean's library. The computations behind Theorem~\ref{thm:comp} are not formalised.
 
 \begin{thebibliography}{9}
 \bibitem{AFLN08} M.~Abreu, M.~Funk, D.~Labbate and V.~Napolitano, Configuration graphs of neighbourhood geometries, \emph{Contrib. Discrete Math.} 3 (2008), no.~1, 109--122.
 \bibitem{AFLN12} M.~Abreu, M.~J. Funk, D.~Labbate and V.~Napolitano, \href{https://doi.org/10.1016/j.laa.2012.05.029}{Invariant adjacency matrices of configuration graphs}, \emph{Linear Algebra Appl.} (2012). Preprint: \href{https://arxiv.org/abs/1002.1032}{arXiv:1002.1032}, \emph{Adjacency matrices of configuration graphs}, 2010.
+\bibitem{FT63} W.~Feit and J.~G. Thompson, \href{https://doi.org/10.2140/pjm.1963.13.775}{Solvability of groups of odd order}, \emph{Pacific J. Math.} 13 (1963), 775--1029.
 \bibitem{vDO13} E.~R. van Dam and G.~R. Omidi, \href{https://doi.org/10.1016/j.jcta.2013.01.006}{Strongly walk-regular graphs}, \emph{J. Combin. Theory Ser. A} (2013). \href{https://arxiv.org/abs/1208.3067}{arXiv:1208.3067}.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
 \bibitem{Seib70} M.~Seib, \href{https://doi.org/10.1007/BF01220887}{Unit\"are Polarit\"aten endlicher projektiver Ebenen}, \emph{Arch. Math.} 21 (1970), 103--112.

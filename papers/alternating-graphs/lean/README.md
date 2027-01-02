@@ -13,13 +13,20 @@ Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames 
 | Theorem 1.2, the spectrum of each graph | `spectrum_even`, `spectrum_even_theta` | `Main.lean` |
 | Theorem 1.2, triangles and common edges | `counts_even` | `Main.lean` |
 | An edge is in a triangle exactly when the other graph lacks it | `in_triangle_iff` | `Main.lean` |
+| Theorem 1.3, a whole average number of triangles | `average_triangles` | `Same.lean` |
 | Theorem 1.3, the same number of triangles at every vertex | `same_triangles` | `Same.lean` |
+| Section 5, the bound for an average with denominator r | `average_bound` | `Same.lean` |
 | Theorem 1.3 for vertex-transitive graphs | `transitive` | `Same.lean` |
+| Theorem 1.4, solvable groups | `no_solvable` | `Solvable993.lean` |
+| Theorem 1.4, Cayley graphs, with the Feit–Thompson theorem as a hypothesis | `no_cayley` | `Cayley993.lean` |
+| Lemma 5.1, the multiplicity rule | `free_mult` | `Free.lean` |
+| No symmetry of degree 993 has all its cycles of length 37 · 41 | `no_free` | `NoFree.lean` |
+| Normal subgroups act faithfully on their orbits | `faithful_orbit` | `Solvable993.lean` |
 | The descriptions of the degree 4 solution as a grid and inside PG(2,4) | `grid_pair`, `herm_plane`, `grid_in_plane`, `grid_deleted` | `Example.lean` |
 | Seib's bound on absolute points | `PolarPlane.seib` | `Plane.lean` |
 | Theorem 4.1, induced subgraphs of polarity graphs | `plane_bound` | `Plane.lean` |
-| Proposition 5.1, lengths of orbits | `orbits_dvd` | `Transitive.lean` |
-| Proposition 5.2, symmetries of prime order | `symmetry_odd`, `symmetry_two`, `odd_fixed` | `Cyclotomic.lean` |
+| Proposition 5.2, lengths of orbits | `orbits_dvd` | `Transitive.lean` |
+| Proposition 5.3, symmetries of prime order | `symmetry_odd`, `symmetry_two`, `odd_fixed` | `Cyclotomic.lean` |
 | Lemma 6.1, number of far vertices and edges between them | `sum_far`, `far_edges_le` | `Even.lean` |
 | Lemma 6.1 when Θ(M) = N | `far_independent`, `far_matched` | `Even.lean` |
 
@@ -35,4 +42,4 @@ lake build
 lake env lean GenMoore/Axioms.lean
 ```
 
-The computer searches in degrees 5 and 6 are not formalised.
+The computer searches in degrees 5 and 6 and the list of degrees for small denominators are not formalised. Mathlib does not have the Feit–Thompson theorem, so `no_cayley` has its statement (`FeitThompson`) as a hypothesis. `no_solvable` does not need it.
