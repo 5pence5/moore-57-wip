@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{pcr}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Nearly perfect difference sets},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 63}
+\fancyhead[R]{\small\sffamily\color{ink}Nearly perfect difference sets}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\inv}{^{(-1)}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Nearly perfect difference sets\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+The main theorems are checked in Lean. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+A perfect difference set is a set of $n+1$ elements of a finite abelian group such that every nonzero element of the group is a difference of two of them in exactly one way. Can a set of $n+1$ elements come close to this without reaching it? For even $n$ we show that it cannot come very close. If all differences are distinct and $e\ge1$ nonzero elements are not differences, then $n+1<(e+2)^2$. So a modular Golomb ruler with an odd number $k\ge9$ of marks never misses exactly one difference. If differences may repeat, a similar bound holds as soon as one difference is missing or occurs two, three or four times. We do not know the true size of the gap. Examples of Bose have $e=n-1$.
+\end{abstract}
+
+\section{Results}
+Let $G$ be a finite abelian group, written additively, and let $D\subset G$ have $n+1$ elements. For $g\in G$ let $r(g)$ be the number of pairs $(a,b)\in D^2$ with $a-b=g$. Then $D$ is a \emph{perfect difference set} of order $n$ if $r(g)=1$ for all $g\ne0$. In this case $|G|=n^2+n+1$, and the translates of $D$ are the lines of a projective plane of order $n$. Singer \cite{Singer} found such sets in cyclic groups for every prime power $n$.
+
+We say that $D$ has \emph{distinct differences} if $r(g)\le1$ for all $g\ne0$. Such sets are also called Sidon sets, or modular Golomb rulers if $G$ is cyclic. Let $e$ be the number of elements $g\ne0$ that are not differences. Counting pairs gives
+\begin{equation}\label{size}
+|G|=n^2+n+1+e .
+\end{equation}
+
+\begin{theorem}\label{sidon}
+Let $n$ be even, and let $D$ be a set of $n+1$ elements of a finite abelian group with distinct differences. Then $D$ is a perfect difference set, or $n+1<(e+2)^2$.
+\end{theorem}
+
+So no group has order strictly between $n^2+n+1$ and about $n^2+n+\sqrt n$ and contains $n+1$ elements with distinct differences. The case $e=1$ concerns rulers with $k=n+1$ marks modulo $k^2-k+2$.
+
+\begin{corollary}\label{one}
+Let $k\ge9$ be odd. Then no abelian group of order $k^2-k+2$ contains $k$ elements with distinct differences.
+\end{corollary}
+
+For $k=3$ there is the example $\{0,1,3\}$ modulo $8$, and for $k=4$ there is one modulo $14$. Buratti and Stinson \cite{BS} showed by exhaustive search that there is no other example in cyclic groups with $k\le11$. Gordon \cite{Gordon} extended this to $k\le10^{10}$, and noted that a conjecture of Arasu, Jungnickel, Ma and Pott \cite{Arasu} implies it for all $k$. Corollary \ref{one} proves it for odd $k$. For even $k$ it still depends on the conjecture.
+
+If differences may repeat, let $e=\sum_{g\ne0}|r(g)-1|$. This agrees with the earlier meaning of $e$ when the differences are distinct.
+
+\begin{theorem}\label{general}
+Let $n$ be even, and let $D$ be any set of $n+1$ elements of a finite abelian group with $8(e+1)^2\le n+1$. Then $4$ divides $n$, and $r(g)\equiv1$ modulo $4$ for every $g\ne0$.
+\end{theorem}
+
+Hence $n+1<8(e+1)^2$ as soon as some $g\ne0$ has $r(g)\in\{0,2,3,4\}$, and always when $n\equiv2$ modulo $4$. If $|G|=n^2+n+1$ and $D$ misses $m\ge1$ differences, then $e=2m$, and so $n+1<8(2m+1)^2$.
+
+Both theorems extend a classical argument. Hall \cite{Hall} showed that for a perfect difference set of order $n$, multiplication by a prime divisor of $n$ takes $D$ to one of its translates. We show that for even $n$ doubling still does this when the rule fails a few times. Then we count modulo $4$.
+
+\section{The doubles lie in one translate}
+In this section and the next, $D$ has distinct differences, $n$ is even, $K=n+1$, and $M$ is the set of the $e$ nonzero elements that are not differences. So $M=-M$, $r(0)=K$, and $r(g)$ is $0$ on $M$ and $1$ elsewhere. We assume $e\ge1$ and $K\ge(e+2)^2$, and we derive a contradiction.
+
+We call the translates $D+t$ \emph{lines}. Distinct elements $t$ give distinct lines. Two lines $D+s$ and $D+t$ with $s\neq t$ have $r(t-s)\le1$ common points, and two different points $y,z$ are on $r(y-z)\le1$ common lines. Each point is on $K$ lines. We write $2D=\{2a:a\in D\}$. If $2a=2b$ with $a\ne b$, then $a-b=b-a$ is a difference in two ways. So $2D$ has $K$ elements. Let $F(t)$ be the number of elements of $2D$ on the line $D+t$.
+
+\begin{lemma}\label{parity}
+If $F(t)$ is even, then $t=b+m$ for some $b\in D$ and $m\in M$. So at most $Ke$ lines contain no double.
+\end{lemma}
+\begin{proof}
+Let $P$ be the number of triples $(a,b,c)\in D^3$ with $a+b-c=t$. Exchanging $a$ and $b$ pairs up the triples with $a\ne b$. Those with $a=b$ correspond to the $a\in D$ with $2a-t\in D$. So $P\equiv F(t)$ modulo $2$. On the other hand, $P=\sum_{b\in D}r(t-b)$. The term with $b=t$, if it occurs, is $K$, which is odd. Every other term is $1$, or is $0$ if $t-b\in M$. So $P$ is congruent to $K-\#\{b\in D:t-b\in M\}$. If $F(t)$ is even, then the set in this expression is not empty.
+\end{proof}
+
+\begin{lemma}\label{few}
+Each line contains all doubles or at most $e+1$ of them.
+\end{lemma}
+\begin{proof}
+Let $L$ be a line that contains $s$ doubles, with $1\le s<K$, and let $z\in L\setminus2D$. Each of the $K-s$ doubles outside $L$ is on at most one of the $K-1$ other lines through $z$. So at least $s-1$ of these lines contain no double. We use this in two ways.
+
+First, by Lemma \ref{parity} every line $D+t$ through $z$ without a double has $t=b+m$ and $z=a+t$ with $a,b\in D$ and $m\in M$. For each $m$ there are at most two pairs $(a,b)$ with $a+b=z-m$: if $a+b=a'+b'$, then $a-a'=b'-b$, and so $a=a'$ or $a=b'$. Hence $s-1\le2e$.
+
+Second, the $K-s$ points $z\in L\setminus2D$ give different lines, since $L$ is the only line that contains two of them. So $(K-s)(s-1)\le Ke$ by Lemma \ref{parity}. The left side is a concave function of $s$. At $s=e+2$ it is $Ke+K-(e+1)(e+2)>Ke$, and at $s=2e+1$ it is $2Ke-2e(2e+1)>Ke$, since $K\ge(e+2)^2>4e+2$. So $s$ is not between $e+2$ and $2e+1$.
+\end{proof}
+
+\begin{lemma}\label{all}
+Some line contains all doubles.
+\end{lemma}
+\begin{proof}
+Otherwise $F(t)\le e+1$ for all $t$. We have $\sum_tF(t)=K^2$, since each double is on $K$ lines. For $a\in D$ and $m\in M$ there is at most one $b\in D$ with $2a-2b=m$. So at least $K(K-1)-Ke$ ordered pairs of different doubles are on a common line, which gives
+\[
+K(K-1)-Ke\le\sum_tF(t)\bigl(F(t)-1\bigr)\le(e+1)\sum_{F(t)\ge1}\bigl(F(t)-1\bigr)\le(e+1)\bigl(K^2-|G|+Ke\bigr).
+\]
+By \eqref{size} we have $|G|=K^2-K+1+e$. So the right side is $(e+1)^2K-(e+1)^2$, and therefore
+$K-1-e<(e+1)^2$. This contradicts $K\ge(e+2)^2$.
+\end{proof}
+
+If $2D\subset D+g$, then $D'=D-g$ satisfies $2D'=2D-2g\subset D-g=D'$. Translating $D$ changes neither its differences nor $M$. So from now on we assume $2D\subset D$, and hence $2D=D$.
+
+\section{Counting modulo four}
+For $g\in G$ let $N(g)$ be the number of $(a,b,c,d)\in D^4$ with $a\ne b$, $c\ne d$ and $a+b-c-d=g$. Exchanging $a$ with $b$, and $c$ with $d$, shows that $4$ divides $N(g)$.
+
+We compute $N$ in the group ring $\Z[G]$. We write a set for the sum of its elements, $D\inv$ for the sum of the elements $-d$ with $d\in D$, and $\mathbf1$ for the identity of the ring, which is the element $0$ of $G$. Since $2D=D$, the pairs $(a,b)$ with $a\ne b$ contribute $D^2-D$. The pairs $(c,d)$ contribute $(D\inv)^2-D\inv$. Moreover $DD\inv=G+T$, where $T=n\mathbf1-M$. So
+\[
+N=(D^2-D)\bigl((D\inv)^2-D\inv\bigr)=(G+T)^2-(G+T)(D+D\inv)+(G+T).
+\]
+As $GX$ is a multiple of $G$ for every $X$, there is an integer $c$ with
+\begin{equation}\label{four}
+N=cG+T^2+T-T(D+D\inv).
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{sidon}]
+Let $U=M\cup\{0\}$. So $T$ vanishes outside $U$, and $T^2$ vanishes outside $U+U$. The set $U$ has $e+1$ elements. The set $U+U$ contains $U$ and has at most $(e+1)(e+2)/2$ elements.
+
+First, $4$ divides $c$. Indeed, $(U+U)\cup(U+D)\cup(U-D)$ has at most $(e+1)(e+2)/2+2(e+1)K$ elements. This is less than $K(K-1)<|G|$, since $K-1\ge(e+1)(e+3)$. At an element $g$ outside this set the right side of \eqref{four} is $c$, and the left side is divisible by $4$.
+
+Now fix $m\in M$. We look for $d\in D$ such that at $g=d+m$ the right side of \eqref{four} is $c+1$. The coefficient of $T(D+D\inv)$ at $g$ is the sum of $T(u)$ over the $u\in U$ with $g-u\in D$, plus the sum of $T(u)$ over the $u\in U$ with $u-g\in D$. The first sum contains the term $u=m$, which is $T(m)=-1$. There is nothing else if $d$ avoids the following elements.
+\begin{itemize}
+\item Those with $d+m-u\in D$ for some $u\in U$, $u\ne m$. For each $u$ there is at most one such $d$, so there are at most $e$.
+\item Those with $u-m-d\in D$ for some $u\in U$. For each $u$ there are at most two, as in the proof of Lemma \ref{few}. So there are at most $2(e+1)$.
+\item Those with $d+m\in U+U$. There are at most $(e+1)(e+2)/2$.
+\end{itemize}
+Together these are at most $(e^2+9e+6)/2<(e+2)^2\le K$ elements. So a suitable $d$ exists. For it $T^2$ and $T$ vanish at $g$. Hence $4$ divides $c+1$, which is a contradiction.
+\end{proof}
+
+\subsection*{Repeated differences}
+The proof of Theorem \ref{general} has the same steps. Lemma \ref{parity} holds with the elements $g$ for which $r(g)$ is even in place of $M$. Two points may now be on several lines, so the estimates in Lemmas \ref{few} and \ref{all} lose constant factors, which leads to the factor $8$. It is no longer obvious that doubling is injective on $D$. If it is not, then $G$ has an element of order two, so at least half of the elements of $G$ are not doubles. But all except a few elements of $D$ are doubles, so $D$ has too few differences to reach the other half. In \eqref{four} we have $T(0)=n$ and $T(g)=r(g)-1$ for $g\ne0$, and the last step shows that $4$ divides $T(m)$ for every $m$. The details are in the Lean files.
+
+\section{How large is the gap?}
+Bose \cite{Bose} constructed, for every prime power $q$, a set of $q$ elements modulo $q^2-1$ with distinct differences. Here $n=q-1$ and $e=n-1$. So for $q$ odd the smallest possible $e\ge1$ in Theorem \ref{sidon} is between about $\sqrt n$ and $n-1$. The table of Buratti and Stinson \cite{BS} shows that it is at least $n-1$ for cyclic groups and $5\le n\le10$. We do not know whether this holds for all $n\ge5$.
+
+The square root comes only from Section 2. The next result shows that once the doubles lie in one translate the gap is linear. We proved it by hand, and it is not in the Lean files.
+
+\begin{proposition}\label{linear}
+Let $n\ge12$ be even, and let $D$ be a set of $n+1$ elements with distinct differences that is not a perfect difference set. If $2D$ is contained in a translate of $D$, then $e>(\sqrt2-1)n-1$.
+\end{proposition}
+\begin{proof}
+We may assume $2D=D$, so \eqref{four} holds. We have $T^2=n^2\mathbf1-2nM+M^2$ and $T(D+D\inv)=n(D+D\inv)-S$, where $S=M(D+D\inv)$. Thus $S(g)$ is the number of ways to write $g$ as $m+d$ or as $m-d$ with $m\in M$, $d\in D$. Expanding $(G+T)^2-(G+T)(D+D\inv)+(G+T)$ with $|T|=n-e$ gives $c=|G|+2(n-e)-2K+1=n^2+n-e$. Let $B$ be the union of $\{0\}$, $M$, $D$ and $-D$. Then $|B|\le1+e+2K$, and since $4$ divides $n^2$,
+\begin{equation}\label{outside}
+S(g)+M^2(g)\equiv e-n\pmod 4\qquad\text{for }g\notin B.
+\end{equation}
+
+Suppose first that $4$ does not divide $e-n$. Then $S(g)+M^2(g)\ge1$ for all $g\notin B$. Summing over $g$ gives $2Ke+e^2\ge|G|-|B|\ge n^2-n-2$. Adding $K^2$ to both sides gives $(n+1+e)^2\ge2n^2+n-1>2n^2$, which is the claim.
+
+Now suppose that $4$ divides $e-n$. Then $e$ is even, so $e\ge2$. We first bound the number $\sum_gS(g)(S(g)-1)$ of ordered pairs of different representations of the same element. If $m+d=m'+d'$ are different, then $m\ne m'$, and $m-m'=d'-d$ determines $d$ and $d'$. So there are at most $e^2$ such pairs, and also at most $e^2$ pairs with $m-d=m'-d'$. If $m+d=m'-d'$, then $d+d'=m'-m$, which has at most two solutions for given $m,m'$. This gives at most $2e^2$ pairs, and at most $4e^2$ in both orders. So the sum is at most $6e^2$.
+
+Let $B'$ be the union of $B$ and the set of $g$ with $M^2(g)\ne0$. Then $|B'|\le e(e+1)/2+1+e+2K$, and since $0$ is counted twice, $|B'|\le e(e+1)/2+e+2K$. By \eqref{outside}, $S(g)$ is $0$ or at least $4$ for $g\notin B'$, and then $S(g)\le\frac13S(g)(S(g)-1)$. For all $g$ we have $S(g)\le\frac13S(g)(S(g)-1)+\frac43$, since $S(g)$ is an integer. So
+\[
+2Ke=\sum_gS(g)\le2e^2+\tfrac43|B'|\le\tfrac83e^2+2e+\tfrac83K .
+\]
+Let $f(x)=\frac83x^2+2x+\frac83K-2Kx$, so that $f(e)\ge0$. As $K\ge13$, we have $f(2)=\frac{44}3-\frac43K<0$ and $f(0.42K)<-0.36K^2+3.51K<0$. Since $f$ is convex and $e\ge2$, it follows that $e>0.42K$. This is more than $(\sqrt2-1)n-1$.
+\end{proof}
+
+To improve Theorem \ref{sidon} beyond $\sqrt n$ one must therefore improve Lemma \ref{all}. Counting alone seems unable to do this. In a projective plane of square order $n$, a set of $n+1$ points inside a Baer subplane meets every line in at most about $\sqrt n$ points, and it misses only about $n^{3/2}$ lines. So when $e$ is about $\sqrt n$, the numbers in Section 2 do not distinguish such a set from a line.
+
+For odd $n$ we have no result. The parity argument of Lemma \ref{parity} then says that most lines contain an even number of doubles. In the plane of a perfect difference set of odd order this is what happens, and $2D$ is an oval. In Theorem \ref{general} we do not know whether there are sets for which every difference occurs $1,5,9,\dots$ times and at least one occurs more than once.
+
+\section{What was checked, and what is left}
+Theorems \ref{sidon} and \ref{general}, Corollary \ref{one} and the consequences stated after Theorem \ref{general} are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, with nothing assumed. Proposition \ref{linear} is by hand. The results for small $k$ and the examples of Singer and Bose are quoted from the literature.
+
+On 2 January 2027 we searched arXiv, Hexagon, Palomar, Zenodo and the web for an earlier gap theorem of this kind, and found none. We could not obtain one paper whose title is close to our subject, M.~Funk's \emph{Cyclic difference sets of positive deficiency} \cite{Funk}. So we do not know whether it contains some of these results, and we make no claim of priority. Related work treats single values of $e$ through conditions on squares \cite{BS,Gordon}, and Eberhard and Manners \cite{EM} study the structure of large sets with distinct differences.
+
+\begin{thebibliography}{99}
+\bibitem{Arasu} K.~T. Arasu, D.~Jungnickel, S.~L. Ma and A.~Pott, Relative difference sets with $n=2$, \emph{Discrete Math.} 147 (1995), 1--17.
+\bibitem{Bose} R.~C. Bose, An affine analogue of Singer's theorem, \emph{J. Indian Math. Soc.} 6 (1942), 1--15.
+\bibitem{BS} M.~Buratti and D.~R. Stinson, \href{https://arxiv.org/abs/2007.01908}{New results on modular Golomb rulers, optical orthogonal codes and related structures}, arXiv:2007.01908, 2020.
+\bibitem{EM} S.~Eberhard and F.~Manners, \href{https://arxiv.org/abs/2107.05744}{The apparent structure of dense Sidon sets}, arXiv:2107.05744, 2021.
+\bibitem{Funk} M.~Funk, Cyclic difference sets of positive deficiency, \emph{Bull. Inst. Combin. Appl.} 53 (2008), 47--56. Not seen by us.
+\bibitem{Gordon} D.~M. Gordon, \href{https://arxiv.org/abs/2408.16721}{Modular Golomb rulers and almost difference sets}, arXiv:2408.16721, 2024.
+\bibitem{Hall} M.~Hall, \href{https://doi.org/10.1215/S0012-7094-47-01482-8}{Cyclic projective planes}, \emph{Duke Math. J.} 14 (1947), 1079--1090.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{Singer} J.~Singer, \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{A theorem in finite projective geometry and some applications to number theory}, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377--385.
+\end{thebibliography}
+
+\end{document}
