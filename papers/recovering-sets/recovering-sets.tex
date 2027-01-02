@@ -61,7 +61,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Take $m$ finite sets with at least $n$ points each, any two of which share at most $M$ points. We prove that the sets are determined, up to order, by the numbers of sets that contain each point and each pair of points, provided that $M(m+2)<2n$. Not even the number of sets has to be given. The strict inequality cannot be weakened, for any $M\ge1$. For $M=1$ and sets of equal size this is a theorem of Gray and Ramsay on Steiner trades. The proof is short and elementary. It shows how many blocks of a design, or vertices of a strongly regular graph, can be erased and still be restored in only one way. The theorem and these consequences have been proved in the proof assistant Lean.
+Take $m$ finite sets with at least $n$ points each, any two of which share at most $M$ points. We prove that the sets are determined, up to order, by the numbers of sets that contain each point and each pair of points, provided that $M(m+2)<2n$. Not even the number of sets has to be given. The strict inequality cannot be weakened, for any $M\ge1$. For $M=1$ and sets of equal size this is a theorem of Gray and Ramsay on Steiner trades. The proof is short and elementary. Only the counts of the pairs that meet a suitable set of points are needed, and the same argument shows when binary code words are determined by their distances. It shows how many blocks of a design, or vertices of a strongly regular graph, can be erased and still be restored in only one way. The theorem and these consequences have been proved in the proof assistant Lean.
 \end{abstract}
 
 \section{The theorem}
@@ -150,6 +150,26 @@ Erase $s$ blocks of a $2$-design in which every block has $n$ points and any two
 
 For a projective plane of order $q$ this gives $2q-1$ lines. That is best possible, since the $2q$ lines through exactly one of two points can be replaced by exchanging the two points. For a Steiner triple system it gives three blocks. Four can fail, by exchanging a Pasch configuration.
 
+\section{Incomplete counts and code words}
+
+Theorem~\ref{thm:main} needs fewer counts than it asks for. Let $Y$ be a set of points. Apply the theorem to the traces $N_i\cap Y$: their pair counts are the counts of the pairs inside $Y$, and their sizes and intersections are measured in $Y$.
+
+\begin{theorem}\label{thm:partial}
+Let $Y$ be a set of points, and suppose that every $N_i$ has at least $n$ points in $Y$, any two share at most $M$ points of $Y$, and $M(m+2)<2n$. Suppose that the sets $N'_j$ of a second list all meet $Y$, and that for every point $x$ and every $y\in Y$ the pair $\{x,y\}$ lies in as many sets of the one list as of the other. Then the two lists agree up to order.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:main}, applied to the traces, gives a bijection $\sigma$ with $N'_j\cap Y=N_{\sigma(j)}\cap Y$. Fix a point $x$. Let $A$ be the set of indices $i$ with $x\in N_i$ and $x\notin N'_{\sigma^{-1}(i)}$, and $B$ the set with the opposite. Comparing the counts of the pairs $\{x,y\}$ with $y\in Y$ shows that every $y\in Y$ lies in as many traces $N_i\cap Y$ with $i\in A$ as with $i\in B$. If $A$ is not empty, take $a\in A$. Each of the at least $n$ points of $N_a\cap Y$ lies in a trace with index in $B$, and each such trace covers at most $M$ of them, so $n\le M|B|$. In the same way $B$ is not empty and $n\le M|A|$. Then $2n\le M(|A|+|B|)\le Mm$, which contradicts $M(m+2)<2n$. So $A$ and $B$ are empty, and $N'_{\sigma^{-1}(i)}=N_i$ for every $i$.
+\end{proof}
+
+The same theorem applies to binary code words. Let $c(x)\in\{0,1\}^m$ for the points $x$ of a set $X$, with one word $c(o)=0$. The distances $d(c(x),c(y))$ determine, for all $x,y$, the number of coordinates in which both words are $1$, since $2|c(x)\wedge c(y)|=|c(x)|+|c(y)|-d(c(x),c(y))$ and $|c(x)|=d(c(x),c(o))$. So Theorem~\ref{thm:main}, applied to the sets $N_i=\{x:c(x)_i=1\}$, gives the following.
+
+\begin{corollary}\label{cor:words}
+Let $c\colon X\to\{0,1\}^m$ with $c(o)=0$. Suppose that every coordinate is $1$ on at least $n$ words, any two coordinates are both $1$ on at most $M$ words, and $M(m+2)<2n$. Let $c'\colon X\to\{0,1\}^{m'}$, for any length $m'$, satisfy $c'(o)=0$, have every coordinate $1$ on some word, and have the same distances as $c$. Then $m'=m$ and $c'$ is $c$ with its coordinates permuted.
+\end{corollary}
+
+In the language of Deza and Laurent this says that the metric on $X$ has only one embedding in a cube, in which $o$ goes to $0$ and no coordinate is constant.
+
 \section{Strongly regular graphs}
 
 Let $A$ be a strongly regular graph of degree $k$ in which two vertices have $\lambda$ common neighbours if they are adjacent and $\mu$ if they are not. Erase a set $S$ of vertices with all edges at them. A strongly regular graph $B$ on the same vertices, with the same parameters, \emph{restores} $A$ if it has the same edges outside $S$. We do not distinguish two restorations if a permutation of $S$ carries one to the other.
@@ -184,7 +204,7 @@ Can $n$ be replaced by $k$ in Theorem~\ref{thm:srg}?
 
 \section{Formal and computer checks}
 
-Theorem~\ref{thm:main}, Proposition~\ref{prop:sharp}, Corollary~\ref{cor:design} and Theorem~\ref{thm:srg} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The names are \texttt{unique\_free}, \texttt{sharp}, \texttt{restore\_design} and \texttt{restore\_srg}. Proposition~\ref{prop:three} and the examples in the text are not in Lean.
+Theorem~\ref{thm:main}, Proposition~\ref{prop:sharp}, Corollary~\ref{cor:design}, Theorem~\ref{thm:partial}, Corollary~\ref{cor:words} and Theorem~\ref{thm:srg} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The names are \texttt{unique\_free}, \texttt{sharp}, \texttt{restore\_design}, \texttt{unique\_partial}, \texttt{words\_unique} and \texttt{restore\_srg}. Proposition~\ref{prop:three} and the examples in the text are not in Lean.
 
 The program \texttt{check\_sets.py} lists all possible families of sets $T(x)$ and solves a linear programme for each. It is complete for $m=4$ and $m=5$ and covers about $3{,}000$ families for $m=6$. The largest value of $n/M$ was $3$ for $m=4$ and $4$ for $m=6$, as Theorem~\ref{thm:main} predicts.
 
