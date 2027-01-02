@@ -12,6 +12,7 @@ Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames 
 | Theorem 1.4 | `edge_three` | `OddCount.lean` |
 | Theorem 3.1, for the completions at one edge | `edge_count` | `OddCount.lean` |
 | Proposition 3.2, for regular graphs | `petersen_overlap` | `OddCount.lean` |
+| Proposition 3.3, for regular graphs | `petersen_U_overlap`, `petersen_U₁_overlap`, `petersen_U₂_overlap`, `U_overlap` | `Overlap.lean` |
 | The Petersen graph or `U`, at every edge and in the whole graph, also at degree 57 | `edge_petersen_or_U`, `petersen_or_U`, `petersen_or_U_57` | `OddRow.lean` |
 | Theorem 1.5 | `dense_sixteen` | `Sixteen.lean` |
 | Theorem 1.6, and with real constants | `UniversalCores.thirty`, `UniversalCores.thirty'` | `UniversalCores.lean` |
