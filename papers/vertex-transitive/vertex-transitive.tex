@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 39}
 \fancyhead[R]{\small\sffamily\color{ink}Vertex-transitive graphs in Conway's family}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 2\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -58,7 +58,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Conway asked whether there is a graph on $99$ vertices in which any two adjacent vertices have exactly one common neighbour and any other two vertices have exactly two. A regular graph with this property, other than a triangle, has $9$, $99$, $243$, $6273$ or $494019$ vertices. Examples are known only for $9$ and $243$. We show that no vertex-transitive example has $6273$ or $494019$ vertices. Wilbrink had settled $99$, so the vertex-transitive graphs in the family have $9$ or $243$ vertices. The main tool is a short rule about two primes: if $A$ has row sums $k$ and two other eigenvalues $s$ and $t$, and primes $p\mid k-s$ and $r\mid k-t$ do not divide $s-t$, then no symmetry has all its cycles of length $pr$. The same method excludes vertex-transitive strongly regular graphs with parameters $(1189,132,11,15)$, and vertex-transitive mixed Moore graphs of diameter two with $154$, $238$, $374$, $598$, $754$ or $1102$ vertices. The argument is checked in Lean up to the point where the classification of finite simple groups is needed. That last step is done by hand.
+Conway asked whether there is a graph on $99$ vertices in which any two adjacent vertices have exactly one common neighbour and any other two vertices have exactly two. A regular graph with this property, other than a triangle, has $9$, $99$, $243$, $6273$ or $494019$ vertices. Examples are known only for $9$ and $243$. We show that no vertex-transitive example has $6273$ or $494019$ vertices. Wilbrink had settled $99$, so the vertex-transitive graphs in the family have $9$ or $243$ vertices. The main tool is a short rule about two primes: if $A$ has row sums $k$ and two other eigenvalues $s$ and $t$, and primes $p\mid k-s$ and $r\mid k-t$ do not divide $s-t$, then no symmetry has all its cycles of length $pr$. It also works for an infinite family. A triangle-free graph in which non-adjacent vertices have exactly two common neighbours has degree $t^2+1$, and for infinitely many $t$ no solvable group can be vertex-transitive on such a graph. For $1276$ and $3404$ vertices no group can. The method excludes some further strongly regular graphs and mixed Moore graphs. Finally, the graph on $6273$ vertices has at most $995328$ symmetries, transitive or not. The main steps for vertex-transitive graphs are checked in Lean. The steps that use the classification of finite simple groups, the density statement and the last bound are done by hand.
 \end{abstract}
 
 \section{Introduction}
@@ -83,7 +83,7 @@ Both known examples are vertex-transitive. Wilbrink proved that a graph on $99$ 
 No vertex-transitive strongly regular graph has parameters $(6273,112,1,2)$ or $(494019,994,1,2)$. Together with Wilbrink's theorem, this shows that a vertex-transitive graph in Conway's family has $9$ or $243$ vertices.
 \end{theorem}
 
-The proof has four steps. Two suitable primes cannot both divide the order of one symmetry without fixed vertices (Section~\ref{sec:two}). The vertices fixed by a symmetry of prime order form a smaller graph of the same kind, so few primes divide the order of a vertex stabiliser (Section~\ref{sec:fixed}). The two chosen primes then lie in the order of one simple group (Section~\ref{sec:link}). Finally, the classification of finite simple groups leaves no candidate (Section~\ref{sec:simple}). Section~\ref{sec:more} applies the method elsewhere.
+The proof has four steps. Two suitable primes cannot both divide the order of one symmetry without fixed vertices (Section~\ref{sec:two}). The vertices fixed by a symmetry of prime order form a smaller graph of the same kind, so few primes divide the order of a vertex stabiliser (Section~\ref{sec:fixed}). The two chosen primes then lie in the order of one simple group (Section~\ref{sec:link}). Finally, the classification of finite simple groups leaves no candidate (Section~\ref{sec:simple}). Section~\ref{sec:more} applies the method to single cases and Section~\ref{sec:triangle} to an infinite family. Section~\ref{sec:order} bounds the number of symmetries for $6273$ vertices.
 
 \begin{theorem}\label{thm:more}
 \textup{(a)} No vertex-transitive strongly regular graph has parameters $(329,40,3,5)$ or $(1189,132,11,15)$.
@@ -260,6 +260,175 @@ For $(1189,132,11,15)$ we have $N=1+d+d(d-12)/15$. If $q=41$, then $d\in\{9,50,9
 
 In this proof an out-neighbour is the end of an undirected or outgoing directed edge.
 
+\section{An infinite family without triangles}\label{sec:triangle}
+
+Now let $\lambda=0$ and $\mu=2$, and leave out the cycle of length four. There are no triangles, and two non-adjacent vertices have exactly two common neighbours. The multiplicity condition gives
+\[
+k=t^2+1,\qquad n=\tfrac12\,(t^2-t+2)(t^2+t+2),\qquad 4\nmid t ,
+\]
+and the other eigenvalues are $t-1$ and $-(t+1)$. Examples are known for $t=2$ (the Clebsch graph, $n=16$) and $t=3$ (the Gewirtz graph, $n=56$). The next sizes are $352$, $704$, $1276$ and $3404$, and existence is open there. Nakagawa \cite{Nak01} and Makhnev and Nosov \cite{MN04} studied symmetries of such graphs, and Nosov \cite{Nos16} the prime orders of symmetries for $1276$ vertices. We have seen only the abstracts. We found no earlier result of the following kind, after a short search.
+
+\begin{theorem}\label{thm:family}
+Let $t\ge3$, and suppose that $t^2-t+2$ has a prime divisor $p>2t$ and that $t^2+t+2$ has a prime divisor $r>2t$. Let $G$ be a vertex-transitive group of symmetries of a strongly regular graph with $k=t^2+1$, $\lambda=0$, $\mu=2$. Then a normal subgroup of $G$ has order divisible by $p$ exactly when it has order divisible by $r$, and $G$ is not solvable. In particular, the graph is not a Cayley graph of a solvable group.
+\end{theorem}
+
+\begin{proof}
+Both primes are odd. Their squares exceed $4t^2>t^2+t+2$, and neither divides both $t^2-t+2$ and $t^2+t+2$, whose difference is $2t$. So each divides $n$ exactly once.
+
+\emph{No symmetry of order $p$ or $r$ fixes a vertex.} Let $q$ be one of the two primes, and suppose that a symmetry of order $q$ fixes a vertex. By Lemma~\ref{lem:fixed} its fixed vertices form a graph of degree $d<k$ with $N=(d^2+d+2)/2$ vertices, where $q\mid N$ and $N(k-d)\le n-N$. Inserting $N$ and $n$, the inequality becomes $(k-d)(d^2-t^2)\le0$. So $d\le t$. If $d\le1$, then $N\le2$. If $d\ge2$, then $d=s^2+1$ with an integer $s\ge 1$, and $2N=(s^2-s+2)(s^2+s+2)$. Since $s^2\le t-1$, both factors are less than $2t$. So $q\nmid N$, a contradiction.
+
+\emph{Neither prime divides the other minus one.} Let $r=jp+1$. Then $j\ge2$, so $r>4t$ and $u=(t^2+t+2)/r<t$. Modulo $p$ we have $r\equiv1$ and $t^2\equiv t-2$, so $u\equiv t^2+t+2\equiv2t$. So $p$ divides $2t-u$, which lies strictly between $0$ and $2t$. This is impossible. Now let $p=jr+1$. As before $w=(t^2-t+2)/p<t$, and $w\equiv-2t$ modulo $r$. So $r$ divides $w+2t$, which is less than $2r$, and $r=w+2t$. But $w$ is even, because $t^2-t+2$ is even and $p$ is odd. So $r$ is even, a contradiction.
+
+Finally $p$ divides $k-(t-1)=t^2-t+2$, $r$ divides $k+(t+1)=t^2+t+2$, and neither divides the difference $2t$ of the two eigenvalues. By Theorem~\ref{thm:free}, $G$ has no element of order $pr$, and Lemma~\ref{lem:link} applies.
+\end{proof}
+
+\begin{theorem}\label{thm:density}
+The hypothesis of Theorem~\ref{thm:family} holds for a positive proportion of the integers $t$ with $4\nmid t$. So the theorem covers infinitely many sizes.
+\end{theorem}
+
+\begin{proof}
+Write $a(t)=t^2-t+2$, so that $t^2+t+2=a(t+1)$. Let $t\le T$ run through a fixed residue class modulo $4$. Let $\rho(m)$ be the number of roots of $a$ modulo $m$. The discriminant of $a$ is $-7$.
+
+The sum of $\log a(t)$ is $\frac T4(2\log T+O(1))$. The prime powers of primes up to $2T$ contribute $\frac T4(\log T+O(1))$ to it, by Mertens' theorem for the field $\mathbb Q(\sqrt{-7})$. The rounding errors add up to $O(T)$. So primes above $2T$ contribute $\frac T4(\log T+O(1))$. For large $T$ each $a(t)$ has at most one such prime divisor, because $(2T)^2>a(t)$.
+
+Fix $\varepsilon>0$. If $a(t)$ has a prime divisor above $T^{2-\varepsilon}$, then $a(t)=mP$ with $P$ prime and $m\le2T^{\varepsilon}$. For each $m$, an upper bound sieve shows that this holds for at most $C\,\rho(m)T/(\varphi(m)\log T)$ values of $t$. Summing over $m$ gives at most $C'\varepsilon T$ values, for a constant $C'$ and large $T$.
+
+Let $D$ be the number of $t$ in the class for which $a(t)$ has a prime divisor above $2T$. Then
+\[
+(2-\varepsilon)\,D\log T+\varepsilon\cdot C'\varepsilon T\log T\ \ge\ \tfrac T4\,(\log T+O(1)) .
+\]
+So $D\ge\frac T4\cdot\frac{1-4C'\varepsilon^2}{2-\varepsilon}-o(T)$. For a small fixed $\varepsilon$ this is at least $(\frac12+\eta)\frac T4$ with $\eta>0$, once $T$ is large. Use this for $t\equiv1$ and for $t+1\equiv2$ modulo $4$. More than half of the $t\equiv 1$ have the first property and more than half have the second. So at least $(2\eta-o(1))\frac T4$ of them have both.
+\end{proof}
+
+Up to $t=20000$ the hypothesis holds for $6762$ of the $14998$ integers $t\ge3$ with $4\nmid t$, about $45\%$.
+
+\begin{theorem}\label{thm:small}
+No vertex-transitive strongly regular graph has parameters $(1276,50,0,2)$ or $(3404,82,0,2)$.
+\end{theorem}
+
+\begin{proof}
+For $n=3404=2^2\cdot23\cdot37$ we have $t=9$, and Theorem~\ref{thm:family} applies with $p=37$ and $r=23$. For $n=1276=2^2\cdot11\cdot29$ we have $t=7$ and take $p=11$, $r=29$. Here $11<2t$, but the same steps work. A graph on fixed vertices has $d\le7$, hence $1$, $2$, $4$ or $16$ vertices, and neither prime divides any of these. Also $11\nmid28$ and $29\nmid10$.
+
+Let $L<M$ and $T=M/L$ be as in Lemma~\ref{lem:link}. As in the proof of Theorem~\ref{thm:more}, $T$ acts transitively on the orbits of $L$ inside one orbit of $M$. Their number divides $n$ and is divisible by $pr$. So $T$ has a subgroup $H$ with such an index, and a maximal subgroup containing $H$ gives a primitive action of $T$ of degree dividing $n$. The library \cite{PrimGrp} has no simple group of such a degree whose order is divisible exactly once by $11$ and by $29$. For $3404$ it has only $A_{37}$ on $37$ points. Then $H$ has index $23$, $46$ or $92$ in $A_{36}$. A proper subgroup of $A_{36}$ has index at least $36$, and the only primitive groups of degree $46$ or $92$ are the alternating and symmetric groups of that degree. So this is impossible.
+\end{proof}
+
+We do not know whether Theorem~\ref{thm:family} holds for all groups and infinitely many $t$. The groups $\mathrm{PSL}_2(q)$ with $p\mid q-1$ and $r\mid q+1$ would need a further argument. For $352$ and $704$ vertices, $n$ has only one odd prime divisor and the method does not start.
+
+\section{How many symmetries can the graph on 6273 vertices have?}\label{sec:order}
+
+Here the group need not be transitive.
+
+\begin{theorem}\label{thm:order}
+A strongly regular graph with parameters $(6273,112,1,2)$ has at most $2^{12}\cdot3^5=995328$ symmetries. If $41$ divides their number, there are at most $14760$.
+\end{theorem}
+
+The permutations of the $112$ neighbours of a vertex that keep their $56$ adjacent pairs number about $10^{92}$. We do not claim that the bound is close to the truth. The proof uses the classification of finite simple groups. Let $G$ be the full symmetry group. We collect facts about small subgroups first.
+
+\subsection{Symmetries of prime order}
+
+\emph{Odd order.} Let $K\le G$ have odd order. Two fixed vertices have one or two common neighbours, so these are fixed. So the fixed vertices of $K$ form the empty graph, a vertex, a triangle or a graph in Conway's family. The inequality in Lemma~\ref{lem:fixed} excludes $99$ and $243$. \textbf{So $K$ fixes $0$, $1$, $3$ or $9$ vertices.} An element of prime order $q$ with $N$ fixed vertices has $q\mid6273-N$, and $q\mid112-d$ if $N>0$. This gives
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+order&3&5&7&11&17&41\\
+fixed vertices&0 or 9&3&1&3&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+and no other odd prime divides $|G|$.
+
+Each of $5,7,11,17,41$ divides $|G|$ at most once. For $17$ and $41$ this holds because they divide $n$ once. A Sylow $7$-subgroup fixes a vertex $v$ and acts freely on its $112$ neighbours. A Sylow $5$- or $11$-subgroup fixes a vertex $v$ and permutes the $56$ triangles at $v$. As $56\equiv1$ modulo both primes, it fixes one of them, and it acts freely on the other $110$ neighbours.
+
+Let $P$ be a Sylow $3$-subgroup. The stabiliser $P_v$ fixes a neighbour of $v$, since $112\equiv1$ modulo $3$. So it fixes nine vertices and four neighbours of $v$, and acts freely on the other $108$. So $|P_v|\le27$. Some orbit of $P$ has length at most $9$, since $27\nmid6273$. So $|P|\le3^5$.
+
+\emph{Involutions.} Let $g$ have order two, with $N$ fixed vertices. Let a fixed vertex $v$ have $f$ fixed neighbours, and let $i$ be the number of adjacent pairs of neighbours of $v$ that $g$ swaps.
+\begin{itemize}
+\item Each vertex not adjacent to $v$ corresponds to a pair of non-adjacent neighbours of $v$. Counting fixed pairs gives $N=57+f(f-1)/2-i$, where $0\le i\le56-f/2$.
+\item The number $f$ is constant on connected pieces of the fixed graph. To see this, let $x$ be a fixed neighbour of $v$, and send another fixed neighbour $y$ of $v$ to the second common neighbour of $x$ and $y$. Such a piece has at least $1+f^2/2$ vertices.
+\item A moved vertex has at most two fixed neighbours, and only one if it is adjacent to its image. So $\sum_v(56-f/2+i)\le6273-N$.
+\item The trace on an eigenspace is an integer, so $21$ divides $2\sum_v i+11N-123$.
+\end{itemize}
+A short program lists the solutions. \textbf{All have $f\le10$ and $N\le87$.} Among the possible $N$, only $51$ is divisible by $17$, and none by $41$. So an involution commutes with no element of order $41$. If it commutes with one of order $17$, then $N=51$. In the same way, it does not commute with elements of both orders $5$ and $11$, and if it commutes with elements of orders $5$ and $7$, then $N=43$.
+
+\emph{Groups of order a power of two.} Such a group $S$ fixes a vertex $v$, as $n$ is odd. It acts faithfully on the neighbours of $v$. Once $f$ of them are fixed, some orbit on the others has length at most the $2$-part of $112-f$, and $S\ne1$ fixes at most $10$. The worst chain is $16\cdot2\cdot4\cdot2\cdot8\cdot2=2^{12}$. \textbf{So $|S|\le2^{12}$.}
+
+\emph{An abelian group $A$ of order a power of two has order at most $64$.} An orbit of $A$ on the $112$ neighbours that is not regular is fixed pointwise by an involution, so it has length at most $8$. If $|A|\ge128$, no orbit is regular, and there are at least $14$ orbits. By the orbit count $14|A|\le112+10(|A|-1)$, which is false.
+
+\emph{Products.} An element of order $7$ commutes with none of order $3,5,11,17,41$. The other element would fix the one fixed vertex of the first. So its order is $3$, $5$ or $11$, and it fixes $3$ or $9$ vertices. An element of order $7$ that permutes these fixes more than one of them. An element of order $3$ that commutes with one of order $5$ or $11$ moves all vertices and turns the fixed triangle of the other. So at most three elements of a $3$-group commute with a given element of order $5$ or $11$. An element of order $3$ that commutes with one of order $17$ or $41$ moves all vertices, so at most nine elements of a $3$-group do. By Theorem~\ref{thm:free} no element has order $17\cdot41$.
+
+\subsection{Groups of order a power of three}
+
+Let $P$ be a group of order $3^a$ and let $m$ be the number of its elements other than $1$ that fix a vertex. The orbit count gives $6273+9m\equiv0$ modulo $3^a$. So $m\equiv5$ modulo $9$ if $|P|=81$, and modulo $27$ if $|P|=243$. For a set $F$ of nine fixed vertices of some element, let $P_F$ be its pointwise stabiliser. Different $P_F$ meet trivially. If $P$ preserves $F$, then $|P/P_F|\le9$, because $F$ is a $3\times3$ grid, which has $72$ symmetries.
+
+\begin{lemma}\label{lem:three}
+An element $g$ of order $5$ or $11$ centralises every $3$-group $Q$ that it normalises. So $|Q|\le3$.
+\end{lemma}
+
+\begin{proof}
+Let $g$ have order $11$ and act nontrivially. Then $Q$ is elementary abelian of order $3^5$ and irreducible. It preserves each $F$, so $|Q_F|=27$ and $m=26c$ with $c\le9$. But $26c\equiv5$ modulo $27$ gives $c\equiv22$.
+
+Let $g$ have order $5$ and act nontrivially. Then $[Q,g]$ is elementary abelian of order $3^4$, or it has order $243$ with centre $Z$ of order $3$ and quotient $3^4$. In the second case every $h\notin Z$ is conjugate to all elements of $hZ$, and $Z$ moves every vertex, as its elements commute with $g$. So $3\mid m$, against $m\equiv5$ modulo $27$. In the first case $|Q_F|$ is $9$ or $27$. Let there be $b$ and $c$ of these subgroups. The element $g$ fixes none of them, so $5\mid b$ and $5\mid c$. Also $8b+26c\le80$ and $-b-c\equiv5$ modulo $9$. The possible pairs $(0,0)$, $(5,0)$, $(10,0)$ all fail.
+\end{proof}
+
+\begin{lemma}\label{lem:sections}
+Let $H/K$ be a section of $G$ that is isomorphic to $\mathrm U_4(2)$ or $A_9$. This is impossible. So $\mathrm S_6(2)$, $\mathrm U_5(2)$ and $\mathrm O^-_8(2)$, which contain $\mathrm U_4(2)$, are not sections either.
+\end{lemma}
+
+\begin{proof}
+A Sylow $3$-subgroup of $H/K$ has order $81$ and the form $B{:}3$ with $B=3^3$. We first arrange that $3\nmid|K|$. Otherwise $|K|$ is divisible by $3$ exactly once. By Frattini's argument we may replace $H$ by the normaliser of a Sylow $3$-subgroup $K_3$ of $K$, and then by the last term of its derived series. Elements of order $5$ centralise $K_3$ by Lemma~\ref{lem:three}, and so does $H$. The multiplier of $H/K$ has order prime to $3$, and so the $3$-part of the multiplier of $H/K_3$ is trivial as well. Since $H$ is perfect, $K_3\cap H=1$. Then a Sylow $3$-subgroup $P$ of $H$ maps isomorphically to $B{:}3$. If $x,y\in P$ have conjugate images, then after conjugation $x$ and $y$ generate Sylow $3$-subgroups of the same group $\langle y\rangle K$, so $x$ and $y$ are conjugate in $H$.
+
+Up to conjugacy and inverses, the $26$ elements $\ne1$ of $B$ fall into $6$ of weight one, $12$ of weight two and $8$ of weight three, in coordinates that $P$ permutes. For $A_9$ the coordinates belong to three disjoint $3$-cycles. For $\mathrm U_4(2)=\mathrm{SU}_4(2)$, $B$ consists of the diagonal matrices, written as exponent vectors of length four modulo $3$ with sum zero. The coordinates refer to the basis $(1,1,2,2)$, $(1,2,1,2)$, $(1,2,2,1)$.
+
+The $54$ elements of $P$ outside $B$ lie in classes of $P$ of length $9$. So $m\equiv5$ modulo $9$ holds only if the elements of weights one and three have fixed vertices and those of weight two have none. Let $z=(1,1,1)$, which is central in $P$, and let $F$ be its fixed set. Then $P$ preserves $F$, so $|P_F|\ge9$. A subgroup of order $9$ of $B$ that contains $z$ contains some $v\ne1$ with first coordinate $0$. If $v$ has weight one, then $z\pm v$, for one sign, has weight two. So $P_F\cap B=\langle z\rangle$, and $P_F$ is a normal subgroup of order $9$ with an element $h\notin B$. Then $[h,B]$, which has order $9$, lies in $P_F\cap B$. This is a contradiction.
+\end{proof}
+
+\subsection{The cases}
+
+The order of $G$ divides $2^{12}\cdot3^5\cdot5\cdot7\cdot11\cdot17\cdot41$. By the classification, a non-abelian composition factor is one of
+\begin{gather*}
+A_5,\ A_6,\ A_7,\ A_8,\ A_9,\ \mathrm L_2(7),\ \mathrm L_2(8),\ \mathrm L_2(11),\ \mathrm L_2(16),\ \mathrm L_2(17),\ \mathrm L_2(41),\ \mathrm L_2(81),\\
+\mathrm L_3(4),\ \mathrm U_3(3),\ \mathrm U_4(2),\ \mathrm S_6(2),\ \mathrm U_5(2),\ \mathrm O^-_8(2),\ M_{11},\ M_{12},\ M_{22}.
+\end{gather*}
+Lemma~\ref{lem:sections} removes $A_9$, $\mathrm U_4(2)$, $\mathrm S_6(2)$, $\mathrm U_5(2)$ and $\mathrm O^-_8(2)$. The group $\mathrm L_2(41)$ has elements of order $21$. In $\mathrm L_2(81)$ an element of order $5$ acts irreducibly on a group $3^4$, against Lemma~\ref{lem:three}. No group that is left has order divisible by $17\cdot41$, so by Lemma~\ref{lem:link} these primes do not both divide $|G|$.
+
+For a prime $p\in\{5,7,11,17,41\}$ dividing $|G|$, let $L$ be the largest normal subgroup of order prime to $p$. Then $G/L$ has a unique minimal normal subgroup $M/L$. Either it has order $p$, and $|G/L|\le p(p-1)$, or it is simple and $G/L$ embeds in its automorphism group. In the second case let $T=M/L$, and let $E$ be the last term of the derived series of $M$. It maps onto $T$. In all cases below $L$ is solvable when it matters, and then every proper normal subgroup of $E$ lies in $L$. So if an element of order $p$ centralises a normal subgroup $R\le L$ of $G$, then so does $E$. We take the primes in the order $41,17,7,11,5$ and assume each time that the earlier ones do not divide $|G|$.
+
+\emph{$p=41$.} An element of order $41$ centralises any Sylow subgroup of $L$ that it normalises, because of the orders. So $L$ is a $3$-group of order at most $9$. No simple group is left, so $|G|\le9\cdot41\cdot40=14760$.
+
+\emph{$p=17$.} In the same way the order of $L$ is $2^x3^y$ with $3^y\le9$. If $|M/L|=17$, then $|G|\le2^{12}\cdot9\cdot17=626688$. Otherwise $T$ is $\mathrm L_2(16)$ or $\mathrm L_2(17)$. The largest normal $2$-subgroup $R$ of $L$ has order at most $2^8$. An element of order $17$ can act nontrivially only if $R$ is elementary abelian of order $2^8$, which is too large. So $E$ centralises $R$. If $R\ne1$, then $E$ acts on the $51$ fixed vertices of an involution in $R$, and its elements of order $17$ fix none of them. The orbits of $E\cap L$ on these vertices have length prime to $17$, so an element of order $17$ preserves none of them. So $T$ acts on the set of these orbits, and its own orbits have length $17$, $34$ or $51$. The group $\mathrm L_2(17)$ has no such action. For $\mathrm L_2(16)$ only $17$ and $51$ are possible. An element of order $5$ fixes $2$ points in the first and $6$ in the second action. So it preserves at least two orbits of $E\cap L$. Their lengths are prime to $5$, so each contains a vertex that it fixes. But an element of order $5$ fixes three vertices of the whole graph and $51\equiv1$ modulo $5$, so it fixes exactly one of the $51$. So $R=1$. Let $R_3$ be the largest normal $3$-subgroup of $L$. Its order is at most $9$, so its automorphism group is solvable, and the perfect group $E$ centralises it. As $L$ is solvable and $R=1$, the centraliser of $R_3$ in $L$ is $R_3$. So $L/R_3$ is solvable and acts faithfully on $R_3$, and $E$ acts trivially on $L/R_3$, again because the automorphism groups involved are solvable. By the three subgroups lemma $E$ centralises $L$. An involution in $L$ was just excluded. So $|L|\le9$ and $|G|\le16320\cdot9=146880$.
+
+\emph{$p=7$.} An element of order $7$ that acts on a nontrivial $3$-group of order at most $3^5$ centralises an element of order $3$. So $L$ has no order divisible by $3$, $5$ or $11$, and is a $2$-group.
+\begin{itemize}
+\item If $|M/L|=7$, then $|G|\le2^{12}\cdot3\cdot7$.
+\item If $T$ is $\mathrm L_2(7)$, $\mathrm L_2(8)$ or $\mathrm U_3(3)$, then $|G|\le2^{12}\cdot27\cdot7=774144$.
+\item If $T=M_{22}$, then $|L|\le2^5$, which is too small for a nontrivial action. An involution of $L$ would commute with elements of orders $5$ and $11$. So $L=1$ and $|G|\le887040$. This is the only $T$ with order divisible by $77$. If $7$ and $11$ both divide $|G|$, then so they do for one simple factor, by Lemma~\ref{lem:link}.
+\item Let $T$ be $A_7$, $A_8$ or $\mathrm L_3(4)$. We may replace $A_8$ by $A_7$ in the next two steps, by passing to a subgroup $E$ that maps onto $A_7$. Put $R=E\cap L$.
+
+We need one remark. Let $A$ be a $2$-group normalised by an element $c$ of order $3$, and let $S$ be the set of vertices fixed by both. If $c$ has fixed vertices, they form a $3\times3$ grid that contains $S$. The common neighbour of two adjacent vertices of $S$ is in $S$. Two non-adjacent vertices of $S$ have two common neighbours, both fixed by $c$, and each element of $A$ fixes both or swaps them. So $S$ contains both or neither. A check of the $512$ subsets of the grid gives $|S|\in\{0,1,2,3,9\}$.
+
+\emph{$E$ centralises no involution $g$.} Otherwise $g$ has $43$ fixed vertices, and $E$ acts on them. An element of order $3$ fixes $0$, $1$, $2$, $3$ or $9$ of them by the remark, and $43\equiv1$ modulo $3$, so it fixes exactly one. The orbits of $R$ have $2$-power lengths, so an element of order $3$ fixes a vertex in every $R$-orbit that it preserves. So in the action of $T$ on the set of $R$-orbits every element of order $3$ fixes exactly one point. The orbits of $T$ of length at most $43$ have lengths $1,7,15,21,35,42$ for $A_7$ and $1,21$ for $\mathrm L_3(4)$. In each of them except the first, some element of order $3$ fixes at least three points. So there is a single $R$-orbit. But $43$ is not a power of two.
+
+\emph{For $T=A_7$, an abelian $2$-group $A\le L$ normalised by $E$ has order at most $16$.} Let $A\ne1$, and let $Y$ be the set of its fixed vertices. Then $|Y|$ is odd and at most $87$. Let $h\in E$ have order $7$. Suppose first that $h$ fixes a vertex $v\in Y$. If $|A|\ge32$, then $A$ has at most three regular orbits on the neighbours of $v$. So $h$ preserves each of them, and it fixes a neighbour of $v$, since the length is not divisible by $7$. This is impossible. So $A$ has no regular orbit, hence at least $14$ orbits, and $14|A|\le112+10(|A|-1)$ fails. Suppose now that $h$ fixes no vertex in $Y$. Then $h$ preserves no $R$-orbit in $Y$, and all orbits of $A_7$ on the set of $R$-orbits have length divisible by $7$. The possible lengths up to $87$, with the number of points fixed by a $3$-cycle and by a $5$-cycle, are
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+length&7&21&35&42&42&70&70\\
+$3$-cycle&4&6&5&12&0&4&10\\
+$5$-cycle&2&1&0&2&2&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In an $R$-orbit of length $2^j$ that it preserves, an element of order $3$ or $5$ fixes at least one vertex, and exactly one or two if $2^j$ is $1$ or $2$. In $Y$ an element of order $3$ fixes $0$, $1$, $2$, $3$ or $9$ vertices in total, by the remark, and an element of order $5$ at most three. We use those that map to a $3$-cycle and a $5$-cycle. As $|Y|$ is odd, some orbit of odd length consists of $R$-orbits of length one. There a $3$-cycle fixes as many vertices as the table says, namely $4$, $6$ or $5$. So it fixes nine in all, and every orbit that contributes contributes at least $4$. After $6$ there is no way to get $3$ more. Otherwise there is one orbit of length $35$ with $R$-orbits of length one, and a further contribution of $4$ from an orbit of length $7$ with $R$-orbits of length $1$ or $4$. (An orbit of length $70$ is too long.) In the first case $|Y|$ is $42$ or $84$, which is even. In the second a $5$-cycle fixes eight vertices. So this case does not occur.
+
+If $T=\mathrm L_3(4)$, then $|L|\le2^6$, too small for a nontrivial action. So $L=1$ and $|G|\le241920$. If $T$ is $A_7$ or $A_8$ and $L\ne1$, let $A$ be the group of elements of order at most two in the centre of $L$. Then $|A|\le16$ and $E$ acts nontrivially, so $|A|=16$. If $L>A$, let $B/A$ be a minimal normal subgroup of $G/A$ in $L/A$. If $E$ acts trivially on $B/A$, then $A$ and one more element generate an abelian group of order $32$ normalised by $E$. Otherwise $|B/A|=16$. The commutator map from $\Lambda^2(B/A)$, which is irreducible of dimension $6$, to $A$ is zero, so $B$ is abelian of order $2^8$. Both are impossible. So $|L|\le16$ and $|G|\le16\cdot40320=645120$.
+\end{itemize}
+
+\emph{$p=11$.} By Lemma~\ref{lem:three}, $|L|_3\le3$. If $|M/L|=11$, then $|G|\le2^{12}\cdot3\cdot5\cdot11=675840$. Otherwise $T$ is $\mathrm L_2(11)$, $M_{11}$ or $M_{12}$. An element of order $11$ acts nontrivially on a $2$-group of order at most $2^{12}$ only through an irreducible factor $2^{10}$. Then the largest normal $2$-subgroup $R$ of $L$ has order $2^{10}$ and is abelian, which is too large. So $E$ centralises $R$, and an involution in $R$ would commute with elements of orders $5$ and $11$. So $R=1$. As for $p=17$, $E$ then centralises $L$, so $L$ has no involution and $|L|\le3$. Hence $|G|\le2\cdot95040\cdot3=570240$.
+
+\emph{$p=5$.} By Lemma~\ref{lem:three}, $|L|_3\le3$, and $T$ is $A_5$ or $A_6$ if there is one. So $|G|\le2^{12}\cdot27\cdot5=552960$.
+
+\emph{Only $2$ and $3$.} Then $|G|\le2^{12}\cdot3^5=995328$. This proves Theorem~\ref{thm:order}. \qed
+
 \section{What is checked in Lean}\label{sec:lean}
 
 The following statements are proved in Lean 4 with Mathlib. The proofs use only Lean's three standard axioms.
@@ -268,12 +437,13 @@ The following statements are proved in Lean 4 with Mathlib. The proofs use only 
 \item Lemma~\ref{lem:fixed}, apart from the two divisibilities, as \texttt{SRG.fixed}.
 \item The first part of Lemma~\ref{lem:link}, as \texttt{link}, and the fact that such a group is not solvable, as \texttt{not\_solvable\_of\_link}.
 \item For a vertex-transitive group on a graph with $k=112$ or $k=994$, the order of a normal subgroup is divisible by one of the two primes exactly when it is divisible by the other, and the group is not solvable. These are \texttt{graph\_6273} and \texttt{graph\_494019}.
+\item Theorem~\ref{thm:family}, as \texttt{SRG.rect}.
 \end{itemize}
-So Lean proves without the classification that no solvable group is vertex-transitive on either graph. Section~\ref{sec:simple}, Proposition~\ref{prop:stab} for primes other than the chosen two, and the details of Section~\ref{sec:more} are proved by hand, with short programs for the finite checks.
+So Lean proves without the classification that no solvable group is vertex-transitive on either graph. Section~\ref{sec:order}, Theorems~\ref{thm:density} and~\ref{thm:small}, Section~\ref{sec:simple}, Proposition~\ref{prop:stab} for primes other than the chosen two, and the details of Section~\ref{sec:more} are proved by hand, with short programs for the finite checks.
 
 \section{Limits of the method}
 
-The method needs two primes that divide the number of vertices, one for each of the other eigenvalues, and it needs stabilisers whose orders avoid these primes. Among the feasible parameters of strongly regular graphs with at most $1300$ vertices whose existence is open, only the two in Theorem~\ref{thm:more} met our conditions. A Moore graph of degree $57$ is known not to be vertex-transitive \cite{MS10}. The method says nothing about graphs without symmetry. In particular, whether any graph exists with $99$, $6273$ or $494019$ vertices in Conway's family remains open.
+The method needs two primes that divide the number of vertices, one for each of the other eigenvalues, and it needs stabilisers whose orders avoid these primes. Among the feasible parameters of strongly regular graphs with at most $1300$ vertices whose existence is open, only the two in Theorem~\ref{thm:more} met a first, simple version of our conditions. The case $(1276,50,0,2)$ also needs the inequality in Lemma~\ref{lem:fixed}. A Moore graph of degree $57$ is known not to be vertex-transitive \cite{MS10}. The method says nothing about graphs without symmetry. In particular, whether any graph exists with $99$, $6273$ or $494019$ vertices in Conway's family remains open.
 
 \begin{thebibliography}{99}
 \bibitem{BLS73} E.~R. Berlekamp, J.~H. van Lint and J.~J. Seidel, \href{https://doi.org/10.1016/B978-0-7204-2262-7.50008-9}{A strongly regular graph derived from the perfect ternary Golay code}, in \emph{A Survey of Combinatorial Theory}, North-Holland, 1973, 25--30.
@@ -288,6 +458,9 @@ The method needs two primes that divide the number of vertices, one for each of 
 \bibitem{PrimGrp} A.~Hulpke, C.~M. Roney-Dougal and C.~Russell, \href{https://gap-packages.github.io/primgrp/}{\emph{PrimGrp, GAP primitive permutation groups library}}.
 \bibitem{MS10} M.~Ma\v{c}aj and J.~\v{S}ir\'a\v{n}, \href{https://doi.org/10.1016/j.laa.2009.07.018}{Search for properties of the missing Moore graph}, \emph{Linear Algebra Appl.} 432 (2010), 2381--2398.
 \bibitem{MM04} A.~A. Makhnev and I.~M. Minakova, \href{https://doi.org/10.1515/156939204872374}{On automorphisms of strongly regular graphs with parameters $\lambda=1$, $\mu=2$}, \emph{Discrete Math. Appl.} 14 (2004), 201--210.
+\bibitem{MN04} A.~A. Makhnev and V.~V. Nosov, \href{https://doi.org/10.1070/SM2004v195n03ABEH000808}{On automorphisms of strongly regular graphs with $\lambda=0$, $\mu=2$}, \emph{Sb. Math.} 195 (2004), 347--367.
+\bibitem{Nak01} N.~Nakagawa, \href{https://doi.org/10.14492/hokmj/1350911961}{On strongly regular graphs with parameters $(k,0,2)$ and their antipodal double covers}, \emph{Hokkaido Math. J.} 30 (2001), 431--450.
+\bibitem{Nos16} V.~V. Nosov, \href{https://doi.org/10.22405/2226-8383-2016-17-3-178-185}{On automorphisms of strongly regular graph with the parameters $(1276,50,0,2)$}, \emph{Chebyshevskii Sb.} 17 (2016), no.~3, 178--185.
 \bibitem{PX93} C.~E. Praeger and M.~Y. Xu, \href{https://doi.org/10.1006/jctb.1993.1068}{Vertex-primitive graphs of order a product of two distinct primes}, \emph{J. Combin. Theory Ser. B} 59 (1993), 245--266.
 \bibitem{Tsi19} L.~Yu. Tsiovkina, \href{https://doi.org/10.1134/S0001434619010115}{On the automorphism group of an antipodal tight graph of diameter $4$ with parameters $(5,7,r)$}, \emph{Math. Notes} 105 (2019), 104--114.
 \bibitem{Wil84} H.~A. Wilbrink, On the $(99,14,1,2)$ strongly regular graph, in \emph{Papers dedicated to J.~J. Seidel}, EUT Report 84-WSK-03, Eindhoven, 1984, 342--355.
