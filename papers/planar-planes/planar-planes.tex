@@ -65,7 +65,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Two graphs are quantum isomorphic exactly when every planar graph has the same number of homomorphisms to both. We show that the incidence graph of $\PG(2,q)$ is determined up to isomorphism by these planar counts, so no other graph is quantum isomorphic to it. Five explicit planar graphs are enough, the largest with $32$ vertices, and for each $q$ they can be combined into one. The key is an exact formula. Among the planes of one order, the number of homomorphisms from this graph falls by exactly two for every pair of triangles in perspective for which Desargues' theorem fails. So planar counts determine the order of any plane and its number of failures. By computer, this separates the three incidence graphs of planes of order $9$ and the $13$ incidence graphs of the $22$ known planes of order $16$. Planar counts also determine the affine plane over $\F_q$. They need not be polynomials in $q$: one planar graph with $32$ vertices has a count in $\PG(2,q)$ that depends on $q$ modulo $3$. The formula and the recognition theorem for projective planes have been checked in Lean~4. We conjecture that planar counts determine every plane, and that $\PG(2,q)$ has quantum symmetry for every $q\ge3$.
+Two graphs are quantum isomorphic exactly when every planar graph has the same number of homomorphisms to both. We show that the incidence graph of $\PG(2,q)$ is determined up to isomorphism by these planar counts, so no other graph is quantum isomorphic to it. Five explicit planar graphs are enough, the largest with $32$ vertices, and for each $q$ they can be combined into one. The key is an exact formula. Among the planes of one order, the number of homomorphisms from this graph falls by exactly two for every pair of triangles in perspective for which Desargues' theorem fails. So planar counts determine the order of any plane and its number of failures. By computer, this separates the three incidence graphs of planes of order $9$ and the $13$ incidence graphs of the $22$ known planes of order $16$. Planar counts also determine the affine plane over $\F_q$. They need not be polynomials in $q$: one planar graph with $32$ vertices has a count in $\PG(2,q)$ that depends on $q$ modulo $3$. The formula and the recognition theorem for projective planes have been checked in Lean~4. An earlier version conjectured that $\PG(2,q)$ has quantum symmetry for every $q\ge3$. That is false: no finite projective plane has quantum symmetry. Section~\ref{sec:sym} explains why. It also states that planar counts determine every finite plane up to duality, which was a conjecture here. Both statements now have proofs, checked in Lean~4, in Working Paper No.~45.
 \end{abstract}
 
 \section{Introduction}
@@ -306,31 +306,39 @@ $16$ & Johnson* & $94{,}536{,}211{,}200$ & $8.4\%$\\
 \caption{The number of Desargues configurations, and the share of the pairs of triangles in perspective for which Desargues' theorem holds. A star marks a plane that is not self-dual. Its dual has the same number. Names of planes follow \cite{Moo}.}\label{tab:sixteen}
 \end{table}
 
-\begin{conjecture}\label{con:iso}
-If two projective planes have quantum isomorphic incidence graphs, then the graphs are isomorphic.
-\end{conjecture}
+Earlier versions conjectured here that two projective planes with quantum isomorphic incidence graphs have isomorphic incidence graphs. This is now a theorem, see Section~\ref{sec:sym}.
 
 Larger planar graphs give further invariants. The same reduction applied to them produces counts of other configurations.
 
-\section{Quantum symmetry}
+\section{Quantum symmetry: a correction}\label{sec:sym}
 
 Let $G$ be a graph, and consider planar graphs $F$ drawn in a disc with four marked vertices on its boundary, in the cyclic order $x,y,z,w$. Repeated marks are allowed. Each such $F$ defines a \emph{planar pattern}, the function that gives the number of homomorphisms from $F$ to $G$ with prescribed images of the marked vertices. The \emph{swap} is the function that is $1$ when $x=z$ and $y=w$, and $0$ otherwise. By \cite[Theorem~6.8]{MR20}, $G$ has quantum symmetry if and only if the swap is not a linear combination of planar patterns.
 
-Moore graphs of diameter two have no quantum symmetry \cite{Sch20}, and neither does the incidence graph of $\PG(2,2)$. We expect the other classical planes to behave differently.
+Earlier versions of this note conjectured that for $q\ge3$, on the points of one line, every planar pattern is a linear combination of the $14$ functions that record a noncrossing partition of $x,y,z,w$ into equal points, and that $\PG(2,q)$ therefore has quantum symmetry. \textbf{Both conjectures are false for every $q\ge3$}, by the following theorem.
 
-\begin{conjecture}\label{con:sym}
-Let $q\ge3$, and let $\ell$ be a line of $\PG(2,q)$. Restricted to points of $\ell$, every planar pattern is a linear combination of the functions that record a noncrossing partition of $x,y,z,w$ into equal points.
-\end{conjecture}
+\begin{theorem}\label{thm:all}
+No finite projective plane has an incidence graph with quantum symmetry. If two finite projective planes have quantum isomorphic incidence graphs, then the graphs are isomorphic.
+\end{theorem}
 
-There are $15$ partitions of four marks, and the swap belongs to the only crossing one. On a set of at least four points the $15$ functions are linearly independent. So Conjecture~\ref{con:sym} implies that the incidence graph of $\PG(2,q)$ has quantum symmetry for every $q\ge3$. The line $\ell$ has only three points when $q=2$, and there the argument fails, in agreement with Schmidt's theorem.
+So planar counts determine every finite projective plane up to duality. The proof is in Working Paper No.~45 in this series \cite{E45}. Both statements have been checked in Lean~4 for all finite projective planes, with no assumption and with the definition of quantum isomorphism by projections in a $C^*$-algebra. The theorem of Man\v{c}inska and Roberson, which translates this into planar counts, is not in Lean.
 
-Conjecture~\ref{con:sym} also says that planar patterns cannot see the cross-ratio of four points on a line. For a pattern $f$ and distinct points $a,b,c,d$ of $\ell$ it implies
+The reason the conjectures fail is as follows. A point strand and a line strand of a planar pattern may cross when the point is on the line, because of Lemma~\ref{lem:red}(c). So several points of a line $\ell$ can be moved together through a chain of projections from $\ell$ back to $\ell$. On four marks this shows that, for each $t$, the function
+\[
+T_t(x,y,z,w)=\#\{g\in\mathrm{PGL}(2,q): g\text{ has exactly }t\text{ fixed points on }\ell,\ gx=w,\ gy=z\}
+\]
+is a linear combination of planar patterns, when all marks are on $\ell$. In two cases this already gives the swap. For distinct points $a,b,c,d$ of $\ell$, every noncrossing partition satisfies
 \begin{equation}\label{eq:test}
-f(a,b,a,b)-f(a,b,a,d)-f(a,b,c,b)+f(a,b,c,d)=0 .
+f(a,b,a,b)-f(a,b,a,d)-f(a,b,c,b)+f(a,b,c,d)=0 ,
 \end{equation}
-For the swap the left side is $1$. So if \eqref{eq:test} holds for all planar patterns, the swap is not a combination of them, and the plane has quantum symmetry.
+and for the swap the left side is $1$. So the swap is not a combination of noncrossing partitions.
+\begin{itemize}
+\item For $q=3$ the eight maps with one fixed point are the $3$-cycles on the four points of $\ell$. For $f=T_1$ the left side of \eqref{eq:test} is $0-1-1+0=-2$. The functions that do not change under all permutations of $\ell$ have dimension $15$, so $T_1$ and the noncrossing partitions span all of them, and the swap is one.
+\item For even $q$ the maps with one fixed point are the involutions. Here $q-1$ of them exchange two given points, none sends $(a,b)$ to $(d,a)$ or to $(b,c)$ when $d\ne b$ and $c\ne a$, and exactly one sends $(a,b)$ to $(d,c)$. So $T_1$ is $q$ times the swap plus a combination of noncrossing partitions.
+\end{itemize}
 
-We tested \eqref{eq:test} on random pieces of planar $3$-regular graphs with six square faces and hexagons otherwise, with $32$ to $48$ vertices before cutting. There were $924$ tests for $q=3$, $223$ for $q=4$ and $136$ for $q=5$, and no failure. For $q=4$ and $q=5$ we also varied the fourth of four distinct collinear points, and the value never changed. As a control, we exchanged two random edges in each pattern first, which allows nonplanar graphs. Then $113$ of $861$ tests failed for $q=3$. These tests are evidence and not a proof.
+The earlier version tested \eqref{eq:test} on $1{,}283$ random pieces of planar $3$-regular graphs with six square faces and hexagons otherwise, and saw no failure. The patterns behind $T_1$ have many more squares, so those tests did not reach them.
+
+The proof for all planes uses less. Chains of projections from $\ell$ to $\ell$ can fix two points of $\ell$ and move any third point to any fourth. This classical fact, applied to the marks $(a,b,c,a)$ and $(a,b,a,c)$, is enough.
 
 \section{A count that is not a polynomial}\label{sec:poly}
 
@@ -403,6 +411,8 @@ These programs are supplied with this note.
 \bibitem{BM07} G.~Brinkmann and B.~D. McKay, Fast generation of planar graphs, \emph{MATCH Commun. Math. Comput. Chem.} 58 (2007), 323--357.
 \bibitem{CM24} A.~Chan and W.~J. Martin, \href{https://arxiv.org/abs/2209.04581}{Quantum isomorphism of graphs from association schemes}, \emph{J. Combin. Theory Ser. B} 164 (2024), 340--363.
 \bibitem{ERS66} P.~Erd\H{o}s, A.~R\'enyi and V.~T. S\'os, On a problem of graph theory, \emph{Studia Sci. Math. Hungar.} 1 (1966), 215--235.
+\bibitem{E45} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/planes-and-spaces}{Planar graphs tell projective planes apart, but not projective spaces}, Working Paper No.~45 in this series, 2027.
+
 \bibitem{FP23} S.~Fomin and P.~Pylyavskyy, \href{https://arxiv.org/abs/2305.07728}{Incidences and tilings}, arXiv:2305.07728.
 \bibitem{Izo26} A.~Izosimov, \href{https://arxiv.org/abs/2603.00288}{Surface topology and incidence theorems over division rings}, arXiv:2603.00288.
 \bibitem{LKT91} C.~W.~H. Lam, G.~Kolesova and L.~Thiel, \href{https://doi.org/10.1016/0012-365X(91)90280-F}{A computer search for finite projective planes of order $9$}, \emph{Discrete Math.} 92 (1991), 187--195.
