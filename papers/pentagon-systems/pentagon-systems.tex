@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 14}
 \fancyhead[R]{\small\sffamily\color{ink}Five-cycles in the Hoffman--Singleton graph}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -60,7 +60,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A graph of girth $m$ is called polygonal if it has a set of $m$-cycles such that every path with two edges lies in exactly one of them. The Petersen graph is known to be polygonal. We show that the Hoffman--Singleton graph is not, by counting modulo three. If every path with two edges lies in exactly $\lambda$ chosen $5$-cycles, then $3$ divides $\lambda$, and $\lambda=3$ occurs. If a Petersen subgraph is deleted from the Hoffman--Singleton graph, the remaining $6$-regular graph on $40$ vertices is polygonal. We have seen only the first two pages of the main survey of polygonal graphs, so these results may already be known.
+A graph of girth $m$ is called polygonal if it has a set of $m$-cycles such that every path with two edges lies in exactly one of them. The Petersen graph is known to be polygonal. We show that the Hoffman--Singleton graph is not, by counting modulo three. If every path with two edges lies in exactly $\lambda$ chosen $5$-cycles, then $3$ divides $\lambda$, and $\lambda=3$ occurs. The same count applies to every cover of the graph whose degree is not divisible by three, which gives infinitely many $7$-regular graphs without such a set of $5$-cycles. If a Petersen subgraph is deleted from the Hoffman--Singleton graph, the remaining $6$-regular graph on $40$ vertices is polygonal, and we give a set of $5$-cycles by a formula. These results have been proved in Lean~4 with Mathlib. We have seen only the first two pages of the main survey of polygonal graphs, so these results may already be known.
 \end{abstract}
 
 \section{Results}
@@ -79,11 +79,19 @@ The Hoffman--Singleton graph has no set of Petersen subgraphs such that every pa
 
 Such a set would have $35$ members, and at each vertex it would give a Fano plane on the seven neighbours.
 
+A \emph{cover of degree $n$} of a graph $G$ is a graph $H$ with a map $f$ from its vertices to those of $G$ which takes every value exactly $n$ times, and which for each vertex $v$ of $H$ is a bijection from the neighbours of $v$ to the neighbours of $f(v)$.
+
+\begin{theorem}\label{thm:cover}
+Let $H$ be a cover of degree $n$ of the Hoffman--Singleton graph, where $3$ does not divide $n$. Let $\mathcal C$ be a collection of $5$-cycles of $H$, possibly with repeats, such that every path lies in exactly $\lambda$ members of $\mathcal C$. Then $3$ divides $\lambda$. In particular, no set of $5$-cycles of $H$ contains every path exactly once.
+\end{theorem}
+
+The Hoffman--Singleton graph has connected covers of every degree, since it is connected and has cycles. So there are infinitely many connected graphs of this kind, all of degree $7$ and girth at least $5$.
+
 \begin{theorem}\label{thm:forty}
 Delete the vertices of a Petersen subgraph from the Hoffman--Singleton graph. The remaining graph has $40$ vertices and degree $6$, and it is polygonal.
 \end{theorem}
 
-Forty is the least number of vertices for a graph of degree $6$ and girth $5$ \cite{EJ}. Seress suggested determining the pairs $(r,m)$ for which an $r$-regular polygonal graph of girth $m$ exists \cite[p.~180]{Ser08}. The pair $(6,5)$ was already known to occur, through the Perkel graph on $57$ vertices. Theorem~\ref{thm:forty} gives an example of the least possible order. For the pair $(7,5)$ the smallest graph of degree $7$ and girth $5$ is the Hoffman--Singleton graph, and Theorem~\ref{thm:main} rules it out. We do not know whether a larger one exists.
+Forty is the least number of vertices for a graph of degree $6$ and girth $5$ \cite{EJ}. Seress suggested determining the pairs $(r,m)$ for which an $r$-regular polygonal graph of girth $m$ exists \cite[p.~180]{Ser08}. The pair $(6,5)$ was already known to occur, through the Perkel graph on $57$ vertices. Theorem~\ref{thm:forty} gives an example of the least possible order. For the pair $(7,5)$ the smallest graph of degree $7$ and girth $5$ is the Hoffman--Singleton graph, and Theorem~\ref{thm:main} rules it out. We do not know whether a larger one exists. By Theorem~\ref{thm:cover}, if it is a cover of the Hoffman--Singleton graph then its degree as a cover is divisible by $3$, so it has at least $150$ vertices.
 
 \medskip\noindent\textbf{What we have not checked.} Theorem~\ref{thm:main} is short, and polygonal graphs have been studied since the 1970s. We found no mention of the Hoffman--Singleton graph or of the $40$-vertex graph among the examples in Perkel's paper \cite{Per79} or in Brouwer's list \cite{Bro}. Of the survey by Seress \cite{Ser08}, which has ten pages, we have seen only the first two, pages 179 and 180. They do not mention either graph. Swartz's thesis \cite{Swa09} summarises the survey, including its table of examples built by one algebraic method, and neither graph appears there. The other eight pages of the survey could still contain these results. Whether they are new is therefore not settled, and we make no claim that they are. Corrections are welcome.
 
@@ -110,17 +118,45 @@ For $\lambda=3$, the file \texttt{systems.json} lists $630$ different $5$-cycles
 In each Petersen subgraph of the set, choose six $5$-cycles of that subgraph which contain each of its paths once. Together they would contain each path of the Hoffman--Singleton graph exactly once, contradicting Theorem~\ref{thm:main}.
 \end{proof}
 
+\section{Covers}
+
+Lemma~\ref{lem:cross} and the count use very little about the graph. Let the vertices of a finite graph be divided into two halves so that no $5$-cycle has exactly one vertex in its half. Then every $5$-cycle has no crossing path or exactly three, by the last paragraph of the proof of the lemma. If every path lies in exactly $\lambda$ members of a collection of $5$-cycles, then $3$ divides $\lambda T$, where $T$ is the number of crossing paths.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+Put a vertex $v$ of $H$ in the half of $f(v)$. Two neighbours of the same vertex of $H$ have different images, and so do two adjacent vertices. So $f$ maps every $5$-cycle of $H$ to a $5$-cycle of the Hoffman--Singleton graph, and by the proof of Lemma~\ref{lem:cross} no $5$-cycle of $H$ has exactly one vertex in its half. Each crossing path of the Hoffman--Singleton graph is the image of exactly $n$ crossing paths of $H$. So $T=500n$, and $3$ divides $500n\lambda$.
+\end{proof}
+
 \section{The graph on 40 vertices}
 
 In a Petersen subgraph $P$ two nonadjacent vertices have their common neighbour inside $P$. So a vertex outside $P$ has at most one neighbour in $P$. Each vertex of $P$ has four neighbours outside, which gives $40$ edges to the $40$ outside vertices. Every outside vertex therefore has exactly one neighbour in $P$, and the remaining graph $H$ has degree $6$. The automorphism group of the Hoffman--Singleton graph is transitive on its Petersen subgraphs \cite{Haf03}, so $H$ does not depend on the choice of $P$.
 
 The graph $H$ has $40\cdot15=600$ paths, so a suitable set must consist of $120$ of its $5$-cycles. The file \texttt{systems.json} lists two such sets, and the script checks directly that every path lies in exactly one member. This proves Theorem~\ref{thm:forty}.
 
+There is also a description by a formula. In Robertson's construction the vertices are points $(x,y)$ and lines $[m,b]$ with coordinates in $\mathbb Z_5$. The point $(x,y)$ is adjacent to $(x,y\pm1)$ and to the lines $[m,mx+y]$, and the line $[m,b]$ is adjacent to $[m,b\pm2]$. The points with $x=0$ and the lines with $m=0$ form a Petersen subgraph, so $H$ consists of the points with $x\ne0$ and the lines with $m\neq0$. For $a\ne0$ and any $t$ the map
+\[
+(x,y)\mapsto(ax,\,a^2y+t),\qquad [m,b]\mapsto[am,\,a^2b+t]
+\]
+is an automorphism of $H$. The images of the following six $5$-cycles under these $20$ maps are $120$ different $5$-cycles, and every path of $H$ lies in exactly one of them.
+\[
+\begin{array}{@{}lllll@{}}
+(1,0)&(1,1)&(1,2)&[2,4]&[2,2]\\
+(1,0)&(1,1)&[1,2]&(3,4)&[3,3]\\
+(1,0)&(1,1)&[3,4]&(4,2)&[1,1]\\
+(1,0)&(1,1)&[4,0]&[4,2]&[4,4]\\
+(1,0)&[1,1]&[1,3]&(2,1)&[4,4]\\
+(1,0)&[1,1]&[1,4]&(2,2)&[3,3]
+\end{array}
+\]
+
 \begin{proposition}[by computer]\label{prop:fourteen}
 The graph $H$ has exactly $14$ such sets. Its automorphism group has order $480$. Two of the sets have a symmetry group of order $240$, which is transitive on the vertices, on the edges and on the $120$ chosen $5$-cycles. The other $12$ have a symmetry group of order $40$, which is transitive on the vertices.
 \end{proposition}
 
 The script finds all $14$ sets by a complete search.
+
+\section{Lean proofs}
+
+The directory \texttt{lean} has a proof in Lean~4 with Mathlib of Theorem~\ref{thm:main}, in the form that a collection exists for $\lambda$ if and only if $3$ divides $\lambda$, of Corollary~\ref{cor:petersen}, of Theorem~\ref{thm:cover}, and of Theorem~\ref{thm:forty} for the Petersen subgraph and the formula above. Only Lean's three standard axioms are used. That all Petersen subgraphs are equivalent, that covers of every degree exist, and Proposition~\ref{prop:fourteen} are not in Lean. The first version of this note, of 1 January 2027, did not have Theorem~\ref{thm:cover} or the formula. Both were found during the formalisation.
 
 \section{Degree 57}
 

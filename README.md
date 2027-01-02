@@ -12,14 +12,14 @@ AI generated all the research, proofs, code and writing in this collection. The 
 
 [The problem in ten vertices](notes/first-steps.md) explains the counting argument using the Petersen graph. It then shows why the same question at degree 57 leads to a matrix with just three eigenvalues.
 
-For a concrete result, start with [paper 2](papers/potential-subgraphs/potential-subgraphs.pdf). A 22-branch example passes a numerical test on its eigenvalues. Yet there are just **224** ways to attach an outside leaf to all 22 branches. A full graph would need **at least 1,960**.
+For a concrete result, start with [paper 2](papers/potential-subgraphs/potential-subgraphs.pdf). A 22-branch example passes a numerical test on its eigenvalues. Yet there are just **224** ways to attach an outside leaf to all 22 branches. A full graph would need **at least 1,960**. One badly placed pair of leaves is already enough to rule it out.
 
 ## Working papers
 
 | Paper | Main question | Files |
 |---|---|---|
 | 1. Petersen subgraphs and parity | Could every six-cycle lie in a Petersen subgraph? | [PDF](papers/petersen-parity/petersen-parity.pdf) · [Source and checks](papers/petersen-parity/) · [Lean proof](papers/petersen-parity/lean/) |
-| 2. Potential subgraphs | Which local constructions can we rule out as pieces of a full graph? | [PDF](papers/potential-subgraphs/potential-subgraphs.pdf) · [Source and checks](papers/potential-subgraphs/) |
+| 2. Potential subgraphs | Which local constructions can we rule out as pieces of a full graph? | [PDF](papers/potential-subgraphs/potential-subgraphs.pdf) · [Source and checks](papers/potential-subgraphs/) · [Lean proof](papers/potential-subgraphs/lean/) |
 | 3. The critical group | What would the Laplacian rank modulo five determine? Includes an exact sequence for strongly regular graphs. | [PDF](papers/critical-group/critical-group.pdf) · [Source and checks](papers/critical-group/) · [Lean proof](papers/critical-group/lean/) |
 | 4. Rank bounds | How small could the ranks in characteristics three and five be? | [PDF](papers/rank-bounds/rank-bounds.pdf) · [Source and checks](papers/rank-bounds/) · [Lean proof](papers/rank-bounds/lean/) |
 | 5. A planar formula for the swap | How can counts of planar patterns give the counts of all patterns? | [PDF](papers/planar-swap/planar-swap.pdf) · [Source and checks](papers/planar-swap/) · [Lean proof](papers/planar-swap/lean/) |
@@ -45,7 +45,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 10. Distances between projective planes | How few incidences can change to turn one projective plane into a different one? | [PDF](papers/projective-planes/projective-planes.pdf) · [Source and checks](papers/projective-planes/) · [Lean proof](papers/projective-planes/lean/) |
 | 11. Planar graphs and projective planes | Which projective planes can be recognised by counting maps from planar graphs? | [PDF](papers/planar-planes/planar-planes.pdf) · [Source and checks](papers/planar-planes/) |
 | 13. Close strongly regular graphs | How few edges can change to turn one strongly regular graph into another with the same parameters? | [PDF](papers/close-graphs/close-graphs.pdf) · [Source and checks](papers/close-graphs/) · [Lean proof](papers/close-graphs/lean/) |
-| 14. Five-cycles in the Hoffman–Singleton graph | Can some of its 5-cycles use every two-edge path exactly once? We have not settled whether the answer is already known. | [PDF](papers/pentagon-systems/pentagon-systems.pdf) · [Source and checks](papers/pentagon-systems/) |
+| 14. Five-cycles in the Hoffman–Singleton graph | Can some of its 5-cycles use every two-edge path exactly once? We have not settled whether the answer is already known. | [PDF](papers/pentagon-systems/pentagon-systems.pdf) · [Source and checks](papers/pentagon-systems/) · [Lean proof](papers/pentagon-systems/lean/) |
 | 15. Independent sets just below the Hoffman bound | When must the largest independent set in a strongly regular graph be smaller than the standard limits allow? | [PDF](papers/independent-sets/independent-sets.pdf) · [Source and checks](papers/independent-sets/) · [Lean proof](papers/independent-sets/lean/) |
 | 16. Graphs that take turns | What if several graphs take turns, each joining the pairs with no common neighbour in the one before? | [PDF](papers/alternating-graphs/alternating-graphs.pdf) · [Source and checks](papers/alternating-graphs/) · [Lean proof](papers/alternating-graphs/lean/) |
 | 17. Automorphisms of order two | When must a symmetry of order two of a strongly regular graph fix a vertex? And which groups can give such a graph? | [PDF](papers/order-two/order-two.pdf) · [Source and checks](papers/order-two/) · [Lean proof](papers/order-two/lean/) |

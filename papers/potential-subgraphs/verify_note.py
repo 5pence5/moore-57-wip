@@ -6,6 +6,7 @@ Leaf h of branch q has number 56q+h.  Graphs are built from the text of the note
 """
 
 import json
+import re
 import sys
 from itertools import combinations
 from pathlib import Path
@@ -140,8 +141,8 @@ def is_potential(adj, name):
     return full
 
 
-def transversals(adj, start):
-    """number of transversals containing the leaf `start`"""
+def transversals(adj, *start):
+    """number of transversals containing the given leaves"""
     t = len(adj) // 56
     allowed = []
     for v in range(len(adj)):
@@ -164,7 +165,30 @@ def transversals(adj, start):
             tot += rec(rest, mask & allowed[low.bit_length() - 1])
         return tot
 
-    return rec(frozenset(range(t)) - {start // 56}, allowed[start])
+    mask = (1 << len(adj)) - 1
+    for v in start:
+        mask &= allowed[v]
+    return rec(frozenset(range(t)) - {v // 56 for v in start}, mask)
+
+
+def check_pair(adj, x, y, name):
+    """two leaves that are far apart and lie in no common transversal"""
+    assert y not in adj[x] and not adj[x] & adj[y]
+    assert transversals(adj, x, y) == 0
+    print(
+        f"{name}: leaf {x % 56} of branch {x // 56} and leaf {y % 56} of branch {y // 56}"
+        " are in no common transversal"
+    )
+
+
+def check_lean_table(adj, n):
+    """the table of translations in the Lean file describes the same graph"""
+    path = Path(__file__).parent / "lean" / "PotentialSubgraphs" / f"X{n}.lean"
+    u = int(re.search(rf"def u{n} : ℕ := (0x[0-9a-f]+)", path.read_text(encoding="utf-8"))[1], 16)
+    for v, nb in enumerate(adj):
+        q, h = divmod(v, 56)
+        assert nb == {56 * r + add(h, u >> 6 * (n * q + r) & 63) for r in range(n) if r != q}
+    print(f"X{n}: the Lean file has the same graph")
 
 
 def quad(full, f):
@@ -185,6 +209,8 @@ print("X23: zero-sum f with f'Af - 7|f|^2 = 448, so X23 embeds in no Moore graph
 n = transversals(a23, 0)
 print("X23: transversals through leaf 0:", n)
 assert n == 0
+check_pair(a23, 56 * 2, 56 * 15 + 11, "X23")
+check_lean_table(a23, 23)
 
 # semiplane
 a30 = semiplane()
@@ -215,4 +241,6 @@ assert -7.884 <= rest[0] <= rest[-1] <= 6.985
 n = transversals(a22, 0)
 print(f"X22: transversals through leaf 0: {n}; total {56 * n}; needed {56 * 35}")
 assert n == 4
+check_pair(a22, 56 * 2, 56 * 20 + 20, "X22")
+check_lean_table(a22, 22)
 print("ALL CHECKS PASSED")
