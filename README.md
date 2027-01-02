@@ -41,7 +41,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 49, 50 and 48, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 49, 50 and 48, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
