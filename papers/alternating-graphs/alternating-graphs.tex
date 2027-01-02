@@ -58,7 +58,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The degree $4$ solution sits inside the projective plane of order $4$, and we show that no solution of degree $7$ or more comes from a plane of similar order in this way. We also confirm a remark of the same authors on the possible numbers of vertices.
+A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. If every vertex is in the same number of triangles, for example if the symmetries move any vertex to any other, then the two graphs are one Moore graph, or the degree is $993$. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The degree $4$ solution sits inside the projective plane of order $4$, and we show that no solution of degree $7$ or more comes from a plane of similar order in this way. We also confirm a remark of the same authors on the possible numbers of vertices.
 \end{abstract}
 
 \section{Introduction}
@@ -86,6 +86,12 @@ Let $k\ge2$, and suppose that \eqref{eq:main} has a proper solution.
 \begin{theorem}\label{thm:even}
 Let $k$ be even and let $N,M$ be the two graphs of a solution with $m=2$. Then $N$ and $M$ have the same spectrum: $k$ once, each root of $x^2+x=k-1$ with multiplicity $k(k+2)/4$, and each root of $x^2-x=k-2$ with multiplicity $k(k-2)/4$. Each graph has exactly $k(k-2)(4k-7)/24$ triangles, and they have exactly $5k(3k-2)/8$ edges in common.
 \end{theorem}
+
+\begin{theorem}\label{thm:same}
+Let $N,M$ be the two graphs of a solution with $m=2$, of any degree $k\ge2$, and suppose that every vertex is in exactly $c$ triangles of $N$. Then either $N=M$ is a Moore graph and $k\in\{2,3,7,57\}$, or $k=993$ and $c=183$.
+\end{theorem}
+
+In particular, the conclusion holds if $N$ is vertex-transitive. Here $N=M$ is allowed, so the theorem contains the degrees of Hoffman and Singleton as the case $c=0$. We do not know whether degree $993$ occurs.
 
 \begin{theorem}[computer-assisted]\label{thm:comp}
 For $k=5$, equation \eqref{eq:main} has no solution for any $m$. For $k=6$ it has none with $m=2$.
@@ -154,23 +160,52 @@ The plane has $Q^2+Q+1$ points, and each has at most $Q+1$ neighbours. So $Q\ge 
 \begin{equation}\label{eq:plane}
 (k^2+1)(Q+1-k)-a\le3(Q^2+Q-k^2),
 \end{equation}
-where $a$ is the number of absolute points that remain. Baer \cite{Baer46} proved that a polarity has at most $Q^{3/2}+1$ absolute points. For $Q=k$ this gives $k-\sqrt k\le3$, so $k\le5$.
+where $a$ is the number of absolute points that remain. By a theorem of Seib \cite{Seib70}, a polarity has at most $Q^{3/2}+1$ absolute points. Here is a short proof. If $x$ and $y$ are absolute and $y$ is on the polar line of $x$, both polar lines contain $x$ and $y$, so $x=y$. So each of the $b$ absolute points is the only one on its own polar line, and the other $Q^2+Q+1-b$ lines contain absolute points $bQ$ times. Any two points share one line, so Cauchy's inequality gives $(bQ)^2\le(Q^2+Q+1-b)\,b(Q+b-1)$, which is $(b-1)^2\le Q^3$. For $Q=k$ this gives $k-\sqrt k\le3$, so $k\le5$.
 
-Let $Q=k+t$ with $t\ge1$. With $a\le k^2+1$, \eqref{eq:plane} gives $k^2\le 6k+3t+3k/t+2$. The right side is convex in $t$. For $k\ge10$ it is less than $k^2$ at $t=1$ and at $t=k^2/3-2k-2$, and so at every $t$ between. For $k=7,8,9$, \eqref{eq:plane} and Baer's bound fail for $k\le Q\le8$, $12$ and $16$.
+Let $Q=k+t$ with $t\ge1$. With $a\le k^2+1$, \eqref{eq:plane} gives $k^2\le 6k+3t+3k/t+2$. The right side is convex in $t$. For $k\ge10$ it is less than $k^2$ at $t=1$ and at $t=k^2/3-2k-2$, and so at every $t$ between. For $k=7,8,9$, \eqref{eq:plane} and Seib's bound fail for $k\le Q\le8$, $12$ and $16$.
 \end{proof}
 
 So a solution of larger degree would have to be a dense graph without $4$-cycles of a different kind.
 
 \section{Symmetries}
 
-\begin{proposition}\label{prop:sym}
-Let $k$ be even, let $N,M$ be the two graphs of a solution with $m=2$, and let $\tau$ be an automorphism of $N$ of odd prime order $p$. If neither $4k-3$ nor $4k-7$ is a square in $\mathbb Q(\zeta_p)$, where $\zeta_p$ is a primitive $p$-th root of unity, then $\tau$ fixes an odd number of vertices. In particular it fixes at least one.
-\end{proposition}
-\begin{proof}
-Let $f$ be the number of fixed vertices. The other orbits have length $p$. So the eigenspace of the permutation matrix of $\tau$ for $\zeta_p$ has dimension $(k^2+1-f)/p$. It is defined over $\mathbb Q(\zeta_p)$, and $N$ acts on it. The eigenvalues of $N$ there are roots of $x^2+x=k-1$ or $x^2-x=k-2$, as the all-ones vector is fixed by $\tau$. Both polynomials are irreducible over $\mathbb Q(\zeta_p)$, so the dimension is even. As $k^2+1$ is odd, so is $f$.
+We first prove Theorem~\ref{thm:same}, which applies when there are many symmetries, and then look at single ones.
+
+\begin{proof}[Proof of Theorem~\ref{thm:same}]
+Put $n=k^2+1$ and $E=N-M$. Since $M=(k-1)I+J-N^2$, we have $\operatorname{tr}NM=kn-\operatorname{tr}N^3=kn-2nc$, and so $\operatorname{tr}E^2=4nc$. As $\operatorname{tr}NM\ge0$, we have $2c\le k$. As in the proof of Theorem~\ref{thm:even}, $E^2=(4k-7)P$ for a projection $P$ with $\operatorname{tr}NP=\frac12\operatorname{tr}P$. On the image of $P$ we have $(2N-1)^2=4k-7$ and $2N-1$ has trace $0$, so $\operatorname{tr}P=2w$, where $w$ is the multiplicity of each root of $x^2-x=k-2$. Therefore
+\begin{equation}\label{eq:w}
+w(4k-7)=2nc.
+\end{equation}
+If $c=0$, then $E=0$ and $N=M$.
+
+\emph{Suppose that $4k-3$ is not a square.} The trace argument for Theorem~\ref{thm:even} applies and gives $8nc=k(k-2)(4k-7)=(4k-15)n+10k+15$. So $k^2+1$ divides $10k+15$. Then $k\le11$, and the only such $k\ge2$ for which $4k-3$ is not a square is $2$. There $c=0$.
+
+\emph{Suppose that $4k-3=D^2$ with $D>0$.} As $16n=(4k-7)(4k+7)+65$ and $4k-7$ is odd, \eqref{eq:w} shows that $4k-7$ divides $65c$. Write $65c=(4k-7)i$, so that $65w=2ni$. From $2c\le k$ and $k\ge3$ we get $2i(4k-7)\le65k$, so $i<20$. On the kernel of $P$ in $W$ the eigenvalues are $(D-1)/2$ and $-(D+1)/2$. Let $a,b$ be their multiplicities. Then $a+b=k^2-2w$, and $\operatorname{tr}N=0$ gives
+\[
+(a-b)D=k^2-2k-4w .
+\]
+Multiply by $16$ and use $4k=D^2+3$. Modulo $D$ this says that $D$ divides $15+64w$. Multiplying by $65$ and using $65w=2ni$ and $16n\equiv25$, we find that $D$ divides $975+200i$. So there are finitely many possibilities. If $i=0$, then $c=w=0$ and $D$ divides $15$, so $k\in\{3,7,57\}$. If $1\le i<20$, the only pair for which $D$ divides $975+200i$, $65$ divides $(4k-7)i$ and $2c\le k$ is $i=3$, $D=63$. Then $k=993$ and $c=183$.
 \end{proof}
 
-The number $4k-7$ is a square exactly for $k=a^2-a+2$, that is for $k=2,4,8,14,22,\dots$ The solution of degree $4$ has an automorphism of order $3$ with two fixed vertices, so the condition is needed. Degrees $8$ and $14$ are then natural places to look for another solution with symmetry.
+In the remaining case $n=986050$. Each vertex would be in $183$ triangles of each graph and on $627$ common edges. Apart from $993$, the eigenvalues would be $31$ and $-32$ with multiplicities $406925$ and $397084$, and $(1\pm\sqrt{3965})/2$, each with multiplicity $91020$. So for two graphs with this symmetry, degree $993$ stands where degree $57$ stands for one.
+
+For even $k$ there is a little more.
+
+\begin{proposition}\label{prop:orbits}
+Let $k$ be even, and let a group of automorphisms of $N$ have all its orbits of length divisible by $d$. Then $d$ divides $65$. So an automorphism of prime order that fixes no vertex has order $5$ or $13$.
+\end{proposition}
+\begin{proof}
+Vertices of one orbit are in equally many triangles. So $d$ divides $n$ and $3t$, where $t$ is the number of triangles. By Theorem~\ref{thm:even}, $24t=(4k-15)n+10k+15$. So $d$ divides $10k+15$, and also $20n-(2k-3)(10k+15)=65$.
+\end{proof}
+
+\begin{proposition}\label{prop:sym}
+Let $N,M$ be the two graphs of a solution with $m=2$, and let $\tau$ be an automorphism of $N$ of prime order $p$ with an odd number of orbits of length $p$. Then $4k-3$ or $4k-7$ is a square, or $p\equiv1\pmod4$ and $p(4k-3)$ or $p(4k-7)$ is a square.
+\end{proposition}
+\begin{proof}
+Let $\zeta$ be a primitive $p$-th root of unity. The eigenspace of the permutation matrix of $\tau$ for $\zeta$ has dimension equal to the number of orbits of length $p$, which is odd. It is defined over $\mathbb Q(\zeta)$, and $N$ acts on it. It is orthogonal to the all-ones vector, which $\tau$ fixes. So it splits into a part with $(2N+1)^2=4k-3$ and a part with $(2N-1)^2=4k-7$, one of which has odd dimension. Taking determinants, $4k-3$ or $4k-7$ is a square in $\mathbb Q(\zeta)$. This field has at most one quadratic subfield, which is $\mathbb Q(\sqrt p)$ if $p\equiv1\pmod4$, and is imaginary or absent otherwise. So a positive integer that is a square in $\mathbb Q(\zeta)$ is a square, or $p$ times a square with $p\equiv1\pmod4$.
+\end{proof}
+
+If $k$ is even and $p$ is odd, the number of orbits of length $p$ is odd exactly when the number of fixed vertices is even. So apart from the listed exceptions, $\tau$ fixes an odd number of vertices, and at least one. For even $k$ the number $4k-3$ is not a square. The number $4k-7$ is a square exactly for $k=a^2-a+2$, that is for $k=2,4,8,14,22,\dots$ The solution of degree $4$ has an automorphism of order $3$ with two fixed vertices, so the condition is needed. Degrees $8$ and $14$ are then natural places to look for another solution with some symmetry.
 
 \section{Degrees 5 and 6}
 
@@ -200,14 +235,14 @@ Is there a proper solution of \eqref{eq:main} with $k\ge6$? For two graphs, the 
 Theorem~\ref{thm:deg} allows $k=57$, so these results give no information about a Moore graph of that degree.
 
 \section*{Ancillary files}
-The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}. Proposition~\ref{prop:n}, Theorems~\ref{thm:deg} and~\ref{thm:even} and Lemma~\ref{lem:far} have also been checked in Lean. Theorem~\ref{thm:plane} and Proposition~\ref{prop:sym} have not. The folder \texttt{lean} has these proofs. The computations behind Theorem~\ref{thm:comp} are not formalised.
+The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}. Every theorem, proposition and lemma here except Theorem~\ref{thm:comp} has also been checked in Lean, with the two descriptions of the solution of degree $4$. The folder \texttt{lean} has these proofs. The computations behind Theorem~\ref{thm:comp} are not formalised.
 
 \begin{thebibliography}{9}
 \bibitem{AFLN08} M.~Abreu, M.~Funk, D.~Labbate and V.~Napolitano, Configuration graphs of neighbourhood geometries, \emph{Contrib. Discrete Math.} 3 (2008), no.~1, 109--122.
 \bibitem{AFLN12} M.~Abreu, M.~J. Funk, D.~Labbate and V.~Napolitano, \href{https://doi.org/10.1016/j.laa.2012.05.029}{Invariant adjacency matrices of configuration graphs}, \emph{Linear Algebra Appl.} (2012). Preprint: \href{https://arxiv.org/abs/1002.1032}{arXiv:1002.1032}, \emph{Adjacency matrices of configuration graphs}, 2010.
-\bibitem{Baer46} R.~Baer, \href{https://doi.org/10.1090/S0002-9904-1946-08506-7}{Polarities in finite projective planes}, \emph{Bull. Amer. Math. Soc.} 52 (1946), 77--93.
 \bibitem{vDO13} E.~R. van Dam and G.~R. Omidi, \href{https://doi.org/10.1016/j.jcta.2013.01.006}{Strongly walk-regular graphs}, \emph{J. Combin. Theory Ser. A} (2013). \href{https://arxiv.org/abs/1208.3067}{arXiv:1208.3067}.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Seib70} M.~Seib, \href{https://doi.org/10.1007/BF01220887}{Unit\"are Polarit\"aten endlicher projektiver Ebenen}, \emph{Arch. Math.} 21 (1970), 103--112.
 \end{thebibliography}
 
 \end{document}
