@@ -1,0 +1,10 @@
+name = "trans"
+defaultTargets = ["Trans"]
+
+[[require]]
+name = "cops"
+path = "../../small-diameter/lean"
+
+[[lean_lib]]
+name = "Trans"
+globs = ["Trans.+"]
