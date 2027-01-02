@@ -1,5 +1,6 @@
-import Power
-open Power
-#print axioms power_branches
-#check @power_branches
-example : HasBranches 4 (4 ^ 16 + 1) := power_branches 2 16 4 le_rfl le_rfl le_rfl
+import Every.Final
+#print axioms Every.branches_of_primePow
+#print axioms Every.join
+#print axioms Every.branches_of_sieve
+#print axioms Every.branches_of_power_sieve
+#print axioms Every.branches_of_log

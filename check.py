@@ -46,7 +46,10 @@ CHECKS = {
         "papers/telling-apart/check_families.py",
         "papers/telling-apart/check_half.py",
     ),
-    "many": ("papers/many-branches/check_many.py",),
+    "many": (
+        "papers/many-branches/check_shears.py",
+        "papers/many-branches/check_join.py",
+    ),
     "robber": ("papers/telling-apart/check_robber.py",),
     "hamilton": ("papers/hamilton-cycles/check_cycles.py",),
 }

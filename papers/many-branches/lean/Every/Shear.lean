@@ -1,5 +1,5 @@
 /-
-Shears of the linear array `x_i = u + s_i v` over a field of characteristic two.
+Shears of the linear array `x_i = u + s_i v` over any field.
 `Shears.total` is formula (1) of the note, for any number of shears.
 -/
 import Mathlib
@@ -7,17 +7,9 @@ import Mathlib
 open Finset
 set_option linter.unusedSectionVars false
 
-namespace Power
+namespace Every
 
-variable {K V I : Type} [Field K] [CharP K 2] [AddCommGroup V] [Module K V]
-
-include K in
-theorem dbl (x : V) : x + x = 0 := by
-  have : ((1 : K) + 1) • x = 0 := by rw [CharTwo.add_self_eq_zero, zero_smul]
-  simpa [add_smul] using this
-
-include K in
-theorem add_add_self (x y : V) : x + y + y = x := by rw [add_assoc, dbl (K := K), add_zero]
+variable {K V I : Type} [Field K] [AddCommGroup V] [Module K V]
 
 /-- The leaf of row `(u, v)` in fibre `i`. -/
 def X (s : I → K) (i : I) (p : V × V) : V := p.1 + s i • p.2
@@ -60,18 +52,16 @@ variable [Fintype V] (s : I → K) (hs : Function.Injective s)
 include hs in
 omit [Fintype V] in
 theorem move (i j : I) (hij : i ≠ j) (p : V × V) (w : V) :
-    X s i (p.1 + (s j * (s i + s j)⁻¹) • w, p.2 + (s i + s j)⁻¹ • w) = X s i p + w ∧
-    X s j (p.1 + (s j * (s i + s j)⁻¹) • w, p.2 + (s i + s j)⁻¹ • w) = X s j p := by
-  have h0 : s i + s j ≠ 0 := fun h => hij (hs (CharTwo.add_eq_zero.1 h))
+    X s i (p.1 + (-(s j * (s i - s j)⁻¹)) • w, p.2 + (s i - s j)⁻¹ • w) = X s i p + w ∧
+    X s j (p.1 + (-(s j * (s i - s j)⁻¹)) • w, p.2 + (s i - s j)⁻¹ • w) = X s j p := by
+  have h0 : s i - s j ≠ 0 := fun h => hij (hs (sub_eq_zero.1 h))
   constructor
-  · have : (s j * (s i + s j)⁻¹) + s i * (s i + s j)⁻¹ = 1 := by field_simp; ring
+  · have : -(s j * (s i - s j)⁻¹) + s i * (s i - s j)⁻¹ = 1 := by field_simp; ring
     simp only [X, smul_add, smul_smul]
-    calc _ = p.1 + s i • p.2 + ((s j * (s i + s j)⁻¹) + s i * (s i + s j)⁻¹) • w := by
+    calc _ = p.1 + s i • p.2 + (-(s j * (s i - s j)⁻¹) + s i * (s i - s j)⁻¹) • w := by
           rw [add_smul]; abel
       _ = _ := by rw [this, one_smul]
-  · simp only [X, smul_add, smul_smul]
-    calc _ = p.1 + s j • p.2 + ((s j * (s i + s j)⁻¹) • w + (s j * (s i + s j)⁻¹) • w) := by abel
-      _ = _ := by rw [dbl (K := K), add_zero]
+  · simp only [X, smul_add, smul_smul, neg_smul]; abel
 
 open Classical in
 include hs in
@@ -79,16 +69,16 @@ include hs in
 theorem shear_one (i j : I) (hij : i ≠ j) (R : V × V → Prop) (w : V)
     (hR : ∀ p, R p → ∀ c d : K, R (p.1 + c • w, p.2 + d • w)) (f : V → V → ℤ) :
     ∑ p : V × V, (if R p then f (X s i p + w) (X s j p) - f (X s i p) (X s j p) else 0) = 0 := by
-  let c := s j * (s i + s j)⁻¹
-  let d := (s i + s j)⁻¹
-  let e : V × V → V × V := fun p => (p.1 + c • w, p.2 + d • w)
-  have ee : ∀ p, e (e p) = p := fun p =>
-    Prod.ext (add_add_self (K := K) _ _) (add_add_self (K := K) _ _)
+  let c := -(s j * (s i - s j)⁻¹)
+  let d := (s i - s j)⁻¹
+  let e : V × V ≃ V × V := Equiv.addRight (c • w, d • w)
   have h : ∑ p : V × V, (if R p then f (X s i p + w) (X s j p) else 0) =
       ∑ p : V × V, (if R p then f (X s i p) (X s j p) else 0) := by
-    refine Fintype.sum_bijective e (Function.Involutive.bijective ee) _ _ fun p => ?_
+    refine Fintype.sum_equiv e _ _ fun p => ?_
     have m := move s hs i j hij p w
-    have r : R (e p) ↔ R p := ⟨fun h => by have := hR _ h c d; rwa [show (((e p).1 + c • w, (e p).2 + d • w) : V × V) = e (e p) from rfl, ee] at this, fun h => hR p h c d⟩
+    have r : R (e p) ↔ R p := ⟨fun h => by
+      have := hR _ h (-c) (-d)
+      simpa [e] using this, fun h => hR p h c d⟩
     simp only [r]
     rw [show X s i (e p) = _ from m.1, show X s j (e p) = _ from m.2]
   rw [← sub_eq_zero, ← Finset.sum_sub_distrib] at h
@@ -154,12 +144,11 @@ theorem Shears.total (i j : I) (hij : i ≠ j) (f : V → V → ℤ) :
   refine Finset.sum_congr rfl fun m _ => ?_
   by_cases a : H.fib l = i ∧ H.fib m = j <;> simp [a]
 
-omit [Fintype V] in
 /-- Every class still contains every leaf once. -/
 theorem Shears.bij (i : I) (v : V) :
     Function.Bijective fun u => X s i (u, v) + H.phi i (u, v) := by
   classical
-  have inv : Function.Involutive fun u => u + H.phi i (u, v) := by
+  have inv : Function.LeftInverse (fun u => u - H.phi i (u, v)) (fun u => u + H.phi i (u, v)) := by
     intro u
     by_cases h : ∃ l, H.fib l = i ∧ H.R l (u, v)
     · obtain ⟨l, hl, hp⟩ := h
@@ -170,13 +159,13 @@ theorem Shears.bij (i : I) (v : V) :
       have h2 := H.closed l _ hp 1 0
       simp only [one_smul, zero_smul, add_zero] at h2
       simp only [e _ hp]
-      rw [e _ h2, add_add_self (K := K)]
+      rw [e _ h2, add_sub_cancel_right]
     · have e : H.phi i (u, v) = 0 := by
         unfold phi
         exact Finset.sum_eq_zero fun l _ => ite_eq_right fun hl => h ⟨l, hl⟩
       simp [e]
-  have := (Equiv.addRight (s i • v)).bijective.comp inv.bijective
+  have := (Equiv.addRight (s i • v)).bijective.comp (Finite.injective_iff_bijective.1 inv.injective)
   convert this using 2 with u
   simp only [X, Function.comp, Equiv.coe_addRight]; abel
 
-end Power
+end Every

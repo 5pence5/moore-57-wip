@@ -58,7 +58,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Fix a vertex of a Moore graph of diameter two and degree $k$, and look only at $t$ of its $k$ branches and at all edges that touch them. In this partial graph any two leaves in different chosen branches have exactly one path of length at most two. We show that such partial graphs exist for $k=q^e+1$ and every $t\le q$, whenever $q\ge4$ is a power of two and $e\ge16$. So at infinitely many degrees $k$ there is one with $t=(k-1)^{1/16}$ branches, although no Moore graph of any of these degrees exists. The proof changes the rows of a linear transversal design by shears. It has been checked in Lean.
+Fix a vertex of a Moore graph of diameter two and degree $k$, and look only at $t$ of its $k$ branches and at all edges that touch them. In this partial graph any two leaves in different chosen branches have exactly one path of length at most two. We show that for every large $k$ there is such a partial graph with $t\ge k^{1/40}$ branches. At infinitely many degrees there is one with $t=(k-1)^{1/5}/4$. So no argument that works at all large degrees and looks at one vertex and at most $k^{1/40}$ of its branches can exclude a Moore graph. The proof changes the rows of a linear transversal design by shears, and then joins small cases to larger ones. Versions with weaker bounds have been checked in Lean.
 \end{abstract}
 
 \section{Introduction}
@@ -71,19 +71,34 @@ A \emph{$t$-branch partial graph of degree $k$} consists of $k$ branches with $k
 
 Any $t$ branches of a Moore graph give such a partial graph. An earlier note \cite{E12} shows that three branches are possible exactly when $k=3$ or $k\ge7$. For each fixed $t$, partial graphs exist at all large $k$; this can be derived from a theorem of Barber, K\"uhn, Lo, Osthus and Taylor \cite{BKLOT} on decompositions of dense partite graphs, but gives no usable bound on $k$. Smith and Montemanni \cite{SM24} study a weaker kind of partial graph at degree $57$. Here $t$ grows with $k$.
 
-\begin{theorem}\label{thm:main}
-Let $q=2^a\ge4$ and $e\ge16$. Then for every $t\le q$ there is a $t$-branch partial graph of degree $q^e+1$.
+\begin{theorem}\label{thm:every}
+For every large $k$ and every $t\le k^{1/40}$ there is a $t$-branch partial graph of degree $k$.
 \end{theorem}
 
-With $e=16$ and $t=q$ this gives $t=(k-1)^{1/16}$. The degrees $q^e+1$ are larger than $57$, so none of them has a Moore graph. Hence no argument that looks at one vertex and at most $(k-1)^{1/16}$ of its branches can exclude all of these degrees. The theorem says nothing about $57$ itself.
+\begin{theorem}\label{thm:fifth}
+For every large power $q$ of $2$ there is a $t$-branch partial graph of degree $k=q^5+1$ with $t=q/4=\tfrac14(k-1)^{1/5}$.
+\end{theorem}
 
-The proof starts from the lines of a linear transversal design, which cover every pair of leaves once. We delete $t-1$ parallel classes to make room for the edges between the chosen branches, and repair the rest by \emph{shears}, which move one coordinate on a small set of rows. Two shears that cross in one row exchange a few covered pairs and change nothing else.
+\begin{theorem}\label{thm:main}
+Let $q=p^a$ be a prime power with $q\ge2p(p+1)$, let $e\ge6$ and $t\le q/(2p)$. Then there is a $t$-branch partial graph of degree $q^e+1$.
+\end{theorem}
 
-\section{Rows, classes and the target}
+\begin{theorem}[checked in Lean]\label{thm:lean}
+\begin{enumerate}
+\item[(a)] Let $q=p^a$ be a prime power with $a\ge2$ and $q\ne4$. Then for every $t\le q$ there is a $t$-branch partial graph of degree $q^8+1$.
+\item[(b)] Let $t\ge3$ and $k>2^{54t+105}$. Then there is a $t$-branch partial graph of degree $k$.
+\end{enumerate}
+\end{theorem}
 
-A partial graph on more branches contains one on fewer, so let $3\le t\le q$. Put $K=\mathbb F_q$, $N=q^2$, $T=K^{e-2}$ and $V=K^2\oplus T$. Then $n=|V|=q^e=k-1$. The leaves of each chosen branch are the elements of $V$. Write $\bar x\in K^2$ for the first part of $x\in V$. Fix different $s_1,\dots,s_t\in K$ and put $s_{ij}=s_i+s_j$. The characteristic is $2$, so signs do not matter.
+Only finitely many degrees have a Moore graph. So an argument that looks at one vertex and at most $k^{1/40}$ of its branches, and that works at all large $k$, cannot exist. The theorems say nothing about $57$ itself. They do say that a proof for $57$ from one vertex has to weigh the number of branches it uses against the number $57$. The first version of this paper had $t=(k-1)^{1/16}$ at the degrees $q^{16}+1$, for powers $q\ge4$ of two.
 
-For $u,v\in V$ the \emph{row} $(u,v)$ has the leaf $x_i=u+s_iv$ in branch $i$. Every pair of leaves $x,y$ in branches $i\ne j$ lies in exactly one row, the one with $v=(x+y)/s_{ij}$. The $n$ rows with the same $v$ form a \emph{class}. Each class contains each leaf once.
+The proof starts from the lines of a linear transversal design, which cover every pair of leaves once. We delete $t-1$ parallel classes to make room for the edges between the chosen branches, and repair the rest by \emph{shears}, which move one coordinate on a small set of rows. Sections \ref{sec:rows}--\ref{sec:fifth} prove Theorems \ref{thm:main} and \ref{thm:fifth}. Sections \ref{sec:join} and \ref{sec:every} prove Theorem \ref{thm:every}. Section \ref{sec:checks} says what has been checked and how.
+
+\section{Rows, classes and shears}\label{sec:rows}
+
+A partial graph on more branches contains one on fewer, so we may increase $t$ when this helps. Let $K=\mathbb F_q$ with $q=p^a$, $T=K^{e-2}$ and $V=K^2\oplus T$. Then $n=|V|=q^e=k-1$. The leaves of each chosen branch are the elements of $V$. Fix different $s_1,\dots,s_t\in K$.
+
+For $u,v\in V$ the \emph{row} $(u,v)$ has the leaf $x_i=u+s_iv$ in branch $i$. Every pair of leaves $x,y$ in branches $i\ne j$ lies in exactly one row, the one with $v=(x-y)/(s_i-s_j)$. The $n$ rows with the same $v$ form the \emph{class} $v$. Each class contains each leaf once.
 
 \begin{lemma}\label{lem:target}
 Suppose there are perfect matchings between any two of the $t$ chosen branches, and $n-t+1$ classes of $n$ rows, each class containing each leaf once. For $i\ne j$ let $N_{ij}$ be the collection of pairs of leaves in branches $i,j$ that are adjacent or joined by a path of length two through a third chosen branch, counted once for each such edge or path. Suppose that for all $i\ne j$ each pair of leaves in branches $i,j$ lies in exactly one row or is counted exactly once in $N_{ij}$, and not both. Then there is a $t$-branch partial graph of degree $n+1$.
@@ -94,8 +109,6 @@ Use the $n-t+1$ classes as the branches that are not chosen and the rows as thei
 \end{proof}
 
 We write $\mathbb Z$-linear combinations of pairs to keep track of how often a pair is covered.
-
-\section{Shears}
 
 Let $R$ be a set of rows and $\omega\in V$ such that $(u+c\omega,v+d\omega)\in R$ for all $(u,v)\in R$ and $c,d\in K$. To \emph{shear branch $i$ on $R$ by $\omega$} is to replace $x_i$ by $x_i+\omega$ in every row of $R$.
 
@@ -110,123 +123,224 @@ These changes add up over several shears, if those of the same branch are on dis
 \end{lemma}
 
 \begin{proof}
-In one class, $u\mapsto u+\omega$ permutes the rows of $R$. This gives (a). The map $(u,v)\mapsto(u+s_m\omega/s_{im},\,v+\omega/s_{im})$ permutes $R$, keeps $x_m$ and adds $\omega$ to $x_i$. This gives (b). For (c), in a row in $R\cap R'$ write $(x_i+\omega,x_j+\omega')-(x_i,x_j)$ as the sum of the displayed expression, of $(x_i+\omega,x_j)-(x_i,x_j)$ and of $(x_i,x_j+\omega')-(x_i,x_j)$. The last two terms, summed over all rows of $R$ and of $R'$, vanish by (b). With several shears, each row lies in at most one set for branch $i$ and at most one for branch $j$.
+In one class, $u\mapsto u+\omega$ permutes the rows of $R$. This gives (a). With $r=1/(s_i-s_m)$ the map $(u,v)\mapsto(u-rs_m\omega,\,v+r\omega)$ permutes $R$, keeps $x_m$ and adds $\omega$ to $x_i$. This gives (b). For (c), in a row in $R\cap R'$ write $(x_i+\omega,x_j+\omega')-(x_i,x_j)$ as the sum of the displayed expression, of $(x_i+\omega,x_j)-(x_i,x_j)$ and of $(x_i,x_j+\omega')-(x_i,x_j)$. The last two terms, summed over all rows of $R$ and of $R'$, vanish by (b). With several shears, each row lies in at most one set for branch $i$ and at most one for branch $j$.
 \end{proof}
 
-For a row $p=(u,v)$ put $R(p,\omega)=\{(u+c\omega+g,\,v+d\omega):c,d\in K,\ g\in T\}$. Here $T$ is regarded as a subset of $V$.
+\paragraph{The group $L$.} Fix an $\mathbb F_p$-linear map $\phi:K\to\mathbb F_p$ with $\phi(1)=1$. Let $L$ be the group of all $v\in V$ whose two $K^2$-coordinates lie in the kernel of $\phi$. Then $T\subset L$, and $V/L=\mathbb F_p^2$. An element $\kappa\in\mathbb F_p^2\subset K^2$ represents its own coset. For $\kappa\in\mathbb F_p^2$ and $d\in V$ let $[\kappa,d]$ be the sum of the pairs $(x,x+d)$ with $x\in\kappa+L$.
 
-\begin{lemma}[The switch]\label{lem:switch}
-Let $A_0,A_1,a$ be leaves of branch $i$ and $B_0,B_1$ leaves of branch $j$. Put $\omega_0=a+A_0$, $\omega_1=a+A_1$, $\omega'=B_0+B_1$, and let $p_\kappa$ be the row through $a$ and $B_\kappa$. Shear branch $i$ on $R(p_\kappa,\omega_\kappa)$ by $\omega_\kappa$ for $\kappa=0,1$, and branch $j$ on $R(p_0,\omega')$ by $\omega'$. Suppose that the two sets for branch $i$ are disjoint and that each $R(p_\kappa,\omega_\kappa)$ meets $R(p_0,\omega')$ only in $p_\kappa$ and its translates by $T$. Then the covered pairs in branches $i,j$ change by
-\[(A_0,B_1)+(A_1,B_0)-(A_0,B_0)-(A_1,B_1)\]
-and all translates of this by $T$. Nothing changes for other pairs of branches.
+For a row $\rho=(u,v)$ put $R(\rho,\omega)=\{(u+c\omega+g,\,v+d\omega):c,d\in K,\ g\in L\}$. This set meets exactly the classes $v+d\omega$. If the $K^2$-part of $\omega$ is $\mu\kappa$ with $\kappa\in\mathbb F_p^2$, $\mu\in K$ and $\phi(\mu)=1$, we say that $\omega$ has \emph{direction} $\kappa$.
+
+\begin{lemma}\label{lem:cross}
+Let $\omega,\omega'$ have linearly independent directions $\kappa,\kappa'$. Then $R(\rho,\omega)$ and $R(\rho,\omega')$ have in the class of $\rho$ only the rows $\rho+L$ in common, where $\rho+L=\{(u+g,v):g\in L\}$.
 \end{lemma}
 
 \begin{proof}
-The set $R(p_0,\omega')$ contains $p_1$. By Lemma \ref{lem:shear}(c) the row $p_0$ contributes $(a,B_0)+(A_0,B_1)-(A_0,B_0)-(a,B_1)$ and $p_1$ contributes $(a,B_1)+(A_1,B_0)-(A_1,B_1)-(a,B_0)$.
+Suppose that $c\omega-c'\omega'\in L$. Applying $\phi$ to the coordinates gives $\phi(c\mu)\kappa=\phi(c'\mu')\kappa'$, so both sides are $0$. Then $c\omega\in L$.
 \end{proof}
 
-\section{The transfer}
+\section{The exchange along a line}\label{sec:exchange}
 
-For $\alpha\in K^2$ and $d\in T$ let $[\alpha,d]$ be the sum of the $|T|$ pairs $(x,x+d)$ with $\bar x=\alpha$. Fix branches $i\ne j$ and put $s=s_{ij}$. Let $\alpha\ne\alpha'$ in $K^2$, and choose $\beta\in K^2$ such that $\alpha+\beta$ is not a multiple of $\alpha+\alpha'$. Then $\alpha'+\beta$ is not one either. Let $d,d',D\in T$. For $h,a_1,a_2\in T$ we do the following two switches.
-\begin{center}\small
-\begin{tabular}{lccccc}
-\toprule
-&$A_0$&$B_0$&$A_1$&$B_1$&$a$\\\midrule
-first&$\alpha$&$\alpha+d$&$\alpha'+h$&$\alpha'+h+d'$&$\beta+a_1$\\
-second&$\alpha$&$\alpha'+h+d'$&$\alpha'+D+h+d$&$\alpha+D$&$\beta+a_2$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Up to translation by $T$, the pairs $(A_0,B_1)$ and $(A_1,B_0)$ of the first switch are the pairs $(A_0,B_0)$ and $(A_1,B_1)$ of the second. So if both switches work, the total change is
-\begin{equation}\label{eq:transfer}
-[\alpha,D]+[\alpha',d+d'+D]-[\alpha,d]-[\alpha',d'].
+Let $\alpha_c=\alpha_0+c\delta$, $c\in\mathbb F_p$, be a line of $\mathbb F_p^2$, let $\beta\in\mathbb F_p^2$ be off the line, and put $\varepsilon=\alpha_0-\beta$. Let $i\ne j$ and $r=1/(s_i-s_j)$. Let $d_0,\dots,d_{p-1}\in T$ be different, and let $h,a\in T$. Put
+\[\omega=\delta+h,\qquad B_c=\alpha_0+c\omega,\qquad A_c=B_c-d_c,\qquad \hat a=\beta+a.\]
+Shear branch $j$ by $\omega$ on the set $J=R(\rho_0,\omega)$, where $\rho_c$ is the row through the leaf $\hat a$ of branch $i$ and the leaf $B_c$ of branch $j$. The set $J$ contains all $\rho_c$. For each $c$ shear branch $i$ by $A_c-\hat a$ on $I_c=R(\rho_c,A_c-\hat a)$. The direction of $A_c-\hat a$ is $\varepsilon+c\delta$, which is independent of $\delta$. By Lemma \ref{lem:cross}, $J$ and $I_c$ meet in the class of $\rho_c$ exactly in $\rho_c+L$. This crossing contributes
+\[(\hat a,B_c)+(A_c,B_{c+1})-(A_c,B_c)-(\hat a,B_{c+1})\]
+and its $L$-translates. The sum over $c$ telescopes. So if there are no other crossings, the covered pairs change by
+\begin{equation}\label{eq:exchange}
+\sum_{c\in\mathbb F_p}(A_c,B_{c+1})-(A_c,B_c)
 \end{equation}
-The six sets $R$ of these switches meet the classes $v$ with the following second parts, where $y$ runs over $K$.
+and all $L$-translates. The $p$ pairs $(A_c,B_c)$ move in a cycle. For $p=2$ this is a simple switch.
+
+\emph{Second exchange.} Let $\eta,b\in T$, $\alpha_1=\alpha_0+\delta$, and put
+\[\omega''=\omega-\eta,\qquad B'_c=\alpha_1+c\omega'',\qquad A'_c=B'_c-\omega-d_c,\qquad \hat b=\beta+b.\]
+The pairs $(A'_c,B'_c)$ are $L$-translates of $(A_c,B_{c+1})$. Let $\rho'_c$ be the row through $\hat b$ and $B'_c$. Shear branch $j$ by $-\omega''$ on $J'=R(\rho'_0,\omega'')$ and branch $i$ by $A'_c-\hat b$ on $I'_c=R(\rho'_c,A'_c-\hat b)$. As before this replaces $(A'_c,B'_c)$ by $(A'_c,B'_{c-1})$, and $B'_{c-1}-A'_c=d_c+\eta$. We call the two exchanges together a \emph{transfer}. If there are no unwanted crossings, it changes the covered pairs by
+\begin{equation}\label{eq:transfer}
+\sum_{c\in\mathbb F_p}[\alpha_c,d_c+\eta]-[\alpha_c,d_c].
+\end{equation}
+
+The $2(p+1)$ sets meet the following classes, where $y$ runs over $K$.
 \begin{center}\small
-\begin{tabular}{clcl}
+\begin{tabular}{lll}
 \toprule
-set&second part of $v$&set&second part of $v$\\\midrule
-1&$(a_1+d)/s+y\,a_1$&4&$(a_2+h+d')/s+y\,a_2$\\
-2&$(a_1+h+d')/s+y(a_1+h)$&5&$(a_2+D)/s+y(a_2+h+d+D)$\\
-3&$(a_1+d)/s+y(h+d+d')$&6&$(a_2+h+d')/s+y(h+d'+D)$\\
+set&$K^2$-part&$T$-part\\\midrule
+$J$&$-r\varepsilon+y\delta$&$ra+yh$\\
+$I_c$&$(y-r)(\varepsilon+c\delta)$&$(r-y)a+c(y-r)h-yd_c$\\
+$J'$&$-r\varepsilon+(y-r)\delta$&$rb+y(h-\eta)$\\
+$I'_c$&$(y-r)\varepsilon+(cy-(c+1)r)\delta$&$(r-y)b-cr(h-\eta)+y((c-1)h-c\eta-d_c)$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Sets 1, 2 and 4, 5 are those of branch $i$, sets 3 and 6 those of branch $j$.
+Here $c$ is taken in $\mathbb F_p$, and the crossing of $J$ with $I_c$, or of $J'$ with $I'_c$, is the class $y=0$ of $I_c$ or $I'_c$.
 
 \begin{lemma}\label{lem:table}
-Let $d\ne d'$. Consider the entry of one set at $y$ and that of another set at $y'$.
 \begin{enumerate}
-\item[(a)] If the two entries have the same coefficients of $h,a_1,a_2$, then either they are different, or they belong to one of the pairs of sets $(1,3),(4,6)$ with $y=y'=0$, which is the class of $p_0$, or to $(2,3),(5,6)$ with $y=0$, $y'=1/s$, which is the class of $p_1$.
-\item[(b)] An entry in which $h,a_1,a_2$ all have coefficient $0$ is equal to $d/s$ or $d'/s$.
+\item[(a)] Within one exchange no two of the sets have a class in common, except for the crossings.
+\item[(b)] The only classes in the table with $K^2$-part $0$ are the \emph{token classes} $-rd_c$, which are the classes $y=r$ of the $I_c$.
+\item[(c)] All entries for $J'$ and $I'_c$ contain $b$, except for $I'_c$ at $y=r$. That entry has $K^2$-part $-r\delta$, which occurs in no set of the first exchange, and $T$-part $-r(h+d_c)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-With $r=1/s\ne0$, the coefficients of $(h,a_1,a_2)$ in sets 1 to 6 are
-\[(0,r+y,0),\ (r+y,r+y,0),\ (y,r,0),\ (r,0,r+y),\ (y,0,r+y),\ (r+y,0,r).\]
-This gives (b): only sets 1 and 2 at $y=r$ qualify. For (a), sets 1 and 2 agree only for $y=y'=r$, where the entries are $d/s$ and $d'/s$. Sets 4 and 5 agree only for $y=y'=r$, where they are $(h+d')/s$ and $(h+d)/s$. Sets 1, 3 and sets 4, 6 agree only for $y=y'=0$. Sets 2, 3 and sets 5, 6 agree only for $y=0,y'=r$. In the remaining pairs one of sets 1, 2, 3 is compared with one of 4, 5, 6. Sets 3 and 6 have a nonzero coefficient that the sets of the other group lack. If one of sets 1, 2 agrees with one of sets 4, 5, then $y=y'=r$. But then $h$ has coefficient $0$ in the first and $r$ in the second.
+Compare $K^2$-parts, using that $\varepsilon,\delta$ are independent. $J$ and $I_c$ agree only for $y=0$ in $I_c$. $I_c$ and $I_{c'}$ agree only for $y=r$, where the $T$-parts are $-rd_c\neq-rd_{c'}$. $J'$ and $I'_c$ agree only for $y=0$ in $I'_c$. $I'_c$ and $I'_{c'}$ agree only for $y=r$, where the $T$-parts are $-r(h+d_c)\ne-r(h+d_{c'})$. The rest can be read off.
 \end{proof}
 
-Call the transfer \emph{good} if no two of its six sets have a class in common, except for the crossings in (a). Then both switches satisfy the conditions of Lemma \ref{lem:switch}. Indeed the sets for branch $i$ are disjoint. A row in $R(p_0,\omega_0)\cap R(p_0,\omega')$ has the class of $p_0$, so it is $(u+c\omega_0+g,v)=(u+c'\omega'+g',v)$ with $(u,v)=p_0$. The first parts give $c(\alpha+\beta)=c'(\alpha+\alpha')$ and so $c=0$. The row $p_1$ and the second switch are treated in the same way.
+\section{The matchings and the tokens}\label{sec:tokens}
 
-\section{The matchings and the chains}
-
-Number the elements of $K^2$ as $\alpha_1,\dots,\alpha_N$. For each pair of branches $\{i,j\}$ and $1\le\kappa<N$ let $g^\kappa_{ij}\in T$ be a free vector, and put $g^0_{ij}=g^N_{ij}=0$. Let $\gamma^\kappa_{ij}=g^\kappa_{ij}+g^{\kappa-1}_{ij}$ and $\gamma^\kappa_{ii}=0$. Join a leaf $x$ of branch $i$ with $\bar x=\alpha_\kappa$ to $x+\gamma^\kappa_{ij}$ in branch $j$. This is a matching, and it is symmetric in $i$ and $j$. The collection $N_{ij}$ of Lemma \ref{lem:target} is
-\[\sum_{\kappa=1}^N\sum_{m\ne i}[\alpha_\kappa,F^\kappa_m],\qquad F^\kappa_m=\gamma^\kappa_{im}+\gamma^\kappa_{mj},\]
+Let $t\ge p+1$. For $i<j$ and $x,y\in\mathbb F_p$ let $g^x_{ij},h^y_{ij}\in L$ be free vectors, and put $g_{ji}=-g_{ij}$, $h_{ji}=-h_{ij}$ and $g_{ii}=h_{ii}=0$. Join a leaf $w$ of branch $i$ in the coset $(x,y)+L$ to the leaf $w+g^x_{ij}+h^y_{ij}$ of branch $j$. This is a matching, and it is symmetric in $i$ and $j$. For $i<j$ the collection $N_{ij}$ of Lemma \ref{lem:target} is
+\[\sum_{x,y}\sum_{m\ne i}[(x,y),G^x+H^y],\qquad G^x=g^x_{im}+g^x_{mj},\quad H^y=h^y_{im}+h^y_{mj},\]
 where $m=j$ stands for the edge.
 
-Let $z_1,\dots,z_{t-1}\in T$ be free vectors, and delete the classes $z_1,\dots,z_{t-1}$. In branches $i,j$ this uncovers the pairs $\sum_\kappa\sum_l[\alpha_\kappa,s_{ij}z_l]$. For each $i<j$ we want to cover these and to uncover $N_{ij}$ instead. Match the $t-1$ values of $m$ with $l=1,\dots,t-1$. Let $l^+$ be $l+1$, or $1$ if $l=t-1$. For $m$ and its $l$ put
-\[W^1=W^N=s_{ij}z_{l^+},\qquad W^\kappa=s_{ij}z_l\quad(1<\kappa<N).\]
-For each $\kappa$, the values $W^\kappa$ of all $m$ are $s_{ij}z_1,\dots,s_{ij}z_{t-1}$ in some order. Define $r^1=F^1_m$ and $r^{\kappa+1}=r^\kappa+F^{\kappa+1}_m+W^\kappa$. As $N$ is even, $\sum_\kappa W^\kappa=0$, and $\sum_\kappa F^\kappa_m=0$ because the $g$'s cancel. So $r^N=W^N$. For $\kappa=1,\dots,N-1$ do a transfer with
-\[\alpha=\alpha_\kappa,\quad\alpha'=\alpha_{\kappa+1},\quad d=r^\kappa,\quad d'=F^{\kappa+1}_m,\quad D=W^\kappa.\]
-By \eqref{eq:transfer} it changes the covered pairs by $[\alpha_\kappa,W^\kappa]+[\alpha_{\kappa+1},r^{\kappa+1}]-[\alpha_\kappa,r^\kappa]-[\alpha_{\kappa+1},F^{\kappa+1}_m]$. The sum over $\kappa$ is $\sum_\kappa[\alpha_\kappa,W^\kappa]-\sum_\kappa[\alpha_\kappa,F^\kappa_m]$, as wanted.
+Delete the classes $z_1,\dots,z_{t-1}\in T$, which are different. In branches $i,j$ this uncovers the pairs $\sum_{x,y}\sum_l[(x,y),(s_j-s_i)z_l]$. We want to cover these and uncover $N_{ij}$ instead. Number the $m\ne i$ by $l=1,\dots,t-1$, and for $x\in\{0,\dots,p-1\}$ put $W^x=(s_j-s_i)z_{l+x}$ with the index modulo $t-1$. For fixed $(x,y)$ the $W^x$ of all $m$ are the $(s_j-s_i)z_l$ in some order. For each $i<j$ and $m$ do two rounds of transfers.
+\begin{enumerate}
+\item For each $x$, along the line $\{(x,y):y\in\mathbb F_p\}$, with $\eta=W^x-G^x$. The \emph{tokens} $d=G^x+H^y$ become $H^y+W^x$.
+\item For each $y$, along the line $\{(x,y):x\in\mathbb F_p\}$, with $\eta=-H^y$. The tokens $d=H^y+W^x$ become $W^x$.
+\end{enumerate}
+By \eqref{eq:transfer} the total change is the wanted one.
 
 \begin{lemma}\label{lem:tokens}
-The expressions $d/s_{ij}$ and $d'/s_{ij}$ of all these transfers, for all $i<j$ and $m$, are pairwise different linear forms in the free vectors $g$ and $z$. They also differ from all $z_l$.
+Let the $z_l$ be fixed and different. The token classes $d/(s_j-s_i)$ of all transfers are affine forms in the free vectors, and no difference of two of them, or of one of them and a $z_l$, is identically $0$.
 \end{lemma}
 
 \begin{proof}
-For $\kappa<N$, $r^\kappa$ is $g^\kappa_{im}+g^\kappa_{mj}$ plus a combination of $z$'s. For $1<\kappa\le N$, $F^\kappa_m$ is $g^\kappa_{im}+g^\kappa_{mj}+g^{\kappa-1}_{im}+g^{\kappa-1}_{mj}$. Here a $g$ with two equal indices or with upper index $N$ is absent. The pairs $\{i,m\},\{m,j\}$ that occur determine $i<j$ and $m$. The upper indices that occur determine $\kappa$ and the type, except that $r^{N-1}$ and $F^N_m$ both have only $N-1$. But $r^{N-1}+F^N_m=W^{N-1}+W^N=s_{ij}(z_l+z_{l^+})$, which is not the zero form since $t-1\ge2$.
+Tokens of round 1 contain $g$'s. The pairs $\{i,m\},\{m,j\}$ and the indices $x,y$ that occur determine $i<j$, $m$, $x$ and $y$. Tokens of round 2 contain $h$'s and no $g$'s, and these determine $i,j,m,y$. Two with the same $i,j,m,y$ differ by a multiple of $z_{l+x}-z_{l+x'}$, which is not $0$ because $p\le t-1$.
 \end{proof}
 
-\section{Choosing the free vectors}
-
-Choose the vectors $g$ and $z$, and the vectors $h,a_1,a_2$ of each transfer, independently and uniformly from $T$. We want the following.
+Suppose that all free vectors, and $h,a,b$ for each transfer, are chosen such that
 \begin{enumerate}
-\item[(i)] The $z_l$ are different, and no set $R$ of any transfer meets a deleted class.
-\item[(ii)] No two sets $R$ have a class in common, except for the crossings in Lemma \ref{lem:table}(a).
+\item[(i)] the token classes are different from each other and from all $z_l$,
+\item[(ii)] no set of any transfer meets a class $z_l$, and no two sets of any transfers have a class in common, except for the crossings in Lemma \ref{lem:table}(a).
 \end{enumerate}
-Each failure is an equation between two entries of the tables, or between an entry and a $z_l$, or between two $z$'s. We claim that it is a nontrivial linear equation in the free vectors. For two entries of the same transfer this is Lemma \ref{lem:table}(a), as $d\ne d'$ as forms. For entries of different transfers, or an entry and a $z_l$, it is clear if one of them contains $h,a_1$ or $a_2$ of its transfer. If not, use Lemma \ref{lem:table}(b) and Lemma \ref{lem:tokens}. A nontrivial linear equation holds with probability $1/|T|$.
+Then the sets for one branch are disjoint, each transfer has the effect \eqref{eq:transfer}, and the deleted classes are not touched. By Lemma \ref{lem:shear}(a) each of the remaining $n-t+1$ classes contains each leaf once. So Lemma \ref{lem:target} gives a partial graph, and it remains to make the choices.
 
-There are at most $\tfrac12q^2\cdot q\cdot q^2$ transfers, so at most $6\cdot\tfrac12q^5\cdot q=3q^6$ entries. The expected number of failures is at most
-\[\frac{\tfrac12(3q^6)^2+3q^6\cdot q+\tfrac12q^2}{|T|}<\frac{16q^{12}}{|T|}\le\frac{q^{14}}{|T|}\le1,\]
-as $q\ge4$ and $|T|=q^{e-2}\ge q^{14}$. So some choice has no failure.
+\section{Proof of Theorem \ref{thm:main}}
 
-\begin{proof}[Proof of Theorem \ref{thm:main}]
-Take such a choice. All transfers are good, and sets $R$ of different transfers are disjoint. In particular the sets for one branch are disjoint. The deleted classes are not touched. By Lemma \ref{lem:shear}(a) each of the remaining $n-t+1$ classes contains each leaf once. By Lemma \ref{lem:shear}(c) and the last section, for all $i<j$ the remaining rows cover every pair of leaves in branches $i,j$ once, minus $N_{ij}$. So the number of rows through a pair plus its multiplicity in $N_{ij}$ is $1$. Lemma \ref{lem:target} gives the partial graph.
+Since $q\ge2p(p+1)$ we may assume $p+1\le t\le q/(2p)$. Take all free vectors in $T$. There are $\frac12t(t-1)^2$ triples $(i<j,m)$. Each has $2p^2$ tokens and $2p$ transfers, and each transfer has $2(p+1)$ sets. So there are fewer than $p^2t^3$ tokens and $z$'s together, and $S=2p(p+1)t(t-1)^2$ sets.
+
+\emph{Tokens.} Choose different $z$'s, then the $g$'s and $h$'s one at a time. Consider the equations between two token classes, or between a token class and a $z_l$, in which the new vector is the last one. By Lemma \ref{lem:tokens} each such equation forbids at most one value. A given vector occurs in at most $4pt$ tokens, so at most $4p^3t^4$ values are forbidden.
+
+\emph{Transfers.} Take the transfers in any order, and for each choose $h$, then $a$, then $b$. By Lemma \ref{lem:table}(b) a class that is not a token class is never equal to a token class or to a $z_l$. Two classes can only be equal if their $K^2$-parts are. Each set has each $K^2$-part at most once, so an entry has to avoid at most one class of each other set.
+
+For $h$ we compare the $p$ entries of the $I'_c$ at $y=r$ with the earlier transfers. This forbids at most $pS$ values. For $a$, and then for $b$, we compare the at most $(p+1)q$ entries that contain it with the sets fixed so far, which forbids at most $(p+1)qS$ values each time. By Lemma \ref{lem:table} no other coincidence has to be avoided.
+
+So all choices are possible if $|T|>4p^3t^4$ and $|T|>(p+1)qS$. As $t\le q/(2p)$, we have $4p^3t^4\le2p^2t^3q<q^4$ and $(p+1)qS<2p(p+1)^2t^3q\le(p+1)^2q^4/(4p^2)<q^4\le|T|$.\qed
+
+\section{Proof of Theorem \ref{thm:fifth}}\label{sec:fifth}
+
+Let $p=2$, $T=K^3$ and $t=q/4$. In the last section most $K^2$-parts were never used, and now we spread the sets over all of them. Signs do not matter. Let $K_0$ be the kernel of $\phi$, so $|K_0|=q/2$. Let the $K^2$-part of $g^x_{ij}$ be $(0,\cdot)$ and that of $h^y_{ij}$ be $(\cdot,0)$, with entries in $K_0$, and let $z_l\in T$.
+
+In both rounds the line has direction $\delta$, a unit vector of $K^2$. Let $\varepsilon$ be the other unit vector, and write $K^2$-parts as $(\varepsilon\text{-coordinate},\delta\text{-coordinate})$. Let the $K^2$-parts of the tokens $d_0,d_1$ of a transfer be $(f_0,e_0)$ and $(f_1,e_1)$. In both rounds $\eta$ has a $K^2$-part $(0,\eta_\delta)$. Choose $\lambda\in K$ with $\phi(\lambda)=1$ and put $\lambda''=\lambda+\eta_\delta$. For $h,a,b\in T$ let
+\begin{align*}
+\omega&=(0,\lambda)+h,&\hat a&=B_0+X+a,&X&=(\lambda+e_0+e_1+f_1,\ e_0),\\
+\omega''&=\omega+\eta,&\hat b&=B'_0+X'+b,&X'&=(\lambda''+e_0+e_1+f_1,\ \lambda+e_0),
+\end{align*}
+with $B_c=\alpha_0+c\omega$, $A_c=B_c+d_c$, $B'_c=\alpha_1+c\omega''$ and $A'_c=B'_c+\omega+d_c$ as before. The sets meet the classes
+\begin{align*}
+J&:\ r(X+a)+y\omega,&I_c&:\ (r+y)(X+a+c\omega)+yd_c,\\
+J'&:\ r(X'+b)+y\omega'',&I'_c&:\ (r+y)(X'+b+c\omega'')+y(\omega+d_c).
+\end{align*}
+The vectors of the shears are $A_c+\hat a=X+a+c\omega+d_c$ and $A'_c+\hat b=X'+b+c\omega''+\omega+d_c$. Their $K^2$-parts are
+\begin{align*}
+A_0+\hat a&:\ (\lambda+e_0+e_1+f_0+f_1)\,\varepsilon,&A_1+\hat a&:\ (\lambda+e_0+e_1)(\varepsilon+\delta),\\
+A'_0+\hat b&:\ (\lambda''+e_0+e_1+f_0+f_1)\,\varepsilon,&A'_1+\hat b&:\ (\lambda''+e_0+e_1)(\varepsilon+\delta).
+\end{align*}
+All brackets have $\phi=1$. So Lemma \ref{lem:cross} applies and both exchanges work as in Section \ref{sec:exchange}, if there are no unwanted crossings.
+
+Along each set the $K^2$-part of the class runs through a line of $K^2$ in one of the directions $\delta$ (for $J,J'$), $\varepsilon$ (for $I_0,I'_0$) and $\varepsilon+\delta$ (for $I_1,I'_1$). There are $2t(t-1)^2$ transfers, half of them in each round, and each has two sets in each of these directions. The line is given by its \emph{label}, the value of the linear form that is constant on it. With the forms $\varepsilon$-coordinate, $\delta$-coordinate and their sum, the labels are
+\begin{center}\small
+\begin{tabular}{llllll}
+\toprule
+$J$&$I_0$&$I_1$&$J'$&$I'_0$&$I'_1$\\\midrule
+$r(\lambda+e_0+e_1+f_1)$&$re_0$&$r(e_1+f_1)$&$r(\lambda''+e_0+e_1+f_1)$&$r(\lambda+e_0)$&$r(\lambda+e_1+f_1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In round 2 the unit vectors change places. Both rounds together have $4t(t-1)^2$ sets in each of the three directions $(1,0),(0,1),(1,1)$ of $K^2$.
+
+\emph{Labels are spread.} Choose all $K^2$-parts of the $g$'s and $h$'s and all $\lambda$'s independently and uniformly from the allowed values. In round 1, $e_0=e_1$ comes from $G^x$ and $f_c$ from $H^y$. In round 2, $e_0=e_1$ comes from $H^y$ and $f_0=f_1=0$. So every label is uniform on a set of $q/2$ values. Hence the expected number of sets with a given direction and label is at most $4t^3\cdot2/q=8t^3/q$. There are at most $4t^3$ tokens. The first coordinate of each token, which is its coefficient at $(1,0)\in K^2$ in both rounds, comes from $H^y$, so the expected number of token classes with a given first coordinate is also at most $8t^3/q$.
+
+Labels that belong to triples $(i<j,m)$ with no common pair among $\{i,m\},\{m,j\}$ are independent, and a triple has a pair in common with $O(t)$ others. By the theorem of Hajnal and Szemer\'edi \cite{HSz} the triples split into $O(t)$ families of almost equal size in which no two have a common pair. There is a bounded number of kinds of set and of token, given by the round, the line, and the place within the transfer. For one kind, each triple gives one label, and the labels in one family are independent. The expected number of those with a given value is of order $q$. By Chernoff's bound, applied to each kind and family and then added up, all the above numbers are at most $1.01$ times the stated bounds with probability tending to $1$. Fix such a choice. It remains to choose the $T$-parts.
+
+\emph{Tokens.} Choose the $z$'s and then the $T$-parts of the $g$'s and $h$'s one at a time. Each vector occurs in at most $8t$ tokens. Each of these has to avoid only token classes with the same first coordinate, and the $z_l$. By Lemma \ref{lem:tokens} at most $8t(1.01\cdot8t^3/q+t)\le65t^4/q+8t^2$ values are forbidden. This is less than $q^3=|T|$.
+
+\emph{Transfers.} Take the transfers in any order. There are $S=12t(t-1)^2$ sets in all. For $h$, the entries without $a$ and $b$ are the token classes and those of $I'_0,I'_1$ at $y=r$, which are $r(\omega+d_c)$. Each of the latter avoids one class of each earlier set, the token classes and the $z_l$. Within the transfer there are $O(1)$ more equations, treated below. So at most $2(S+4t^3+t)+O(1)\le32t^3+O(t)$ values are forbidden.
+
+For $a$ we look at the three sets $J,I_0,I_1$, and for $b$ at $J',I'_0,I'_1$. We compare them with
+\begin{itemize}
+\item the sets of another direction: two such lines of $K^2$ meet once, so there are at most $3\cdot8t^3=24t^3$ equations;
+\item the sets of the same direction: $q$ equations if the labels agree and none if not, so at most $3q\cdot1.01\cdot8t^3/q<24.3t^3$;
+\item the token classes and the $z_l$: at most $3(4t^3+t)$;
+\item the other sets of the same transfer: $O(q)$.
+\end{itemize}
+Together this is at most $60.3t^3+O(q)$, which is less than $64t^3=q^3$ for large $q$.
+
+\emph{The same transfer.} The sets $J$ and $J'$ can have the same label, which gives at most $q$ equations. They are nontrivial in $b$. The coefficient of $a$ is $r$ in $J$ and $r+y$ in $I_c$. If $J$ and $I_c$ agree in it, then $y=0$ in $I_c$, and the two classes agree only in the crossing. If $I_0$ and $I_1$ agree in it, they have the same $y$, and equality means $(r+y)\omega=y(d_0+d_1)$. For $y=r$ this says $d_0=d_1$, which is false. For $y\ne r$ it is a nontrivial equation for $h$, and it can only hold for the one $y$ at which the two lines of $K^2$ meet. The same holds for $J',I'_c$ with $b$, where the equation is $(r+y)\omega''=y(d_0+d_1)$. The class $r(\omega+d_c)$ of $I'_c$ and the token class $rd_{c'}$ of $I_{c'}$ differ by a nontrivial form in $h$. Every other comparison within the transfer is nontrivial in $a$ or in $b$.\qed
+
+\begin{remark}
+There are about $t^3$ tokens, and each needs sets that meet at least $t$ classes each. So this method needs $n$ of order at least $t^4$, and cannot give more than $k^{1/4}$.
+\end{remark}
+
+\section{Joining sizes}\label{sec:join}
+
+Let $\mathcal W_t$ be the set of all $n$ for which there is a $t$-branch partial graph of degree $n+1$. We write $\mathrm{TD}(g,m)$ for a transversal design with $g$ groups of size $m$: a set of blocks, each with one point in each group, such that any two points of different groups lie in exactly one block.
+
+\begin{lemma}\label{lem:join}
+Let $u,u+1\in\mathcal W_t$ and $0\le w\le M$ with $M\ge1$. Suppose that $\mathrm{TD}(t+2,M)$, $\mathrm{TD}(t+1,u)$, $\mathrm{TD}(t+1,u+1)$ and, if $w>0$, $\mathrm{TD}(t+1,w)$ exist. Then $Mu+w\in\mathcal W_t$. If $w=0$, nothing is needed about $u+1$.
+\end{lemma}
+
+\begin{proof}
+We build the classes and matchings of Lemma \ref{lem:target}, which is an equivalence. Let $G_1,\dots,G_t,G_\infty,E$ be the groups of $\mathrm{TD}(t+2,M)$, and keep $w$ points of $E$. Let $U$ be a set of size $u$. The leaves of branch $i$ are the points of $G_i\times U$ and a copy $e_i$ of each kept $e\in E$. The classes are named by the points of $G_\infty\times U$ and the kept $e$, without $t-1$ elements of $\{y\}\times U$ for one fixed $y\in G_\infty$. For each block $B$ there are four cases.
+\begin{itemize}
+\item $y\notin B$, and $B$ has no kept point. Put a $\mathrm{TD}(t+1,u)$ on the sets $(B\cap G_i)\times U$, $i=1,\dots,t,\infty$.
+\item $y\notin B$, and $B$ contains a kept $e$. Put a $\mathrm{TD}(t+1,u+1)$ on these sets with the points $e_1,\dots,e_t,e$ added, such that $\{e_1,\dots,e_t,e\}$ is a block. Omit this block.
+\item $y\in B$, and $B$ has no kept point. Put a partial graph of degree $u+1$ on the leaves $(B\cap G_i)\times U$, with its $u-t+1$ classes named by elements of $\{y\}\times U$.
+\item $y\in B$, and $B$ contains a kept $e$. Put a partial graph of degree $u+2$ on these leaves with the $e_i$ added, such that $\{e_1,\dots,e_t\}$ is one of its rows, in the class named $e$. Omit this row.
+\end{itemize}
+Finally put a $\mathrm{TD}(t+1,w)$ on the points $e_i$ and $e$.
+
+Each leaf in $G_i\times U$ and each $e_i$ lies in exactly one block through $y$. So the edges between chosen branches form matchings, and a path of two such edges stays inside one block. Two leaves of different branches that are not both of the form $e_i$ lie in exactly one of the pieces for blocks, and there the pair is covered once. A pair $e_i,e'_j$ with $e\ne e'$ is covered once by the last design. So is a pair $e_i,e_j$, since its row or block was omitted in every other piece. Each class contains each leaf once, because one block passes through a given point of $G_\infty\cup E$ and a given point of $G_i$. The number of classes is $Mu+w-(t-1)$.
 \end{proof}
 
-\section{Computer checks}
+\section{Proof of Theorem \ref{thm:every}}\label{sec:every}
 
-Theorem \ref{thm:main} has been proved in Lean 4 with Mathlib, as a statement about graphs, with no assumption beyond Lean's three standard axioms. The Lean definition of a partial graph is the one used for the formal proof of the three-branch theorem of \cite{E12}. Separately, a Python program carried out the construction for $(t,q)=(3,4),(4,4),(5,8)$ and compared the covered pairs in all changed classes with the target.
+We use two known results. By MacNeish's product construction \cite{MN22}, $\mathrm{TD}(g,m)$ exists if every prime power that exactly divides $m$ is at least $g-1$. And a sieve of dimension two gives the following.
 
-\section{Questions}
+\emph{Sieve.} For large $z$, among any $\lfloor z^5\rfloor$ consecutive integers there is one that avoids, for each odd prime $\ell\le z$, at most two given residue classes modulo $\ell$, and one given class modulo $2$. The sieve of Diamond, Halberstam and Richert \cite[Theorem 9.1]{DH08} gives this with any exponent above $4.2665$.
 
-\begin{question}
-Is there a constant $c>0$ such that $t$-branch partial graphs of degree $k$ exist for all large $k$ and all $t\le k^c$?
-\end{question}
+Let $n=k-1$ be large and $t=\lfloor k^{1/40}\rfloor$. Let $q_1$ be the power of $2$ with $4t\le q_1<8t$, and $Q_1=q_1^6$. Let $p=3$ if $n$ is odd, and let $p$ be the least odd prime that does not divide $n$ if $n$ is even. Then $p<2\log n$ for large $n$. Let $q_2$ be the least power of $p$ with $q_2\ge2p\max(t,p+1)$, and $Q_2=q_2^6$. For large $n$, Theorem \ref{thm:main} gives $Q_1,Q_2\in\mathcal W_t$. Both are at most $t^6(\log n)^{O(1)}$.
 
-The construction needs $k-1$ to be a power of $q$. The exponent $1/16$ comes from a simple count and is not the limit of the method.
+\emph{Two consecutive sizes.} We look for $a,b$ with $|Q_1b-Q_2a|=1$. If $n$ is odd we want $u=Q_1b$ and $u+1=Q_2a$. If $n$ is even we want $u=Q_2a$ and $u+1=Q_1b$. In each case the solutions are $a=a_0+jQ_1$, $b=b_0+jQ_2$ with $0\le a_0<Q_1$, $0\le b_0<Q_2$ and $j\ge0$. We want $a$ and $b$ to have no prime factor $\ell\le t+1$. For $\ell=2$, $a$ is odd anyway and $b$ is odd for one parity of $j$. For $\ell=p$, $b$ is prime to $p$ anyway and $a$ excludes one class of $j$. Every other $\ell$ excludes at most two classes of $j$. So some $j<(t+1)^5$ works, and then $u\le t^{17}(\log n)^{O(1)}$. Since $Q_1,Q_2$ are prime powers larger than $t$, MacNeish's theorem gives the designs $\mathrm{TD}(t+1,\cdot)$ of sizes $Q_1,Q_2,u,u+1$ and $\mathrm{TD}(t+2,\cdot)$ of sizes $a,b$. By Lemma \ref{lem:join} with $w=0$, we have $u,u+1\in\mathcal W_t$.
+
+\emph{Writing $n=Mu+w$.} Let $w=w_0+ju$ and $M=M_0-j$, where $n=M_0u+w_0$ and $0\le w_0<u$. We want $M$ and $w$ to have no prime factor $\ell\le t+1$.
+\begin{itemize}
+\item Let $\ell=2$. If $n$ is odd, then $u$ is even and $w$ is odd anyway, and $M$ is odd for one parity of $j$. If $n$ is even, then $u$ is odd and $M$ and $w$ have the same parity. They are odd for one parity of $j$.
+\item Let $\ell$ be an odd prime with $\ell\mid u$. Since $a$ and $b$ have no prime factor up to $t+1$, this means that $\ell=p$ and $u=Q_2a$. Then $n$ is even and $p\nmid n$, so $p\nmid w$ anyway. Only $M$ excludes a class of $j$.
+\item Every other $\ell$ excludes at most two classes of $j$.
+\end{itemize}
+So some $j<(t+1)^5$ works. Then $w\le u(t+1)^5$ and $M\geq n/u-1-(t+1)^5$. So $w\le M$ as soon as $n\ge2u^2(t+2)^5$. The right side is at most $t^{39}(\log n)^{O(1)}$, and $n\ge t^{40}-1$. So this holds for large $n$. All four designs in Lemma \ref{lem:join} exist, and $n\in\mathcal W_t$.\qed
+
+\medskip
+With Theorem \ref{thm:fifth} for $Q_1$ and the exponent $4.2665$ in the sieve, the same proof gives $t\ge k^{1/35}$.
+
+\section{What has been checked}\label{sec:checks}
+
+Theorem \ref{thm:lean} has been proved in Lean 4 with Mathlib, as a statement about graphs, with no assumption beyond Lean's three standard axioms. The Lean definition of a partial graph is the one used for the formal proof of the three-branch theorem of \cite{E12}. The proof follows Sections \ref{sec:rows}--\ref{sec:tokens} and \ref{sec:join}, but takes explicit vectors of $K^6$ for the free vectors of the matchings and for the deleted classes, and chooses the others one at a time. Lemma \ref{lem:join} is also proved there. So is a version of Theorem \ref{thm:every} that assumes the sieve: if $z^b$ consecutive integers are enough in the sieve, then there are $t$-branch partial graphs of every degree $k>2^{51}(t+2)^{3b+48}$. Without that assumption the Chinese remainder theorem serves as the sieve, and this gives Theorem \ref{thm:lean}(b).
+
+Theorems \ref{thm:every}, \ref{thm:fifth} and \ref{thm:main} themselves have been proved by hand only. A Python program carries out the constructions of Sections \ref{sec:tokens} and \ref{sec:fifth} for small $t$ and $q$, in characteristic $2$ and $3$, and compares the covered pairs in all changed classes with the target. A second program carries out Lemma \ref{lem:join} for $t=3$.
+
+\section{Question}
 
 \begin{question}
 How large can $t$ be? Is there $c<1$ such that a $t$-branch partial graph with $t\ge k^c$ and $k>57$ cannot exist?
 \end{question}
 
+We know of no argument that excludes even $t=k/2$ for all large $k$.
+
 \begin{thebibliography}{9}
 \bibitem{BKLOT} B.~Barber, D.~K\"uhn, A.~Lo, D.~Osthus and A.~Taylor, \href{https://arxiv.org/abs/1603.01043}{Clique decompositions of multipartite graphs and completion of Latin squares}, \emph{J. Combin. Theory Ser. A} 151 (2017), 146--201.
+\bibitem{DH08} H.~G. Diamond and H.~Halberstam, with W.~F. Galway, \emph{A Higher-Dimensional Sieve Method}, Cambridge University Press, 2008.
 \bibitem{E12} J.~Eames, Three branches of a Moore graph can be built for every degree from 7, Moore-57 working paper 12 (2027).
+\bibitem{HSz} A.~Hajnal and E.~Szemer\'edi, Proof of a conjecture of P.~Erd\H{o}s, in \emph{Combinatorial Theory and its Applications, II}, North-Holland, 1970, 601--623.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{MN22} H.~F. MacNeish, \href{https://doi.org/10.2307/1967920}{Euler squares}, \emph{Ann. of Math.} 23 (1922), 221--227.
 \bibitem{SM24} D.~H. Smith and R.~Montemanni, \href{https://doi.org/10.3390/sym16121563}{Potential subgraphs of the missing Moore graph}, \emph{Symmetry} 16 (2024), 1563.
 \end{thebibliography}
 
