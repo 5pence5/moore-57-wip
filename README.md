@@ -38,7 +38,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23 and 27, and Jack Eames clai
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32 and 33, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33 and 34, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -60,6 +60,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 31. Large graphs of small diameter | How many vertices can a graph have if each has at most Δ neighbours and any two are at most two steps apart? For every large Δ, at least Δ² − Δ^1.513. Also covers every other fixed number of steps. | [PDF](papers/large-graphs/large-graphs.pdf) · [Source and checks](papers/large-graphs/) · [Lean proof of most of it](papers/large-graphs/lean/) |
 | 32. Symmetries of order two beyond strongly regular graphs | When must a symmetry of order two of a distance-regular graph fix a vertex? It must for generalised hexagons and for graphs of flags of projective planes of odd order, so the latter are never Cayley graphs. This closes the last open case in a classification published in 2017. | [PDF](papers/distance-regular/distance-regular.pdf) · [Source and checks](papers/distance-regular/) · [Lean proof](papers/distance-regular/lean/) |
 | 33. Girth five and block patterns | Erdős conjectured that a large graph without 3- or 4-cycles has at most about (n/2)^(3/2) edges, and this was disproved in 2026. Which graphs still obey the bound? Those that split into about √n blocks with no triangle of blocks, and those given by sums in an abelian group. | [PDF](papers/block-patterns/block-patterns.pdf) · [Source and checks](papers/block-patterns/) · [Lean proof](papers/block-patterns/lean/) |
+| 34. Nearly balanced two-colourings | If sets of points meet each other in few points, how evenly can two colours split all of them at once? Includes explicit numbers for projective planes, and for the degree-57 graph as an example. | [PDF](papers/balanced-colourings/balanced-colourings.pdf) · [Source and checks](papers/balanced-colourings/) · [Lean proof](papers/balanced-colourings/lean/) |
 
 ## A question to work on
 
@@ -77,7 +78,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all forty scripts, the NumPy or SymPy dependency for sixteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all forty-two scripts, the NumPy or SymPy dependency for seventeen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 
