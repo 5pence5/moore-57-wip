@@ -1,5 +1,6 @@
 import GenMoore.Conway
 import GenMoore.Rect
+import GenMoore.RectAll
 #print axioms GenMoore.free_mult
 #print axioms GenMoore.TwoValue.no_free
 #print axioms GenMoore.SRG.trace_test
@@ -12,3 +13,5 @@ import GenMoore.Rect
 #print axioms GenMoore.SRG.square
 #print axioms GenMoore.SRG.no_fixed
 #print axioms GenMoore.SRG.rect
+#print axioms GenMoore.SRG.prime_once
+#print axioms GenMoore.SRG.no_psl
