@@ -40,6 +40,7 @@ A *branch* is a neighbour of a fixed vertex, together with its own other neighbo
 - **[21. Many branches](papers/many-branches/many-branches.pdf).** At every large degree k, at least k^(1/40) branches can be built at once. *By hand, using a published sieve theorem. Weaker bounds are in Lean.*
 - **[27. Erased vertices](papers/erased-vertices/erased-vertices.pdf).** Any 111 erased vertices could be restored in only one way. *In Lean.*
 - **[35. How many branches are enough](papers/kept-branches/kept-branches.pdf).** Any 48 of the 57 branches, with their root, would determine the whole graph. *In Lean. The result at degree 7 is by computer.*
+- **[58. Almost a Moore graph](papers/central-vertices/central-vertices.pdf).** A graph with k neighbours at every vertex and k² + 1 vertices, k ≥ 7, is a Moore graph, or at least 2k of its vertices do not reach all others in two steps. At degree 57 that is 114. One edge swap in a Moore graph of degree 57 would give exactly 222, so "none or at least 223" would rule the graph out. If all failures are covered by a set of vertices in a suitable way, the graph comes from a Moore graph. *In Lean, except one constant in a bound for other degrees. Improves a bound of [Ceresuela and López](https://arxiv.org/abs/2411.19587) from 2024. One related paper could not be read.*
 
 ### Related combinatorics
 

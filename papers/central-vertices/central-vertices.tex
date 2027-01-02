@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Central vertices in radial Moore graphs of radius two},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 58}
+\fancyhead[R]{\small\sffamily\color{ink}Central vertices}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Central vertices in radial Moore graphs\\of radius two\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Let $G$ be a $k$-regular graph on $k^2+1$ vertices. Call a vertex central if it reaches every other vertex in at most two steps. If all vertices are central, $G$ is a Moore graph. Ceresuela and L\'opez ask how many can be central otherwise. Their bound leaves at least $6$ vertices that are not central. We prove that at least $2k$ are not central for every $k\ge7$, so at most $(k-1)^2$ are. If $4k-3$ is not a square, at least about $0.63\,k^{5/3}$ are not central. In the other direction, one edge swap in a Moore graph of degree $k$ leaves exactly $4k-6$ vertices that are not central. For degree $57$, where the existence of a Moore graph is open, the two bounds are $114$ and $222$. So a proof that the number is always $0$ or at least $223$ would show that no Moore graph of degree $57$ exists. We also show that if all failures are covered by a set of vertices in a suitable way, then the graph comes from a Moore graph by changing edges inside that set. The theorems are proved in Lean, up to the constant in $0.63\,k^{5/3}$.
+\end{abstract}
+
+\section{Results}
+A $k$-regular graph of diameter two has at most $k^2+1$ vertices. The graphs that reach this number are the Moore graphs of diameter two. Hoffman and Singleton proved that they have $k\in\{2,3,7,57\}$ \cite{HS60}, and for $k=57$ existence is open \cite{Dal19}. Let $G$ be any $k$-regular graph on $k^2+1$ vertices. A vertex is \emph{central} if every other vertex is a neighbour or shares a neighbour with it. Let $B$ be the set of vertices that are not central, and $b=|B|$. So $G$ is a Moore graph exactly when $b=0$.
+
+If $G$ has radius two and diameter three, it is called a radial Moore graph, and the largest possible number of central vertices is written $C(k,2)$. Ceresuela and L\'opez \cite{CL24} quote $C(3,2)=4$ and $C(4,2)=8$ and the lower bound $2k$, and prove $C(k,2)\le k^2-5$ for $k>3$. They ask for better bounds, especially at radius two (their Problem~4.2).
+
+\begin{theorem}\label{twice}
+Let $k\ge7$. Then $b=0$ or $b\ge2k$. In particular $C(k,2)\le(k-1)^2$.
+\end{theorem}
+
+At $k=3$ the bound $C(k,2)\le(k-1)^2$ holds with equality, since $C(3,2)=4$.
+
+\begin{theorem}\label{irr}
+Let $k\ge3$ and suppose that $4k-3$ is not a square. Then $b>k(k-2)/\sqrt{4k-3}$, and
+\[b(b-k-1)\ \ge\ \frac{s^2}{b}-s\quad\text{with}\quad s\ge k(k-2)\Bigl(\frac{k-\frac12}{\sqrt{4k-3}}-\frac12\Bigr).\]
+Hence $b\ge(4^{-1/3}-o(1))\,k^{5/3}$ for such $k$.
+\end{theorem}
+
+\begin{theorem}\label{swap}
+Let $G$ be a Moore graph of degree $k\ge3$. Then $G$ has edges $ab$ and $cd$ with no edge between $\{a,b\}$ and $\{c,d\}$. Replace any such pair by $ac$ and $bd$. The new graph is $k$-regular, and exactly $4k-6$ of its vertices are not central.
+\end{theorem}
+
+For $k=7$ this gives $28$ central vertices, so $28\le C(7,2)\le36$. Ceresuela and L\'opez report the value $28$ from an edge swap in the Hoffman--Singleton graph and say that it seems to be the maximum.
+
+\begin{corollary}\label{target}
+Suppose that every $57$-regular graph on $3250$ vertices has $b=0$ or $b\ge223$. Then there is no Moore graph of degree $57$.
+\end{corollary}
+
+The hypothesis asks for more than nonexistence, and it may be false even if there is no such Moore graph. At $k=4$ there is no Moore graph, and $b=17-8=9$ occurs, which is less than $4k-6=10$. Theorem~\ref{twice} gives $b\ge114$ at $k=57$. Its proof is the same for every $k\ge7$. As $b=22=4k-6$ occurs at $k=7$, a proof of that kind cannot give more than $222$ at $k=57$. A proof of the hypothesis must use something that is false for $k=7$.
+
+The swap is the smallest case of a general fact. Call a pair $x\ne y$ \emph{wrong} if $x$ does not reach $y$ in two steps, or reaches it by more than one walk of length one or two.
+
+\begin{theorem}\label{repair}
+Let $G$ be a $k$-regular graph on $k^2+1$ vertices, and let $Q$ be a set of vertices that meets every wrong pair. Suppose that each vertex of $Q$ has a neighbour outside $Q$ that has no other neighbour in $Q$. Then there is a Moore graph of degree $k$ on the same vertices that has the same edges as $G$ except inside $Q$.
+\end{theorem}
+
+So a Moore graph of degree $57$ exists if and only if there is a graph with $b>0$ whose wrong pairs are covered in this way. Other graphs with small $b$ can exist. For $k=4$ there is no Moore graph, but $b=9$ occurs.
+
+\section{The matrix of a graph of Moore order}
+Let $A$ be the adjacency matrix, $J$ the all-ones matrix and
+\[M=A^2+A-(k-1)I-J.\]
+For $x\ne y$, the entry $M(x,y)$ is the number of walks of length one or two from $x$ to $y$, minus one. It is $-1$ if $x$ does not reach $y$ in two steps, and otherwise it is at least $0$. The diagonal of $M$ is $0$. Each row sum is $k^2+k-(k-1)-(k^2+1)=0$. So the row of a central vertex is $0$. The matrix $M$ is symmetric, it vanishes outside $B\times B$, and it commutes with $A$. It follows that a central vertex lies on no triangle and no $4$-cycle.
+
+For a vertex $x$ let $d(x)$ be its number of neighbours in $B$. For $x\in B$ let $U$ be the set of $y$ with $M(x,y)=-1$, and $P$ the set of $y$ with $M(x,y)>0$. Both are nonempty, disjoint subsets of $B$. Put $u=|U|$ and $p=|P|$.
+
+\begin{lemma}\label{facts}
+Let $x\in B$.
+\begin{enumerate}
+\item[(a)] $p\ge k-d(y)$ for $y\in U$, and $u\ge k-d(z)$ for $z\in P$.
+\item[(b)] $u+p\le\sum d(c)$, where $c$ runs over the neighbours of $x$ in $B$.
+\item[(c)] $\sum_{v\in B}d(v)(d(v)-1)\le b(b-k-1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $g$ be central. As $MA=AM$ and the row of $g$ in $M$ is $0$, the sum of $M(x,y)$ over the neighbours $y$ of $g$ is $0$. Call this (0).
+
+(a) Let $y\in U$. By (0) each of the $k-d(y)$ central neighbours of $y$ has a neighbour in $P$. Two central neighbours of $y$ do not share another neighbour, since a central vertex lies on no $4$-cycle. So $p\ge k-d(y)$. The second claim is the same with the signs exchanged.
+
+(b) The row sum is $0$, so $u=\sum_{z\in P}M(x,z)$ and $u+p=\sum_{z\in P}(M(x,z)+1)$. This is the number of walks of length one or two from $x$ to $P$. A walk of length two to $z\in P$ has its middle vertex $c$ in $B$, because a central middle vertex would make it the only walk. So these walks go through neighbours $c\in B$ of $x$ to vertices of $B$ other than $x$. There are $\sum(d(c)-1)$ such walks of length two, and at most one walk of length one for each $c$.
+
+(c) Let $t(g)$ be the number of neighbours of $g$ in $B$. If $g$ is central then $t(g)\ne1$. Indeed, if $y$ were its only neighbour in $B$, then (0) would give $M(x,y)=0$ for all $x$, but the row of $y$ is not $0$. So $t(g)^2\ge2t(g)$ for central $g$. The sum of $t^2$ over all vertices is the sum of the entries of $A^2$ over $B\times B$, which is $(k-1)b+b^2-\sum_Bd$. The sum of $t$ over all vertices is $kb$. Hence
+\[(k-1)b+b^2-\sum_Bd-\sum_Bd^2\ \ge\ 2\Bigl(kb-\sum_Bd\Bigr),\]
+which is (c).
+\end{proof}
+
+\section{Proof of Theorem \ref{twice}}
+Let $k\ge7$ and suppose $0<b\le2k-1$. By (c),
+\begin{equation}\label{R}
+\sum_{v\in B}d(v)(d(v)-1)\le b(b-k-1)\le(2k-1)(k-2)=2k^2-5k+2.
+\end{equation}
+Let $c=1$ for $k\le8$, $c=2$ for $k\in\{9,10\}$ and $c=\lfloor k/4\rfloor+1$ for $k\ge11$. Then $(c+2)(c+1)\ge k-2$. Call the row of $x\in B$ \emph{short} if $u+p<k+c$.
+
+\medskip\noindent\textbf{Step 1. A short row has $u=p=1$.}
+Write $f(m)=m(m-1)$ for $m\ge1$ and $f(m)=0$ for $m\le0$. By (a) and (\ref{R}), $u\,f(k-p)+p\,f(k-u)\le2k^2-5k+2$. For $u,p\ge1$ with $u+p<k+c$ this fails unless $u=p=1$. For $7\le k\le35$ this is a finite check. For $k\ge36$ we have $4(u+p)\le5k$, and we may assume $u\le p$, so that $8(k-u)\ge3k$. If $u\le2$ and $p=2$, the left side is $(k-2)(3k-5)$ or $4(k-2)(k-3)$. If $u\le3\le p$, it is at least $3(k-3)(k-4)$. If $4\le u\le k/4$, it is at least $4f(3k/4)$. If $k/4\le u\le k/2$, it is at least $\frac k4f(k/2)$, and if $u\ge k/2$, at least $\frac k2f(3k/8)$. Each of these is larger than $2k^2-5k+2$.
+
+\medskip\noindent\textbf{Step 2. Some row is short.}
+Suppose not. By (b), $\sum_{c'}d(c')\ge k+c$ for each $x\in B$, where $c'$ runs over its neighbours in $B$. Summing over $x$ gives $\sum_Bd^2\ge b(k+c)$. Put $t=c+2\ge3$, so $t(t-1)\ge k-2$. By (\ref{R}) $\sum_B(d^2-d)\le b(k-2)$, so $\sum_Bd\ge bt$, and
+\[\sum_B(d-t)^2=\sum_B(d^2-d)-(2t-1)\sum_Bd+bt^2\le b\bigl(k-2-t(t-1)\bigr)\le0.\]
+So $d(v)=t$ for all $v\in B$. By (a) and (b), $2(k-t)\le u+p\le t^2$, and by (\ref{R}), $t^2-t\le k-2$. Together these give $(t-2)^2\le0$, which contradicts $t\ge3$.
+
+\medskip\noindent\textbf{Step 3. Two special vertices.}
+Take a short row. By Step~1 it has $U=\{y\}$ and $P=\{z\}$, and $d(y),d(z)\ge k-1$ by (a). These two contribute at least $2(k-1)(k-2)$ to (\ref{R}). So
+\begin{equation}\label{rest}
+\sum_{v\in B\setminus\{y,z\}}d(v)(d(v)-1)\le k-2.
+\end{equation}
+In particular $d(v)<k-1$ for these $v$. So in every short row the two nonzero entries are in the places $y$ and $z$.
+
+\medskip\noindent\textbf{Step 4. A vertex $v\in B\setminus\{y,z\}$ adjacent to $y$ or $z$ has $d(v)\ge2$.}
+Suppose that $h\in\{y,z\}$ is the only neighbour of $v$ in $B$. By (b) its row has $u+p\le d(h)\le k$, so it is short, and $M(v,h)\ne0$ by Step~3. Neighbours are joined by a walk of length one, so $M(v,h)>0$, and $v$ and $h$ have a common neighbour $w$. Then $w$ lies on a triangle, so $w\in B$. This is a second neighbour of $v$ in $B$, a contradiction.
+
+\medskip\noindent\textbf{Step 5. Count.}
+By Step~4, for each $v\in B\setminus\{y,z\}$ the number $d(v)(d(v)-1)$ is at least the number of neighbours of $v$ in $\{y,z\}$. The sum of these numbers of neighbours is at least $d(y)+d(z)-2\ge2k-4$. With (\ref{rest}) this gives $2k-4\le k-2$, so $k\le2$, a contradiction. \qed
+
+\section{Proof of Theorem \ref{irr}}
+Let $R$ be the range of $M$ over the rationals and $r=\dim R$. Vectors in $R$ are supported on $B$ and have sum $0$, so $r\le b-1$. The matrix $A$ maps $R$ to itself. Let $\theta_1,\dots,\theta_r$ be its eigenvalues there.
+
+The all-ones vector is an eigenvector of $A$ for $k$. On the remaining $k^2-r$ dimensions, orthogonal to it and to $R$, we have $M=J=0$, so $A^2+A=(k-1)I$. The roots of $\theta^2+\theta=k-1$ are irrational and conjugate, so each has multiplicity $(k^2-r)/2$, and they have sum $-1$. As $A$ and $M$ have trace $0$,
+\[\sum\theta_i=\tfrac12(k^2-r)-k,\qquad \sum(\theta_i^2+\theta_i)=r(k-1).\]
+Therefore $\sum(\theta_i+\frac12)=\frac12k(k-2)$ and $\sum(\theta_i+\frac12)^2=\frac r4(4k-3)$. By Cauchy's inequality $r\ge k(k-2)/\sqrt{4k-3}$, which proves the first bound. In particular $b>0$. Moreover
+\[\sum\theta_i^2=r\bigl(k-\tfrac12\bigr)-\tfrac12k(k-2).\]
+An eigenvector in $R$ is supported on $B$, so it is an eigenvector of the graph induced on $B$ for the same value. Hence $\sum\theta_i^2$ is at most the trace of the square of its adjacency matrix, which is $s=\sum_Bd$. This is the bound on $s$ in the theorem. Finally $\sum_Bd^2\ge s^2/b$, and (c) gives the displayed inequality. For large $k$ we have $s\ge(\frac12-o(1))k^{5/2}$, and so $b^3\ge(\frac14-o(1))k^5$. \qed
+
+The argument fails at $k=57$. There $4k-3=225$, the two roots are $7$ and $-8$, and their multiplicities need not be equal.
+
+\section{Proof of Theorem \ref{swap}}
+Let $G$ be a Moore graph of degree $k\ge3$. Neighbours have no common neighbour, and other pairs have exactly one. Take an edge $ab$, a neighbour $m\ne b$ of $a$ and a neighbour $c\ne a$ of $m$. Then $c$ is not adjacent to $a$ or $b$. Let $d$ be a neighbour of $c$ other than $m$ and other than the common neighbour of $b$ and $c$. Then $d$ is not adjacent to $a$ or $b$. This gives the two edges.
+
+Now let $G'$ be the graph after the swap. Each degree is unchanged. We claim that the set of vertices that are not central in $G'$ is
+\begin{equation}\label{set}
+\bigl(N(a)\mathbin{\triangle}N(d)\bigr)\cup\bigl(N(b)\mathbin{\triangle}N(c)\bigr),
+\end{equation}
+where $N$ refers to $G$ and $\triangle$ is the symmetric difference. The swap is unchanged if we exchange $a$ with $b$ and $c$ with $d$, or $a$ with $c$ and $b$ with $d$. So it is enough to treat three kinds of vertices $x$.
+
+\emph{$x$ has no neighbour among $a,b,c,d$.} Then $x$ is none of these four, and no walk of length at most two from $x$ uses a removed edge. So $x$ is central in $G'$.
+
+\emph{$x$ is adjacent to $a$ and $d$.} Then $x$ is none of the four and is not adjacent to $b$ or $c$. Only the walks $x,a,b$ and $x,d,c$ are lost, and $x,d,b$ and $x,a,c$ replace them. So $x$ is central.
+
+\emph{$x$ is adjacent to $a$ and not to $d$.} If $x\ne b$, then the only walk from $x$ to $b$ in $G$ was $x,a,b$, and the only new neighbour of $b$ is $d$. So $x$ does not reach $b$. If $x=b$, its neighbours in $G'$ are $d$ and the vertices of $N(b)\setminus\{a\}$, and none of them is $a$ or adjacent to $a$ in $G'$. So $x$ does not reach $a$.
+
+This proves (\ref{set}). The two symmetric differences have $2k-2$ elements each. Since $a,b$ have no common neighbour, and $c,d$ have none, they share exactly the common neighbour of $a$ and $c$ and the common neighbour of $b$ and $d$. These two are different. So the number is $2(2k-2)-2=4k-6$. \qed
+
+\section{Proof of Theorem \ref{repair}}
+For $h\in Q$ let $\pi(h)\notin Q$ be a neighbour of $h$ with no other neighbour in $Q$. Put $E(h,h')=M(\pi(h),h')$ for $h,h'\in Q$, and let $E$ be $0$ elsewhere. By assumption $M(x,y)=0$ if $x,y\notin Q$.
+
+Let $x\notin Q$ and $h\in Q$. The entry of $MA$ in the place $(x,\pi(h))$ is $M(x,h)$, and the entry of $AM$ there is $\sum_{z\in Q}A(x,z)M(z,\pi(h))$. So
+\begin{equation}\label{AE}
+M(x,h)=\sum_{z\in Q}A(x,z)E(h,z).
+\end{equation}
+For $x=\pi(h')$ this gives $E(h',h)=E(h,h')$. So $E$ is symmetric. Its row sums are row sums of $M$, so they are $0$.
+
+Let $N=A-E$ and $Z=N^2+N-(k-1)I-J$. The row sums of $N$ are $k$, so $N$ commutes with $J$ and with $Z$. Let $x\notin Q$. The row of $x$ in $N$ is that of $A$, so $Z(x,y)=M(x,y)-\sum_zA(x,z)E(z,y)$. This is $0$ by (\ref{AE}) if $y\in Q$, and both terms are $0$ if $y\notin Q$. Now let $x\in Q$. In the row of $\pi(x)$, the matrix $ZN$ is $0$, and the entries of $NZ$ are $Z(x,y)$. So $Z=0$.
+
+The diagonal of $N^2+N=(k-1)I+J$ gives $\sum_yN(x,y)^2=k-N(x,x)$, and $\sum_yN(x,y)=k$. Hence
+\[\sum_y\bigl(N(x,y)^2-N(x,y)\bigr)=-N(x,x).\]
+The entries are integers, so all terms are at least $0$. The term for $y=x$ alone gives $N(x,x)^2\le0$. So $N(x,x)=0$, and then every $N(x,y)$ is $0$ or $1$. So $N$ is the adjacency matrix of a $k$-regular graph with $N^2+N=(k-1)I+J$, which is a Moore graph. \qed
+
+\section{What has been checked}
+Theorems~\ref{twice}, \ref{swap} and~\ref{repair}, Corollary~\ref{target} and Lemma~\ref{facts} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. Theorem~\ref{twice} is \texttt{twice}, Theorem~\ref{swap} is \texttt{exists\_apart}, \texttt{Apart.regular} and \texttt{Apart.card\_eq}, Theorem~\ref{repair} is \texttt{repair}, and the corollary is \texttt{target}. The finite check in Step~1 is done in the kernel of Lean. In Theorem~\ref{irr} the lower bounds for $b$ and $s$ are proved in Lean for general strongly regular parameters (\texttt{Nearly.main}), and the displayed inequality follows from Lemma~\ref{facts}(c) by Cauchy's inequality. The last statement is in Lean in the form $16b^3\ge k^5$ for $k\ge30$ (\texttt{Nearly.moore\_growth}). The constant $4^{-1/3}$ is proved only on paper. The program \texttt{check\_central.py} confirms the value $4k-6=22$ for $300$ swaps in the graph of degree $7$, finds the least value $6$ among cubic graphs met by random swaps, and finds a graph with $k=4$ and $b=9$.
+
+We searched arXiv, Zenodo, several archives of recent automated work and the web on 2 January 2027. We found no bound on central vertices at radius two beyond the one in \cite{CL24}. A recent paper on a related class \cite{LMPT26} does not contain one. We could not read the paper \emph{Ranking measures for radially Moore graphs} by Capdevila, Conde, Exoo, Gimbert and L\'opez. So we make no claim of priority.
+
+\begin{question}
+Is $b\ge4k-6$ whenever $b>0$ and a Moore graph of degree $k$ exists?
+\end{question}
+
+For $k=3$ the answer is yes, by a computer search through the cubic graphs on $10$ vertices. For $k=7$ a positive answer would give $C(7,2)=28$.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{CL24} J.~M. Ceresuela and N.~L\'opez, \href{https://arxiv.org/abs/2411.19587}{Bounds in radial Moore graphs of diameter 3}, arXiv:2411.19587, 2024.
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{LMPT26} N.~L\'opez, J.~M. Miret, J.~Pujol\`as and J.~Tuite, \href{https://arxiv.org/abs/2612.26511}{Graphs with repeats and outliers}, arXiv:2612.26511, 2026.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+\end{document}
