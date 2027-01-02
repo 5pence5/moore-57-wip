@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Points, planes and a second Moore graph},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 68}
+\fancyhead[R]{\small\sffamily\color{ink}Points, planes and a second Moore graph}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Points, planes and a second Moore graph\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Nobody knows whether a Moore graph of degree $57$ exists. Its largest sets of pairwise nonadjacent vertices could have $400$ elements, and the projective space $\mathrm{PG}(3,7)$ has $400$ points and $2850$ lines, exactly the right numbers. In 2009 Gordon Royle suggested building the graph from this space. We show that such a graph cannot be the only one. Exchanging the $400$ points for the $400$ planes gives another Moore graph, and we prove that it is never isomorphic to the first. The reason is that a Moore graph of degree $57$ contains at most one set of this kind. In the Hoffman--Singleton graph, with $\mathrm{PG}(3,2)$ in place of $\mathrm{PG}(3,7)$, both statements fail. A weaker hypothesis is enough: an independent set of $400$ vertices that shares $343$ vertices with at least $383$ others. All results about degree $57$ are proved in Lean. They do not decide whether the graph exists.
+\end{abstract}
+
+\section{Results}
+
+A \emph{Moore graph} of degree $k$ and diameter two has $k^2+1$ vertices, no triangles, and exactly one common neighbour for any two nonadjacent vertices. Hoffman and Singleton showed that $k$ is $2$, $3$, $7$ or $57$, and that the graph is unique for $k=2,3,7$ \cite{HS60}. For $k=57$ existence is open.
+
+Let $A$ be a Moore graph of degree $57$. A set of pairwise nonadjacent vertices has at most $400$ elements, by Hoffman's bound. If $X$ is such a set with $400$ elements, every other vertex has exactly $8$ neighbours in $X$, and there are $2850$ other vertices. We call $X$ \emph{projective} if its vertices can be named by the points of $\mathrm{PG}(3,7)$ so that the sets of neighbours in $X$ of the other vertices are the lines. Gordon Royle \cite{Roy09} proposed to look for a Moore graph with such a set, and remembered the idea as possibly Chris Godsil's. The Hoffman--Singleton graph has this form with $\mathrm{PG}(3,2)$, which has $15$ points and $35$ lines. In the same discussion Michael Giudici asked whether a Moore graph of degree $57$ would be unique.
+
+Let $X$ be projective. We name the other vertices by the lines. The \emph{exchanged graph} $A'$ keeps all edges between lines. Its other $400$ vertices are the planes of the space, and a plane is joined to the lines that it contains.
+
+\begin{proposition}\label{prop:exchange}
+The exchanged graph is a Moore graph of degree $57$.
+\end{proposition}
+
+This is known. It was proved in \cite{Eam54}, and it is an instance of a general method, the \emph{design switching} of Ihringer and Simoens \cite{IS25}. What we add is that the new graph is different.
+
+\begin{theorem}\label{thm:one}
+A Moore graph of degree $57$ has at most one projective set.
+\end{theorem}
+
+\begin{theorem}\label{thm:two}
+If $A$ is a Moore graph of degree $57$ with a projective set, then $A'$ is not isomorphic to $A$.
+\end{theorem}
+
+So there is no Moore graph of degree $57$ with a projective set, or there are at least two. Exchanging twice gives $A$ back, so the number of such graphs, up to isomorphism, is even. If there is exactly one Moore graph of degree $57$, it does not have the form proposed in \cite{Roy09}.
+
+Both theorems fail for degree $7$. The Hoffman--Singleton graph has $100$ independent sets of $15$ vertices, all of them projective, and the exchanged graph is the same graph with new names.
+
+It is not necessary to see the whole space. Two different independent sets of $400$ vertices share at most $343$ vertices (Hughes \cite{Hug26}).
+
+\begin{theorem}\label{thm:383}
+Let $C$ be an independent set of $400$ vertices in a Moore graph of degree $57$. If at least $383$ other independent sets of $400$ vertices share $343$ vertices with $C$, then $C$ is projective. So there are at least two Moore graphs of degree $57$.
+\end{theorem}
+
+\section{The exchange}
+
+Let $X$ be projective. Two lines that meet have their common point as common neighbour. So they are not adjacent and have no common neighbour among the lines. Two disjoint lines are adjacent, or have exactly one common neighbour, which is a line. Each line has $49$ neighbours among the lines.
+
+\begin{proof}[Proof of Proposition~\ref{prop:exchange}]
+Two lines meet if and only if they lie in a common plane, and then the plane is unique. So two lines have as many common neighbours in $A'$ as in $A$. Two planes have exactly one common line. A plane contains $57$ lines, which are pairwise nonadjacent and have no common neighbour among the lines. So their $57\cdot49=2793$ neighbours among the lines are different, and these are all lines outside the plane. Hence a plane and a line outside it have exactly one common neighbour.
+\end{proof}
+
+For a plane $P$ let $X_P$ consist of the points outside $P$ and the lines in $P$. This is again an independent set of $400$ vertices, and it shares $343$ vertices with $X$.
+
+\begin{lemma}\label{lem:count}
+Let $E$ be an independent set of $400$ vertices and $i=|X\cap E|$. Let $P$ be a plane with $a$ points in $E$, and let $b$ be the number of lines in $P$ that belong to $E$. Then $8a+7b=i+56$, and $|X_P\cap E|=i-a+b$.
+\end{lemma}
+\begin{proof}
+Count the edges between $E$ and the $343$ points outside $P$. Each of the $343-(i-a)$ such points outside $E$ has $8$ neighbours in $E$. On the other side, a line in $P$ has no neighbour among these points, and each of the $400-i-b$ other lines in $E$ has $7$. So $8(343-i+a)=7(400-i-b)$. The second statement is clear.
+\end{proof}
+
+\section{At most one projective set}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Let $X$ and $E$ be different projective sets and $i=|X\cap E|$, so $i\le343$.
+
+\emph{Step 1.} Over the $400$ planes $P$ of $X$ we have $\sum a=57i$ and $\sum a^2=i(8i+49)$, since a point lies in $57$ planes and two points in $8$. In a plane $P$ the $b$ lines of $E$ contain no point of $E$. Let $z$ be the number of them on a point. Over the $57-a$ other points of $P$ we have $\sum z=8b$ and $\sum z^2=8b+b(b-1)$. Together with Lemma~\ref{lem:count} these conditions leave $42$ possible values of $i<400$, the largest of them $343$.
+
+\emph{Step 2.} By Lemma~\ref{lem:count} the set $X_P$ shares $i-a+b$ elements with $E$. Since $E$ is projective, Step~1 applies to $E$ and $X_P$. So $i-a+b$ is $400$ or one of the $42$ values, for every plane $P$. This leaves only $i=160$ and $i=0$. Steps~1 and~2 are finite calculations, which are part of the Lean proof.
+
+\emph{Step 3: $i=160$.} Here every plane has $a=20$ or $a=27$, and there is a plane with $a=27$ and $b=0$. Let $W=P\cap E$ for this plane. Then $|W|=27$, and $X_P\cap E$ is $X\cap E$ without $W$. Apply Lemma~\ref{lem:count} to a plane of $E$ and the two sets $X$ and $X_P$. Modulo $7$ the plane meets $X$ in $160$ elements and $X_P$ in $133$. So it meets $W$ in $27$ modulo $7$, which is at least $6$. But each element of $W$ lies in $57$ planes of $E$, and $57\cdot27<6\cdot400$.
+
+\emph{Step 4: $i=0$.} Now $a=0$ and $b=8$ for every plane $P$ of $X$. Let $T$ be the set of the $8$ lines of $P$ that belong to $E$. So $X_P\cap E=T$. By Lemma~\ref{lem:count} each plane of $E$ meets $T$ in $8$ elements modulo $7$, hence in at least one. A set of $8$ points that meets every plane is a line \cite{BB66}. So the elements of $T$ have a common neighbour. Two lines of $P$ have only their common point as common neighbour. So $T$ consists of all lines of $P$ through one point $p(P)$.
+
+Each point has only $8$ neighbours in $E$, so $p$ is a bijection from the planes to the points. Let $\pi$ be the inverse map. For $x\ne y$, the point $y$ lies in $\pi(x)$ if and only if the line $xy$ belongs to $E$. This is symmetric in $x$ and $y$. So $\pi$ is a polarity for which each point lies in its own plane, that is, a symplectic polarity, and $E$ is the set of its $400$ fixed lines. In other words, $X$ and $E$ are the points and the lines of the generalised quadrangle $W(7)$. The same argument with $X$ and $E$ exchanged shows that $E$ and $X$ are the points and the lines of $W(7)$. But $W(q)$ is isomorphic to its dual only for even $q$ \cite[3.2.1]{PT09}.
+\end{proof}
+
+For $q=2$ the last step gives no contradiction, and disjoint projective sets do occur in the Hoffman--Singleton graph.
+
+\section{The exchanged graph is different}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Suppose that there is an isomorphism $\varphi$ from $A$ to $A'$. In $A'$ the $400$ planes form a projective set, with the dual space. By Theorem~\ref{thm:one} it is the only one, so $\varphi$ takes $X$ to it. Hence $\varphi$ maps points to planes and lines to lines. It is a correlation of $\mathrm{PG}(3,7)$ that preserves adjacency of lines. The same is true of its odd powers, so we may assume that its order is a power of two. Its square is a collineation that preserves adjacency, so it is a symmetry of $A$. But $A$ has no symmetry of order two \cite{Ish26}. So $\varphi^2=1$, and $\varphi$ is a polarity. Write $l^*=\varphi(l)$. As $7$ is odd, $\varphi$ is symplectic or belongs to a quadric with $50$ or $64$ points.
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+polarity&$l=l^*$&$l$ meets $l^*$ in one point&$l$ and $l^*$ disjoint\\
+\midrule
+quadric with $50$ points&$0$&$400$&$2450$\\
+quadric with $64$ points&$16$&$384$&$2450$\\
+symplectic&$400$&$0$&$2450$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $l$ and $l^*$ are disjoint and not adjacent, then $\varphi$ fixes their common neighbour, because it exchanges $l$ and $l^*$.
+
+\emph{Quadrics.} Call $l$ \emph{good} if $l$ and $l^*$ are disjoint and adjacent. If they are disjoint and $l$ is not good, then $l$ is adjacent to a fixed line, so there are at most $16\cdot49=784$ such lines, and none if the quadric has $50$ points. Let $l$ be good, and let $m\ne l^*$ be another line adjacent to $l$. Then $m$ is not fixed, or $l,l^*,m$ would be a triangle. And $m$ is not good, or $l,m,m^*,l^*$ would be a cycle of length four. So each good line sends $48$ edges to lines that are neither good nor fixed. For $50$ points this gives $2450\cdot48=117600$ edges to $400$ lines, which have room for only $400\cdot49=19600$. For $64$ points it gives at least $1666\cdot48=79968$ edges to at most $384+784$ lines, which have room for $57232$.
+
+\emph{Symplectic polarity.} Let $F$ be the set of the $400$ fixed lines, and let $d(l)$ be the number of neighbours of $l$ in $F$. Two disjoint fixed lines that are not adjacent have a common neighbour that is fixed. A line of $F$ meets $56$ others. So for $l\in F$, where $m$ runs over the neighbours of $l$ in $F$,
+\[
+400=1+56+d(l)+\sum_m(d(m)-1),\qquad\text{that is}\qquad\sum_m d(m)=343 .
+\]
+Take a connected component of the graph on $F$, and let $D$ and $\delta$ be the largest and smallest values of $d$ on it. A line with $d=D$ gives $343\ge D\delta$, and one with $d=\delta$ gives $343\le\delta D$. So $D\delta=343$, and lines with $d=D$ are adjacent only to lines with $d=\delta$, and conversely. Since $D\le49$ and $343$ is not a square, $D=49$ and $\delta=7$. So $d$ is $49$ or $7$ on all of $F$. If $s$ lines have $d=49$, then $49s=7(400-s)$, so $s=50$. But a line with $d=49$ has $49$ neighbours with $d=7$. Through these it reaches $49\cdot6=294$ other lines with $d=49$, all different.
+\end{proof}
+
+\section{A weaker hypothesis}
+
+Let $C$ be an independent set of $400$ vertices. For a vertex outside $C$ we call the set of its $8$ neighbours in $C$ a \emph{line} of $C$. Two points of $C$ lie on exactly one line, and each point lies on $57$ lines. If $D$ is another independent set of $400$ vertices with $|C\cap D|=343$, we call $C\setminus D$ a \emph{plane} of $C$. It has $57$ points, and every line of $C$ that is not contained in it meets it in exactly one point \cite{Hug26}. So a plane, with the lines in it, is a projective plane of order $7$. Two planes share exactly one line: a point of the second plane outside the first lies on $8$ lines of the second, and each of them has exactly one point in the first. So there are $8$ common points, and the line through two of them lies in both planes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:383}]
+For a line $l$ let $n(l)$ be the number of planes that contain it. Two such planes share only $l$. So they cover $8+49n(l)$ points, and $n(l)\le8$. If $n(l)=7$, then $49$ points are left. Together with $l$ they form an eighth plane. To see this, note that a line through two of them that misses $l$ would have one point in each of the seven planes, so at least nine points. Hence each line has one point in this set or all eight. The $343$ other points of $C$ and the $57$ lines in the set then form an independent set of $400$ vertices. So $n(l)=8$ or $n(l)\le6$. If $n(l)=8$, every line that meets $l$ lies in a plane with $l$.
+
+Suppose that some line $l$ has $n(l)\le6$. Let $x$ be a point on $l$. We show that $x$ lies in at most $n(l)+47$ planes.
+
+Let $n(l)=0$. No line through $x$ has $n=8$, since $l$ lies in no plane. So every line through $x$ lies in at most $6$ planes. If there is a plane $D$ on $x$, the others meet it in one of $8$ lines. So there are at most $1+8\cdot5=41$ planes on $x$.
+
+Let $n(l)\ge1$ and let $D$ be a plane on $l$. The planes on $l$ contain at most $1+6\cdot7$ of the $57$ lines through $x$. So there is a line $m$ through $x$ that lies in no plane with $l$. Then $n(m)\le6$. Different planes on $m$ meet $D$ in different lines through $x$, and never in $l$. So one of the seven other lines of $D$ through $x$, say $k$, lies in no plane with $m$, and $n(k)\le6$. Each plane on $x$ other than $D$ meets $D$ in exactly one line through $x$. So there are at most $1+(n(l)-1)+5+6\cdot7=n(l)+47$.
+
+A plane that does not contain $l$ meets it in one point. So there are at most $n(l)+8\cdot47\le382$ planes.
+
+Hence, if there are at least $383$ planes, every line lies in $8$ planes. Then any three points that are not on a line lie in a plane, and the planes are projective planes of order $7$. So $C$ is a projective space of order $7$ with $400$ points, which is $\mathrm{PG}(3,7)$ by the theorem of Veblen and Young. The rest is Theorem~\ref{thm:two}.
+\end{proof}
+
+With lines of $q+1$ points the same proof gives $q^3+q^2-q-3$ in place of $382$. For $q=2$ this is $7$. Steiner triple systems on $15$ points with exactly $7$ Fano planes exist \cite{FFG24}, so the bound is sharp there. We do not know whether $382$ can occur for $q=7$.
+
+\section{Other graphs}
+
+The exchange does not need projective space. Let $A$ be a strongly regular graph without triangles, with parameters $(v,k,0,\mu)$, $\mu>0$, and eigenvalues $r>0$ and $-m$. Let $C$ be an independent set with the largest size that Hoffman's bound allows, $c=m(k-r)/\mu$. Two different sets of this size differ in at least $k$ vertices \cite{Eam15}.
+
+\begin{proposition}\label{prop:general}
+Suppose that $c$ independent sets $D_1,\dots,D_c$ of size $c$ satisfy $|C\setminus D_i|=k$ for all $i$, and that any two of the sets $C\setminus D_i$ share $k-r^2$ vertices. Replace $C$ by $c$ new vertices, and join the $i$-th to the vertices of $D_i\setminus C$. The result is a strongly regular graph with the same parameters.
+\end{proposition}
+\begin{proof}
+Let $K$ be the matrix with rows $C\setminus D_i$, and let $J$ be the all-one matrix. Put $Q=(K-\frac{\mu}{m}J)/r$. The hypotheses and $c\mu=m(k-r)$, $\mu=m-r$, $k=rm+\mu$ give $QQ^{T}=I$ and $QJ=J$. A vertex outside $C$ has $m$ neighbours in $C$. Of these, $m$ lie in $C\setminus D_i$ if it belongs to $D_i$, and $\mu$ otherwise. So $Q$, extended by the identity, conjugates the adjacency matrix of $A$ into that of the new graph, and the equation that defines strongly regular graphs is kept.
+\end{proof}
+
+This is again a case of design switching \cite{IS25}. For degree $57$ it is the exchange of Proposition~\ref{prop:exchange}. We tested three known graphs by computer. For several largest independent sets $C$ in each, the sets at distance $k$ were exactly $c$ in number and satisfied the hypothesis.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+graph&$(v,k,0,\mu)$&$c$&sets at distance $k$&common vertices\\
+\midrule
+Hoffman--Singleton&$(50,7,0,1)$&$15$&$15$&$3$\\
+Gewirtz&$(56,10,0,2)$&$16$&$16$&$6$\\
+$M_{22}$ graph&$(77,16,0,4)$&$21$&$21$&$12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These graphs are determined by their parameters, so the exchange only renames the vertices. For parameters such as $(162,21,0,3)$, where existence is open, the exchange might give a second graph. Our proof that the graph is different does not carry over. It uses that Lemma~\ref{lem:count} restricts $i$ strongly, and that the graph has no symmetry of order two.
+
+\begin{question}
+Let $C$ be a largest independent set of a triangle-free strongly regular graph that attains Hoffman's bound. If some set of the same size differs from $C$ in exactly $k$ vertices, when are there $c$ of them?
+\end{question}
+
+\begin{question}
+Can a strongly regular graph without triangles and its exchanged graph be different for some parameters where such a graph is known to exist?
+\end{question}
+
+\section{Lean and earlier work}
+
+The following are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, without unproved assumptions and with only the three standard axioms: Proposition~\ref{prop:exchange} (\texttt{Exch.srg}), Theorem~\ref{thm:one} (\texttt{space\_unique}), Theorem~\ref{thm:two} (\texttt{Exch.not\_iso}, \texttt{two\_graphs}), Theorem~\ref{thm:383} (\texttt{space\_of\_383}, \texttt{two\_graphs\_383}) and Proposition~\ref{prop:general} (\texttt{General.exchange}). In Lean, a projective set is an independent set of $400$ vertices with $400$ planes, $57$ through each vertex and $8$ through each two. This is the same by the last step in the proof of Theorem~\ref{thm:383}, which is by hand. The Lean proofs do not use the results quoted here on polarities, generalised quadrangles and sets that meet every plane. They replace them by direct counts, and the absence of a symmetry of order two is proved there too. No person has checked the proofs in this text.
+
+On 2 January 2027 we searched arXiv, Hexagon, Zenodo, the Palomar registry and the web. We found Royle's suggestion, the general switching method and Hughes's bound, but no earlier version of Theorems~\ref{thm:one}, \ref{thm:two} and~\ref{thm:383}. We make no claim of priority. Jungnickel and Tonchev \cite{JT09} used polarities in a similar way, to make new designs from projective spaces.
+
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{BB66} R.~C. Bose and R.~C. Burton, A characterization of flat spaces in a finite geometry and the uniqueness of the Hamming and the MacDonald codes, \emph{J. Combin. Theory} 1 (1966), 96--104.
+\bibitem{Eam15} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/independent-sets}{Independent sets just below the Hoffman bound}, Working Paper No.~15, 2027.
+\bibitem{Eam54} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/changed-blocks}{How many blocks must change}, Working Paper No.~54, 2027.
+\bibitem{FFG24} G.~Falcone, \'A.~Figula and M.~Galici, \href{https://arxiv.org/abs/2406.12796}{Extensions of Steiner triple systems}, arXiv:2406.12796, 2024.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Hug26} T.~B. Hughes, \href{https://hexagonmath.org/abs/2612.06514v1}{Structural, spectral, imprimitivity, and automorphism obstructions for a Moore graph of degree $57$}, preprint, hexagon:2612.06514v1, 2026, Theorem~18.
+\bibitem{IS25} F.~Ihringer and R.~Simoens, \href{https://arxiv.org/abs/2508.11523}{Design switching on graphs}, arXiv:2508.11523, 2025.
+\bibitem{Ish26} Y.~Ishida, \href{https://arxiv.org/abs/2606.29183}{No involutions in the missing Moore graph}, arXiv:2606.29183, 2026.
+\bibitem{JT09} D.~Jungnickel and V.~D. Tonchev, \href{https://doi.org/10.1007/s10623-008-9249-8}{Polarities, quasi-symmetric designs, and Hamada's conjecture}, \emph{Des. Codes Cryptogr.} 51 (2009), 131--140.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{PT09} S.~E. Payne and J.~A. Thas, \emph{Finite Generalized Quadrangles}, 2nd ed., European Mathematical Society, 2009.
+\bibitem{Roy09} G.~Royle, \href{https://symomega.wordpress.com/2009/09/11/i-want-more-moore-graphs/}{comment of 16 September 2009} on J.~Bamberg, I want more Moore graphs\dots, SymOmega blog.
+\end{thebibliography}
+\end{document}

@@ -6,7 +6,7 @@
 
 With 47 of the 57 branches kept, 117 of the 560 erased neighbourhoods determine the whole graph, and a second completion would change at least 444. Whether 47 branches alone determine the graph is open.
 
-This is version 2. The first version, also of 2 January 2027, had 239 and 322 in place of 117 and 444.
+This is version 3. Version 2 improved 239 and 322 to 117 and 444. Version 3 adds credit: the exchange of points and planes is a case of the design switching of [Ihringer and Simoens](https://arxiv.org/abs/2508.11523), and Gordon Royle [suggested](https://symomega.wordpress.com/2009/09/11/i-want-more-moore-graphs/) the use of PG(3,7) in 2009. [Paper 68](../second-graph/) shows that the exchanged graph is a different one. All versions are of 2 January 2027.
 
 AI generated all of the research, proofs, code and text. Nobody has reviewed the paper externally. We make no claim of priority. If two sets share at most one point, both ends of the curve were known: one is a theorem of Deza, the other is due to Gray and Ramsay.
 
