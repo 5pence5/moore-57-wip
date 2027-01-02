@@ -62,7 +62,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-The metric dimension of a graph is the smallest number of vertices whose distances to a vertex always determine it. Babai proved in 1981 that it is less than $4\sqrt v\ln v$ for every primitive distance-regular graph with $v$ vertices. We show that the power of $v$ falls as the diameter $D$ grows: the metric dimension is less than $2D(1+v^{1/m})\ln v+1$ with $m=\lfloor(D+1)/2\rfloor$. For diameter four we prove the power $1/3$ by a separate argument, so the cube root holds for every diameter from four on. We also show that Babai's method is best possible up to the factor $2D\ln v$. So for diameter three the question is exactly whether the vertices at distance two can outnumber all others too heavily. We show that the usual conditions on the parameters cannot rule this out. All theorems have been proved in full in the proof assistant Lean.
+The metric dimension of a graph is the smallest number of vertices whose distances to a vertex always determine it. Babai proved in 1981 that it is less than $4\sqrt v\ln v$ for every primitive distance-regular graph with $v$ vertices. We show that the power of $v$ falls as the diameter $D$ grows: the metric dimension is less than $2D(1+v^{1/m})\ln v+1$ with $m=\lfloor(D+1)/2\rfloor$. For diameter four we prove the power $1/3$ by a separate argument, so the cube root holds for every diameter from four on. We also show that Babai's method is best possible up to the factor $2D\ln v$. So for diameter three the question is exactly whether the vertices at distance two can outnumber all others too heavily. We show that the usual conditions on the parameters cannot rule this out, by an infinite family that satisfies them all. We also show that no graph belongs to this family, so the question stays open. All theorems have been proved in full in the proof assistant Lean.
 \end{abstract}
 
 \section{Results}
@@ -234,34 +234,55 @@ The sizes are $k_2=t^2(2t-3)(2t^2-3t-1)$ and $k_3=t(t+1)(2t-3)$. The eigenvalues
 All $p^h_{ij}$ and all Krein numbers are explicit polynomials or fractions in $t$. Lean checks that they have the right signs. The numbers of edges in each distance class and of triangles are whole as well. With $x=t-3$ both differences in the inequality are polynomials in $x$ whose coefficients are all positive.
 \end{proof}
 
-If such graphs existed for infinitely many $t$, the answer to the question would be no, and by Theorem~\ref{thm:lower} their metric dimension would be at least of order $v^{2/5}$. We do not know whether they do. The first six do not.
+If such graphs existed for infinitely many $t$, the answer to the question would be no, and by Theorem~\ref{thm:lower} their metric dimension would be at least of order $v^{2/5}$. But none of them exists.
 
-\begin{proposition}\label{prop:six}
-For $3\le t\le8$ there is no distance-regular graph with parameters \eqref{eq:family}.
+\begin{theorem}\label{thm:none}
+For no $t\ge3$ is there a distance-regular graph with parameters \eqref{eq:family}.
+\end{theorem}
+
+So Theorem~\ref{thm:family} shows that the usual conditions cannot prove a positive answer, and the family does not give a negative one. The question stays open. The main step in the proof holds for any graph.
+
+\begin{proposition}\label{prop:lines}
+Let $G$ be a graph of degree $k$ in which two adjacent vertices have exactly $\lambda$ common neighbours and any other two at most $\mu$, where $\mu\ge2$. Suppose
+\begin{equation}\label{eq:many}
+\lambda\bigl(\lambda+3(\mu-2)\bigr)<2\lambda(\lambda-1)-2(k-1-\lambda)(\mu-1).
+\end{equation}
+Then every edge lies in exactly one maximal clique with more than $(\lambda+\mu+2)/2$ vertices.
 \end{proposition}
 \begin{proof}
-Suppose $G$ is one. Two adjacent vertices have $\lambda=2(t^2-t-1)$ common neighbours and two vertices at distance two have $t-1$. Put $c=t-2$, and let $s=t$ if $t\le6$ and $s=t+1$ if $t$ is $7$ or $8$. Put $m=\lambda+2-(s-1)c$. Direct calculation for the six values gives
-\begin{gather*}
-(s+1)(\lambda+1)-\tbinom{s+1}2c>k>(t-1)(\lambda+1),\qquad 2m>\lambda+2+(t-1),\\
-m-1>sc,\qquad vs/m<1+t^2(2t-3)(2t-1).
-\end{gather*}
-\emph{Claws.} Let $x$ be a vertex, and call a set of $r$ neighbours of $x$, no two adjacent, an $r$-claw at $x$. Each member is adjacent or equal to $\lambda+1$ neighbours of $x$, and two members have at most $c$ common neighbours other than $x$. So the first inequality shows that there is no $(s+1)$-claw. If $r\le t-1$, an $r$-claw can be extended, because $k>(t-1)(\lambda+1)$.
+Let $xz$ be an edge and $L$ the set of its $\lambda$ common neighbours. A vertex $u$ of $L$ has $\lambda$ common neighbours with $x$: the vertex $z$, some in $L$, and some neighbours $w$ of $x$ that are not adjacent to $z$. Each of these $k-1-\lambda$ vertices $w$ has at most $\mu-1$ neighbours in $L$. So the degrees inside $L$ add up to at least $\lambda(\lambda-1)-(k-1-\lambda)(\mu-1)$.
 
-\emph{Every edge $xy$ lies in a clique with at least $m$ vertices.} Suppose first that $y$ is in an $s$-claw $S$ at $x$. At least $\lambda-(s-1)c$ common neighbours of $x$ and $y$ are not adjacent to any other member of $S$. Any two of them are adjacent, as otherwise they could replace $y$ and give an $(s+1)$-claw. With $x$ and $y$ they form the clique. This settles $t\le6$.
-Otherwise $s=t+1$, and $y$ is in a $t$-claw $T\cup\{y\}$ that cannot be extended. Let $X$ be the set of neighbours of $x$ that are not in $T$ and not adjacent to a member of $T$. Then $y$ is in $X$ and is adjacent to all its other members, and $|X|\ge\lambda+1-(t-1)c\ge m-1$. If $X$ is a clique, take $X\cup\{x\}$. If not, $X$ has two nonadjacent vertices $p$ and $p'$. They are different from $y$, and $T\cup\{p,p'\}$ is an $s$-claw. By the first case applied to $p$, the vertex $p$ and those common neighbours of $x$ and $p$ that are not adjacent to any other member of this claw form a clique with at least $m-1$ vertices. They all lie in $X$, so adding $x$ and $y$ gives a clique with more than $m$ vertices.
+Two nonadjacent vertices of $L$ have at most $\mu-2$ common neighbours in $L$, so their degrees in $L$ add up to at most $\lambda+\mu-2$. Hence the vertices of $L$ with degree above $(\lambda+\mu-2)/2$ form a clique. Let $K$ be a maximal clique that contains them and $x$ and $z$, and let $q=|K|-2$. A vertex of $L$ outside $K$ has at most $\mu-2$ neighbours in $K\cap L$. So if $2q\le\lambda+\mu-2$, the degrees in $L$ add up to at most
+\[
+q(q-1)+(\mu-2)(\lambda-q)+\tfrac12(\lambda-q)(\lambda+\mu-2)\le\tfrac12\lambda\bigl(\lambda+3(\mu-2)\bigr),
+\]
+which contradicts the lower bound and \eqref{eq:many}. So $K$ is large enough.
 
-\emph{Lines.} Call a maximal clique with at least $m$ vertices a line. Two different lines do not share two vertices $x$ and $y$: their union would have at most $\lambda+2$ vertices and, as the lines contain two nonadjacent vertices, their intersection at most $t-1$, which contradicts $2m>\lambda+2+(t-1)$. So every edge is in exactly one line. A vertex $y\ne x$ on one line through $x$ has at most $c$ neighbours other than $x$ on another line through $x$. So if $x$ were on $s+1$ lines, $m-1>sc$ would let us choose an $(s+1)$-claw with one vertex from each. Hence every vertex is on at most $s$ lines.
-
-\emph{Counting lines.} Let $N$ be the matrix with a row for each vertex and a column for each line, with entry $1$ when the vertex is on the line. Then $NN^{\mathsf T}=A+R$, where $A$ is the adjacency matrix and the diagonal matrix $R$ gives the number of lines on each vertex. The least eigenvalue of $G$ is $-t$, so a clique has at most $1+k/t$ vertices \cite[Prop.~4.4.6]{BCN}, and every vertex is on at least $t$ lines. So $NN^{\mathsf T}-(A+tI)$ and $A+tI$ have no negative eigenvalues, and the rank of $N$ is at least that of $A+tI$, which is $1+t^2(2t-3)(2t-1)$ by the multiplicities above. But the number of lines is at most $vs/m$, which is smaller.
+Suppose $K\ne K'$ are two such cliques on the edge $xz$. Their union has at most $\lambda+2$ vertices. Each contains a vertex that is not adjacent to some vertex of the other, so their intersection has at most $\mu$. But their sizes add up to more than $\lambda+\mu+2$.
 \end{proof}
 
-The argument with claws and lines follows Bose and Metsch \cite{Met}. For $t\ge9$ it does not apply as it stands. Parameters of the shape $\{a(p+1),cp,a+1;1,c,ap\}$, to which \eqref{eq:family} belongs, were studied by Juri\v si\'c and Vidali \cite{JV}. We have not been able to read that paper in full.
+\begin{proof}[Proof of Theorem~\ref{thm:none}]
+Suppose $G$ is such a graph. Here $\lambda=2t^2-2t-2$ and $\mu=t-1$. In \eqref{eq:many} the right side minus the left side is $4 x^{3} + 28 x^{2} + 66 x + 48$ with $x=t-3$, so Proposition~\ref{prop:lines} applies. Call its cliques lines. Each has at least $(2t^2-t)/2$ vertices.
+
+Let $N$ be the matrix with a row for each vertex and a column for each line, with entry $1$ when the vertex is on the line. Then $NN^{\mathsf T}=A+R$, where $A$ is the adjacency matrix and the diagonal matrix $R$ gives the number $r_x$ of lines on each vertex $x$. The least eigenvalue of $G$ is $-t$, so a clique has at most $1+k/t=(t-1)(2t-1)$ vertices \cite[Prop.~4.4.6]{BCN}. As the lines on $x$ partition its $k$ neighbours, $r_x\ge t$. If $r_x=t$, all lines on $x$ have exactly $1+k/t$ vertices.
+
+Let $b$ be the number of lines. If $N^{\mathsf T}w=0$, then $w^{\mathsf T}(A+tI)w+\sum_x(r_x-t)w_x^2=0$, and no term is negative. So $(A+tI)w=0$, and $w_x=0$ whenever $r_x>t$. It follows that $b$ is at least the rank of $A+tI$, which is $1+t^2(2t-3)(2t-1)$ by the multiplicities above, and at least the number $g$ of vertices with $r_x>t$.
+
+On the other hand $b=\sum_x\sum_{K\ni x}1/|K|$. A vertex with $r_x=t$ contributes $\tau=t/((t-1)(2t-1))$. Since $\sum_{K\ni x}(|K|-1)=k$ and $|K|\ge(2t^2-t)/2$, any other contributes at most $\sigma=4t(2t-3)/((2t-1)(2t^2-t-2))$. Here $\sigma\ge\tau$, so $b\le v\tau+g(\sigma-\tau)\le v\tau+b(\sigma-\tau)$. With $x=t-3$,
+\begin{multline*}
+(2t-1)(2t^2-t-2)\Bigl(\bigl(1+t^2(2t-3)(2t-1)\bigr)(1-\sigma+\tau)-v\tau\Bigr)\\
+=8x^7+116x^6+702x^5+2307x^4+4496x^3+5310x^2+3627x+1136>0,
+\end{multline*}
+and $1-\sigma+\tau>0$, which is a contradiction.
+\end{proof}
+
+Metsch \cite{Met} proved an earlier theorem on lines of this kind. Parameters of the shape $\{a(p+1),cp,a+1;1,c,ap\}$, to which \eqref{eq:family} belongs, were studied by Juri\v si\'c and Vidali \cite{JV}. We have not been able to read that paper in full.
 
 It is also open whether the power $1/D$ is right for every diameter. The first open case after diameter three is diameter four, between $1/4$ and $1/3$.
 
 \section{What has been checked}
 
-Theorems~\ref{thm:diam}, \ref{thm:cube}, \ref{thm:lower} and~\ref{thm:family} and the bound \eqref{eq:b} have been proved in full in Lean \cite{Lean} with the library mathlib \cite{Mathlib}. The definitions of distance-regular and primitive are stated there with the distance function of the library, and the proofs use only Lean's three standard axioms. The files are in the \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/metric-dimension/lean}{\texttt{lean}} directory next to this paper. Proposition~\ref{prop:six} is proved on paper only. The search for diameter three used floating-point arithmetic and one program, \texttt{search3.cpp} in the same place.
+Theorems~\ref{thm:diam}, \ref{thm:cube}, \ref{thm:lower}, \ref{thm:family} and~\ref{thm:none}, Proposition~\ref{prop:lines} and the bound \eqref{eq:b} have been proved in full in Lean \cite{Lean} with the library mathlib \cite{Mathlib}. The definitions of distance-regular and primitive are stated there with the distance function of the library, and the proofs use only Lean's three standard axioms. The files are in the \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/metric-dimension/lean}{\texttt{lean}} directory next to this paper. The search for diameter three used floating-point arithmetic and one program, \texttt{search3.cpp} in the same place.
 
 We searched for earlier work on 2 January 2027 and found no bound for general primitive distance-regular graphs with a smaller power than Babai's. Related results of Kivva \cite{Kiv} and of Pyber and Skresanov \cite{PS} bound the number of vertices that a symmetry must move. We may have missed some. Working paper 37 \cite{P37} treats imprimitive graphs of diameter three.
 

@@ -8,11 +8,11 @@
 2. From diameter four on, the cube root of v is enough: less than 2D(1 + 6v^(1/3)) ln v + 1.
 3. Babai's method is best possible up to the factor 2D ln v. At least (v − 1)/(v − M) vertices are needed, where M is the largest number of vertices at one distance.
 
-4. For diameter three the usual conditions on the parameters cannot prove the cube root. An infinite family of parameters satisfies all of them and breaks it. The first six members do not belong to any graph, and we do not know about the others.
+4. For diameter three the usual conditions on the parameters cannot prove the cube root. An infinite family of parameters satisfies all of them and breaks it. But no member belongs to a graph, so the family does not answer the question.
 
 So diameter three stays open when most vertices are at distance two. The paper says nothing about whether a graph of degree 57 exists.
 
 AI generated all of the research, proofs, code and text. Nobody has reviewed the paper externally. Our searches found no earlier proof of these results, and we make no claim of priority.
 
-- [lean](lean/) has a full Lean proof of all four theorems. The proof that the first six members do not exist is on paper only.
+- [lean](lean/) has a full Lean proof of all five theorems and of the proposition on large cliques.
 - `search3.cpp` looks for the parameters in Section 5. Build it with `g++ -O2 search3.cpp` and run `./a.out 3 3 500 1 0`. It takes about 15 seconds and prints the six lines of the table. It uses floating-point arithmetic.
