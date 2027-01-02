@@ -1,0 +1,6 @@
+Holes: checked orders 28,32,36 with 0,1,2 holes of size four.
+All twelve weighted ingredients with A=308 or 312 and hole sizes 0 to 20 passed.
+Full order 1567: 2455489 words per array. Two sign vectors [59, 4]. All six edge differences checked separately.
+Full order 1538: 2365444 words per array. Two sign vectors [57, 6]. All six edge differences checked separately.
+Even outer order 27434: verified by parts, 752624356 rows counted. No full array allocated.
+Passed.

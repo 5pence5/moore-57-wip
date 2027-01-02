@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[scaled=.93]{helvet}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{162E43}
+\definecolor{teal}{HTML}{00675D}
+\definecolor{slate}{HTML}{486078}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={AI-generated research draft}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OA}{\operatorname{OA}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\bit}{\mathbb F_2}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand\arraystretch{1.15}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 0.5pt}
+\setlength{\parindent}{1.05em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{slate}\running}
+\rhead{\small\sffamily\color{slate}Research draft \enspace / \enspace January 2027}
+\lfoot{\footnotesize\sffamily\color{slate}Orthogonal arrays \quad\textbullet\quad Working Paper 8 \enspace / \enspace \series}
+\rfoot{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\paper}[2]{\hypersetup{pdftitle={#2}}
+\begin{document}\color{ink}
+\noindent{\small\bfseries\sffamily\color{teal}LATIN SQUARES \quad / \quad \series}\par\vspace{9pt}
+\noindent{\raggedright\Huge\bfseries #1\par}\vspace{8pt}
+\noindent{\sffamily\small\color{slate}AI-generated working paper for the project of Jack Eames \quad / \quad January 2027}\par
+\smallskip\noindent{\footnotesize\color{slate}AI generated the research, arguments, checks and text. Jack Eames claims no credit for the mathematics. The draft awaits independent review.}\par\vspace{6pt}}
+\newcommand{\running}{Prescribing line parities at growing width}
+\newcommand{\series}{Extension I}
+\paper{Prescribing every line parity in large families of orthogonal Latin squares}{Prescribing every line parity in large families of orthogonal Latin squares}
+
+\begin{abstract}
+We give a construction for prescribing the sign of every coordinate permutation on every labelled line of an orthogonal array. At every sufficiently large order $n$ it allows $c n^{1/5}/(\log n)^4$ columns for an absolute $c>0$. This matches, up to a constant, Korsky's existence bound without prescribed signs. We use the representations counted in his proof, with the Dirichlet generalised Riemann hypothesis supplied by the recent formal proofs. Three kinds of changes suffice. Odd prime subarrays control group sums. Even field subarrays correct individual signs, and a family of disjoint subarrays in the final filling couples the exceptional labels. We separate the finite design argument from the analytic inputs for review.
+\end{abstract}
+
+\section{The result and its interpretation}
+
+An $\OA(k,n)$ is a list of $n^2$ words in $k$ ordered alphabets of size $n$, with each projection onto two distinct coordinates a bijection. Taking two columns as row and column gives $k-2$ mutually orthogonal Latin squares. We use signs in $\bit$, with $1$ denoting odd. Write $s_{ij}$ for the sign of projection from the word list to lexicographically ordered $(i,j)$-pairs. Then
+\[
+  s_{ji}=s_{ij}+\tbinom n2 .
+\]
+Changing the word order can add $1$ to every edge simultaneously. For each $i$ fix a reference coordinate $b_i\ne i$. On the line $i=x$, let $p_{ij}(x)$ be the sign of the permutation from coordinate $b_i$ to $j$, for $j\notin\{i,b_i\}$. Set $p_{i b_i}(x)=0$. The sign from $j$ to $\ell$ is $p_{ij}(x)+p_{i\ell}(x)$.
+
+A family of bits is \emph{compatible} if it satisfies the reversal rule above and
+\begin{equation}\label{eq:sum}
+  \sum_x p_{ij}(x)=s_{i b_i}+s_{ij}.
+\end{equation}
+For an unindexed array, require the existence of such $s$. Necessity follows by composing two projections with first coordinate $i$ and taking the signs of the diagonal blocks of the resulting permutation. The aggregate terminology follows Franceti\'c, Herke and Wanless \cite{fhw}. For one Latin square, the three lists give the row, column and symbol signs, whose total is $\binom n2$ modulo two.
+
+\begin{theorem}\label{thm:main}
+There is an absolute $c>0$ such that for every sufficiently large integer $n$ and every $3\le k\le c n^{1/5}/(\log n)^4$, every compatible family $(s,p)$ occurs in an $\OA(k,n)$.
+\end{theorem}
+
+In particular, each square's individual row, column and symbol signs can be required independently subject to its own total. Indeed, the triangles formed with the first two coordinates share just their common edge. Choose that edge once, extend the two other edge bits in each triangle, then fill the unspecified edges and line bits using \eqref{eq:sum}. Equivalently, one may change references by adding the reference line bits.
+
+Working Paper 8 \cite{wp} proves a uniform aggregate result by changing signs inside Wilson's construction. The one-square case without fixed entries already has a much sharper probabilistic result \cite{green}. The question here concerns a growing number of squares and signs on \emph{all} their coordinate lines. Korsky's preprint \cite{kor} proves the same order of growth for ordinary existence under Dirichlet GRH. We use this input in the form proved in Lean \cite{grh,erh}. Our proof borrows the arithmetic of his construction. The extra work is to retain enough independently replaceable subarrays. We make no improvement to his ordinary exponent or to the conjectural square-root scale.
+
+\section{Local changes}
+
+A subarray has $q$ labels in each part and covers every pair between these sets. It can be replaced on the same sets. For any $i=x$ meeting it, the old and new line permutations map the same local domain onto the same local image and agree elsewhere. Their sign difference is the local difference. The analogous statement holds for each projection if the same word positions are used. Changes in subarrays sharing no cross-part pair therefore add, even when they share labels. This also applies inside an incomplete design whenever the replaced subarrays are complete.
+
+\begin{lemma}[Two switches]\label{lem:switch}
+The following operations are available.
+\begin{enumerate}
+\item In a subarray of odd prime order $P\ge 2k$, one can choose two fillings whose edge bits differ at precisely one specified unordered pair.
+\item In a linear field subarray of order $h$ a power of two with $h\ge\max(4,k)$, let $U_i$ be its labels in part $i$. For any bits $z_1,\ldots,z_k$, one can change $p_{ij}$ by $(z_j+z_{b_i})1_{U_i}$, simultaneously for all $i,j$. The aggregate edge bits stay fixed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use words $(u+a_i v)_i$ with distinct slopes in $\F_P$. The sign of an invertible linear map on $\F_P^2$ is its determinant's quadratic character, interpreted as a bit. Transvections have odd order. Multiplication by a generator on one coordinate has $P$ cycles of length $P-1$ on its nonzero entries and is odd. These operations generate the linear group. Thus the projection to $(i,j)$ uses the character of $a_j-a_i$.
+
+For the desired pair $ij$ change $a_i$ from $0$ to $1$. Choose $a_j$ with $\chi(a_j(a_j-1))=-1$ and all other fixed slopes with character $+1$ in this test. The map $x\mapsto(x-1)/x$ takes $\F_P\setminus\{0,1\}$ bijectively onto itself. It gives $(P-1)/2$ negative and $(P-3)/2$ positive choices. This is the single-edge specialisation of the field argument in \cite{wp}.
+
+For the second operation independently transpose two labels in each coordinate with $z_i=1$. On a line fixed in coordinate $i$, the original affine maps have constant sign as the fixed value varies. Every nonzero translation is a product of $h/2$ transpositions. This constancy survives arbitrary initial relabellings. Permuting the fixed values thus has no effect, while permuting the source or target contributes its own bit. Each edge sees an even number of copies of each transposition.
+\end{proof}
+
+For fixed $i$, the vector $(z_j+z_{b_i})_{j\ne i,b_i}$ can be chosen freely. We will use this fact when the effect on other parts is either cancelled or still open to correction.
+
+\section{Weighted designs and the arithmetic input}\label{sec:input}
+
+Use $K=4k$, $h$ the least power of two at least $K+2$, $L=\log(2K)$, $a=h(2h-1)$. Here $K$ is the number of squares in the arithmetic argument of \cite{kor}. We need only $k$ columns of its designs. A \emph{hole} is a set of labels in each coordinate, of equal size, with exactly the pairs internal to that hole omitted. Several disjoint holes may be specified separately.
+
+\paragraph{Weighted construction.}
+Take an orthogonal array of order $t$ with $k$ ordinary and some extra coordinates. Give each ordinary symbol $A$ copies in its own part. Give each symbol of each extra coordinate a separate set of new labels, of its assigned weight, in every part. In each master word place a design on the indicated copies and new sets, leaving each nonempty new set as a separate hole. The remaining holes are the unions of new sets for each extra coordinate. Indeed an ordinary pair, an ordinary and a new label, or two labels from distinct extra coordinates determine a unique master word. Two labels from the same extra coordinate are never paired. This is the construction of Brouwer and van Rees \cite{bvr}. With one extra coordinate, each fixed value defines a class of $t$ words meeting each ordinary group once. We call one word's filling a \emph{slot}. We may relabel a slot freely within its given label sets.
+
+\begin{definition}\label{def:good}
+Call $D$ \emph{represented} if
+\[
+   D=ap+sh,\qquad p>2(K+2)+1\text{ prime},\qquad 0\le s<p/4
+\]
+for an integer $s$. A \emph{field subarray} below means a linear order-$h$ array up to relabelling. Disjointness of label sets is always required separately in each coordinate.
+\end{definition}
+
+\begin{lemma}[Structure of represented orders]\label{lem:rep}
+At order $D+jh$, for $0\le j\le J_D=\lfloor D/(16h^2)\rfloor$, there is a design with a hole of size $jh$. At $j=0$ it contains at least $p-s$ mutually label-disjoint field subarrays. The following description of the slots applies.
+\end{lemma}
+\begin{proof}
+We recall Korsky's Lemmas 2.1 and 2.2 to record the internal structure. For $0,1,2$ marks the local orders are $a,a+h,a+2h$, with one hole of size $h$ for each mark. For zero or two use
+\[
+ S_\delta=\{(x,y)\in\F_{2h}^2:\tr_{\F_{2h}/\F_2}(xy)=\delta\}
+\]
+with $\delta=1,0$ respectively. The sizes are $a,a+2h$. Nonempty affine line sections have size $h$ or $2h$, since $\tr(cx^2+ex)=\tr((c^h+e)x)$ and vertical lines are immediate. On each such section identify the points with its field and use $k$ distinct coefficients in $((1-b_i')x+b_i'y)_i$. Include each constant word only once. Distinct points determine a unique line, and all coordinates of a nonconstant word are different. Hence each section supports a full subarray. For two marks remove two disjoint nonzero vertical sections with their words. For one mark use the product of field arrays of orders $2h$ and $h$, removing the order-$h$ array at the all-zero coarse word.
+
+For the next master take the affine functions $f(x)=ux+v$ at all abscissas in $\F_p$. Use $k$ nonzero nonsquare abscissas as ordinary coordinates with $a$ copies per label. At $s$ distinct nonzero square abscissas mark the symbol $x^2$. At zero mark $j$ nonzero values outside the negatives of the nonzero squares. Each mark has weight $h$. There is room since $J_D\le(p-1)/2$. There are at most two marks in any word, since a secant through two marked parabola points has intercept $-xx'$. Apply the weighted construction, fill the $s$ separate holes of size $h$ and leave the hole at zero.
+
+At $j=0$, the $p$ words of any one slope take distinct labels at every ordinary coordinate. At most $s$ of them are marked. In each unmarked slot choose one nonzero vertical section of $S_1$. This proves the disjointness claim.
+\end{proof}
+
+\paragraph{What is needed from the analytic proof.}
+Korsky defines admissibility by the existence of weights, which alone would not guarantee these subarrays. We use the prime witnesses counted in his proofs. Here are the details of this strengthening. In the following argument all references to numbered results in \cite{kor} refer to version 1.
+
+\begin{lemma}[Retaining subarrays]\label{lem:odd}
+For $K^4\le X\le K^6$ and any odd class modulo $h$, all but $O(h\sqrt X L^6)$ integers $y$ in that class in $[X,2X]$ admit an $\OA(k,y)$ containing $\gg y/h^2$ mutually label-disjoint field subarrays.
+\end{lemma}
+\begin{proof}
+In \cite{kor}, Lemma 3.1, for $D=hv$ the prime sought is
+\[
+ v/(2h-1+1/4)<p\le v/(2h-1).
+\]
+Every success gives precisely Definition \ref{def:good}. The proof bounds failures of this prime test by $O(h^2L^2)$ among multiples of $h$ on scale $Y$ for $C_0h^3L^4\le Y\le K^7$, and gives zero failures above $C_0 h^4 L^4$ in this range.
+
+Apply the proof of Proposition 5.2 of \cite{kor}. If $S=X/(1000h^4)\le C_1 L^{12}$ the stated exceptional bound is trivial. Otherwise its convolution counts representations
+\[
+ y=D t'+u,\quad t'\in[8h,16h]\ {\rm prime},\quad
+ D\asymp X/h,\quad 1\le u\le Dt'/(100h),
+\]
+where $D$ is a multiple of $h$ and $D+1,u$ are prime powers exceeding $K+1$. At the removal of inadmissible terms (the quantity denoted $D(y)$ just before (7) there), discard instead all failures of the displayed prime test. The same $O(h^2L^2)$ bound applies on the bounded number of dyadic intervals at scale $X/h$, by the preceding paragraph. Specifically, in the integral over the window variable, each discarded value contributes $O(L)$ over length at most $X/(1000h)$ per prime $t'$. Thus the bound in (7) and the final exceptional count are unchanged. Outside those exceptions the remaining positive count gives a represented $D$.
+
+Use the weights in Lemma 2.3 there. At most $0.32t'+1+h<t'$ are nonzero, so there is an entire class of zero slots. Use Lemma \ref{lem:rep} in its $t'$ slots. The slots use disjoint ordinary groups and give $\gg t'D/h^2\gg y/h^2$ disjoint field subarrays.
+\end{proof}
+
+\begin{proposition}[Outer parameters]\label{prop:arith}
+For a sufficiently large absolute $B$, all large $K$ and
+\[
+ BK^5L^{20}\le n\le 2BK^5L^{20},\qquad M=n/(10^4 h),
+\]
+one can choose $n=At+m$ with
+\begin{enumerate}
+\item $t\in[8h,16h]$ prime, $M\le m\le5M$, and $A\asymp M$ represented,
+\item an $\OA(k,A+1)$ containing a proper field subarray,
+\item an $\OA(k,m)$ with $\gg m/h^2$ mutually label-disjoint field subarrays.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We detail the two filters added to the proof of Theorem 1.1 of \cite{kor}. It supplies $\gg M/(hL^4)$ pairs $(t,m)$ in the indicated ranges with $m\equiv n\bmod ht$. At this scale every candidate $A$ is represented by the pointwise part of the prime test above.
+
+For even $n$ use the specific candidates of Lemma 6.1 there. They have $m=Pg+j$ with $P,g,j$ prime, $g\asymp KL^6$, $K+1<j<g$ and $P+1$ admissible on scale $M/(KL^6)$. In (8)--(9) of that proof discard failures of the prime test for $P+1$, exactly as in Lemma \ref{lem:odd}. The scale is $\asymp BK^3L^{14}$ and the same $O(h^2L^2)$ deletions suffice. Thus the stated lower bound on candidate pairs still holds with $P+1$ represented. In the order-$g$ master of that proof take a class of weight one. Its $g$ slots use punctured order-$P+1$ arrays. In each slot discard from consideration any field subarray meeting the deleted word in any coordinate. At most $k$ are lost from $\gg P/h^2\gg K L^{14}$, by disjointness. All remaining sets use only regular labels, so this class supplies $\gg gP/h^2\gg m/h^2$ as claimed.
+
+For odd $n$ the candidates in \cite{kor} have $m$ prime. We can replace the field filling by the one from Lemma \ref{lem:odd}. All $m$ lie in the same odd class $n\bmod h$. Exclude the exceptional $m$ in that lemma, losing $O(h\sqrt M L^6)$ pairs. Indeed, each fixed $m$ allows only $O(1)$ primes $t\ge8h$ dividing $n-m$, since $n<K^6$ for large $K$ with $B$ fixed.
+
+For either parity apply Lemma \ref{lem:odd} also to $A+1\equiv1\bmod h$. Again only $O(h\sqrt M L^6)$ pairs are lost, as fixed $A$ permits $t$ in an interval of length $4M/A=O(1)$. Both applications use boundedly many dyadic intervals in $[K^4,K^6]$. The fraction lost is at most
+\[
+ O\left(h^2 L^{10}/\sqrt M\right)=O(B^{-1/2})
+\]
+with absolute constants for sufficiently large $K$ depending on $B$. Choosing $B$ large proves the assertion.
+\end{proof}
+
+\section{How to use the available slots}
+
+Take the parameters of Proposition \ref{prop:arith}. In particular, writing $A=ap+sh$,
+\begin{equation}\label{eq:scales}
+  A,m\asymp h^4 L^{20},\qquad p\asymp h^2L^{20},\qquad p/a\longrightarrow\infty.
+\end{equation}
+Use a linear order-$t$ master with columns $x+c_i y$ for distinct slopes and extra column $y$. Each part has $t$ regular groups of size $A$ and $m$ exceptional labels. Assign the $t$ classes nonnegative weights summing to $m$. A positive weight $w$ specifies a set of $w$ exceptional labels in each part, called a \emph{bucket}. In that class the $t$ slots all have this same hole. Fill the union of the buckets with the order-$m$ array.
+
+\begin{lemma}\label{lem:weights}
+The weights may be chosen to include a unit weight, a bucket of size $W=hJ_A$, and at least $t/2$ zero classes. Every other positive weight is $1$ or $jh$ with $2\le j\le J_A$.
+\end{lemma}
+\begin{proof}
+Use $r=h+(m\bmod h)$ ones. Write $(m-r)/h$ as a sum of copies of $J_A$ and one remainder, ignoring a zero remainder. If the remainder is $1$, replace $J_A,1$ by $J_A-1,2$. The number of full copies tends to infinity before this adjustment since $m/W\asymp h$. We have $m\le At/(100h)$, $W\ge A/(32h)$ and $r<2h\le t/4$. To see the stronger count needed here, use $m\le5n/(10^4h)$, so $m\le At/(1000h)$ for large $h$. Thus $m/W+1+r\le0.032t+1+t/4<t/2$.
+\end{proof}
+
+Use Lemma \ref{lem:rep} for the multiples of $h$ and zero. For a unit weight delete a word of the order-$A+1$ array, independently identifying its entries with the exceptional label. We next specify the available switches. All placements and initial relabellings will be made before inspecting any target.
+
+\subsection{All exceptional lines}
+
+\begin{lemma}\label{lem:exc}
+The positive classes and the filling of order $m$ can prescribe all exceptional lines simultaneously, allowing arbitrary side effects on regular lines.
+\end{lemma}
+\begin{proof}
+Choose one unit bucket $e$ and designate a bucket $C$ of size $W$ as the central one. The following operations change the indicated errors.
+
+\emph{Total over all exceptional labels.} For each part $i$ take a different slot of class $e$. In its order-$A+1$ array, delete a word meeting a specified field subarray in part $i$ only. To find the word, pair an inside label at $i$ with an outside label elsewhere. A second inside label would force the whole word into the subarray. The subarray is intact and meets just the exceptional line $i=e$ among all exceptional lines. Lemma \ref{lem:switch}(2) gives independent control of its $k-2$ bits. Use these choices to correct the totals of the exceptional errors in each part and type.
+
+\emph{Totals over buckets.} For each $(i,D)$ with $D$ a bucket other than $C$, use a different field subarray of the order-$m$ filling. Put one of its labels in $D$ in part $i$ and all its other labels, in every part, in $C$. This is possible by initial relabelling since there are at most $kt$ subarrays needed, $m/h^2\gg kt$ with ratio tending to infinity, and $W/(kth)\to\infty$. No singleton is used twice in a part. A switch corrects the $D$ totals in part $i$ without touching any other noncentral bucket totals. Every change is even over the whole exceptional set in each part. Hence the totals in $C$ are also correct. Singletons are finished.
+
+\emph{Within a bucket of size $jh$, $j\ge2$.} In any slot of this class, split the bucket into $j$ groups of $h$ labels as in Lemma \ref{lem:rep}. The partition can be chosen afresh in each slot. Each marked intercept is in $p$ inner words, at most $s$ of which have a second mark. Take a word with just this mark. Its one-hole product has, for each $i$, a coarse word zero only at $i$ (use a nonzero word through zero there). Its fine order-$h$ subarray contains precisely that whole group of exceptional labels in part $i$ and none in the other parts. Distinct $i$ use distinct coarse words. The switches thus add the indicator of the group separately for each part and each type, as far as exceptional lines are concerned.
+
+Here are at most $4h-1$ partitions whose group indicators span every even vector on the bucket. Start with an ordered partition into $j$ groups. Join consecutive groups in a path, splitting the links alternately into two matchings. For each link choose a spanning tree of the complete bipartite graph on its two groups. For one matching at a time make $2h-1$ new partitions by swapping the ends of the corresponding tree edge on each link simultaneously, always starting from the original partition. Adding a changed group to its original gives the indicator of the swapped pair. The union of the trees is connected, so these pairs generate every even vector. The $t$ slots suffice. This completes the correction inside each bucket.
+\end{proof}
+
+\subsection{Sums on the regular groups}
+
+\begin{lemma}\label{lem:oddslots}
+One zero slot can accommodate $k$ independent odd-prime subarrays of order $p$, each with an independently specified edge switch.
+\end{lemma}
+\begin{proof}
+For each ordinary group of size $a$ in the inner master, set aside $k$ distinct labels, numbered $1,\ldots,k$. In every inner word, choose $k$ local words using only ordinary labels and pairwise distinct entries in each coordinate. To see this, the local design has order $a$ or $a+h$ with one hole. At step $\ell+1$, at most $k(h+\ell)(a+h)$ words are excluded by hole labels or previous entries. This is less than $a^2$ for large $h$ since $k\le h/4$. There are at least $a^2$ words. Relabel ordinary symbols separately in this slot and in each coordinate so the chosen words have the prescribed numbers.
+
+For each fixed number the selected words across the $p^2$ inner master words now form a complete order-$p$ subarray on the corresponding labels. The $k$ subarrays use disjoint labels and may be replaced independently by Lemma \ref{lem:switch}(1).
+\end{proof}
+
+\begin{lemma}\label{lem:groups}
+At most $2\lceil\binom{k}{2}/k\rceil$ zero classes suffice to correct all regular group sums once the exceptional lines have been corrected.
+\end{lemma}
+\begin{proof}
+Partition the unordered pairs into batches of size at most $k$, using two different zero classes per batch. For each pair $ij$ its two classes induce two perfect matchings between the $t$ groups of $i$ and the $t$ groups of $j$. Their union is connected, since passing along one and back along the other translates by $(c_j-c_i)(y_1-y_2)\ne0$ in the prime field. Each matching edge can be switched separately by Lemma \ref{lem:oddslots}.
+
+Write $d_{ij}=d_{ji}$ for the difference between desired and current projection bits. For fixed $i$ let $R_{ij}(g)$ be the sum of remaining errors of type $(i,j)$ over regular group $g$. By \eqref{eq:sum},
+$\sum_g R_{ij}(g)=d_{ij}+d_{i b_i}$. Choose bits $v_{i b_i}(g)$ summing to $d_{i b_i}$ and put $v_{ij}(g)=R_{ij}(g)+v_{i b_i}(g)$. The two endpoint lists for $ij$ have equal sum $d_{ij}$. Select edges in the connected graph with these degree parities, by eliminating leaves of a spanning tree. A local edge switch changes the corresponding group sums by the local version of \eqref{eq:sum}, since every involved label lies in the indicated group. Thus the selected switches correct the required sums and also the projection bits.
+\end{proof}
+
+\subsection{Individual regular lines}
+
+\begin{lemma}\label{lem:regular}
+Two further zero classes per part suffice to realise every change with even sum on each regular group in every type. The exceptional labels are untouched.
+\end{lemma}
+\begin{proof}
+Fix part $i$ and a single zero slot. In the inner order-$p$ master call a word clean if it carries no mark. For each clean word $w$ form the binary vector $u_w$ on the $kp$ ordinary groups of size $a$, indicating the $k$ groups it meets. Keep a subset of words whose vectors form a basis for the span. It uses at most $kp$ words. Each group in part $i$ is in at least $p-s$ clean words, since specifying its value leaves at most one word per mark excluded. At most
+\[
+  kp/(p-s-a)=O(k)
+\]
+groups in part $i$ can have fewer than $a$ clean words left outside the basis. The denominator is positive by \eqref{eq:scales}.
+
+Choose a default $h$-subset in every ordinary group in every part. In each basis word arrange, by relabelling its $S_1$ design, that a vertical field subarray has exactly the default supports of that word. This can be done independently for each word. Replacing each group indicator by the indicator of its default set defines a linear map. Thus we can simulate the default switch of \emph{any} clean word on the labelled lines by using basis words, taking the same vector $z$ of Lemma \ref{lem:switch}(2) in the required summands.
+
+In each group of part $i$ with at least $a$ words left, choose a tree between its default set and its complement, using only cross edges. Use a separate nonbasis word for each of the $a-1$ edges. In this word keep the default supports everywhere except at $i$, where the ends of that edge are exchanged in the support. Combine this switch with the simulated default switch of that word. Their effects cancel in every other part and leave exactly the pair of endpoints in part $i$, with arbitrary type bits. All choices add linearly. In particular a basis word used repeatedly only needs the sum of its requested $z$ vectors. The nonbasis words just allocated are distinct because each word uses one group in part $i$.
+
+We now have arbitrary even changes inside each of at least $p-O(k)$ disjoint sets of size $a$ in this part. Use $r=\lfloor 3A/(4a)\rfloor$ such sets. This is possible because $A/a=p+O(p/h)$ and $p/k\to\infty$. In two different outer classes each regular group of size $A$ has one slot per class. Arrange its two families of $r$ sets by relabelling so their union covers the group and their intersection graph is connected.
+
+For clarity, start with two disjoint lists of $r$ disjoint $a$-sets, and identify $2ra-A$ pairs of elements across the lists. Write this integer as $ru+v$ with $0\le v<r$. Here $u\sim 2a/3$, so $2\le u<a$ for large parameters. For each first-list set identify one element with the next second-list set cyclically, and $u-1$ elements with its counterpart, increasing the latter count by one for $v$ indices. No element is used twice. The result has $A$ points, connected intersections and the prescribed set sizes. Permuting the labels in this regular group separately in the two slots implements these identifications. The trees now span all even changes on the group. Use separate pairs of classes for different $i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+The two regular constructions use $2k+2\lceil\binom{k}{2}/k\rceil\le 3k+1<t/2$ zero classes. All exceptional changes use disjoint positive slots or the final filling. Make the reservations first. Correct the exceptional lines by Lemma \ref{lem:exc}, the regular group sums and edge bits by Lemma \ref{lem:groups}, and finally the remaining even errors by Lemma \ref{lem:regular}. The last switches leave edge bits fixed.
+
+For arbitrary large $n$ choose the largest integer $k$ satisfying $B(4k)^5\log(8k)^{20}\le n$. The ratio of successive bounds tends to one, so Proposition \ref{prop:arith} applies. This $k$ is $\gg n^{1/5}/(\log n)^4$. For any smaller width retain the desired references, extend the edge bits arbitrarily subject to reversal, and extend each new line type to have the sum in \eqref{eq:sum}. Deleting the extra columns retains the specified data.
+\end{proof}
+
+\section{What requires verification}
+
+The proof depends on the estimates in \cite{kor}, including the counts \emph{inside} the proofs of Lemma 3.1, Proposition 5.2 and Lemma 6.1. The GRH theorem for primitive Dirichlet characters in \cite{erh} suffices. For imprimitive characters the extra finite Euler factors have zeros only on $\Re s=0$. The check of GRH is separate from all the design arguments. In particular the asymptotic theorem above has no claimed Lean verification or effective starting order.
+
+The accompanying programs test small instances of the constructions and the linear maps. The slot counts in these small tests need not meet the sufficient asymptotic inequalities. The finite Wilson lemma in the accompanying Lean material concerns the earlier composite construction and is not an input into Theorem \ref{thm:main}. A useful independent check would be to verify the two exceptional-set replacements in Section \ref{sec:input} directly against the preprint, then audit the simultaneous use of basis words in Lemma \ref{lem:regular}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{wp} J. Eames, \href{https://github.com/5pence5/moore-57-wip/blob/7c59cb7c90733a890eb788c1c00fa14224b22eb1/papers/latin-square-parity/latin-square-parity.tex}{\emph{Every plausible parity of orthogonal Latin squares occurs}}, Working Paper 8, January 2027, especially Sections 2--5. AI-generated project draft.
+\bibitem{fhw} N. Franceti\'c, S. Herke and I. M. Wanless, \href{https://arxiv.org/abs/1703.04764}{Parity of sets of mutually orthogonal Latin squares}, \emph{J. Combin. Theory A} \textbf{155} (2018), 67--99.
+\bibitem{green} C. Greenhill, L. Kopfov\'a, M. Kwan and K. Petrova, \href{https://arxiv.org/abs/2610.13487}{On the probability that a random Latin square is all-even}, 2026, Theorem 1.2.
+\bibitem{kor} S. Korsky, \href{https://hexagonmath.org/pdf/2612.00072v1}{Mutually orthogonal Latin squares under GRH}, Hexagon 2612.00072v1, manuscript dated 28 November 2026, pp.~2--10.
+\bibitem{bvr} A. E. Brouwer and G. H. J. van Rees, \href{https://doi.org/10.1016/0012-365X(82)90149-2}{More mutually orthogonal Latin squares}, \emph{Discrete Math.} \textbf{39} (1982), 263--281.
+\bibitem{grh} L. Alp\"oge with Claude, formal proof for Dirichlet $L$-functions, 20 November 2026. \href{https://math.mit.edu/~drew/grh/}{Independent verification by A. V. Sutherland}.
+\bibitem{erh} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/384.md}{The extended Riemann hypothesis for Dedekind zeta functions}, December 2026, family 384, Lean scope and comparator statements. \href{https://math.uwaterloo.ca/~mrubinst/openai_erh/}{Waterloo verification report}.
+\end{thebibliography}
+\endgroup
+\end{document}
