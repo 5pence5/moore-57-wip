@@ -56,7 +56,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 {\color{accent}\hrule height .7pt}
 \vspace{9pt}
 \begin{abstract}
-Read the rows of a Latin square of order $m$ as permutations, relative to one of its rows. They all commute exactly when the square is the table of an abelian group, up to renaming. We ask how few pairs of rows can fail to commute when not all of them commute. For every $m\ge5$ we give the exact number; for $m\le4$ all rows always commute. It is $m-4$ if $4$ divides $m$, and $m-3$ if $m$ is $2$ modulo $4$. If $m$ is odd with least prime factor $p<m$, it is $2m-2m/p-3$, and if $m$ is prime it is $3m-9$. The main tools are two short arguments. If no two permutations in a large enough set agree anywhere and each fails to commute with only a few others, then all of them commute. And a single row that fails with few others already generates a group whose order divides $m$. The exact values and the criterion have been proved in the proof assistant Lean.
+Read the rows of a Latin square of order $m$ as permutations, relative to one of its rows. They all commute exactly when the square is the table of an abelian group, up to renaming. We ask how few pairs of rows can fail to commute when not all of them commute. For every $m\ge5$ we give the exact number; for $m\le4$ all rows always commute. It is $m-4$ if $4$ divides $m$, and $m-3$ if $m$ is $2$ modulo $4$. If $m$ is odd with least prime factor $p<m$, it is $2m-2m/p-3$, and if $m$ is prime it is $3m-9$. We also describe what happens further out: if more than $7/8$ of all ordered pairs of rows commute, then more than $3/4$ of the rows lie in one abelian group. This is sharp, and it holds for any set of more than $m/2$ permutations of $m$ points that never agree. The theorems have been proved in the proof assistant Lean.
 \end{abstract}
 
 \section{Introduction}
@@ -79,17 +79,27 @@ m-3 & \text{if } m\equiv2 \pmod 4,\\
 
 For $m\le4$ there is no such square, as one checks by listing them. A square of order $100$ that is not an abelian group table has at least $96$ pairs of rows that fail, out of $4950$, and $96$ occurs. For the table of a non-abelian group the number is much larger, since at least three eighths of all ordered pairs of elements of such a group fail to commute \cite{Gustafson}.
 
-The proof has two parts. First we show that a square with few failing pairs is an abelian group table apart from a few rows. For prime orders and for six small orders this follows from one or two well chosen rows (Section~\ref{sec:few}). For the other orders we use the following criterion, which may be useful elsewhere.
+The second question is what a square looks like further away from a group table. There is a complete description as long as fewer than one in eight ordered pairs fail.
+
+\begin{theorem}\label{thm:most}
+Let $S$ be a set of $s>m/2$ permutations of $m$ points, no two of which agree at any point, and let $d=s-m/2$. Suppose that fewer than $d^2/4$ pairs of members do not commute. Then $S$ contains a set $A$ of members that all commute with each other, such that $q=|S\setminus A|<d/2$, and at least $q(d-q)$ pairs do not commute.
+\end{theorem}
+
+For the rows of a Latin square $d=m/2$. The condition says that fewer than $m^2/16$ pairs fail, which is a share of less than $1/8$ of the $m^2$ ordered pairs. The conclusion is that all but $q<m/4$ rows belong to one abelian group, and that at least $q(m/2-q)$ pairs fail. If $4\mid m$, this number is reached for every even $q\le m/4$ (Section~\ref{sec:sharp}). If $8\mid m$ and $q=m/4$, it is $m^2/16$, so the condition cannot be weakened.
+
+For a bound on each single member, a different condition is enough.
 
 \begin{theorem}\label{thm:crit}
 Let $S$ be a set of permutations of $m$ points, no two of which agree at any point. Suppose that each member of $S$ fails to commute with at most $D$ others, and that $|S|>m/2+3D$. Then all members of $S$ commute.
 \end{theorem}
 
+Theorem~\ref{thm:most} shows that a square with few failing pairs is an abelian group table apart from a few rows. This is enough for Theorem~\ref{thm:main}, except for prime orders and for $m=9$ and $m=15$, where one or two well chosen rows do the same (Section~\ref{sec:few}).
+
 Then we find the best way to change two or three rows of a group table. When $m$ is not prime, two rows are changed. For a prime $m$ this is impossible, three rows have to change, and the key point is that no two of these three rows can commute (Lemma~\ref{lem:three}).
 
 Section~\ref{sec:checked} says how each statement was checked.
 
-\section{The criterion}
+\section{Most pairs commute}
 
 \begin{lemma}\label{lem:rigid}
 Let $T$ be a set of more than $m/2$ permutations of $m$ points, no two of which agree at any point. If a permutation $w$ commutes with every member of $T$ and fixes a point, then $w$ is the identity.
@@ -98,19 +108,42 @@ Let $T$ be a set of more than $m/2$ permutations of $m$ points, no two of which 
 Let $w$ fix $x$. For $t\in T$ we have $w(t(x))=t(w(x))=t(x)$. The points $t(x)$ are all different, so $w$ fixes more than $m/2$ points. If $w$ moved a point $y$, then it would move all the points $t(y)$, again more than $m/2$ points. This is a contradiction.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:crit}]
-Let $c,c'\in S$, and let $N$ be the set of members that commute with $c'$. Then $|N|\ge|S|-D>m/2$. Fix a point $x$. The points $g(x)$ with $g\in N$ and the points $h^{-1}(c(x))$ with $h\in N$ form two sets of more than $m/2$ points each, so they meet. Hence $h(g(x))=c(x)$ for some $g,h\in N$. The permutation $w=c^{-1}hg$ fixes $x$ and commutes with every member of $S$ that commutes with $c$, $g$ and $h$. There are at least $|S|-3D>m/2$ of these. By Lemma~\ref{lem:rigid}, $c=hg$. Both $g$ and $h$ commute with $c'$, so $c$ does too.
+For $r\in S$ let $\phi(r)$ be the number of members of $S$ with which $r$ does not commute.
+
+\begin{lemma}\label{lem:factor}
+Let $S$ be a set of $s$ permutations of $m$ points, no two of which agree at any point. Let $c,c',g,h\in S$, let $g$ and $h$ commute with $c'$, and let $h(g(x))=c(x)$ for some point $x$. If $\phi(c)+\phi(g)+\phi(h)<s-m/2$, then $c$ commutes with $c'$.
+\end{lemma}
+\begin{proof}
+The permutation $w=c^{-1}hg$ fixes $x$ and commutes with every member of $S$ that commutes with $c$, $g$ and $h$. There are more than $m/2$ of these. By Lemma~\ref{lem:rigid}, $c=hg$. Both $g$ and $h$ commute with $c'$, so $c$ does too.
 \end{proof}
 
-We use the criterion in this form.
+\begin{proof}[Proof of Theorem~\ref{thm:crit}]
+Let $c,c'\in S$, and let $N$ be the set of members that commute with $c'$. Then $|N|\ge|S|-D>m/2$. Fix a point $x$. The points $g(x)$ with $g\in N$ and the points $h^{-1}(c(x))$ with $h\in N$ form two sets of more than $m/2$ points each, so they meet. Hence $h(g(x))=c(x)$ for some $g,h\in N$, and Lemma~\ref{lem:factor} applies.
+\end{proof}
 
-\begin{corollary}\label{cor:busy}
-Let $S$ be a set of $s>m/2$ permutations of $m$ points, no two agreeing anywhere, that do not all commute. Then some member fails to commute with at least $(2s-m)/6$ others.
-\end{corollary}
+\begin{lemma}\label{lem:pair}
+Let $S$ and $d$ be as in Theorem~\ref{thm:most}, and let $F$ be the sum of all $\phi(r)$. Let $c'\in S$ not commute with every member, and let $c$ have the least $\phi$ among the members that do not commute with $c'$. Put $a=\phi(c)$ and $b=\phi(c')$. If $b\le d$, then
+\[
+F\ \ge\ \frac{d^2}2+2\Bigl(\frac d2-a\Bigr)\Bigl(\frac d2-b\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $N$ be the set of the $s-b$ members that commute with $c'$, and fix a point $x$. As in the last proof, at least $2(s-b)-m=2(d-b)$ members $g\in N$ have a partner $h\in N$ with $h(g(x))=c(x)$, and different $g$ have different partners. By Lemma~\ref{lem:factor}, $\phi(g)+\phi(h)\ge d-a$ for each of them. Each of the $b$ members outside $N$ has $\phi\ge a$, so the sum of $\phi$ over $N$ is at most $F-ab$. If $a\le d$, adding up gives $2(d-b)(d-a)\le2(F-ab)$, and this is the claim. If $a>d$, the left side is not positive, and $F\ge ab$ gives the same inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:most}]
+Let $F$ be as in Lemma~\ref{lem:pair}. It is twice the number of pairs that do not commute, so $F<d^2/2$. Suppose that two members $u,v$ with $\phi\le d/2$ do not commute. Apply Lemma~\ref{lem:pair} to $c'=v$. Then $a\le\phi(u)\le d/2$ and $b\le d/2$, and the lemma gives $F\ge d^2/2$, a contradiction. So all members with $\phi\le d/2$ commute with each other. Fewer than $F/(d/2)<d$ members have $\phi>d/2$, so more than $s-d=m/2$ members have $\phi\le d/2$. We enlarge the set of these until no other member commutes with all of it, and get a set $A$.
+
+Let $q<d$ be the number of members outside $A$. By Lemma~\ref{lem:group} below and the remark after it, each of them commutes with at most $m/2$ members of $A$, so it fails with at least $|A|-m/2=d-q$ of them. Hence at least $q(d-q)$ pairs do not commute. Adding $\phi$ over the members outside $A$ and over $A$ gives
+\[
+F\ \ge\ q\,\frac d2+q(d-q)=q\Bigl(\frac{3d}2-q\Bigr).
+\]
+For $d/2\le q\le d$ the right side is at least $d^2/2$. So $q<d/2$.
+\end{proof}
 
 \section{A large commuting part}\label{sec:large}
 
-From now on $S$ is the set of rows of a Latin square of order $m$, and $A\subset S$ is a set of more than $m/2$ rows that commute with each other. Let $G$ be the group generated by $A$.
+Let $A$ be a set of more than $m/2$ permutations of $m$ points that commute with each other, no two of which agree at any point. Let $G$ be the group generated by $A$.
 
 \begin{lemma}\label{lem:group}
 $G$ is abelian, and for any two points $x,y$ exactly one element of $G$ takes $x$ to $y$. In particular $|G|=m$.
@@ -119,7 +152,9 @@ $G$ is abelian, and for any two points $x,y$ exactly one element of $G$ takes $x
 $G$ is abelian because its generators commute. An element with a fixed point is the identity by Lemma~\ref{lem:rigid}, so there is at most one element as required. The sets $\{t(x):t\in A\}$ and $\{t(y):t\in A\}$ have more than $m/2$ points, so $a(x)=b(y)$ for some $a,b\in A$, and $b^{-1}a$ takes $x$ to $y$.
 \end{proof}
 
-Suppose also that no row outside $A$ commutes with all of $A$. Let $q$ be the number of rows outside $A$ and let $\beta$ be the largest proper divisor of $m$. For a row $e\notin A$ let $G_e$ be the group of elements of $G$ that commute with $e$. It is not all of $G$, so $|G_e|\le\beta$, and $e$ fails to commute with at least $m-q-\beta$ members of $A$. Hence at least
+If a permutation $e$ does not commute with all of $A$, then the elements of $G$ that commute with $e$ form a proper subgroup. Its order is a proper divisor of $m$, so it is at most $m/2$.
+
+From now on $S$ is the set of rows of a Latin square of order $m$, and $A\subset S$. Suppose also that no row outside $A$ commutes with all of $A$. Let $q$ be the number of rows outside $A$ and let $\beta$ be the largest proper divisor of $m$. For a row $e\notin A$ let $G_e$ be the group of elements of $G$ that commute with $e$. It is not all of $G$, so $|G_e|\le\beta$, and $e$ fails to commute with at least $m-q-\beta$ members of $A$. Hence at least
 \begin{equation}\label{eq:q}
 q\,(m-q-\beta)
 \end{equation}
@@ -192,14 +227,14 @@ Here $T=3m-9$, so $(m-1)a\le6m-20$. This gives $a\le5$, and $a\le2,3,4$ for $m=5
 \end{proof}
 
 \begin{proposition}\label{prop:six}
-For $m=6,9,10,14,15,25$ at least $T$ pairs do not commute. Here $T=3,9,7,11,17,37$.
+For $m=9$ at least $T=9$ pairs do not commute, and for $m=15$ at least $T=17$.
 \end{proposition}
 \begin{proof}
-These orders are products of two primes. First, $(m-1)a\le2T-2$ gives $a\le0,2,1,1,2,3$ in the six cases, and $a<m/2$. So Lemma~\ref{lem:few} applies to $C=\{c\}$. If $K$ has order $m$, we get a commuting set of $m-a$ rows, and we put $b=0$. Otherwise $|K|\le\beta$. Then at least $n\ge m-a-\beta$ rows commute with $c$ and are not in $K$. Let $d$ be one of these $n$ rows with the least value $b=\phi(d)$. Adding up $\phi$ over the rows other than the identity gives
+Both orders are products of two primes. First, $(m-1)a\le2T-2$ gives $a\le2$. So Lemma~\ref{lem:few} applies to $C=\{c\}$. If $K$ has order $m$, we get a commuting set of $m-a$ rows, and we put $b=0$. Otherwise $|K|\le\beta$. Then at least $n\ge m-a-\beta$ rows commute with $c$ and are not in $K$. Let $d$ be one of these $n$ rows with the least value $b=\phi(d)$. Adding up $\phi$ over the rows other than the identity gives
 \[
 nb+(m-1-n)a\le2T-2 .
 \]
-From this one finds $a+b\le1,4,2,3,4,6$ in the six cases, which is less than $m/2$. At least $m-a-b$ rows commute with both $c$ and $d$, so Lemma~\ref{lem:few} applies to $C=\{c,d\}$. The order of the new group divides $m$, and it is a proper multiple of $|K|>1$, so it is $m$. Again we get a commuting set, now of at least $m-a-b$ rows.
+From this one finds $a+b\le4$, which is less than $m/2$. At least $m-a-b$ rows commute with both $c$ and $d$, so Lemma~\ref{lem:few} applies to $C=\{c,d\}$. The order of the new group divides $m$, and it is a proper multiple of $|K|>1$, so it is $m$. Again we get a commuting set, now of at least $m-a-b$ rows.
 
 We enlarge this set to a set $A$ as in Section~\ref{sec:large} with $q\le a+b$. By Lemma~\ref{lem:two} the case $q=2$ gives $T$ pairs. For $q\ge3$ the number $q(m-q-\beta)$ in \eqref{eq:q} is at least $T$ for all $q\le a+b$, except for $m=9$ and $q=4$.
 
@@ -208,18 +243,13 @@ In the exceptional case $a=b=2$. So every row other than the identity fails with
 
 \section{The other orders}
 
-Now let $m$ be none of the orders of the last section. We remove rows one at a time. As long as the remaining rows do not all commute, remove one that fails with the most of the others. When $i$ rows are gone, $m-i$ are left, and by Corollary~\ref{cor:busy} the next one fails with at least $(m-2i)/6$ of them. So after $Q$ steps, with $2Q\le m+1$, we have counted at least
-\begin{equation}\label{eq:peel}
-\sum_{i=0}^{Q-1}\Bigl\lceil\frac{m-2i}6\Bigr\rceil\ \ge\ \frac{Q(m-Q+1)}6
-\end{equation}
-different pairs that fail. If the process stops before $Q$ steps, the remaining rows commute. We enlarge this set as before, and get a set $A$ with $2\le q<Q$.
+Now let $m$ be neither prime nor $9$ nor $15$, and put $c=m-\beta\ge m/2$. Then $T=2c-4$ if $4\mid m$, and $T=2c-3$ otherwise. Suppose again that at most $T-1$ pairs do not commute. We claim that $T-1<m^2/16$. For even $m$ this says that $m-5<m^2/16$ or $m-4<m^2/16$. It holds since $m-4\le m^2/16$ with equality only for $m=8$, which is divisible by $4$. For odd $m$ we have $\beta\ge3$ and $T-1\le2m-10$, which is less than $m^2/16$ for $m\ge27$. For $m=21$ and $m=25$ the numbers are $T-1=24$ and $36$, and $m^2/16$ is larger than $27$ and $39$.
 
-So at least $T$ pairs fail if for some $Q$ the left side of \eqref{eq:peel} is at least $T$, and every $q$ with $2\le q<Q$ gives at least $T$ pairs. For $q=2$ this is Lemma~\ref{lem:two}. For $q\ge3$ we use \eqref{eq:q}. It is concave in $q$, so only the smallest and the largest $q$ matter.
-\begin{itemize}
-\item \emph{$m$ even, $m\ge22$.} Here $\beta=m/2$ and $T\le m-3$. Take $Q=9$. Then \eqref{eq:peel} gives at least $9(m-8)/6\ge m-3$. For $q=3$ and $q=8$ the value $q(m/2-q)$ is at least $m-3$.
-\item \emph{$m$ odd, not prime, $m\ge65$.} Here $3\le\beta\le m/3$ and $T=2(m-\beta)-3$. Take $Q=15$. Then \eqref{eq:peel} gives at least $15(m-14)/6\ge2m-9\ge T$. For $q=3$ and $q=14$ the value $q(m-\beta-q)$ is at least $T$, as $m-\beta\ge43$.
-\item \emph{$m=8,12,16,18,20,21$ and the odd $m$ from $27$ to $63$ that are not prime.} One finds a suitable $Q$ by calculating with the left side of \eqref{eq:peel}.
-\end{itemize}
+So Theorem~\ref{thm:most} applies and gives a set $A$ with $q<m/4$. Here $q\ge2$, and $q=2$ gives $T$ pairs by Lemma~\ref{lem:two}. If $q\ge3$, then $c-q>m/4>q$, and
+\[
+q(c-q)-(2c-3)=(q-2)(c-q-2)-1\ \ge\ 0 .
+\]
+So \eqref{eq:q} gives at least $2c-3\ge T$ pairs. This is a contradiction, and the lower bounds in Theorem~\ref{thm:main} are proved.
 
 \section{Squares that reach the bound}
 
@@ -232,6 +262,9 @@ They are bijections, because adding $d$ does not change the residue modulo $p$. 
 
 \emph{$m=p$ prime.} In $\Z_p$ take the shifts by $s\ne1,2,3$. Colour the edges $\{0,1\},\{1,2\},\dots,\{p-1,0\}$ of a cycle with the colours $1,2,3,2,3,\dots,2,3$. For each colour take the map that exchanges the ends of all edges of that colour and then adds $2$. At each point these three maps use the shifts $1,2,3$ once each. Each of them commutes with no shift except $0$, so it fails with $p-4$ of the shifts taken. With the three pairs among them the total is at most $3p-9$, and by the lower bound it is equal to this. This completes the proof of Theorem~\ref{thm:main}.\qed
 
+\subsection*{Theorem~\ref{thm:most} is sharp}\label{sec:sharp}
+Let $4\mid m$, let $q\le m/2$ be even, and choose $q/2$ of the pairs $\{a,a+m/2\}$ of odd elements of $\Z_m$. Take all shifts of $\Z_m$ except those by the chosen elements. For each chosen pair add the row that uses the shift by $a$ at even points and by $a+m/2$ at odd points, and the row that does the opposite. The new rows commute with each other and with the shifts by even numbers, and with no other shift. There are $m/2-q$ other shifts, so exactly $q(m/2-q)$ pairs do not commute.
+
 \section{What has been checked}\label{sec:checked}
 
 \begin{center}\small
@@ -240,7 +273,9 @@ They are bijections, because adding $d$ does not change the residue modulo $p$. 
 statement & how it was checked\\
 \midrule
 Theorem~\ref{thm:main}, lower bounds and examples & in Lean\\
+Theorem~\ref{thm:most} & in Lean\\
 Theorem~\ref{thm:crit} & in Lean\\
+examples for Theorem~\ref{thm:most} & by hand, and by computer for $m=8,12,16,24$\\
 Lemma~\ref{lem:three} & in Lean\\
 all rows commute only for abelian group tables & by hand\\
 $N(5)=6$, $N(6)=3$, $N(7)=12$ & also by computer, complete lists\\
@@ -257,16 +292,21 @@ Separate computer searches at the orders $8$, $9$ and $10$ found squares with $4
 
 Dr\'apal and Kepka studied the distance between a Latin square and the nearest group table, measured by the number of cells that differ. In \cite{JK} it is quoted from Dr\'apal's work that a quasigroup of order $n$ at distance $g$ from the nearest group has between $4gn-2g^2-24g$ and $4gn$ triples that are not associative. That is the same kind of question for another count. Gowers and Long \cite{GL} and Kwan, Sah, Sawhney and Simkin \cite{KSSS} measure how close a Latin square is to a group table by the number of its cuboctahedra.
 
-Arzhantseva and P\u aunescu \cite{AP} showed that permutations that almost commute are close to permutations that commute, for a fixed number of permutations. Becker and Mosheiff \cite{BM} studied how the distance depends on the error. In Theorem~\ref{thm:crit} the number of permutations grows with the number of points, no two of them agree anywhere, and the conclusion is exact.
+Arzhantseva and P\u aunescu \cite{AP} showed that permutations that almost commute are close to permutations that commute, for a fixed number of permutations. Becker and Mosheiff \cite{BM} studied how the distance depends on the error. In Theorems~\ref{thm:most} and~\ref{thm:crit} the number of permutations grows with the number of points, no two of them agree anywhere, and the conclusion is exact.
 
-We searched arXiv and several archives by keyword and found no statement of Theorem~\ref{thm:main} or Theorem~\ref{thm:crit}. We do not claim that they are new.
+We searched arXiv and several archives by keyword and found no statement of Theorems~\ref{thm:main}, \ref{thm:most} or~\ref{thm:crit}. We do not claim that they are new.
 
-\section{An open question}
+\section{Open questions}
 
 \begin{question}
 Let $\delta$ be the largest number of other rows with which a single row fails to commute. By Theorem~\ref{thm:crit}, $\delta<m/6$ implies that all rows commute. For every $m\ge8$ divisible by $4$ there are squares with $\delta=m/4$ in which not all rows commute. Is $m/4$ the right limit?
 \end{question}
 Here is an example with $\delta=m/4$. Let $H$ be an abelian group of order $m/4$ with an element $z\neq0$, and put $(x,s)\cdot(y,t)=(x+y,\;s+t+f(x,y)z)$ on $\Z_4\times H$, where $f$ is given by the rows $0,0,0,0$; $0,-1,-1,-1$; $0,-1,-1,0$; $0,0,0,1$. Only rows with $x=1$ and rows with $x=3$ fail to commute with each other.
+
+\begin{question}
+Suppose that a share of less than $1/4$ of the ordered pairs of rows fails to commute. Do more than half of the rows commute with each other?
+\end{question}
+In the table of a non-abelian group a share of at least $3/8$ fails, and at most half of the elements commute with each other. Between $1/8$ and $1/4$ there are squares that are further from a group. Let $4\mid m$, keep the even shifts of $\Z_m$, choose a permutation $\pi$ of the odd elements, and for each odd $a$ take the row that maps $x$ to $x+a$ for even $x$ and to $x+\pi(a)$ for odd $x$. Two of these rows commute when they have the same $\pi(a)-a$. If the values of $\pi(a)-a$ have shares $p_1,p_2,\dots$, then a share $(1-\sum p_i^2)/4$ of the pairs fails.
 
 \begin{thebibliography}{99}\small
 \bibitem{AP} G.~Arzhantseva and L.~P\u aunescu, \href{https://arxiv.org/abs/1410.2626}{Almost commuting permutations are near commuting permutations}, \emph{J. Funct. Anal.} 269 (2015), 745--757.

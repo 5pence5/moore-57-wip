@@ -8,28 +8,6 @@ open Finset Equiv
 set_option linter.unusedSectionVars false
 namespace NearGroup
 
-/-- What peeling off the busiest row `q` times yields. -/
-def pl (m : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | q + 1 => pl m q + (m - 2 * q + 5) / 6
-
-/-- Search for a stopping point `Q` that works for order `m`, part size `β` and target `T`. -/
-def ok (lo m β T : ℕ) : Bool := (List.range ((m + 1) / 2 + 1)).any fun Q =>
-  decide (T ≤ pl m Q) && (List.range Q).all fun q => decide (q < lo) || decide (T ≤ q * (m - q - β))
-
-theorem of_ok {lo m β T : ℕ} (h : ok lo m β T = true) :
-    ∃ Q, 2 * Q ≤ m + 1 ∧ T ≤ pl m Q ∧ ∀ q < Q, lo ≤ q → T ≤ q * (m - q - β) := by
-  simp only [ok, List.any_eq_true, List.mem_range, Bool.and_eq_true, decide_eq_true_eq,
-    List.all_eq_true, Bool.or_eq_true] at h
-  obtain ⟨Q, h1, h2, h3⟩ := h
-  exact ⟨Q, by omega, h2, fun q hq h => (h3 q hq).resolve_left (by omega)⟩
-
-theorem small_even : ∀ m < 22, (m = 8 ∨ m = 12 ∨ 16 ≤ m) → 2 ∣ m → ok 3 m (m / 2) (m - 4 + m % 4 / 2) = true := by
-  decide +kernel
-
-theorem small_odd : ∀ m < 64, ∀ p < 8, (m = 21 ∧ p = 3 ∨ 27 ≤ m) ∧ ¬ 2 ∣ m ∧ 3 ≤ p ∧ p ∣ m →
-    ok 3 m (m / p) (2 * (m - 2 - m / p) + 1) = true := by decide +kernel
-
 open scoped Classical
 variable {X : Type*} [Fintype X]
 
@@ -98,12 +76,6 @@ theorem np_out (M : Finset (Perm X)) (k : ℕ) (U : Finset (Perm X)) (hU : Disjo
     have f := (hk e (mem_insert_self _ _)).trans (fl_mono (subset_union_left (s₂ := insert e U)) e)
     rw [card_insert_of_notMem he]
     nlinarith
-
-theorem busy_row {S : Finset (Perm X)} (h : Sharp S) (D : ℕ) (hS : Fintype.card X + 6 * D < 2 * S.card)
-    (hn : ¬ ∀ u ∈ S, ∀ v ∈ S, Commute u v) : ∃ c ∈ S, D + 1 ≤ fl S c := by
-  by_contra hh
-  push Not at hh
-  exact hn (commute_all h D (fun u hu => Nat.lt_succ_iff.1 (hh u hu)) hS)
 
 section Large
 variable {T : Finset (Perm X)} (h : Sharp T) (hT : Fintype.card X < 2 * T.card)
@@ -570,93 +542,10 @@ theorem stop_row {S : Finset (Perm X)} (h : Sharp S) (hm : S.card = Fintype.card
     rw [e] at this
     omega
 
-/-- **The counting step.** -/
-theorem latin_core {S : Finset (Perm X)} (h : Sharp S) (hm : S.card = Fintype.card X) (h4 : 4 < S.card)
-    (hn : ¬ ∀ u ∈ S, ∀ v ∈ S, Commute u v) (Q T : ℕ) (h2Q : 2 * Q ≤ S.card + 1) (hp : T ≤ pl S.card Q)
-    (h3 : ∀ q, 3 ≤ q → q < Q → T ≤ q * (S.card - q - big S.card) ∨
-      ∀ M ⊆ S, M.card + q = S.card → (∀ u ∈ M, ∀ v ∈ M, Commute u v) →
-        (∀ e ∈ S, e ∉ M → ∃ t ∈ M, ¬ Commute e t) → 2 * T ≤ np S)
-    (h2 : S.card.Prime ∨ T ≤ 2 * (S.card - 2 - big S.card) + (if 4 ∣ S.card then 0 else 1)) :
-    2 * T ≤ np S := by
-  by_contra hlt
-  have step : ∀ q ≤ Q, ∃ A ⊆ S, A.card + q = S.card ∧ np A + 2 * pl S.card q ≤ np S := by
-    intro q
-    induction q with
-    | zero => exact fun _ => ⟨S, Subset.rfl, rfl, by simp [pl]⟩
-    | succ q ih =>
-      intro hq
-      obtain ⟨A, hAS, h1, h2'⟩ := ih (by omega)
-      have hA : ¬ ∀ c ∈ A, ∀ d ∈ A, Commute c d := fun hA =>
-        hlt (stop_row h hm h4 hn hAS hA Q T (by omega) h2Q h3 h2)
-      obtain ⟨c, hc, hd⟩ := busy_row (h.mono hAS) ((S.card - 2 * q + 5) / 6 - 1) (by omega) hA
-      refine ⟨A.erase c, (erase_subset _ _).trans hAS, by
-        rw [card_erase_of_mem hc]; have := card_pos.2 ⟨c, hc⟩; omega, ?_⟩
-      have := np_erase A hc
-      simp only [pl]
-      omega
-  obtain ⟨A, -, -, h'⟩ := step Q le_rfl
-  omega
-
-theorem pl_ge (m : ℕ) : ∀ q, 2 * q ≤ m → q * m ≤ 6 * pl m q + q * (q - 1)
-  | 0, _ => by simp
-  | q + 1, hq => by
-    have := pl_ge m q (by omega)
-    simp only [pl]
-    have e : q * (q - 1) + 2 * q = (q + 1) * q := by
-      cases q with
-      | zero => rfl
-      | succ q => simp; ring
-    have : m ≤ 6 * ((m - 2 * q + 5) / 6) + 2 * q := by omega
-    simp only [Nat.add_sub_cancel]
-    nlinarith
-
 theorem big_even {m : ℕ} (h : 2 ∣ m) : big m = m / 2 := by
   unfold big; rw [(Nat.minFac_eq_two_iff m).2 h]
 
 /-- The value for orders that are not prime. -/
 def least (m : ℕ) : ℕ := 2 * (m - 2 - big m) + (if 4 ∣ m then 0 else 1)
-
-/-- **Lower bound, even order.** -/
-theorem even_lower {S : Finset (Perm X)} (h : Sharp S) (hm : S.card = Fintype.card X) (h16 : S.card = 8 ∨ S.card = 12 ∨ 16 ≤ S.card)
-    (he : 2 ∣ S.card) (hn : ¬ ∀ u ∈ S, ∀ v ∈ S, Commute u v) : 2 * least S.card ≤ np S := by
-  have hb := big_even he
-  have hT : least S.card = S.card - 4 + S.card % 4 / 2 := by
-    unfold least; rw [hb]; split_ifs <;> omega
-  by_cases hs : S.card < 22
-  · obtain ⟨Q, h1, h2, h3⟩ := of_ok (small_even _ hs h16 he)
-    refine latin_core h hm (by omega) hn Q _ h1 (hT ▸ h2) ?_ (Or.inr le_rfl)
-    intro q a b; rw [hb, hT]; exact Or.inl (h3 q b a)
-  · have := pl_ge S.card 9 (by omega)
-    refine latin_core h hm (by omega) hn 9 _ (by omega) (by omega) ?_ (Or.inr le_rfl)
-    intro q a b; left; rw [hb, hT]; interval_cases q <;> omega
-
-/-- **Lower bound, odd order that is not prime.** -/
-theorem odd_lower {S : Finset (Perm X)} (h : Sharp S) (hm : S.card = Fintype.card X) (h27 : S.card = 21 ∨ 27 ≤ S.card)
-    (he : ¬ 2 ∣ S.card) (hp : ¬ S.card.Prime) (hn : ¬ ∀ u ∈ S, ∀ v ∈ S, Commute u v) :
-    2 * least S.card ≤ np S := by
-  set m := S.card
-  have h4 : ¬ 4 ∣ m := fun h => he (dvd_trans (by norm_num) h)
-  have e : big m * m.minFac = m := Nat.div_mul_cancel (Nat.minFac_dvd m)
-  have pp : m.minFac.Prime := Nat.minFac_prime (by omega)
-  have p2 : m.minFac ≠ 2 := fun h => he ((Nat.minFac_eq_two_iff m).1 h)
-  have p3 : 3 ≤ m.minFac := by have := pp.two_le; omega
-  have sq : m.minFac ^ 2 ≤ m := Nat.minFac_sq_le_self (by omega) hp
-  have hT : least m = 2 * (m - 2 - big m) + 1 := by unfold least; rw [ite_eq_right h4]
-  rw [hT]
-  by_cases hs : m < 64
-  · obtain ⟨Q, h1, h2, h3⟩ := of_ok (small_odd m hs m.minFac (by nlinarith) ⟨h27.imp_left fun h => ⟨h, by rw [h]; norm_num⟩, he, p3,
-      Nat.minFac_dvd m⟩)
-    exact latin_core h hm (by omega) hn Q _ h1 h2 (fun q a b => Or.inl (h3 q b a))
-      (Or.inr (by rw [ite_eq_right h4]))
-  · have b3 : 3 * big m ≤ m := by nlinarith
-    have := pl_ge m 15 (by omega)
-    refine latin_core h hm (by omega) hn 15 _ (by omega) ?_ ?_ (Or.inr (by rw [ite_eq_right h4]))
-    · change 2 * (m - 2 - big m) + 1 ≤ pl m 15
-      generalize big m = B at *; omega
-    · intro q a b
-      left
-      change 2 * (m - 2 - big m) + 1 ≤ q * (m - q - big m)
-      generalize big m = B at *
-      interval_cases q <;> omega
 
 end NearGroup

@@ -7,18 +7,16 @@ open Finset Equiv
 set_option linter.unusedSectionVars false
 namespace NearGroup
 
-theorem two_primes : ∀ m ∈ [6, 9, 10, 14, 15, 25], ∀ l < 26, ∀ k < 26,
+theorem two_primes : ∀ m ∈ [9, 15], ∀ l < 26, ∀ k < 26,
     l ∣ m ∧ 1 < k ∧ k ∣ l ∧ k < l → l = m := by decide +kernel
 
-/-- The counting for the six small orders: `a`, `b` are the numbers of failures of the two rows. -/
-theorem semi_arith {m β T N a : ℕ} (hs : (m = 6 ∧ β = 3 ∧ T = 3) ∨ (m = 9 ∧ β = 3 ∧ T = 9) ∨
-    (m = 10 ∧ β = 5 ∧ T = 7) ∨ (m = 14 ∧ β = 7 ∧ T = 11) ∨ (m = 15 ∧ β = 5 ∧ T = 17) ∨
-    (m = 25 ∧ β = 5 ∧ T = 37)) (hN : N + 2 ≤ 2 * T) (ha : (m - 1) * a ≤ N) :
+/-- The counting for the orders 9 and 15: `a`, `b` are the numbers of failures of the two rows. -/
+theorem semi_arith {m β T N a : ℕ} (hs : (m = 9 ∧ β = 3 ∧ T = 9) ∨ (m = 15 ∧ β = 5 ∧ T = 17))
+    (hN : N + 2 ≤ 2 * T) (ha : (m - 1) * a ≤ N) :
     a + β < m ∧ 2 * a < m ∧ (∀ q, 3 ≤ q → q < a + 1 → T ≤ q * (m - q - β)) ∧
       ∀ b n, m - a - β ≤ n → n ≤ m - 1 → n * b + (m - 1 - n) * a ≤ N → 2 * (a + b) < m ∧
         (m = 9 ∧ a = 2 ∨ ∀ q, 3 ≤ q → q < a + b + 1 → T ≤ q * (m - q - β)) := by
-  rcases hs with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl⟩
+  rcases hs with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
   all_goals
     norm_num at ha
     have a3 : a ≤ 3 := by omega
@@ -308,9 +306,9 @@ theorem nine_pair {S : Finset (Perm X)} (h : Sharp S) (hm : S.card = Fintype.car
     · exact (IsPGroup.commGroupOfCardEqPrimeSq hj).mul_comm
   exact hn (congrArg Subtype.val (ab ⟨u, uK⟩ ⟨v, vK⟩))
 
-/-- **Lower bound, the six small orders that are a product of two primes.** -/
+/-- **Lower bound, orders 9 and 15.** -/
 theorem semi_lower {S : Finset (Perm X)} (h : Sharp S) (hm : S.card = Fintype.card X)
-    (hs : S.card = 6 ∨ S.card = 9 ∨ S.card = 10 ∨ S.card = 14 ∨ S.card = 15 ∨ S.card = 25)
+    (hs : S.card = 9 ∨ S.card = 15)
     (hn : ¬ ∀ u ∈ S, ∀ v ∈ S, Commute u v) : 2 * least S.card ≤ np S := by
   by_contra hlt
   have ev := np_even S
@@ -318,16 +316,11 @@ theorem semi_lower {S : Finset (Perm X)} (h : Sharp S) (hm : S.card = Fintype.ca
     intro k l k1 kl kl' lS
     have le := Nat.le_of_dvd (by omega) lS
     exact two_primes _ (by simpa using hs) l (by omega) k (by omega) ⟨lS, k1, kl, kl'⟩
-  have b6 : big 6 = 3 ∧ big 9 = 3 ∧ big 10 = 5 ∧ big 14 = 7 ∧ big 15 = 5 ∧ big 25 = 5 := by
-    unfold big; norm_num
-  have l6 : least 6 = 3 ∧ least 9 = 9 ∧ least 10 = 7 ∧ least 14 = 11 ∧ least 15 = 17 ∧ least 25 = 37 := by
-    unfold least; norm_num [b6]
-  obtain ⟨b1, b2, b3, b4, b5, b7⟩ := b6
-  obtain ⟨l1, l2, l3, l4, l5, l7⟩ := l6
-  have hs' : (S.card = 6 ∧ big S.card = 3 ∧ least S.card = 3) ∨ (S.card = 9 ∧ big S.card = 3 ∧ least S.card = 9) ∨
-    (S.card = 10 ∧ big S.card = 5 ∧ least S.card = 7) ∨ (S.card = 14 ∧ big S.card = 7 ∧ least S.card = 11) ∨
-    (S.card = 15 ∧ big S.card = 5 ∧ least S.card = 17) ∨ (S.card = 25 ∧ big S.card = 5 ∧ least S.card = 37) := by
-    rcases hs with e | e | e | e | e | e <;> rw [e] <;> simp [*]
+  have hs' : (S.card = 9 ∧ big S.card = 3 ∧ least S.card = 9) ∨
+      (S.card = 15 ∧ big S.card = 5 ∧ least S.card = 17) := by
+    have b : big 9 = 3 ∧ big 15 = 5 := by unfold big; norm_num
+    have l : least 9 = 9 ∧ least 15 = 17 := by unfold least; norm_num [b]
+    rcases hs with e | e <;> rw [e] <;> simp [b, l]
   have key := fun {a : ℕ} => semi_arith (a := a) hs' (show np S + 2 ≤ 2 * least S.card by omega)
   obtain ⟨A, hAS, hA, a, b, cA, hmin, ha, hb⟩ := two_step h hm (by omega) hk fun a ha =>
     ⟨(key ha).1, (key ha).2.1, fun b n n1 n2 hb => ((key ha).2.2.2 b n n1 n2 hb).1⟩
@@ -358,7 +351,6 @@ theorem semi_lower {S : Finset (Perm X)} (h : Sharp S) (hm : S.card = Fintype.ca
     rw [sum_pair uv] at s2
     have s3 : ∑ r ∈ S.erase 1, fl S r ≤ np S := by
       rw [np_sum]; exact sum_le_sum_of_subset (erase_subset _ _)
-    rw [h9, l2] at hlt
     omega
   have ab : 2 * (a + b) < S.card ∧ ∀ q, 3 ≤ q → q < a + b + 1 → least S.card ≤ q * (S.card - q - big S.card) := by
     obtain ⟨-, k1, k2, k3⟩ := key ha
