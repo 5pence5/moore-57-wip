@@ -297,6 +297,8 @@ Let $d=|C\setminus D|=k/\mu$. Every vertex of each difference has $m$ neighbours
 Conversely, let $P$ and $L$ be the points and lines of a projective plane of order $7$ in a Moore graph of degree $57$. Two points have a common neighbour in $L$, so $P$ is independent, and so is $L$. A point and a line that are not incident have one common neighbour, which lies outside the plane, and there are $57\cdot49=2793$ such pairs. Let $p$ and $\ell$ be the numbers of neighbours in $P$ and $L$ of a vertex outside the plane. Counting gives $\sum p=\sum p^2=\sum\ell=\sum\ell^2=\sum p\ell=2793$, so $p=\ell\in\{0,1\}$. The set $Z$ where $p=0$ has $3250-114-2793=343$ vertices. A vertex of $Z$ has a common neighbour with each of the $57$ points. These neighbours lie outside $L$ and $Z$, and are different since each has $p\le1$. So they are all its neighbours, and $Z$ is independent. Hence $Z\cup P$ and $Z\cup L$ are independent sets of size $400$ that share $343$ vertices.
 \end{proof}
 
+For degree $57$, part of this was proved earlier by Hughes \cite[Theorem~18]{Hug26}, in a preprint posted on 23 December 2026. That theorem gives the limit $343$, and shows that two sets sharing $343$ vertices yield a projective plane of order $7$ and an equitable partition of the graph into four parts. It does not state the converse, that a plane of order $7$ gives two such sets, or a bound for other strongly regular graphs.
+
 Under the same hypothesis the limit survives, in a weaker form, for sets that are not full.
 
 \begin{proposition}\label{prop:below}
@@ -321,7 +323,7 @@ For distance-regular graphs of diameter at least three there is no such law. Ste
 
 We looked for an earlier version in the papers cited above, in the text of \cite{BVM22}, and by searching the web and the papers that cite \cite{GS18}. We found the first counting step in several places, but not Theorem~\ref{thm:main}. A related older result is that a partial ovoid of a generalized quadrangle of order $(s,t)$ with $st-\rho$ points, $0\le\rho<t/s$, extends to an ovoid \cite[2.7.1]{PT09}. There $H=st+1$ is an integer and the lines of the quadrangle are used.
 
-For Theorem~\ref{thm:overlap} we searched for bounds on the overlap of two ovoids, spreads, or sets attaining the Hoffman bound, and for trades in strongly regular graphs. We found results for particular families and the special case in Section~\ref{sec:two}, but not the general inequality. The proof is short, and it may be known.
+For Theorem~\ref{thm:overlap} we searched for bounds on the overlap of two ovoids, spreads, or sets attaining the Hoffman bound, and for trades in strongly regular graphs. We found results for particular families and the special case in Section~\ref{sec:two}, but not the general inequality. Hughes \cite{Hug26} has the case of a Moore graph of degree $57$, as described after Corollary~\ref{cor:plane}. The proof is short, and it may be known.
 
 The idea came from a bound for a hypothetical Moore graph of degree $57$, where the same two counts limit a special set of pairwise nonadjacent vertices. On the size of independent sets in general, Theorem~\ref{thm:main} says nothing about that graph, as $H=400$ is an integer.
 
@@ -340,6 +342,7 @@ Theorem~\ref{thm:main}, Proposition~\ref{prop:edges}, the limits for the six par
 \bibitem{GKP21} G.~R.~W. Greaves, J.~H. Koolen and J.~Park, \href{https://arxiv.org/abs/2012.09391}{Improving the Delsarte bound}, preprint, 2020.
 \bibitem{GS18} G.~R.~W. Greaves and L.~H. Soicher, \href{https://arxiv.org/abs/1604.08299}{On the clique number of a strongly regular graph}, \emph{Electron. J. Combin.} 25(4) (2018), P4.15.
 \bibitem{Hae21} W.~H. Haemers, \href{https://arxiv.org/abs/2102.05529}{Hoffman's ratio bound}, \emph{Linear Algebra Appl.} 617 (2021), 215--219.
+\bibitem{Hug26} T.~B. Hughes, \href{https://hexagonmath.org/abs/2612.06514v1}{Structural, spectral, imprimitivity, and automorphism obstructions for a Moore graph of degree $57$}, preprint, hexagon:2612.06514v1, 23 December 2026. Later version: \href{https://mathdiscoveries.org/results/moore-graph-57}{Automorphisms and cocliques in degree-57 Moore graphs}, version 8, 31 December 2026.
 \bibitem{KMP16} D.~S. Krotov, I.~Yu. Mogilnykh and V.~N. Potapov, \href{https://arxiv.org/abs/1412.3792}{To the theory of $q$-ary Steiner and other-type trades}, \emph{Discrete Math.} 339 (2016), 1150--1157.
 \bibitem{PT09} S.~E. Payne and J.~A. Thas, \emph{Finite Generalized Quadrangles}, 2nd ed., European Mathematical Society, 2009.
 \bibitem{Soi10} L.~H. Soicher, More on block intersection polynomials and new applications to graphs and block designs, \emph{J. Combin. Theory Ser. A} 117 (2010), 799--809.
