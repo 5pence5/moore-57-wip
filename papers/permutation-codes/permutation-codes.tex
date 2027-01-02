@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Permutation codes of distance n-1},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 41}
+\fancyhead[R]{\small\sffamily\color{ink}Permutation codes of distance $n-1$}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Permutation codes of distance $n-1$:\\exponent $1.1$\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Nothing here bears on the Moore graph of degree 57.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Let $M(n,n-1)$ be the largest number of permutations of $n$ symbols such that any two agree in at most one position. Bereg and Dukes proved $M(n,n-1)\ge n^{1.0797}$ for large $n$. We show $M(n,n-1)\ge n^{1.1-\varepsilon}$ for every $\varepsilon>0$ and all large $n$. We keep their recursive construction and change two choices: the long side of the design is a prime, and the remainder is sifted only up to the square root of the block size. The number theory needed is the Bombieri--Vinogradov theorem for short intervals of length $x^{\theta}$, $\theta>3/4$ (Huxley and Iwaniec), together with the linear sieve. Given one stated consequence of these two theorems, the whole deduction, with every design and code built explicitly, is checked in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{permutation code} of length $n$ and distance $d$ is a set of permutations of $n$ symbols, any two of which differ in at least $d$ positions; $M(n,d)$ is the largest size of such a code. For $d=n$ the answer is $n$, and $M(n,n-1)\le n(n-1)$ with equality when $n$ is a prime power. For general $n$ only lower bounds of the form $n^{1+c}$ are known. Mutually orthogonal Latin squares give $M(n,n-1)\ge n\,N(n)$, where $N(n)$ is the number of mutually orthogonal Latin squares of order $n$, and Beth's bound $N(n)\ge n^{1/14.8}$ gives exponent $1.0675$. Bereg and Dukes \cite{BD} introduced idempotent regular codes, joined them along pairwise balanced designs and obtained exponent $1.0797$. We found no later improvement of the exponent.
+
+\begin{theorem}\label{thm:main}
+For every $\varepsilon>0$ and all large $n$ there is a set of at least $n^{1.1-\varepsilon}$ permutations of $\{1,\dots,n\}$ any two of which agree in at most one position.
+\end{theorem}
+
+In the construction of \cite{BD}, $n=mt+u$ with $m=q^2$, and both $t$ and $u$ are required to have no prime factor up to $m$; this is a sieve of dimension two with sifting range $m$, and \cite[Section 5]{BD} names the condition on $t$ as the main loss. We take $t$ prime, which makes the condition on $t$ automatic, and we ask of $u$ only that it have no prime factor up to $q\approx\sqrt m$, which is all the ingredient codes need. What remains is a linear sieve on the values $n-mt$ at primes $t$ in the short interval $(n/(m+1),n/m]$.
+
+\section{Codes and designs}
+
+\begin{definition}
+Let $V$ be a finite set and $r\ge0$. An \emph{$r$-IPC on $V$} is a family of permutations $\pi_{i,j}$ of $V$, $i\in V$, $1\le j\le r$, such that $\pi_{i,j}$ has exactly one fixed point, namely $i$, and two permutations with different labels agree in at most one point. It is \emph{strong} if moreover $\pi_{i,j}$ and $\pi_{i',j}$ agree nowhere when $i\ne i'$.
+\end{definition}
+
+If $|V|=n\ge2$ the $rn$ permutations are distinct, the identity is not among them and agrees with each in one point, so $M(n,n-1)\ge rn+1$ \cite{BD}. We use four facts.
+
+\begin{lemma}[fields]\label{lem:field}
+If $F$ is a field with $|F|\ge r+2$, the maps $x\mapsto a(x-i)+i$, with $a$ running over $r$ elements of $F\setminus\{0,1\}$, form a strong $r$-IPC on $F$.
+\end{lemma}
+
+\begin{lemma}[products]\label{lem:prod}
+The product of a strong $r$-IPC on $V$ and one on $W$, $\pi_{(i,i'),j}=\pi_{i,j}\times\pi'_{i',j}$, is a strong $r$-IPC on $V\times W$. Hence if every prime factor of $u\ge1$ is at least $r+2$, there is a strong $r$-IPC on $u$ points.
+\end{lemma}
+
+\begin{proof}
+If $j=j'$ and $(i,i')\ne(k,k')$, one coordinate never agrees, by strength. If $j\ne j'$, agreements form a product of two sets of size at most one. For the second claim write $u$ as a product of primes and use Lemma~\ref{lem:field} for each factor.
+\end{proof}
+
+\begin{lemma}[joining; {\cite[Theorem 3.1]{BD}}]\label{lem:join}
+Let $\mathcal B$ be a set of blocks on $V$ such that every two points lie in exactly one block, and suppose each block carries an $r$-IPC. Then $V$ carries an $r$-IPC: $\pi_{i,j}$ fixes $i$ and acts on each $B\setminus\{i\}$, $i\in B$, as the word $(i,j)$ of the code on $B$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Theorem 4.1]{BD}}]\label{lem:plane}
+For every prime power $q$ there is a $(q-1)$-IPC on $q^2+1$ points.
+\end{lemma}
+
+The proof in \cite{BD} uses a field $L$ of order $q^2$ with subfield $K$ of order $q$. To each coset $c+K$ one attaches a different $a\notin K$; the word $x\mapsto ax+b$ has exactly one point $z$ with $z$ and $az+b$ in that coset, and the extended word sends $z\mapsto\infty\mapsto az+b$. One keeps the words whose fixed point is not $z$, and adds $q-1$ translations $x\mapsto x+\beta$ fixing $\infty$.
+
+\begin{lemma}[the design, $t$ prime]\label{lem:design}
+Let $t$ be prime, $m+1\le t$ and $0\le u\le t$. If there are $r$-IPCs on $m$, $m+1$, $t$ and $u$ points, there is one on $mt+u$ points.
+\end{lemma}
+
+\begin{proof}
+Points: $(g,y)$ with $g\in\{0,\dots,m\}$, $y\in\mathbb Z/t$, where for $g=m$ only the $u$ values $y\in\{0,\dots,u-1\}$ are kept. Blocks: the lines $y=ag+b$ ($a,b\in\mathbb Z/t$), restricted to the kept points, and the $m+1$ groups $g=\mathrm{const}$. Since $g\mapsto g\bmod t$ is injective, two points in different groups lie on exactly one line, and two points in one group lie only in that group. Lines have $m$ or $m+1$ points, groups $t$ or $u$. Apply Lemma~\ref{lem:join}.
+\end{proof}
+
+This is \cite[Lemma 3.3]{BD} with the Latin squares taken from the field $\mathbb Z/t$.
+
+\section{The number-theoretic input}
+
+\begin{proposition}\label{prop:sieve}
+Let $\varepsilon>0$. For all large $n$, all $m$ with $2\le m\le n^{1/5-\varepsilon}$, $\gcd(m,n)=1$ and $m+n$ odd, and all $z$ with $z^2\le m$, there is a prime $t$ with $mt\le n<(m+1)t$ such that $n-mt$ has no prime factor $p\le z$.
+\end{proposition}
+
+This is the one hypothesis of the Lean proof (\texttt{SiftedPrimes}). It follows from two published theorems.
+
+\smallskip\noindent\emph{Short-interval Bombieri--Vinogradov.} For $y=x^{\theta}$ and $Q=x^{\psi}(\log x)^{-B}$,
+\[
+\sum_{q\le Q}\max_{(a,q)=1}\max_{h\le y}\max_{x/2<w\le x}\Bigl|\psi(w+h;q,a)-\psi(w;q,a)-\frac{h}{\varphi(q)}\Bigr|\ll_A\frac{y}{(\log x)^{A}}
+\]
+holds when $\psi<\theta-\tfrac12$ and $\tfrac34<\theta\le1$ (Huxley and Iwaniec \cite{HI}), and more generally when $\theta>\tfrac35$ (Perelli, Pintz and Salerno \cite{PPS}; we read the statement in the original). Timofeev extended the range further; we do not need it.
+
+\smallskip\noindent\emph{Linear sieve} (Jurkat--Richert; Iwaniec \cite{Iw}; \cite[Theorem 11.13]{FI}). For a sequence with density function $g$ satisfying the one-dimensional condition, level $D$ and $s=\log D/\log z$,
+\[
+S(\mathcal A,z)\ \ge\ XV(z)\bigl(f(s)-o(1)\bigr)-\sum_{d<D,\ d\mid P(z)}|r_d|,\qquad f(s)>0\ \text{for } s>2.
+\]
+
+\begin{proof}[Proof of Proposition~\ref{prop:sieve}]
+Put $x=n/m$ and $m=x^{\delta}$; then $\delta\le\delta_1:=(1/5-\varepsilon)/(4/5+\varepsilon)<1/4$. The interval $I=(n/(m+1),n/m]$ lies in $(x/2,x]$ and has length $x/(m+1)\ge x^{1-\delta_1-\eta}$ for any fixed $\eta>0$. Take $\mathcal A$ to be the multiset of $mt-n$, $t\in I$, with weight $\Lambda(t)$. For $p\mid m$ the congruence $mt\equiv n\pmod p$ has no solution since $p\nmid n$; for $p\mid n$ it forces $p\mid t$, which only prime powers of $p$ satisfy; otherwise it is one class $t\equiv nm^{-1}$, prime to $p$. So $g(p)=1/(p-1)$ for $p\nmid mn$ and $g(p)=0$ otherwise, a sieve of dimension one, with $X=|I|$ and $V(z)\gg1/\log z$. The remainders $r_d$, $d\mid P(z)$, are differences $\psi(I;d,c_d)-|I|/\varphi(d)$ up to negligible prime-power terms. Cover $I$ by $O(m)$ intervals of length $y=x^{1-\delta_1-\eta}$, so $\theta=1-\delta_1-\eta>3/4$, and take $D=x^{1/2-\delta_1-2\eta}$. The theorem above gives $\sum_{d<D}|r_d|\ll|I|(\log x)^{-A}$. Since $\log z\le\tfrac12\log m\le\tfrac{\delta_1}2\log x$,
+\[
+s\ \ge\ \frac{1/2-\delta_1-2\eta}{\delta_1/2}\ >\ 2
+\]
+for $\eta$ small, because $\delta_1<1/4$. Hence $S(\mathcal A,z)\gg|I|/\log x$, while prime powers $t=p^k$, $k\ge2$, contribute $O(\sqrt x\log x)$. So some prime $t\in I$ has $(n-mt,P(z))=1$; then $mt\le n<(m+1)t$. (When $m+n$ is odd, $t$ odd makes $n-mt$ odd; if $z<2$ nothing is sifted.)
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $0<\varepsilon\le1/100$ and $R=\lceil n^{1/10-\varepsilon/2}\rceil$. If $n$ is odd let $q=2^a$ with $R<q\le2R$. If $n$ is even, choose primes $p_k\in(2^kR,2^{k+1}R]$ for $k=0,\dots,10$ by Bertrand's postulate; they cannot all divide $n$, since their product exceeds $R^{11}\ge n$, so let $q$ be one that does not. In both cases $q$ is a prime power, $\gcd(q,n)=1$, $q^2+n$ is odd, and $R\le q\le2^{11}R$.
+
+Put $m=q^2\le 2^{24}n^{1/5-\varepsilon}\le n^{1/5-\varepsilon/2}$ and $z=q$. Proposition~\ref{prop:sieve} (with $\varepsilon/2$) gives a prime $t$ with $mt\le n<(m+1)t$ and $u:=n-mt$ free of primes $\le q$. Then $u<t$, $u\ne0$ (since $2\mid0$), and $t\ge m+1$ because $(m+1)^2\le n$. With $r=q-1$:
+\begin{itemize}
+\item $m=q^2$: Lemma~\ref{lem:field} on the field of order $q^2$;
+\item $m+1=q^2+1$: Lemma~\ref{lem:plane};
+\item $t$: Lemma~\ref{lem:field} on $\mathbb Z/t$, as $t\ge q+1$;
+\item $u$: Lemma~\ref{lem:prod}, as every prime factor of $u$ exceeds $q$.
+\end{itemize}
+Lemma~\ref{lem:design} gives a $(q-1)$-IPC on $n$ points, and $q-1\ge n^{1/10-\varepsilon/2}-1\ge n^{1/10-\varepsilon}$. So $M(n,n-1)\ge n(q-1)\ge n^{1.1-\varepsilon}$. \qed
+
+\section{Remarks}
+
+\begin{remark}[formal proof]
+The Lean 4 proof in the folder \texttt{lean/} next to this paper (Mathlib, 1{,}300 lines) proves \texttt{main\_count}: from \texttt{SiftedPrimes} (Proposition~\ref{prop:sieve}) it gives, for all large $n$, a set of at least $n^{1.1-\varepsilon}$ permutations of $\mathrm{Fin}\,n$ any two agreeing in at most one position. Lemmas~\ref{lem:field}--\ref{lem:design} are proved in full, including the fields of order $q^2$ and their subfields and the choice of $q$; only Lean's three standard axioms are used. The two analytic theorems behind Proposition~\ref{prop:sieve} are not formalised.
+\end{remark}
+
+\begin{remark}[where the method stops]
+The exponent is $\delta/(2(1+\delta))$ with $\delta<1/4$. The limit $1/4$ comes from $s>2$, the parity barrier of the linear sieve, and the level $x^{\theta-1/2}$, which is also what the generalised Riemann hypothesis gives for a single modulus; so $1.1$ is the limit of this route even under that hypothesis. Going further needs either Elliott--Halberstam-type information for primes in short intervals, or an $r$-IPC on $m+1$ points with $r$ much larger than $\sqrt m$: with $r\approx m^{\alpha}$ the same argument gives exponent $\alpha\delta/(1+\delta)$ with $\delta<1/(2+4\alpha)$, so $1+1/7$ for $\alpha=1$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BD} S.~Bereg and P.~Dukes, \href{https://arxiv.org/abs/1902.04153}{A lower bound on permutation codes of distance $n-1$}, \emph{Des. Codes Cryptogr.} 88 (2020), 63--72.
+\bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
+\bibitem{HI} M.~N. Huxley and H.~Iwaniec, Bombieri's theorem in short intervals, \emph{Mathematika} 22 (1975), 188--194.
+\bibitem{Iw} H.~Iwaniec, Rosser's sieve, \emph{Acta Arith.} 36 (1980), 171--202.
+\bibitem{PPS} A.~Perelli, J.~Pintz and S.~Salerno, \href{http://www.numdam.org/item?id=ASNSP_1984_4_11_4_529_0}{Bombieri's theorem in short intervals}, \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (4) 11 (1984), 529--539.
+\end{thebibliography}
+\end{document}

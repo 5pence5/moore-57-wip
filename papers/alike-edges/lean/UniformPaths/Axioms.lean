@@ -1,3 +1,4 @@
+import UniformPaths.Bipartite
 import UniformPaths.Recurrence
 import UniformPaths.Cayley
 import UniformPaths.Transitive
@@ -19,3 +20,8 @@ import UniformPaths.Transitive
 #print axioms UniformPaths.stages
 #print axioms UniformPaths.transitive_join
 #print axioms UniformPaths.transitive_hamiltonian
+#print axioms UniformPaths.cut_sum
+#print axioms UniformPaths.choose_random
+#print axioms UniformPaths.balance
+#print axioms UniformPaths.balanced_edges
+#print axioms UniformPaths.transitive_hamiltonian_bipartite

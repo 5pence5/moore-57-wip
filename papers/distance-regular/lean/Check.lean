@@ -1,4 +1,7 @@
 import DistanceRegular
+#print axioms DistanceRegular.Free.plane_flags_all
+#print axioms DistanceRegular.Free.hexagon_flags_all
+#print axioms DistanceRegular.Free.unitary_all
 #print axioms DistanceRegular.Free.free_sum
 #print axioms DistanceRegular.Free.idempotent_trace
 #print axioms DistanceRegular.Free.IsDRG.moved_le

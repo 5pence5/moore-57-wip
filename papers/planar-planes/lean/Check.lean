@@ -20,3 +20,12 @@ open Planes
 #print axioms exists_iso
 #print axioms exists_field
 #print axioms seven_counts
+#check @SameFive.sameCounts
+#check @recognise_five
+#check @five_counts
+#check @recognise_one
+#check @single_count
+#print axioms recognise_five
+#print axioms five_counts
+#print axioms recognise_one
+#print axioms single_count

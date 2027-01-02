@@ -67,12 +67,13 @@ Take $m$ sets of $k$ points, any two of which meet in at most $\mu$ points. We s
 Colour the points of a set system red and blue. How close to equal can the two colours be in every set at once? This is the \emph{discrepancy} problem. For $m$ sets of $k$ points, independent fair coins and a union bound give a colouring in which every difference is at most about $\sqrt{2k\ln 2m}$. We gain a factor of about $k/(2\mu)$ inside the logarithm when any two sets share at most $\mu$ points.
 
 \begin{theorem}\label{thm:main}
-Let $E_1,\dots,E_m$ be sets of $k\ge1$ points with $|E_i\cap E_j|\le\mu$ for $i\ne j$, and suppose $3k\le10m\mu$. The points have a two-colouring in which the numbers of red and blue points of each $E_i$ differ by less than
-\[\sqrt{2k\ln(5m\mu/k)}+2 .\]
+Let $E_1,\dots,E_m$ be sets of $k\ge1$ points with $|E_i\cap E_j|\le\mu$ for $i\ne j$. The points have a two-colouring in which the numbers of red and blue points of each $E_i$ differ by less than
+\[\sqrt{2k\ln(5m\mu/k)}+2\]
+if $3k\le10m\mu$, and by at most $1$ if $3k>10m\mu$.
 \end{theorem}
 
 \begin{theorem}\label{thm:half}
-Suppose in addition that there are $2h$ points, and let $M\ge m\mu$ satisfy $M(2h-k)\ge mk^2$. Then some colouring with exactly $h$ points of each colour has all differences less than $\sqrt{2k\ln(5M/k)}+2$.
+Let the sets be as in Theorem~\ref{thm:main}, and suppose that there are $2h$ points. Let $M\ge m\mu$ satisfy $3k\le10M$ and $M(2h-k)\ge mk^2$. Then some colouring with exactly $h$ points of each colour has all differences less than $\sqrt{2k\ln(5M/k)}+2$.
 \end{theorem}
 
 The neighbourhoods of the vertices of a $k$-regular graph are one example. There $\mu$ is the largest number of common neighbours of two vertices, and $m$ is the number of vertices. The lines of a projective plane of order $q$ are another, with $k=q+1$, $\mu=1$ and $m=q^2+q+1$.
@@ -109,7 +110,9 @@ With independent fair colours, $r_i$ has the law of the number $H_k$ of heads in
 \end{equation}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Put $F=5m\mu/k\ge3/2$, $t=\sqrt{2k\ln F}$, $\lambda=t/k$ and $P=\lceil(k+t)/2\rceil$, and use $g(i)=e^{2\lambda(i-P)}$. If $k\le P$ there is nothing to prove. Otherwise,
+If $3k>10m\mu$, then $E_i$ shares at most $m\mu<k/2$ points with the other sets. Colour all shared points blue, and $\lfloor k/2\rfloor$ of the other points of each $E_i$ red. Then the difference is at most $1$.
+
+Let $3k\le10m\mu$. Put $F=5m\mu/k\ge3/2$, $t=\sqrt{2k\ln F}$, $\lambda=t/k$ and $P=\lceil(k+t)/2\rceil$, and use $g(i)=e^{2\lambda(i-P)}$. If $k\le P$ there is nothing to prove. Otherwise,
 \[\mathbf E\,g(H_k)=e^{-2\lambda P}(e^{\lambda}\cosh\lambda)^k\le e^{-\lambda(k+t)}\,e^{\lambda k+\lambda^2k/2}=e^{-\lambda t+\lambda^2k/2}=1/F ,\]
 so the left side of \eqref{eq:coins} is at most $2m\mu/F=2k/5$. Also $g(k-P-1)\le e^{-2\lambda t}=F^{-4}<1/5$ and $P+1>k/2$, so the right side is more than $2k/5$. Thus each set has at most $P$ points of each colour, and the difference is at most $2P-k<t+2$.
 \end{proof}

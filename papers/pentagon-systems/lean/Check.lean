@@ -1,4 +1,7 @@
 import PentagonSystems
+#print axioms Pentagons.six_dvd_sum
+#print axioms Pentagons.hs_three_dvd_of_crossing
+#print axioms Pentagons.hs_packing
 #print axioms Pentagons.three_dvd
 #print axioms Pentagons.cover_three_dvd
 #print axioms Pentagons.hs_srg

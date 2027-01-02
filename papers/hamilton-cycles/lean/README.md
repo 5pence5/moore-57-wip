@@ -18,7 +18,8 @@ theorem isHamiltonian_iff (hs : G.IsSRGWith v k l μ) (hc : G.Connected) (hv : 3
 | Paper | Lean name | File |
 |---|---|---|
 | Theorem 1.1, few common neighbours | `isHamiltonian_of_common_le` | `CommonNbrs.lean` |
-| Theorem 3.2, the version with connectivity | `isHamiltonian_of_common_le_of_connected` | `CommonNbrs.lean` |
+| Theorem 3.2, the version with connectivity | `isHamiltonian_of_connected_free` | `Free.lean` |
+| The same when κ and μ are at most d | `isHamiltonian_of_common_le_of_connected` | `CommonNbrs.lean` |
 | Proposition 3.1, what a missed vertex costs | `Miss.few` | `CommonNbrs.lean` |
 | Theorem 3.4, Hamilton paths | `exists_hamiltonian_path` | `Paths.lean` |
 | Theorem 3.5, Hamilton cycles that survive deletions | `many_cycles_sub` | `Count.lean` |

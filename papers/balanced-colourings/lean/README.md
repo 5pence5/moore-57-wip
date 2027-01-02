@@ -6,7 +6,9 @@ Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames 
 
 | Paper | Lean name | File |
 |---|---|---|
-| Theorem 1.1 | `Halving.General.explicit_free` | `Random` |
+| Theorem 1.1, 3k ≤ 10mμ | `Halving.General.explicit_free` | `Random` |
+| Theorem 1.1, 3k > 10mμ | `Halving.General.split_private` | `AnySize` |
+| One bound for both cases, with 1 + 5mμ/k in the logarithm | `Halving.General.explicit_any` | `AnySize` |
 | Theorem 1.2 | `Halving.General.explicit`, and `graph` for regular graphs | `Random` |
 | Theorem 2.1 | `Halving.General.exists_of_light`, and `exists_colouring` for condition (2) | `Random` |
 | The recolouring step | `red_le_of_min`, `red_le_of_min_half` | `General` |

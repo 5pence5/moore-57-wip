@@ -167,12 +167,16 @@ Comparing the two bounds gives $3tdb\le3db+\mu(2b-1)(b-1)$, which is \eqref{eq:m
 \end{proof}
 
 \begin{theorem}\label{thm:conn}
-Suppose that removing fewer than $\kappa$ vertices never disconnects $G$, where $\kappa\le d$ and $\mu\le d$. If
+Let $G$ be a graph on $n\ge3$ vertices in which every vertex has degree at least $d$ and any two nonadjacent vertices have at most $\mu$ common neighbours. Suppose that removing fewer than $\kappa$ vertices never disconnects $G$. If
 \[(n-1)\bigl(3d\kappa+\mu(2\kappa-1)(\kappa-1)\bigr)<3d^2\kappa^2,\]
 then $G$ has a Hamilton cycle.
 \end{theorem}
 \begin{proof}
-The condition fails for $\kappa=0$ and for $d=1$. So $d\ge2$ and $G$ has a cycle. Suppose that a longest one misses a vertex. Then $b\ge\kappa\ge1$ by Lemma~\ref{lem:chain}(a). Dividing \eqref{eq:miss} by $b^2$ gives
+The condition fails for $d=0$ and for $\kappa=0$, so both are positive. A complete graph has a Hamilton cycle, so suppose that $G$ is not complete. Then some vertex is not adjacent to all others, and removing its neighbours disconnects $G$. So every vertex has degree at least $\kappa$. If $d<\kappa$, we may replace $d$ by $\kappa$: on multiplying $d$ by $c\ge1$ the right side grows by the factor $c^2$ and the left side by at most $c$. So let $\kappa\le d$.
+
+If $\mu>d$, the condition gives $(n-1)(2\kappa^2+1)<3d\kappa^2$, so $n-1<\frac32d$. In particular $d\ge2$, and $G$ has a cycle. But a longest cycle that misses a vertex needs $n\ge2d+1$, as we show under \emph{Size} in the next proof without using \eqref{eq:few}. So let $\mu\le d$.
+
+If $d=1$ then $\kappa=1$, and the condition fails. So $d\ge2$ and $G$ has a cycle. Suppose that a longest one misses a vertex. Then $b\ge\kappa\ge1$ by Lemma~\ref{lem:chain}(a). Dividing \eqref{eq:miss} by $b^2$ gives
 \[3d^2\le(n-1)\Bigl(2\mu+\frac{3(d-\mu)}b+\frac\mu{b^2}\Bigr).\]
 The right side does not increase with $b$, so the inequality also holds with $\kappa$ in place of $b$. This contradicts the condition.
 \end{proof}
@@ -509,7 +513,7 @@ theorem isHamiltonian_iff (hs : G.IsSRGWith v k l μ)
 Here & Lean name & File\\
 \midrule
 Theorem \ref{thm:few} & \texttt{isHamiltonian\_of\_common\_le} & \texttt{CommonNbrs.lean}\\
-Theorem \ref{thm:conn} & \texttt{isHamiltonian\_of\_common\_le\_of\_connected} & \texttt{CommonNbrs.lean}\\
+Theorem \ref{thm:conn} & \texttt{isHamiltonian\_of\_connected\_free} & \texttt{Free.lean}\\
 Proposition \ref{prop:few} & \texttt{Miss.few} & \texttt{CommonNbrs.lean}\\
 Theorem \ref{thm:path} & \texttt{exists\_hamiltonian\_path} & \texttt{Paths.lean}\\
 Theorem \ref{thm:count} & \texttt{many\_cycles\_sub} & \texttt{Count.lean}\\
