@@ -1,6 +1,6 @@
 import PetersenParity.Main
 import PetersenParity.Latin
-/-! # The pentagon identity in every Moore graph of odd degree (Theorem 7.3) -/
+/-! # The pentagon identity in every Moore graph of odd degree (Theorem 7.1) -/
 set_option linter.unusedSectionVars false
 namespace PetersenParity
 open Equiv Equiv.Perm
@@ -56,7 +56,7 @@ theorem s_mul {a b c : V} (h : Far G a b) (h' : Far G b c) :
   rw [sg_trans, s_far hG h, s_far hG h']
 
 open Classical in
-/-- **Lemma 7.2.** For `p`, `q` with common neighbour `w`. -/
+/-- **An identity for two unjoined vertices.** For `p`, `q` with common neighbour `w`. -/
 theorem chord {n : ℕ} (hk : k = 2 * n + 1) {w p q : V} (hp : G.Adj w p) (hq : G.Adj w q)
     (hpq : p ≠ q) :
     hG.t q p w * hG.g p w * (hG.t p q w * hG.g q w) * (hG.s p q * (hG.g w p * hG.g w q)) =
@@ -480,7 +480,7 @@ theorem prod_pull {p : V} (F : V → ℤˣ) {w z : V} (hz : G.Adj p z) (hzw : z 
   congr 2
   ext x; simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, true_and]; tauto
 
-/-- **Theorem 7.3.** In every Moore graph of odd degree `k = 2n+1`, the product of `c` over the
+/-- **Theorem 7.1.** In every Moore graph of odd degree `k = 2n+1`, the product of `c` over the
 edges of a pentagon is `-ε`, where `ε = (-1)^n`. No claw is assumed to have an involutive
 return map. -/
 theorem pentagon {n : ℕ} (hk : k = 2 * n + 1) {i a a' j r : V} (ia : G.Adj i a) (aa' : G.Adj a a')

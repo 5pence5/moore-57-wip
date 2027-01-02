@@ -13,7 +13,7 @@ theorem sign_swapCoords {K : Type*} [Fintype K] [DecidableEq K] :
     subst this; rfl
   rw [sign_of_pow_two_eq_one h2, hf, Fintype.card_prod, Nat.choose_two_right, Nat.mul_sub_one]
 
-/-- **Lemma 7.1.** The signs of the rows, columns and symbols of a Latin square of order `t`
+/-- **Latin square parity.** The signs of the rows, columns and symbols of a Latin square of order `t`
 multiply to `(-1)^(t choose 2)`. Here `S c` carries a row to the column where it has symbol `c`. -/
 theorem latin_parity {K : Type*} [Fintype K] [DecidableEq K] (R C S : K → Perm K)
     (h1 : ∀ x y, R x y = C y x) (h2 : ∀ x y, S (R x y) x = y) :

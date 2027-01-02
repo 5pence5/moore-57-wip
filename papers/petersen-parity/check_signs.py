@@ -241,58 +241,14 @@ def universal(adj, name, seed):
     g = [{p: prod(s[p, x] for x in adj[w] if x != p) for p in adj[w]} for w in range(n)]
     eta = lambda w, p, q: s[p, q] * g[w][p] * g[w][q]
     c = lambda u, v: g[u][v] * g[v][u]
-    # chord identity (Lemma chord) for every nonadjacent pair
-    for (p, q), w in cn.items():
-        lhs = (
-            prod(s[q, x] * s[w, x] for x in adj[p] - {w})
-            * prod(s[p, y] * s[w, y] for y in adj[q] - {w})
-            * eta(w, p, q)
-        )
-        assert lhs == eps
-    # order-(k-2) Latin square for every (i,j,a)
-    count = 0
-    for (i, j), r in cn.items():
-        if i > j:
-            continue
-        for a in adj[i] - {r}:
-            Om = sorted(adj[i] - {r, a})
-            pr = lambda x, i=i, j=j: beta(i, j, x)  # x -> x'
-            ap = pr(a)
-            qz = {z: cn[a, pr(z)] for z in Om}
-            assert sorted(qz.values()) == sorted(adj[a] - {i, ap})
-            L = {}
-            for z in Om:
-                q = qz[z]
-                rho = {x: beta(j, i, beta(q, j, beta(i, q, x))) for x in adj[i]}
-                assert rho[r] == r and rho[a] == a and rho[z] == z
-                for b in Om:
-                    L[z, b] = rho[b]
-                assert sgn_map(rho, order[i], order[i]) == s[i, q] * s[q, j] * s[j, i]
-            assert all(sorted(L[z, b] for b in Om) == Om for z in Om)
-            assert all(sorted(L[z, b] for z in Om) == Om for b in Om)
-            rows = prod(sgn_map({b: L[z, b] for b in Om}, Om, Om) for z in Om)
-            cols = 1
-            for b in Om:
-                T = {y: beta(b, j, beta(a, b, beta(j, a, y))) for y in adj[j]}
-                assert T[r] == r and T[ap] == ap and all(T[pr(z)] == pr(L[z, b]) for z in Om)
-                assert sgn_map({z: L[z, b] for z in Om}, Om, Om) == s[j, a] * s[a, b] * s[b, j]
-                cols *= s[j, a] * s[a, b] * s[b, j]
-            syms = 1
-            for cc in Om:
-                c1 = pr(cc)
-                F = {y: beta(c1, i, beta(a, c1, beta(j, a, y))) for y in adj[j]}
-                assert F[r] == cc and F[ap] == r and F[c1] == a
-                psi = {z: next(b for b in Om if L[z, b] == cc) for z in Om}
-                assert all(F[pr(z)] == psi[z] for z in Om if z != cc)
-                assert sgn_map(psi, Om, Om) == s[i, j] * s[j, a] * s[a, c1] * s[c1, i]
-                syms *= sgn_map(psi, Om, Om)
-            assert rows * cols * syms == theta
-            # the three identities multiply to the pentagon product
-            assert c(i, a) * c(a, ap) * c(ap, j) * c(j, r) * c(r, i) == theta
-            count += 1
-    print(
-        f"{name}: chord identity and {count} order-{k - 2} Latin squares, pentagon product {theta:+d} (seed {seed})"
-    )
+    # Theorem 7.1: h_u from the list o_u of all vertices, checked at every edge
+    pi = lambda v, w: (-1) ** pos[v][w]
+    h = []
+    for u in range(n):
+        o = [u] + order[u] + [y for x in order[u] for y in order[x] if y != u]
+        h.append(sign(o) * prod(pi(x, u) for x in order[u]))
+    assert all(c(u, v) == theta * h[u] * h[v] for u in range(n) for v in adj[u])
+    print(f"{name}: c(u,v) = {theta:+d} h_u h_v at every edge (seed {seed})")
     # grid identities at every edge
     edges = 0
     for u in range(n):

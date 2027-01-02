@@ -77,7 +77,7 @@ theorem q_eq (v : V) : hG.q v = ∏ w with G.Adj v w, hG.c v w := by
   rw [Finset.prod_mul_distrib, hG.prod_g, one_mul]
   exact (hG.prod_two_steps v (fun x => hG.s v x)).symm
 
-/-- **Theorem 7.3**, second statement. -/
+/-- **Theorem 7.1**, the signs `h`. -/
 theorem exists_h [Nonempty V] {n : ℕ} (hk : k = 2 * n + 1) :
     ∃ h : V → ℤˣ, ∀ u v, G.Adj u v → hG.c u v = -(-1) ^ n * (h u * h v) := by
   classical
