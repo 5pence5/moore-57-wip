@@ -1,7 +1,7 @@
 import MetricDimension.Cover
 
 /-! The last round: all places next to at most six cells get different answers from a fixed share less than
-`n` of probes. This uses `MatchingTheorem` for a `21`-uniform hypergraph. -/
+`n` of probes. This uses `nibble` for a `21`-uniform hypergraph. -/
 
 open Finset
 
@@ -130,14 +130,14 @@ def link (L : I → I → I) (M : Finset (I × I)) (d : Fin 3) (i : I) (p : I ×
   M.filter fun r => ¬ Disjoint (nearOn L d i p) (nearOn L d i r)
 
 /-- **Lemma 5.2 of the paper**, with the constant `1 / 700`. -/
-theorem last_round (T : MatchingTheorem) :
+theorem last_round :
     ∃ n0 : ℕ, ∀ (I : Type) [Fintype I] [DecidableEq I] (L : I → I → I), IsLatin L → n0 ≤ Fintype.card I →
       ∀ K : Finset (I × I), K.card ≤ 6 → ∃ P : Finset (I × I),
         (P.card : ℝ) ≤ (1 - 1 / 700) * Fintype.card I ∧
         ∀ x ∈ cl (latinGraph L) K, ∀ y ∈ cl (latinGraph L) K,
           (∀ p ∈ P, (latinGraph L).dist x p = (latinGraph L).dist y p) → x = y := by
   classical
-  obtain ⟨n0, H⟩ := nibble T 21 (by norm_num) (show (0 : ℝ) < 1 by norm_num) (show (0 : ℝ) < 1 / 10 ^ 7 by norm_num)
+  obtain ⟨n0, H⟩ := nibble 21 (by norm_num) (show (0 : ℝ) < 1 by norm_num) (show (0 : ℝ) < 1 / 10 ^ 7 by norm_num)
   refine ⟨max n0 (10 ^ 7), fun I _ _ L h hn K cK => ?_⟩
   set n := Fintype.card I with hnd
   have n1 : 10 ^ 7 ≤ n := (le_max_right _ _).trans hn
@@ -168,8 +168,6 @@ theorem last_round (T : MatchingTheorem) :
   have two : ∀ l S, (univ.filter fun p => Sum.inr (l, S) ∈ g p).card ≤ 2 := fun l S => by
     simp only [mg2]; exact near_fibre h l.2 (s l) S
   obtain ⟨M, dis, hM⟩ := H n ((le_max_left _ _).trans hn) (I × I) _ g
-    (fun x y e => h.lab_inj (d := 0) (e := 1) (by decide)
-      ((mg1 x 0 _).mp (by rw [e]; exact (mg1 y 0 _).mpr rfl)) ((mg1 x 1 _).mp (by rw [e]; exact (mg1 y 1 _).mpr rfl)))
     (fun x => by rw [card_image_of_injective _ (φi x)]; simp [D])
     (fun v => by
       rcases v with ⟨d, i⟩ | ⟨l, S⟩
@@ -353,12 +351,12 @@ theorem last_round (T : MatchingTheorem) :
 
 /-- **Theorem 1.5 of the paper.** For every `β > 0`, every large Latin square with an empty box whose sides
 are at least `β n` has localization number at most `(1 - β² / 1000) n`. -/
-theorem empty_box (T : MatchingTheorem) {β : ℝ} (hb : 0 < β) :
+theorem empty_box {β : ℝ} (hb : 0 < β) :
     ∃ n0 : ℕ, ∀ (I : Type) [Fintype I] [DecidableEq I] (L : I → I → I), IsLatin L → n0 ≤ Fintype.card I →
       ∀ U : Fin 3 → Finset I, (∀ d, β * Fintype.card I ≤ (U d).card) → (∀ x, ¬ ∀ d, lab L d x ∈ U d) →
         ⌊(1 - β ^ 2 / 1000) * (Fintype.card I : ℝ)⌋₊ ∈ probeNumbers (latinGraph L) := by
-  obtain ⟨n1, H1⟩ := cover T (show 0 < β / 31 by positivity) (show 0 < β ^ 2 / 10 ^ 5 by positivity)
-  obtain ⟨n2, H2⟩ := last_round T
+  obtain ⟨n1, H1⟩ := cover (show 0 < β / 31 by positivity) (show 0 < β ^ 2 / 10 ^ 5 by positivity)
+  obtain ⟨n2, H2⟩ := last_round
   obtain ⟨n3, h3⟩ := exists_nat_ge (2000 / β)
   refine ⟨max (max n1 n2) (max n3 1), fun I _ _ L h hn U cU hU => ?_⟩
   simp only [max_le_iff] at hn

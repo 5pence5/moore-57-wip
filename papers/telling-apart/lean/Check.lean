@@ -1,3 +1,7 @@
+import MetricDimension.Symmetric
+import MetricDimension.FourGroup
+import MetricDimension.LargeCyclic
+import MetricDimension.AllAbelian
 import MetricDimension.LocDom
 import MetricDimension.Four
 import MetricDimension.Probe
@@ -13,6 +17,8 @@ import MetricDimension.EmptyBox
 import MetricDimension.Colour
 import MetricDimension.LastRound
 import MetricDimension.Cyclic
+import MetricDimension.ClassLower
+import MetricDimension.Place
 
 #print axioms MetricDimension.resolving_bound
 #print axioms MetricDimension.metric_dimension
@@ -44,10 +50,32 @@ import MetricDimension.Cyclic
 #print axioms MetricDimension.furedi_resolving
 #print axioms MetricDimension.latin_lower
 #print axioms MetricDimension.latin_two_thirds
+#print axioms MetricDimension.Ternary.ternary_win
 #print axioms MetricDimension.Ternary.ternary_bounds
 #print axioms MetricDimension.empty_box_win
 #print axioms MetricDimension.colour_win
 #print axioms MetricDimension.cover
 #print axioms MetricDimension.last_round
 #print axioms MetricDimension.empty_box
+#print axioms MetricDimension.Thirds.matching
+#print axioms MetricDimension.Seven.Par.round
 #print axioms MetricDimension.cyclic
+#print axioms MetricDimension.class_lower
+#print axioms MetricDimension.group_lower
+#print axioms MetricDimension.nibble
+#print axioms MetricDimension.place
+#print axioms MetricDimension.last_abelian
+#print axioms MetricDimension.abelian_three
+#print axioms MetricDimension.abelian_two
+#print axioms MetricDimension.large_cyclic
+#print axioms MetricDimension.abelian_prime
+#print axioms MetricDimension.all_abelian
+#print axioms MetricDimension.abelian_number
+#print axioms MetricDimension.deal
+#print axioms MetricDimension.last_pair
+#print axioms MetricDimension.sign_upper
+#print axioms MetricDimension.symmetric_upper
+#print axioms MetricDimension.products
+#print axioms MetricDimension.sym_rich
+#print axioms MetricDimension.sign_lower
+#print axioms MetricDimension.symmetric_number
