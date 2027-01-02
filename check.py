@@ -75,6 +75,10 @@ CHECKS = {
         "papers/forced-structure/check_exchange.py",
         "papers/forced-structure/check_hyperovals.py",
     ),
+    "changed": (
+        "papers/changed-blocks/check_curve.py",
+        "papers/changed-blocks/check_exchange50.py",
+    ),
     "sums": ("papers/sum-graphs/check_forced.py",),
     "spaces": (
         "papers/planes-and-spaces/check_spaces.py",

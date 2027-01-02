@@ -41,7 +41,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52 and 53, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53 and 54, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -82,6 +82,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 51. Steiner triple systems close to projective spaces | Suppose almost every three points of a Steiner triple system generate a plane of seven points. Then almost all of the system lies in a projective space over the field with two elements. This proves a conjecture stated by Malachevsky in September 2026. | [PDF](papers/near-projective/near-projective.pdf) · [Source](papers/near-projective/) · [Lean proof](papers/near-projective/lean/) |
 | 52. Cops on one-way streets | In the game of cops and robbers on n places joined by one-way streets, how many cops can always catch the robber? About √n · ln n are enough whenever every place can be reached from every other. If n junctions are joined by roads of 1 to W steps, about √(nW) · ln(nW) are enough, however many roads there are. For each fixed W this is the size that Mohar conjectured, up to one logarithm. The method is that of [Siebertz and Wesolek](https://zenodo.org/records/25604552), who proved about √n · ln n for two-way streets on 24 December 2026. | [PDF](papers/one-way-streets/one-way-streets.pdf) · [Source](papers/one-way-streets/) · [Lean proof](papers/one-way-streets/lean/) |
 | 53. Latin squares in which almost all rows commute | Read the rows of a Latin square as permutations. If not all of them commute, how many pairs must fail? The exact number for every order, for example 96 of the 4,950 pairs at order 100. | [PDF](papers/commuting-rows/commuting-rows.pdf) · [Source and lists](papers/commuting-rows/) · [Lean proof](papers/commuting-rows/lean/) |
+| 54. How many blocks must change | Take two families of sets that contain every pair of points equally often. If only a few sets may differ at each point, how many must differ in all? Either none, or a large number that is exact in many cases. So up to 399 erased vertices of a Moore graph of degree 57 can be restored in only one way, if no two are joined and no other vertex is joined to more than 49 of them. | [PDF](papers/changed-blocks/changed-blocks.pdf) · [Source and checks](papers/changed-blocks/) · [Lean proof of the main results](papers/changed-blocks/lean/) |
 
 ## A question to work on
 
@@ -99,7 +100,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all fifty-eight scripts, the NumPy or SymPy dependency for nineteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all sixty scripts, the NumPy or SymPy dependency for nineteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 
