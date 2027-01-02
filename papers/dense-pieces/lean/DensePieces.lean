@@ -3,3 +3,4 @@ import DensePieces.FiveGraphs
 import DensePieces.HookedCycles
 import DensePieces.Sixteen
 import DensePieces.BipartiteCores
+import DensePieces.UniversalCores

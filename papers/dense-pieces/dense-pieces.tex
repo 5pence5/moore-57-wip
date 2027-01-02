@@ -59,7 +59,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A $k$-regular graph of girth at least five has at least $k^2+1$ vertices. We show that if it has fewer than $(10k^2-14k)/9$ vertices, then some set of at most $15$ vertices induces a subgraph of minimum degree at least $3$. In particular every Moore graph of diameter two and degree at least $13$ has such a set, and so would a Moore graph of degree $57$, whose existence is open. For those graphs we list five graphs, the Petersen graph and four on $15$ vertices, of which one must occur. The proof is a short pigeonhole argument that uses no eigenvalues. We also give a version for every girth, with explicit sizes, for graphs of large degree whose degrees differ by a bounded factor, and one for bipartite graphs. All of these results are proved in Lean~4, with the list from degree $16$ on.
+A $k$-regular graph of girth at least five has at least $k^2+1$ vertices. We show that if it has fewer than $(10k^2-14k)/9$ vertices, then some set of at most $15$ vertices induces a subgraph of minimum degree at least $3$. In particular every Moore graph of diameter two and degree at least $7$ has such a set, and so would a Moore graph of degree $57$, whose existence is open. For those graphs we list five graphs, the Petersen graph and four on $15$ vertices, of which one must occur. The proof is a short pigeonhole argument that uses no eigenvalues. We also show that $30$ vertices are enough in every graph of girth at least five with at most $Ck^2$ vertices, for every constant $C$, if its degrees lie between $k$ and a bounded multiple of $k$ and $k$ is large. Finally we give a version for every girth, with explicit sizes, and one for bipartite graphs. All of the theorems are proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -73,10 +73,10 @@ Let $G$ be a $k$-regular graph of girth at least five on $n$ vertices with no de
 \end{theorem}
 
 \begin{theorem}\label{thm:moore}
-Every Moore graph of diameter two and degree $k\ge13$ has a dense set of at most $15$ vertices.
+Every Moore graph of diameter two and degree $k\ge7$ has a dense set of at most $15$ vertices.
 \end{theorem}
 
-Theorem~\ref{thm:moore} concerns only $k=57$, by \cite{HS60}, but the proof does not use this. For Moore graphs we can say which dense sets occur.
+Theorem~\ref{thm:moore} concerns only $k=7$ and $k=57$, by \cite{HS60}, but the proof does not use this. For Moore graphs we can say which dense sets occur.
 
 \begin{theorem}\label{thm:list}
 Every Moore graph of diameter two and degree $k\ge7$ contains, as an induced subgraph, the Petersen graph or one of the four graphs $W_1,\dots,W_4$ on $15$ vertices in Section~\ref{sec:list}.
@@ -87,6 +87,19 @@ It is not known whether a Moore graph of degree $57$ must contain the Petersen g
 \begin{theorem}\label{thm:sixteen}
 For every $\varepsilon<11/60$ there is $k_0$ such that every $k$-regular graph of girth at least five on at most $(1+\varepsilon)k^2$ vertices with $k\ge k_0$ has a dense set of at most $16$ vertices.
 \end{theorem}
+
+\subsection*{Any constant}
+Further from the Moore bound a slightly larger set is enough, and its size does not depend on how far.
+
+\begin{theorem}\label{thm:thirty}
+Let $G$ be a graph of girth at least five with at most $Bk^2$ vertices and all degrees between $k$ and $Bk$, where $B$ and $k$ are integers with $k>10\cdot2^{24}\cdot28^{28}\cdot B^{36}$. Then $G$ has a dense set of at most $30$ vertices.
+\end{theorem}
+
+Because the dependence on $B$ is explicit, $B$ may grow as a small power of $k$. This gives a statement about edges alone.
+
+\begin{corollary}\label{cor:edges}
+Every graph on $n$ vertices with no $4$-cycle and at least $n^{3/2-1/147}$ edges, with $n$ large, has a dense set of at most $30$ vertices.
+\end{corollary}
 
 \subsection*{Larger girth}
 For girth at least $2D+1$ the Moore bound is about $k^D$. When $D\ge3$, minimum degree $3$ is too much to ask for by our method, and the following notion takes its place. A \emph{$D$-core} is a nonempty graph of minimum degree at least $2$ with no path of $D-1$ vertices that all have degree $2$. So a $2$-core in this sense has minimum degree at least $3$, and in a $3$-core no two vertices of degree $2$ are adjacent. Adding edges to a $D$-core on the same vertices keeps it a $D$-core, so a graph has a $D$-core as a subgraph exactly when some vertex set induces one. Graphs with no $D$-core are those that can be taken apart completely by removing vertices of degree at most $1$ and paths of $D-1$ vertices of degree $2$.
@@ -106,18 +119,20 @@ girth at least & $h$ & size of the $D$-core at most & if $n\le Ck^D$ with \\\mid
 11 & 4 & 36 & $C<1.31$\\\bottomrule
 \end{tabular}
 \end{center}
-Since $((h-1)!)^{1/h}$ grows like $h/e$, every constant $C$ is covered, with $h$ about $eC$ when $C$ is large. For bipartite graphs the natural count is per side.
+Since $((h-1)!)^{1/h}$ grows like $h/e$, every constant $C$ is covered, with $h$ about $eC$ when $C$ is large. For $D=2$ and $C\ge1.76$, Theorem~\ref{thm:thirty} gives $30$, and no larger set is needed. For $4\le D\le7$ a theorem of Janzer gives a smaller set than the table, as explained below. For bipartite graphs the natural count is per side.
 
 \begin{theorem}\label{thm:bip}
 Let $D\ge3$ and $K\geq 1$. Suppose $C^4<3$ and $s=4(2D-1)$ if $D$ is odd, and $C^6<6$ and $s=6(2D-1)$ if $D$ is even. Then there is $k_0$ such that every bipartite graph of girth at least $2D+2$ with at most $Ck^D$ vertices on each side, all degrees between $k$ and $Kk$, and $k\ge k_0$, has a set of at most $s$ vertices that induces a $D$-core. For $D=2$ the same holds with $C^6<3$ and $s=24$.
 \end{theorem}
 
-Incidence graphs of projective planes, generalised quadrangles and generalised hexagons have $D=2,3,5$ and about $k^D$ vertices on each side. So the sizes near those are $24$, $20$ and $36$.
+Incidence graphs of projective planes, generalised quadrangles and generalised hexagons have $D=2,3,5$ and about $k^D$ vertices on each side. So the sizes near those are $24$, $20$ and $36$. Better is known for the planes themselves, and near generalised hexagons (see below).
 
 \subsection*{What was known}
-That some dense set of bounded size occurs is known, in far greater generality. Janzer \cite{Jan21} proved that for every $\varepsilon>0$ there is a $3$-regular graph $H$ such that every large $n$-vertex graph with more than $n^{4/3+\varepsilon}$ edges contains $H$. Graphs with $n\le Ck^2$ have about $n^{3/2}/(2\sqrt C)$ edges or more, so they contain such an $H$ once $k$ is large, for any constant $C$. Janzer, Sudakov and Tomon \cite{JST22} proved that average degree $n^{1-2/s+\varepsilon}$ forces a subgraph of average degree at least $s$ on a bounded number of vertices, for every real $s>2$. Jiang and Newman \cite{JN17} had done this for integers $s$. Hunter, B.~Janzer, O.~Janzer and Sudakov \cite{HJJS26} have the corresponding result for minimum degree $s$. These theorems hold for large $n$ and, in the form stated, give no explicit size.
+That some dense set of bounded size occurs is known, in far greater generality. Janzer \cite{Jan21} proved that for every $\varepsilon>0$ there is a $3$-regular graph $H$ such that every large $n$-vertex graph with more than $n^{4/3+\varepsilon}$ edges contains $H$. Graphs with $n\le Ck^2$ have about $n^{3/2}/(2\sqrt C)$ edges or more, so they contain such an $H$ once $k$ is large, for any constant $C$. Janzer, Sudakov and Tomon \cite{JST22} proved that average degree $n^{1-2/s+\varepsilon}$ forces a subgraph of average degree at least $s$ on a bounded number of vertices, for every real $s>2$. Jiang and Newman \cite{JN17} had done this for integers $s$. Hunter, B.~Janzer, O.~Janzer and Sudakov \cite{HJJS26} have the corresponding result for minimum degree $s$. These theorems hold for large $n$ and do not aim at small sizes.
 
-What we add is explicit and covers a narrow range. The size is $15$. The bound in Theorem~\ref{thm:gap} holds for every $k$, and it applies to a Moore graph of degree $57$. The price is that $n$ must be within about $11\%$ of the Moore bound. We looked for earlier statements of this kind in work on cages and graphs of small excess, on small subgraphs of given minimum degree (Feige and Wagner \cite{FW16} call the least size of such a subgraph the $\ell$-girth), and on theta graphs and even cycles. We found none, but we may have missed some. The method, counting extensions of a fixed part and finding two on the same part, is standard, and \cite{JST22} uses it too. In Theorem~\ref{thm:girth} it is the argument that bounds the extremal number of powers of a balanced rooted graph in work on rational exponents \cite{BC18}. There the exponent $1+1/D$ already appears. What we add there is the notion of a $D$-core, the treatment of overlapping copies, and the explicit sizes. For $D=2$ and large $C$ the result of Janzer is stronger, since one graph $H$ serves every $C$.
+\emph{Explicit sizes that are better than ours.} For $D\ge4$, replace each edge of $K_{3,3}$ by a path of length $D-1$. The result is a $D$-core on $9D-12$ vertices. Janzer \cite{Jan20} proved that a graph on $n$ vertices without it has $O(n^{1+2/(3(D-1))})$ edges, and $2/(3(D-1))<1/D$. So this $D$-core occurs in all graphs of Theorem~\ref{thm:girth}, for every $C$. It has $24$ vertices for $D=4$ and $33$ for $D=5$, against $28$ and $36$ in the table, and it is smaller than ours for $4\le D\le7$. For $D=2$ and $D=3$ the argument does not apply. Ostrom \cite{Ost57} proved that every finite projective plane, apart from the smallest ones, contains a Desargues configuration. Its ten points and ten lines give a dense set of $20$ vertices, against $24$ in Theorem~\ref{thm:bip}, which also covers graphs that are only close to a plane.
+
+What we add is explicit. In Theorem~\ref{thm:moore} the size is $15$. The bound in Theorem~\ref{thm:gap} holds for every $k$, and it applies to a Moore graph of degree $57$. The price is that $n$ must be within about $11\%$ of the Moore bound. Theorem~\ref{thm:thirty} has no such limit but needs a very large degree. With the parameters in \cite{Jan21}, a graph $H$ whose exponent there is below $3/2$ has more than $40{,}000$ vertices. Corollary~\ref{cor:edges} brings this down to $30$, but for a finite family in place of one graph $H$, and only when there are no $4$-cycles. We looked for earlier statements of this kind in work on cages and graphs of small excess, on small subgraphs of given minimum degree (Feige and Wagner \cite{FW16} call the least size of such a subgraph the $\ell$-girth), and on theta graphs and even cycles. We found none, but we may have missed some. The method, counting extensions of a fixed part and finding two on the same part, is standard, and \cite{JST22} uses it too. In Theorem~\ref{thm:girth} it is the argument that bounds the extremal number of powers of a balanced rooted graph in work on rational exponents \cite{BC18}. There the exponent $1+1/D$ already appears. What we add there is the notion of a $D$-core, the treatment of overlapping copies, and the explicit sizes. 
 
 \section{Proof of Theorems~\ref{thm:gap} and~\ref{thm:moore}}
 
@@ -167,7 +182,9 @@ Put $\ell=n(n-1-k^2)$ and divide by $nk$:
 \[2(k-1)^2(k-2)^2+8k^2(k^2+1)\le 9nk^2+2k^3 .\]
 The left side is $10k^4-12k^3+34k^2-24k+8$, and $34k^2-24k+8>0$. So $9n\ge10k^2-14k$.
 
-For a Moore graph $\ell=0$ and $n=k^2+1$, so the inequality becomes $2(k-1)^2(k-2)^2\le k^2(k^2+1)+2k^3$. This fails for $k\ge13$.
+Now let $G$ be a Moore graph of degree $k\ge7$, so $\ell=0$ and $n=k^2+1$. Put $c_0=nk(k-1)^2(k-2)$, and count only sets $Z$ with no edge between $\{a,b\}$ and $\{c,d,e\}$. There are $nk$ choices of $(a,b)$. Then $d$ is one of the $n-2k=(k-1)^2$ vertices adjacent to neither, and $c,e$ are neighbours of $d$ other than $\cn(a,d)$ and $\cn(b,d)$. This gives $c_0(k-3)$ sets $Z$. In each position there are at least $c_0(k-2)$ attached pentagons in all. An edge between $\{a,b\}$ and $\{c,d,e\}$ can only be $bc$ or $ae$, as any other, or a shared vertex, would close a cycle of length at most $4$. If $b\sim c$ then $a,b,p,s,q$ determine $t=\cn(p,s)$, $c=\cn(q,b)$, $d=\cn(c,t)$ and the rest, so there are at most $c_0$ such cases, and as many with $a\sim e$ by symmetry. So at least $2c_0(k-4)$ attached pentagons remain in the two positions. By Lemma~\ref{lem:overlap} a set $Z$ carries at most one in each position, and at most $nk^4$ sets carry two. Hence $2c_0(k-4)\le c_0(k-3)+nk^4$, that is
+\[(k-1)^2(k-2)(k-5)\le k^3.\]
+This fails for $k\ge7$: at $k=7$ the two sides are $360$ and $343$, and the left side grows faster.
 \end{proof}
 
 \section{The list for Moore graphs}\label{sec:list}
@@ -196,7 +213,30 @@ Let $Z$ be a vertex with five of its neighbours, in order. There are at most $nk
 Two different pentagons on one $Z$ can share at most three vertices. If they share none, the union has $16$ vertices and is dense. If they share one or two, it has a dense subset of $14$ or $12$ vertices. If they share three, the union has $13$ vertices and $20$ edges and can be built with at most two earlier neighbours at each step, so there are only $O(nk^4)$ such cases. This is less than the excess of the number of pentagons over the number of $Z$.
 \end{proof}
 
-\section{Larger girth}
+\section{Thirty vertices for every constant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thirty}]
+Let $n$ be the number of vertices, and suppose that $G$ has no dense set of at most $30$ vertices. Then $B\ge1$. The \emph{pattern} $P$ has $14$ vertices and $15$ edges. It consists of two vertices $u,v$, three paths of length three between them, disjoint apart from $u$ and $v$, and one edge from each of the six inner vertices to one of six further vertices $z_1,\dots,z_6$, the \emph{roots}. Let $S$ be the set of the eight vertices that are not roots.
+
+\emph{Many copies.} For vertices $u,v$ let $p(u,v)$ be the number of paths $u\,a\,b\,v$ of length three. Then $\sum p\ge nk(k-1)^2$. Put $x=\max(p-2,0)$. Since $n\le Bk^2$ and $k\ge28B$, we get $\sum x\ge nk(k-1)^2-2n^2\ge nk^3/4$. By convexity
+\[\sum_{u,v} x^3\ \ge\ \frac{(\sum x)^3}{n^4}\ \ge\ \frac{k^9}{64\,n}.\]
+There are at least $x^3$ ordered triples of different paths from $u$ to $v$. As $G$ has girth at least five, two different ones meet only in $u$ and $v$. For each triple, choose the roots one after another, different from each other and from the eight vertices so far. There are at least $(k-14)^6\ge(k/2)^6$ ways. So the number $M$ of labelled copies of $P$ satisfies
+\[M\ \ge\ \frac{k^{15}}{2^{12}n}\ \ge\ \frac{k^{13}}{2^{12}B}.\]
+
+\emph{Few pairs that meet.} Consider pairs of copies with the same roots that share a vertex outside the roots. Let $U$ be the union of two such copies, and let $T\subsetneq S$ be the set of places at which the second copy has a vertex not in the first. Then $U$ has $14+|T|$ vertices, and it has at least $15$ edges plus one for each edge of $P$ that meets $T$. We claim that at least $2|T|$ edges of $P$ meet $T$. Put $I=S\setminus T$. All $15$ edges of $P$ meet $S$, and $2|S|=16$, so the claim says that at most $2|I|-1$ edges of $P$ meet no vertex of $T$. These are the edges inside $I$ and the edges from $I$ to the roots. Let $I$ contain $j$ inner vertices. If $I$ contains neither $u$ nor $v$, there are at most $j/2+j\le 2j-1$ such edges for $j\ge2$, and one for $j=1$. If $I$ contains one of $u,v$, each path contributes at most twice the number of its inner vertices in $I$, so there are at most $2j=2|I|-2$. If it contains both, a path contributes at most that number, or five when both of its inner vertices are in $I$, so there are at most $2j+3=2|I|-1$. This proves the claim. So
+\[w(U)=2|V(U)|-|E(U)|\ \le\ 2(14+|T|)-(15+2|T|)=13 .\]
+By the count in Lemma~\ref{lem:count} below, with $D=2$, a fixed graph on at most $30$ vertices that has no subgraph of minimum degree $3$ and has $w\le13$ has at most $B^{28}k^{13}$ labelled copies. A pair of copies of $P$ is a map from $28$ places, so it has at most $28^{28}$ types, and the number $Q$ of these pairs is at most $28^{28}B^{28}k^{13}$.
+
+\emph{Three disjoint copies.} There are $n^6\le B^6k^{12}$ choices of the roots. Let $N(Z)$ be the number of copies with roots $Z$, and $Q(Z)$ the number of ordered pairs of them that meet outside the roots, including each copy with itself. Then $\sum N=M$, $\sum Q(Z)= Q$ and $\sum N^2\ge M^2/n^6$. By the lower bound on $k$, this is more than $10Q$. So some $Z$ has $N^2>10\,Q(Z)$. Then some copy on $Z$ meets fewer than $N/10$ of the copies. Among the more than $9N/10$ others, some copy meets fewer than $N/5$, since otherwise $Q(Z)\ge9N^2/50$. So a third copy meets neither. Take the union of the three copies. It has at most $6+3\cdot8=30$ vertices. Each root has a neighbour in each copy, and each other vertex has degree $3$ in its own copy. So the union is dense, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:edges}]
+Let $\alpha$ lie strictly between $\frac12-\frac1{146}=\frac{36}{73}$ and $\frac12-\frac1{147}$. The graph has a bipartite subgraph with at least half of the edges, hence at least $n^{1+\alpha}$ for large $n$. By a lemma of Erd\H{o}s and Simonovits (\cite[Lemma~2.8]{Jan21}) this has a subgraph $G'$ on $m$ vertices with at least $\frac25m^{1+\alpha}$ edges and maximum degree at most $K$ times the minimum degree $k$. Here $K$ depends only on $\alpha$, and $m$ tends to infinity with $n$. So $\frac45m^\alpha\le Kk$, and $m\le ck^{1/\alpha}$ for a constant $c$. As $1/\alpha<2+\frac1{36}$, we can take $B=O(k^{\eta})$ with $\eta<\frac1{36}$ in Theorem~\ref{thm:thirty}, and its condition on $k$ holds for large $n$. The girth of $G'$ is at least six.
+\end{proof}
+
+We do not know whether $30$ can be lowered. In a hooked cycle (Section~\ref{sec:girth}) the average number of copies on given roots is bounded. Here it is about $k$, so the constant does not matter.
+
+\section{Larger girth}\label{sec:girth}
 
 In this section $D$, $K$, $C$ and $h$ are fixed, and $O(\cdot)$ refers to $k\to\infty$. For a graph $H$ put $w(H)=D|V(H)|-(D-1)|E(H)|$.
 
@@ -249,31 +289,34 @@ So this method does not find the Petersen graph, and we do not know whether $15$
 
 \section{Checks}
 
-These results are proved in Lean~4 with Mathlib, from the definitions and with no extra axioms.
+The theorems of Section~1 are proved in Lean~4 with Mathlib, from the definitions and with no extra axioms.
 \begin{center}\small
 \begin{tabular}{lll}\toprule
 & Lean name & file \\\midrule
 Theorem~\ref{thm:gap} & \textsf{order\_bound} & \textsf{Crowding.lean}\\
 Theorem~\ref{thm:moore} & \textsf{dense\_piece} & \textsf{Crowding.lean}\\
-Theorem~\ref{thm:list} for $k\ge16$ & \textsf{five\_graphs} & \textsf{FiveGraphs.lean}\\
+Theorem~\ref{thm:list} & \textsf{five\_graphs} & \textsf{FiveGraphs.lean}\\
 Theorem~\ref{thm:sixteen} & \textsf{dense\_sixteen} & \textsf{Sixteen.lean}\\
+Theorem~\ref{thm:thirty} & \textsf{thirty} & \textsf{UniversalCores.lean}\\
 Theorem~\ref{thm:girth} & \textsf{exists\_small\_core} & \textsf{HookedCycles.lean}\\
 Theorem~\ref{thm:bip} & \textsf{bipartite\_odd}, \textsf{bipartite\_even}, \textsf{bipartite\_two} & \textsf{BipartiteCores.lean}\\\bottomrule
 \end{tabular}
 \end{center}
-The Lean proof of Theorem~\ref{thm:list} does not use the computer list. It follows Section~2 and keeps track of the further edges. It covers $k\ge16$, hence degree $57$. For $7\le k\le15$ the theorem rests on the list, which two programs found separately. By \cite{HS60} only $k=7$ matters in that range, and the Hoffman--Singleton graph contains the Petersen graph.
+The Lean proof of Theorem~\ref{thm:list} does not use the computer list. It follows Section~2 and keeps track of the further edges. Two separate programs also found the list. Corollary~\ref{cor:edges} and the comparisons with earlier results are not in Lean.
 
 A program sampled sets $Z$ in polarity graphs, in incidence graphs of planes and in the quadrangles $W(q)$. The average number of hooked cycles rose with $q$ towards the predicted $60$, $6$ and $3$, reaching $46$ and $4.6$ at $q=31$ and $1.9$ at $q=13$. Every union of disjoint ones was a $D$-core.
 
-\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
 \bibitem{BC18} B.~Bukh and D.~Conlon, \href{https://arxiv.org/abs/1506.06406}{Rational exponents in extremal graph theory}, \emph{J. Eur. Math. Soc.} 20 (2018), 1747--1757.
 \bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
 \bibitem{FW16} U.~Feige and T.~Wagner, \href{https://www.wisdom.weizmann.ac.il/~feige/mypapers/TalWagner2016.pdf}{Generalized girth problems in graphs and hypergraphs}, manuscript (2016).
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
 \bibitem{HJJS26} Z.~Hunter, B.~Janzer, O.~Janzer and B.~Sudakov, \href{https://arxiv.org/abs/2610.26763}{Small subgraphs of large minimum degree}, arXiv:2610.26763 (2026).
+\bibitem{Jan20} O.~Janzer, \href{https://arxiv.org/abs/1906.04084}{The extremal number of the subdivisions of the complete bipartite graph}, \emph{SIAM J. Discrete Math.} 34 (2020), 241--250.
 \bibitem{Jan21} O.~Janzer, \href{https://arxiv.org/abs/2109.06110}{Disproof of a conjecture of Erd\H{o}s and Simonovits on the Tur\'an number of graphs with minimum degree 3}, arXiv:2109.06110 (2021).
 \bibitem{JST22} O.~Janzer, B.~Sudakov and I.~Tomon, \href{https://arxiv.org/abs/2207.02170}{Small subgraphs with large average degree}, arXiv:2207.02170 (2022).
 \bibitem{JN17} T.~Jiang and A.~Newman, Small dense subgraphs of a graph, \emph{SIAM J. Discrete Math.} 31 (2017), 124--142.
 \bibitem{Kov15} K.~Kov\'a\v{c}ikov\'a, \href{https://arxiv.org/abs/1812.05353}{Induced subgraphs in strongly regular graphs}, dissertation, Comenius University, Bratislava (2015), arXiv:1812.05353.
+\bibitem{Ost57} T.~G. Ostrom, Transitivities in projective planes, \emph{Canad. J. Math.} 9 (1957), 389--399.
 \end{thebibliography}
 \end{document}
