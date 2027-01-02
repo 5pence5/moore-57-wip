@@ -10,6 +10,10 @@ Lean and Mathlib v4.37.1. Build with `lake exe cache get` and then `lake build`.
 | `distanceRegular_hamiltonian_of_recurrence` | The main case of Theorem 1.2: integer eigenvalues with θ_{i−1} + θ_{i+1} = pθ_i + r and p ≠ ±2. |
 | `normal_hamiltonian` | Theorem 6.2, when the expander on the normal subgroup is far from bipartite. |
 | `cayley_hamiltonian` | Theorem 1.4. |
+| `exists_basis` | Lemma 7.2. |
+| `transitive_hamiltonian` | Theorem 7.1, with exponent 2a + 1 where a is the exponent of `PathCover`. |
+
+`transitive_hamiltonian` assumes only `PathCover a`. The proof of Theorem 7.1 is in `Match.lean` (Lemma 7.2), `Trail.lean` and `Assemble.lean` (from the chosen edges to the Hamilton cycle), `Orbits.lean` (stages and cuts) and `Transitive.lean`.
 
 ## What is assumed
 
@@ -19,4 +23,4 @@ Theorems of others appear as hypotheses of these statements. Nothing is added as
 - `PathCover a`: a special case of Theorem 6.5 of Bradač and Janzer, arXiv 2605.15043.
 - `ClassWidth c`: a theorem of Liebeck and Shalev (2001) on products of conjugacy classes in finite simple groups.
 
-Not in Lean: section 8, Theorem 7.1, the bipartite case of Theorem 6.2, Theorem 5.1, and the facts about Q-polynomial graphs that Theorem 1.2 takes from the survey.
+Not in Lean: section 8, the bipartite case of Theorem 6.2, Theorem 5.1, and the facts about Q-polynomial graphs that Theorem 1.2 takes from the survey.

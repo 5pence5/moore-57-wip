@@ -1,5 +1,6 @@
 import UniformPaths.Recurrence
 import UniformPaths.Cayley
+import UniformPaths.Transitive
 
 /-! Each line should print only `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -14,3 +15,7 @@ import UniformPaths.Cayley
 #print axioms UniformPaths.distanceRegular_hamiltonian_of_recurrence
 #print axioms UniformPaths.normal_hamiltonian
 #print axioms UniformPaths.cayley_hamiltonian
+#print axioms UniformPaths.exists_basis
+#print axioms UniformPaths.stages
+#print axioms UniformPaths.transitive_join
+#print axioms UniformPaths.transitive_hamiltonian
