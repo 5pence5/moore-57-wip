@@ -55,7 +55,7 @@
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
 \small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
-It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Lean has checked our own steps in Theorems~\ref{thm:fixed}, \ref{thm:edge} and~\ref{thm:class}, and Lemma~\ref{lem:rec}. The theorems on expanders are hypotheses there. Other AI sessions have read Sections~\ref{sec:dr} to~\ref{sec:num}, some in an earlier form, and found no gaps. Theorem~\ref{thm:class} and its general forms rest on a 2026 preprint whose proof we have not read.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Lean has checked our own steps in Theorems~\ref{thm:fixed}, \ref{thm:edge}, \ref{thm:class} and~\ref{thm:vt}, and Lemma~\ref{lem:rec}. The theorems on expanders are hypotheses there. Other AI sessions have read Sections~\ref{sec:dr} to~\ref{sec:num}, some in an earlier form, and found no gaps. Theorem~\ref{thm:class} and its general forms rest on a 2026 preprint whose proof we have not read.
 \end{minipage}\par
 \vspace{5pt}
 {\color{accent}\hrule height .7pt}
@@ -279,24 +279,32 @@ There is a constant $K$ with the following property. Let $G$ be a connected grap
 
 By Lemmas~\ref{lem:gap} and~\ref{lem:odd} we can take $\gamma=1/(3rD)$ and $\eps=1/(r(2D+1))$ if the components of $H$ are not bipartite, have diameter at most $D$, and have a coherent colouring with share $1/r$.
 
+The proof chooses the connecting edges with the exchange argument of Haxell \cite{Hax95}, used for linear independence. Aharoni and Berger \cite{AB06} have general theorems of this kind.
+
+\begin{lemma}\label{lem:basis}
+Let $v_e$, $e\in E$, be vectors that span a space of finite dimension $\rho$, and let each $e\in E$ have two labels. Suppose that for every independent set $I\subseteq E$ with fewer than $\rho$ members, and every set $Z$ of at most $4(\rho-|I|)$ labels, some $v_e$ lies outside the span of $I$ and $e$ has no label in $Z$. Then some $\rho$ members of $E$ are independent, and no two of them share a label.
+\end{lemma}
+
 \begin{proof}
+Call a set \emph{good} if it is independent and no two of its members share a label. Let $F$ be a good set of the largest size, and suppose that $|F|<\rho$. Consider sequences $e_1,\dots,e_j$ with the following property. Let $B_i$ be the set of members of $F$ that share a label with $e_i$. Each $B_i$ is nonempty, $v_{e_i}$ lies outside the span of $F\setminus(B_1\cup\dots\cup B_{i-1})$, and $e_i$ shares no label with $e_1,\dots,e_{i-1}$ or with a member of $B_1\cup\dots\cup B_{i-1}$. Then the $B_i$ are disjoint, and $1\le|B_i|\le2$. Order the pairs $(F,\text{sequence})$ with $|F|$ largest by the list $|B_1|,|B_2|,\dots$, where the first difference decides, a smaller number is better, and a longer sequence is better than its beginning. There are finitely many lists, so we can take a best pair.
+
+The labels of the $e_i$ and of the members of the $B_i$ are at most $4\sum|B_i|$ in number, since $j\le\sum|B_i|$. So by assumption some $e$ continues the sequence, except that its set $B$ may be empty. If $B\neq\emptyset$, the longer sequence is better. Let $B=\emptyset$. If $v_e$ is outside the span of $F$, then $F\cup\{e\}$ is good, which is impossible. Otherwise let $i$ be the first index such that $v_e$ is outside the span of $F\setminus(B_1\cup\dots\cup B_i)$. Then some $f\in B_i$ can be exchanged for $e$: the set $F'=(F\setminus\{f\})\cup\{e\}$ is good, and the spans of $F\setminus(B_1\cup\dots\cup B_{i'})$ for $i'<i$ do not change. The sequence $e_1,\dots,e_i$ now has the sets $B_1,\dots,B_{i-1}$ and $B_i\setminus\{f\}$. If the last one is nonempty, the new pair is better. If it is empty, repeat the argument with $F'$, the sequence $e_1,\dots,e_{i-1}$ and $e_i$ in the place of $e$. The sequence gets shorter each time, so this ends, with a better pair or a larger good set.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vt}]
 The pieces are the components of $H$. They all have the same number $h>d$ of vertices, and $\Gamma$ permutes them. If there is one piece, we argue as in Theorem~\ref{thm:normal}.
 
-\emph{Stages.} Let $\mathcal B_0$ be the division into pieces. While $\mathcal B_{i-1}$ has more than one part, choose an orbit $O_i$ of $\Gamma$ on the edges of $G$ that contains an edge between two parts of $\mathcal B_{i-1}$. Since $\Gamma$ preserves $\mathcal B_{i-1}$, all edges of $O_i$ are between different parts. Let $\mathcal B_i$ be the division into components after the edges of $O_i$ are added. Every part at least doubles, so there are $s\le\log_2n$ stages.
+\emph{Stages.} Let $\mathcal B_0$ be the division into pieces. While $\mathcal B_{i-1}$ has more than one part, choose an orbit $O_i$ of $\Gamma$ on the edges of $G$ that contains an edge between two parts of $\mathcal B_{i-1}$. Since $\Gamma$ preserves $\mathcal B_{i-1}$, all edges of $O_i$ are between different parts. Let $\mathcal B_i$ be the division into components after the edges of $O_i$ are added. Every part at least doubles, so there are $s\le\log_2n$ stages. Every vertex is on the same number $v_i\ge1$ of edges of $O_i$.
 
-Every vertex is on the same number $v_i\ge1$ of edges of $O_i$. Let $Q_i$ be the graph on the parts of $\mathcal B_{i-1}$ in which two parts are adjacent if an edge of $O_i$ joins them. The group is transitive on the vertices and on the edges of $Q_i$. So every edge of $Q_i$ stands for the same number $\mu_i$ of edges of $O_i$. If $Q_i$ has degree $q_i$, then $\lambda_i=\mu_iq_i$ is the number of edges of $O_i$ that leave a part, and $\lambda_i\ge hv_i$. A connected vertex-transitive graph of degree $q$ is $q$-edge-connected (Mader \cite{Mad71}, Watkins \cite{Wat70}). So if a union of parts is cut from the rest of its component in $Q_i$, the cut contains at least $\lambda_i$ edges of $O_i$.
+\emph{Cuts.} Let $X$ be a union of pieces, neither empty nor everything. We claim that for some $i$ at least $hv_i$ edges of $O_i$ leave $X$. Let $i$ be the first stage for which $X$ is not a union of parts of $\mathcal B_i$. Then $X$ is a union of parts of $\mathcal B_{i-1}$. Let $f(Y)$ be the number of edges of $O_i$ that leave $Y$. Among all unions $Y$ of parts of $\mathcal B_{i-1}$ with $f(Y)>0$ choose one with $f(Y)$ smallest, and among those one with $|Y|$ smallest. It is enough to show that no edge of $O_i$ lies inside $Y$, because then $f(X)\ge f(Y)=|Y|v_i\ge hv_i$.
 
-\emph{A random choice.} Let $\beta=200(\log n)/h$. Select every edge of $O_i$ with probability $\beta/v_i$, independently, for all $i$. Keep a selected edge if no other selected edge has a vertex in common with it. Let $F_0$ be the set of edges kept. We claim that with positive probability each of the cuts just described contains at least four edges of $F_0$, and every piece contains at most $600s\log n$ ends of $F_0$.
+Suppose that an edge lies inside $Y$. Some other edge of $O_i$ has exactly one end in $Y$, and an element of $\Gamma$ takes the first edge to the second. It takes $Y$ to a set $Z\neq Y$ that meets $Y$, with $|Z|=|Y|$ and $f(Z)=f(Y)$. If $f(Y\cap Z)=0$, then $f(Y\setminus Z)=f(Y)$. If $f(Y\cup Z)=0$, then $f(Y\setminus Z)=f(Z)$. Both contradict the choice of $Y$, since $Y\setminus Z$ is smaller. Otherwise both are at least $f(Y)$, and $f(Y\cap Z)+f(Y\cup Z)\le2f(Y)$. So $f(Y\cap Z)=f(Y)$, again a contradiction.
 
-The expected number of ends of selected edges in a piece is $sh\beta=200s\log n$. So the second part follows from Chernoff's inequality. For the first part, take a cut in stage $i$ with $a\lambda_i$ edges, where $a\ge1$. The expected number of selected edges in it is $m\ge200a\log n$.
-\begin{enumerate}
-\item Fewer than $m/2$ are selected with probability at most $e^{-m/8}$.
-\item Let $Y_x$ be the number of selected edges of the cut at the vertex $x$. For the vertices on one side of the cut, the $Y_x$ are independent and binomial, with means $m_x\le\beta$ that add up to $m$. Let $Y_x'=Y_x$ if $Y_x\ge2$, and $Y_x'=0$ otherwise. The expected value of $e^{Y_x'}$ is at most $1+8m_x^2\le e^{8\beta m_x}$. So the sum of the $Y'_x$ is more than $m/8$ with probability at most $e^{8\beta m-m/8}\le e^{-m/16}$, if $\beta\le1/128$. The same holds on the other side.
-\item If none of this happens, at least $m/4$ selected edges of the cut share no vertex with another selected edge of the cut. Fix $m'=\lceil m/4\rceil$ of them. They depend only on the selection inside the cut. Let $Z$ be the number of selected edges outside the cut that meet one of them. It is a sum of independent variables with mean at most $2m's\beta$, and each such edge meets at most two of the $m'$ edges. If $s\beta$ is small enough, $Z\ge m'/4$ has probability at most $(8es\beta)^{m'/4}\le e^{-m/16}$. Otherwise at least $m'/2\ge4$ of the edges are kept.
-\end{enumerate}
-So the cut fails with probability at most $4e^{-m/16}\le4n^{-12.5a}$. Give every edge of $Q_i$ multiplicity $\mu_i$. Then the smallest cut of a component is exactly $\lambda_i$, and by a theorem of Karger on multigraphs \cite{Kar99}, at most $n^{2j+2}$ cuts of a component of $Q_i$ have $j\le a<j+1$. The sum of $4n^{2j+2-12.5j}$ over $j\ge1$ is less than $5n^{-8}$, and there are at most $ns$ choices of a stage and a component. This proves the claim. Here $s\beta$ is small because $h>d$ is much larger than $(\log n)^2$.
+\emph{Connecting edges.} Divide every piece into groups of at most $g=\lfloor h/(16s+1)\rfloor$ vertices, at most $32s+3$ groups in each piece. The labels of an edge are the groups of its two ends. Let $E$ be the set of all pairs $(e,c)$, where $e$ is an edge of some $O_i$ and $c\in\{1,2\}$. The vector of $(e,c)$ lies in the sum of two copies of $\mathbb F_2^{\mathcal P}$, where $\mathcal P$ is the set of pieces. It is the sum of the unit vectors of the two pieces joined by $e$, in the $c$th copy.
 
-\emph{End of the proof.} Let $X$ be a set of pieces, neither empty nor everything. Let $i$ be the first stage for which $X$ is not a union of parts of $\mathcal B_i$. Then $X$ is a union of parts of $\mathcal B_{i-1}$ and cuts a component of $Q_i$. So at least four edges of $F_0$ leave $X$. By the theorem of Nash-Williams \cite{NW61} and Tutte \cite{Tut61}, the multigraph of $F_0$ on the pieces has two edge-disjoint spanning trees $T_1$ and $T_2$. Let $J$ be a set of edges of $T_2$ whose vertices of odd degree are exactly those of $T_1$. Then $F=T_1\cup J$ is connected and has even degrees, at most $900(\log n)^2$. Lemma~\ref{lem:join} gives the Hamilton cycle.
+We check the condition of Lemma~\ref{lem:basis}. Let $U$ be the span of $I$. In copy $c$, call two pieces equivalent if the sum of their unit vectors lies in $U$. Let $\mathcal C$ be the set of all equivalence classes, in both copies, that do not contain all pieces. Then $\rho-|I|\le|\mathcal C|$, because modulo $U$ the space is spanned by the sums of one unit vector from each class in $\mathcal C$ and a fixed one in its copy. In particular $\mathcal C$ is not empty. Suppose that every $e$ whose vector lies outside $U$ has a label in $Z$, where $|Z|\le4|\mathcal C|$. Each class in $\mathcal C$ has a stage $i$ for which at least $hv_i$ edges of $O_i$ leave it. All of them have a label in $Z$. At most $|Z|gv_i$ edges of $O_i$ have a label in $Z$, and in each copy each edge leaves at most two classes. So if $c_i$ of the classes belong to stage $i$, then $hc_i\le4|Z|g$. Adding over the stages gives $h|\mathcal C|\le4s|Z|g\le16sg|\mathcal C|<h|\mathcal C|$, a contradiction.
+
+\emph{End of the proof.} The lemma gives two sets $F_1$ and $F_2$ of edges, one from each copy, such that each connects all pieces and no two edges of $F_1\cup F_2$ meet the same group. In particular no two have a common vertex. Since $F_2$ spans its copy, there is a set $J\subseteq F_2$ whose vectors have the same sum as those of $F_1$. Then $F=F_1\cup J$ connects all pieces and has even degree at every piece, at most $32s+3$. Lemma~\ref{lem:join} gives the Hamilton cycle.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:num}}\label{sec:num}
@@ -311,7 +319,7 @@ The \emph{density} of a set is its size divided by $N$. Put
 q=\frac{\delta}{250},\qquad s=\frac{5\delta^2q}{10^4L},\qquad u=\frac{q-s}2,\qquad \kappa=\frac{4.9\,\delta^2q}{10^6L^2},\\
 h=2q\kappa,\qquad m=\kappa-h,\qquad e=\frac{10\kappa}\delta,\qquad \Delta_0=mk.
 \end{gather*}
-Then $\Delta_0\ge3.8\cdot10^4\delta^{-2}L$. All sets below have at least $10^4$ vertices. So rounding to integers changes a density by a factor within $10^{-4}$ of $1$, and there is room for this in all the inequalities. We write $\ell_0=\ell_1+\ell_2$ for the integer sizes near $\kappa N=mN+hN$. A script, \texttt{check\_explicit.py}, checks the numerical conditions.
+Then $\Delta_0\ge3.8\cdot10^4\delta^{-2}L$. All sets below have at least $10^4$ vertices. So rounding to integers changes a density by a factor within $10^{-4}$ of $1$, and much closer to $1$ when $\delta$ is small, since every set has at least $300L/\delta$ vertices and every layer at least $3.8\cdot10^4L/\delta^2$. There is room for this in all the inequalities. We write $\ell_0=\ell_1+\ell_2$ for the integer sizes near $\kappa N=mN+hN$. A script, \texttt{check\_explicit.py}, checks the numerical conditions.
 
 The number of neighbours of a vertex in a random set is hypergeometric. If its mean is $\mu$, it differs from $\mu$ by more than $\eta\mu$, where $\eta\le1$, with probability at most $2e^{-\eta^2\mu/3}$. It is more than $1.5\mu_0$ with probability at most $e^{-\mu_0/12}$, for any $\mu_0\ge\mu$.
 
@@ -398,7 +406,7 @@ From now on we treat $P$ as one vertex of $V_1$, with the neighbours of $p_0$ in
 
 \emph{Distance-regular graphs.} Apart from finitely many, a distance-regular graph without a Hamilton cycle has diameter larger than $k^{1/14}$, is not $Q$-polynomial, and has smallest eigenvalue below $-m$ for every fixed $m$. No infinite family like this is known, apart from the doubled Odd graphs, which have Hamilton cycles. Results on expanders cannot be enough here. The $k$-cube has $2^k$ vertices, and the theorems of Section~\ref{sec:tools} need $k$ to be larger than a power of the logarithm of the number of vertices.
 
-\emph{Vertex-transitive graphs.} Theorem~\ref{thm:vt} leaves out the case of bipartite pieces. There the ends of $F$ must be balanced in every piece, and our random choice does not give this.
+\emph{Vertex-transitive graphs.} Theorem~\ref{thm:vt} leaves out the case of bipartite pieces. There the ends of $F$ must be balanced in every piece, and our choice of $F$ does not give this.
 
 \begin{question}
 Does Theorem~\ref{thm:vt} hold for components of $H$ that are connected bipartite $\gamma$-expanders?
@@ -407,9 +415,10 @@ Does Theorem~\ref{thm:vt} hold for components of $H$ that are connected bipartit
 The numbers in Theorem~\ref{thm:fixed} are far beyond the size of any list of graphs. So we have no list of the exceptions, even for diameter three. The constants in Theorems~\ref{thm:class}, \ref{thm:normal} and~\ref{thm:vt} are not explicit.
 
 \section*{Lean}
-The folder \texttt{lean} beside this paper contains Lean proofs of Lemmas~\ref{lem:gap}, \ref{lem:odd} and~\ref{lem:rec}, of Theorems~\ref{thm:fixed} and~\ref{thm:edge}, of Theorem~\ref{thm:known} for graphs with $p\ne\pm2$ and integer eigenvalues, of Theorem~\ref{thm:normal} when $\Cay(N,S_1)$ is far from bipartite, and of Theorem~\ref{thm:class}. Theorems~\ref{thm:num} and~\ref{thm:paths} and the theorem of Liebeck and Shalev are hypotheses, in the special forms that are needed. Exponents are left as parameters, so the Lean version of Theorem~\ref{thm:fixed} does not give $1/14$ or the numbers.
+The folder \texttt{lean} beside this paper contains Lean proofs of Lemmas~\ref{lem:gap}, \ref{lem:odd} and~\ref{lem:rec}, of Theorems~\ref{thm:fixed} and~\ref{thm:edge}, of Theorem~\ref{thm:known} for graphs with $p\ne\pm2$ and integer eigenvalues, of Theorem~\ref{thm:normal} when $\Cay(N,S_1)$ is far from bipartite, of Theorem~\ref{thm:class}, and of Lemma~\ref{lem:basis} and Theorem~\ref{thm:vt}. Theorems~\ref{thm:num} and~\ref{thm:paths} and the theorem of Liebeck and Shalev are hypotheses, in the special forms that are needed. Exponents are left as parameters, so the Lean version of Theorem~\ref{thm:fixed} does not give $1/14$ or the numbers.
 
 \begin{thebibliography}{99}
+\bibitem{AB06} R.~Aharoni and E.~Berger, The intersection of a matroid and a simplicial complex, \emph{Trans. Amer. Math. Soc.} 358 (2006), 4895--4917.
 \bibitem{AHL02} N.~Alon, S.~Hoory and N.~Linial, The Moore bound for irregular graphs, \emph{Graphs Combin.} 18 (2002), 53--57.
 \bibitem{BDKM15} S.~Bang, A.~Dubickas, J.~H. Koolen and V.~Moulton, There are only finitely many distance-regular graphs of fixed valency greater than two, \emph{Adv. Math.} 269 (2015), 1--55.
 \bibitem{BDMP} B.~Bedert, N.~Dragani\'c, A.~M\"uyesser and M.~Pavez-Sign\'e, The Lov\'asz conjecture holds for moderately dense Cayley graphs, \href{https://arxiv.org/abs/2603.08675}{arXiv:2603.08675}, 2026.
@@ -420,18 +429,13 @@ The folder \texttt{lean} beside this paper contains Lean proofs of Lemmas~\ref{l
 \bibitem{P20} J.~Eames, Hamilton cycles from few common neighbours, Moore 57 working paper 20, 2027.
 \bibitem{FKK03} A.~Frank, T.~Kir\'aly and M.~Kriesell, On decomposing a hypergraph into $k$ connected sub-hypergraphs, \emph{Discrete Appl. Math.} 131 (2003), 373--383.
 \bibitem{Hax95} P.~E. Haxell, A condition for matchability in hypergraphs, \emph{Graphs Combin.} 11 (1995), 245--248.
-\bibitem{Kar99} D.~R. Karger, Random sampling in cut, flow, and network design problems, \emph{Math. Oper. Res.} 24 (1999), 383--413.
 \bibitem{KB10} J.~H. Koolen and S.~Bang, On distance-regular graphs with smallest eigenvalue at least $-m$, \emph{J. Combin. Theory Ser. B} 100 (2010), 573--584.
 \bibitem{LS01} M.~W. Liebeck and A.~Shalev, Diameters of finite simple groups: sharp bounds and applications, \emph{Ann. of Math.} 154 (2001), 383--406.
-\bibitem{Mad71} W.~Mader, Minimale $n$-fach kantenzusammenh\"angende Graphen, \emph{Math. Ann.} 191 (1971), 21--28.
 \bibitem{Mut16} T.~M\"utze, Proof of the middle levels conjecture, \emph{Proc. Lond. Math. Soc.} 112 (2016), 677--713.
 \bibitem{MNW21} T.~M\"utze, J.~Nummenpalo and B.~Walczak, Sparse Kneser graphs are Hamiltonian, \emph{J. Lond. Math. Soc.} 103 (2021), 1253--1275.
 \bibitem{Muy26} A.~M\"uyesser, Hamiltonicity of mildly pseudorandom regular graphs, \href{https://arxiv.org/abs/2609.35766}{arXiv:2609.35766}, 2026.
-\bibitem{NW61} C.~St.~J.~A. Nash-Williams, Edge-disjoint spanning trees of finite graphs, \emph{J. London Math. Soc.} 36 (1961), 445--450.
 \bibitem{Pyb14} L.~Pyber, Large connected strongly regular graphs are Hamiltonian, \href{https://arxiv.org/abs/1409.3041}{arXiv:1409.3041}, 2014.
 \bibitem{TL73} D.~T. Tang and C.~N. Liu, Distance-2 cyclic chaining of constant-weight codes, \emph{IEEE Trans. Comput.} C-22 (1973), 176--180.
 \bibitem{Tro12} J.~A. Tropp, User-friendly tail bounds for sums of random matrices, \emph{Found. Comput. Math.} 12 (2012), 389--434.
-\bibitem{Tut61} W.~T. Tutte, On the problem of decomposing a graph into $n$ connected factors, \emph{J. London Math. Soc.} 36 (1961), 221--230.
-\bibitem{Wat70} M.~E. Watkins, Connectivity of transitive graphs, \emph{J. Combin. Theory} 8 (1970), 23--29.
 \end{thebibliography}
 \end{document}
