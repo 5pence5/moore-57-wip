@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Large distance-regular graphs have Hamilton cycles},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 57}
+\fancyhead[R]{\small\sffamily\color{ink}Large distance-regular graphs have Hamilton cycles}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+\newcommand{\eps}{\varepsilon}
+\DeclareUnicodeCharacter{2080}{\ensuremath{{}_0}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Large distance-regular graphs\\have Hamilton cycles\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}\textbf{Most of this proof is by other people.} The main argument is Matija Buci\'c's Lean proof for vertex-transitive graphs (December 2026), and the same method was found on paper by Ma and Zhao. Small degrees are covered by a theorem of Bang, Dubickas, Koolen and Moulton (2015). What is added here is a replacement for the two places where symmetry was used. AI generated all of the research, proofs, code and text for this note. It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Lean has checked both theorems: the first completely, and the second with the 2015 theorem as its only hypothesis.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In December 2026 Buci\'c, and Ma and Zhao, proved that every connected vertex-transitive graph of large enough degree has a Hamilton cycle, whatever the number of vertices. We show that their method does not need symmetry. It is enough that the edges of the graph form a union of relations of a homogeneous coherent configuration. This includes all distance-regular graphs. For each degree at least three there are only finitely many of these, by a theorem of Bang, Dubickas, Koolen and Moulton. So all but finitely many distance-regular graphs have a Hamilton cycle, as Pyber conjectured in 2014. The proof gives no list of exceptions and no usable bound on their size.
+\end{abstract}
+
+\section{Results}
+
+A \emph{homogeneous coherent configuration} on a finite set $V$ is a partition of $V\times V$ into classes, called relations, such that
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item the diagonal $\{(x,x)\}$ is one relation;
+\item if $(x,y)$ and $(x',y')$ are in one relation, then so are $(y,x)$ and $(y',x')$;
+\item for $(x,y)$ in relation $k$, the number of $z$ with $(x,z)$ in relation $i$ and $(z,y)$ in relation $j$ depends only on $i$, $j$ and $k$.
+\end{itemize}
+We call a graph on $V$ \emph{uniform} if its edges are a union of relations of some homogeneous coherent configuration on $V$. In other words, the two-dimensional Weisfeiler--Leman algorithm cannot tell its vertices apart. A uniform graph is regular. Here are the main examples.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Vertex-transitive graphs.} The relations are the orbits of the automorphism group on ordered pairs.
+\item \emph{Distance-regular graphs.} These are the connected graphs in which the number of vertices at distances $i$ and $j$ from $x$ and $y$ depends only on $i$, $j$ and the distance of $x$ and $y$. The relations are the distances.
+\item \emph{Unions of classes of a symmetric association scheme.}
+\end{itemize}
+Graphs of the last two kinds may have no automorphism except the identity. This happens for many strongly regular graphs.
+
+\begin{theorem}[checked in Lean, nothing assumed]\label{thm:main}
+There is a number $d_0$ such that every connected uniform graph of degree at least $d_0$ has a Hamilton cycle.
+\end{theorem}
+
+\begin{theorem}[checked in Lean from the theorem of \cite{BDKM}]\label{thm:dr}
+All but finitely many distance-regular graphs have a Hamilton cycle.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dr} from Theorem~\ref{thm:main}]
+Degree at least $d_0$ is Theorem~\ref{thm:main}. For each degree $k$ with $3\le k<d_0$ there are only finitely many distance-regular graphs, by Bang, Dubickas, Koolen and Moulton \cite{BDKM}. A connected graph of degree $2$ is a cycle. A connected regular graph of degree at most $1$ has at most two vertices.
+\end{proof}
+
+Theorem~\ref{thm:dr} is Conjecture~1 of Pyber \cite{Pyb}, ``Connected distance regular graphs are Hamiltonian with finitely many exceptions'', and Problem~44(i) in the survey of van Dam, Koolen and Tanaka \cite{DKT}.
+
+\emph{Earlier work.} Theorem~\ref{thm:main} for vertex-transitive graphs is the theorem of Buci\'c \cite{Buc} and of Ma and Zhao \cite[Theorem~1.1]{MZ}. Pyber \cite{Pyb} proved his conjecture for diameter two. There the Petersen graph is the only exception \cite{P20}. Our paper \cite{P30} has the case of any fixed diameter, with explicit numbers for small diameters, and the known infinite families. Theorem~\ref{thm:dr} contains its finiteness statements for distance-regular graphs, but not its numbers. Keyword searches on 2 January 2027 in arXiv, Hexagon, Palomar, Zenodo and the Lax archive found no earlier statement of Theorem~\ref{thm:dr}. That does not show that there is none, and we claim no priority.
+
+\emph{What the theorems do not give.} The number $d_0$ comes from a long chain of ``for all large $d$'' statements. We have not computed it, and it would be enormous. The proof in \cite{BDKM} does not state a bound for the number of vertices either. So we have no list of possible exceptions. The Petersen graph and the Coxeter graph are distance-regular and have no Hamilton cycle. Nothing here says whether the Moore graph of degree $57$ exists.
+
+\section{Where the original proof uses symmetry}
+
+Let $G$ be connected and $d$-regular on $n$ vertices, with adjacency matrix $A$, and let $R=A/d$. We describe Buci\'c's proof only as far as the changes require. It builds a spanning subgraph with many small switches. Each switch can be set in two ways, every setting gives a graph in which all degrees are $2$, and a good choice of settings makes the graph connected. To make room for the switches, the proof needs two things that hold equally well everywhere in the graph. If $G$ is not bipartite, all of this happens in its bipartite double cover.
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \emph{Edge weights.} For certain symmetric weights $W$ on the edges and all functions $f$ on $V$, the average $Wf$ changes little along \emph{every} edge, compared with the energy $\sum_{x,y}W_{xy}(f(x)-f(y))^2$. The original proof moves one edge to others by automorphisms.
+\item \emph{An even cover.} Suppose that some small set $Y$ of vertices contains many edges. The original proof covers $G$ by the images of $Y$ under automorphisms. All vertices are then covered equally often, and many edges are covered often.
+\end{enumerate}
+
+\noindent Ma and Zhao use symmetry for the same two purposes. Sections~\ref{sec:weights} and~\ref{sec:cover} give replacements for uniform graphs. A third use, for the double cover, is easily replaced.
+
+\emph{The double cover.} Let $G$ be uniform for the relations of a configuration on $V$. On the two copies of $V$, give $((x,s),(y,t))$ the relation of $(x,y)$ together with the information whether $s=t$. This is again a homogeneous coherent configuration. The edges of the double cover are a union of its relations, and exchanging the two copies keeps every relation. This is all that is needed.
+
+\emph{The algebra.} Fix a homogeneous coherent configuration for which $G$ is uniform. Let $\mathcal A$ be the set of real matrices on $V$ whose entries are constant on relations. The third condition says that $\mathcal A$ is closed under products. It is a vector space, it contains the identity $I$ and the all-ones matrix $J$, and it is closed under transposes. If $S\in\mathcal A$ is invertible, then $S^{-1}\in\mathcal A$, because $X\mapsto SX$ is an injective linear map from $\mathcal A$ to itself and so reaches $I$. The diagonal entries of a matrix in $\mathcal A$ are equal, and so are its row sums. Finally $R\in\mathcal A$.
+
+\section{Edge weights without symmetry}\label{sec:weights}
+
+Let $W$ and $Q$ be symmetric matrices in $\mathcal A$ with nonnegative entries and row sums $1$, such that $W_{xy}>0$ exactly if $xy$ is an edge. Put
+\[
+E_W(f)=\tfrac12\sum_{x,y}W_{xy}(f(x)-f(y))^2=f^{T}(I-W)f .
+\]
+
+\begin{lemma}\label{lem:best}
+Let $c_{xy}$ be the least number with $(Qf(x)-Qf(y))^2\le c_{xy}E_W(f)$ for all $f$. Then $c_{xy}$ depends only on the relation of $(x,y)$.
+\end{lemma}
+
+\begin{proof}
+Let $S=I-W+J/n$. Since $G$ is connected, $E_W(f)=0$ only for constant $f$, and $S$ is positive definite. Put $u=1_x-1_y$. Both sides of the inequality are unchanged if we add a constant to $f$, so let $\sum f=0$. Then $f^TSf=E_W(f)$, and the left side is $((Qu)^Tf)^2$. By the Cauchy--Schwarz inequality for $S$,
+\[
+((Qu)^Tf)^2\le (Qu)^TS^{-1}(Qu)\cdot f^TSf .
+\]
+Equality holds for $f=S^{-1}Qu$, which also has sum $0$, because $S1=1$ and $1^TQu=0$. So $c_{xy}=u^TNu$ with $N=QS^{-1}Q$, that is,
+\[
+c_{xy}=N_{xx}+N_{yy}-N_{xy}-N_{yx}.
+\]
+As $N\in\mathcal A$, each term depends only on the relation of $(x,y)$.
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+If also $QW=WQ$, then $\sum_y W_{xy}c_{xy}\le 2\max_v\sum_z Q_{vz}^2$ for every vertex $x$.
+\end{lemma}
+
+\begin{proof}
+The matrix with entries $W_{xy}c_{xy}$ is in $\mathcal A$, so its row sums are equal, and each is $1/n$ times the sum of all entries. That sum is $2\operatorname{tr}((I-W)N)$. As $Q$ commutes with $W$, and $(I-W)S^{-1}=I-J/n$, it equals $2\operatorname{tr}(Q(I-J/n)Q)\le2\sum_{v,z}Q_{vz}^2$.
+\end{proof}
+
+\noindent In particular $c_{xy}\le(2/W_{xy})\max_v\sum_zQ_{vz}^2$ for every single edge. The sum of $W_{xy}c_{xy}$ over all pairs is at most $2\sum_{v,z}Q_{vz}^2$ in every connected graph. What the configuration adds is that no vertex gets more than its share. In Buci\'c's proof this is where automorphisms were used. The weights that he builds afterwards stay in $\mathcal A$, and the rest of his argument for the weights is unchanged.
+
+\section{An even cover without symmetry}\label{sec:cover}
+
+\begin{proposition}\label{prop:cover}
+Let $G$ be a connected uniform graph of degree $d\ge1$. Let $Y$ be a set of at most $m$ vertices, $m>1$, and suppose that the induced graph $G[Y]$ has average degree at least $\rho d$, where $0<\rho\le1$. Let $0<b\le1$ and $q>1$ with $bq=\rho^2$, and let $s$ be an integer with $1/b\le q^s$. Then there are nonempty sets $Y_1,Y_2,\dots$ of vertices with weights $w_i>0$, finitely many, a number $r>0$ and a regular spanning subgraph $G'$ of $G$ such that
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] $|Y_i|\le16\,b^{-3}(mq)^s$ for all $i$;
+\item[(b)] for every vertex, the sets that contain it have total weight $r$;
+\item[(c)] for every edge of $G'$, the sets that contain both ends have total weight at least $br/32$;
+\item[(d)] $G'$ has degree at least $bd/32$.
+\end{enumerate}
+\end{proposition}
+
+So the cover loses a little more than the square of the density $\rho$. The images of $Y$ under a transitive group would lose about $\rho$ itself. The rest of this section proves the proposition.
+
+\emph{Walks return often.} Let $p_j$ be the diagonal entry of $R^{2j}$, which is the same at every vertex. Let $R_Y$ be $R$ with all entries outside $Y\times Y$ replaced by $0$. Testing with the vector $1_Y$ shows that its largest eigenvalue is at least $\rho$. So
+\[
+\rho^{2j}\le\operatorname{tr}R_Y^{2j}\le\sum_{y\in Y}(R^{2j})_{yy}\le m\,p_j .
+\]
+Also $1=p_0\ge p_1\ge\cdots$, as the eigenvalues of $R^2$ lie between $0$ and $1$. Let $J$ be the least integer with $q^J\ge m$. Then $J\ge1$, $q^J\le mq$, and $p_J\ge\rho^{2J}/m\ge\rho^{2J}/q^J=b^J$. If $p_{j+1}<bp_j$ held for all $j<J$, then $p_J<b^J$. So there is $j<J$ with
+\[
+p_{j+1}\ge b\,p_j,\qquad p_j\ge p_J\ge b^J .
+\]
+
+\emph{One function for each vertex.} Put $\theta=\sqrt{p_j/p_{j+1}}$ and $\Phi=R^j+\theta R^{j+1}$. This is a symmetric matrix in $\mathcal A$ with nonnegative entries and row sums $1+\theta\le2/b$. Fix a vertex $x$, and let $h$, $g$ and $\varphi=h+\theta g$ be the rows of $R^j$, $R^{j+1}$ and $\Phi$ at $x$. Then $g=Rh$, $|h|^2=p_j$ and $|\theta g|^2=\theta^2p_{j+1}=p_j$.
+
+\begin{lemma}\label{lem:min}
+$\displaystyle\sum_{y,z}R_{yz}\min(\varphi(y),\varphi(z))^2\ge p_{j+1}/2$.
+\end{lemma}
+
+\begin{proof}
+Since all entries are nonnegative,
+\[
+\sum_{y,z}R_{yz}\varphi(y)\varphi(z)\ge\theta\sum_{y,z}R_{yz}\big(h(y)g(z)+g(y)h(z)\big)=2\theta|g|^2=2\theta p_{j+1}.
+\]
+As $\max(s,t)^2\le s^2+t^2$, we also have $\sum_{y,z}R_{yz}\max(\varphi(y),\varphi(z))^2\le2|\varphi|^2\le8p_j$. Now $\varphi(y)\varphi(z)$ is the product of the minimum and the maximum. By the Cauchy--Schwarz inequality, the sum in the lemma is at least $(2\theta p_{j+1})^2/(8p_j)=p_{j+1}/2$.
+\end{proof}
+
+\noindent This is the main step. It says that $\varphi$ is of similar size at both ends of many edges. One power of $R$ alone need not have this property: in a bipartite graph, $h$ vanishes at one end of every edge.
+
+\emph{Level sets.} Let $\lambda=b^{2+J}/8$ and $\psi_x(y)=\max(\Phi_{xy}^2-\lambda^2,0)$. For every $x$ and every $t>0$ take the set $\{y:\psi_x(y)>t\}$, with the measure $dt$ as weight. Only finitely many different nonempty sets occur, so this gives finitely many weights. On each such set $\Phi_{xy}\ge\lambda$. Hence it has at most $(1+\theta)/\lambda\le16\,b^{-3-J}$ elements, and $b^{-J}\le q^{sJ}\le(mq)^s$. This is~(a).
+
+The sets that contain both $y$ and $z$ have total weight
+\[
+C_{yz}=\sum_x\min(\psi_x(y),\psi_x(z)),
+\]
+where $y=z$ is allowed. This is a sum over $x$ of a function of the relations of $(y,x)$ and $(x,z)$, so $C\in\mathcal A$ by the definition of a coherent configuration. In particular $C_{yy}$ is the same number $r$ for all $y$, which is~(b). Moreover $C_{yz}\le r\le|\varphi|^2\le4p_j$.
+
+Let $\mu=\min(\Phi_{xy},\Phi_{xz})$. Then $\min(\psi_x(y),\psi_x(z))\ge\mu^2-\lambda\Phi_{xy}$: if $\mu\ge\lambda$ use $\lambda^2\le\lambda\mu\le\lambda\Phi_{xy}$, and otherwise the right side is not positive. So for each $x$, by Lemma~\ref{lem:min},
+\[
+\sum_{y,z}R_{yz}\min(\psi_x(y),\psi_x(z))\ge\frac{p_{j+1}}2-\lambda(1+\theta)\ge\frac{b\,p_j}2-\frac{b\,p_j}4=\frac{b\,p_j}4,
+\]
+because $\lambda(1+\theta)\le b^{1+J}/4\le b\,p_j/4$. Sum over $x$. The matrix with entries $R_{yz}C_{yz}$ is in $\mathcal A$, so its row sums are equal, and
+\begin{equation}\label{eq:row}
+\sum_zR_{yz}C_{yz}\ge\frac{b\,p_j}4\ge\frac{b\,r}{16}\qquad\text{for every vertex }y.
+\end{equation}
+Since $C_{yz}\le r$, the first inequality also shows $r>0$.
+
+\emph{The subgraph.} Let $G'$ consist of the edges $yz$ of $G$ with $C_{yz}\ge br/32$. This is~(c). It is a union of relations, so $G'$ is regular, of degree $d'$ say. In~\eqref{eq:row} the edges outside $G'$ contribute at most $br/32$ and those of $G'$ at most $rd'/d$. So $d'\ge bd/32$, which is~(d). This proves Proposition~\ref{prop:cover}.
+
+\section{The numbers}\label{sec:numbers}
+
+The cover of Section~\ref{sec:cover} is a little worse than the one by images, so some numbers in Buci\'c's proof change. Put $D=\lceil\exp((\log d)^{1/10})\rceil$, as he does. So $D$ is smaller than every fixed power of $d$, and larger than every fixed power of $\log d$, when $d$ is large.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item He calls a set $U$ dense if $d|U|\le D^{500}e(U)$, where $e(U)$ is the number of edges inside. We use $d|U|\le D^{221}e(U)$. Let $a$ be the size of a smallest dense set. As $2e(U)\le|U|^2$, we get $a\ge d/D^{221}\ge D^{1000}$ for large $d$.
+\item We need the cover for dense sets of at most $2a$ vertices, and may take $\rho=D^{-221}$ and $m=2a$. We choose $b=D^{-472}$, $q=D^{30}$ and $s=16$. Then $bq=\rho^2$, and $b/32\ge D^{-500}$ since $D\ge2$. So frequent edges and the degree of $G'$ keep his factor $D^{500}$. The sets of the cover have at most
+\[
+16D^{1416}(2aD^{30})^{16}=2^{20}D^{1896}a^{16}\le a^{20}
+\]
+vertices. He has $2a$ here. Only the logarithm of this size enters, in the lengths of switches and of certain short cycles, so the change costs a constant factor.
+\item Sets smaller than $a$ are not dense, and this is now a weaker statement. Two error terms, of sizes $D^{-100}$ and $D^{-45}$ in the original, become $D^{-73}$ and $D^{-35}$. The bound $D^{-32}$ that follows from them in the next step stays true as it was, and nothing after it changes.
+\end{itemize}
+
+The cover enters as follows. Let $H$ be a graph with vertex set $X\subseteq V$ whose edges all lie in $G'$, and let $H$ have more than $cK|X|$ edges, where $K=32/b$. Then $H$ has more than $c|Y_i\cap X|$ edges inside some $Y_i$. Otherwise, adding over $i$ with the weights $w_i$ would give at most $cr|X|$ on one side and at least $(r/K)e(H)$ on the other. So a subgraph of $G'$ with many edges has a small piece with many edges, and this is all that the original proof takes from the images.
+
+\section{The proof in Lean}\label{sec:lean}
+
+{\small
+\begin{verbatim}
+theorem uniform_hamiltonian : ∃ d₀ : ℕ, ∀ (V : Type) [Fintype V]
+    (G : SimpleGraph V) (d : ℕ), d₀ ≤ d → G.Connected →
+    (∀ v, (G.neighborSet v).ncard = d) → IsUniform G → G.IsHamiltonian
+
+theorem distanceRegular_hamiltonian (hF : FinitelyManyOfDegree) :
+    ∃ N : ℕ, ∀ (V : Type) [Fintype V] (G : SimpleGraph V),
+      DistanceRegular G → N < Fintype.card V → G.IsHamiltonian
+\end{verbatim}}
+\noindent \texttt{IsUniform} and \texttt{DistanceRegular} are the definitions of Section~1. \texttt{FinitelyManyOfDegree} is the theorem of \cite{BDKM}: for each $k\ge3$, the number of vertices of a distance-regular graph of degree $k$ is bounded. It is a hypothesis and is not proved in Lean. Apart from it, both proofs use only the three standard axioms of Lean.
+
+The proof is an edited copy of Buci\'c's \cite{Buc}, which is published under the Apache~2.0 licence. About $700$ of its $60{,}000$ lines are changed, in six files, and three further files are used as they are. A list of all changes is included. Sections~\ref{sec:weights} and~\ref{sec:cover} and the final statements are in $1{,}300$ new lines. The files also contain the case of vertex-transitive graphs, which is the original theorem. On paper we describe only the changes. For everything else we rely on the Lean proof, and for the ideas we refer to \cite{MZ}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{BDKM} S.~Bang, A.~Dubickas, J.~H. Koolen and V.~Moulton, There are only finitely many distance-regular graphs of fixed valency greater than two, \emph{Adv. Math.} 269 (2015), 1--55, \href{https://arxiv.org/abs/0909.5253}{arXiv:0909.5253}.
+\bibitem{Buc} M.~Buci\'c, Hamilton cycles in vertex-transitive graphs of large degree, \href{https://laxarchive.org/lax-983985/index.html}{Lax Lean Archive, lax-983985}, 19 December 2026. \href{https://github.com/mbucic4/hamilton-cycles-lax/tree/4bf40357f5bed782fe7aba216fce86cff2e90601}{Lean source, commit 4bf4035}.
+\bibitem{DKT} E.~R. van Dam, J.~H. Koolen and H.~Tanaka, Distance-regular graphs, \emph{Electron. J. Combin.}, Dynamic Survey DS22, 2016, \href{https://arxiv.org/abs/1410.6294}{arXiv:1410.6294}.
+\bibitem{P20} J.~Eames, Hamilton cycles from few common neighbours, Moore 57 working paper 20, 2027.
+\bibitem{P30} J.~Eames, Hamilton cycles in graphs whose edges are alike, Moore 57 working paper 30, 2027.
+\bibitem{MZ} J.~Ma and Z.~Zhao, Hamilton cycles in vertex-transitive graphs, \href{https://hexagonmath.org/2612.05935v2}{Hexagon 2612.05935v2}, December 2026.
+\bibitem{Pyb} L.~Pyber, Large connected strongly regular graphs are Hamiltonian, \href{https://arxiv.org/abs/1409.3041}{arXiv:1409.3041}, 2014.
+\end{thebibliography}
+\end{document}

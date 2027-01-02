@@ -119,3 +119,14 @@ express Statement of Purpose.
  d. Affirmer understands and acknowledges that Creative Commons is not a
     party to this document and has no duty or obligation with respect to
     this CC0 or use of the Work.
+
+-----------------------------------------------------------------------
+
+Exception. The dedication above does not apply to the folder
+
+    papers/distance-regular-hamilton/lean
+
+which contains an edited copy of work by Matija Bucic
+(https://github.com/mbucic4/hamilton-cycles-lax). That folder is licensed
+under the Apache License, Version 2.0. The licence text is in
+papers/distance-regular-hamilton/lean/LICENSE.
