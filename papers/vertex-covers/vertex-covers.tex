@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Cops and vertex covers},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 69}
+\fancyhead[R]{\small\sffamily\color{ink}Cops and vertex covers}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Cops and vertex covers\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+Theorem \ref{thm:cover} and Proposition \ref{prop:plan} are checked in Lean from its library Mathlib alone. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We show that if $k$ vertices of a connected graph meet all its edges, then $2\sqrt k\,\ln k+O(\ln^2k)$ cops can catch a robber on it, no matter how many vertices the graph has. Up to the logarithm this is the right order. Bose, Esperet, Hodor, Joret, Micek and Rambaud had shown that $k/2^{(1-o(1))\sqrt{\log_2 k}}$ cops are enough. We also show that on a connected graph with $n$ vertices, treewidth $w$ and diameter $D$ about $D\sqrt w$ cops are enough, up to logarithms of $w$ and $n$. So graphs of genus $g$ need at most $g^{1/2+o(1)}$ cops if $D$ and $\ln n$ are $g^{o(1)}$. Mohar conjectured this for all graphs of genus $g$. The engine of the proofs is a method that Siebertz and Wesolek found in December 2026.
+\end{abstract}
+
+\section{Results}
+
+The cops choose vertices of a connected graph $G$, then the robber chooses one. Then the sides take turns, cops first. All cops move at once, each along an edge or staying put, and the robber does the same. Everybody sees everything. The cops win if one of them is ever at the robber's vertex. The cop number $c(G)$ is the least number of cops who can always win. Meyniel conjectured that $c(G)=O(\sqrt n)$ for connected graphs with $n$ vertices. Siebertz and Wesolek \cite{SW} proved $c(G)\le\sqrt n\,\ln n+O(\ln^2n)$.
+
+Is there a bound of this kind in terms of a parameter that can be much smaller than $n$? Bose, Esperet, Hodor, Joret, Micek and Rambaud \cite{B} asked this, and gave the first bound that is less than linear. A \emph{vertex cover} is a set of vertices that meets every edge. They proved that a connected graph with a vertex cover of $k$ vertices has cop number at most $k/2^{(1-o(1))\sqrt{\log_2k}}$.
+
+\begin{theorem}\label{thm:cover}
+Let $G$ be a connected graph with a vertex cover of $k\ge1$ vertices. Then any number of cops that is at least
+\[
+2\sqrt{k+1}\,\ln(k+1)+1088\,(1+\ln 2k)^2+3
+\]
+can win on $G$.
+\end{theorem}
+
+The number of vertices of $G$ plays no role. It can be exponential in $k$, even if no two vertices have the same neighbours. The order $\sqrt k$ cannot be improved. The incidence graph of a projective plane of order $q$ has the vertex cover of its $k=q^2+q+1$ points, all its vertices have degree $q+1$, and it has no cycles with fewer than six edges. By a theorem of Aigner and Fromme \cite{AF} such a graph needs at least $q+1$ cops.
+
+The second result concerns the treewidth.
+
+\begin{theorem}\label{thm:tw}
+Let $G$ be a connected graph with $n$ vertices and treewidth $w$, where $w+1<n$. Let $D\ge1$, and let any two vertices be at distance at most $D$. Then any number of cops that is at least
+\[
+2(D+1)(34\ln n+2)\,\bigl(\sqrt{w+2}\,\ln(w+2)+544(1+\ln n)^2+1\bigr)
+\]
+can win on $G$.
+\end{theorem}
+
+For all graphs of treewidth $w$ the best known bound is $w/2+1$, by Joret, Kami\'nski and Theis \cite{JKT}. Theorem~\ref{thm:tw} is better if $D$ and $\ln n$ are small powers of $w$. It is of interest when $n$ is much larger than $w$. Two consequences follow.
+
+\emph{Genus.} Mohar conjectured that the largest cop number of a connected graph of genus $g$ is $g^{1/2+o(1)}$, and examples with at least $g^{1/2-o(1)}$ are known \cite{BM}. The best general upper bound is $(4g+10)/3$, by Bowler, Erde, Lehner and Pitz \cite{BELP}. By a theorem of Eppstein \cite{E}, a graph of genus $g\ge1$ and diameter $D\ge1$ has treewidth $O(gD)$.
+
+\begin{corollary}\label{cor:genus}
+Connected graphs of genus $g$ for which the diameter and $\ln n$ are $g^{o(1)}$ have cop number at most $g^{1/2+o(1)}$.
+\end{corollary}
+
+\emph{Treedepth.} The authors of \cite{B} ask whether the cop number is $o(t)$ for connected graphs of treedepth $t$ (Problem~9). The treewidth is less than $t$. So for every $\varepsilon>0$ this is true for graphs with $D\ln^3n\le t^{1/2-\varepsilon}$. For all graphs the question stays open.
+
+On 2 January 2027 we searched arXiv, Hexagon and the web, and found no earlier bounds of this strength. We may have missed one.
+
+\section{The method of Siebertz and Wesolek}\label{sec:tool}
+
+We use the method of \cite{SW} with one change. Let $P$ and $Q$ be finite nonempty sets, let $\to$ be a relation on $P$, the \emph{moves}, and let $\gamma$ be a map from $P$ onto $Q$. Cops and robber have positions in $P$. In each round the robber makes a move, and then all cops, who know his move, make theirs. The robber may be restricted to some of the moves, which we call \emph{his} moves. Let $L\subseteq P$ be a set of \emph{listed} positions such that for every $x\in P\setminus L$:
+\begin{equation}\label{eq:listed}
+\parbox{.8\linewidth}{for each of his moves $x\to y$ there is a $z\in L$ such that $z\to y$ is one of his moves and $z$ has no other move at all.}
+\end{equation}
+
+\begin{theorem}\label{thm:tool}
+Suppose that for some $d\ge1$ every position can be reached from every position by exactly $d$ moves. Let $N\ge|L|$, $N\ge|Q|$ and $L\ne\emptyset$. Then there is a number $m$ of rounds with $m+1\le(d+1)(34\ln N+2)$ such that any number of cops that is at least
+\[
+\sqrt{|Q|}\,\ln|Q|+544(1+\ln N)^2
+\]
+can play from any positions, against a robber at any position, so that after $m$ rounds some cop at $p$ and the robber at $x$ satisfy $\gamma(p)=\gamma(x)$.
+\end{theorem}
+
+For $L=P$ this is a case of Theorem~2.6 of \cite{P52}, where the argument of \cite{SW} is written out for general moves. We say what is different. The full proof is in the Lean files.
+
+\emph{The case $L=P$.} For a cop at $b$ and the robber at $x$ there is, for each number of rounds left, a set $H(x,b)$ of vectors in $[0,1]^Q$. Such a vector says how much help the cop promises at each element of $Q$. It is defined backwards in time. A vector $g$ is in $H(x,b)$ if for every move $x\to y$ of the robber the cop can answer so that, for any weights, her new promises are worth at least as much as $g$. The cops can keep the total danger from growing as long as their promises are of this kind. At certain times a group of cops arrives at places that were chosen in advance. They add promises that cover most of what is still missing, whatever the position of the robber then is. That such places exist follows from an inequality that compares a cop at $b$ and a robber at $x$ with a cop at $x$ and a robber at $b$. The places must be good for all $|P|$ positions of the robber at once. This costs the second term, with $\ln|P|$.
+
+\emph{The general case.} The inequality compares pairs of positions, so it may be used for pairs from $L$ alone. Hence there are places in $L$ that are good whenever the robber is at a position of $L$, at the cost of $\ln|L|$. Suppose that a group arrives when the robber is at a position $x$ outside $L$. Then the cops wait for his next move $x\to y$, take $z\in L$ as in \eqref{eq:listed}, and act as if he had been at $z$. This is allowed. The only move from $z$ leads to $y$, so $H(x,b)\subseteq H(z,b)$ for every $b$, and all promises made before remain valid. The new promises are good for $z$, and the robber's move from $z$ is the one that he has just made.
+
+\section{Vertex covers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+Let $X$ be the vertex cover, with $k$ vertices. We use two teams and one more cop, the \emph{follower}.
+
+\emph{The robber never waits.} In each of her turns the follower takes a step on a shortest path to the robber. Her distance to him, after her turn, never grows, and it falls by at least one in every round in which he stays put. So he can stay put only a bounded number of times. Each time he does so the teams start again from where they are. So it is enough to treat a robber who never stays put. Two vertices outside $X$ are not adjacent. Hence he is never outside $X$ at two times in a row.
+
+\emph{One team.} Let $V$ be the vertex set. To the positions in $V$ we add, for every $y\in X$, a position $\hat y$, a \emph{promise} to go to $y$. The moves are
+\begin{itemize}
+\item $u\to v$ if $u,v\in V$ are equal or adjacent,
+\item $u\to\hat y$ if $u\in V$ and some vertex that is equal or adjacent to $u$ is equal or adjacent to $y$,
+\item $\hat y\to y$, and no other move from $\hat y$.
+\end{itemize}
+An imagined cop who goes from $u$ to $\hat y$ is played by a real cop who goes from $u$ to a vertex equal or adjacent to $y$. In the next round both go to $y$. The robber has the moves $u\to v$ along edges, and formally also $\hat y\to y$.
+
+Let $L=X\cup\{\hat y:y\in X\}$, so $|L|=2k$. If the robber is at a position outside $L$, it is a vertex outside $X$. So his next move goes to some $y\in X$, and $z=\hat y$ is as required in \eqref{eq:listed}. Let $Q=X\cup\{*\}$, let $\gamma(x)=x$ for $x\in X$ and $\gamma(p)=*$ for all other positions. Every position can be reached from every position by exactly $n+2$ moves. Theorem~\ref{thm:tool} with $N=2k$ gives a number $m$ such that a team of at least $\sqrt{k+1}\,\ln(k+1)+544(1+\ln2k)^2$ cops can achieve the following from any places. After exactly $m$ rounds there is a cop on the robber's vertex, if this vertex is in $X$.
+
+\emph{Two teams.} Let the first team aim at the time after $m$ rounds and the second at the time after $m+1$ rounds. At one of the two times the robber is in $X$, and then he is caught.
+\end{proof}
+
+\section{Treewidth and diameter}
+
+Let $G$ be a connected graph. We write $C(S,x)$ for the component of $G-S$ that contains $x$. A \emph{search plan} by sets of at most $s$ vertices consists of a family of such sets $S_i$, one of them chosen as the start, a rule that names a next index $j=j(i,x)$ for every $i$ and every $x\notin S_i$, and numbers $\rho(i,x)\in\{0,1,2,\dots\}$. It is required that
+\[
+\rho(j,y)<\rho(i,x)\qquad\text{for all }y\in C(S_i,x)\setminus S_j .
+\]
+
+\begin{proposition}\label{prop:plan}
+Let $G$ be connected with $n$ vertices, any two at distance at most $D$, where $D\ge1$. If there is a search plan by sets of at most $s<n$ vertices, then any number of cops that is at least
+\[
+2(D+1)(34\ln n+2)\,\bigl(\sqrt{s+1}\,\ln(s+1)+544(1+\ln n)^2+1\bigr)
+\]
+can win on $G$.
+\end{proposition}
+\begin{proof}
+\emph{Guarding a set.} Let $S$ be a set of at most $s$ vertices. Use Theorem~\ref{thm:tool} with $P=L=V(G)$, the usual moves, $Q=S\cup\{*\}$, $\gamma$ the identity on $S$ and $*$ elsewhere, $d=D$ and $N=n$. Since a team may wait before it starts, we can take the same number $m$ of rounds for all $S$, where $m+1\le r=(D+1)(34\ln n+2)$. So a team of $\lceil\sqrt{s+1}\ln(s+1)+544(1+\ln n)^2\rceil$ cops can make sure, from any places, that after exactly $m$ rounds the robber is caught if he is in $S$. Take $m+1$ such teams, one for each of $m+1$ consecutive times, and let every team start again when its time has come. After at most $m$ rounds the robber is caught whenever he is in $S$ after a turn of the cops. We say that these teams guard $S$.
+
+\emph{Changing the set.} Use two such families of teams. Let one of them guard $S_i$, and let the robber be at $x\notin S_i$. The other family starts to guard $S_j$ with $j=j(i,x)$. Meanwhile the robber cannot enter $S_i$, so he stays in $C(S_i,x)$. When $S_j$ is guarded, he is caught or at some $y\in C(S_i,x)\setminus S_j$. Now the first family is free, and $\rho(j,y)<\rho(i,x)$. So this ends, and he is caught.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tw}]
+Take a tree decomposition with a finite tree $T$ and bags $S_t$ of at most $w+1$ vertices. Let $x\notin S_t$. All bags that meet $C(S_t,x)$ lie in one branch of $T-t$. Let $t'$ be the neighbour of $t$ in that branch, name $t'$ as the next index, and let $\rho(t,x)$ be the number of nodes of the branch. Let $y\in C(S_t,x)\setminus S_{t'}$. A vertex of $S_t$ that has a neighbour in $C(S_t,x)$ is in a bag of the branch together with this neighbour, and so it is also in $S_{t'}$. Hence $C(S_{t'},y)\subseteq C(S_t,x)$. So the branch at $t'$ that belongs to $y$ does not contain $t$. It is a proper part of the branch at $t$ that belongs to $x$, and $\rho(t',y)<\rho(t,x)$. Apply Proposition~\ref{prop:plan} with $s=w+1$.
+\end{proof}
+
+The factor $D$ comes from the many teams in the proof of Proposition~\ref{prop:plan}, one for every time at which the robber may enter $S$. For vertex covers two teams were enough, because the robber cannot stay away from $X$.
+
+\section{What was checked, and what is left}
+
+Theorem~\ref{thm:cover} and Proposition~\ref{prop:plan} are proved in Lean~4 \cite{Lean} from Mathlib \cite{Mathlib}, with the method of Section~\ref{sec:tool} and the rules of the game. Nothing is assumed beyond Lean's three standard axioms. The step from Proposition~\ref{prop:plan} to Theorem~\ref{thm:tw}, the corollary and the remarks on treedepth and on projective planes are by hand. We have not checked the proofs of the published results that we cite.
+
+Three questions stay open.
+\begin{itemize}
+\item Are $O(\sqrt k)$ cops enough on connected graphs with a vertex cover of $k$ vertices? This contains Meyniel's conjecture, since $k<n$.
+\item Is the cop number at most $w^{1-\varepsilon}$ for graphs of large treewidth $w$ and any diameter? Is it at least $o(w)$, or $o(t)$ for treedepth $t$?
+\item Is it $g^{1/2+o(1)}$, or at least $o(g)$, for all graphs of genus $g$?
+\end{itemize}
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt plus 1pt}
+\bibitem{AF} M.~Aigner and M.~Fromme, \href{https://doi.org/10.1016/0166-218X(84)90073-8}{A game of cops and robbers}, \emph{Discrete Appl. Math.} 8 (1984), 1--12.
+\bibitem{BM} A.~Bonato and B.~Mohar, \href{https://arxiv.org/abs/1709.09050}{Topological directions in Cops and Robbers}, arXiv:1709.09050.
+\bibitem{B} P.~Bose, L.~Esperet, J.~Hodor, G.~Joret, P.~Micek and C.~Rambaud, \href{https://arxiv.org/abs/2602.07435}{Cops and robber in graphs with bounded vertex cover number}, arXiv:2602.07435, 2026.
+\bibitem{BELP} N.~Bowler, J.~Erde, F.~Lehner and M.~Pitz, \href{https://arxiv.org/abs/1911.01758}{Bounding the cop number of a graph by its genus}, arXiv:1911.01758.
+\bibitem{P52} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/one-way-streets}{Cops on one-way streets}, working paper no.~52, AI-generated, 2 January 2027.
+\bibitem{E} D.~Eppstein, \href{https://arxiv.org/abs/math/9907126}{Diameter and treewidth in minor-closed graph families}, \emph{Algorithmica} 27 (2000), 275--291.
+\bibitem{JKT} G.~Joret, M.~Kami\'nski and D.~O. Theis, \href{https://arxiv.org/abs/0804.4145}{The cops and robber game on graphs with forbidden (induced) subgraphs}, \emph{Contrib. Discrete Math.} 5 (2010), 40--51.
+\bibitem{SW} S.~Siebertz and A.~Wesolek, \href{https://zenodo.org/records/25604552}{Meyniel's conjecture up to a logarithmic factor}, preprint, 24 December 2026, with a \href{https://github.com/sebastian-siebertz/meyniel-deterministic}{Lean proof}.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}}
+
+\end{document}
