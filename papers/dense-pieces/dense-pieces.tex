@@ -257,8 +257,30 @@ Two different Petersen graphs in a graph of girth at least five have at most fiv
 Any two vertices of a Petersen graph that are not adjacent have a common neighbour in it, and this is their only common neighbour in the whole graph. So the common part contains the common neighbour of any two of its vertices that are not adjacent. In the Petersen graph the sets with this property are the empty set, a vertex, an edge, a path on three vertices, a vertex with its three neighbours, a pentagon and the whole graph.
 \end{proof}
 
-By the exact sum, at most $k-2$ Petersen graphs share a pentagon. We also searched by computer for the ways in which a Petersen graph and an induced copy of $U$, or two such copies of $U$, can meet when the union has girth at least five. A Petersen graph and a copy of $U$ have at most $7$ common vertices. Two different copies of $U$ were found with $12$ common vertices, and not with more.
+\begin{proposition}\label{prop:meet}
+In a graph of girth at least five, a Petersen graph and an induced copy of $U$ have at most $7$ common vertices. This also holds if $U$ has one or both of the further edges $5e$ and $9a$. Two different induced copies of $U$ have at most $12$ common vertices or the same $15$ vertices.
+\end{proposition}
 
+\begin{proof}
+Let $H$ be the first graph and $H'$ the second. Suppose that all but at most two vertices of $H$ are common, and, if $H$ is a copy of $U$, that at least one is not. The common vertices are placed in $H'$ so that adjacent vertices stay adjacent and other vertices stay non-adjacent. If a missing vertex $z$ of $H$ is the common neighbour of two common vertices, then these have no common neighbour in $H'$, since it would be $z$. A finite search shows that no placement satisfies this.
+\end{proof}
+
+A program found examples with $7$ and with $12$ common vertices in which the union has girth at least five. They need not occur in a Moore graph.
+
+For two Petersen graphs we can also bound the number of overlaps of each kind. Let $G$ be a Moore graph of diameter two and degree $k$, and let $H$ be a Petersen graph in it. The next table bounds the number of other Petersen graphs that contain a given kind of part of $H$. Each of them is counted once for every such part that it contains, and $H$ itself is left out of the totals.
+\begin{center}\small
+\begin{tabular}{lccrr}\toprule
+part & parts in $H$ & on one part, at most & total, $k=7$ & total, $k=57$\\\midrule
+pentagon & $12$ & $k-2$ & $48$ & $648$\\
+vertex with three neighbours & $10$ & $(k-1)/2$ & $20$ & $270$\\
+path on three vertices & $30$ & $(k-1)(k-2)/2$ & $420$ & $46{,}170$\\
+edge & $15$ & $(k-1)^2(k-2)/4$ & $660$ & $646{,}785$\\
+vertex & $10$ & $k(k-1)^2(k-2)/12$ & $1{,}040$ & $8{,}192{,}790$\\\bottomrule
+\end{tabular}
+\end{center}
+The first bound is the exact sum. A Petersen graph has two pentagons on each of its paths with three vertices, four on each edge and six on each vertex, and $G$ has $k-1$, $(k-1)^2$ and $k(k-1)^2/2$. This gives the last three bounds. For the second, let $v$ be a vertex with neighbours $a,b,c$. Two Petersen graphs that contain these four vertices have no other common vertex, by Proposition~\ref{prop:overlap}, and each uses two of the $k-1$ other neighbours of $a$. In the Hoffman--Singleton graph all five bounds are attained. There each of the $525$ Petersen graphs meets $48$ others in a pentagon, $20$ in a vertex with three neighbours, $120$ each in a path on three vertices, an edge and a vertex, and is disjoint from $96$.
+
+There is also a bound on the number of copies of $U$ from above. An open path $x_0\dots x_4$ has $M(Z)\le k-3$, because $y_0$ is a neighbour of $x_0$ other than $x_1$, $\cn(x_0,x_3)$ and $\cn(x_0,x_4)$. Put $T=nk(k-1)^2/4$. If $G$ has odd degree and $P$ Petersen graphs, then the number of copies of $U$ in which $0$ and $4$ are not adjacent lies between $T-30P$ and $(k-4)\bigl((k-2)T-30P\bigr)$.
 
 \section{Sixteen vertices}
 
@@ -344,7 +366,7 @@ So this method does not find the Petersen graph, and we do not know whether $15$
 
 \section{Checks}
 
-The theorems of Section~1, Theorem~\ref{thm:count} and, for regular graphs, Proposition~\ref{prop:overlap} are proved in Lean~4 with Mathlib, from the definitions and with no extra axioms.
+The theorems of Section~1, Theorem~\ref{thm:count} and, for regular graphs, Propositions~\ref{prop:overlap} and~\ref{prop:meet} are proved in Lean~4 with Mathlib, from the definitions and with no extra axioms.
 \begin{center}\small
 \begin{tabular}{lll}\toprule
 & Lean name & file \\\midrule
@@ -354,13 +376,14 @@ Theorem~\ref{thm:list} & \textsf{five\_graphs} & \textsf{FiveGraphs.lean}\\
 Theorem~\ref{thm:edge} & \textsf{edge\_three} & \textsf{OddCount.lean}\\
 Theorem~\ref{thm:count} & \textsf{edge\_count} & \textsf{OddCount.lean}\\
 Proposition~\ref{prop:overlap} & \textsf{petersen\_overlap} & \textsf{OddCount.lean}\\
+Proposition~\ref{prop:meet} & \textsf{petersen\_U\_overlap}, \textsf{U\_overlap} & \textsf{Overlap.lean}\\
 Theorem~\ref{thm:sixteen} & \textsf{dense\_sixteen} & \textsf{Sixteen.lean}\\
 Theorem~\ref{thm:thirty} & \textsf{thirty} & \textsf{UniversalCores.lean}\\
 Theorem~\ref{thm:girth} & \textsf{exists\_small\_core} & \textsf{HookedCycles.lean}\\
 Theorem~\ref{thm:bip} & \textsf{bipartite\_odd}, \textsf{bipartite\_even}, \textsf{bipartite\_two} & \textsf{BipartiteCores.lean}\\\bottomrule
 \end{tabular}
 \end{center}
-The Lean proof of Theorem~\ref{thm:list} does not use the computer list. It follows Section~2 and keeps track of the further edges. Two separate programs also found the list. One program did the search for common vertices at the end of Section~3. This search, the count of copies of $U$ in the whole graph, Corollary~\ref{cor:edges} and the comparisons with earlier results are not in Lean.
+The Lean proof of Theorem~\ref{thm:list} does not use the computer list. It follows Section~2 and keeps track of the further edges. Two separate programs also found the list. Lean also carries out the search in Proposition~\ref{prop:meet}. The examples with $7$ and $12$ common vertices come from one program. The bounds after that proposition, the count of copies of $U$ in the whole graph, Corollary~\ref{cor:edges} and the comparisons with earlier results are not in Lean.
 
 A program sampled sets $Z$ in polarity graphs, in incidence graphs of planes and in the quadrangles $W(q)$. The average number of hooked cycles rose with $q$ towards the predicted $60$, $6$ and $3$, reaching $46$ and $4.6$ at $q=31$ and $1.9$ at $q=13$. Every union of disjoint ones was a $D$-core.
 
