@@ -1,5 +1,5 @@
 name = "IndependentSets"
-defaultTargets = ["IndependentSets"]
+defaultTargets = ["IndependentSets", "CocliqueOverlap"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,7 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "IndependentSets"
+
+[[lean_lib]]
+name = "CocliqueOverlap"
+globs = ["CocliqueOverlap.+"]

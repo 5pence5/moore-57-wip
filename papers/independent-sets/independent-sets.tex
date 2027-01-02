@@ -56,7 +56,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-The Hoffman bound $H$ limits the size of an independent set in a strongly regular graph. When $H$ is not a whole number one can round it down, and a well-known count of second moments sometimes lowers the limit further. We add a second counting step, which looks at the neighbours of the vertices outside the set. It gives a short condition on the parameters under which no independent set has size $\lfloor H\rfloor$, in cases where the known count still allows that size. The condition holds for two infinite families of feasible parameters. It also holds for exactly six feasible parameter sets with integer eigenvalues and at most $1300$ vertices, including $(126,25,8,4)$, where the new limit $12$ is attained, and four for which no graph is known.
+The Hoffman bound $H$ limits the size of an independent set in a strongly regular graph. When $H$ is not a whole number one can round it down, and a well-known count of second moments sometimes lowers the limit further. We add a second counting step, which looks at the neighbours of the vertices outside the set. It gives a short condition on the parameters under which no independent set has size $\lfloor H\rfloor$, in cases where the known count still allows that size. The condition holds for two infinite families of feasible parameters. It also holds for exactly six feasible parameter sets with integer eigenvalues and at most $1300$ vertices, including $(126,25,8,4)$, where the new limit $12$ is attained, and four for which no graph is known. When $H$ is attained, we ask how alike two sets of size $H$ can be: two different ones share at most $r(k-m)/\mu$ vertices, where $r$ and $-m$ are the eigenvalues other than the degree. This limit is reached in many well-known graphs, and in a hypothetical Moore graph of degree $57$ it is reached exactly when the graph contains a projective plane of order $7$.
 \end{abstract}
 
 \section{Introduction}
@@ -94,6 +94,8 @@ An independent set is a clique in the complement, whose eigenvalues other than t
 \begin{corollary}\label{cor:clique}
 Let $c$ be a positive integer less than the Delsarte bound $1+k/m$ for cliques of $G$, and put $a=1+k/m-c$, $\bar\mu=v-2k+\lambda$ and $\bar Q=\frac12a\bigl(r(r+1)-(1-a)\bar\mu\bigr)$. If $\bar\mu\ge1$, $a(r+1)<2$ and $0<\bar Q<m-a\bar\mu$, then $G$ has no clique of size $c$.
 \end{corollary}
+
+Section~\ref{sec:two} turns to sets of size exactly $H$, and limits how many vertices two of them can share.
 
 \section{Proof of the theorem}
 
@@ -244,25 +246,101 @@ Is there a strongly regular graph, other than those with parameters $(126,25,8,4
 What happens when $Q=0$? Then $g$ takes only the values $0$ and $1$ by part (2) of Lemma~\ref{lem:facts}. By part (3), the set where $g=1$, the set $C$ and the remaining vertices form an equitable partition.
 \end{question}
 
+\section{Two sets that attain the bound}\label{sec:two}
+
+In this section $H$ is an integer, and a \emph{full} set is an independent set of size $H$. By \eqref{eq:par}, $\mu H=m(k-r)$. Every vertex outside a full set has exactly $m$ neighbours in it, by part (2) of Lemma~\ref{lem:facts} with part (1), since $a=0$ makes $\sum g$ and $\sum g^2$ zero.
+
+\begin{theorem}\label{thm:overlap}
+Two different full sets $C$ and $D$ satisfy
+\[
+|C\cap D|\le\frac{r(k-m)}{\mu},\qquad\text{equivalently}\qquad |C\setminus D|\ge\frac{k(m-r)}{\mu}.
+\]
+Equality holds if and only if every vertex outside $C\cup D$ has exactly $r$ neighbours in $C\cap D$. It then has $m-r$ neighbours in each of $C\setminus D$ and $D\setminus C$.
+\end{theorem}
+\begin{proof}
+Let $Z=C\cap D$ and $i=|Z|$. We may assume $i>0$. No vertex of $C\cup D$ has a neighbour in $Z$. For each of the $n=v-2H+i$ vertices outside $C\cup D$, let $z$ be its number of neighbours in $Z$. Then $\sum z=ik$ and $\sum z^2=i(k+(i-1)\mu)$, so $ik^2\le n\bigl(k+(i-1)\mu\bigr)$ by the Cauchy--Schwarz inequality. By \eqref{eq:par},
+\[
+n\bigl(k+(i-1)\mu\bigr)-ik^2=(i-H)\bigl(\mu i-r(k-m)\bigr),
+\]
+and $i<H$. This proves the bound. At equality $z$ is constant, equal to $ik/n$, and the same equations give $\sum(z-r)^2=0$. Conversely, if $z=r$ always, then $ik=nr$, which gives $i=r(k-m)/\mu$. The last statement holds because each outside vertex has $m$ neighbours in $C$ and $m$ in $D$.
+\end{proof}
+
+The theorem says something only if $r<m$. If $G$ has no triangles then $m-r=\mu$, and two different full sets differ in at least $k$ vertices on each side. A vertex of $D\setminus C$ has $m$ neighbours in $C\setminus D$, so $|C\setminus D|\ge m$ for an easy reason; Theorem~\ref{thm:overlap} is stronger exactly when $m^2>k$.
+
+\begin{center}\small
+\begin{tabular}{llccc}
+\toprule
+graph&$(v,k,\lambda,\mu)$&$H$&limit&overlaps that occur\\
+\midrule
+Petersen&$(10,3,0,1)$&4&1&1\\
+Hoffman--Singleton&$(50,7,0,1)$&15&8&0, 3, 5, 8\\
+Gewirtz&$(56,10,0,2)$&16&6&0, 4, 6\\
+$M_{22}$ graph&$(77,16,0,4)$&21&5&5\\
+points of $Q(4,3)$&$(40,12,2,4)$&10&4&1, 4\\
+skew lines of $PG(3,2)$&$(35,16,6,8)$&7&3&0, 1, 3\\
+skew lines of $PG(3,3)$&$(130,81,48,54)$&13&4&0, 1, 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{overlap.py} finds all full sets of these graphs. For a generalized quadrangle of order $(s,t)$ the full sets are the ovoids, and two ovoids share at most $(s-1)^2$ points.
+
+\begin{remark}
+When $H$ is also the multiplicity of $-m$, any two full sets share exactly $r(m-1)/(m-r^2)$ vertices, and the description at equality holds; see \cite[Section~8.5.8]{BVM22} and \cite[Theorem~1.2]{Adm21}. This covers the Petersen graph and the $M_{22}$ graph, but not the Hoffman--Singleton or the Gewirtz graph.
+\end{remark}
+
+\begin{corollary}\label{cor:plane}
+Suppose $\mu=\lambda+1$, so that $m=r+1$. If two full sets $C$ and $D$ attain the limit, then $|C\setminus D|=k/\mu$, and $C\setminus D$ and $D\setminus C$ are the points and blocks of a symmetric $2$-$(k/\mu,m,\mu)$ design. In particular, in a Moore graph of degree $57$ two different independent sets of size $400$ share at most $343$ vertices, with equality if and only if the graph contains the incidence graph of a projective plane of order $7$.
+\end{corollary}
+\begin{proof}
+Let $d=|C\setminus D|=k/\mu$. Every vertex of each difference has $m$ neighbours in the other, and two vertices of $C\setminus D$ have at most $\mu$ common neighbours in $D\setminus C$. Counting gives $dm(m-1)\le d(d-1)\mu=d(k-\mu)=drm$. As $m-1=r$, equality holds throughout.
+
+Conversely, let $P$ and $L$ be the points and lines of a projective plane of order $7$ in a Moore graph of degree $57$. Two points have a common neighbour in $L$, so $P$ is independent, and so is $L$. A point and a line that are not incident have one common neighbour, which lies outside the plane, and there are $57\cdot49=2793$ such pairs. Let $p$ and $\ell$ be the numbers of neighbours in $P$ and $L$ of a vertex outside the plane. Counting gives $\sum p=\sum p^2=\sum\ell=\sum\ell^2=\sum p\ell=2793$, so $p=\ell\in\{0,1\}$. The set $Z$ where $p=0$ has $3250-114-2793=343$ vertices. A vertex of $Z$ has a common neighbour with each of the $57$ points. These neighbours lie outside $L$ and $Z$, and are different since each has $p\le1$. So they are all its neighbours, and $Z$ is independent. Hence $Z\cup P$ and $Z\cup L$ are independent sets of size $400$ that share $343$ vertices.
+\end{proof}
+
+Under the same hypothesis the limit survives, in a weaker form, for sets that are not full.
+
+\begin{proposition}\label{prop:below}
+Suppose $\mu=\lambda+1$. Let $C$ and $D$ be independent sets with $|C|+|D|=2H-s$, and let $i=|C\cap D|$. Then
+\[
+(H-i)\bigl(\mu i-r(k-m)\bigr)\le rms .
+\]
+\end{proposition}
+\begin{proof}
+With $z$ as before, now over $n=v-2H+s+i$ vertices, $\sum(z-r)(z-r-1)\ge0$ because $z$ is an integer. By \eqref{eq:par} and $m=r+1$, the left side is $rms-(H-i)(\mu i-r(k-m))$.
+\end{proof}
+
+This excludes some range of $i$ when $s<k^2/(4\mu rm)$. In a Moore graph of degree $57$ it reads $(400-i)(i-343)\le56s$, and it excludes overlaps for every $s\le14$. For example, an independent set of size $399$ and one of size $400$ share at most $344$ vertices or exactly $399$. For general parameters the proof of Theorem~\ref{thm:overlap} gives $(H-i)(\mu i-r(k-m))\le s\bigl(k+(i-1)\mu\bigr)$ for $i>0$, which is weaker.
+
+\subsection{Cliques and graphs of larger diameter}
+
+Applied to the complement, Theorem~\ref{thm:overlap} says that two different cliques of size $1+k/m$ share at most $(m-1)(v-k-r-2)/(v-2k+\lambda)$ vertices. The easy bound here is $\mu/m$, and the theorem is stronger exactly when $(r+1)^2>v-k-1$. For the block graph of a $2$-$(n,R,1)$ design in which each point is on $K$ blocks this happens when $K>R^2-R+1$. In that range a classical theorem of Deza \cite{Dez74} on families of sets that meet in equally many points already describes such cliques completely, so we claim nothing new for them.
+
+For distance-regular graphs of diameter at least three there is no such law. Steiner triple systems on $n$ points attain the Hoffman bound in the Johnson graph $J(n,3)$, and Latin squares of order $n$ attain it in the Hamming graph $H(3,n)$. Two of either kind can differ in only four elements, by switching a Pasch configuration or a $2\times2$ subsquare, however large $n$ is. In these graphs the right lower bound comes from the supports of eigenfunctions \cite{KMP16}. What fails in the proof is the second moment: two vertices of a full set may have no common neighbour. In a strongly regular graph, eigenfunctions alone do not give Theorem~\ref{thm:overlap} either. In a generalized quadrangle of order $(s,s)$ with a regular pair of points there is an eigenfunction supported on $s+1$ vertices of each sign, while two ovoids differ in at least $2s$ points.
+
 \section{Related work and checks}
 
 We looked for an earlier version in the papers cited above, in the text of \cite{BVM22}, and by searching the web and the papers that cite \cite{GS18}. We found the first counting step in several places, but not Theorem~\ref{thm:main}. A related older result is that a partial ovoid of a generalized quadrangle of order $(s,t)$ with $st-\rho$ points, $0\le\rho<t/s$, extends to an ovoid \cite[2.7.1]{PT09}. There $H=st+1$ is an integer and the lines of the quadrangle are used.
 
-The idea came from a bound for a hypothetical Moore graph of degree $57$, where the same two counts limit a special set of pairwise nonadjacent vertices. For independent sets in general, Theorem~\ref{thm:main} says nothing about that graph, as $H=400$ is an integer.
+For Theorem~\ref{thm:overlap} we searched for bounds on the overlap of two ovoids, spreads, or sets attaining the Hoffman bound, and for trades in strongly regular graphs. We found results for particular families and the special case in Section~\ref{sec:two}, but not the general inequality. The proof is short, and it may be known.
+
+The idea came from a bound for a hypothetical Moore graph of degree $57$, where the same two counts limit a special set of pairwise nonadjacent vertices. On the size of independent sets in general, Theorem~\ref{thm:main} says nothing about that graph, as $H=400$ is an integer.
 
 The proof of Theorem~\ref{thm:main} does not use a computer. The program \texttt{check\_sets.py} recomputes the table for $v\le1300$, checks the displayed set of size $12$, and tests Lemma~\ref{lem:facts} and Proposition~\ref{prop:edges} on sets of vertices in three graphs. The program \texttt{families.py} expands the inequalities in Proposition~\ref{prop:fam}.
 
-Theorem~\ref{thm:main}, Proposition~\ref{prop:edges}, the limits for the six parameter sets in Section~\ref{sec:small} and those for both infinite families have been proved in Lean~4 with Mathlib, in the supplied file \texttt{lean/IndependentSets.lean}. The proof uses only Lean's three standard axioms. The feasibility conditions in Proposition~\ref{prop:fam}, the comparison with quadratic counting and the searches are not part of the Lean proof. The more general form in Proposition~\ref{prop:edges} was found while writing it.
+Theorem~\ref{thm:main}, Proposition~\ref{prop:edges}, the limits for the six parameter sets in Section~\ref{sec:small} and those for both infinite families have been proved in Lean~4 with Mathlib, in the supplied file \texttt{lean/IndependentSets.lean}. The proofs use only Lean's three standard axioms. Theorem~\ref{thm:overlap}, the degree-$57$ part of Corollary~\ref{cor:plane}, Proposition~\ref{prop:below} and the clique bound are proved in Lean in the folder \texttt{lean/CocliqueOverlap}. The feasibility conditions in Proposition~\ref{prop:fam}, the comparison with quadratic counting and the searches are not part of the Lean proof. The more general form in Proposition~\ref{prop:edges} was found while writing it.
 
 \begin{thebibliography}{99}
+\bibitem{Adm21} M.~Adm, R.~Bergen, F.~Ihringer, S.~Jaques, K.~Meagher, A.~Purdy and B.~Yang, \href{https://arxiv.org/abs/1705.02066}{Ovoids of generalized quadrangles of order $(q,q^2-q)$ and Delsarte cocliques in related strongly regular graphs}, \emph{J. Combin. Des.}, accepted; preprint, 2017.
 \bibitem{BR26} J.~Bamberg and J.~Rigg, \href{https://arxiv.org/abs/2606.19820}{On applications of the clique-adjacency polynomial to arbitrary finite graphs}, preprint, 2026.
 \bibitem{Bro} A.~E. Brouwer, \href{https://aeb.win.tue.nl/graphs/srg/srgtab.html}{Parameters of strongly regular graphs}, online table, consulted 2 January 2027.
 \bibitem{BVM22} A.~E. Brouwer and H.~Van~Maldeghem, \emph{Strongly Regular Graphs}, Cambridge University Press, 2022.
 \bibitem{Del73} P.~Delsarte, An algebraic approach to the association schemes of coding theory, \emph{Philips Res. Rep. Suppl.} 10 (1973).
+\bibitem{Dez74} M.~Deza, Solution d'un probl\`eme de Erd\H{o}s--Lov\'asz, \emph{J. Combin. Theory Ser. B} 16 (1974), 166--167.
 \bibitem{Eva22} R.~J. Evans, \href{https://arxiv.org/abs/2202.03700}{Bounds for regular induced subgraphs of strongly regular graphs}, preprint, 2022.
 \bibitem{GKP21} G.~R.~W. Greaves, J.~H. Koolen and J.~Park, \href{https://arxiv.org/abs/2012.09391}{Improving the Delsarte bound}, preprint, 2020.
 \bibitem{GS18} G.~R.~W. Greaves and L.~H. Soicher, \href{https://arxiv.org/abs/1604.08299}{On the clique number of a strongly regular graph}, \emph{Electron. J. Combin.} 25(4) (2018), P4.15.
 \bibitem{Hae21} W.~H. Haemers, \href{https://arxiv.org/abs/2102.05529}{Hoffman's ratio bound}, \emph{Linear Algebra Appl.} 617 (2021), 215--219.
+\bibitem{KMP16} D.~S. Krotov, I.~Yu. Mogilnykh and V.~N. Potapov, \href{https://arxiv.org/abs/1412.3792}{To the theory of $q$-ary Steiner and other-type trades}, \emph{Discrete Math.} 339 (2016), 1150--1157.
 \bibitem{PT09} S.~E. Payne and J.~A. Thas, \emph{Finite Generalized Quadrangles}, 2nd ed., European Mathematical Society, 2009.
 \bibitem{Soi10} L.~H. Soicher, More on block intersection polynomials and new applications to graphs and block designs, \emph{J. Combin. Theory Ser. A} 117 (2010), 799--809.
 \bibitem{Soi15} L.~H. Soicher, \href{https://arxiv.org/abs/1503.02746}{On cliques in edge-regular graphs}, \emph{J. Algebra} 421 (2015), 260--267.
