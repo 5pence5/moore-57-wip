@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Cops on vertex-transitive graphs},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 48}
+\fancyhead[R]{\small\sffamily\color{ink}Cops on vertex-transitive graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Nc}[1]{N[#1]}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\no}{n^{O(\sqrt g)}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Cops on vertex-transitive graphs\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+The proof is checked in Lean, apart from one published theorem that it assumes. It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We show that $n^{1/2+o(1)}$ cops can catch the robber on every connected vertex-transitive graph with $n$ vertices. In particular this holds for every connected Cayley graph of every finite group. Up to the $o(1)$ it is the bound in Meyniel's conjecture. For abelian groups $O(\sqrt n)$ was known. For vertex-transitive graphs of small degree and diameter we found no earlier bound better than the one for all graphs, $n^{2/3+o(1)}$. The proof uses the theorem of Tessera and Tointon on vertex-transitive graphs of large diameter, and builds on the interception method of Erde and Geneson.
+\end{abstract}
+
+\section{The result}
+
+The rules are as usual: the cops choose vertices, then the robber chooses one, then the sides take turns, cops first, each piece staying or moving along an edge. The cop number $c(\Gamma)$ is the least number of cops that can always catch the robber. Meyniel conjectured $c(\Gamma)=O(\sqrt n)$ for connected graphs with $n$ vertices.
+
+\begin{theorem}\label{thm:main}
+For every $\eps>0$ there is an $n_0$ such that $c(\Gamma)\le n^{1/2+\eps}$ for every connected vertex-transitive graph $\Gamma$ with $n\ge n_0$ vertices.
+\end{theorem}
+
+Bradshaw \cite{B} and Bradshaw, Hosseini and Turcotte \cite{BHT} proved $O(\sqrt n)$ for Cayley graphs of abelian groups. For all connected graphs Erde \cite{E} proved
+\begin{equation}\label{eq:erde}
+c(\Gamma)=O\bigl(\operatorname{diam}(\Gamma)\,\sqrt n\,\ln^2n\bigr),
+\end{equation}
+and Geneson \cite{G} has $n^{2/3+o(1)}$. For vertex-transitive graphs of degree $m$, Bonato, Cushman and Marbach \cite{BCM} proved $c(\Gamma)=O(n\ln d/d)$ with $d=m\operatorname{diam}(\Gamma)$, which is stronger than Theorem~\ref{thm:main} when $d$ is much larger than $\sqrt n$. Biswas and Saha \cite{BS} proved $2\sqrt n\log n$ for Cayley graphs whose connection set is closed under conjugation.
+
+\subsection{Idea}
+By \eqref{eq:erde} we may assume that the diameter $Q$ is at least a small power of $n$. Then $\Gamma$ is, up to fibres of diameter about $\sqrt Q$, like a graph of an almost abelian group \cite{TT}. In an abelian group a cop can copy the robber's moves and so keep a fixed offset. We use this to bring groups of cops to every offset that matters, including the offset in the direction in which the robber is about to go. So at some moment one group stands close to where the robber will be after a time $\Lambda\approx\sqrt Q$ (Section~\ref{sec:tokens}). From there on the game is local. It lasts for time $\Lambda$ and takes about $\Lambda\sqrt{n/Q}\approx\sqrt n$ cops (Sections \ref{sec:stage} and \ref{sec:ladder}).
+
+The local game needs the gain found by Geneson \cite{G}. Cops who follow the robber's trail force it to run almost straight at every scale, or else they get ahead of it. An almost straight runner is easier to guess. In a vertex-transitive graph all balls of one radius have the same size, and this makes the argument much shorter than for general graphs.
+
+\subsection{Conventions}
+$\beta(s)$ is the number of vertices in a ball of radius $s$ in $\Gamma$, where $s\ge0$ need not be an integer, and $\ell=\ln n$. A \emph{walk} is a sequence of vertices in which consecutive ones are equal or adjacent. $R_t$ is the robber's position after its $t$-th move, and the position of a cop at time $t$ may depend on $R_0,\dots,R_{t-1}$ only. If a cop at time $t$ is at distance at most one from $R_t$, it captures the robber. We fix a small $g>0$ and let $n$ be large in terms of $g$. Constants $C,c>0$ are absolute. We write $\no$ for a factor $n^{C\sqrt g}$. Powers of $\ell$ with exponent $O(1/g)$ are smaller than that, and so are constants that depend on $g$.
+
+\begin{lemma}\label{lem:vol}
+$\beta(s)\le 4ns/Q$ for $s\ge1$, where $Q=\operatorname{diam}\Gamma\ge1$.
+\end{lemma}
+\begin{proof}
+If $s\ge Q/4$ this is clear. Otherwise take vertices on a shortest path of length $Q$ at mutual distances at least $2s+1$. There are at least $Q/(2s+1)\ge Q/(4s)$ of them, and the balls of radius $s$ around them are disjoint.
+\end{proof}
+
+For $r\ge1$ fix a maximal set of vertices with mutual distances greater than $r$, and let $\varphi_r(v)$ be a nearest member of it to $v$. Then $d(v,\varphi_r(v))\le r$. Balls of radius $r/2$ around the members are disjoint. So if $U$ is a set of vertices, $\varphi_r$ takes at most $|U'|/\beta(r/2)$ values on $U$, where $U'$ is the set of vertices within $2r$ of $U$. Put $\varphi_0(v)=v$.
+
+\section{One step of guessing}\label{sec:stage}
+
+\subsection{The guessing chain}
+Let $R$ be a random walk of the robber with a known law. Let $P_{-1}=R_0$ and $P_k=(R_0,R_{\rho_0},\dots,R_{\rho_k})$ for given times $\rho_0<\rho_1<\cdots$, and let $Z_0,Z_1,\dots$ be random vertices that depend on $R$ only. For a number $b$ the cop makes guesses $Y_0,Y_1,\dots$, where $Y_k$ is a guess for $Z_{b-k}$ that uses only $P_{k-1}$. First $Y_0$ has the law of $Z_b$ given $P_{-1}$. Given $Y_k=y$, the next guess $Y_{k+1}$ has the law of $Z_{b-k-1}$ given $P_k$ and $Z_{b-k}=y$. If this condition is impossible, $Y_{k+1}=y$.
+
+\begin{lemma}[after Erde \cite{E}]\label{lem:chain}
+Let $\mu(R)$ be the conditional probability, given $R$, that $Y_\kappa=Z_{b-\kappa}$. Then
+\[
+\E\ln\frac1{\mu(R)}\le\sum_{k<\kappa}I(R_{\rho_k};Z_{b-k}\mid P_{k-1})+H(Z_{b-\kappa}\mid P_{\kappa-1}) .
+\]
+\end{lemma}
+\begin{proof}
+Let $\Phi_k$ be the average relative entropy of the law of $Z_{b-k}$ given $P_{k-1}$ with respect to the law of $Y_k$ given $P_{k-1}$. Then $\Phi_0=0$. When $R_{\rho_k}$ is revealed, the first law changes and the second does not. This adds exactly $I(R_{\rho_k};Z_{b-k}\mid P_{k-1})$. Then the same transition is applied to both laws, which does not increase the relative entropy. So $\Phi_\kappa$ is at most the sum. Revealing $Z_{b-\kappa}$ itself adds $H(Z_{b-\kappa}\mid P_{\kappa-1})$.
+\end{proof}
+
+\subsection{Close and ahead}
+Put $\lambda=\lceil100\ell\rceil$. For $r\ge1$ let $\Lambda(r)=\lambda r$. We say that a cop at $x$ is \emph{$r$-ahead} at time $t$ if $d(x,R_{t+\Lambda(r)})\le r$. Nobody knows this at time $t$.
+
+Let $\mathcal W$ be a set of walks of length $\Lambda(r)$. We write $p(r;\mathcal W)\ge p$ if for every $x$ there is a random strategy for one cop, starting at $x$ at time $t$, which catches each walk $(R_t,\dots,R_{t+\Lambda(r)})$ in $\mathcal W$ with $d(x,R_{t+\Lambda(r)})\le r$ with probability at least $p$. By the minimax theorem for finite games it is enough to have, for each law on these walks, a strategy that catches with probability at least $p$ on average.
+
+A walk is \emph{$w$-straight} if $d(R_t,R_{t+j})\ge j-w$ for all $j\le\Lambda(r)$. With $w=\Lambda(r)$ this says nothing.
+
+\begin{lemma}[first step]\label{lem:first}
+If $r\ge \ell$ then $p(r;\text{all walks})\ge c\,\beta(2\Lambda(r))^{-1/2}$.
+\end{lemma}
+
+\begin{lemma}[general step]\label{lem:step}
+Let $r'\ge1$, $r\ge \ell^3r'$ and $3\Lambda(r')\le w\le\Lambda(r)$. Let $\mathcal W$ be a set of $w$-straight walks of length $\Lambda(r)$, and let $\mathcal W'$ contain all their pieces of length $\Lambda(r')$. Then
+\[
+p(r;\mathcal W)\ \ge\ c\;p(r';\mathcal W')\,\Bigl(\frac{\Lambda(r)}{w}\Bigr)^{1/2}\frac{\beta(r'/2)}{\bigl(\beta(2\Lambda(r))\,\beta(3\Lambda(r'))\bigr)^{1/2}} .
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:step}]
+Let $t=0$ and $W=\Lambda(r)$. Fix $x$ and a law on walks $R$ in $\mathcal W$ with $d(x,R_W)\le r$. Put $a=\Lambda(r')$, $B=\lceil4r'\ell\rceil+2$ and $h=B-2r'-1$. So $h\ge(1-1/\ell)B$ for large $n$. Let
+\[
+W=v+a+Mh,\qquad v\ge W/2+r+r'+1,
+\]
+with $M$ as large as possible. As $a\le W/50$, $r\le W/100\ell$ and $B\le 7r'\ell\le W/\ell^{2}$, we have $W/3\le Mh\le W/2$ and $M\ge\ell$.
+
+\emph{Times.} For $0\le j\le M$ let $c_j=v+a+jh$ and $Z_j=\varphi_{r'}(R_{c_j})$. So $c_M=W$ and $d(Z_M,x)\le r+r'$. Fix a shortest path from each possible $Z_M$ to $x$, and let $Z_{M+1},Z_{M+2},\dots$ be its points after $h,2h,\dots$ steps, until $Z_j=x$ for $j\ge M+D$, where $D\le(r+r')/h+1$. Let $\rho_k=v+kB$. The cop uses the chain of Section 2.1 and wants to be at $Y_k$ at time $\rho_k$.
+
+\emph{The moves are possible.} $Y_k$ is known after time $\rho_{k-1}$, and $Y_{k-1}$, $Y_k$ are possible values of $Z_{j+1}$ and $Z_j$ for one and the same walk. So their distance is at most $h+2r'=B-1$. At the start the cop has the time $v-1$ to go from $x$ to $Y_0$. For $b\le M$ we have $d(x,Z_b)\le r+(W-c_b)+r'\le r+r'+W-v-a\le v-1$, and for $b>M$ the distance is at most $r+r'$.
+
+\emph{Ends.} For given $b$ the chain stops at the largest $\kappa$ with $\kappa B\le(b-\kappa)h$. The cop then is at $Y_\kappa$ at time $\rho_\kappa$. Let $j=b-\kappa$. If $Y_\kappa=Z_j$, then this vertex is within $r'$ of $R_{c_j}$, and $c_j-\rho_\kappa=a+jh-\kappa B\ge a$. The cop waits until time $c_j-a$. At that time it is $r'$-ahead, and it uses a random strategy that catches the next piece of the walk with probability at least $p(r';\mathcal W')$. Let $b$ run through all values for which $j\le M$. These are $0\le b<J$ with $J\ge M(1+h/B)\ge M(2-1/\ell)$.
+
+\emph{Cost.} By Lemma~\ref{lem:chain} the average over $b$ of $\E\ln(1/\mu_b(R))$ is at most $1/J$ times the sum over all $b<J$ of the right side there. Collect the terms that belong to the same $j$. The term with $R_{\rho_k}$ and $Z_j$ occurs, for $b=j+k$, exactly if $(k+1)B\le(j-1)h$, that is for $k<K_j$ with $K_j=\lfloor(j-1)h/B\rfloor$ (and $K_0=0$). For fixed $j$ these terms add up to
+\[
+H(Z_j\mid P_{-1})-H(Z_j\mid P_{K_j-1}).
+\]
+The chain ends with $Z_j$ for $b=j+k$ only if $k\in\{K_j,K_j+1\}$, so for at most two $b$. Each time this costs at most $H(Z_j\mid P_{K_j-1})$, because knowing more lowers the entropy. So all terms for one $j\le M$ are at most
+\[
+H(Z_j\mid R_0)+H(Z_j\mid P_{K_j-1}).
+\]
+If $K_j\ge1$, the vertex $R_{\rho_{K_j-1}}$ is known, and it is at distance at most $c_j-\rho_{K_j-1}\le a+4B\le \frac32a$ from $R_{c_j}$. So the last term is at most $\ln(\beta(3a)/\beta(r'/2))$. There are at most three $j$ with $K_j=0$, and for these we use $\ln n$.
+
+For the first term we use straightness. We have $c_j-w\le d(R_0,R_{c_j})\le c_j$. Let $S_j$ be the number of vertices $y$ with $c_j-w-2r'\le d(R_0,y)\le c_j+2r'$. It does not depend on $R_0$, because $\Gamma$ is vertex-transitive. So $H(Z_j\mid R_0)\le\ln(S_j/\beta(r'/2))$. Each $y$ is counted for at most $2(w+2r')/h+1\le Cw/h$ values of $j$, and it is at distance at most $2W$ from $R_0$. So
+\[
+\frac1{M+1}\sum_{j=0}^M S_j\le \frac{Cw}{Mh}\,\beta(2W)\le\frac{Cw}{W}\,\beta(2W).
+\]
+The logarithm is concave, so the average of $\ln S_j$ is at most the logarithm of the right side. For $M<j<M+D$ there are only terms of the first kind, and they add up to at most $H(Z_j\mid R_0)\le\ln n$. For $j\ge M+D$ there is no cost. Altogether the average over $b$ is at most
+\[
+\frac{M+1}{J}\ln\Bigl(\frac{Cw}{W}\cdot\frac{\beta(2W)\,\beta(3a)}{\beta(r'/2)^2}\Bigr)+\frac{(D+3)\ell}{J}.
+\]
+Here $D/J\le C(r+r'+h)/W\le C/\ell$ and $M\ge\ell$, so the last summand is at most $C$. The logarithm is at most $C\ell$ in absolute value, and $(M+1)/J=\frac12+O(1/\ell)$. So the average is at most $\frac12\ln(\cdot)+C$. Choose $b$ with at most the average. By Jensen's inequality $\E\mu_b(R)\ge\exp(-\E\ln(1/\mu_b(R)))$. Multiply by $p(r';\mathcal W')$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:first}]
+We use the same plan with $r'=0$, $a=0$ and $B=h=1$, and with a different end. Let $W=\Lambda(r)=v+M$ with $v=\lceil W/2\rceil+r+1$, so that $M\ge W/3$. Let $c_j=\rho_j=v+j$ and $Z_j=R_{v+j}$ for $j\le M$, and continue on a shortest path to $x$ for $j>M$, with $D\le r$. Then $Y_{k+1}$ is equal or adjacent to $Y_k$, and $d(x,Y_0)\le r+W-v\le v-1$. So the cop can be at $Y_k$ at time $\rho_k$.
+
+Use all $b$ with $0\le b<2M$, and stop at the first $\kappa$ with $b-\kappa\le\kappa-1$. Then $\kappa\le M$ and $j=b-\kappa\in\{\kappa-1,\kappa-2\}$, so $Z_j$ is part of $P_{\kappa-1}$ and the last term in Lemma~\ref{lem:chain} is $0$. If $Y_\kappa=Z_j$ and $j=\kappa-1$, the cop is at time $\rho_\kappa$ where the robber was one step before, and captures it. If $j=\kappa-2$, let the cop stop at $Y_{\kappa-1}$ instead, which was a guess for $Z_{\kappa-1}=R_{\rho_{\kappa-1}}$, and stay there. At time $\rho_\kappa$ it is where the robber was one step before. The cost is then the relative entropy after $R_{\rho_{\kappa-1}}$ has been revealed, which is again the sum of the information terms with $k<\kappa$.
+
+Each term that occurs has $k\le j$. So for fixed $j\le M$ the terms add up to at most $H(Z_j\mid R_0)\le\ln\beta(W)$. For $M<j<M+D$ they add up to at most $\ell$, and for larger $j$ to $0$. The average over the $2M$ values of $b$ is at most
+\[
+\frac{(M+1)\ln\beta(W)+r\ell}{2M}\le\tfrac12\ln\beta(W)+C,
+\]
+because $M\ge W/3\ge33r\ell$. Now use Jensen's inequality as before.
+\end{proof}
+
+\section{Getting ahead}\label{sec:tokens}
+
+We use the following part of a theorem of Tessera and Tointon. In particular it applies when $Q\ge n^\delta$ and $n$ is large. It rests on the structure theorem for approximate groups of Breuillard, Green and Tao.
+
+\begin{theorem}[{\cite[Corollary 2.5]{TT}}]\label{thm:tt}
+Let $\delta,g>0$. There are numbers $n_0$ and $I_0$ such that the following holds if $Q=\operatorname{diam}\Gamma\ge n_0$ and $Q\ge(n/\beta(1))^\delta$. There is a normal subgroup $H$ of $G=\operatorname{Aut}\Gamma$ whose orbits have diameter at most $L=Q^{1/2+g}$ in $\Gamma$, such that the group which $G$ induces on the quotient graph $\Gamma/H$ has an abelian subgroup of index at most $I_0$.
+\end{theorem}
+
+The vertices of $\Gamma/H$ are the $H$-orbits, and two are adjacent if some of their elements are. Write $\bar y$ for the orbit of $y$, and $d$ also for the distance in $\Gamma/H$. If $\bar y$ and $\bar y'$ are adjacent, then $y$ is adjacent to some vertex in $\bar y'$, because $H$ acts by automorphisms. So every walk in $\Gamma/H$ from $\bar y$ lifts to a walk of the same length in $\Gamma$ from $y$, and
+\begin{equation}\label{eq:lift}
+d(\bar y,\bar y')\le d(y,y')\le d(\bar y,\bar y')+L .
+\end{equation}
+
+The abelian subgroup contains a normal abelian subgroup $A$ of index at most $I=I_0!$. The induced group is transitive on $\Gamma/H$, so $A$ has at most $I$ orbits there. The quotient by $A$ is connected, and each edge of it lifts to an edge at any given vertex of $\Gamma/H$. So we can lift a spanning tree of the quotient to a tree in $\Gamma/H$. Its vertices $o_k$, one in each $A$-orbit, satisfy $d(o_k,o_{k'})\le I$. It follows that each vertex of $\Gamma/H$ is within $I$ of each $A$-orbit. For $\alpha\in A$ put $|\alpha|=d(o_1,\alpha o_1)$. Then
+\begin{equation}\label{eq:disp}
+d(u,\alpha u)\le|\alpha|+2I\quad\text{for all }u\in\Gamma/H .
+\end{equation}
+Indeed there is a $\gamma\in A$ with $d(u,\gamma o_1)\le I$, and $d(\gamma o_1,\alpha\gamma o_1)=|\alpha|$ as $A$ is abelian. In the same way $|\alpha\alpha'|\le|\alpha|+|\alpha'|$.
+
+\begin{lemma}\label{lem:tokens}
+Let $r\ge\max(8L,200I)$. There is a number $F\le C I^3\bigl(\beta(3\Lambda(r))/\beta(r/16)\bigr)^2$ such that for every $N$ the following holds. With $FN$ cops, the cops can reach a time $t$ such that, whatever the robber does later, some $N$ of them stand together at a vertex that is $r$-ahead at time $t$.
+\end{lemma}
+\begin{proof}
+Divide time into blocks of $r$ steps. (If $r$ is not an integer, use $\lfloor r\rfloor$.)
+
+\emph{Holding an offset.} A cop has \emph{offset} $\alpha\in A$ at time $t$ if it is at a vertex over $\alpha\bar R_{t-2r}$. If the robber went from $\bar R_{t-2r}$ to $\bar R_{t-2r+1}$, then $\alpha\bar R_{t-2r}$ and $\alpha\bar R_{t-2r+1}$ are equal or adjacent. So the cop can keep its offset for ever.
+
+\emph{Changing it.} Because of the delay $2r$, a cop knows at the start of a block how the robber moves in the corresponding block, from $u=\bar R_s$ to $u'=\bar R_{s+r}$. Let $u=\gamma o_k$ and $u'=\gamma'o_{k'}$ with $\gamma,\gamma'\in A$. Then $|\gamma'\gamma^{-1}|\le r+4I$ by \eqref{eq:disp} and the choice of the $o_k$. Let $X\subset A$ be maximal such that $|\xi|\le r+4I$ for $\xi\in X$ and $|\xi\xi'^{-1}|>r/8$ for different $\xi,\xi'\in X$. So $\gamma'\gamma^{-1}=\xi\eta$ with $\xi\in X$ and $|\eta|\le r/8$. We call $(k,k',\xi)$ the \emph{type} of the block. Now let a cop have offset $\alpha$ at the start, and let $\zeta\in A$ with $|\zeta|\le r/4$. During the block the cop can change its offset to $\alpha\xi^{-1}\zeta$, because
+\[
+d(\alpha\gamma o_k,\ \alpha\xi^{-1}\zeta\gamma'o_{k'})=d(o_k,\zeta\eta o_{k'})\le|\zeta|+|\eta|+3I\le r .
+\]
+Here we used again that $A$ is abelian.
+
+\emph{Reaching a target.} Every $\omega\in A$ is a product of $U=\lceil 16Q/r\rceil$ elements $\zeta$ of $A$ with $|\zeta|\le r/4$: take a shortest path from $o_1$ to $\omega o_1$, mark a point after each $r/16$ steps or a little less, and replace it by a point $\gamma o_1$ within distance $I$. (If $r\ge16Q$ then $U=1$ is enough.) Consider a cop with offset $\alpha_0$, a type $\tau=(k,k',\xi)$ and a target $\alpha\in A$. In the first $U$ blocks of type $\tau$ the cop changes its offset as above, with elements $\zeta$ whose product is $\alpha\alpha_0^{-1}\xi^U$. In all other blocks it holds its offset. So after $U$ blocks of type $\tau$ it has offset $\alpha$, and then it keeps it.
+
+\emph{All targets.} Let $Z\subset A$ be maximal with $|\alpha|\le\Lambda(r)+2r+4I$ for $\alpha\in Z$ and $|\alpha\alpha'^{-1}|>r/8$ for different $\alpha,\alpha'\in Z$. At the start put, for each $k$, each type $\tau$ and each $\alpha\in Z$, $N$ cops at one vertex over $o_k$. The robber chooses $R_0$, in the $A$-orbit of some $o_k$. The cops over this $o_k$ wait until time $2r$, and then they have an offset. The number of types is finite. So after finitely many blocks, whatever the robber does, some type has occurred $U$ times. Then for this type $\tau$ and every $\alpha\in Z$ there are $N$ cops together with offset $\alpha$. The number of blocks needed is at most the number of types times $U$. So $t$ can be fixed in advance.
+
+Let $y=R_{t+\Lambda(r)}$, and $u=\bar R_{t-2r}$. Then $d(u,\bar y)\le\Lambda(r)+2r$, and $\bar y$ is within $I$ of some $\omega u$ with $\omega\in A$. By \eqref{eq:disp}, applied to $u$ in place of $o_1$, we get $|\omega|\le\Lambda(r)+2r+3I$. Choose $\alpha\in Z$ with $|\omega\alpha^{-1}|\le r/8$. By \eqref{eq:lift} and \eqref{eq:disp} the cops with offset $\alpha$ are at distance at most $r/8+3I+L\le r$ from $y$.
+
+\emph{Counting.} The vertices $\alpha o_1$ with $\alpha\in Z$ have mutual distances greater than $r/8$. By \eqref{eq:lift} we can lift them to vertices of $\Gamma$ with mutual distances greater than $r/8$ in a ball of radius $\Lambda(r)+2r+4I$. So $|Z|\le\beta(3\Lambda(r))/\beta(r/16)$, and the same bound holds for $|X|$. There are at most $I$ values of $k$ and $I^2|X|$ types.
+\end{proof}
+
+\section{The end of the proof}\label{sec:ladder}
+
+\subsection{Reserves}
+Let $e\ge1$, and let $\Gamma^e$ be the graph on the same vertices in which two are adjacent if their distance in $\Gamma$ is at most $e$. It is again vertex-transitive, and its diameter is $\lceil Q/e\rceil$.
+
+\begin{lemma}[compare \cite{G}]\label{lem:reserve}
+With $c(\Gamma^e)+M$ cops the cops can reach a position from which $M$ of them stay within distance $2e$ of the robber for ever.
+\end{lemma}
+\begin{proof}
+Use $c(\Gamma^e)$ free cops. Let them walk to the first positions of a winning strategy on $\Gamma^e$. Then look at the robber only after every $e$ steps. This is a robber on $\Gamma^e$, and a move on $\Gamma^e$ can be made in $e$ steps. The winning cop reaches the vertex where the robber was when this move on $\Gamma^e$ began. So at some time one of these cops is where the robber was $e$ steps before. It then follows the robber's trail, always $e$ steps behind. Repeat this with the other cops, $M$ times.
+\end{proof}
+
+\subsection{Scales}
+Let $g>0$ be small, $\delta=20g$, and assume $Q\ge n^\delta$. Let $L=Q^{1/2+g}$.
+
+\begin{lemma}\label{lem:scales}
+For $n$ large, every interval $[s,sn^g]$ with $s\ge n^{g}$ contains an $r$ with $\beta(4\Lambda(r))\le \ell^{C/g}\,\beta(r/16)$.
+\end{lemma}
+\begin{proof}
+Take $r=16s(10^5\ell)^i$ for $0\le i<cg\ell/\ln\ell$. The intervals $[r/16,4\Lambda(r)]$ are disjoint. So the product of the quotients $\beta(4\Lambda(r))/\beta(r/16)$ is at most $n=e^\ell$, and one of them is at most $\exp(C\ln\ell/g)$.
+\end{proof}
+
+Choose $r_m\in[L n^g,L n^{2g}]$, and $r_i\in[n^{(2i+1)g},n^{(2i+2)g}]$ for $i=0,1,\dots,m-1$, all as in Lemma~\ref{lem:scales}. Here $m$ is the least number with $n^{(2m+3)g}>Ln^g$; then $1\le m\le1/g$ and $n^{g/2}\le r_i/r_{i-1}\le n^{6g}$ for $1\le i\le m$. Put $\Lambda_i=\Lambda(r_i)$ and $T=\Lambda_m$. So
+\begin{equation}\label{eq:T}
+T\le Q^{1/2}\,n^{4g}.
+\end{equation}
+We call $i\in\{1,\dots,m\}$ \emph{good} if $\beta(4\Lambda_i)\le n^{\sqrt g}\beta(r_{i-1}/16)$. The product of $\beta(4\Lambda_i)/\beta(r_{i-1}/16)$ over all $i$ is at most $n\,\ell^{C/g^2}$ by the choice of the $r_i$. So at most $2/\sqrt g$ of the $i$ are not good.
+
+Let $w_i=3\Lambda_{i-1}$ if $i$ is good, and $w_i=\Lambda_i$ otherwise. We say that a walk is \emph{straight at scale $i$} if each of its pieces $(R_t,\dots,R_{t+j})$ with $j\le\Lambda_i$ satisfies $d(R_t,R_{t+j})\ge j-w_i$. If $i$ is not good, this is always so. Let $\mathcal W_i$ be the set of walks of length $\Lambda_i$ that are straight at the scales $1,\dots,i$.
+
+\begin{lemma}\label{lem:ladder}
+$p(r_i;\mathcal W_i)\ge n^{-C\sqrt g}\,\bigl(r_i/\beta(r_i)\bigr)^{1/2}$ for $0\le i\le m$.
+\end{lemma}
+\begin{proof}
+Put $\pi_i=p(r_i;\mathcal W_i)\,\beta(r_i)^{1/2}$. By Lemma~\ref{lem:first} and the choice of $r_0\le n^{2g}$ we have $\pi_0\ge\ell^{-C/g}\ge n^{-2g}r_0^{1/2}$. For $i\ge1$ use Lemma~\ref{lem:step} with $r'=r_{i-1}$ and $w=w_i$. By the choice of the scales all quotients of values of $\beta$ that belong to one scale are at most $\ell^{C/g}$. So
+\[
+\pi_i\ge\ell^{-C/g}\,(\Lambda_i/w_i)^{1/2}\,\pi_{i-1}.
+\]
+If $i$ is good then $\Lambda_i/w_i=r_i/3r_{i-1}$, up to rounding. Otherwise it is $1\ge n^{-6g}r_i/r_{i-1}$. Multiply these inequalities. The powers of $\ell$ give at most $\ell^{C/g^2}$, and the at most $2/\sqrt g$ scales that are not good give at most $n^{6\sqrt g}$.
+\end{proof}
+
+Let $N_i=\lceil3\Lambda_i\ell/p(r_i;\mathcal W_i)\rceil$. There are at most $n^{\Lambda_i+1}$ walks of length $\Lambda_i$. If $N_i$ cops use independent random strategies from a vertex $x$ at time $t$, a given walk in $\mathcal W_i$ that ends within $r_i$ of $x$ escapes with probability at most $e^{-3\Lambda_i\ell}$. So for some fixed choice none escapes. Hence $N_i$ cops together at a vertex that is $r_i$-ahead at time $t$ capture the robber by time $t+\Lambda_i$, if its walk in this time is straight at the scales $1,\dots,i$. By Lemma~\ref{lem:ladder}
+\begin{equation}\label{eq:N}
+N_i\le n^{C\sqrt g}\,\bigl(r_i\beta(r_i)\bigr)^{1/2}.
+\end{equation}
+
+\subsection{The last $T$ steps}
+\begin{proposition}\label{prop:main}
+If $Q\ge n^{20g}$ and $n$ is large in terms of $g$, then $c(\Gamma)\le c(\Gamma^e)+n^{1/2+C\sqrt g}$ with $e=\lfloor n^{g/2}\rfloor$.
+\end{proposition}
+\begin{proof}
+First the cops collect reserves that stay within $2e$ of the robber. Their number $M$ is fixed below. Other cops then play as in Lemma~\ref{lem:tokens} with $r=r_m$ and $N=N_m$. Let the time $t$ of that lemma be time $0$ of a new count. So $N_m$ cops are $r_m$-ahead at time $0$, and they capture the robber by time $T$ if its walk $(R_0,\dots,R_T)$ is straight at all scales.
+
+For each good $i$ we also do the following. Put $q=r_{i-1}$ (we leave out the rounding). For all multiples $t_0<s_0$ of $q$ in $[0,T]$ with $s_0-t_0\le\Lambda_i$, and each value $y$ of $\varphi_q$ on the ball of radius $\Lambda_i$ around $R_{t_0}$, we send $N_{i-1}$ reserves from near $R_{t_0}$ to $y$ when the robber is at $R_{t_0}$. Those who are at $y$ by time $s_0-\Lambda(q)$ then play as an $N_{i-1}$-group at $y$ that is $q$-ahead.
+
+Suppose that the walk is not straight at some scale, and let $i$ be the least such scale. Then $i$ is good, and there is a piece $(R_t,\dots,R_{t+j})$ with $j\le\Lambda_i$ and $d(R_t,R_{t+j})<j-3\Lambda(q)$. Let $t_0$ be $t$ rounded up and $s_0$ be $t+j$ rounded down to multiples of $q$. Then $s_0-t_0>j-2q$ and
+\[
+d(R_{t_0},R_{s_0})\le d(R_t,R_{t+j})+2q<(s_0-t_0)-3\Lambda(q)+4q .
+\]
+In particular $s_0>t_0$. Let $y=\varphi_q(R_{s_0})$. The reserves sent to $y$ arrive at the latest at time
+\[
+t_0+2e+2+d(R_{t_0},R_{s_0})+q\le s_0-3\Lambda(q)+6q\le s_0-\Lambda(q).
+\]
+At time $s_0-\Lambda(q)$ they are at $y$, at distance at most $q$ from $R_{s_0}$. So they are $q$-ahead. In the next $\Lambda(q)$ steps the walk is straight at the scales $1,\dots,i-1$, and they capture the robber.
+
+It remains to count. By Lemma~\ref{lem:tokens} the cops of the first kind number at most $\ell^{C/g}C_gN_m$, where $C_g$ depends on $g$ only. By \eqref{eq:N}, Lemma~\ref{lem:vol} and \eqref{eq:T} this is at most
+\[
+n^{C\sqrt g}\,(r_m\beta(r_m))^{1/2}\le n^{C\sqrt g}\,r_m(4n/Q)^{1/2}\le n^{1/2+C\sqrt g}.
+\]
+For a good $i$ there are at most $T/q+1$ values of $t_0$ and $\Lambda_i/q\le n^{7g}$ values of $s_0$ for each. The number of values $y$ is at most $\beta(2\Lambda_i)/\beta(q/2)\le n^{\sqrt g}$. So the reserves for this $i$ number at most
+\[
+n^{C\sqrt g}\,\frac Tq\,(q\beta(q))^{1/2}= n^{C\sqrt g}\,T\Bigl(\frac{\beta(q)}q\Bigr)^{1/2}\le n^{C\sqrt g}\,T\Bigl(\frac{4n}Q\Bigr)^{1/2}\le n^{1/2+C\sqrt g}.
+\]
+There are at most $1/g$ values of $i$. Let $M$ be the sum of these numbers, and use Lemma~\ref{lem:reserve}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use Proposition~\ref{prop:main} for $\Gamma$, for $\Gamma^e$, for $(\Gamma^e)^e$, and so on, as long as the diameter is at least $n^{20g}$. Each step divides the diameter by about $n^{g/2}$. So there are at most $3/g$ steps, and they cost at most $n^{1/2+C\sqrt g}$ cops together. For the last graph \eqref{eq:erde} gives at most $n^{1/2+21g}$. Since $g$ was arbitrary, the theorem follows.
+\end{proof}
+
+\section{What was checked, and what is left}
+
+The whole proof has been checked in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, with one assumption: Theorem~\ref{thm:tt}, which is published and which we have not checked ourselves. In Lean it is a hypothesis of the main theorem. It is used there in the form that $\operatorname{Aut}\Gamma/H$ has an abelian subgroup of bounded index. A slightly stronger form of \eqref{eq:erde} is also proved in Lean \cite{P}. The Lean proof differs from the text in one point. It takes a large constant for $\lambda$ in place of $\lceil100\ell\rceil$, and allows each scale to lose a small power of $n$. The constant $n_0$ is not explicit, because the one in Theorem~\ref{thm:tt} is not.
+
+Vertex-transitivity is used in three ways. All balls of a given radius have the same size, so each scale costs the same everywhere. Large diameter gives the volume bound of Lemma~\ref{lem:vol} at every vertex. And the structure theorem gives cops who are ahead of the robber. Is there another way to get cops ahead in a general graph of large diameter? This is where the exponent $2/3$ comes from in \cite{G}: shortest paths are guarded, at a cost of $n/Q$ cops, to bring the diameter down to $Q$, and then the game on a graph of diameter $Q$ costs about $\sqrt{nQ}$.
+
+\begin{thebibliography}{99}
+\bibitem{B} P.~Bradshaw, A proof of the Meyniel conjecture for abelian Cayley graphs, \emph{Discrete Math.} 343 (2020), 111546.
+\bibitem{BCM} A.~Bonato, R.~Cushman and T.~G. Marbach, \href{https://arxiv.org/abs/2201.08719}{On Meyniel extremal families of graphs}, preprint, 2022.
+\bibitem{BS} A.~Biswas and J.~P. Saha, \href{https://arxiv.org/abs/2303.05381}{On the cop number and the weak Meyniel conjecture for algebraic graphs}, preprint, 2023.
+\bibitem{BHT} P.~Bradshaw, S.~A. Hosseini and J.~Turcotte, \href{https://arxiv.org/abs/1909.05342}{Cops and robbers on directed and undirected abelian Cayley graphs}, \emph{European J. Combin.} 97 (2021), 103383.
+\bibitem{E} J.~Erde, \href{https://arxiv.org/abs/2611.36721}{A proof of the weak Meyniel conjecture}, preprint, 2026.
+\bibitem{G} J.~Geneson, \href{https://github.com/jgeneson/weak-meyniel}{The weak Meyniel conjecture and a two-thirds exponent for the cop number}, Lean proof, Palomar Registry, 2026.
+\bibitem{TT} R.~Tessera and M.~C.~H. Tointon, \href{https://arxiv.org/abs/1908.06044}{A finitary structure theorem for vertex-transitive graphs of polynomial growth}, \emph{Combinatorica} 41 (2021), 263--298.
+\bibitem{P} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/blob/main/papers/small-diameter/small-diameter.pdf}{Cops on graphs of small diameter}, working paper 43, 2027.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+
+\end{document}
