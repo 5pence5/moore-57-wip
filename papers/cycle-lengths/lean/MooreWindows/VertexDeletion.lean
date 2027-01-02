@@ -1,10 +1,11 @@
 import MooreWindows.Circuit
+import MooreWindows.FewReturns
 
 /-!
-# Any 18 vertices can be deleted
+# Any 26 vertices can be deleted
 
-Some order of the ordinary branches gives at most 35 disjoint cycles, by the
-return estimate for a random order. At least 38 consecutive
+Some order of the ordinary branches gives at most 29 disjoint cycles, because a
+random order has fewer than three returns on average. At least 30 consecutive
 branches are then available to join them into a single cycle.
 -/
 namespace MooreWindows.Short
@@ -55,21 +56,17 @@ theorem mem_returns {l : List Branch} {b : Fin 56} : b ∈ D.returns l ↔
   rw [mem_filter]
   simp only [mem_univ,true_and]
 
-theorem cap35 : Cap (G.fibres r) 35 (268/1000) := by
-  apply recurrence (G.fibres r) (j := 17) (k := 18) (by decide) (by decide)
-    (trivialCap _ _) (trivialCap _ _) <;> norm_num
-
-theorem exists_order (hJ : #D.J ≤ 21) :
-    ∃ l ∈ orders (D.Jᶜ.erase D.q), #(D.returns l) ≤ 15 := by
+theorem exists_order (hJ : #D.J ≤ 28) :
+    ∃ l ∈ orders (D.Jᶜ.erase D.q), #(D.returns l) ≤ 2 := by
   let R := D.Jᶜ.erase D.q
-  have hR : 35 ≤ #R := by
+  have hR : 28 ≤ #R := by
     rw [card_erase_of_mem (mem_compl.mpr D.qJ),card_compl,Fintype.card_fin]; omega
   have hh := sum_le_sum (s := (univ : Finset (Fin 56)))
-    (fun b _ => cap35 (G := G) (r := r) R hR (D.q,D.exit b) (D.p,b) (notMem_erase _ _)
+    (fun b _ => cap28 G r R hR (D.q,D.exit b) (D.p,b) (notMem_erase _ _)
       (fun h => (mem_compl.mp (mem_of_mem_erase h)) D.pJ))
   rw [sum_comm,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at hh
   by_contra! hn
-  have h2 := sum_le_sum (s := orders R) (f := fun _ => (16:ℚ))
+  have h2 := sum_le_sum (s := orders R) (f := fun _ => (3:ℚ))
     (g := fun l => (#(D.returns l) : ℚ)) (fun l hl => by exact_mod_cast hn l hl)
   have same : ∀ l, (#(D.returns l) : ℚ) = ∑ b : Fin 56,
       ind ((G.fibres r).adj (walk (G.fibres r) (D.q,D.exit b) l) (D.p,b)) := by
@@ -337,7 +334,7 @@ theorem hamilton_order (hr : r ∉ S) (hl : l ∈ orders (D.Jᶜ.erase D.q))
       · exact D.out_total hj
 
 /-- The cycle through all remaining vertices. -/
-theorem hamilton (hr : r ∉ S) (hJ : #D.J ≤ 21) : ∃ C : Cycle G, C.S = Sᶜ := by
+theorem hamilton (hr : r ∉ S) (hJ : #D.J ≤ 28) : ∃ C : Cycle G, C.S = Sᶜ := by
   obtain ⟨l,hl,few⟩ := D.exists_order hJ
   obtain ⟨R⟩ := D.exists_rest hl (by omega)
   obtain ⟨C,hC,_⟩ := hamilton_order hr hl (few.trans (by omega)) (by omega) R
@@ -345,8 +342,8 @@ theorem hamilton (hr : r ∉ S) (hJ : #D.J ≤ 21) : ∃ C : Cycle G, C.S = Sᶜ
 
 end Detour
 
-/-- A Moore graph of degree 57 has a Hamilton cycle after any 18 vertices are deleted. -/
-theorem hamilton_delete_vertices (G : Moore V) (S : Finset V) (hS : #S ≤ 18) :
+/-- A Moore graph of degree 57 has a Hamilton cycle after any 26 vertices are deleted. -/
+theorem hamilton_delete_vertices (G : Moore V) (S : Finset V) (hS : #S ≤ 26) :
     ∃ C : Cycle G, C.S = Sᶜ := by
   obtain ⟨r,hr,good⟩ := G.exists_root S hS
   obtain ⟨p,J,pJ,E,size,hp,rest⟩ := exists_detour (G := G) (r := r) hS
@@ -363,7 +360,7 @@ theorem hamilton_delete_vertices (G : Moore V) (S : Finset V) (hS : #S ≤ 18) :
     · exact ⟨card_eq_zero.mp (by omega),by assumption⟩
   let D : Detour G r S := ⟨p,J,Φ,g,q,pJ,qJ,s.branch,path,inj,
     fun j h => zero (h.elim (rest j) (fun e => e ▸ hp))⟩
-  exact D.hamilton hr (show #J ≤ 21 by omega)
+  exact D.hamilton hr (show #J ≤ 28 by omega)
 
 end
 end MooreWindows.Short

@@ -60,7 +60,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Suppose that a Moore graph of diameter two and degree $57$ exists. We prove that it has a cycle of every length from $5$ to its order $3250$, and at least $57!/2$ Hamilton cycles. It still has a Hamilton cycle after any $55$ edges are deleted, which is best possible, and after any $18$ vertices are deleted. Many Hamilton cycles survive: at least $54!$ after any $55$ edges are deleted, and at least $37!/10$ after any $18$ vertices. No such result can hold for more than $55$ vertices. In the Hoffman--Singleton graph, whose degree is $7$, a computer search finds that any $5=7-2$ vertices or edges can be deleted, which is best possible. The same happens with $k-2$ vertices in all $20$ small primitive strongly regular graphs of degree $k$ that we tried, including the Petersen graph, where deleting any one vertex \emph{creates} a Hamilton cycle. We conjecture that this is true of every primitive strongly regular graph. Lean has checked all of these results about degree $57$. None of this decides whether the degree-$57$ graph exists.
+Suppose that a Moore graph of diameter two and degree $57$ exists. We prove that it has a cycle of every length from $5$ to its order $3250$, and at least $57!/2$ Hamilton cycles. It still has a Hamilton cycle after any $55$ edges are deleted, which is best possible, and after any $26$ vertices are deleted. Many Hamilton cycles survive: at least $54!$ after any $55$ edges are deleted, and at least $29!/18$ after any $26$ vertices. No such result can hold for more than $55$ vertices. In the Hoffman--Singleton graph, whose degree is $7$, a computer search finds that any $5=7-2$ vertices or edges can be deleted, which is best possible. The same happens with $k-2$ vertices in all $20$ small primitive strongly regular graphs of degree $k$ that we tried, including the Petersen graph, where deleting any one vertex \emph{creates} a Hamilton cycle. We conjecture that this is true of every primitive strongly regular graph. Lean has checked all of these results about degree $57$. None of this decides whether the degree-$57$ graph exists.
 \end{abstract}
 
 \section{Introduction}
@@ -72,7 +72,7 @@ $G$ contains a cycle of length $\ell$ for every $5\le\ell\le3250$.
 \end{theorem}
 
 \begin{theorem}\label{thm:delete}
-Let $S$ be a set of at most $18$ vertices of $G$. Then $G-S$ has a Hamilton cycle.
+Let $S$ be a set of at most $26$ vertices of $G$. Then $G-S$ has a Hamilton cycle.
 \end{theorem}
 
 \begin{theorem}\label{thm:edges}
@@ -87,11 +87,11 @@ $G$ has at least $57!/2$ Hamilton cycles.
 \begin{enumerate}
 \item[(i)] After any $e\le28$ edges of $G$ are deleted, at least $\displaystyle\frac{57!}2\cdot\frac{(56-e)(55-e)}{56\cdot55}$ Hamilton cycles remain.
 \item[(ii)] After any $e$ edges are deleted, where $1\le e\le55$, at least $54!\binom{57-e}2$ Hamilton cycles remain.
-\item[(iii)] After any $s\le18$ vertices are deleted, the remaining graph has at least $(55-s)!/10$ Hamilton cycles.
+\item[(iii)] After any $s\le26$ vertices are deleted, the remaining graph has at least $(55-s)!/18$ Hamilton cycles. For $s\le18$ it has at least $\frac25(55-s)!$.
 \end{enumerate}
 \end{theorem}
 
-Deleting $56$ of the $57$ neighbours of a vertex, or $56$ of the edges at it, leaves a vertex of degree one. So Theorem~\ref{thm:edges} is best possible, and $18$ in Theorem~\ref{thm:delete} cannot be replaced by any number above $55$. Much larger sets can be deleted if they are chosen well. For example, $G$ has a Hamilton cycle after a vertex and all its $57$ neighbours are deleted (Proposition~\ref{prop:ball}).
+Deleting $56$ of the $57$ neighbours of a vertex, or $56$ of the edges at it, leaves a vertex of degree one. So Theorem~\ref{thm:edges} is best possible, and $26$ in Theorem~\ref{thm:delete} cannot be replaced by any number above $55$. Much larger sets can be deleted if they are chosen well. For example, $G$ has a Hamilton cycle after a vertex and all its $57$ neighbours are deleted (Proposition~\ref{prop:ball}).
 
 \subsection*{Background}
 Moore graphs of diameter two are strongly regular. Brouwer and Haemers \cite{BH08} conjectured that the Petersen graph is the only connected strongly regular graph with no Hamilton cycle, and proved this for fewer than $99$ vertices. Pyber \cite{Pyb14} proved that every sufficiently large connected strongly regular graph is Hamiltonian, by showing that most of these graphs satisfy a spectral condition of Krivelevich and Sudakov \cite{KS03}. He notes that the resulting bound on the order is astronomical, and that a proof for all graphs with at least $1000$ vertices seems to be a challenging task. He also observes that, outside three well-understood families, large strongly regular graphs stay Hamiltonian when up to about half of the edges at every vertex are deleted. This follows from a theorem of Sudakov and Vu \cite{SV08}. Dragani\'c, Montgomery, Munh\'a Correia, Pokrovskiy and Sudakov \cite{DMMPS} proved that graphs with sufficiently good expansion are Hamiltonian, with a constant that is not made explicit. None of these results gives information at degree $57$, where the other eigenvalues are $7$ and $-8$ and the ratio is only about $7.1$.
@@ -99,10 +99,10 @@ Moore graphs of diameter two are strongly regular. Brouwer and Haemers \cite{BH0
 A $k$-regular graph that stays Hamiltonian after any $k-2$ vertices or edges are deleted is called optimal fault-tolerant Hamiltonian in the literature on networks \cite{CHHT}. We found no work on this property for strongly regular graphs in general or for Moore graphs in particular. We make no claim of priority for any result here.
 
 \subsection*{What a computer has checked}
-Lean~4 has checked Theorems~\ref{thm:main}, \ref{thm:delete}, \ref{thm:edges}, \ref{thm:count} and~\ref{thm:survive}, the fact that $55$ is best possible for edges, and Proposition~\ref{prop:ball}. The proofs use only Lean's standard axioms. For Theorems~\ref{thm:edges}, \ref{thm:count} and~\ref{thm:survive}(i),~(ii) they follow the written proofs below. For Theorem~\ref{thm:delete} the Lean proof is a different one. It chooses the root in another way, runs $56$ disjoint paths through the branches that meet the deleted set, and closes them through the other branches. Theorem~\ref{thm:survive}(iii) rests on that proof, and we only outline it in Section~\ref{sec:survive}. The written proof in Section~\ref{sec:delete} has not been formalised. It rests on exact calculations for the numbers in Lemma~\ref{lem:return}. Most of the Lean proof of Theorem~\ref{thm:main} was written by the AI agent Astra, whose arguments for lengths from $687$ to $3248$ replace the longer ones in the first version of this note. An earlier version had $20$ edges in Theorem~\ref{thm:edges} and $56!/3$ in Theorem~\ref{thm:count}.
+Lean~4 has checked Theorems~\ref{thm:main}, \ref{thm:delete}, \ref{thm:edges}, \ref{thm:count} and~\ref{thm:survive}, the fact that $55$ is best possible for edges, and Proposition~\ref{prop:ball}. The proofs use only Lean's standard axioms. For Theorems~\ref{thm:delete} to~\ref{thm:survive} they follow the written proofs below. Most of the Lean proof of Theorem~\ref{thm:main} was written by the AI agent Astra, whose arguments for lengths from $687$ to $3248$ replace the longer ones in the first version of this note. Earlier versions had $18$ vertices in Theorem~\ref{thm:delete}, by a longer construction, $20$ edges in Theorem~\ref{thm:edges} and $56!/3$ in Theorem~\ref{thm:count}.
 
 \subsection*{Outline}
-We fix a vertex and follow matchings round its branches. This covers almost everything by disjoint cycles (Section~\ref{sec:laps}), and small changes merge them (Section~\ref{sec:tools}). With all $57$ branches this works for every cyclic order (Section~\ref{sec:ham}). That freedom gives the results on edges and on the number of Hamilton cycles. When vertices are deleted, a random order of the branches makes the cycles few. The new tool there is a change at three consecutive branches. It deletes a vertex and removes two cycles at once, so deletions help the merging.
+We fix a vertex and follow matchings round its branches. This covers almost everything by disjoint cycles (Section~\ref{sec:laps}), and small changes merge them (Section~\ref{sec:tools}). With all $57$ branches this works for every cyclic order (Section~\ref{sec:ham}). That freedom gives the results on edges and on the number of Hamilton cycles. When vertices are deleted, we first run $56$ disjoint paths through the branches that contain them (Section~\ref{sec:delete}). The main new step passes a branch with three deleted vertices at the cost of three branches. The other branches are then visited in a random order, which makes the cycles few.
 
 \section{Lengths up to 1430}\label{sec:short}
 
@@ -145,47 +145,28 @@ The vector $Az$ is zero at the root and the centres, and $z$ is orthogonal to th
 \end{proof}
 
 \begin{lemma}\label{lem:return}
-\begin{enumerate}
-\item[(i)] Let $m\in\{56,57\}$, and put $m$ given branches in a uniformly random cyclic order. Each leaf returns with probability less than $1/50$.
-\item[(ii)] Let $m=57$ and $0\le x\le18$. Let $x$ of the branches be \emph{special}. Put them in random order at the positions $2,5,\dots,3x-1$, and the other branches in random order at the other positions. Then the expected number of $F$-cycles with one lap is less than $3/2$.
-\end{enumerate}
+Let $R$ be a set of $n\ge28$ branches, and let $s$ and $w$ be leaves in none of them. Put $R$ in a uniformly random order, and follow the matchings from $s$ through these branches. The probability that the last leaf is adjacent to $w$ is less than $0.0471$.
 \end{lemma}
-
 \begin{proof}
-We treat both cases together, with no special branches in (i). Position $m$ is ordinary. We condition on the branch there, and call it branch~$0$. Fix a leaf $s$ in it. In case (ii) the number $f$ counts the leaves of branch $0$ that return, so its expectation is the sum of $56$ such probabilities.
-
-Split the other positions into a front part $1,\dots,27$ and a back part $28,\dots,m-1$. Condition on the set of branches in each part. Let $u$ be the leaf reached from $s$ by going forwards through the front part, and $v$ the leaf reached from $s$ by going backwards through the back part. They are independent, and $s$ returns exactly when $u$ and $v$ are adjacent. Let $\mu$ and $\nu$ be their distributions, as vectors. Positions $27$ and $28$ are ordinary. So $\mu$ gives the same mass $1/q$ to each of the $q$ ordinary branches in the front part, and $\nu$ gives $1/q'$ to each of the $q'$ ordinary ones in the back part. Write $\mu=\bar\mu+\mu_0$, where $\bar\mu$ is constant on each branch and $\mu_0$ has sum zero on each branch, and do the same for $\nu$. Since each pair of branches is joined by a perfect matching, $\bar\mu^{\mathsf T}A\bar\nu=1/56$ and the mixed terms vanish. By Lemma~\ref{lem:spec},
+Split the order into the first $14$ branches and the other $n-14$. Given the set of branches in each part, let $u$ be the leaf reached from $s$ through the first part, and $v$ the leaf reached from $w$ by going backwards through the second part. They are independent, and the event is that $u$ and $v$ are adjacent. Let $\mu$ and $\nu$ be their distributions, as vectors. Then $\mu$ gives the same mass $1/14$ to each branch of the first part, and $\nu$ gives $1/(n-14)$ to each branch of the second part. Write $\mu=\bar\mu+\mu_0$, where $\bar\mu$ is constant on each branch and $\mu_0$ has sum zero on each branch, and do the same for $\nu$. Since each pair of branches is joined by a perfect matching, $\bar\mu^{\mathsf T}A\bar\nu=1/56$ and the mixed terms vanish. By Lemma~\ref{lem:spec},
 \begin{equation}\label{eq:p}
-\Pr(u\sim v)\le\tfrac1{56}+\tfrac{15}2\|\mu_0\|\,\|\nu_0\|,\qquad \|\mu_0\|^2=\|\mu\|^2-\tfrac1{56q}.
+\Pr(u\sim v)\le\tfrac1{56}+\tfrac{15}2\|\mu_0\|\,\|\nu_0\|,\qquad \|\mu_0\|^2=\|\mu\|^2-\tfrac1{56\cdot14},\qquad \|\nu_0\|^2=\|\nu\|^2-\tfrac1{56(n-14)}.
 \end{equation}
 
-\emph{Two walks.} Next we bound the average of $\|\mu\|^2$. This is the probability that two independent orders of the same front part end at the same leaf. They have the same last branch with probability $1/q$. Given this, let $1\le k\le25$, and look at what follows the first $k$ positions. The conditional distribution of $u$ is an average over the possible continuations, and $\|\cdot\|^2$ is convex. So we may assume that the two walks use the same set $K$ of branches in the first $k$ positions, in independent orders, and then continue in the same way. Identical steps never bring two different leaves together unless they have a common neighbour in the next branch. Once the next step has been taken, we bound the probability that the walks are then at the same leaf, and call the bound $E_k$. Since the map from there to the end is a bijection, this leads to
+\emph{Two walks.} For $0\le j\le n-14$ choose a random set of $j$ branches in $R$, and follow two independent random orders of this set, both from $s$. Let $e_j$ be the probability that they end at the same leaf. So $e_{14}$ is the average of $\|\mu\|^2$, and for walks from $w$ the same bounds hold for the average of $\|\nu\|^2$ with $j=n-14$. Clearly $e_0=1$. For $j\ge1$ the two orders have the same last branch $i$ with probability $1/j$. Given this, the other $j-1$ branches form a random set, and $i$ is uniformly random among the $n-j+1$ branches of $R$ outside it. If the walks were at the same leaf before entering $i$, they stay together. If not, by \eqref{eq:distinct} at most one choice of $i$ brings them together. Hence
 \[
-\mathbb E\|\mu\|^2\le E_k/q .
+e_j\le\frac1j\Bigl(e_{j-1}+\frac1{n-j+1}\Bigr)\le\frac1j\Bigl(e_{j-1}+\frac1{15}\Bigr).
 \]
+This gives $e_1,e_2,\dots\le1.07,\ .57,\ .213,\ .070,\ .028,\ .016,\ .012,\dots$ and $e_{13}\le.0057$. From then on the bound does not increase, so $e_j\le(.0057+\frac1{15})/j<.0724/j$ for $14\le j\le n-14$.
 
-Let $D_k$ bound the probability that the two walks agree after the first $k$ positions. If they do not agree, then by \eqref{eq:distinct} at most one choice of the next branch brings them together. That branch is uniformly random among the $p_k$ branches of its type, special or ordinary, that are not in $K$ and not branch~$0$. So we may take
-\[
-E_0=1,\qquad E_k=\min\bigl(1,\;D_k+1/p_k\bigr).
-\]
-For the walks to agree after $k$ positions, the last branch must be the same. This has probability $1/n_k$, where $n_k$ is the number of positions among the first $k$ of the same type as position $k$. Given this, the walks must meet when they enter that branch. So we may take
-\[
-D_k=E_{k-1}/n_k .
-\]
-The same holds for the back part, read backwards.
-
-\emph{Numbers.} In case (i), $D_k=E_{k-1}/k$ and $p_k=m-1-k$. For $m=57$ this gives
-\[
-D_1,\dots,D_8\le1,\ .5,\ .173,\ .048,\ .014,\ .006,\ .004,\ .003,\qquad E_8\le .0239,
-\]
-and for $m=56$ it gives $E_8\le.0244$. In \eqref{eq:p} this yields $\frac1{56}+\frac{15}2\cdot\frac{.0244-1/56}{27}<\frac1{50}$. In case (ii) we take the best $k$ for each part and each $x$. The script evaluates the recursion in exact fractions. The bound on the expected number of returning leaves in branch $0$ increases from $1.090$ at $x=0$ to $1.489$ at $x=18$. Here we used $\mathbb E(\|\mu_0\|\|\nu_0\|)\le(\mathbb E\|\mu_0\|^2\,\mathbb E\|\nu_0\|^2)^{1/2}$.
+\emph{Numbers.} The average of $\|\mu_0\|^2$ is at most $(.0724-\frac1{56})/14<.0039$, and the same holds for $\|\nu_0\|^2$. By the Cauchy--Schwarz inequality the average of $\|\mu_0\|\,\|\nu_0\|$ has the same bound. So the probability is less than $\frac1{56}+\frac{15}2\cdot\frac{.0724-1/56}{14}<.0471$.
 \end{proof}
 
-In particular, in both cases some order has $f\le3$ and so $c\le29$.
+Now put $m\in\{56,57\}$ given branches in a random cyclic order. Fix one branch and a leaf $s$ in it. Then $s$ returns exactly when the walk from $s$ through the other $m-1$ branches ends next to $s$. So the expected value of $f$ is less than $56\cdot.0471<2.64$. In particular some order has $f\le2$, and so $c\le29$ by \eqref{eq:few}.
 
 \section{Tools for merging}\label{sec:tools}
 
-We start from $F$ and change it step by step. At each stage we have a \emph{cycle system}, that is, a set of disjoint cycles in $G$. An edge of $F$ is \emph{present} if it still belongs to the system. A \emph{strand} at $L_k$ is a path $w^-,w,w^+$ with $w\in L_k$ and both edges present. The position indices are read modulo $m$.
+We start from $F$ and change it step by step. At each stage we have a \emph{cycle system}, that is, a set of disjoint cycles in $G$. An edge of $F$ is \emph{present} if it still belongs to the system. The position indices are read modulo $m$.
 
 \begin{lemma}[Pairs]\label{lem:pairs}
 Suppose that the centres $a_i,a_{i+1}$ are not on the cycle system.
@@ -197,44 +178,6 @@ Only edges of $M_i$ are removed, and exactly two of them.
 \end{lemma}
 \begin{proof}
 Choose present edges $xx^+$ and $yy^+$ of $M_i$, on different cycles in (i). In (ii) choose two which are traversed in the same direction. Remove them and add the paths $x,a_i,y$ and $x^+,a_{i+1},y^+$. In (i) this clearly gives one cycle. In (ii) the removal leaves a path from $x^+$ to $y$ and a path from $y^+$ to $x$, and the new paths join them into one cycle.
-\end{proof}
-
-\begin{lemma}[Triples]\label{lem:triples}
-Suppose that $a_{k-1},a_k,a_{k+1}$ are not on the system. Let the system consist of cycles and one path $P$ with ends $X\in L_{k-1}$ and $Y\in L_{k+1}$.
-\begin{enumerate}
-\item[(i)] If there are strands at $L_k$ on two different cycles, we can merge $P$, these two cycles and the three centres into one cycle.
-\item[(ii)] If $P$ has two strands at $L_k$ that do not contain $X$ or $Y$, we can turn $P$ and the three centres into one cycle.
-\end{enumerate}
-Only one edge of $M_{k-1}$ and one of $M_k$ are removed.
-\end{lemma}
-\begin{proof}
-Let $w_1,w_2\in L_k$ be the middle vertices of the strands. We remove $w_i^-w_i$ and $w_jw_j^+$, where $\{i,j\}=\{1,2\}$, and add the paths
-\[
-X,a_{k-1},w_i^-,\qquad w_i,a_k,w_j,\qquad w_j^+,a_{k+1},Y .
-\]
-In (i) this gives one cycle for either choice. In (ii) let $w_1$ come first on $P$, going from $Y$ to $X$. The removal cuts $P$ into three paths. We write each new path as a bar.
-
-If both strands run forwards along $P$, take $j=1$ and $i=2$. The three pieces run from $Y$ to $w_1$, from $w_1^+$ to $w_2^-$, and from $w_2$ to $X$. The new cycle is $Y\cdots w_1\,|\,w_2\cdots X\,|\,w_2^-\cdots w_1^+\,|\,Y$.
-
-In the other cases take $i=1$ and $j=2$. The new cycle is
-\begin{align*}
-Y\cdots w_1^-\,|\,X\cdots w_2\,|\,w_1\cdots w_2^+\,|\,Y&\quad\text{if $w_1$ runs forwards and $w_2$ backwards,}\\
-Y\cdots w_1\,|\,w_2\cdots w_1^-\,|\,X\cdots w_2^+\,|\,Y&\quad\text{if $w_1$ runs backwards and $w_2$ forwards,}\\
-Y\cdots w_1\,|\,w_2\cdots X\,|\,w_1^-\cdots w_2^+\,|\,Y&\quad\text{if both run backwards.}\qedhere
-\end{align*}
-\end{proof}
-
-The typical use is to delete a leaf $v\in L_k$ whose edges $v^-v$ and $vv^+$ are present. This opens its cycle to a path with ends $X=v^-$ and $Y=v^+$. Then part (i) reduces the number of cycles by two.
-
-\begin{lemma}[Root]\label{lem:root}
-Suppose that $r$ and the centres named below are not on the system.
-\begin{enumerate}
-\item[(i)] If an edge of $M_i$ is present, we can add $r,a_i,a_{i+1}$ to its cycle. This removes only that edge.
-\item[(ii)] Suppose that an edge of $M_i$ and an edge of $M_{i+1}$ are present on different cycles, or on one cycle that traverses them in opposite directions. Then we can merge the cycles concerned with $r,a_i,a_{i+1},a_{i+2}$ into one cycle. This removes only these two edges.
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-In (i) replace the edge $zz^+$ by the path $z,a_i,r,a_{i+1},z^+$. In (ii) let the edges be $qq^+$ and $tt^+$, where $q\in L_i$ and $t\in L_{i+1}$. Remove them and add the paths $q,a_i,r,a_{i+2},t^+$ and $q^+,a_{i+1},t$. If the edges are on one cycle and have opposite directions, the removal leaves a path from $q^+$ to $t^+$ and a path from $t$ to $q$. In all cases we get one cycle.
 \end{proof}
 
 \section{Hamilton cycles}\label{sec:ham}
@@ -297,6 +240,92 @@ A centre has only two neighbours on $H$. So every branch contains a leaf whose t
 \]
 \end{proof}
 
+\section{Deleting vertices}\label{sec:delete}
+
+Now we prove Theorem~\ref{thm:delete}. Let $S$ be a set of $s\le26$ vertices.
+
+\begin{lemma}[Root]\label{lem:root}
+There is a vertex $r\notin S$ such that every neighbour of $r$ outside $S$ has at most three neighbours in $S$, and every neighbour of $r$ in $S$ has at most two.
+\end{lemma}
+\begin{proof}
+Write $d(v)$ for the number of neighbours of $v$ in $S$. Let $\alpha$ be the number of vertices $v\notin S$ with $d(v)\ge4$, and $\beta$ the number of $v\in S$ with $d(v)\ge3$. Count ordered pairs of distinct vertices in $S$. Adjacent pairs have no common neighbour, and the others have exactly one. So
+\[
+s(s-1)=\sum_vd(v)(d(v)-1)+\sum_{v\in S}d(v)\ge12\alpha+9\beta .
+\]
+A vertex $r\notin S$ fails only if it is one of the at most $53$ neighbours outside $S$ of a vertex counted by $\alpha$, or one of the at most $54$ such neighbours of a vertex counted by $\beta$. Since $12\alpha+9\beta\le650$ and $\beta\le26$, we have $53\alpha+54\beta\le3206$. So at most $26+3206<3250$ vertices are in $S$ or fail.
+\end{proof}
+
+Fix this root. So every branch $j$ has at most three deleted leaves, and at most two if its centre $a_j$ is deleted too. Call a branch \emph{clean} if neither its centre nor any of its leaves is in $S$.
+
+\subsection*{Bundles of paths}
+Let $J$ be a set of branches, one of which is a clean branch $p$. A \emph{bundle} on $J$ consists of $56$ disjoint paths that start at the leaves of branch $p$ and together contain exactly the vertices outside $S$ in the branches of $J$, leaves and centres, except the centre $a_p$. Let $\Phi$ be the set of the $56$ ends of the paths. For $k\notin J$ the map $N_k$ sends $\Phi$ to $L_k$. We say that the bundle \emph{almost fills} $k$ if $N_k$ takes at least $55$ different values on $\Phi$, and that it \emph{fills} $k$ if it takes all $56$. We call $J$ \emph{open} if for every $j\notin J$ there is a bundle on $J$ that fills $j$ and almost fills every other branch outside $J$. For example, $\{p\}$ is open, with paths of one vertex.
+
+We extend a bundle to a branch $j\notin J$ as follows. Let $D=S\cap L_j$ and $d=|D|$. Suppose first that $a_j\notin S$. Let $d+1$ of the ends \emph{wait}, chosen so that the other ends have different neighbours in $L_j$, which are all leaves outside $D$ except one leaf $u$. Extend their paths to these neighbours. Choose a leaf $a\in L_j\setminus D$ with $a\ne u$, and extend the path that has arrived at $a$ further to $a_j$ and $u$. The new ends are the waiting ends and the leaves in $L_j\setminus(D\cup\{a\})$. If $a_j\in S$, let $d$ ends wait, so that the others reach all of $L_j\setminus D$, and extend their paths to these leaves.
+
+Now look at a further branch $k$. To every end $w$ outside $L_j$ belongs the leaf $w'=N_j(N_k(w))$ of $L_j$, with the same neighbour in $L_k$ as $w$. We call the leaves in $D\cup\{a\}$, or in $D$ if $a_j\in S$, \emph{gaps}. The new bundle misses in $L_k$ exactly the neighbours of those gaps that are not of the form $w'$ for a waiting $w$. We say that $w$ \emph{fills} the gap $w'$. So the bundle almost fills $k$ if at most one gap is left. As $G$ has no triangles and no $4$-cycles,
+\begin{equation}\label{eq:gaps}
+w'\ne N_j(w),\qquad\text{and if }N_j(w_1)=N_j(w_2)\text{ with }w_1\ne w_2\text{, then }w_1'\ne w_2' .
+\end{equation}
+
+\begin{lemma}[Passing a branch]\label{lem:pass}
+Let $j\notin J$.
+\begin{enumerate}
+\item[(i)] If a bundle on $J$ almost fills $j$ and $j$ is clean, then $J\cup\{j\}$ is open.
+\item[(ii)] If $J$ is open and $a_j$ is the only deleted vertex in branch $j$, then $J\cup\{j\}$ is open. If $a_j$ and one leaf are deleted, some bundle on $J\cup\{j\}$ almost fills every other branch.
+\item[(iii)] If a bundle on $J$ almost fills $j$, and one leaf but not the centre of $j$ is deleted, then for every further branch $k$ some bundle on $J\cup\{j\}$ almost fills $k$.
+\item[(iv)] If $J$ is open and two leaves but not the centre of $j$ are deleted, then for any two further branches, some bundle on $J\cup\{j\}$ almost fills one of them.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Fix $k$. One end $w$ waits. If $N_j$ is injective on $\Phi$, take any $w$, so that $u=N_j(w)$. Otherwise $w$ is one of two ends with the same neighbour, and $u$ is the leaf of $L_j$ that is missed. By \eqref{eq:gaps} we can choose $w$ so that $w'\ne u$. Take $a=w'$. Then the only gap is filled, and the bundle fills $k$. For other branches only one gap can be left.
+
+(ii) Use a bundle that fills $j$. If no leaf is deleted there are no gaps. If one leaf $x$ is deleted, the end next to $x$ waits, and there is one gap.
+
+(iii) Let $x$ be the deleted leaf. There are two gaps, $x$ and $a$, and one has to be filled. Suppose that a waiting end $w$ has $w'\ne u$. If $w'=x$ then $w$ fills $x$, and otherwise $w$ fills $a$ if we take $a=w'$. So it is enough to find such a $w$. If two ends $w_1,w_2$ have the same neighbour in $L_j$ and the missed leaf is not $x$, let $u$ be the missed leaf. One of $w_1,w_2$ has $w'\ne u$ by \eqref{eq:gaps}. It waits, together with the other one if $x$ is their neighbour, and with the end next to $x$ if not. In the remaining cases one waiting end $w$ is the end next to $x$, or one of two ends with the same neighbour if $x$ is missed. The second waiting end can be chosen freely among the others that do not share their neighbour. This fixes $u$, and we choose it so that $u\ne w'$.
+
+(iv) Use a bundle that fills $j$. Let $x,y$ be the deleted leaves, and $v_x,v_y$ the ends next to them. They wait, with one more end. By \eqref{eq:distinct} we have $v_x'\ne v_y'$ for one of the two further branches, and we take this branch as $k$. There are three gaps, $x,y$ and $a$, and two have to be filled. The bundle almost fills $k$, so some end $t$ has $t'\in\{x,y\}$. By symmetry let $t'=x$. By \eqref{eq:gaps}, $v_x'\ne x$ and $v_y'\ne y$, so $t\ne v_x$.
+
+If $v_y'=x$, then $v_y$ fills $x$. If also $v_x'=y$, we are done. Otherwise take $a=v_x'$, and choose the third waiting end so that $u\ne a$.
+
+If $v_y'\ne x$, let $t$ be the third waiting end. It fills $x$, and $u=N_j(t)$. If $v_x'=y$, we are done. Otherwise one of $v_x',v_y'$ is different from $u$, and neither is $x$ or $y$. Take it as $a$.
+\end{proof}
+
+\begin{lemma}[Three deleted vertices]\label{lem:three}
+Let $J$ be open, and let $i,j\notin J$ be different branches, where $i$ is clean.
+\begin{enumerate}
+\item[(i)] If three leaves but not the centre of $j$ are deleted, then among any seven further branches there is one that is almost filled by some bundle on $J\cup\{i,j\}$.
+\item[(ii)] If the centre and two leaves of $j$ are deleted, then every further branch is almost filled by some bundle on $J\cup\{i,j\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $x\in D=S\cap L_j$ let $x_i=N_i(x)$. Let $k$ be a further branch. Take a bundle on $J$ that fills $i$ and almost fills $k$. As $|D|\ge2$, there is an end $w$ with $N_k(w)=N_k(x)$ for some $x\in D$. In branch $i$ let $w$ wait, and take the leaf $x_i$ as the leaf $a$ of the construction. This is allowed if $x_i\ne u=N_i(w)$. Otherwise $w$ and $x$ would have two common neighbours. The new ends are $w$ and all leaves of $L_i$ except $x_i$. In $L_j$ they reach all leaves except $x$, apart from $w$, which will wait. In $L_k$ the end $w$ fills the gap $x$.
+
+(ii) Let $D=\{x,y\}$. Let $w$ and $y_i$ wait. The others reach all of $L_j\setminus D$. There are two gaps, and $w$ fills $x$.
+
+(i) Let $D=\{x,y,z\}$, where $x$ depends on $k$. Two leaves have at most one common neighbour. So for each ordered pair of different leaves $g,h\in D$ there is at most one branch $k$ with $N_k(g_i)=N_k(h)$. This excludes at most six branches, and we choose $k$ among the others. Let $v\in L_i$ be the leaf with $N_k(v)=N_k(y)$. Then $v\ne y_i$, as there are no triangles, and $v\ne x_i,z_i$ by the choice of $k$. So $N_j(v)\notin D$. Let $w,y_i,z_i$ and $v$ wait. The others reach all leaves of $L_j\setminus D$ except $u=N_j(v)$. Here $w$ fills the gap $x$ and $v$ fills the gap $y$. The leaves $y_i'$ and $z_i'$ are different, and neither is in $D$, since there are no triangles and by the choice of $k$. So one of them is not $u$. We take it as $a$, and this gap is filled too. Only $z$ is left.
+\end{proof}
+
+\subsection*{Passing all deleted vertices}
+Start with $J=\{p\}$, where $p$ is clean. First treat the branches with a deleted centre or at least two deleted leaves, one after another. By the two lemmas, each is followed by a clean branch that is almost filled, and then Lemma~\ref{lem:pass}(i) makes $J$ open again. No clean branch is needed if only a centre is deleted. This adds to $J$ exactly as many branches as there are deleted vertices in branch $j$: two for two vertices, and three for three. Then pass the branches with one deleted leaf with Lemma~\ref{lem:pass}(iii), each followed by the next. Finish with one clean branch and Lemma~\ref{lem:pass}(i).
+
+In the end $J$ is open, it contains all branches that are not clean, and $|J|\le s+2\le28$. At each stage at most $27$ branches are in $J$ or not clean, so there are always enough clean branches to choose from.
+
+\subsection*{Closing up}
+\begin{lemma}[Joining]\label{lem:join}
+Let $m\ge7$, and let $1,\dots,m$ be different clean branches. Let a system of $c\le m-1$ disjoint cycles contain all edges of the matchings between branches $i$ and $i+1$, for $1\le i<m$, but neither $r$ nor the centres $a_1,\dots,a_m$. Suppose that each cycle contains an edge of each of these matchings, and traverses them all in the direction from $i$ to $i+1$. Then some cycle contains exactly the vertices of the system, $r$ and $a_1,\dots,a_m$.
+\end{lemma}
+\begin{proof}
+This is the proof of Proposition~\ref{prop:ham}. If $m-c$ is odd, join the cycles through $r,a_1,\dots,a_{c+1}$ as in the case where $c$ is even there. If $m-c$ is even and $c\ge2$, first merge two cycles with $a_1$ and $a_2$. This uses the centres up to $a_{c+2}$, and $c+2\le m$. If $m$ is odd and $c=1$, use the construction with $a_1,\dots,a_5$. In each case an even number of centres is left. Add them in consecutive pairs with Lemma~\ref{lem:pairs}(ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:delete}]
+At least $29$ branches are not in $J$. Choose one of them, $q$, and a bundle on $J$ that fills $q$. Put the other $n=56-|J|\ge28$ branches outside $J$ in an order. Extend the paths of the bundle into $q$, then along the matchings through these branches in this order, and then back to the leaves of branch $p$. This gives a system of disjoint cycles that contains all vertices outside $S$ except $r$, $a_p$ and the centres of the branches outside $J$.
+
+Each cycle passes $p$ at least once. Let $\rho$ be the number of leaves of $p$ that return after one round. Then the number of cycles is at most $(56+\rho)/2$. By Lemma~\ref{lem:return}, for a random order the expected value of $\rho$ is at most $56\cdot.0471<3$. So we can choose an order with $\rho\le2$, and there are at most $29$ cycles.
+
+Now apply Lemma~\ref{lem:join} to the $m=58-|J|\ge30$ branches $q$, the $n$ others in their order, and $p$. All conditions hold, and the cycle we get contains all vertices outside $S$.
+\end{proof}
+
 \section{How many Hamilton cycles survive}\label{sec:survive}
 
 Lemma~\ref{lem:order} gives one good order. We now count the good orders. Here an \emph{order} of $57$ objects is a list $v_0,\dots,v_{56}$, and $v_{56}$ and $v_0$ also count as consecutive.
@@ -334,71 +363,13 @@ If all $b$ pairs contain the object $u$, an order is good when both neighbours o
 Hamilton cycles.
 \end{proof}
 
-\begin{proof}[Outline of the proof of Theorem~\ref{thm:survive}(iii)]
-This follows the Lean proof of Theorem~\ref{thm:delete}. That proof chooses a root and covers the remaining vertices of at most $s+2$ branches, apart from one centre, by $56$ disjoint paths. These paths start in one branch, and can be continued into any branch $q$ that has not been used. At least $55-s$ branches are free, and we visit them in any order that starts with $q$. Each order closes the paths to at most $(56+\rho)/2$ cycles, where $\rho$ is the number of leaves of the starting branch that return after one round. The cycles can be merged as soon as there are fewer of them than branches available for merging, and for this $\rho\le18$ is enough.
+\begin{proof}[Proof of Theorem~\ref{thm:survive}(iii)]
+Keep the root and the set $J$ from the proof of Theorem~\ref{thm:delete}, where $|J|\le s+2$. Choose a branch $q\notin J$ and a random order of the remaining branches outside $J$. The expected number $\rho$ of returns is less than $2.64$. Every order with $\rho\le58-2|J|$ gives a Hamilton cycle, since the number of cycles is then at most $(56+\rho)/2\le57-|J|=m-1$ in Lemma~\ref{lem:join}. As $59-2|J|\ge55-2s$, an order fails with probability less than $2.64/(55-2s)$. This is less than $8/9$ for $s\le26$ and less than $1/5$ for $s\le18$. Together, for all $q$, at least $(57-|J|)!/9\ge(55-s)!/9$ orders of the branches outside $J$ each give a Hamilton cycle, and at least $\frac45(55-s)!$ if $s\le18$.
 
-Fix $q$ and take a random order of the other free branches. The mean of $\rho$ is at most $56\cdot0.268<15.01$. So $\rho\ge19$ has probability less than $4/5$, and at least one fifth of the orders work. Together, for all $q$, at least $(55-s)!/5$ orders of the free branches each give a Hamilton cycle. Every free branch has a leaf that is not next to its centre on the cycle. So the cycle shows which free branches are consecutive, and it determines the order up to reversal. Hence there are at least $(55-s)!/10$ different Hamilton cycles.
+Every branch outside $J$ has a leaf that is not next to its centre on the cycle. So the cycle shows which of these branches are consecutive, and it determines the order up to reversal. Hence each Hamilton cycle arises at most twice.
 \end{proof}
 
 These numbers count only cycles that come from one root, so the true numbers are probably much larger. We do not know how many pairwise edge-disjoint Hamilton cycles $G$ must have. There are at most $28$, since the degree is $57$.
-
-\section{Deleting vertices}\label{sec:delete}
-
-Now we prove Theorem~\ref{thm:delete}. Let $S$ be a set of $s$ vertices, where $1\le s\le18$.
-
-\subsection*{Choice of the root}
-We choose $r$ outside $S$ and not adjacent to any vertex of $S$. Then $S$ consists of leaves. Let $x$ be the number of branches that meet $S$, and $y=s-x$. If $m_i$ vertices of $S$ are in $L_i$, then $y=\sum(m_i-1)\le\sum\binom{m_i}2$, where the sums are over branches that meet $S$. So $y$ is at most the number of pairs in $S$ that lie in the same branch. Such a pair is not adjacent, and $r$ is a neighbour of its common neighbour. For each pair in $S$ at most $55$ vertices outside $S$ have this property. On average over the at least $3250-58s$ possible roots, we get
-\[
-y\le\frac{55\,s(s-1)}{2(3250-58s)}\le\frac{55\cdot17}{2\cdot2206}\,s<\frac s4 .
-\]
-We fix a root for which $y$ is at most this average. Then $y<s/4$. The average is less than $3.9$ for $s=18$ and smaller for smaller $s$, so $y\le3$.
-
-From each branch that meets $S$ we pick one vertex of $S$ and call it \emph{primary}. The other $y$ vertices of $S$ are \emph{secondary}.
-
-\subsection*{Choice of the order}
-We divide the positions $1,\dots,3s$ into $s$ \emph{blocks} of three consecutive positions. By Lemma~\ref{lem:return}(ii) we can choose an order with $f\le3$ in which the $x$ branches that meet $S$ are the middle branches of the first $x$ blocks. Each of these blocks belongs to the primary vertex in its middle branch. The other $y$ blocks belong to the secondary vertices, one each. The remaining $57-3s$ positions are consecutive. We divide them as follows.
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item If $s$ is even, the last three positions $55,56,57$ are kept for the root, and the others form $(54-3s)/2$ pairs.
-\item If $s$ is odd, they form $(57-3s)/2$ pairs. One pair is used for the root, as in Lemma~\ref{lem:root}(i). This leaves $(55-3s)/2\ge2$ pairs.
-\end{itemize}
-Each step below uses one block or pair, and removes only edges of matchings inside that block or pair, apart from edges at a deleted vertex. No two branches that meet $S$ are consecutive. So deleting a vertex of $S$ removes edges only from the two matchings inside the block that contains its branch. In particular, a cycle always has a present edge of each matching inside an unused pair, inside an unused block of a secondary vertex, and inside the positions kept for the root. We will also see that no step increases the number of cycles.
-
-\subsection*{Primary vertices, while there are many cycles}
-Let $v\in L_k$ be primary. We call a strand at $L_k$ \emph{good} if its middle vertex is not in $S$. Delete $v$, and apply Lemma~\ref{lem:triples}(i) with good strands on two other cycles. We call this a \emph{double merge}. It removes two cycles. A cycle without $v$ that has no good strand at $L_k$ contains a secondary vertex in $L_k$. If there are $y_v$ secondary vertices in $L_k$, a double merge is therefore possible whenever there are at least $3+y_v$ cycles. The edges at secondary vertices stay present.
-
-We first treat each primary vertex with $y_v>0$. If there are at least $3+y_v$ cycles, we make a double merge, and otherwise we postpone the vertex. Then we treat the primary vertices with $y_v=0$ by double merges, as long as there are at least three cycles.
-
-\subsection*{Reaching a single cycle}
-If at least two cycles are left, we use the positions kept for the root if $s$ is even, with Lemma~\ref{lem:root}(ii), and then the pairs with Lemma~\ref{lem:pairs}(i). Each step removes one cycle. We claim that this gives a single cycle.
-
-Suppose first that no vertex was postponed and that the double merges did not stop early. Then there were $x=s-y$ of them. The number of cycles that can be removed is, for even and odd $s$ respectively,
-\[
-2(s-y)+1+\tfrac{54-3s}2=28+\tfrac s2-2y,\qquad
-2(s-y)+\tfrac{55-3s}2=27+\tfrac{s+1}2-2y .
-\]
-As $y<s/4$, these are at least $28$, which suffices since $c\le29$. (If $s$ is odd then $4y\le s-1$.)
-
-Next suppose that some vertex was postponed. Then at that moment there were at most $2+y_v\le5$ cycles. At least $x-y=s-2y>s/2$ primary vertices have $y_v=0$, and $s\ge5$ because $y\ge1$. So there are at least three of them, and double merges bring the number of cycles to at most two. If two are left, one more step is enough. It is available, by the positions of the root if $s$ is even and by one of the two or more pairs if $s$ is odd. The same step is enough if the double merges stopped early.
-
-\subsection*{Finishing with a single cycle}
-Now there is one cycle. We use up what is left, in the following order, and always keep a single cycle.
-
-\emph{The root, if $s$ is even and its positions are unused.} There are two ways in which this can happen.
-
-If a double merge was made, then so far only double merges were made. Each of them opens every cycle involved at one place, so each $F$-cycle is still traversed in one direction, apart from deleted vertices. In the last double merge, in the notation of Lemma~\ref{lem:triples}, the new cycle runs from $v^+$ along $P$ to $v^-$ and then from $w_i^-$ away from $w_i$. So it traverses the $F$-cycles of $v$ and of $w_i$ in opposite directions. Both have edges of $M_{55}$ and $M_{56}$. So Lemma~\ref{lem:root}(ii) applies.
-
-If no double merge was made, then $c=1$. Choose a primary vertex $v\in L_k$ and two good strands at $L_k$ that are consecutive on the $F$-cycle. Delete $v$ and apply Lemma~\ref{lem:triples}(ii). Both strands run forwards, and the path from $w_1^+$ to $w_2^-$ is reversed relative to the rest. It passes through every branch other than $L_k$ once. So some edge of $M_{55}$ on this path and some edge of $M_{56}$ elsewhere have opposite directions, and Lemma~\ref{lem:root}(ii) applies.
-
-\emph{The remaining pairs and primary vertices.} For the pairs, and for the root if $s$ is odd, use Lemmas~\ref{lem:pairs}(ii) and~\ref{lem:root}(i). For each remaining primary vertex, delete it and apply Lemma~\ref{lem:triples}(ii) with good strands. There are at least $56-4$ of these.
-
-\emph{The secondary vertices.} Let $v\in L_k$ be secondary, and let its block have the positions $i-1,i,i+1$. The edges at $v$ are still present. Delete $v$. This gives a path with ends $v^-$ and $v^+$. Neither end is in $L_{i-1}$, $L_i$ or $L_{i+1}$, since these belong to another block.
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item Put $p=N_i(v^-)$. Both edges $p^-p$ and $pp^+$ are on the path. Add the edge $v^-p$, and remove the edge from $p$ towards $v^-$. This gives a path on the same vertices with ends $v^+$ and $e\in\{p^-,p^+\}$.
-\item Put $p'=N_i(v^+)$. Then $p'\ne p$, since $v$ is the only common neighbour of $v^-$ and $v^+$. Both edges $p'^-p'$ and $p'p'^+$ are on the path. Add $v^+p'$, and remove the edge from $p'$ towards $v^+$. The path now has ends $e$ and $e'\in\{p'^-,p'^+\}$.
-\end{itemize}
-If $e$ and $e'$ are in different branches, they are in $L_{i-1}$ and $L_{i+1}$. Then Lemma~\ref{lem:triples}(ii) applies at $L_i$, with two strands whose middle vertices are not $p$ or $p'$. If they are in the same branch $L_j$, where $j=i\pm1$, add the path $e,a_j,e'$. This gives one cycle. The other two centres of the block form a pair of consecutive positions, and no edge of the matching between them was removed. So Lemma~\ref{lem:pairs}(ii) applies.
-
-At the end there is one cycle. It contains the root, all centres, and all leaves outside $S$. This proves Theorem~\ref{thm:delete}. \qed
 
 \section{Cycles of every length}\label{sec:all}
 
@@ -468,14 +439,14 @@ Hoffman--Singleton graph & $50$ & $7$ (complement not tried)\\
 Can any $55$ vertices be deleted from a Moore graph of degree $57$ so that a Hamilton cycle remains?
 \end{question}
 
-The number $18$ comes from the construction in Section~\ref{sec:delete}, since each deleted vertex uses three of the $57$ centres. A way to delete a vertex with two centres, without creating new cycles, would lead to a larger number.
+Two steps of our proof stop at $26$. For $27$ vertices the count in Lemma~\ref{lem:root} no longer gives a root. Also, we could then afford no cycle that closes after one round. To go further one could bound the number of cycles that close after two rounds, and pass branches with four deleted leaves.
 
 \begin{question}
 Can the edges of a Moore graph of degree $57$ be coloured with $57$ colours, so that edges of the same colour never meet? This is a case of a conjecture of Cioab\u{a}, Guo and Haemers \cite{CGH21} on strongly regular graphs of even order.
 \end{question}
 
 \section*{Ancillary files}
-The script \texttt{check\_deletions.py} uses only the Python standard library. It evaluates the recursion in Lemma~\ref{lem:return} in exact fractions. It also carries out the construction of Section~\ref{sec:delete} for every $s\le18$ and a range of values of $y$ and lists of laps, on artificial systems of matchings with $57$ branches, and verifies that each result is one cycle through all remaining vertices. These systems can contain $4$-cycles, so they test the construction but not the lemmas that use girth. The C++ programs \texttt{small\_graphs.cpp}, \texttt{hoffman\_singleton\_vertices.cpp} and \texttt{hoffman\_singleton\_edges.cpp} carry out the searches in Section~\ref{sec:srg}. The folder \texttt{lean} contains the Lean proofs.
+The script \texttt{check\_deletions.py} uses only the Python standard library. It evaluates the recursion in Lemma~\ref{lem:return} in exact fractions and the count in Lemma~\ref{lem:root}. It also carries out the construction of Section~\ref{sec:delete} for every $s\le26$ on artificial systems of matchings with $57$ branches, and verifies that each result is one cycle through all remaining vertices. These systems can contain triangles and $4$-cycles, so they test the construction but not the lemmas that use girth. The C++ programs \texttt{small\_graphs.cpp}, \texttt{hoffman\_singleton\_vertices.cpp} and \texttt{hoffman\_singleton\_edges.cpp} carry out the searches in Section~\ref{sec:srg}. The folder \texttt{lean} contains the Lean proofs.
 
 \begin{thebibliography}{99}
 \bibitem{BH08} A.~E. Brouwer and W.~H. Haemers, Hamiltonian strongly regular graphs, CentER Discussion Paper 2008--28, Tilburg University, 2008.

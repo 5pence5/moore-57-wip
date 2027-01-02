@@ -14,3 +14,4 @@ import MooreWindows
 #print axioms MooreWindows.Short.Moore.countFewEdges
 #print axioms MooreWindows.Short.Moore.countEdges
 #print axioms MooreWindows.Short.Moore.countVertices
+#print axioms MooreWindows.Short.Moore.countFewVertices
