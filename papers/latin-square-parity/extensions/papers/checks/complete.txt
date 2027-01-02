@@ -1,0 +1,3 @@
+k=3, n=138, 413/413 independent switches, 12 fixed entries per line, three targets verified
+k=4, n=711, 5685/5685 independent switches, 27 fixed entries per line, three targets verified
+Passed.

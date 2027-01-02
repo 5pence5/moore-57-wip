@@ -2,8 +2,10 @@
 The array entries are labels, never numerical approximations.
 """
 
+import operator
+from functools import lru_cache, reduce
 from itertools import combinations, product
-from functools import lru_cache
+
 import numpy as np
 
 if not __debug__:
@@ -111,7 +113,7 @@ def trace_design(delta, remove):
             lines.append([p for p in P if p[1] == mul(c, p[0], 8) ^ e])
     H = [[p for p in P if p[0] == c] for c in range(1, 1 + remove)]
     R = [p for p in P if all(p not in h for h in H)]
-    index = {p: a for a, p in enumerate(R + sum(H, []))}
+    index = {p: a for a, p in enumerate(R + reduce(operator.iadd, H, []))}
     rows = [(i,) * K for i in range(len(R))]
     for line in lines:
         if not line or line in H:
@@ -141,14 +143,15 @@ def local():
 
 
 @lru_cache(None)
-def ingredient(s, j):
-    # k=4, h=4, p=11, a=28. Order 308+4s+4j with a hole of size 4j.
-    p = 11
+def ingredient(s, j, p=11):
+    # k=4, h=4, a=28. Order 28p+4s+4j with a hole of size 4j.
+    assert prime(p) and p >= 11
+    parts = local()
     sq = sorted({x * x % p for x in range(1, p)})
     ordinary = [x for x in range(1, p) if x not in sq][:K]
     marked = sq[:s]
     intercepts = [x for x in range(1, p) if -x % p not in sq][:j]
-    assert 0 <= s <= 5 and 0 <= j <= 5
+    assert 0 <= s <= (p - 1) // 2 and 0 <= j <= (p - 1) // 2
     A = 28 * p + 4 * s
     out = []
     for u, v in product(range(p), repeat=2):
@@ -166,7 +169,7 @@ def ingredient(s, j):
             R[mask] = base + W[mask] - 28 - 4 * a
         out.append(R)
     for b in range(s):
-        out.append(308 + 4 * b + np.array(idem(4)))
+        out.append(28 * p + 4 * b + np.array(idem(4)))
     T = np.concatenate(out).astype(np.int32)
     check(T, A + 4 * j, [list(range(A, A + 4 * j))] if j else [])
     return T

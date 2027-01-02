@@ -143,7 +143,11 @@ Apply the proof of Proposition 5.2 of \cite{kor}. If $S=X/(1000h^4)\le C_1 L^{12
  y=D t'+u,\quad t'\in[8h,16h]\ {\rm prime},\quad
  D\asymp X/h,\quad 1\le u\le Dt'/(100h),
 \]
-where $D$ is a multiple of $h$ and $D+1,u$ are prime powers exceeding $K+1$. At the removal of inadmissible terms (the quantity denoted $D(y)$ just before (7) there), discard instead all failures of the displayed prime test. The same $O(h^2L^2)$ bound applies on the bounded number of dyadic intervals at scale $X/h$, by the preceding paragraph. Specifically, in the integral over the window variable, each discarded value contributes $O(L)$ over length at most $X/(1000h)$ per prime $t'$. Thus the bound in (7) and the final exceptional count are unchanged. Outside those exceptions the remaining positive count gives a represented $D$.
+where $D$ is a multiple of $h$ and $D+1,u$ are prime powers exceeding $K+1$. At the removal of inadmissible terms (the quantity denoted $D(y)$ just before (7) there), discard instead all failures of the displayed prime test. The same $O(h^2L^2)$ bound applies on the bounded number of dyadic intervals at scale $X/h$, by the preceding paragraph. Specifically, in the integral over the window variable, each discarded value contributes $O(L)$ over length at most $X/(1000h)$ per prime $t'$. To spell out the loss, let $U=X/(1000h)$, let $\mathcal T$ be the primes $t'$ in $[8h,16h]$, and write $K_0\asymp U/(hL)$ for the main term denoted $K$ there. The mean discarded weight is at most
+\[
+ O(|\mathcal T|h^2 L^3 U/X)=O(K_0 L^3/S).
+\]
+The second von Mangoldt factor costs $O(L)$. Markov's inequality therefore adds $O(L^4/S)$ to the exceptional window proportion, already allowed in (7). This leaves the final count $O(h\sqrt X L^6)$ unchanged. Outside those exceptions the remaining positive count gives a represented $D$.
 
 Use the weights in Lemma 2.3 there. At most $0.32t'+1+h<t'$ are nonzero, so there is an entire class of zero slots. Use Lemma \ref{lem:rep} in its $t'$ slots. The slots use disjoint ordinary groups and give $\gg t'D/h^2\gg y/h^2$ disjoint field subarrays.
 \end{proof}
@@ -163,7 +167,7 @@ one can choose $n=At+m$ with
 \begin{proof}
 We detail the two filters added to the proof of Theorem 1.1 of \cite{kor}. It supplies $\gg M/(hL^4)$ pairs $(t,m)$ in the indicated ranges with $m\equiv n\bmod ht$. At this scale every candidate $A$ is represented by the pointwise part of the prime test above.
 
-For even $n$ use the specific candidates of Lemma 6.1 there. They have $m=Pg+j$ with $P,g,j$ prime, $g\asymp KL^6$, $K+1<j<g$ and $P+1$ admissible on scale $M/(KL^6)$. In (8)--(9) of that proof discard failures of the prime test for $P+1$, exactly as in Lemma \ref{lem:odd}. The scale is $\asymp BK^3L^{14}$ and the same $O(h^2L^2)$ deletions suffice. Thus the stated lower bound on candidate pairs still holds with $P+1$ represented. In the order-$g$ master of that proof take a class of weight one. Its $g$ slots use punctured order-$P+1$ arrays. In each slot discard from consideration any field subarray meeting the deleted word in any coordinate. At most $k$ are lost from $\gg P/h^2\gg K L^{14}$, by disjointness. All remaining sets use only regular labels, so this class supplies $\gg gP/h^2\gg m/h^2$ as claimed.
+For even $n$ use the specific candidates of Lemma 6.1 there. They have $m=Pg+j$ with $P,g,j$ prime, $g\asymp KL^6$, $K+1<j<g$ and $P+1$ admissible on scale $M/(KL^6)$. In (8)--(9) of that proof discard failures of the prime test for $P+1$, exactly as in Lemma \ref{lem:odd}. The scale is $\asymp BK^3L^{14}$ and the same $O(h^2L^2)$ deletions suffice. In detail, at scale $P_0=M/(KL^6)$, depleting one class modulo $ht$ costs $\gg P_0/(htL)$ deletions. This loses $O(h^2htL^3/P_0)=o(t/L^2)$ classes, the last term in (9). Thus the stated lower bound on candidate pairs still holds with $P+1$ represented. In the order-$g$ master of that proof take a class of weight one. Its $g$ slots use punctured order-$P+1$ arrays. In each slot discard from consideration any field subarray meeting the deleted word in any coordinate. At most $k$ are lost from $\gg P/h^2\gg K L^{14}$, by disjointness. All remaining sets use only regular labels, so this class supplies $\gg gP/h^2\gg m/h^2$ as claimed.
 
 For odd $n$ the candidates in \cite{kor} have $m$ prime. We can replace the field filling by the one from Lemma \ref{lem:odd}. All $m$ lie in the same odd class $n\bmod h$. Exclude the exceptional $m$ in that lemma, losing $O(h\sqrt M L^6)$ pairs. Indeed, each fixed $m$ allows only $O(1)$ primes $t\ge8h$ dividing $n-m$, since $n<K^6$ for large $K$ with $B$ fixed.
 
@@ -256,11 +260,35 @@ The two regular constructions use $2k+2\lceil\binom{k}{2}/k\rceil\le 3k+1<t/2$ z
 For arbitrary large $n$ choose the largest integer $k$ satisfying $B(4k)^5\log(8k)^{20}\le n$. The ratio of successive bounds tends to one, so Proposition \ref{prop:arith} applies. This $k$ is $\gg n^{1/5}/(\log n)^4$. For any smaller width retain the desired references, extend the edge bits arbitrarily subject to reversal, and extend each new line type to have the sum in \eqref{eq:sum}. Deleting the extra columns retains the specified data.
 \end{proof}
 
-\section{What requires verification}
+\section{A finite instance and the verification boundary}
+
+\begin{proposition}[Finite construction]\label{prop:finite}
+At width four and order $25\,248$, the construction gives every compatible profile.
+\end{proposition}
+\begin{proof}
+Here we use the explicit ingredients directly, without the asymptotic bounds on weights or the analytic argument. Take $h=4$, $a=28$, $p=47$, $s=2$, $A=1324$, $t=19$ and $m=92$. Use four unit classes, one of weight $88$ and fourteen zero classes. In the inner master, $22$ marks at zero fit among $23$ allowed intercepts. The order-$1325$ ingredient uses an order-$331$ prime master with groups of size four, one class of weight one, local arrays of orders four and five, and a one-point filling. Its zero classes supply the proper subarray. Fill order $92$ by the product of orders $23$ and four. A parallel class of the former supplies $23$ disjoint field subarrays, of which $16$ are needed. Each part uses $60$ labels from the central bucket and four singleton labels in these $16$ subarrays.
+
+There are $15$ partitions for the weight-$88$ class. Four zero classes handle the six edge types in two batches and eight more handle regular lines. In Lemma \ref{lem:oddslots} the greedy exclusion bound at the last choice is $4\cdot3\cdot28<28^2$ without a mark and $4(4+3)32=896<32^2-4^2=1008$ with one mark. In Lemma \ref{lem:regular}, at least $47-\lfloor4\cdot47/(47-2-28)\rfloor=36$ inner groups are usable in each part, and $35$ suffice. For the two families take $r=35$ and $2ra-A=636=18r+6$. Thus all arguments apply with these parameters.
+\end{proof}
+
+The accompanying \texttt{witness.py} verifies the local arrays, switch signs and the following ranks over $\bit$. Each subsequent family preserves the quantities already corrected.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Line data & Independent bits\\\midrule
+Exceptional labels & $8\cdot92=736$\\
+Regular group sums & $8(19-1)+5=149$\\
+Within regular groups & $8\cdot19\cdot1323=201\,096$\\\midrule
+Total & $201\,981$\\\bottomrule
+\end{tabular}
+\end{center}
+This equals $8(n-1)+5$, the full dimension since the edge bits have just the common flip in the kernel of the total map. The check uses the direct sum of the within-group spaces. It does not enumerate $637\,461\,504$ words or all target profiles.
+
+\paragraph{Scope of the evidence.}
 
 The proof depends on the estimates in \cite{kor}, including the counts \emph{inside} the proofs of Lemma 3.1, Proposition 5.2 and Lemma 6.1. The GRH theorem for primitive Dirichlet characters in \cite{erh} suffices. For imprimitive characters the extra finite Euler factors have zeros only on $\Re s=0$. The check of GRH is separate from all the design arguments. In particular the asymptotic theorem above has no claimed Lean verification or effective starting order.
 
-The accompanying programs test small instances of the constructions and the linear maps. The slot counts in these small tests need not meet the sufficient asymptotic inequalities. The finite Wilson lemma in the accompanying Lean material concerns the earlier composite construction and is not an input into Theorem \ref{thm:main}. A useful independent check would be to verify the two exceptional-set replacements in Section \ref{sec:input} directly against the preprint, then audit the simultaneous use of basis words in Lemma \ref{lem:regular}.
+The Lean file \texttt{ConnectedSwitches.lean} checks that endpoint changes along the edges of a connected graph generate all even vertex errors, assuming additive closure. The finite Wilson lemma in the accompanying Lean material concerns the earlier composite construction and is not an input into Theorem \ref{thm:main}. A useful independent check would be to verify the two exceptional-set replacements in Section \ref{sec:input} directly against the preprint, then audit the simultaneous use of basis words in Lemma \ref{lem:regular}.
 
 \begingroup\small
 \begin{thebibliography}{9}

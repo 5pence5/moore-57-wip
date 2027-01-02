@@ -1,0 +1,8 @@
+Width 3. Checked 3 pair switches and aggregate rank 2.
+Width 4. Checked 8 pair switches and aggregate rank 5.
+Width 5. Checked 15 pair switches and aggregate rank 9.
+Width 6. Checked 24 pair switches and aggregate rank 14.
+Width 7. Checked 35 pair switches and aggregate rank 20.
+Exhausted path coefficients for lengths 2 to 17.
+Order 164. Kept 20992 cells fixed across 203 simultaneous pair switches. All 492 final line signs checked.
+Passed.

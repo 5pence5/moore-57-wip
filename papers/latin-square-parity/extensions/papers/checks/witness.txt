@@ -1,0 +1,10 @@
+Verified all 16 simultaneous field switches and six prime edge switches by permutation signs.
+Verified order 1325 and a puncture meeting the retained block only in each specified part.
+Verified ingredients of orders 1324 and 1412, the master, and 2116 clean inner words.
+Bucket totals rank 40. Before projecting to sums the rank is 56.
+Exceptional rank 736 via 15 explicit partitions and 16 disjoint filler blocks.
+Rank on the regular group sums 149 from 228 switches.
+Inner incidence rank 185, usable groups by part [47, 47, 47, 47].
+Regular rank after fixing sums 201096 by direct sums of verified rank-1323 spaces.
+Order 25248, 637461504 words by parts. Labelled rank 201981 of 201981.
+Passed.

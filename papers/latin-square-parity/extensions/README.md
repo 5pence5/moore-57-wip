@@ -1,5 +1,15 @@
 # What Latin square parity can prove
 
+**January 2027 update.** Start with the [two follow-up papers and their reproducible checks](papers/README.md). These working drafts strengthen the first two results of the exploratory review. AI generated the work. Neither main theorem has yet been independently checked end to end.
+
+- [Growth with every labelled sign](papers/Latin-square-growth.pdf) proposes the order of growth $n^{1/5}/(\log n)^4$ for all compatible line signs, up to a constant. The proof uses the representations in Korsky's preprint and the verified Dirichlet GRH theorem. The finite example at order 25,248 is independent of those analytic estimates.
+- [Signed completion](papers/Signed-Latin-completion.pdf) gives a bounded difference between ordinary and signed thresholds, with loss at most 172 for one square, and a multiplicity bound with slack.
+- [OpenAI maths review](papers/OpenAI-math.md) identifies the GRH result and proves a quantitative obstruction to using the balanced covering counterexamples as partial arrays.
+
+## Earlier exploratory review
+
+The following records the first version. Its Beth comparison and 264 bound are superseded by the papers above.
+
 **Work in progress, 1 January 2027.** AI generated this companion note, its proofs and the checks. They have not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
 
 Read the [research note](Latin-square-method.pdf) or its [LaTeX source](Latin-square-method.tex). The starting point is [Working Paper 8 at commit 7c59cb7](https://github.com/5pence5/moore-57-wip/blob/7c59cb7c90733a890eb788c1c00fa14224b22eb1/papers/latin-square-parity/latin-square-parity.tex), including its new Section 5. The Lean files accompanying that paper do not certify these extensions.
