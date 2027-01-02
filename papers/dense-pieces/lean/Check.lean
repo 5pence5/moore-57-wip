@@ -5,6 +5,9 @@ open DensePieces
 #print axioms dense_piece_57
 #print axioms five_graphs
 #print axioms five_graphs_57
+#print axioms edge_petersen_or_U
+#print axioms petersen_or_U
+#print axioms petersen_or_U_57
 #print axioms dense_sixteen
 #print axioms HookedCycles.exists_small_core
 #print axioms HookedCycles.girth_five
@@ -15,6 +18,7 @@ open DensePieces
 #print axioms UniversalCores.thirty
 #print axioms UniversalCores.thirty'
 #check @five_graphs_57
+#check @edge_petersen_or_U
 #check @dense_sixteen
 #check @HookedCycles.exists_small_core
 #check @UniversalCores.thirty
