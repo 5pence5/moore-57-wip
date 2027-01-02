@@ -55,14 +55,14 @@
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
 \small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
-It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Lean has checked our own steps in Theorems~\ref{thm:fixed}, \ref{thm:edge}, \ref{thm:class} and~\ref{thm:vt}, and Lemma~\ref{lem:rec}. The theorems on expanders are hypotheses there. Other AI sessions have read Sections~\ref{sec:dr} to~\ref{sec:num}, some in an earlier form, and found no gaps. Theorem~\ref{thm:class} and its general forms rest on a 2026 preprint whose proof we have not read.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Lean has checked our own steps in Theorems~\ref{thm:fixed}, \ref{thm:edge}, \ref{thm:class}, \ref{thm:vt} and~\ref{thm:bip}, and Lemma~\ref{lem:rec}. The theorems on expanders are hypotheses there. Other AI sessions have read Sections~\ref{sec:dr} to~\ref{sec:vt} and~\ref{sec:num}, some in an earlier form, and found no gaps. Section~\ref{sec:bip} is newer and has been read only by its author and checked in Lean. Theorem~\ref{thm:class} and its general forms rest on a 2026 preprint whose proof we have not read.
 \end{minipage}\par
 \vspace{5pt}
 {\color{accent}\hrule height .7pt}
 \vspace{9pt}
 
 \begin{abstract}
-We show that for each $D$, all but finitely many distance-regular graphs of diameter $D$ have a Hamilton cycle. Pyber conjectured this in 2014 for all diameters together. We also settle every known infinite family of distance-regular graphs, up to finitely many graphs. The reason is short. In a graph whose edges are alike, shortest paths use all edges equally, so few edges cannot separate the graph, and shortest odd cycles use all edges equally, so a graph that is not bipartite is far from bipartite. A recent theorem of M\"uyesser on expanders then gives a Hamilton cycle. We prove his theorem again with all constants, also for bipartite graphs. So the results come with numbers: every distance-regular graph of diameter three with more than $10^{79}$ vertices has a Hamilton cycle. In the second part only some of the edges need to be alike. If a generating set of a finite group contains a conjugacy class of a normal non-abelian simple subgroup, and the class is larger than a fixed power of the logarithm of the order of the group, then the Cayley graph has a Hamilton cycle, whatever the other generators are.
+We show that for each $D$, all but finitely many distance-regular graphs of diameter $D$ have a Hamilton cycle. Pyber conjectured this in 2014 for all diameters together. We also settle every known infinite family of distance-regular graphs, up to finitely many graphs. The reason is short. In a graph whose edges are alike, shortest paths use all edges equally, so few edges cannot separate the graph, and shortest odd cycles use all edges equally, so a graph that is not bipartite is far from bipartite. A recent theorem of M\"uyesser on expanders then gives a Hamilton cycle. We prove his theorem again with all constants, also for bipartite graphs. So the results come with numbers: every distance-regular graph of diameter three with more than $10^{79}$ vertices has a Hamilton cycle. In the second part only some of the edges need to be alike. If a generating set of a finite group contains a conjugacy class of a normal non-abelian simple subgroup, and the class is larger than a fixed power of the logarithm of the order of the group, then the Cayley graph has a Hamilton cycle, whatever the other generators are. A draft of September 2026 by Brada\v{c}, Buci\'c, Christoph, Hunter, Janzer and M\"uyesser, which we learned of later, has a much more general result for Cayley graphs.
 \end{abstract}
 
 \section{Introduction}
@@ -95,9 +95,9 @@ Theorem~\ref{thm:edge} needs all edges to lie in large classes. In our last resu
 There is a constant $K$ with the following property. Let $\Gamma$ be a finite group with a normal subgroup $N$ that is a non-abelian simple group. Let $S=S^{-1}$ generate $\Gamma$ and contain a conjugacy class $C\ne\{1\}$ of $N$. If $|C|\ge K(\log|\Gamma|)^K$, then the Cayley graph $\Cay(\Gamma,S)$ has a Hamilton cycle.
 \end{theorem}
 
-Nothing is assumed about the rest of $S$, or about Cayley graphs of $\Gamma/N$. The usual way to pass from a quotient to the whole group starts with a Hamilton cycle of the quotient. Here a spanning tree of the quotient is enough. For Cayley graphs in general, the best result known to us needs large $n$ and degree at least $n^{1-\eta}$ for a small constant $\eta$ \cite{BDMP}. Theorems~\ref{thm:normal} and~\ref{thm:vt} are more general forms of Theorem~\ref{thm:class}.
+Nothing is assumed about the rest of $S$, or about Cayley graphs of $\Gamma/N$. The usual way to pass from a quotient to the whole group starts with a Hamilton cycle of the quotient. Here a spanning tree of the quotient is enough. \emph{Earlier work, added later.} A research draft of 25 September 2026 by Brada\v{c}, Buci\'c, Christoph, Hunter, Janzer and M\"uyesser \cite{BBCHJM} proves that every large connected Cayley graph on $n$ vertices with degree at least $C(\log n)^{13}/\log\log n$ has a Hamilton cycle. Others have checked its proof in Lean. It contains Theorem~\ref{thm:class} and its general form Theorem~\ref{thm:normal}, for a suitable constant $K$. So these two theorems are not new. We learned of the draft only after the first versions of this paper. Before it, the best result for Cayley graphs in general needed degree at least $n^{1-\eta}$ for a small constant $\eta$ \cite{BDMP}. For vertex-transitive graphs of polylogarithmic degree there is always a cycle through all but $o(n)$ vertices, by Christoph, Hunter and Sudakov \cite{CHS26}. They announce a Hamilton cycle when the graph has a short odd cycle or small diameter, which overlaps with Theorems~\ref{thm:edge} and~\ref{thm:vt}. Theorems~\ref{thm:normal}, \ref{thm:vt} and~\ref{thm:bip} are more general forms of Theorem~\ref{thm:class}.
 
-Theorems~\ref{thm:fixed}, \ref{thm:known} and~\ref{thm:edge} rest on Theorem~\ref{thm:num}, which we prove in Section~\ref{sec:num}. The method there is M\"uyesser's \cite{Muy26}: the random layers, the router and the matchings are all from that paper. We add the numbers, the bipartite case and the details on divisibility. Theorem~\ref{thm:class} and its more general forms rest on a theorem of Brada\v{c} and Janzer \cite{BJ26}, quoted as Theorem~\ref{thm:paths}. This is a preprint of 2026. We have read its statement, not its proof. Searches on 2 January 2027 found no earlier proof of the results above. A search can miss things, so we make no claim of priority. None of this bears on whether a Moore graph of degree $57$ exists.
+Theorems~\ref{thm:fixed}, \ref{thm:known} and~\ref{thm:edge} rest on Theorem~\ref{thm:num}, which we prove in Section~\ref{sec:num}. The method there is M\"uyesser's \cite{Muy26}: the random layers, the router and the matchings are all from that paper. We add the numbers, the bipartite case and the details on divisibility. Theorem~\ref{thm:class} and its more general forms rest on a theorem of Brada\v{c} and Janzer \cite{BJ26}, quoted as Theorem~\ref{thm:paths}. This is a preprint of 2026. We have read its statement, not its proof. Searches on 2 January 2027 found no earlier proof of Theorems~\ref{thm:fixed}, \ref{thm:known}, \ref{thm:edge}, \ref{thm:vt} and~\ref{thm:bip}. A search can miss things, so we make no claim of priority. None of this bears on whether a Moore graph of degree $57$ exists.
 
 \section{Theorems on expanders}\label{sec:tools}
 
@@ -242,7 +242,7 @@ All but finitely many of these graphs are geometric (Koolen and Bang \cite{KB10}
 Now only part of the graph needs many symmetries. We divide the vertices into pieces, each a good expander, and use the following step.
 
 \begin{lemma}\label{lem:join}
-Let the vertices of a graph $G$ be divided into at least two pieces, each inducing a graph that contains a spanning $d$-regular $\gamma$-expander, either $\eps$-far from bipartite, or connected and bipartite. Put $\eps=1$ in the second case. Let $F$ be a set of edges of $G$ between different pieces, no two with a common vertex. Suppose that the multigraph that $F$ forms on the pieces is connected and has even degrees, all at most $2t$. In the bipartite case, suppose also that each of the two parts of each piece contains the same number of ends of $F$. If $d\ge K_1(t\log n/(\gamma\eps))^{K_1}$, for a suitable constant $K_1$, then $G$ has a Hamilton cycle.
+Let the vertices of a graph $G$ be divided into at least two pieces, each inducing a graph that contains a spanning $d$-regular $\gamma$-expander, either $\eps$-far from bipartite, or connected and bipartite. Put $\eps=1$ in the second case. Let $F$ be a set of edges of $G$, no two with a common vertex. Suppose that the multigraph that $F$ forms on the pieces is connected and has even degrees, all at most $2t$. (An edge of $F$ inside a piece is a loop and counts twice.) In the bipartite case, suppose also that each of the two parts of each piece contains the same number of ends of $F$. If $d\ge K_1(t\log n/(\gamma\eps))^{K_1}$, for a suitable constant $K_1$, then $G$ has a Hamilton cycle.
 \end{lemma}
 
 \begin{proof}
@@ -305,6 +305,100 @@ Suppose that an edge lies inside $Y$. Some other edge of $O_i$ has exactly one e
 We check the condition of Lemma~\ref{lem:basis}. Let $U$ be the span of $I$. In copy $c$, call two pieces equivalent if the sum of their unit vectors lies in $U$. Let $\mathcal C$ be the set of all equivalence classes, in both copies, that do not contain all pieces. Then $\rho-|I|\le|\mathcal C|$, because modulo $U$ the space is spanned by the sums of one unit vector from each class in $\mathcal C$ and a fixed one in its copy. In particular $\mathcal C$ is not empty. Suppose that every $e$ whose vector lies outside $U$ has a label in $Z$, where $|Z|\le4|\mathcal C|$. Each class in $\mathcal C$ has a stage $i$ for which at least $hv_i$ edges of $O_i$ leave it. All of them have a label in $Z$. At most $|Z|gv_i$ edges of $O_i$ have a label in $Z$, and in each copy each edge leaves at most two classes. So if $c_i$ of the classes belong to stage $i$, then $hc_i\le4|Z|g$. Adding over the stages gives $h|\mathcal C|\le4s|Z|g\le16sg|\mathcal C|<h|\mathcal C|$, a contradiction.
 
 \emph{End of the proof.} The lemma gives two sets $F_1$ and $F_2$ of edges, one from each copy, such that each connects all pieces and no two edges of $F_1\cup F_2$ meet the same group. In particular no two have a common vertex. Since $F_2$ spans its copy, there is a set $J\subseteq F_2$ whose vectors have the same sum as those of $F_1$. Then $F=F_1\cup J$ connects all pieces and has even degree at every piece, at most $32s+3$. Lemma~\ref{lem:join} gives the Hamilton cycle.
+\end{proof}
+
+\section{Vertex-transitive graphs with bipartite pieces}\label{sec:bip}
+
+\begin{theorem}\label{thm:bip}
+There is a constant $K$ with the following property. Let $G$ be a connected graph on $n$ vertices, and let a group $\Gamma$ of automorphisms of $G$ be transitive on the vertices. Let $H$ be a spanning $d$-regular subgraph that $\Gamma$ preserves, and whose components are bipartite $\gamma$-expanders. If $d\ge K(\log n/\gamma)^K$, then $G$ has a Hamilton cycle.
+\end{theorem}
+
+Again the pieces are the components of $H$, each with $h>d$ vertices. By Lemma~\ref{lem:join} we need a set $F$ of edges, no two with a common vertex, that connects the pieces and has the same number of ends in both parts of each piece. The idea is to give the edges directions, so that the condition on the parts becomes a condition on a flow.
+
+\subsection{The double cover}
+
+Let $\hat G$ have vertices $(x,0)$ and $(x,1)$ for every vertex $x$ of $G$, and edges between $(x,0)$ and $(y,1)$ for every edge $xy$ of $G$. Make $\hat H$ from $H$ in the same way. A piece with parts $P$ and $P'$ gives two components of $\hat H$. One consists of $P$ on level $0$ and $P'$ on level $1$, the other of $P'$ on level $0$ and $P$ on level $1$. We call the components of $\hat H$ \emph{nodes}. Each has $h$ vertices, half of them on each level. There are at most $n$ nodes.
+
+An edge $xy$ of $G$ with a direction from $x$ to $y$ is the same as the edge of $\hat G$ between $(x,0)$ and $(y,1)$. We call it an \emph{arc} from the node of $(x,0)$ to the node of $(y,1)$. Suppose that a set of arcs is a \emph{circulation}: it has as many arcs out of each node as into it. The ends in $P$ are the tails in $P$, which belong to arcs out of the first node, and the heads in $P$, which belong to arcs into the second node. The ends in $P'$ are the tails in $P'$, from arcs out of the second node, and the heads in $P'$, from arcs into the first. So both parts contain the same number of ends. It is enough to find a circulation that connects the pieces and is made of arcs without common vertices.
+
+\subsection{Cuts}
+
+The group $\Gamma$ and the exchange of the two levels act transitively on the vertices of $\hat G$ and preserve $\hat H$. The stages and the cut argument in the proof of Theorem~\ref{thm:vt} apply to each component of $\hat G$. They give orbits $O_1,\dots,O_s$ of edges of $\hat G$ between different nodes, $s\le\log_2(2n)$. Every vertex is on $v_i\ge1$ edges of $O_i$. If some edge of $\hat G$ leaves a union $Y$ of nodes, then at least $hv_i$ edges of some $O_i$ leave it. Give each edge of $O_i$ the weight $1/v_i$, so the edges at each vertex have total weight $s$. Let $c(Y)$ be the weight of the arcs out of $Y$. It is also the weight of the arcs into $Y$, because $Y$ has equally many vertices on both levels. Hence
+\begin{equation}\label{eq:zero}
+c(Y)=0\quad\text{or}\quad c(Y)\ge h/2.
+\end{equation}
+Since $\hat G$ has at most two components, at most four sets $Y$ have $c(Y)=0$.
+
+The next lemma plays the role of Karger's bound \cite{Kar93} on the number of small cuts.
+
+\begin{lemma}\label{lem:cuts}
+Let a finite set of nodes be joined by weighted edges, and let $W(Y)$ be the weight of the edges that leave a set $Y$ of nodes. Suppose that always $W(Y)=0$ or $W(Y)\ge\kappa$, where $\kappa>0$, and that $W(Y)=0$ for at most four sets $Y$. Let $j$ be the number of nodes $y$ with $W(\{y\})>0$. For $u\ge0$,
+\[
+\sum_{W(Y)>0}e^{-uW(Y)}\le8\bigl((1+e^{-u\kappa/2})^j-1\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Z(u)$ be the left side and $\varphi_j(u)$ the right side. We use induction on the number of nodes. If $j=0$, both sides are zero. Let $j\ge1$. At most two nodes have no edges, since every set of such nodes is among the four. So $Z(0)\le4\cdot2^j\le8(2^j-1)=\varphi_j(0)$.
+
+For an edge $e$ of weight $w_e$ between two nodes, let $Z_e$ be the sum for the graph in which the two ends of $e$ are made into one node. It is the part of $Z$ that comes from the sets that $e$ does not leave. The new graph satisfies the assumptions, with a smaller number of nodes and at most $j-1$ nodes with edges. So $Z_e\le\varphi_{j-1}$. The total weight $w$ of the edges is at least $j\kappa/2$. Therefore
+\[
+-Z'=\sum_ew_e(Z-Z_e)\ge w(Z-\varphi_{j-1}),\qquad
+-\varphi_j'=\tfrac{j\kappa}2(\varphi_j-\varphi_{j-1}).
+\]
+Where $Z>\varphi_j$, also $Z>\varphi_{j-1}$, and so $(Z-\varphi_j)'\le-\frac{j\kappa}2(Z-\varphi_j)<0$. As $Z(0)\le\varphi_j(0)$, the difference never becomes positive.
+\end{proof}
+
+\subsection{A random choice}
+
+Let $\ell=\lceil\log n\rceil+10$, $\beta_1=2^{13}\ell/h$ and $\beta_2=2^{11}\ell\beta_1=2^{24}\ell^2/h$. As $h>d$ is large, $s\beta_2\le1/8$. Choose the following independently. Choose sets $S_1$ and $S_2$ of arcs, where an arc of $O_i$ is in $S_j$ with probability $\beta_j/v_i$. Give every vertex of $G$ one of the roles $1,2,3,4$, all equally likely. Let $S_1'$ be the set of arcs in $S_1$ whose tail has role $1$ and whose head has role $2$. Let $S_2'$ be the set of arcs in $S_2$ whose tail has role $3$ and whose head has role $4$.
+
+\begin{lemma}\label{lem:random}
+With positive probability all of the following hold.
+\begin{enumerate}
+\item[(a)] Every vertex of $G$ is on at most $\ell$ arcs of $S_1\cup S_2$.
+\item[(b)] Every piece contains at most $2^{28}s\ell^2$ ends of arcs of $S_1\cup S_2$.
+\item[(c)] If $c(Y)>0$, more than $4\ell$ arcs of $S_1'$ leave $Y$.
+\item[(d)] If $c(Y)>0$ and $b$ arcs of $S_1'$ enter $Y$, at least $\ell b$ arcs of $S_2'$ leave $Y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $X$ is a sum of independent variables with values $0$ and $1$ and mean $\mu$, then the mean of $e^X$ is at most $e^{2\mu}$. In (a) the mean is at most $2s(\beta_1+\beta_2)\le1/2$, so (a) fails with probability at most $n\,e^{1-\ell}\le e^{-9}$. In (b), count the arcs out of the two nodes of the piece and the arcs into them. Each of these two numbers has mean at most $2s\beta_2h=2^{25}s\ell^2$. So (b) fails with a still smaller probability.
+
+For (c) and (d) we need a bound for small values. Let $j\in\{1,2\}$, and let $M$ be the number of arcs of $S_j'$ that leave $Y$. We claim that for $0<\lambda\le1$
+\begin{equation}\label{eq:low}
+\mathbb E\,e^{-\lambda M}\le\exp(-\lambda\beta_jc(Y)/512).
+\end{equation}
+Divide the vertices of $G$ into two sets $V_1$ and $V_2$, such that the arcs out of $Y$ with tail in $V_1$ and head in $V_2$ have weight at least $c(Y)/4$. This is possible, because $c(Y)/4$ is the mean over all divisions. Count only these arcs. Given the roles, the mean of $e^{-\lambda M}$ is at most $e^{-\theta w}$, where $\theta=(1-e^{-\lambda})\beta_j\ge\lambda\beta_j/2$, and $w$ is the weight of the counted arcs whose ends have the right roles. Fix the roles in $V_1$. For $y\in V_2$ let $a$ be $\theta$ times the weight of the counted arcs into $y$ whose tail has the right role. Then $a\le\theta s\le1$, and the mean of the factor of $y$ is $\frac34+\frac14e^{-a}\le e^{-a/8}$. The roles in $V_1$ give another factor $1/8$ in the exponent in the same way. So the mean is at most $\exp(-\theta c(Y)/256)$, which proves~\eqref{eq:low}.
+
+By~\eqref{eq:low} with $\lambda=1$, (c) fails for $Y$ with probability at most $\exp(4\ell-\beta_1c(Y)/512)$. As $c(Y)\ge h/2$, we have $4\ell\le\beta_1c(Y)/1024$. So the probability is at most $\exp(-\beta_1c(Y)/1024)$.
+
+For (d), let $b'$ be the number of arcs of $S_1$ into $Y$. The mean of $e^{b'}$ is at most $\exp(2\beta_1c(Y))$, and $b'$ is independent of $S_2$ and of the roles. By~\eqref{eq:low} for $S_2'$ with $\lambda=1/\ell$, (d) fails for $Y$ with probability at most
+\[
+\mathbb E\,e^{b'-M/\ell}\le\exp\Bigl(2\beta_1c(Y)-\frac{\beta_2c(Y)}{512\ell}\Bigr)=\exp(-2\beta_1c(Y)).
+\]
+Both probabilities are at most $\exp(-\beta_1c(Y)/1024)$. Apply Lemma~\ref{lem:cuts} with $W=2c$, $\kappa=h$ and $u=\beta_1/2048$. Here $e^{-u\kappa/2}=e^{-2\ell}\le n^{-2}e^{-20}$. So (c) or (d) fails for some $Y$ with probability at most $16\bigl((1+e^{-2\ell})^n-1\bigr)\le32n\,e^{-2\ell}<1/4$.
+\end{proof}
+
+\subsection{Connecting and balancing}
+
+Fix a choice as in Lemma~\ref{lem:random}. If there is only one piece, we argue as in Theorem~\ref{thm:normal}. Let there be at least two.
+
+\emph{Connecting arcs.} Apply Lemma~\ref{lem:basis} to the arcs of $S_1'$. The labels of an arc are its two end vertices. Its vector is the sum of the unit vectors of the pieces of its ends, in one copy of $\mathbb F_2^{\mathcal P}$. Let $I$ be independent and not spanning, and let $\mathcal C$ be the set of equivalence classes of pieces, as in the proof of Theorem~\ref{thm:vt}. The missing dimension is at most $|\mathcal C|$. By (c), more than $4\ell$ arcs of $S_1'$ leave each class, and each arc leaves at most one. So more than $4\ell|\mathcal C|$ arcs have a vector outside the span of $I$. By (a), at most $4\ell|\mathcal C|$ arcs have a label in a given set of $4|\mathcal C|$ labels. So the lemma gives a set $T\subseteq S_1'$ that connects all pieces, no two of its arcs with a common vertex.
+
+\emph{Balancing arcs.} We look for a set $M\subseteq S_2'$, no two of its arcs with a common vertex, such that $T\cup M$ is a circulation. By the roles, no arc of $M$ meets an arc of $T$. For a node $z$ let $L_z$ be the set of vertices $x$ of role $3$ with $(x,0)$ in $z$, and let $R_z$ be the set of vertices $y$ of role $4$ with $(y,1)$ in $z$. Add new elements to $L_z$ or to $R_z$, so that $|L_z|-|R_z|$ is the number of arcs of $T$ into $z$ minus the number of arcs of $T$ out of $z$. Let $L$ be the union of the $L_z$, and $R$ the union of the $R_z$. Then $|L|=|R|$. Join every element of $L_z$ to every element of $R_z$, for every $z$, and join $x\in L$ to $y\in R$ for every arc from $x$ to $y$ in $S_2'$.
+
+Suppose that this bipartite graph has a perfect matching, and let $M$ be the set of arcs in it. All arcs are between different nodes. So the number of matching edges between $L_z$ and $R_z$ is $|L_z|$ minus the number of arcs of $M$ out of $z$, and also $|R_z|$ minus the number of arcs of $M$ into $z$. Hence $T\cup M$ is a circulation.
+
+It remains to check Hall's condition. Let $S\subseteq L$, let $Y$ be the set of nodes $z$ with $S\cap L_z\ne\emptyset$, and let $m$ be the number of elements of $\bigcup_{z\in Y}L_z$ outside $S$. All of $R_z$ is adjacent to $S$ for $z\in Y$. Let $M_Y$ be the number of arcs of $S_2'$ that leave $Y$. At most $m\ell$ of them have a tail outside $S$, and every vertex is the head of at most $\ell$. So $S$ has at least $M_Y/\ell-m$ neighbours outside $\bigcup_{z\in Y}R_z$. Let $b$ be the number of arcs of $T$ that enter $Y$. By (d), $M_Y/\ell\ge b$, also when $c(Y)=0$, since then $b=0$. Therefore $S$ has at least
+\[
+\sum_{z\in Y}|R_z|+b-m\ \ge\ \sum_{z\in Y}|L_z|-m=|S|
+\]
+neighbours, because $\sum_{z\in Y}(|L_z|-|R_z|)$ is the number of arcs of $T$ into $Y$ minus the number out of $Y$, hence at most $b$.
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:bip}]
+The set $F=T\cup M$ connects the pieces, no two of its edges have a common vertex, and both parts of every piece contain the same number of its ends. So the degrees are even. By (b) they are at most $2^{28}s\ell^2$, which is at most a constant times $(\log n)^3$. Lemma~\ref{lem:join} gives the Hamilton cycle.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:num}}\label{sec:num}
@@ -406,29 +500,28 @@ From now on we treat $P$ as one vertex of $V_1$, with the neighbours of $p_0$ in
 
 \emph{Distance-regular graphs.} Apart from finitely many, a distance-regular graph without a Hamilton cycle has diameter larger than $k^{1/14}$, is not $Q$-polynomial, and has smallest eigenvalue below $-m$ for every fixed $m$. No infinite family like this is known, apart from the doubled Odd graphs, which have Hamilton cycles. Results on expanders cannot be enough here. The $k$-cube has $2^k$ vertices, and the theorems of Section~\ref{sec:tools} need $k$ to be larger than a power of the logarithm of the number of vertices.
 
-\emph{Vertex-transitive graphs.} Theorem~\ref{thm:vt} leaves out the case of bipartite pieces. There the ends of $F$ must be balanced in every piece, and our choice of $F$ does not give this.
+\emph{Vertex-transitive graphs.} Theorems~\ref{thm:vt} and~\ref{thm:bip} need a spanning subgraph of large degree that the automorphisms preserve and whose components are good expanders. Some Cayley graphs have none, for example graphs made from intervals in cyclic groups. There every such subgraph has sparse cuts. The draft \cite{BBCHJM} treats all Cayley graphs, with pieces that the automorphisms do not preserve.
 
-\begin{question}
-Does Theorem~\ref{thm:vt} hold for components of $H$ that are connected bipartite $\gamma$-expanders?
-\end{question}
-
-The numbers in Theorem~\ref{thm:fixed} are far beyond the size of any list of graphs. So we have no list of the exceptions, even for diameter three. The constants in Theorems~\ref{thm:class}, \ref{thm:normal} and~\ref{thm:vt} are not explicit.
+The numbers in Theorem~\ref{thm:fixed} are far beyond the size of any list of graphs. So we have no list of the exceptions, even for diameter three. The constants in Theorems~\ref{thm:class}, \ref{thm:normal}, \ref{thm:vt} and~\ref{thm:bip} are not explicit.
 
 \section*{Lean}
-The folder \texttt{lean} beside this paper contains Lean proofs of Lemmas~\ref{lem:gap}, \ref{lem:odd} and~\ref{lem:rec}, of Theorems~\ref{thm:fixed} and~\ref{thm:edge}, of Theorem~\ref{thm:known} for graphs with $p\ne\pm2$ and integer eigenvalues, of Theorem~\ref{thm:normal} when $\Cay(N,S_1)$ is far from bipartite, of Theorem~\ref{thm:class}, and of Lemma~\ref{lem:basis} and Theorem~\ref{thm:vt}. Theorems~\ref{thm:num} and~\ref{thm:paths} and the theorem of Liebeck and Shalev are hypotheses, in the special forms that are needed. Exponents are left as parameters, so the Lean version of Theorem~\ref{thm:fixed} does not give $1/14$ or the numbers.
+The folder \texttt{lean} beside this paper contains Lean proofs of Lemmas~\ref{lem:gap}, \ref{lem:odd} and~\ref{lem:rec}, of Theorems~\ref{thm:fixed} and~\ref{thm:edge}, of Theorem~\ref{thm:known} for graphs with $p\ne\pm2$ and integer eigenvalues, of Theorem~\ref{thm:normal} when $\Cay(N,S_1)$ is far from bipartite, of Theorem~\ref{thm:class}, of Lemma~\ref{lem:basis} and Theorem~\ref{thm:vt}, and of Theorem~\ref{thm:bip} with slightly different numbers. Theorems~\ref{thm:num} and~\ref{thm:paths} and the theorem of Liebeck and Shalev are hypotheses, in the special forms that are needed. Exponents are left as parameters, so the Lean version of Theorem~\ref{thm:fixed} does not give $1/14$ or the numbers.
 
 \begin{thebibliography}{99}
 \bibitem{AB06} R.~Aharoni and E.~Berger, The intersection of a matroid and a simplicial complex, \emph{Trans. Amer. Math. Soc.} 358 (2006), 4895--4917.
 \bibitem{AHL02} N.~Alon, S.~Hoory and N.~Linial, The Moore bound for irregular graphs, \emph{Graphs Combin.} 18 (2002), 53--57.
+\bibitem{BBCHJM} D.~Brada\v{c}, M.~Buci\'c, M.~Christoph, Z.~Hunter, O.~Janzer and A.~M\"uyesser, Hamilton cycles in Cayley graphs of polylogarithmic degree, research draft, 25 September 2026. Draft and Lean proof directed by S.~Zhang: \href{https://github.com/PalomarArchive/ShengtongZhang-alt--lovasz-opus--32b678aa320e}{github.com/PalomarArchive/ShengtongZhang-alt--lovasz-opus--32b678aa320e}.
 \bibitem{BDKM15} S.~Bang, A.~Dubickas, J.~H. Koolen and V.~Moulton, There are only finitely many distance-regular graphs of fixed valency greater than two, \emph{Adv. Math.} 269 (2015), 1--55.
 \bibitem{BDMP} B.~Bedert, N.~Dragani\'c, A.~M\"uyesser and M.~Pavez-Sign\'e, The Lov\'asz conjecture holds for moderately dense Cayley graphs, \href{https://arxiv.org/abs/2603.08675}{arXiv:2603.08675}, 2026.
 \bibitem{BJ26} D.~Brada\v{c} and O.~Janzer, Hamiltonicity of regular sublinear expanders, \href{https://arxiv.org/abs/2605.15043}{arXiv:2605.15043}, 2026.
 \bibitem{BMMP} C.~Bowtell, R.~Montgomery, A.~M\"uyesser and A.~Pokrovskiy, A proof of Andersen's rainbow path conjecture for large $n$, \href{https://arxiv.org/abs/2608.06369}{arXiv:2608.06369}, 2026.
 \bibitem{BK09} A.~E. Brouwer and J.~H. Koolen, The vertex-connectivity of a distance-regular graph, \emph{European J. Combin.} 30 (2009), 668--673.
+\bibitem{CHS26} M.~Christoph, Z.~Hunter and B.~Sudakov, Thinning and sprinkling: from robust sampling to almost Hamiltonicity, \href{https://arxiv.org/abs/2609.30165}{arXiv:2609.30165}, 2026.
 \bibitem{DKT16} E.~R. van Dam, J.~H. Koolen and H.~Tanaka, Distance-regular graphs, \emph{Electron. J. Combin.}, Dynamic Survey DS22, 2016, \href{https://arxiv.org/abs/1410.6294}{arXiv:1410.6294}.
 \bibitem{P20} J.~Eames, Hamilton cycles from few common neighbours, Moore 57 working paper 20, 2027.
 \bibitem{FKK03} A.~Frank, T.~Kir\'aly and M.~Kriesell, On decomposing a hypergraph into $k$ connected sub-hypergraphs, \emph{Discrete Appl. Math.} 131 (2003), 373--383.
 \bibitem{Hax95} P.~E. Haxell, A condition for matchability in hypergraphs, \emph{Graphs Combin.} 11 (1995), 245--248.
+\bibitem{Kar93} D.~R. Karger, Global min-cuts in RNC, and other ramifications of a simple min-cut algorithm, \emph{Proc. 4th ACM--SIAM Symp. on Discrete Algorithms} (1993), 21--30.
 \bibitem{KB10} J.~H. Koolen and S.~Bang, On distance-regular graphs with smallest eigenvalue at least $-m$, \emph{J. Combin. Theory Ser. B} 100 (2010), 573--584.
 \bibitem{LS01} M.~W. Liebeck and A.~Shalev, Diameters of finite simple groups: sharp bounds and applications, \emph{Ann. of Math.} 154 (2001), 383--406.
 \bibitem{Mut16} T.~M\"utze, Proof of the middle levels conjecture, \emph{Proc. Lond. Math. Soc.} 112 (2016), 677--713.

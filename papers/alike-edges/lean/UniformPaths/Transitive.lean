@@ -358,7 +358,7 @@ theorem transitive_join {V : Type} [Fintype V] (G H : SimpleGraph V) (hG : G.Con
     · intro i j hi hj _; omega
     · intro i j _ _; exact hab.ne
     · intro v; exact ⟨0, one_pos, hone _ _⟩
-    · intro q ι _ _ s e hs he hse hcard
+    · intro q ι _ _ s e hs he hse hcard _
       refine paths q ι s e hs he hse (hcard.trans ((card_filter_le _ _).trans ?_))
       have := hc 0 (by rw [pow_zero]; omega)
       rw [card_range]; omega
@@ -423,7 +423,7 @@ theorem transitive_join {V : Type} [Fintype V] (G H : SimpleGraph V) (hG : G.Con
     intro w hw
     refine mem_image.2 ⟨(lab w).2, mem_range.2 (lab3 w), ?_⟩
     rw [← hw, ← lab1 w]
-  · intro q ι _ _ s' e hs' he hse hcard
+  · intro q ι _ _ s' e hs' he hse hcard _
     exact paths q ι s' e hs' he hse (by omega)
 
 /-- **Theorem 7.1.** A connected graph with a vertex-transitive group of automorphisms that preserves
