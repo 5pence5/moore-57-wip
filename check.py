@@ -43,6 +43,7 @@ CHECKS = {
     "apart": ("papers/telling-apart/check_apart.py",),
     "many": ("papers/many-branches/check_many.py",),
     "robber": ("papers/moving-robber/check_robber.py",),
+    "dense": ("papers/dense-pieces/check_dense.py",),
     "hamilton": ("papers/hamilton-cycles/check_cycles.py",),
 }
 

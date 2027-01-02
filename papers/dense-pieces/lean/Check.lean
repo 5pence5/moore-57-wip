@@ -1,0 +1,14 @@
+import DensePieces
+open DensePieces
+#print axioms order_bound
+#print axioms dense_piece
+#print axioms dense_piece_57
+#print axioms five_graphs
+#print axioms five_graphs_57
+#print axioms dense_sixteen
+#print axioms HookedCycles.exists_small_core
+#print axioms HookedCycles.girth_five
+#print axioms HookedCycles.girth_seven
+#check @five_graphs_57
+#check @dense_sixteen
+#check @HookedCycles.exists_small_core

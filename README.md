@@ -31,8 +31,9 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 19. Small graphs that must occur | Which small graphs does every degree-57 graph contain? The lists rest on computer programs. | [PDF](papers/small-graphs/small-graphs.pdf) · [Source and checks](papers/small-graphs/) · [Lean proof of part](papers/small-graphs/lean/) |
 | 21. Many branches | How many branches can be built at once when the degree is large? At infinitely many degrees k, at least the 16th root of k − 1. | [PDF](papers/many-branches/many-branches.pdf) · [Source and checks](papers/many-branches/) · [Lean proof](papers/many-branches/lean/) |
 | 22. Finding a moving robber | A robber moves on the graph, and each round you learn the distance to some chosen vertices. How many do you need to find the robber? At degree 57 the answer would be exactly 56. | [PDF](papers/moving-robber/moving-robber.pdf) · [Source and checks](papers/moving-robber/) · [Lean proof](papers/moving-robber/lean/) |
+| 23. Small dense pieces | Must a degree-57 graph contain a small piece in which every vertex has three neighbours? Yes, one on at most 15 vertices, and one of five explicit graphs must occur. Such a piece also occurs in every regular graph without 3- or 4-cycles that is close to the smallest possible size. | [PDF](papers/dense-pieces/dense-pieces.pdf) · [Source and checks](papers/dense-pieces/) · [Lean proof](papers/dense-pieces/lean/) |
 
-AI generated all of papers 9, 12, 18, 19, 21 and 22, and Jack Eames claims no credit for the mathematics.
+AI generated all of papers 9, 12, 18, 19, 21, 22 and 23, and Jack Eames claims no credit for the mathematics.
 
 ## Related combinatorics
 
@@ -66,7 +67,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all twenty-nine scripts, the NumPy or SymPy dependency for eleven of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all thirty scripts, the NumPy or SymPy dependency for eleven of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 
