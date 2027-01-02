@@ -9,7 +9,7 @@ Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames 
 | Theorem 1.1, cliques of size at least 12 | `clique_blocks` | `Clique.lean` |
 | Theorem 1.2, dense blocks | `dense_blocks` | `Dense.lean` |
 | Theorem 1.3, cliques in rows | `stack_four`, `stack_three` | `StackCayley.lean` |
-| Theorem 1.4, unions of subgroups | `cayley_subgroups` | `Subgroups.lean` |
+| Theorem 1.4, unions of subgroups | `cayley_subgroups_nested` (from `cayley_subgroups`, which asks that no subgroup lie inside another) | `Nested.lean`, `Subgroups.lean` |
 | Corollary 1.5 (a), (b) and the last statement | `cayley_subgroup`, `cayley_stack`, `cayley_dense` | `Clique.lean`, `StackCayley.lean`, `Dense.lean` |
 | Theorem 5.1, overlapping cliques | `overlap` | `Overlap.lean` |
 
