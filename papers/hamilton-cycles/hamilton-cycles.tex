@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={The Petersen graph is the only connected strongly regular graph without a Hamilton cycle},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 20}
+\fancyhead[R]{\small\sffamily\color{ink}Hamilton cycles in strongly regular graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Hamilton cycles in\\strongly regular graphs\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Other AI sessions have read Sections~\ref{sec:restart} to~\ref{sec:two} and earlier write-ups of Sections~\ref{sec:chain} and~\ref{sec:one}, and found no mistakes. An earlier, longer proof for $\mu\ge3$ has also been checked in Lean, and is not included here.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We prove that the Petersen graph is the only connected strongly regular graph without a Hamilton cycle. Brouwer and Haemers conjectured this in 2008, and Pyber proved it in 2014 for all sufficiently large graphs. When nonadjacent vertices have $\mu\ge2$ common neighbours, we take a longest cycle and follow how the neighbours of its vertices move along it. They move backwards, and one inequality shows that this leaves too little room for all common neighbours. Three parameter sets with $\mu=2$ need a sharper count, the largest being $(352,26,0,2)$. No step needs a computer. When $\mu=1$ we join cycles through perfect matchings between the branches at a vertex.
+\end{abstract}
+
+\section{Introduction}
+
+A strongly regular graph with parameters $(v,k,\lambda,\mu)$ is a $k$-regular graph on $v$ vertices, neither complete nor empty, in which two adjacent vertices have $\lambda$ common neighbours and two distinct nonadjacent vertices have $\mu$. It is connected exactly when $\mu\ge1$.
+
+\begin{theorem}\label{thm:main}
+Every connected strongly regular graph except the Petersen graph has a Hamilton cycle.
+\end{theorem}
+
+This is the conjecture of Brouwer and Haemers \cite{BH08}. They proved it for fewer than $99$ vertices, and, by a theorem of Chv\'atal and Erd\H{o}s \cite{CE72}, whenever $k$ is at least the independence number. Pyber \cite{Pyb14} proved it for all graphs beyond a very large order. Bigalke and Jung \cite{BJ79} are quoted in later papers as showing that a $1$-tough graph of connectivity $\kappa\ge3$ with $\alpha\le\kappa+1$ has a Hamilton cycle or is the Petersen graph. We have not seen their paper, and we do not use it. Searches on 2 January 2027 found no later work that settles one of the remaining cases. Recent results on expanders, such as \cite{DMMPS}, again need large graphs. A search can miss things, so we make no claim of priority.
+
+The statement covers graphs whose existence is unknown, such as a graph with parameters $(99,14,1,2)$ and a Moore graph of degree $57$. It does not help to decide whether they exist.
+
+Sections~\ref{sec:chain} and~\ref{sec:restart} describe a longest cycle that misses a vertex, and Section~\ref{sec:ineq} draws one inequality from this for every $\mu\ge2$. Sections~\ref{sec:three} and~\ref{sec:two} apply it to $\mu\ge3$ and $\mu=2$. Section~\ref{sec:one} treats $\mu=1$. Table~\ref{tab:dep} lists what each case uses.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Proof & Results from the literature\\
+\midrule
+Complete multipartite & & Dirac's theorem\\
+$\mu\ge3$ & Section \ref{sec:three} & connectivity is $k$ \cite{BM85}, Hoffman bound\\
+$\mu=2$ & Section \ref{sec:two} & the same\\
+$\mu=1$, $\lambda\ge1$ & Section \ref{sec:one} & \\
+$\mu=1$, $\lambda=0$ & \cite{P9} & Hoffman--Singleton \cite{HS60}\\
+\bottomrule
+\end{tabular}
+\caption{What each case depends on.}
+\label{tab:dep}
+\end{table}
+
+We use standard facts. Let $\alpha$ be the independence number. If $G$ is connected and strongly regular, and not complete multipartite, its eigenvalues are $k$, $r\ge1$ and $-m$, with $k=\mu+rm$ and $\lambda=\mu+r-m$, or it is a conference graph. The Hoffman bound is $\alpha\le vm/(k+m)$. An independent set that attains it has exactly $m$ neighbours of every outside vertex. The connectivity of $G$ is $k$ \cite{BM85}.
+
+\section{A longest cycle}\label{sec:chain}
+
+Let $G$ be connected and strongly regular. Let $C$ be a longest cycle with a direction, and write $y^+$ and $y^-$ for the vertices after and before $y$. Suppose that $C$ misses a vertex. Let $H$ be a component of $G-C$, let $a_1,\dots,a_b$ be its neighbours on $C$ in order, and put $s_i=a_i^+$ and $S=\{s_1,\dots,s_b\}$. For a vertex $y\notin S$ let $A_y=\{i:s_i\sim y\}$ and $d_y=|A_y|$. \emph{Arc} $i$ is the part of $C$ strictly after $s_i$ up to $a_{i+1}$.
+
+\begin{lemma}\label{lem:chain}
+\begin{enumerate}
+\item[(a)] $b\ge k$, $S$ is independent, and no $s_i$ has a neighbour in $H$.
+\item[(b)] A vertex outside $C$ has $d_y\le1$.
+\item[(c)] Let $y,y^+$ lie in one arc, $p\in A_{y^+}$, $q\in A_y$ and $p\ne q$. Then $p$ comes before $q$ in the cyclic order of indices that starts just after $y^+$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $i\ne j$ there is a path $Q$ from $a_i$ to $a_j$ whose inner vertices, at least one, lie in $H$. So following $C$ from $s_i$ to $a_j$, then $Q$ backwards to $a_i$, then $C$ backwards to $s_j$ gives a path $P$ through all of $C$ and part of $H$.
+
+(a) If $s_i=a_j$ or $s_i$ has a neighbour in $H$, we can insert vertices of $H$ between $a_i$ and $s_i$ and get a longer cycle. So the neighbours of $H$ separate $H$ from $S$, and $b\ge k$. If $s_i\sim s_j$, closing $P$ gives a longer cycle. (b) A vertex outside $C$ and $H$ that is adjacent to $s_i$ and $s_j$ closes $P$. (c) Suppose $q$ comes before $p$. Then the edge $yy^+$ lies on the part of $C$ from $s_p$ to $a_q$. In the path $P$ from $s_p$ to $s_q$, replace this edge by the edges $s_py^+$ and $ys_q$. This is a cycle through all of $P$, longer than $C$.
+\end{proof}
+
+All of this stays true if we keep only some of the indices $1,\dots,b$, at least two, and define $S$, the sets $A_y$ and the arcs from these. In each arc we order the indices as they are met from the arc: $i+1,i+2,\dots,i$ in arc $i$. The \emph{span} of a nonempty set $A_y$ on the arc is the last position in this order minus the first. By (c) the sets move backwards along the arc as long as they are nonempty, and consecutive ones share at most one index.
+
+\section{Where a run can restart}\label{sec:restart}
+
+From now on we keep exactly $k$ of the $b$ indices, and number them $1,\dots,k$ in order. If $H$ is a single vertex $h$, we keep its $k$ neighbours. A \emph{zero} is a vertex outside $S$ and $H$ with $A_y=\varnothing$. The first vertex of arc $i$ is adjacent to $s_i$ and the last to $s_{i+1}$. So the zeros on $C$ form \emph{blocks} of consecutive vertices, each strictly inside an arc. For a block $B$, let $q$ be the first index in the set just before it and $p$ the last index in the set just after it. The \emph{jump} $J(B)$ is the position of $p$ minus the position of $q$, at most $k-1$. Adding along an arc with blocks $B_1,B_2,\dots$,
+\begin{equation}\label{eq:arc}
+\sum\text{span}\le k-1+\sum_jJ(B_j).
+\end{equation}
+If $\lambda=0$, then $y$ and $y^+$ have no common neighbour, so consecutive sets are disjoint and
+\begin{equation}\label{eq:arc0}
+\sum(\text{span}+1)\le k+\sum_j\bigl(J(B_j)+1\bigr).
+\end{equation}
+
+The next lemma says that two restarts at single vertices are never adjacent. We first describe two switches. For a zero $z$, \emph{met before} refers to the order along $C$ starting from $z$, where index $i$ stands for the edge $a_is_i$.
+
+\begin{lemma}\label{lem:switch}
+Let $z$ and $z'$ be vertices of $C$ with $z\sim z'$, and let $s_{p'}\sim z'^+$.
+\begin{enumerate}
+\item[(X)] If $s_p\sim z^+$, then from $z$ the index $p'$ is not met before both $p$ and $z'$.
+\item[(Y)] If $s_q\sim z^-$ and $q\ne p'$, then from $z$ the index $q$ is not met before $z'$.
+\end{enumerate}
+Here we assume that $z$ and $z'$ are not consecutive on $C$ and not in $S\cup\{a_1,\dots,a_k\}$.
+\end{lemma}
+\begin{proof}
+In each case we write down a cycle through all of $C$ and part of $H$, which is longer than $C$. We write $x\to y$ and $x\leftarrow y$ for the part of $C$ from $x$ to $y$ followed forwards and backwards, and $h$ for a path through $H$. Other steps are edges. In (X) the order from $z$ is one of the following.
+\[\begin{array}{ll}
+z,p',p,z':& z^+\to a_{p'},\,h,\,a_p\leftarrow s_{p'},\,z'^+\to z,\,z'\leftarrow s_p,\,z^+.\\
+z,p',z',p:& z^+\to a_{p'},\,h,\,a_p\leftarrow z'^+,\,s_{p'}\to z',\,z\leftarrow s_p,\,z^+.
+\end{array}\]
+In (Y) it is one of the following.
+\[\begin{array}{ll}
+z,q,z',p':& z'^+\to a_{p'},\,h,\,a_q\leftarrow z,\,z'\leftarrow s_q,\,z^-\leftarrow s_{p'},\,z'^+.\\
+z,p',q,z':& z'^+\to z^-,\,s_q\to z',\,z\to a_{p'},\,h,\,a_q\leftarrow s_{p'},\,z'^+.\\
+z,q,p',z':& z'^+\to z^-,\,s_q\to a_{p'},\,h,\,a_q\leftarrow z,\,z'\leftarrow s_{p'},\,z'^+.
+\end{array}\qedhere\]
+\end{proof}
+
+\begin{lemma}\label{lem:indep}
+Let $z$ and $z'$ be blocks of one vertex each, with positive jumps. Then $z\not\sim z'$.
+\end{lemma}
+\begin{proof}
+Let $q,p$ belong to $z$ and $q',p'$ to $z'$. So $s_q\sim z^-$, $s_p\sim z^+$, and from $z$ the index $q$ is met before $p$. The same holds for $z'$. Suppose $z\sim z'$.
+
+Suppose first that from $z$ the index $q$ is met before $z'$. By (Y), $p'=q$. So $p\ne p'$, and from $z$ the index $p'$ is met before both $p$ and $z'$, against (X). By symmetry, $q'$ is not met before $z$ from $z'$ either.
+
+So from $z$ we meet $z'$ before $q$, and from $z'$ we meet $z$ before $q'$. Then $q'$, and after it $p'$, lies between $z$ and $z'$, while $p$ lies after $z'$. Again $p'$ is met from $z$ before both $p$ and $z'$, against (X).
+\end{proof}
+
+Let $Z_1$ be the set of zeros as in Lemma~\ref{lem:indep}, $z_1=|Z_1|$, and let $z_2$ be the number of all other zeros. The set $S\cup Z_1$ is independent, so $z_1\le\alpha-k$. If $H=\{h\}$, we can add $h$, because a zero is not one of the $a_i$, and then $z_1\le\alpha-k-1$. A block of $j\ge2$ zeros has jump at most $k-1$, that is, at most $(k-1)/2$ for each zero. A single zero outside $Z_1$ has jump at most $0$. Adding \eqref{eq:arc} and \eqref{eq:arc0} over the $k$ arcs gives
+\begin{equation}\label{eq:cap}
+\sum\text{span}\le(k-1)\Bigl(k+z_1+\frac{z_2}2\Bigr),\qquad\text{and }\sum_{y\in C}(\text{span}+1)\le k\Bigl(k+z_1+\frac{z_2}2\Bigr)\text{ if }\lambda=0.
+\end{equation}
+Vertices outside $C$ have span $0$. Let $N$ be the number of vertices outside $S\cup H$ with $A_y\ne\varnothing$. Then $N+z_1+z_2=v-k-|H|$.
+
+\section{One inequality}\label{sec:ineq}
+
+For positions $x<y$ among $1,\dots,k$ let $t=\min(y-x,k-y+x)/k$. Fix $0<\tau\le\frac12$ and an integer $j\ge1$, and put
+\[c=\frac{2(1-2\tau)}{j(j+1)},\qquad u=2\tau+cj .\]
+
+\begin{lemma}\label{lem:weight}
+Every set of $d\ge1$ positions with span $s$ satisfies
+\begin{equation}\label{eq:weight}
+\sum_{\text{pairs}}\bigl(2\min(t,\tau)-2\tau-c\bigr)+ud\le1+\frac{2s}k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The $d-1$ consecutive pairs have $\sum\min(t,\tau)\le s/k$, and each other pair gives at most $\tau$. So the left side is at most $\frac{2s}k+2\tau\binom{d-1}2-(2\tau+c)\binom d2+ud$. This equals $\frac{2s}k+1-\frac c2(d-j)(d-j-1)$, and $(d-j)(d-j-1)\ge0$ for whole numbers.
+\end{proof}
+
+\begin{proposition}\label{prop:main}
+Suppose that $\mu\ge2$ and that $G$ has no Hamilton cycle. Then, for all $\tau$ and $j$ as above,
+\[k^2\Bigl(2\tau-\mu\tau^2+c\bigl(j-\tfrac\mu2\bigr)\Bigr)+\frac{\mu k}2(2\tau+c)-\frac\mu4\le v+\alpha-4 .\]
+\end{proposition}
+\begin{proof}
+Add \eqref{eq:weight} over the $N$ vertices with $A_y\ne\varnothing$. Each $s_i$ has $k$ neighbours, all outside $S\cup H$, and each pair of $S$ has $\mu$ common neighbours. So the left sides add to
+\[\mu\sum_{g=1}^{k-1}\min(g,k-g,\tau k)-(2\tau+c)\frac{\mu k(k-1)}2+uk^2 .\]
+The sum over $g$ is a trapezoidal sum for a concave function with integral $(\tau-\tau^2)k^2$. The function has two corners where the slope changes by $1$, and each makes the sum smaller than the integral by at most $\frac18$. So the left sides add to at least the left side of the proposition. By \eqref{eq:cap} the right sides add to at most
+\[N+\Bigl(1-\frac1k\Bigr)(2k+2z_1+z_2)\le(N+z_1+z_2)+z_1+2k-2\le v+\alpha-4,\]
+where the last step holds for $|H|=1$ and for $|H|\ge2$.
+\end{proof}
+
+\section{\texorpdfstring{$\mu\ge3$}{mu at least 3}}\label{sec:three}
+
+\begin{theorem}\label{thm:three}
+Every strongly regular graph with $\mu\ge3$ has a Hamilton cycle.
+\end{theorem}
+\begin{proof}
+Complete multipartite graphs have $k\ge v/2$, and Dirac's theorem applies. Suppose that $G$ is another graph without a Hamilton cycle. Take $\tau=1/\mu$ and $j=\mu$ in Proposition~\ref{prop:main}. Then $c\mu/2=\frac{\mu-2}{\mu(\mu+1)}$, and with $v=1+k+k(k-1-\lambda)/\mu$ we get
+\begin{equation}\label{eq:star}
+\frac{k(k+1)(\mu-2)}{\mu(\mu+1)}+\frac{k(1+\lambda)}\mu+3-\frac\mu4\le\alpha .
+\end{equation}
+For a conference graph $k=2\mu$, $\lambda=\mu-1$ and $\alpha\le\sqrt v=\sqrt{4\mu+1}$, while the left side is more than $2\mu+3-\frac\mu4$. So \eqref{eq:star} fails. Otherwise $r\ge1$ and $m$ are integers, $k=\mu+rm$, $\lambda=\mu+r-m\ge0$, and the Hoffman bound is $\alpha\le m(k-r)/\mu$. So \eqref{eq:star} gives $kB+rm+3\mu-\frac{\mu^2}4\le0$, where
+\[B=2\mu-1+r+m\Bigl(\frac{r(\mu-2)}{\mu+1}-2\Bigr).\]
+As $\mu^2/4\le k\mu/4$, this is impossible when $B\ge\mu/4$. Since $B$ is linear in $m$ and $0\le m\le\mu+r$, it is at least the smaller of $2\mu-1+r$ and
+\[B_1=\frac{r(\mu+r)(\mu-2)}{\mu+1}-1-r .\]
+\begin{itemize}
+\item $r\ge2$, $\mu\ge4$. Here $B_1$ increases with $r$, and for $r=2$ it is $2\mu-5-\frac6{\mu+1}\ge\frac\mu4$.
+\item $r=1$. Here $B_1=\mu-4$, which is at least $\mu/4$ for $\mu\ge6$. For $\mu=4$ and $\mu=5$ we have $B\ge0$ and $3\mu>\mu^2/4$, again a contradiction.
+\item $\mu=3$. Here $3\mu-\frac{\mu^2}4=\frac{27}4$ and $B_1=\frac{r(r+3)}4-1-r$, which is at least $0$ for $r\ge3$. For $r\le2$ we have $B=5+r-m(2-\frac r4)$, and this is negative only for $m=r+3$. For $r=1$ that gives $k=7$, $B=-1$ and $kB+rm+\frac{27}4=\frac{15}4>0$. For $r=2$ it gives $k=13$, $B=-\frac12$ and $kB+rm+\frac{27}4>0$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{\texorpdfstring{$\mu=2$}{mu = 2}}\label{sec:two}
+
+Take $\tau=\frac13$ and $j=2$, so $c=\frac19$ and $u=\frac89$. Since $v=\frac12(k^2+(1-\lambda)k+2)$, Proposition~\ref{prop:main} says that a graph with $\mu=2$ and no Hamilton cycle has
+\begin{equation}\label{eq:five}
+\frac{k^2}{18}+\frac{5k}{18}+\frac{\lambda k}2+\frac52\le\alpha .
+\end{equation}
+
+\begin{lemma}\label{lem:six}
+If $\lambda=0$, $k\ge12$ and $G$ has no Hamilton cycle, then $\frac{k^2}{18}+\frac{5k}{18}+\frac23(k+1)+\frac12\le\alpha$.
+\end{lemma}
+\begin{proof}
+Let $\varepsilon=2/k\le\frac16$. In \eqref{eq:weight} lower the weight of each pair by $\varepsilon/3$ and raise $u$ to $\frac89+\frac{2\varepsilon}3\le1$. The left side grows by $\varepsilon\bigl(\frac{2d}3-\frac{d(d-1)}6\bigr)\le\varepsilon$, because $(d-2)(d-3)\ge0$. So the new inequality holds with right side $1+\varepsilon(s+1)$. For $d=1$ it holds with right side $1$, which we use for vertices outside $C$. The sum of the left sides grows by $\frac23(k+1)$. By \eqref{eq:cap} the right sides add to at most $N+2k+2z_1+z_2\le v+\alpha-2$.
+\end{proof}
+
+\begin{theorem}\label{thm:two}
+Every strongly regular graph with $\mu=2$ has a Hamilton cycle.
+\end{theorem}
+\begin{proof}
+For $k=2$ the graph is a $4$-cycle. Let $k\ge3$, and let $-m$ be the smallest eigenvalue, so $m^2+(\lambda-2)m=k-2$ and $\alpha\le vm/(k+m)$.
+
+\emph{$\lambda\ge1$.} For fixed $k$ the numbers $v$ and $m$ decrease when $\lambda$ grows, and the left side of \eqref{eq:five} grows. So it is enough to show that \eqref{eq:five} fails for $\lambda=1$ and every real $k\ge2$. Then $k=m^2-m+2$ with $m\ge1$, and $v=\frac12(m^2+2)(m^2-2m+3)$, so $\alpha\le\frac m2(m^2-2m+3)$. Multiplied by $18$, the left side of \eqref{eq:five} minus this bound is
+\[m^4-11m^3+37m^2-45m+77=\bigl(m^2-\tfrac{11}2m+\tfrac{27}8\bigr)^2+65+\tfrac{39}{64}-\tfrac{63}8m .\]
+This is positive for $m\le8$, and for $m\ge8$ because the square is at least $23m$.
+
+\emph{$\lambda=0$.} Then $k=n^2+1$ with $n=m-1$ an integer, $v=\frac12(n^2+n+2)(n^2-n+2)$ and $\alpha\le\frac12(n+1)(n^2-n+2)$. For $n\ge6$ Lemma~\ref{lem:six} applies. Multiplied by $18$, its left side minus this bound is
+\[n^4-9n^3+19n^2-9n+21,\]
+which is $3$ for $n=6$ and positive for $n\ge7$, a contradiction. For $n=4$ the multiplicity of an eigenvalue is not an integer. For $n=1$ we have $k=2$. For $n=2$, $3$ and $5$ the parameters are $(16,5,0,2)$, $(56,10,0,2)$ and $(352,26,0,2)$. Propositions~\ref{prop:16}, \ref{prop:56} and~\ref{prop:352} treat them.
+\end{proof}
+
+\subsection{Sixteen and 56 vertices}
+
+These parameters belong to one graph each, the Clebsch graph and the Gewirtz graph. Brouwer and Haemers \cite{BH08} note that both have Hamilton cycles. We include proofs that use only the parameters.
+
+\begin{proposition}\label{prop:16}
+Every graph with parameters $(16,5,0,2)$ has a Hamilton cycle.
+\end{proposition}
+\begin{proof}
+Here $m=3$ and $\alpha\le6$. Suppose not, and let $h\in H$. Then $S\cup\{h\}$ is independent with $6$ vertices, so it attains the Hoffman bound and every other vertex has exactly $3$ neighbours in it. A second vertex of $H$ would have at most one, so $H=\{h\}$. The five neighbours of $h$ have $2$ neighbours in $S$, and the other five vertices outside $S\cup\{h\}$ have $3$. So there are no zeros, and by Lemma~\ref{lem:chain}(b) all these vertices are on $C$. By \eqref{eq:cap} the numbers span${}+1$ add to at most $25$. But span${}+1\ge d_y$ and $\sum d_y=25$. So each $A_y$ consists of consecutive indices. Hence the ten sets contain $5\cdot1+5\cdot2=15$ pairs of cyclically consecutive indices. There are only five such pairs, each with two common neighbours, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:56}
+Every graph with parameters $(56,10,0,2)$ has a Hamilton cycle.
+\end{proposition}
+\begin{proof}
+Here $m=4$ and $\alpha\le16$. For a distance $g=\min(y-x,10-y+x)$ let $W(g)=\min(4g-19,\,g-7)$. We claim that every set of $d\ge1$ positions with span $s$ satisfies
+\begin{equation}\label{eq:W56}
+\sum_{\text{pairs}}W+25d\le25+5(s+1).
+\end{equation}
+Both bounds may be used for $y-x$ and for $10-(y-x)$. Let $g_1,\dots,g_{d-1}$ be the consecutive gaps.
+\begin{itemize}
+\item $d=1$: $25\le30$. For $d=2$ the left side is at most $4s+31\le5s+30$.
+\item $d=3$: use $4g_i-19$ for the gaps and $s-7$ for the third pair. This gives equality.
+\item $d=4$: use $4g_i-19$ for the gaps, $(g_1+g_2)-7$, $(g_2+g_3)-7$ and $(10-s)-7$. The sum of the weights is at most $4s+g_2-68$, which is at most $5s-70$ because $g_1+g_3\ge2$.
+\item $d=5$: on the circle the five gaps add to $10$, and the other five distances are bounded by sums of two cyclically consecutive gaps, which add to $20$. So $\sum W\le(40-95)+(20-35)=-70$. This is at most $5s-95$ for $s\ge5$. For $s=4$ the positions are consecutive, and $\sum W=-110$.
+\item $d\ge6$: averaging over subsets of size $5$ gives $\sum W\le-\frac72d(d-1)$. As $s\ge d-1$, it is enough that $25d-\frac72d(d-1)\le25+5d$, which holds for $d\ge6$.
+\end{itemize}
+Suppose that there is no Hamilton cycle, and add \eqref{eq:W56} over the $N$ vertices. For vertices outside $C$, which have $d=1$, we may use $25$ as the right side. The left sides add to $20\sum_{g\le4}W(g)+10W(5)+25\cdot100=1760$. By \eqref{eq:cap} the right sides add to at most $25(N+z_1+z_2)+500+25z_1$. If $|H|=1$, then $N+z_1+z_2=45$ and $z_1\le5$. If $|H|\ge2$, then $N+z_1+z_2\le44$ and $z_1\le6$. In both cases the bound is $1750$, a contradiction.
+\end{proof}
+
+\subsection{\texorpdfstring{The parameters $(352,26,0,2)$}{The parameters (352,26,0,2)}}
+
+\begin{proposition}\label{prop:352}
+Every graph with parameters $(352,26,0,2)$ has a Hamilton cycle.
+\end{proposition}
+\begin{proof}
+Here $m=6$ and $\alpha\le66$. Suppose that a longest cycle $C$ misses a vertex.
+
+\emph{A sharper inequality.} For a distance $g=\min(y-x,26-y+x)$ let
+\[W(g)=\min(36g-344,\;31g-334,\;5g-100).\]
+We claim that every set of $d\ge1$ positions with span $s$ satisfies
+\begin{equation}\label{eq:W}
+\sum_{\text{pairs}}W+424d\le468+36(s+1).
+\end{equation}
+As $W$ increases with $g$, each of its three bounds may be used for $y-x$ and for $26-(y-x)$. Let $g_1,\dots,g_{d-1}$ be the consecutive gaps, with sum $s$.
+\begin{itemize}
+\item $d=1$: $424\le504$. For $d=2$ use the bound $36s-344$. This gives equality.
+\item $d=3$: use $31g_i-334$ for both gaps and $5s-100$ for the third pair. This gives equality.
+\item $d=4$: use $36g_1-344$, $31g_2-334$, $36g_3-344$, then $5(g_1+g_2)-100$ and $5(g_2+g_3)-100$, and $5(26-s)-100$ for the outer pair. The sum is $36s-1192$, which gives equality.
+\item $d=5$: number the positions $0,\dots,4$. Use the bound with $31$ for the pairs $01,02,12,23,24,34$, and the bound with $5$ for $13$, and for $03$ and $14$ after replacing $y-x$ by $26-(y-x)$. For $04$ use $21(26-s)-244$, which is $\frac8{13}$ of the bound with $31$ plus $\frac5{13}$ of the bound with $5$. The sum is $36s-1742$, and only $36s-1616$ is needed.
+\item $d\ge6$: average over the subsets of size $5$, whose spans are at most $s$. So $\sum W\le\frac{d(d-1)}{20}(36s-1742)$. With $s\le25$ it is enough to check \eqref{eq:W} for $s=25$, where it reads $424d-\frac{421}{10}d(d-1)\le1404$. This holds for $d\ge6$.
+\end{itemize}
+
+\emph{Everything is tight.} Add \eqref{eq:W} over the $N$ vertices. Each distance below $13$ occurs for $26$ pairs of indices and the distance $13$ for $13$ pairs, and each pair has two common neighbours. So the left sides add to $52\sum_{g\le12}W(g)+26W(13)+424\cdot676=194662$. By \eqref{eq:cap} the right sides add to at most $468(N+z_1+z_2)+468(52+z_1)$. If $H=\{h\}$, then $N+z_1+z_2=325$ and $z_1\le39$, so this is at most $468\cdot416=194688$. If $|H|=2$, we keep the $25$ neighbours on $C$ of one vertex $h$ of $H$ and one more index. Then $S\cup\{h\}\cup Z_1$ is again independent, and the bound is $468\cdot415$, which is too small. If $|H|\ge3$, then $z_1\le40$ and the bound is $468\cdot415$ too. So $H=\{h\}$, and at most $26$ is lost in total. A loss in \eqref{eq:cap} is a multiple of $36$, so there is none. For a vertex outside $C$ with one neighbour in $S$ we can replace the right side of \eqref{eq:W} by $468$ and lose $468-424=44$, and a zero outside $C$ would lose $468$. Hence:
+\begin{itemize}
+\item $C$ misses only $h$, and $z_1=39$;
+\item every zero in $Z_1$ has jump $25$, and the other zeros come in blocks of exactly two, which we call \emph{pairs}, with jump $25$;
+\item $S\cup\{h\}\cup Z_1$ has $66$ vertices and attains the Hoffman bound, so every other vertex has exactly $6$ neighbours in it.
+\end{itemize}
+
+\emph{There are at least $24$ pairs.} We have $N+z_2=286$. Every set of $d$ positions with span $s$ satisfies
+\[\sum_{\text{pairs}}\min(g-9,0)+9d\le9+s,\]
+because the $d-1$ consecutive pairs give at most $s-9(d-1)$ and the others at most $0$. The left sides add to $-52\cdot36+9\cdot676=4212$. The spans plus one add to at most $26(26+39+\frac{z_2}2)=13(416-N)$, so the right sides add to at most $8N+13(416-N)$. Hence $5N\le1196$, so $N\le239$ and $z_2\ge47$. As $z_2$ is even, there are at least $24$ pairs.
+
+\emph{Neighbours of a pair.} Jump $25$ in arc $i$ means $q=i+1$ and $p=i$. So the vertex just after each block of arc $i$ is adjacent to $s_i$. Let $w_1,w_2$ be a pair, in the order of $C$. Since $w_2$ is a zero and not one of the $a_i$, its $6$ neighbours in $S\cup\{h\}\cup Z_1$ lie in $Z_1$. Suppose that $w_2$ is adjacent to a vertex $z\in Z_1$ that lies in another arc $j$, or later in the same arc $j=i$. We use Lemma~\ref{lem:switch} for $z$ and $z'=w_2$, with $q=j+1$, $p=j$ and $p'=i$. From $z$ the index $j+1$ is met before $w_2$, so $j+1=i$ by (Y). Then $j\ne i$, and $p'=j+1$ is met from $z$ before both $p=j$ and $w_2$, against (X). So $w_2$ has $6$ neighbours in $Z_1$ in its own arc.
+
+\emph{The count.} Let an arc $i$ contain $c\ge1$ pairs and $n$ vertices of $Z_1$. The vertices just after these $n+c$ blocks, and $s_i^+$, are adjacent to $s_i$. So $n+c+1\le26$. Two of the $c$ vertices $w_2$ have at most two common neighbours. If the $n$ vertices of $Z_1$ have $e_1,\dots,e_n$ neighbours among them, then $\sum e_j=6c$ and $\sum e_j(e_j-1)\le2c(c-1)$. By the Cauchy--Schwarz inequality $n\ge18c/(c+2)$. With $n+c\le25$ this gives $c\le10$. The function $18c/(c+2)$ is concave and is $0$ at $c=0$. So for at least $24$ pairs in all, with at most $10$ in each arc, the sum of the values $18c/(c+2)$ is at least that for $10+10+4$, which is $15+15+12=42$. But $Z_1$ has only $39$ vertices.
+\end{proof}
+
+\section{\texorpdfstring{$\mu=1$}{mu = 1}}\label{sec:one}
+
+Let $\mu=1$. If $\lambda=0$, $G$ is a Moore graph. The pentagon is a cycle, the Petersen graph has no Hamilton cycle, the Hoffman--Singleton graph has one, and so does every Moore graph of degree $57$ \cite{P9}. Let $\lambda\ge1$ and $c_0=\lambda+1$.
+
+Fix a vertex $x$. Two nonadjacent neighbours of $x$ have only $x$ as a common neighbour. So the neighbourhood of $x$ is a disjoint union of $t$ cliques of size $c_0$, the \emph{groups}, and $k=c_0t$. We call the neighbours of $x$ \emph{centres} and all further vertices \emph{leaves}. Each leaf is adjacent to one centre. The set $L_a$ of leaves at a centre $a$ has $n=k-c_0$ elements, and it is a disjoint union of $t-1$ cliques of size $c_0$. Let $a,b$ be centres in different groups. A leaf $u$ at $a$ is not adjacent to $b$, and their common neighbour is not a centre, so it is in $L_b$. So $L_a$ and $L_b$ are joined by a perfect matching. Two of its edges never join the same two cliques, as $G$ would have two nonadjacent vertices with two common neighbours. So the matching gives a simple $c_0$-regular bipartite graph $F$ on the $2(t-1)$ cliques, and $t-1\ge c_0$.
+
+\emph{Small $\lambda$.} The eigenvalues $r,-m$ are integers with $rm=k-1$ and $r-m=\lambda-1$. If $\lambda=1$, then $r=m$ and $k=m^2+1$. The trace is zero, so $m$ divides $k$, and $k=2$, which gives no graph. If $\lambda=2$, then $r=m+1$, $k=m^2+m+1$ and $v-1=k(k-2)$. The trace condition shows that $2m+1$ divides $k(m(k-2)-1)$. As $2m\equiv-1$, $32$ times this number is $\equiv-9$. So $2m+1$ divides $9$, and $k=21$, since $m=1$ gives a complete graph. From now on $c_0\ge4$, or $c_0=3$ and $k=21$.
+
+\emph{The moves.} Order the $k$ branches cyclically so that consecutive ones are in different groups. Let $a_i$ be the centre of branch $i$ and $M_i$ the matching from branch $i$ to branch $i+1$. The union of the $M_i$ is a set of at most $n$ disjoint cycles through all leaves, and each cycle has an edge in each $M_i$. We use three moves.
+\begin{enumerate}
+\item \emph{Clique switch at $i$.} Suppose that there are at least $2(t-1)$ cycles. Choose an edge of $M_i$ on each. These edges, seen in $F$, contain a cycle of $F$, of length $g\ge4$. Remove these $g$ edges, and at each clique on the cycle join the two leaves that lost an edge. This merges $g$ cycles into one and uses no centre.
+\item \emph{Pair at $i$.} If $ww^+$ and $yy^+$ are edges of $M_i$ on different cycles, remove them and add the paths $w,a_i,y$ and $w^+,a_{i+1},y^+$. This merges the two cycles and the two centres. The same works for two edges on one cycle that are traversed in the same direction, and among three edges there are two such.
+\item \emph{Root.} (i) Replace an edge $ww^+$ of $M_i$ by the path $w,a_i,x,a_{i+1},w^+$. (ii) Let $ww'$ be an edge of $M_i$ and $yy'$ an edge of $M_{i+1}$, with $w\in L_{a_i}$ and $y\in L_{a_{i+1}}$, on different cycles, or on one cycle that traverses them in opposite directions. Remove them and add the paths $w,a_i,x,a_{i+2},y'$ and $w',a_{i+1},y$. This gives one cycle.
+\end{enumerate}
+
+\begin{theorem}\label{thm:one}
+Every strongly regular graph with $\mu=1$ and $\lambda\ge1$ has a Hamilton cycle.
+\end{theorem}
+\begin{proof}
+\emph{$k$ even.} Use Root (i) at $k-1$. Use clique switches at $2,4,\dots,k$ until fewer than $2(t-1)$ cycles remain. Each removes at least three cycles and $n/3<k/2$, so there are enough places. Now there are at most $2k/c_0-3\le k/2$ cycles. The $(k-2)/2$ pairs at $1,3,\dots,k-3$ merge them into one and add all other centres.
+
+\emph{$k$ odd, $c_0\ge4$.} If there are at least two cycles, use Root (ii) at $k-2$ first, on two different cycles. If there is one, use the pair at $1$ first, with two edges one lap apart. This reverses one lap relative to the rest, so Root (ii) applies. Then use clique switches at $2,4,\dots,k-3$. There are $(k-3)/2$ places, and fewer than $k/3$ are needed. At most $2k/c_0-3\le k/2-3$ cycles remain, and the pairs at $1,3,\dots,k-4$ merge them into one and add all other centres.
+
+\emph{$c_0=3$, $k=21$.} Here $t=7$ and $n=18$. There are nine pairs, so at most ten cycles may remain for them. If there is one cycle, proceed as before. Otherwise use clique switches at $2,4,\dots$ until at most $11$ cycles remain, and then Root (ii) at $19$ on two different cycles. We must keep at least two cycles for this. A switch on $c\ge12$ cycles leaves $c-g+1$ with $g\le12$, so it fails only if $c=g=12$ and the chosen edges form a cycle through all $12$ cliques. As $18>12$, some cycle has a second edge of $M_i$. Choosing it in place of the first gives a path through all $12$ cliques and one further edge, and so a shorter cycle in $F$.
+
+Clique switches use matchings with even index, pairs use odd ones, and Root has its own, so no move disturbs a later one. A single cycle at the stage of the pairs has all $n\ge3$ edges of each unused $M_i$.
+\end{proof}
+
+Theorem~\ref{thm:main} follows from Theorems~\ref{thm:three}, \ref{thm:two} and~\ref{thm:one} and the remarks on $\lambda=0$.
+
+\section*{Ancillary files}
+The proofs do not need a computer. As a check, \texttt{check\_cycles.py} verifies both inequalities for $(352,26,0,2)$ over all sets of positions, finds Hamilton cycles in the graphs on $16$ and $56$ vertices, compares Proposition~\ref{prop:main} with all feasible parameters with $2\le\mu\le40$ and $k\le700$, and confirms Lemma~\ref{lem:indep} on all $219$ arrangements of $z,z',q,p,q',p'$. \texttt{test\_switch.py}, \texttt{test\_mu2.py} and \texttt{test\_mu1.py} test the lemmas on random graphs and the construction of Section~\ref{sec:one} on artificial systems of matchings.
+
+\begin{thebibliography}{99}
+\bibitem{BJ79} A.~Bigalke and H.~A. Jung, \"Uber Hamiltonsche Kreise und unabh\"angige Ecken in Graphen, \emph{Monatsh. Math.} 88 (1979), 195--210.
+\bibitem{BH08} A.~E. Brouwer and W.~H. Haemers, Hamiltonian strongly regular graphs, CentER Discussion Paper 2008--28, Tilburg University, 2008.
+\bibitem{BM85} A.~E. Brouwer and D.~M. Mesner, The connectivity of strongly regular graphs, \emph{European J. Combin.} 6 (1985), 215--216.
+\bibitem{CE72} V.~Chv\'atal and P.~Erd\H{o}s, A note on Hamiltonian circuits, \emph{Discrete Math.} 2 (1972), 111--113.
+\bibitem{DMMPS} N.~Dragani\'c, R.~Montgomery, D.~Munh\'a Correia, A.~Pokrovskiy and B.~Sudakov, Hamiltonicity of expanders: optimal bounds and applications, \href{https://arxiv.org/abs/2402.06603}{arXiv:2402.06603}, 2024.
+\bibitem{P9} J.~Eames, Cycles in a Moore graph of degree 57, before and after deleting vertices, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/cycle-lengths}{Moore 57 working paper 9}, 2027.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Pyb14} L.~Pyber, Large connected strongly regular graphs are Hamiltonian, \href{https://arxiv.org/abs/1409.3041}{arXiv:1409.3041}, 2014.
+\end{thebibliography}
+\end{document}
