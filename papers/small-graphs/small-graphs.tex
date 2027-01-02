@@ -59,7 +59,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-We ask which small graphs occur as induced subgraphs in every Moore graph of diameter two and degree $57$, if there is one. Every graph of girth at least five on at most $16$ vertices occurs, provided that any $s$ of its vertices span at most $s+4$ edges. The same holds with $s+5$ if the graph does not contain the Petersen graph. Call a graph $2$-degenerate if it has no subgraph of minimum degree $3$. All such graphs of girth at least five on at most $12$ vertices occur, and all on $13$ vertices except possibly one. On $14$ vertices at most $22$ of $347{,}160$ are missing. We also show that some return map, which follows the matchings between three branches in turn, has a cycle of length at least four. The main tool is a pair of rules that rebuild a graph from a smaller one. All results except the one on $14$ vertices have been proved in Lean. None of this decides whether the Moore graph exists.
+We ask which small graphs occur as induced subgraphs in every Moore graph of diameter two and degree $57$, if there is one. Every graph of girth at least five on at most $16$ vertices occurs, provided that any $s$ of its vertices span at most $s+4$ edges. The same holds with $s+5$ if the graph does not contain the Petersen graph. Call a graph $2$-degenerate if it has no subgraph of minimum degree $3$. All such graphs of girth at least five on at most $12$ vertices occur, and all on $13$ vertices except possibly one. On $14$ vertices at most $22$ of $347{,}160$ are missing. Without the Petersen graph, $s+5$ also suffices up to $22$ vertices, and $s+4$ up to $31$. At large degree the same happens in every graph without $4$-cycles that has close to the largest number of edges: it contains every graph of girth at least five in which any $s$ vertices span at most $s+3$ edges, at least as often as a random graph does. Here $s+3$ is best possible. We also show that some return map, which follows the matchings between three branches in turn, has a cycle of length at least four. The main tool is a pair of rules that rebuild a graph from a smaller one. All theorems except the one on $14$ vertices have been proved in Lean. None of this decides whether the Moore graph exists.
 \end{abstract}
 
 \section{Introduction}
@@ -94,13 +94,36 @@ If some return map of a Moore graph is not an involution, then some return map h
 
 In the Petersen and Hoffman--Singleton graphs every return map is an involution.
 
-\subsection*{Earlier work}
-Kov\'a\v{c}ikov\'a \cite{Kov15} showed by computer that the number of induced copies of any graph on at most $9$ vertices is determined at degree $57$, and that on $10$ vertices it depends only on the number of Petersen graphs. That at least one Petersen graph minus an edge occurs is stated in \cite{Dal19} and proved in \cite{E1}, by a parity argument. We know of no earlier work on which graphs on $11$ or more vertices must occur, or on long cycles of return maps. Our search of the literature was short.
+For sparse graphs the limit of $16$ vertices can be raised.
 
-The first version of this note proved Theorem~\ref{thm:small} by counting copies, and left $37$ graphs on $14$ vertices. The counting is no longer needed.
+\begin{theorem}\label{thm:large}
+Let $G$ be a Moore graph of diameter two and degree $57$, and let $H$ have girth at least five.
+\begin{enumerate}
+\item If $H$ has at most $31$ vertices and any $s$ of them span at most $s+4$ edges, then $H$ occurs in $G$.
+\item If $H$ has at most $22$ vertices, does not contain the Petersen graph, and any $s$ of its vertices span at most $s+5$ edges, then $H$ occurs in $G$.
+\end{enumerate}
+\end{theorem}
+
+The last result is about large degrees, and about many more graphs $G$. A graph on $n$ vertices without $4$-cycles has at most $(\frac12+o(1))n^{3/2}$ edges. A Moore graph of large degree would have about that many, but none exists. The theorem needs only a number of edges close to the largest.
+
+\begin{theorem}\label{thm:near}
+Let $H$ be a graph of girth at least five with $h$ vertices and $e$ edges, in which any $s$ vertices span at most $s+3$ edges. For every $\eta>0$ and $K$ there are $\varepsilon>0$ and $n_0$ such that the following holds for every graph $G$ without $4$-cycles that has $n\ge n_0$ vertices and at least $(\frac12-\varepsilon)n^{3/2}$ edges.
+\begin{enumerate}
+\item $G$ has at least $(1-\eta)n^{h-e/2}$ labelled induced copies of $H$. In particular $H$ occurs in $G$.
+\item If all degrees of $G$ are at most $K\sqrt n$, the number of copies is between $(1-\eta)n^{h-e/2}$ and $(1+\eta)n^{h-e/2}$.
+\end{enumerate}
+The first part fails with $s+4$ in place of $s+3$. For every $\varepsilon>0$ there are arbitrarily large graphs without $4$-cycles that have at least $(\frac12-\varepsilon)n^{3/2}$ edges and no induced Petersen graph minus an edge.
+\end{theorem}
+
+A random graph with the same number of edges has about $n^{h-e/2}$ copies. The second part covers all $k$-regular graphs without $4$-cycles on at most $(1+\varepsilon)k^2$ vertices. It needs the bound on the degrees. A polarity graph on $(1-\varepsilon)n$ vertices together with a separate star on the other $\varepsilon n$ has far too many stars. The value of $n_0$ is far above $3250$, so Theorem~\ref{thm:near} says nothing at degree $57$.
+
+\subsection*{Earlier work}
+Kov\'a\v{c}ikov\'a \cite{Kov15} showed by computer that the number of induced copies of any graph on at most $9$ vertices is determined at degree $57$, and that on $10$ vertices it depends only on the number of Petersen graphs. That at least one Petersen graph minus an edge occurs is stated in \cite{Dal19} and proved in \cite{E1}, by a parity argument. Conlon, Fox, Sudakov and Zhao \cite{CFSZ} prove lower bounds on the number of copies in all graphs without $4$-cycles that are spread evenly, for graphs $H$ built by a recursive rule. They ask whether the Petersen graph has such a bound, which is still open as far as we know. Theorem~\ref{thm:near} needs $G$ to be close to the largest number of edges, but its condition on $H$ is a count of edges. Tait and Timmons \cite{TT15} show that polarity graphs contain the Petersen graph. We know of no earlier work on which graphs on $11$ or more vertices must occur, or on long cycles of return maps. Our search of the literature was short.
+
+The first version of this note had only Theorems~\ref{thm:small} and~\ref{thm:long}. It proved Theorem~\ref{thm:small} by counting copies, and left $37$ graphs on $14$ vertices. The counting is no longer needed.
 
 \subsection*{What was checked}
-Theorems~\ref{thm:sparse} and~\ref{thm:long}, parts 1 to 3 of Theorem~\ref{thm:small} and the parity theorem they use have been proved in Lean~4 with Mathlib. The files are in the repository \cite{E1}, next to this paper. The searches are part of the Lean proof and were run by Lean's kernel. The numbers of graphs, $12{,}056$ and so on, are not in Lean. Section~\ref{sec:checks} says how part 4 was checked.
+Theorems~\ref{thm:sparse}, \ref{thm:long}, \ref{thm:large} and~\ref{thm:near}, parts 1 to 3 of Theorem~\ref{thm:small} and the parity theorem they use have been proved in Lean~4 with Mathlib. The files are in the repository \cite{E1}, next to this paper. The searches are part of the Lean proof and were run by Lean's kernel. The numbers of graphs, $12{,}056$ and so on, are not in Lean. Section~\ref{sec:checks} says how part 4 was checked.
 
 \section{Two rules}\label{sec:rules}
 
@@ -252,6 +275,56 @@ The Hoffman--Singleton graph has this property, since $X$ does not occur there. 
 Does $X$ occur in every Moore graph of degree $57$?
 \end{question}
 
+\section{Sparse graphs on up to thirty-one vertices}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Put $c=4$ in part 1 and $c=5$ in part 2. Use induction on the number $h$ of vertices of $H$. Theorem~\ref{thm:sparse} covers $h\le16$, so let $h\ge17$. By Lemma~\ref{lem:put} we may assume that all degrees are at least $2$. The sum of $\deg v-2$ over all vertices is then at most $2c$. Call a vertex of degree $2$ a \emph{two}.
+
+In the proof of Lemma~\ref{lem:attach}, the condition $(|H|-1)^2<4k$ is used only to show that $|S|(|R|-1)<k$. Here $|S|=m=\deg s+\deg t-2$ and $|R|=h-m$. So the lemma holds whenever $m(h-m-1)<57$.
+
+Suppose two twos are adjacent. Take them as $s$ and $t$. Then $m=2$, and $2(h-3)<57$ holds for $h\le31$.
+
+Suppose no two twos are adjacent. Share each two equally between its two neighbours. Then $h$ is the sum of $1+\frac12\tau(v)$ over the other vertices $v$, where $\tau(v)\le\deg v$ is the number of twos next to $v$. Each term is at most $\frac52(\deg v-2)$, so $h\le5c$. If every vertex of degree $3$ has at most one two next to it, each term is at most $\frac32(\deg v-2)$ and $h\le3c\le15$, a contradiction. So some vertex $t$ of degree $3$ is next to two twos. Let $s$ be one of them. Then $m=3$, and $3(h-4)<57$ holds for $h\le22$. This is enough, since $h\le20$ if $c=4$, and $h\le22$ by assumption if $c=5$.
+\end{proof}
+
+\section{Graphs with nearly the largest number of edges}
+
+Let $H$ be as in Theorem~\ref{thm:near}.
+
+\begin{lemma}\label{lem:order}
+Let $a,b$ be nonadjacent vertices of $H$. The other vertices can be ordered so that each has at most two neighbours among $a$, $b$ and the earlier ones. Every nonempty subgraph of $H$ has a vertex of degree at most $2$.
+\end{lemma}
+
+\begin{proof}
+If not, some set $W\ne\{a,b\}$ of $w$ vertices contains $a$ and $b$, and each of its other vertices has at least $3$ neighbours in $W$. Let $W$ span $f$ edges, $s$ of them at $a$ or $b$. Then $2f\ge3(w-2)+s$ and $f\le w+3$, so $w+s\le12$. The $w-2$ vertices other than $a,b$ span $f-s$ edges. The largest number of edges in a graph of girth at least five on $1,\dots,10$ vertices is $0,1,2,3,5,6,8,10,12,15$. For $w\ne12$ this contradicts the inequalities. For $w=12$ it leaves $s=0$ and the Petersen graph, which has $s+5$ edges. The second statement holds since $3w/2\le w+3$ gives $w\le6$, and a graph of girth five and minimum degree $3$ has at least $10$ vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:near}, parts 1 and 2]
+The symbols $o(\cdot)$ are for $\varepsilon\to0$ and $n\to\infty$, with $H$ and $K\ge2$ fixed.
+
+\emph{Typical vertices and pairs.} Two vertices have at most one common neighbour, so $\sum d(x)^2\le n^2+O(n^{3/2})$. With the number of edges this gives $\sum(d(x)-\sqrt n)^2\le4\varepsilon n^2+O(n^{3/2})$. So all but $o(n)$ vertices have degree $(1+o(1))\sqrt n$, and all but $o(n^2)$ pairs have a common neighbour. The vertices of degree more than $K\sqrt n$ meet only $o(n^{3/2})$ edges. We remove them, and the same statements still hold. We count the copies that avoid them. This proves part 1, and part 2 as well, since there nothing is removed.
+
+\emph{Two fixed vertices.} Fix the images of two nonadjacent vertices $a,b$ of $H$. There are at most $Cn^{h-2-e/2}$ labelled copies of $H$, not necessarily induced, where $C$ depends on $H$ and $K$. To see this, place the vertices in the order of Lemma~\ref{lem:order}. A vertex with $0$, $1$ or $2$ earlier neighbours has at most $n$, $K\sqrt n$ or $1$ places. In the same way there are at most $Cn^{h-1-e/2}$ copies with one fixed vertex.
+
+\emph{All copies.} We show by induction on $h$ that there are $(1+o(1))n^{h-e/2}$ copies, not necessarily induced. Let $v$ have degree at most $2$. A copy of $H-v$ has $n-O(1)$ extensions if $v$ has degree $0$, and $(1+o(1))\sqrt n$ if $v$ has one neighbour $x$ and the image of $x$ has typical degree. The other images of $x$ are negligible by the bound for one fixed vertex. Let $v$ have two neighbours $x,y$. They are not adjacent. There is exactly one extension, unless the images of $x,y$ have no common neighbour, or it is the image of some vertex $w$. The first concerns $o(n^2)$ pairs, and is negligible by the bound for two fixed vertices. In the second, $w$ is not adjacent to both $x$ and $y$, say not to $x$. The images of $w$ and $x$ are adjacent, so they are one of $O(n^{3/2})$ pairs. By the bound for $w,x$ these copies are a fraction $O(n^{-1/2})$ of all.
+
+\emph{Induced copies.} If a copy is not induced, two nonadjacent vertices of $H$ have adjacent images. By the bound for two fixed vertices this is again a fraction $O(n^{-1/2})$.
+\end{proof}
+
+The \emph{polarity graph} over a field $F$ has the points of the projective plane as vertices. Two different points are joined if their dot product is zero. It has no $4$-cycles. Over a field of $q$ elements it has $n=q^2+q+1$ vertices, all of degree $q$ or $q+1$, and so $(\frac12+o(1))n^{3/2}$ edges.
+
+\begin{proposition}\label{prop:polarity}
+Every copy of the Petersen graph minus an edge in a polarity graph can be completed to a Petersen graph. So the Petersen graph minus an edge does not occur.
+\end{proposition}
+
+\begin{proof}
+Let $xr$ be the missing edge. Let $u\,\beta\,\gamma\,v\,\beta'\,\gamma'$ be a six-cycle where $x$ is joined to $u$ and $v$, a vertex $b$ to $\beta$ and $\beta'$, a vertex $c$ to $\gamma$ and $\gamma'$, and $r$ to $b$ and $c$. Write the points as vectors. Then $\beta$, $v$, $\gamma'$ are multiples of $u\times\gamma$, $\gamma\times\beta'$, $\beta'\times u$. By the Jacobi identity
+\[u\times(\gamma\times\beta')+\gamma\times(\beta'\times u)+\beta'\times(u\times\gamma)=0,\]
+suitable nonzero multiples of $x$, $c$ and $b$ add to $0$. As $r$ is orthogonal to $b$ and $c$, it is orthogonal to $x$.
+\end{proof}
+
+This is the theorem of Chasles that a triangle and its polar triangle are in perspective. In the Petersen graph minus an edge any $s$ vertices span at most $s+4$ edges, so the last part of Theorem~\ref{thm:near} follows.
+
 \section{Checks}\label{sec:checks}
 
 The Lean proof contains the two rules, a proof that the search of Section~\ref{sec:search} misses nothing, the searches themselves, and a checker for case analyses together with a proof that it is right. Its proofs of Propositions~\ref{prop:F1} and~\ref{prop:F2} are complete and do not use the group of order $120$ in the proof above. It uses only Lean's three standard axioms.
@@ -259,9 +332,11 @@ The Lean proof contains the two rules, a proof that the search of Section~\ref{s
 For part 4 of Theorem~\ref{thm:small}, the $379$ stiff graphs were found in two ways. One program tested every graph on a list of all graphs of girth at least five on $14$ vertices. The other is a copy of the search that is proved right in Lean. The $368$ case analyses were found by one program and checked by a second one and in Lean. The step not in Lean is that there are no other stiff graphs, together with the count of the $11$ graphs that reduce only to $X$. The first version of this note reached the same $58{,}885$ graphs on $13$ vertices by counting.
 
 \begin{thebibliography}{9}\small
+\bibitem{CFSZ} D.~Conlon, J.~Fox, B.~Sudakov and Y.~Zhao, \href{https://arxiv.org/abs/2106.03261}{Which graphs can be counted in $C_4$-free graphs?}, arXiv:2106.03261 (2021).
 \bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
 \bibitem{E1} J.~Eames, The missing Moore graph is not built from Petersen graphs, Moore-57 working paper 1 (2027), \url{https://github.com/5pence5/moore-57-wip}.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
 \bibitem{Kov15} K.~Kov\'a\v{c}ikov\'a, \href{https://arxiv.org/abs/1812.05353}{Induced subgraphs in strongly regular graphs}, dissertation, Comenius University, Bratislava (2015), arXiv:1812.05353.
+\bibitem{TT15} M.~Tait and C.~Timmons, \href{https://arxiv.org/abs/1403.4489}{Orthogonal polarity graphs and Sidon sets}, arXiv:1403.4489.
 \end{thebibliography}
 \end{document}

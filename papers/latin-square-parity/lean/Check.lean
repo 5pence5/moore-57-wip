@@ -20,3 +20,5 @@ open MolsParity
 #print axioms parity_of_sieve_rpow
 #print axioms parity_of_exp_le
 #print axioms plausible_actual_explicit
+#check @parity_pow
+#print axioms parity_pow

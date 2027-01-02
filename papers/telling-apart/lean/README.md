@@ -1,7 +1,7 @@
 # Lean proof of paper 18
 
 This directory proves most of the results in [Finding a vertex from its distances](../telling-apart.pdf). It includes the proofs that came with the former paper 22.
-It also proves the two main theorems of paper 28, [Finding a moving target in a Latin square](../../latin-target/latin-target.pdf): `latin_lower` in `ProbeLatin.lean`. There `Mixing L a t` is the condition on boxes, and `I` is the set of the n rows, columns and symbols. Theorem 1.4 is `Ternary.ternary_bounds` in `TernaryGame.lean`, where `G3 k` is (Z/3)^(k+2), and the published lower bound is `latin_two_thirds` in `LatinLower.lean`.
+It also proves Theorems 1.1 and 1.4 of paper 28, [Finding a moving target in a Latin square](../../latin-target/latin-target.pdf): `latin_lower` in `ProbeLatin.lean`. There `Mixing L a t` is the condition on boxes, and `I` is the set of the n rows, columns and symbols. Theorem 1.4 is `Ternary.ternary_bounds` in `TernaryGame.lean`, where `G3 k` is (Z/3)^(k+2), and the published lower bound is `latin_two_thirds` in `LatinLower.lean`. The strategy for Theorem 1.5 is `empty_box_win` in `EmptyBox.lean`, where the hypotheses `H1` and `H2` are Lemmas 5.1 and 5.2 of that paper.
 
 Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames claims no credit for the mathematics. There is no `sorry` and no added axiom.
 One theorem, `polarity_dimension_of`, takes a published result as a hypothesis, as explained below. The theorems depend only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), which `Check.lean` prints.

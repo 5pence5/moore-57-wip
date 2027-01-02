@@ -12,8 +12,9 @@ Two published theorems are hypotheses. Lean does not prove them.
 | Paper | Lean name | File in `DiameterTwo` |
 |---|---|---|
 | Theorem 1.1 | `diameter_two_of_jia` | `Jia.lean` |
-| Theorem 1.2, with j = D for every odd D | `every_diameter` | `Rates.lean` |
-| Theorem 1.3, with i = D − 1 for every even D | `every_bipartite` | `Rates.lean` |
+| Theorem 1.2 | `almost_every_degree` | `Almost.lean` |
+| Theorem 1.3, with j = D for every odd D | `every_diameter` | `Rates.lean` |
+| Theorem 1.4, with i = D − 1 for every even D | `every_bipartite` | `Rates.lean` |
 | Proposition 2.2 | `full_two_le`, `product_limit` | `Rates.lean` |
 | Statement (2) | `almostAll_of_jia` | `Jia.lean` |
 | Proposition 3.1 | `semiprime_below` | `Semiprime.lean` |
@@ -24,9 +25,9 @@ Two published theorems are hypotheses. Lean does not prove them.
 | Proposition 6.5 | `copying_limit` | `Final.lean` |
 | Copies, all large degrees | `general_bound`, `general_regular` | `Main.lean`, `Final.lean` |
 
-Not in Lean: the better exponents for D = 3 and D = 5 in Theorem 1.2, and for D = 4 and D = 6 in Theorem 1.3. They use generalised quadrangles and hexagons.
+Not in Lean: the better exponents for D = 3 and D = 5 in Theorem 1.3, and for D = 4 and D = 6 in Theorem 1.4. They use generalised quadrangles and hexagons.
 
-To trust the result, read the statements of the theorems and these definitions: `JiaTheorem`, `primesIn`, `HasRegular` and `expo`. Lean checks the rest. `HasRegular D n` also allows a graph in which all vertices are linked, which happens only when n = D + 1.
+To trust the result, read the statements of the theorems and these definitions: `JiaTheorem`, `primesIn`, `HasRegular`, `Good` and `expo`. Lean checks the rest. `HasRegular D n` also allows a graph in which all vertices are linked, which happens only when n = D + 1.
 
 To check it, install [elan](https://github.com/leanprover/elan) and run this from this directory. The first command downloads
 Mathlib, which needs about 8 GB of disk space.
