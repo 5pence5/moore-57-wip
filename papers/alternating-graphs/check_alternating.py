@@ -42,4 +42,15 @@ for n in range(-30,200):
             y=n-1-y*(y-1)
             if abs(y)>10**6: break
             assert (y==k0)==(n==k0*k0+1 or (n==(k0-1)**2+2 and m%2==0))
+# the degree 4 graph N inside the Hermitian polarity graph of PG(2,4)
+MUL=[[0,0,0,0],[0,1,2,3],[0,2,3,1],[0,3,1,2]]
+PP=[(1,a,b) for a in range(4) for b in range(4)]+[(0,1,a) for a in range(4)]+[(0,0,1)]
+def form(p,q):
+    s=0
+    for a,b in zip(p,q): s^=MUL[a][MUL[b][b]]
+    return s
+H=np.array([[int(form(p,q)==0) for q in PP] for p in PP]); absolute=[i for i in range(21) if H[i,i]]; assert len(absolute)==9
+d=next(i for i in range(21) if not H[i,i]); keep=[i for i in range(21) if i!=d and not (H[i,i] and H[d,i])]
+K=H[np.ix_(keep,keep)].copy(); np.fill_diagonal(K,0); L=theta(K,4)
+assert len(keep)==17 and ok(K,4) and ok(L,4) and (theta(L,4)==K).all() and not (K==L).all()
 print("all checks passed")

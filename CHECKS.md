@@ -55,7 +55,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 - The critical-group script checks the arithmetic and a smaller graph. The argument about the two vertex lattices is in the paper.
 - The windows specify only some matchings. The two weight systems for the parallel classes are separate relaxations of a single requirement.
 - In [paper 19](papers/small-graphs/README.md) the lists of small graphs rest on computer programs. Nobody has read the argument for 13 and 14 vertices, and the 14-vertex formulas come from one program.
-- The searches in [paper 16](papers/alternating-graphs/search/README.md) at degrees 5 and 6 are not part of `check.py`. The result at degree 6 rests on one program and one solver.
+- The searches in [paper 16](papers/alternating-graphs/search/README.md) at degrees 5 and 6 are not part of `check.py`. Two separately written programs agree at both degrees.
 
 The papers and code are fully AI-generated work in progress. Running the scripts is no substitute for external peer review or formal verification.
 
