@@ -1,9 +1,9 @@
-import MetricDimension.Matching
+import MetricDimension.Nibble
 import MetricDimension.EmptyBox
 import MetricDimension.TernaryGame
 
-/-! The two facts about matchings that the strategies for Latin squares use, from the theorem of Ehard,
-Glock and Joos (`MatchingTheorem`), and the bound for squares with a large empty box. -/
+/-! The two facts about matchings that the strategies for Latin squares use, from the matching theorem
+`nibble`, and the bound for squares with a large empty box. -/
 
 open Finset
 
@@ -53,13 +53,13 @@ lemma missed {M : Finset (I × I)} (hM : Partial L M) (d : Fin 3) :
 
 /-- **Lemma 5.1 of the paper.** If in each direction at least `α n` lines need no probe, then
 `(1 - α² + η) n` probes reach all others. -/
-theorem cover (T : MatchingTheorem) {α η : ℝ} (ha : 0 < α) (he : 0 < η) :
+theorem cover {α η : ℝ} (ha : 0 < α) (he : 0 < η) :
     ∃ n0 : ℕ, ∀ (I : Type) [Fintype I] [DecidableEq I] (L : I → I → I), IsLatin L → n0 ≤ Fintype.card I →
       ∀ F : Fin 3 → Finset I, (∀ d, α * Fintype.card I ≤ (F d).card) →
         ∃ P : Finset (I × I), (P.card : ℝ) ≤ (1 - α ^ 2 + η) * Fintype.card I ∧
           ∀ d i, i ∉ F d → Seen L P d i := by
   classical
-  obtain ⟨n0, H⟩ := nibble T 3 (by norm_num) (show 0 < α ^ 2 by positivity) (show 0 < η / 4 by positivity)
+  obtain ⟨n0, H⟩ := nibble 3 (by norm_num) (show 0 < α ^ 2 by positivity) (show 0 < η / 4 by positivity)
   refine ⟨max n0 1, fun I _ _ L h hn F hF => ?_⟩
   set n := Fintype.card I with hnd
   have n1 : 1 ≤ n := (le_max_right _ _).trans hn
@@ -84,8 +84,6 @@ theorem cover (T : MatchingTheorem) {α η : ℝ} (ha : 0 < α) (he : 0 < η) :
     · exact (prod 0 2).trans (by exact_mod_cast box_card h (by decide) (F 0) (F 2))
     · exact (prod 1 2).trans (by exact_mod_cast box_card h (by decide) (F 1) (F 2))
   obtain ⟨M, dis, hM⟩ := H n ((le_max_left _ _).trans hn) (I × I) (Fin 3 × I) g
-    (fun x y e => h.lab_inj (d := 0) (e := 1) (by decide)
-      ((mg x 0 _).mp (by rw [e]; exact (mg y 0 _).mpr rfl)) ((mg x 1 _).mp (by rw [e]; exact (mg y 1 _).mpr rfl)))
     (fun x => by
       rw [card_image_of_injective _ fun a b q => (Prod.mk.inj q).1]; simp)
     (fun ⟨d, i⟩ => by simp only [mg]; exact line_card h d i)
