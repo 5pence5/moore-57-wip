@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{pcr}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Graphs forced in large sum graphs},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 50}
+\fancyhead[R]{\small\sffamily\color{ink}Graphs forced in large sum graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Graphs forced in large sum graphs\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Let $S$ be a subset of a finite abelian group of odd order. In the \emph{sum graph} of $S$, two different elements $x,y$ of the group are joined when $x+y\in S$. We describe exactly the finite graphs $F$ that lie in the sum graph of every large enough set $S$, however sparse $S$ is in the group. They are the graphs whose vertices can be given different vectors over $\Z/g$, for every odd $g\ge3$, such that the vectors of neighbours add up to a unit vector. The Petersen graph has this property, and so do all odd graphs, the Desargues graph and the Coxeter graph. The Heawood graph, the Pappus graph and the dodecahedron do not. As a consequence, the orthogonal polarity graph of the projective plane over $\mathbb F_q$ contains every fixed odd graph once $q$ is large. The description and the result on odd graphs are proved in Lean.
+\end{abstract}
+
+\section{Introduction}
+Let $\Gamma$ be a finite abelian group of odd order and $S\subseteq\Gamma$. The sum graph $\Gamma_S$ has vertex set $\Gamma$, and $x\ne y$ are adjacent when $x+y\in S$. It is also called a Cayley sum graph or an addition Cayley graph, and goes back to Chung \cite{chung}. Every vertex has degree $|S|$ or $|S|-1$.
+
+Call a finite graph $F$ \emph{forced} if there is a number $d$ such that $\Gamma_S$ contains $F$, as a subgraph that need not be induced, for every $\Gamma$ of odd order and every $S$ with at least $d$ elements. The size of $\Gamma$ plays no role, so $\Gamma_S$ may be very sparse. The $4$-cycle is not forced: $\Gamma_S$ has no $4$-cycle when the sums of two elements of $S$ are all different apart from order.
+
+\begin{theorem}\label{main}
+A finite graph $F$ is forced if and only if, for every odd $g\ge3$, there are $m$ and an injective map $c\colon V(F)\to(\Z/g)^m$ such that $c(u)+c(v)$ is a unit vector for every edge $uv$.
+\end{theorem}
+
+The unit vectors $e_1,\dots,e_m$ are the vectors with one entry $1$ and all others $0$. One direction is immediate. For the other we have to treat a set $S$ about which we know nothing but its size.
+
+The \emph{odd graph} $O_r$ has the $r$-subsets of $\{1,\dots,2r+1\}$ as vertices, and disjoint subsets are adjacent. So $O_1$ is the triangle, and $O_2$ is the Petersen graph.
+
+\begin{theorem}\label{odd}
+Let $f=\binom{2r+1}{r}$. Every sum graph of a set of $d\ge f^2$ elements in an abelian group of odd order has at least $(d-f^2)^{2r+1}$ labelled copies of $O_r$.
+\end{theorem}
+
+Table \ref{tab} lists some well-known graphs. Section \ref{ex} gives the reasons.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+Forced & Not forced\\\midrule
+all forests; all cycles except $C_4$ & $C_4$\\
+Petersen graph, all odd graphs & Heawood, Pappus, M\"obius--Kantor graphs\\
+Desargues graph, Coxeter graph & dodecahedron, generalised Petersen graph $(7,2)$\\
+every graph with each edge subdivided once & McGee, Nauru, Tutte--Coxeter, F26A graphs\\\bottomrule
+\end{tabular}
+\caption{The left column is proved by hand. The right column, apart from $C_4$, uses a computation.}\label{tab}
+\end{table}
+
+\subsection*{Earlier work}
+Tait and Timmons \cite{tt} found the Petersen graph in orthogonal polarity graphs, by way of the sum graph of a Bose--Chowla set. Their five points are the case $r=2$ of the construction in Section \ref{oddsec}. Joos, Larkin and Mattos \cite{jlm} study the same graphs over $\Z/n$ with $n$ a large prime. They show that four elements in $S$ already give all cycles of length $5$ to $n/15$, which is much stronger than what we say about cycles. Their main results are about random sets $S$. For dense sets, Filmus, Hatami, Hosseini and Kelman \cite{fhhk} bound the density of $S$ when $\Gamma_S$ has no clique of a given size, or more generally avoids a linear pattern in which every form has two variables. A dense $S$ gives many graphs that are not forced in our sense, such as complete graphs. For ordinary Cayley graphs, where $x-y\in S$, the question has a different answer, and the large literature on embeddings into them does not seem to apply.
+
+We did not find Theorem \ref{main}, or Theorem \ref{odd} for $r\ge3$, in the literature. We could not open two papers whose titles are close, \emph{On the subgraphs of Cayley sum graphs} (Discrete Mathematics 346, 2023) and \emph{Sum structures in abelian groups}, and know them only from short descriptions.
+
+\section{Odd graphs}\label{oddsec}
+For integers $w_1,\dots,w_m$ and $h\in\Gamma^m$ write $w\cdot h=\sum w_ih_i$.
+
+\begin{lemma}\label{choice}
+Let $H\subseteq\Gamma$, and let $D\subseteq\Z^m$ be finite. Suppose that $x\mapsto kx$ is injective on $H$ for every nonzero entry $k$ of a vector in $D$. Then there are at least $(|H|-|D|)^m$ choices of $h\in H^m$ with $w\cdot h\neq0$ for all nonzero $w\in D$, if $|H|\ge|D|$.
+\end{lemma}
+\begin{proof}
+Choose $h_1,h_2,\dots$ in turn. When $h_i$ is chosen, each $w\in D$ whose last nonzero entry is $w_i$ excludes at most one value.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{odd}]
+As $|\Gamma|$ is odd, every element has a unique half. Let $H$ be the set of halves of the elements of $S$, and take $h_1,\dots,h_{2r+1}\in H$. Put the $r$-subset $A$ at the point
+\[p_A=\sum_{i\notin A}h_i-\sum_{i\in A}h_i.\]
+If $A$ and $B$ are disjoint, they miss exactly one $k$, and $p_A+p_B=2h_k\in S$. The differences $p_A-p_B$ have coefficients $0$ and $\pm2$, and multiplication by $2$ is injective. There are at most $f^2$ differences. By Lemma \ref{choice} all points $p_A$ are different for at least $(d-f^2)^{2r+1}$ choices of $h$. Different choices give different copies. Indeed, every $i$ is missed by some disjoint pair $A,B$, so the copy determines $2h_i$.
+\end{proof}
+
+\begin{corollary}\label{pol}
+Let $ER_q$ be the orthogonal polarity graph of the projective plane over $\mathbb F_q$. If $F$ is forced, $ER_q$ contains $F$ for all large $q$. It has at least $(q+1-f^2)^{2r+1}$ labelled copies of $O_r$ if $q+1\ge f^2$.
+\end{corollary}
+\begin{proof}
+By Singer's theorem the plane comes from a set $D$ of $q+1$ elements in $\Z/(q^2+q+1)$: the points are the $x$, the lines are the $y$, and $x$ lies on $y$ when $x+y\in D$. The map $x\mapsto x$ from points to lines is a polarity. It has $q+1$ absolute points, namely the halves of the elements of $D$. A unitary polarity has $q^{3/2}+1$ absolute points, so this one comes from a symmetric bilinear form. In three variables all nondegenerate symmetric forms are equivalent up to a scalar. So $ER_q$ is the sum graph of $D$, and $q^2+q+1$ is odd.
+\end{proof}
+
+In a random graph with the same number of vertices and edges as $ER_q$, the expected number of copies of $O_3$, a $4$-regular graph on $35$ vertices, stays bounded as $q$ grows. In $ER_q$ there are at least about $q^7$.
+
+\section{Proof of Theorem \ref{main}}
+Say that $F$ \emph{fits} $g$ if a map $c$ as in Theorem \ref{main} exists for $g$. Let $f$ be the number of vertices of $F$.
+
+\emph{Forced graphs fit.} Let $F$ be forced, with number $d$. Take $\Gamma=(\Z/g)^d$ and $S=\{e_1,\dots,e_d\}$. A copy of $F$ in $\Gamma_S$ is a map $c$ as required.
+
+\medskip
+For the converse we first replace vectors over $\Z/g$ by half-integer vectors.
+
+\begin{lemma}\label{lift}
+There is $g_0$ depending only on $f$ such that, if $F$ fits some odd $g\ge g_0$, then there are $m$ and an injective map $b\colon V(F)\to(\tfrac12\Z)^m$ for which $b(u)+b(v)$ is a unit vector for every edge $uv$.
+\end{lemma}
+\begin{proof}
+Let $c$ be a map for $g$. Choose a vertex $r$ in each component of $F$. Along a walk $r=v_0,v_1,\dots,v_\ell$ we have
+\begin{equation}\label{walk}
+c(v_\ell)=\sigma-c(r)\ (\ell\text{ odd}),\qquad c(v_\ell)=\sigma+c(r)\ (\ell\text{ even}),
+\end{equation}
+where $\sigma$ is a sum of $\ell$ unit vectors with signs.
+
+If the component has an odd cycle, there is a closed walk of odd length at most $2f+1$ from $r$. Then (\ref{walk}) says that $2c(r)$ is a vector of integers of size at most $2f+1$. So all $c(v)$ in the component are residues of half-integer vectors $b(v)$ whose size is bounded in terms of $f$. For an edge $uv$ with $c(u)+c(v)=e_i$, the vector $2(b(u)+b(v)-e_i)$ is $0$ modulo $g$ and has entries smaller than $g$, if $g$ is large. So it is $0$.
+
+If the component is bipartite, subtract $c(r)$ on the side of $r$ and add it on the other side. Sums over edges do not change, and the new vectors are residues of small integer vectors $b(v)$ by (\ref{walk}). The edge condition follows as before. Two vertices on the same side still have different vectors. To separate the two sides from each other and from the other components, add one coordinate for this component, with $1$ on one side, $-1$ on the other, and $0$ on all other components. Vertices in components with an odd cycle kept their residues, so they remain different.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem \ref{main}]
+Suppose that $F$ fits every odd $g\ge3$. Take $b$ from Lemma \ref{lift}, and let $J$ be the largest absolute value of an entry of a vector $2b(u)-2b(v)$. Let $S$ be a set in an abelian group of odd order.
+
+For a given $j$, some subset of at least $\sqrt{|S|}$ elements of $S$ is mapped by $x\mapsto jx$ either injectively or to one element. Doing this for $j=1,\dots,J$ in turn, we get $T\subseteq S$ such that each of these maps is injective or constant on $T$. If $|S|$ is large enough, $|T|>f^2$.
+
+\emph{All are injective.} Let $H$ be the set of halves of the elements of $T$. Multiplication by $1,\dots,J$ is injective on $H$ too. By Lemma \ref{choice} there is $h\in H^m$ such that the points $2b(v)\cdot h$ are all different. If $b(u)+b(v)=e_i$, the sum of the points of $u$ and $v$ is $2h_i\in T$. So $F$ lies in $\Gamma_S$.
+
+\emph{Some are constant.} Let $g$ be the smallest positive $j$ for which $x\mapsto jx$ is constant on $T$. Clearly $g\neq1$. If $g$ were even, $x\mapsto\frac g2x$ would be constant as well, since halves are unique. So $g\ge3$ is odd. Every integer $k$ not divisible by $g$ acts injectively on $T$, because it acts on differences of elements of $T$ like its remainder modulo $g$, which is smaller than $g$.
+
+Take a map $c$ for this $g$, and write $\tilde c(v)$ for an integer vector with residue $c(v)$. Fix $t\in T$, let $2z=t$, and let $H=\{s-t:s\in T\}$. For $h\in H^m$ put $v$ at $z+\tilde c(v)\cdot h$. As $gh_i=0$, only residues modulo $g$ matter. If $c(u)+c(v)=e_i$, the sum of the two points is $t+h_i\in T$. For $u\neq v$ replace the entries of $\tilde c(u)-\tilde c(v)$ that are divisible by $g$ by $0$. The vector stays nonzero, and its nonzero entries act injectively on $H$. By Lemma \ref{choice} we can choose $h$ such that all points are different.
+\end{proof}
+
+The proof gives an explicit number $d$, which is doubly exponential in $f$. We did not try to improve it.
+
+\section{Examples}\label{ex}
+\subsection*{Forced graphs}
+In each case we give vectors that work for every odd $g\ge3$. A subgraph of a forced graph is forced.
+\begin{itemize}
+\item \emph{Odd cycles.} Give the edges of $C_\ell$ different unit vectors. The vector of a vertex is half the alternating sum of the unit vectors around the cycle from that vertex. All its entries are $\pm\frac12$, and the vertex is the only one whose two edges both have the sign $+$.
+\item \emph{Subdivided graphs.} Let $G$ be any graph with vertices $1,\dots,m$. Give the vertex $i$ the vector $-e_i$, and give the new vertex on the edge $ij$ the vector $e_i+e_j$. With $G=C_k$, $k\ge3$, we get all even cycles $C_{2k}$ except $C_4$.
+\item \emph{Forests.} Give the edges of a tree different unit vectors, and a root the vector $0$. The nonzero entries of the vector of a vertex are $\pm1$, and they belong to the edges on its path to the root. So the vectors are different. Forests are subgraphs of trees.
+\item \emph{Middle layers.} Give an $r$-subset $A$ of $\{1,\dots,2r+1\}$ the vector $-\sum_{i\in A}e_i$, and an $(r+1)$-subset $B$ the vector $\sum_{i\in B}e_i$. If $A\subset B$ the sum is a unit vector. For $r=2$ this is the Desargues graph.
+\item \emph{Coxeter graph.} It is the subgraph of $O_3$ on the $28$ triples that are not lines of a Fano plane.
+\end{itemize}
+
+\subsection*{Graphs that are not forced}
+By Theorem \ref{main} and Lemma \ref{lift} it is enough to show that there is no map $b$ into half-integer vectors. Colour the edge $uv$ with $i$ if $b(u)+b(v)=e_i$. Edges of the same colour do not meet, since the vector of one end determines the other end. In a closed walk of even length, each colour occurs equally often at odd and even steps.
+
+\emph{Hexagons.} In a $6$-cycle with colours $s_1,\dots,s_6$ this gives $\{s_1,s_3,s_5\}=\{s_2,s_4,s_6\}$ as multisets. As $s_1$ differs from $s_2$ and $s_6$, it equals $s_4$. So \emph{opposite edges of a $6$-cycle have the same colour.} In the Heawood, Pappus and M\"obius--Kantor graphs, passing repeatedly from an edge to the opposite edge in a $6$-cycle leads from some edge to an edge that meets it (checked by computer). So these graphs are not forced.
+
+\emph{In general.} For one $i$, the function $b_i\colon V(F)\to\frac12\Z$ satisfies $b_i(u)+b_i(v)\in\{0,1\}$ on every edge, and the edges with sum $1$ form a matching. Call such a matching a \emph{class}. If $F$ is connected, it has finitely many classes, and a class determines $b_i$, up to adding a number on one side and subtracting it on the other when $F$ is bipartite. So a map $b$ exists exactly if the edges can be split into classes whose functions separate the vertices (on each side, if $F$ is bipartite). A program lists the classes and looks for a split. It finds none for the graphs in the right column of Table \ref{tab}. Apart from the dodecahedron and the Tutte--Coxeter graph, which has ten classes, these graphs have no class at all.
+
+\emph{The dodecahedron.} It has exactly five classes, of six edges each, and they split the $30$ edges. But each of the five functions takes the same value at opposite vertices. So opposite vertices would get the same vector. Identifying them gives the Petersen graph with its five vectors.
+
+\begin{remark}
+A graph that is not forced can still be common. The Pappus graph, for example, lies in every plane over a field by Pappus's theorem.
+\end{remark}
+
+\section{Limits and questions}
+Odd order is needed for Theorem \ref{odd}. In an elementary abelian $2$-group, $S=\{s_1,\dots,s_d\}$ with independent $s_i$ gives copies of a cube, which has no odd cycles.
+\begin{enumerate}
+\item Is the condition for large $g$ enough? In other words, does a map $b$ into half-integer vectors imply that $F$ fits $g=3$ and the other small $g$? We know no example where it is not.
+\item Which graphs are forced in groups of even order?
+\item Does every large graph without $4$-cycles that is close to regular and evenly spread contain the Petersen graph? For sum graphs Theorem \ref{odd} says yes.
+\end{enumerate}
+The results do not bear on the existence of a Moore graph of degree $57$. Such a graph is not known to have any symmetry.
+
+\section*{Checks and use of AI}
+The paper and its proofs were written by Claude, an AI model, at the author's request. Theorem \ref{main} and Theorem \ref{odd} are proved in Lean 4 with Mathlib (\texttt{forced\_iff} and \texttt{odd\_graphs}, in the directory \texttt{papers/sum-graphs/lean} of \url{https://github.com/5pence5/moore-57-wip}), using only the three standard axioms. Corollary \ref{pol} and Section \ref{ex} are not in Lean. The computed statements are checked by a short program, \texttt{check\_forced.py}, and a second program with a different search agrees on which graphs are forced. No mathematician has read the paper. A search found no earlier statement of the two theorems, which is not a proof of novelty.
+
+\begin{thebibliography}{9}\small
+\bibitem{chung} F. R. K. Chung, \emph{Diameters and eigenvalues}, J. Amer. Math. Soc. 2 (1989), 187--196.
+\bibitem{fhhk} Y. Filmus, H. Hatami, K. Hosseini and E. Kelman, \emph{Sparse graph counting and Kelley--Meka bounds for binary systems}, \href{https://arxiv.org/abs/2311.12248}{arXiv:2311.12248}.
+\bibitem{jlm} F. Joos, J. Larkin and L. Mattos, \emph{On subgraph thresholds in random Cayley sum graphs}, \href{https://arxiv.org/abs/2612.35498}{arXiv:2612.35498}, December 2026.
+\bibitem{tt} M. Tait and C. Timmons, \emph{Orthogonal polarity graphs and Sidon sets}, \href{https://arxiv.org/abs/1403.4489}{arXiv:1403.4489}.
+\end{thebibliography}
+\end{document}
