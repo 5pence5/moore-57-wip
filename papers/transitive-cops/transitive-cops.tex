@@ -61,10 +61,16 @@ The proof is checked in Lean, apart from one published theorem that it assumes. 
 \vspace{9pt}
 
 \begin{abstract}
-We show that $n^{1/2+o(1)}$ cops can catch the robber on every connected vertex-transitive graph with $n$ vertices. In particular this holds for every connected Cayley graph of every finite group. Up to the $o(1)$ it is the bound in Meyniel's conjecture. For abelian groups $O(\sqrt n)$ was known. For vertex-transitive graphs of small degree and diameter we found no earlier bound better than the one for all graphs, $n^{2/3+o(1)}$. The proof uses the theorem of Tessera and Tointon on vertex-transitive graphs of large diameter, and builds on the interception method of Erde and Geneson.
+We show that $n^{1/2+o(1)}$ cops can catch the robber on every connected vertex-transitive graph with $n$ vertices. In particular this holds for every connected Cayley graph of every finite group. Up to the $o(1)$ it is the bound in Meyniel's conjecture. For abelian groups $O(\sqrt n)$ was known. This is not the best bound: on 24 December 2026, before this note appeared, Siebertz and Wesolek proved that $\sqrt n\,\ln n+O(\ln^2n)$ cops are enough on every connected graph. We did not know of their work when we wrote the first version. The proof uses the theorem of Tessera and Tointon on vertex-transitive graphs of large diameter, and builds on the interception method of Erde and Geneson.
 \end{abstract}
 
 \section{The result}
+
+\noindent\textbf{An earlier, stronger result.} The first version of this note (2 January 2027) said that we had found no earlier bound better than $n^{2/3+o(1)}$ for vertex-transitive graphs of small degree and diameter. We had missed one. Siebertz and Wesolek \cite{SW} had already proved
+\begin{equation}\label{eq:sw}
+c(\Gamma)\le\sqrt n\,\ln n+O(\ln^2n)
+\end{equation}
+for every connected graph $\Gamma$, with a Lean proof that assumes nothing. This contains Theorem~\ref{thm:main}, and it is explicit. We keep the note because its proof is correct and goes another way, through the structure of vertex-transitive graphs of large diameter.
 
 The rules are as usual: the cops choose vertices, then the robber chooses one, then the sides take turns, cops first, each piece staying or moving along an edge. The cop number $c(\Gamma)$ is the least number of cops that can always catch the robber. Meyniel conjectured $c(\Gamma)=O(\sqrt n)$ for connected graphs with $n$ vertices.
 
@@ -76,7 +82,7 @@ Bradshaw \cite{B} and Bradshaw, Hosseini and Turcotte \cite{BHT} proved $O(\sqrt
 \begin{equation}\label{eq:erde}
 c(\Gamma)=O\bigl(\operatorname{diam}(\Gamma)\,\sqrt n\,\ln^2n\bigr),
 \end{equation}
-and Geneson \cite{G} has $n^{2/3+o(1)}$. For vertex-transitive graphs of degree $m$, Bonato, Cushman and Marbach \cite{BCM} proved $c(\Gamma)=O(n\ln d/d)$ with $d=m\operatorname{diam}(\Gamma)$, which is stronger than Theorem~\ref{thm:main} when $d$ is much larger than $\sqrt n$. Biswas and Saha \cite{BS} proved $2\sqrt n\log n$ for Cayley graphs whose connection set is closed under conjugation.
+and Geneson \cite{G} has $n^{2/3+o(1)}$. Both are now surpassed by \eqref{eq:sw}. For vertex-transitive graphs of degree $m$, Bonato, Cushman and Marbach \cite{BCM} proved $c(\Gamma)=O(n\ln d/d)$ with $d=m\operatorname{diam}(\Gamma)$, which is stronger than Theorem~\ref{thm:main} when $d$ is much larger than $\sqrt n$. Biswas and Saha \cite{BS} proved $2\sqrt n\log n$ for Cayley graphs whose connection set is closed under conjugation.
 
 \subsection{Idea}
 By \eqref{eq:erde} we may assume that the diameter $Q$ is at least a small power of $n$. Then $\Gamma$ is, up to fibres of diameter about $\sqrt Q$, like a graph of an almost abelian group \cite{TT}. In an abelian group a cop can copy the robber's moves and so keep a fixed offset. We use this to bring groups of cops to every offset that matters, including the offset in the direction in which the robber is about to go. So at some moment one group stands close to where the robber will be after a time $\Lambda\approx\sqrt Q$ (Section~\ref{sec:tokens}). From there on the game is local. It lasts for time $\Lambda$ and takes about $\Lambda\sqrt{n/Q}\approx\sqrt n$ cops (Sections \ref{sec:stage} and \ref{sec:ladder}).
@@ -300,7 +306,7 @@ Use Proposition~\ref{prop:main} for $\Gamma$, for $\Gamma^e$, for $(\Gamma^e)^e$
 
 The whole proof has been checked in Lean~4 with its library Mathlib \cite{Lean,Mathlib}, with one assumption: Theorem~\ref{thm:tt}, which is published and which we have not checked ourselves. In Lean it is a hypothesis of the main theorem. It is used there in the form that $\operatorname{Aut}\Gamma/H$ has an abelian subgroup of bounded index. A slightly stronger form of \eqref{eq:erde} is also proved in Lean \cite{P}. The Lean proof differs from the text in one point. It takes a large constant for $\lambda$ in place of $\lceil100\ell\rceil$, and allows each scale to lose a small power of $n$. The constant $n_0$ is not explicit, because the one in Theorem~\ref{thm:tt} is not.
 
-Vertex-transitivity is used in three ways. All balls of a given radius have the same size, so each scale costs the same everywhere. Large diameter gives the volume bound of Lemma~\ref{lem:vol} at every vertex. And the structure theorem gives cops who are ahead of the robber. Is there another way to get cops ahead in a general graph of large diameter? This is where the exponent $2/3$ comes from in \cite{G}: shortest paths are guarded, at a cost of $n/Q$ cops, to bring the diameter down to $Q$, and then the game on a graph of diameter $Q$ costs about $\sqrt{nQ}$.
+Vertex-transitivity is used in three ways. All balls of a given radius have the same size, so each scale costs the same everywhere. Large diameter gives the volume bound of Lemma~\ref{lem:vol} at every vertex. And the structure theorem gives cops who are ahead of the robber. For general graphs of large diameter this method has no such cops. That is where the exponent $2/3$ comes from in \cite{G}: shortest paths are guarded, at a cost of $n/Q$ cops, to bring the diameter down to $Q$, and then the game on a graph of diameter $Q$ costs about $\sqrt{nQ}$. The proof of \eqref{eq:sw} in \cite{SW} shows that none of this is needed for the bound itself.
 
 \begin{thebibliography}{99}
 \bibitem{B} P.~Bradshaw, A proof of the Meyniel conjecture for abelian Cayley graphs, \emph{Discrete Math.} 343 (2020), 111546.
@@ -309,6 +315,7 @@ Vertex-transitivity is used in three ways. All balls of a given radius have the 
 \bibitem{BHT} P.~Bradshaw, S.~A. Hosseini and J.~Turcotte, \href{https://arxiv.org/abs/1909.05342}{Cops and robbers on directed and undirected abelian Cayley graphs}, \emph{European J. Combin.} 97 (2021), 103383.
 \bibitem{E} J.~Erde, \href{https://arxiv.org/abs/2611.36721}{A proof of the weak Meyniel conjecture}, preprint, 2026.
 \bibitem{G} J.~Geneson, \href{https://github.com/jgeneson/weak-meyniel}{The weak Meyniel conjecture and a two-thirds exponent for the cop number}, Lean proof, Palomar Registry, 2026.
+\bibitem{SW} S.~Siebertz and A.~Wesolek, \href{https://zenodo.org/records/25604552}{Meyniel's conjecture up to a logarithmic factor}, preprint, 24 December 2026, with a \href{https://github.com/sebastian-siebertz/meyniel-deterministic}{Lean proof}.
 \bibitem{TT} R.~Tessera and M.~C.~H. Tointon, \href{https://arxiv.org/abs/1908.06044}{A finitary structure theorem for vertex-transitive graphs of polynomial growth}, \emph{Combinatorica} 41 (2021), 263--298.
 \bibitem{P} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/blob/main/papers/small-diameter/small-diameter.pdf}{Cops on graphs of small diameter}, working paper 43, 2027.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
