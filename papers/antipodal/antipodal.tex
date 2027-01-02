@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Antipodal distance-regular graphs of diameter three},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 37}
+\fancyhead[R]{\small\sffamily\color{ink}Antipodal distance-regular graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Distances, cuts and matchings\par}
+\vspace{4pt}
+\noindent{\sffamily\color{ink}\large Antipodal distance-regular graphs of diameter three\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this paper.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+We settle three published questions for one class of graphs, the distance-regular graphs of diameter three in which being equal or at distance three is an equivalence relation. First, if such a graph has $v$ vertices and is not bipartite, then fewer than $3\sqrt v\ln v+1$ vertices are enough to tell all vertices apart by their distances. Bailey noted in 2018 that no general bound was known for this class. Second, a set of vertices whose removal leaves a disconnected graph without isolated vertices has at least as many vertices as an edge has neighbours. This answers a question of van Dam, Koolen and Tanaka for the class. Third, a conjecture of Cioab\u{a}, Koolen and Li on perfect matchings holds for the class. All three have been proved in full in the proof assistant Lean.
+\end{abstract}
+
+\section{Results}
+
+A connected graph is \emph{distance-regular} if the number of neighbours of $x$ at distance $i$ from $y$ depends only on $i$ and on the distance from $x$ to $y$. We write $v$ for the number of vertices, $k$ for the degree, and $a$ and $\mu$ for the number of common neighbours of two vertices at distance one and two. The number of vertices at distance $i$ from a given one is $k_i$.
+
+A distance-regular graph of diameter three is \emph{antipodal} if being equal or at distance three is an equivalence relation. We call such a graph a \emph{cover}. Its classes, the \emph{fibres}, all have the same size $r\ge2$. Each vertex has exactly one neighbour in every fibre but its own, so $v=(k+1)r$, and counting the neighbours of one end of an edge gives
+\begin{equation}\label{eq:count}
+k=1+a+(r-1)\mu .
+\end{equation}
+
+\subsection{Telling vertices apart}
+
+A set $S$ of vertices is \emph{resolving} if the distances from a vertex to the members of $S$ determine the vertex. The smallest size of a resolving set is the \emph{metric dimension}. Babai \cite{Bab81} proved that it is less than $4\sqrt v\ln v$ for primitive distance-regular graphs (working paper 36 \cite{P36} lowers this from diameter four on), and Bailey \cite{Bai16,Bai18} found bounds of the same order for most imprimitive ones. He wrote in 2018 that covers are now the only class where no general bounds are known apart from the trivial ones.
+
+\begin{theorem}\label{thm:md}
+A cover with $v$ vertices that is not bipartite has a resolving set with fewer than $3r\ln v+1<3\sqrt v\ln v+1$ vertices.
+\end{theorem}
+
+The bipartite covers are the complete bipartite graphs $K_{n,n}$ with a perfect matching removed. They need about $v/2$ vertices, so they have to be left out.
+
+\subsection{Cutting graphs apart}
+
+An \emph{edge cut set} is a set $S$ of vertices such that $G-S$ is disconnected and has no isolated vertex. The neighbours of an edge usually form one, with $2k-2-a$ vertices. Van Dam, Koolen and Tanaka \cite[Problem 41]{DKT} ask whether an edge cut set of a distance-regular graph of diameter at least three always has at least this many vertices.
+
+\begin{theorem}\label{thm:cut}
+Every edge cut set of a cover has at least $2k-2-a$ vertices.
+\end{theorem}
+
+The proof rests on a test that applies to any regular graph with a bound on its second eigenvalue (Theorem~\ref{thm:test}). For strongly regular graphs the corresponding statement can fail by one. Zhang and Li \cite{ZL} proved that an edge cut set has at least $2k-3-\lambda$ vertices when $\lambda<k/2$, and that equality needs the set of neighbours of an induced path with three vertices. Here $\lambda$ and $\mu$ are the usual parameters. Counting those neighbours gives the exact rule.
+
+\begin{theorem}\label{thm:srg}
+Let $G$ be a primitive strongly regular graph with $k\ge3$ and $\lambda<k/2$.
+\begin{enumerate}
+\item[\textup{(a)}] If $\lambda+\mu\le k-1$, every edge cut set has at least $2k-2-\lambda$ vertices.
+\item[\textup{(b)}] In general this fails exactly when the neighbours of some induced path with three vertices form an edge cut set and its three vertices have exactly $\lambda+\mu-k$ common neighbours.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Perfect matchings}
+
+Cioab\u{a}, Koolen and Li \cite{CKL} conjectured that in a distance-regular graph of even order and diameter at least three, any $\lceil k/2\rceil-1$ disjoint edges lie in a perfect matching. They proved it for bipartite graphs.
+
+\begin{theorem}\label{thm:mat}
+The conjecture holds for every cover.
+\end{theorem}
+
+The proof is by counting alone. It rests on a bound for cuts that leave many parts.
+
+\begin{theorem}\label{thm:parts}
+Let $G$ be a cover that is not bipartite. If removing a set $S$ of vertices leaves $c\ge2$ parts, then $|S|\ge k+c-2$. If fewer than $k$ vertices are removed and an even number remains, the remaining graph has a perfect matching.
+\end{theorem}
+
+For $c=2$ this says that $G$ is $k$-connected, which Brouwer and Koolen \cite{BK} proved for all distance-regular graphs.
+
+\section{Telling vertices apart}
+
+\begin{lemma}\label{lem:third}
+In a cover that is not bipartite, $3(k-a)\ge k+4$ and $3(k-\mu)\ge k+1$.
+\end{lemma}
+
+\begin{proof}
+\emph{First inequality.} Let $xy$ be an edge, and let $z$ be a neighbour of $x$ that is neither $y$ nor adjacent to $y$. There is one, as $(r-1)\mu>0$. Two neighbours of $x$ are never in one fibre, so $y$ and $z$ are at distance two. The sets $N(x)\cap N(y)$ and $N(x)\cap N(z)$ have $a$ vertices each, lie in $N(x)\setminus\{y,z\}$, and share at most $\mu-1$ vertices, because $x$ is a common neighbour of $y$ and $z$ too. So $2a\le k-2+\mu-1$. By \eqref{eq:count}, $\mu\le k-1-a$, and $3a\le2k-4$.
+
+\emph{Second inequality.} If $r\ge3$, then $2\mu\le k-1$ by \eqref{eq:count}, which is enough. Let $r=2$, so $\mu=k-1-a$. If $a=0$, take a vertex $x$. Let one colour class be $x$ and the vertices at distance two from $x$. An edge between two vertices at distance two from $x$ would give an edge between two neighbours of $x$, in the other vertices of their fibres, and so a triangle. So every edge joins the two classes, and the graph is bipartite. So $a>0$ and there is a triangle $xyz$. In $N(x)$ the sets $\{y\}\cup(N(x)\cap N(y))$ and $\{z\}\cup(N(x)\cap N(z))$ have $a+1$ vertices each and share $y$ and $z$. So at least $k-2a$ vertices $w$ of $N(x)$ lie in neither. The other vertex in the fibre of such a $w$ is adjacent to $y$ and to $z$, and it is not $x$. Hence $k-2a\le a-1$, and $k-\mu=a+1\ge(k+4)/3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:md}]
+A vertex adjacent to exactly one of $x$ and $y$ has different distances to them. For $x\ne y$ there are $2(k-a)$, $2(k-\mu)$ or $2k$ such vertices. By Lemma~\ref{lem:third} this is at least $2(k+1)/3$, a share $2/(3r)$ of all $v=(k+1)r$ vertices. Choose $m=\lceil3r\ln v\rceil$ vertices at random, with repetition. They all miss a given pair with probability at most $(1-\frac2{3r})^m\le e^{-2m/(3r)}\le v^{-2}$. There are fewer than $v^2$ pairs, so some choice misses none. Finally $r-1\le(r-1)\mu\le k-1$, so $r^2<(k+1)r=v$.
+\end{proof}
+
+\begin{remark}
+The neighbours alone give a bound for every distance-regular graph of diameter at least three that is not bipartite. Koolen and Park \cite{KP} proved that $\mu\le k/2$ for these, except for covers with $r=2$. With the first inequality and Lemma~\ref{lem:third}, any two vertices are told apart by at least $2(k+1)/3$ vertices when $k\ge2$. So the metric dimension is less than $3\frac v{k+1}\ln v+1$. This is better than $4\sqrt v\ln v$ once $k$ is larger than about $\frac34\sqrt v$.
+\end{remark}
+
+\section{A test for edge cut sets}
+
+\begin{theorem}\label{thm:test}
+Let $G$ be a $k$-regular graph in which adjacent vertices have $a$ common neighbours and other pairs have at most $c$. Let $\theta$ be at least the second largest eigenvalue and put $s=2k-3-a$. Suppose that
+\begin{equation}\label{eq:test}
+m(k-\delta)^2>s\bigl(k+\delta(a-c)-\delta^2+(m-1)c\bigr)
+\end{equation}
+for all whole numbers $m\ge3$ with $m+s\ge3k-2a-\max(a,c)$ and all real $\delta$ with $0\le\delta\le\min(\theta,m-1)$. Then every edge cut set of $G$ has at least $2k-2-a$ vertices.
+
+If $c\ge1$, $a+c+1\le k$ and $2a+3>k+c$, it is enough to have \eqref{eq:test} for $m\ge4$.
+\end{theorem}
+
+\begin{proof}
+Suppose $S$ is an edge cut set with $|S|\le s$. Split the vertices outside $S$ into two nonempty sets $A$ and $B$ with no edges between them, with $|A|$ as small as possible. Every vertex of $A$ has a neighbour in $A$. If $|A|=2$, then $A$ is an edge and $S$ contains its $2k-2-a$ neighbours. So $|A|\ge3$. If no vertex of $A$ had two neighbours in $A$, then $A$ would split into edges and could be replaced by one of them. So some $x\in A$ has two neighbours $y,z$ in $A$. The three sets of neighbours cover at least $3k-2a-\max(a,c)$ vertices, all in $A\cup S$.
+
+\emph{One of the sets has few inner edges.} For a set $X$ let $\delta_X$ be the average number of neighbours in $X$ of a vertex of $X$. Put $f=|B|$ on $A$, $f=-|A|$ on $B$ and $f=0$ on $S$. The sum of $f$ is zero, so $f^{\mathsf T}Af\le\theta f^{\mathsf T}f$ for the adjacency matrix. This says that $|B|^2|A|\delta_A+|A|^2|B|\delta_B\le\theta(|B|^2|A|+|A|^2|B|)$. So one of $\delta_A,\delta_B$ is at most $\theta$. Let $X$ be that set, $m=|X|\ge|A|$ and $\delta=\delta_X$.
+
+\emph{Counting.} Let $d(y)$ be the number of neighbours of $y$ in $X$. Outside $X\cup S$ it is zero. So $\sum_{y\in S}d(y)=m(k-\delta)$. The sum of $d(y)^2$ over all vertices counts pairs in $X$ with their common neighbours, so it is at most $m(k+\delta a+(m-1-\delta)c)$. The vertices of $X$ contribute at least $m\delta^2$. By the Cauchy--Schwarz inequality,
+\[
+m^2(k-\delta)^2\le|S|\;m\bigl(k+\delta(a-c)-\delta^2+(m-1)c\bigr),
+\]
+and the last factor is not negative. With $|S|\le s$ this contradicts \eqref{eq:test}.
+
+\emph{The case $|A|=3$.} Under the additional conditions we show $|S|\ge2k-2-a$ directly. If $y,z$ are not adjacent, the three sets of neighbours cover at least $3k-2a-c\ge2k+1-a$ vertices, and three of them are in $A$. If $xyz$ is a triangle, $N(y)\cup N(z)$ has $2k-a$ vertices, and we need one more vertex in $N(x)$. Suppose there is none. As $k-a\ge2$, there is a vertex $t\ne y$ in $N(x)\setminus N(y)$, and $t\in N(z)$. Of the $a$ common neighbours of $x$ and $t$, at most $c-1$ are adjacent to $y$, and the others lie in $N(x)\setminus N(y)$ without $y$ and $t$, a set of size $k-a-2$. So $a\le k+c-a-3$, against $2a+3>k+c$.
+\end{proof}
+
+\section{Covers with fibres of at least three vertices}
+
+\subsection{Eigenvalues}
+
+Let $A$ be the adjacency matrix of a cover, $R$ the matrix of the relation ``in the same fibre'', and $J$ the all-ones matrix. Then
+\[
+A^2=kI+aA+\mu(J-R-A),\qquad AR=RA=J-R,\qquad R^2=rR .
+\]
+Let $\theta,-\tau$ be the roots of $x^2-(a-\mu)x-k$, with $\theta,\tau>0$. So $\theta\tau=k$, $\theta-\tau=a-\mu$ and, by \eqref{eq:count},
+\begin{equation}\label{eq:W}
+r\mu=(\theta+1)(\tau-1).
+\end{equation}
+If $f$ has sum zero on each fibre, then $(A-\theta)(A+\tau)f=0$. It follows that
+\begin{equation}\label{eq:form}
+-\tau f^{\mathsf T}f\le f^{\mathsf T}Af\le\theta f^{\mathsf T}f .
+\end{equation}
+On vectors that are constant on fibres and have sum zero, $A$ is $-1$. So $\theta$ is the second largest eigenvalue. The matrix
+\[
+\frac1{\theta+\tau}\,(A+\tau I)\bigl(I-\tfrac1rR\bigr)
+\]
+is idempotent with trace $\tau(k+1)(r-1)/(\theta+\tau)$, so this is a whole number. If $a\neq\mu$, it follows that $\theta+\tau$ is rational, and then $\theta$ and $\tau$ are whole numbers with
+\begin{equation}\label{eq:div}
+\theta+\tau\ \text{ divides }\ \tau(k+1)(r-1).
+\end{equation}
+
+\subsection{One inequality}
+
+Now let $r\ge3$. We use Theorem~\ref{thm:test} with $c=\mu$. We have $\theta\ge2$. Indeed, if $a=\mu$ then $\theta^2=k=1+r\mu\ge4$. Otherwise $\theta$ is a whole number, and $\theta=1$ would give $r\mu=2(\tau-1)\le2\mu$ because $a\ge0$.
+
+Let $g=3+k-a-\max(a,\mu)$. The sizes $m$ in the test satisfy $m\ge g$. The difference of the two sides of \eqref{eq:test} is $m\bigl((k-\delta)^2-s\mu\bigr)$ plus a term without $m$. From $3\mu\le(\theta+1)(\tau-1)$ one finds $s\mu\le(k-\theta)^2$, so it is enough to take $m=g$. Then the difference is a quadratic polynomial in $\delta$ with leading coefficient $g+s>0$. It is positive for every real $\delta$ if
+\[
+D=4(g+s)\bigl(g(k^2-s\mu)-s(k-\mu)\bigr)-\bigl(2gk+s(\theta-\tau)\bigr)^2>0 .
+\]
+By $k=\theta\tau$ and $a=\mu+\theta-\tau$ this is a polynomial in $\theta,\tau,\mu$.
+
+\begin{lemma}\label{lem:D}
+Let $\theta\ge2$, $a\ge0$ and $\mu\ge0$. Then $D>0$ in each of the following cases.
+\begin{enumerate}
+\item[\textup{(a)}] $\theta\le\tau$ and $3\mu\le(\theta+1)(\tau-1)$.
+\item[\textup{(b)}] $\theta\ge\tau\ge5$ and $3\mu\le(\theta+1)(\tau-1)$.
+\item[\textup{(c)}] $\theta\ge\tau=4$ and $4\mu\le3(\theta+1)$.
+\item[\textup{(d)}] $\theta\ge\tau=3$ and $6\mu\le2(\theta+1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In each case $D$ is a sum of products of quantities that are not negative, with positive coefficients, plus $1$. In case (a) the quantities are $\theta-2$, $\tau-\theta$, $a$ and $(\theta+1)(\tau-1)-3\mu$, and there are $48$ products. In case (b) they are $\tau-5$, $\theta-\tau$, $\mu$ and $(\theta+1)(\tau-1)-3\mu$, with $75$ products. In cases (c) and (d) they are $\theta-\tau$, $\mu$ and the difference of the two sides of the last condition, with $15$ products each. We found the sums by linear programming with exact rational coefficients. They are printed in full in the supplied file \texttt{Ineq.lean}, where Lean checks them.
+\end{proof}
+
+\subsection{Twenty-two small cases}
+
+By Lemma~\ref{lem:D} and \eqref{eq:W} what remains is $\theta>\tau$ with $\tau=2$, or $\tau=3$ and $r\le5$, or $\tau=4$ and $r=3$. The value $\tau=1$ would give $\mu=0$. As $k+1=\theta\tau+1\equiv1-\tau^2$ modulo $\theta+\tau$, condition \eqref{eq:div} says that $\theta+\tau$ divides $\tau(\tau^2-1)(r-1)$.
+
+If $\tau=2$, then $\theta+1=r\mu$, so $r\mu+1$ divides $6(r-1)$. Writing $6(r-1)=q(r\mu+1)$ gives $r(6-q\mu)=q+6$, which has few solutions. If $\tau=3$, then $\theta+3$ divides $48$, $72$ or $96$, and if $\tau=4$, then $\theta+4$ divides $120$. With \eqref{eq:W} this leaves the following cases $(\theta,r,\mu)$.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+$\tau=2$ & $(4,5,1)$, $(7,4,2)$, $(10,11,1)$, $(34,7,5)$\\
+$\tau=3$ & $(5,3,4)$, $(5,4,3)$, $(9,4,5)$, $(9,5,4)$, $(15,4,8)$, $(21,4,11)$, $(29,5,12)$, $(33,4,17)$, $(69,4,35)$\\
+$\tau=4$, $r=3$ & $\theta=6,8,11,16,20,26,36,56,116$ and $\mu=\theta+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each of them \eqref{eq:test} holds for all $m\ge g$, by the discriminant for large $m$ and by $\delta\le\min(\theta,m-1)$ for the others, with two exceptions. For $(\theta,\tau,r,\mu)=(7,2,4,2)$ and $(34,2,7,5)$ it fails at $m=3$. There $(k,a)=(14,7)$ and $(68,37)$, so $2a+3>k+\mu$ and the last part of Theorem~\ref{thm:test} applies. This proves Theorem~\ref{thm:cut} for $r\ge3$.
+
+\section{Covers with fibres of two vertices}
+
+Let $r=2$, so $k=1+a+\mu$, and let $x'$ be the other vertex in the fibre of $x$. If $z\ne x,x'$, then exactly one of $z$ and $z'$ is adjacent to $x$. The map $x\mapsto x'$ keeps adjacency.
+
+\begin{lemma}\label{lem:tri}
+\textup{(a)} The three vertices of an induced path have $a/2$ common neighbours. \textup{(b)} The three vertices of a triangle have $(3a-k-1)/2$ common neighbours.
+\end{lemma}
+
+\begin{proof}
+Let $u$ and $w$ be neighbours of $c$, and let $p$ be the number of common neighbours of $c,u,w$. A common neighbour of $u$ and $w$ is $c$, or one of these $p$, or $z'$ where $z\in N(c)\setminus\{u,w\}$ is adjacent to neither $u$ nor $w$. If $u,w$ are not adjacent there are $k-2-(2a-p)$ such $z$, and $\mu=1+p+k-2-2a+p$. If they are adjacent there are $k-(2a-p)$, and $a=1+p+k-2a+p$.
+\end{proof}
+
+Let $S$ be an edge cut set, and split the rest into nonempty sets $A$ and $B$ with no edges between them. Put $X=A$ and $Y=\{y':y\in B\}$. Then every $x\in X$ and $y\in Y$ are equal or adjacent. As $v=2k+2$, we have to show
+\begin{equation}\label{eq:XY}
+|X|+|Y|\le a+4 .
+\end{equation}
+
+\emph{Both $A$ and $B$ contain an induced path.} So do $X$ and $Y$. A vertex that is equal or adjacent to all three vertices of a path is the middle one or a common neighbour. So $|X|$ and $|Y|$ are at most $a/2+1$.
+
+\emph{Otherwise} we may take $A$ to be a clique. Indeed, if $A$ contains no induced path and $x\in A$, then $x$ and its neighbours in $A$ form a clique with no edges to the rest of $A$, and we may move the rest of $A$ to $B$. If $|A|=2$, then $Y$ lies in the edge and its common neighbours, so $|Y|\le a+2$. From now on $X$ is a clique with $n\ge3$ vertices. By Lemma~\ref{lem:tri}(b), $a+k$ is odd.
+
+\emph{Cliques.} If $K$ is a clique, apply \eqref{eq:form} to the vector that is $1$ on $K$, $-1$ on $K'=\{x':x\in K\}$ and $0$ elsewhere. There are no edges between $K$ and $K'$. So $2|K|(|K|-1)\le2\theta|K|$ and $|K|\le\theta+1$.
+
+\emph{$Y$ is a clique.} Then $X\cup Y$ is a clique, so $|X|+|Y|\le2(\theta+1)$. By \eqref{eq:W} and $\theta\tau=k$ this is at most $a+4$ exactly when $(\theta-1)(\tau-3)\ge0$. If $a=\mu$, then $\theta=\tau=\sqrt k$ and $k=2a+1$, and the only other case with a triangle is $k=5$, as $a$ is even. There cliques have at most three vertices and $a+4=6$. If $\theta$ and $\tau$ are whole numbers, the other case is $\tau=2$. By \eqref{eq:div}, $\theta+2$ divides $6$, so $\theta=1$ or $4$, and $2a=3\theta-3$ gives $a=0$ or a fraction.
+
+\emph{$Y$ is not a clique.} Let $y_1,y_2\in Y$ be different and not adjacent. Some $x\in X$ is different from both, so $y_1xy_2$ is an induced path and $a$ is even. Hence $k$ is odd. One of $y_1,y_2$ is outside $X$, and it forms a clique with $X$. So $n\le\theta$. By Lemma~\ref{lem:tri}(b), $|Y|\le3+(3a-k-1)/2$. With $k=1+a+\mu$ this gives \eqref{eq:XY} if $2n\le\mu+4$, and by \eqref{eq:W} that follows from
+\[
+4\theta\le(\theta+1)(\tau-1)+8,\quad\text{that is,}\quad\theta(\tau-5)+\tau+7\ge0 .
+\]
+It holds if $\theta=\tau$, and if $\tau\ge5$. If $\theta$ and $\tau$ are different whole numbers, they are odd. So only $\tau=3$ is left, where $\theta+3$ divides $24$ by \eqref{eq:div} and $\theta\in\{1,3,5,9,21\}$. For $\theta\le5$ the inequality holds.
+
+\emph{The cases $\theta=9$ and $\theta=21$.} Let $Z=Y\setminus X$ and $m=|Z|\ge1$. Take the vector that is $\alpha$ on $X$, $\beta$ on $Z$, $-\alpha$ on $X'$, $-\beta$ on $Z'$ and $0$ elsewhere. Every vertex of $X$ is adjacent to every vertex of $Z$. Write $\sigma$ for the sum, over ordered pairs in $Z$, of $1$ for an edge and $-1$ for a pair that is not one. Then \eqref{eq:form} gives
+\[
+-\tau(\alpha^2n+\beta^2m)\le\alpha^2n(n-1)+2\alpha\beta nm+\beta^2\sigma\le\theta(\alpha^2n+\beta^2m),
+\]
+where $\sigma\ge-m(m-1)$. The right side with $\alpha=\theta+m-1$, $\beta=n$ gives $nm\le(\theta+m-1)(\theta+1-n)$, or
+\begin{equation}\label{eq:one}
+m(2n-\theta-1)\le(\theta-1)(\theta+1-n).
+\end{equation}
+The right side with $\alpha=\beta=1$ minus the left side with $\alpha=1,\beta=-1$ gives
+\begin{equation}\label{eq:two}
+4nm\le(\theta+\tau)(n+m).
+\end{equation}
+Suppose that $n+|Y|\ge a+5$. We use $|Y|\le n+m$ and $|Y|\le3+(3a-k-1)/2$.
+\begin{itemize}
+\item $\theta=9$: $k=27$, $a=16$ and $|Y|\le13$. So $n\in\{8,9\}$ and $m\ge21-2n$, which is $5$ or $3$. But \eqref{eq:one} gives $6m\le16$ or $8m\le8$.
+\item $\theta=21$: $k=63$, $a=40$ and $|Y|\le31$. So $14\le n\le21$ and $m\ge45-2n$. For $n=14,15,16,17$, \eqref{eq:two} gives $m\le10,10,9,9$, but $m\ge17,15,13,11$. For $n=18,19,20,21$, \eqref{eq:one} gives $m\le5,3,2,1$, but $m\ge9,7,5,3$.
+\end{itemize}
+This proves Theorem~\ref{thm:cut}. \qed
+
+\section{Perfect matchings}
+
+We prove Theorem~\ref{thm:parts}. Write $n=k+1$ for the number of fibres and $R=r-1$. By \eqref{eq:count}, adjacent vertices have $n-2-R\mu$ common neighbours, so $R\mu\le n-2$. A \emph{part} is a class in a division of the vertices outside $S$ with no edges between classes. Let there be $c\ge2$ parts, and put $s=|S|$. We show $s\ge n+c-3$. Let $m$ be the number of fibres without a vertex of $S$.
+
+\emph{Step 1, $m\ge2$.} A part has the same number of vertices in every missed fibre, because each vertex has one neighbour in each other fibre. It has at least one there, so $c\le r$. Call $y\in S$ \emph{mixed} if its neighbours in the missed fibres lie in more than one part. If $y$ is the only vertex of $S$ in its fibre, then the other vertices of that fibre show that $y$ is not mixed. So the number $N$ of mixed vertices is at most $2E$, where $E=s-(n-m)$. If $y$ is mixed, its common neighbours with two of its neighbours in different parts give $m\le2R\mu$. In two missed fibres at least $(c-1)(2r-c)$ pairs of vertices lie in different parts. Each pair has $\mu$ common neighbours, all mixed, and a mixed vertex serves at most $m^2(1-1/c)$ ordered pairs of fibres. So
+\[
+c(m-1)\mu(2r-c)\le Nm\le2Em .
+\]
+With $m\le2R\mu$ and $c\le r$ this gives $E\ge m+c-3$, which is the claim.
+
+\emph{Step 2, $m=1$.} Now $s\ge n-1$, which is enough for $c=2$. Let $c\ge3$ and $s=n-1$. Every other fibre then has exactly one vertex of $S$. Let $y\in S$, and let $x$ be another vertex of its fibre. Comparing the sizes of the parts in the fibres shows that every part, except that of $x$, contains the neighbour of $y$ in the missed fibre. So $c\le2$, a contradiction. Hence $s\ge n$, which is enough for $c=3$.
+
+If $m=0$, then $s\ge n$, and this is enough for $c\le3$. So from now on $c\ge4$ and $s=n+e$. We suppose that $e\le c-4$ and look for a contradiction.
+
+\emph{Step 3, $r\ge3$.} Choose one vertex in each part. Let $u$ be one of them, $q$ the size of its part and $t$ the number of its neighbours in $S$. Let $T$ be the sum of the numbers $t$.
+\begin{itemize}
+\item The other neighbours of $u$ lie in its part, so $t\ge n-q$.
+\item A vertex of another part and another fibre has $\mu$ common neighbours with $u$, all in $S$. A neighbour $y\in S$ of $u$ serves at most $R\mu$ of these vertices. Counting gives $Rt\ge Rn-R-e-q+1$.
+\item Two chosen vertices have at most $\mu$ common neighbours. So $T^2\le s\bigl(T+\mu c(c-1)\bigr)$, and $2jT\le\mu c(c-1)+sj(j+1)$ for every whole number $j$.
+\item If $r=3$, adjacent vertices have a common neighbour, so $2\mu\le n-3$.
+\end{itemize}
+No whole numbers satisfy all of this, except $(r,n,c)=(4,5,6)$ and $(5,6,8)$. For large values this is a comparison of polynomials whose coefficients are not negative after a shift. The values with $R\le6$ and $n\le17$ are checked one by one. Both parts are carried out in Lean. In the two exceptions the whole-number forms of the same bounds give the contradiction.
+
+\emph{Step 4, $r=2$.} Every fibre meets $S$, so at most one vertex of each fibre is outside $S$. Let $W$ be the set of vertices outside $S$, so $|W|=n-e$. Let $u,v$ be in different parts $B,D$. A vertex of $W$ outside $B\cup D$ is adjacent to neither, so its partner in its fibre is adjacent to both. Hence $|W|-|B|-|D|\le\mu$. In the same way, if $x,y$ are adjacent vertices of a part $A$, then $|W|-|A|\le n-2-\mu$. Choose $B$ and $D$ different from $A$. There are $c-3$ further parts, so
+\[
+n-2-\mu\ge|W|-|A|\ge|B|+|D|+c-3\ge|W|-\mu+c-3,
+\]
+and $c\le e+1$, a contradiction. If $W$ has no edges, take $x\in W$ with partner $x'$. The other $|W|-1$ vertices of $W$ are neighbours of $x'$, with no edges between them. The graph on $N(x')$ is regular of degree $a>0$ by Lemma~\ref{lem:third}. So $|W|-1\le(n-1)-(|W|-1)=n-|W|$, and $c\le|W|\le e+1$, again a contradiction.
+
+\emph{Step 5, matchings.} Remove a set $X$ with $|X|\le k-1$, and let an even number of vertices remain. If they have no perfect matching, Tutte's theorem and parity give a set $S\supseteq X$ whose removal leaves at least $|S|-|X|+2\ge|S|-k+3$ parts. This contradicts $|S|\ge k+c-2$ if there are at least two parts, as there are. This proves Theorem~\ref{thm:parts}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mat}]
+Fewer than $k/2$ disjoint edges cover at most $k-1$ vertices, so Theorem~\ref{thm:parts} applies if $G$ is not bipartite. For bipartite graphs the result is in \cite{CKL}.
+\end{proof}
+
+\section{Strongly regular graphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:srg}]
+Let $ucw$ be an induced path with middle vertex $c$, and let its vertices have $t$ common neighbours. By inclusion and exclusion the three sets of neighbours cover $3k-2\lambda-\mu+t$ vertices, and the path itself is among them. So it has $3k-2\lambda-\mu-3+t$ neighbours outside. By the theorem of Zhang and Li, an edge cut set with fewer than $2k-2-\lambda$ vertices has exactly $2k-3-\lambda$ and consists of the neighbours of such a path. The two numbers agree exactly when $t=\lambda+\mu-k$. This proves (b), and (a) follows because $t\ge0$.
+\end{proof}
+
+From diameter three on, the corresponding condition $c_2\le b_1$ always holds. So in a distance-regular graph an induced path never has fewer neighbours than an edge. We see this as a reason to expect a positive answer to the question of van Dam, Koolen and Tanaka in general. Theorem~\ref{thm:test}, with two standard spectral bounds for large parts, settles $153$ of the $161$ graphs we tried from ten classical families. Among the remaining eight, one is a cover, and exact computation settles the $4$-cube, the incidence graph of the biplane on $11$ points and that of one symmetric design on $15$ points. The cubes of dimension $5$, $6$ and $7$, the other designs on $15$ points and those on $31$ points are open.
+
+\section{What has been checked}
+
+Theorems~\ref{thm:md}, \ref{thm:cut}, \ref{thm:mat}, \ref{thm:parts} and~\ref{thm:test} have been proved in full in Lean \cite{Lean} with the library mathlib \cite{Mathlib}. The definitions of distance-regular and antipodal are stated there with the distance function of the library, and the proofs use only Lean's three standard axioms. Theorem~\ref{thm:srg} is proved in Lean with the theorem of Zhang and Li as a hypothesis. The files are in the \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/antipodal/lean}{\texttt{lean}} directory next to this paper.
+
+We searched for earlier work on 2 January 2027 and found nothing that gives these results. We may have missed some.
+
+\begin{thebibliography}{99}
+\bibitem{Bab81} L.~Babai, On the order of uniprimitive permutation groups, \emph{Ann. of Math.} 113 (1981), 553--568.
+\bibitem{Bai16} R.~F. Bailey, \href{https://arxiv.org/abs/1312.4971}{On the metric dimension of imprimitive distance-regular graphs}, \emph{Ann. Comb.} 20 (2016), 641--659.
+\bibitem{Bai18} R.~F. Bailey, \href{https://arxiv.org/abs/1707.02899}{On the metric dimension of incidence graphs}, \emph{Discrete Math.} 341 (2018), 1613--1619.
+\bibitem{BCN} A.~E. Brouwer, A.~M. Cohen and A.~Neumaier, \emph{Distance-Regular Graphs}, Springer, 1989.
+\bibitem{BK} A.~E. Brouwer and J.~H. Koolen, The vertex-connectivity of a distance-regular graph, \emph{European J. Combin.} 30 (2009), 668--673.
+\bibitem{CKL} S.~M. Cioab\u{a}, J.~H. Koolen and W.~Li, \href{https://arxiv.org/abs/1507.06254}{Max-cut and extendability of matchings in distance-regular graphs}, \emph{European J. Combin.} 62 (2017), 232--244.
+\bibitem{DKT} E.~R. van Dam, J.~H. Koolen and H.~Tanaka, \href{https://arxiv.org/abs/1410.6294}{Distance-regular graphs}, \emph{Electron. J. Combin.} (2016), Dynamic Survey DS22.
+\bibitem{P36} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/blob/main/papers/metric-dimension/metric-dimension.pdf}{Telling vertices apart by distance}, working paper 36, 2027.
+\bibitem{KP} J.~H. Koolen and J.~Park, \href{https://arxiv.org/abs/1008.1209}{Distance-regular graph with large $a_1$ or $c_2$}, \emph{J. Combin. Theory Ser. A} 119 (2012), 546--555.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{ZL} W.~Zhang and G.~Li, \href{https://arxiv.org/abs/2612.07164}{The restricted connectivity of strongly regular graphs}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -39,7 +39,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33 and 34, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36 and 37, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -62,6 +62,8 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 32. Symmetries of order two beyond strongly regular graphs | When must a symmetry of order two of a distance-regular graph fix a vertex? It must for generalised hexagons and for graphs of flags of projective planes of odd order, so the latter are never Cayley graphs. This closes the last open case in a classification published in 2017. | [PDF](papers/distance-regular/distance-regular.pdf) · [Source and checks](papers/distance-regular/) · [Lean proof](papers/distance-regular/lean/) |
 | 33. Girth five and block patterns | Erdős conjectured that a large graph without 3- or 4-cycles has at most about (n/2)^(3/2) edges, and this was disproved in 2026. Which graphs still obey the bound? Those that split into about √n blocks with no triangle of blocks, and those given by sums in an abelian group. | [PDF](papers/block-patterns/block-patterns.pdf) · [Source and checks](papers/block-patterns/) · [Lean proof](papers/block-patterns/lean/) |
 | 34. Nearly balanced two-colourings | If sets of points meet each other in few points, how evenly can two colours split all of them at once? Includes explicit numbers for projective planes, and for the degree-57 graph as an example. | [PDF](papers/balanced-colourings/balanced-colourings.pdf) · [Source and checks](papers/balanced-colourings/) · [Lean proof](papers/balanced-colourings/lean/) |
+| 36. Telling vertices apart by distance | How many distances do you need to tell all vertices of a distance-regular graph apart? Babai's bound from 1981 grows like the square root of the number of vertices. From diameter four on the cube root is enough, and the power keeps falling as the diameter grows. | [PDF](papers/metric-dimension/metric-dimension.pdf) · [Source and checks](papers/metric-dimension/) · [Lean proof](papers/metric-dimension/lean/) |
+| 37. Distances, cuts and matchings | Three published questions on distance-regular graphs, about telling vertices apart, cutting the graph and extending matchings. Settled for those of diameter three in which being equal or at distance three is an equivalence relation. | [PDF](papers/antipodal/antipodal.pdf) · [Source](papers/antipodal/) · [Lean proof](papers/antipodal/lean/) |
 
 ## A question to work on
 
