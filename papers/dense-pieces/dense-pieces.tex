@@ -59,11 +59,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-<<<<<<< HEAD
 A $k$-regular graph of girth at least five has at least $k^2+1$ vertices. We show that if it has fewer than $(10k^2-14k)/9$ vertices, then some set of at most $15$ vertices induces a subgraph of minimum degree at least $3$. In particular every Moore graph of diameter two and degree at least $13$ has such a set, and so would a Moore graph of degree $57$, whose existence is open. For those graphs we list five graphs, the Petersen graph and four on $15$ vertices, of which one must occur. The proof is a short pigeonhole argument that uses no eigenvalues. We also give a version for every girth, with explicit sizes, for graphs of large degree whose degrees differ by a bounded factor, and one for bipartite graphs. All of these results are proved in Lean~4, with the list from degree $16$ on.
-=======
-A $k$-regular graph of girth at least five has at least $k^2+1$ vertices. We show that if it has fewer than $(10k^2-14k)/9$ vertices, then some set of at most $15$ vertices induces a subgraph of minimum degree at least $3$. In particular every Moore graph of diameter two and degree at least $13$ has such a set, and so would a Moore graph of degree $57$, whose existence is open. For those graphs we list five graphs, the Petersen graph and four on $15$ vertices, of which one must occur. The proof is a short pigeonhole argument that uses no eigenvalues. We also give a version for every girth, with explicit sizes, for graphs of large degree whose degrees differ by a bounded factor, and one for bipartite graphs. The results are proved in Lean~4, except the list, a version with $16$ vertices and the bipartite version.
->>>>>>> origin/main
 \end{abstract}
 
 \section{Introduction}
@@ -253,7 +249,6 @@ So this method does not find the Petersen graph, and we do not know whether $15$
 
 \section{Checks}
 
-<<<<<<< HEAD
 These results are proved in Lean~4 with Mathlib, from the definitions and with no extra axioms.
 \begin{center}\small
 \begin{tabular}{lll}\toprule
@@ -269,9 +264,6 @@ Theorem~\ref{thm:bip} & \textsf{bipartite\_odd}, \textsf{bipartite\_even}, \text
 The Lean proof of Theorem~\ref{thm:list} does not use the computer list. It follows Section~2 and keeps track of the further edges. It covers $k\ge16$, hence degree $57$. For $7\le k\le15$ the theorem rests on the list, which two programs found separately. By \cite{HS60} only $k=7$ matters in that range, and the Hoffman--Singleton graph contains the Petersen graph.
 
 A program sampled sets $Z$ in polarity graphs, in incidence graphs of planes and in the quadrangles $W(q)$. The average number of hooked cycles rose with $q$ towards the predicted $60$, $6$ and $3$, reaching $46$ and $4.6$ at $q=31$ and $1.9$ at $q=13$. Every union of disjoint ones was a $D$-core.
-=======
-Theorems~\ref{thm:gap} and~\ref{thm:moore} are proved in Lean~4 with Mathlib (\textsf{order\_bound} and \textsf{dense\_piece} in \textsf{Crowding.lean}), from the definitions and with no extra axioms. Theorem~\ref{thm:girth} is proved there too (\textsf{exists\_small\_core} in \textsf{HookedCycles.lean}), with the first two rows of its table as separate statements. Theorem~\ref{thm:list} rests on a computer list, made by two programs that share no code. Theorem~\ref{thm:sixteen} is proved by hand. A second AI reader checked that proof and wrote separate programs for the building order. Theorem~\ref{thm:bip} is proved by hand. A second AI reader checked it and the proof of Theorem~\ref{thm:girth} and found both correct. A program sampled sets $Z$ in polarity graphs, in incidence graphs of planes and in the quadrangles $W(q)$. The average number of hooked cycles rose with $q$ towards the predicted $60$, $6$ and $3$, reaching $46$ and $4.6$ at $q=31$ and $1.9$ at $q=13$. Every union of disjoint ones was a $D$-core.
->>>>>>> origin/main
 
 \begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}
 \bibitem{BC18} B.~Bukh and D.~Conlon, \href{https://arxiv.org/abs/1506.06406}{Rational exponents in extremal graph theory}, \emph{J. Eur. Math. Soc.} 20 (2018), 1747--1757.
