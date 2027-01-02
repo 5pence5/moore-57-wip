@@ -25,7 +25,7 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 5. A planar formula for the swap | How can counts of planar patterns give the counts of all patterns? | [PDF](papers/planar-swap/planar-swap.pdf) · [Source and checks](papers/planar-swap/) |
 | 6. Nearby Moore graphs | Could two nonisomorphic degree-57 graphs share almost all of their edges? | [PDF](papers/rigidity/rigidity.pdf) · [Source and checks](papers/rigidity/) |
 | 7. Why it is hard to rule out | Which kinds of argument cannot settle degree 57 on their own? | [PDF](papers/ruling-out/ruling-out.pdf) · [Source and checks](papers/ruling-out/) |
-| 9. Cycles of every length | If the graph exists, which cycle lengths must it contain? | [PDF](papers/cycle-lengths/cycle-lengths.pdf) · [Source and checks](papers/cycle-lengths/) |
+| 9. Cycles and deleted vertices | If the graph exists, which cycle lengths must it contain, and how many vertices can be deleted with a Hamilton cycle always left? | [PDF](papers/cycle-lengths/cycle-lengths.pdf) · [Source and checks](papers/cycle-lengths/) · [Lean proofs](papers/cycle-lengths/lean/) |
 | 12. Three branches | At which degrees can three branches be built with every edge that touches them? | [PDF](papers/three-branches/three-branches.pdf) · [Source and checks](papers/three-branches/) |
 
 AI generated all of papers 9 and 12, and Jack Eames claims no credit for the mathematics.
