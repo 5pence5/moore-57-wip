@@ -22,3 +22,5 @@ These programs and logs support Theorem 1.3 of [Graphs that take turns at the Mo
 The logs list each piece with its outcome and the time in seconds. `UNSAT` means that the piece has no solution. Some pieces in degree 6 take more than ten minutes. In the second program's log for the cases with a centre, some pieces were run whole that `second6.py` now splits. We stored no certificates of unsatisfiability.
 
 `average_triangles.py` is separate from these searches. For each denominator r up to 10 it lists the degrees k that Section 5 of the paper leaves when the average number of triangles at a vertex is C/r. It needs `sympy` and prints pairs (k, C).
+
+`simple_groups_993.py` does the finite checks in the proofs of Lemma 5.4 and Theorem 1.4. It needs `sympy`, takes about a second and ends with `all checks passed`.

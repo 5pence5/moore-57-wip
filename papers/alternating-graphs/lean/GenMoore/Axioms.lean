@@ -1,3 +1,4 @@
+import GenMoore.Block
 import GenMoore.Cayley993
 import GenMoore.Solvable993
 import GenMoore.Solv
@@ -49,3 +50,6 @@ import GenMoore.Same
 #print axioms GenMoore.faithful_orbit
 #print axioms GenMoore.no_solvable
 #print axioms GenMoore.no_cayley
+#print axioms GenMoore.fixed_isBlock
+#print axioms GenMoore.fixed_pair
+#print axioms GenMoore.fixed_dvd

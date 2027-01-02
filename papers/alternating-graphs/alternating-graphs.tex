@@ -58,7 +58,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. If the average number of triangles at a vertex is a whole number, for example if the symmetries move any vertex to any other, then the two graphs are one Moore graph, or the degree is $993$. In degree $993$ no solvable group of symmetries moves every vertex to every other. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The degree $4$ solution sits inside the projective plane of order $4$, and we show that no solution of degree $7$ or more comes from a plane of similar order in this way. We also confirm a remark of the same authors on the possible numbers of vertices.
+A Moore graph of diameter two joins exactly the pairs of vertices that have no common neighbour. Abreu, Funk, Labbate and Napolitano asked what happens when several graphs take turns: each joins the pairs that have no common neighbour in the one before, and after $m$ steps the first graph returns. They settled degrees $3$ and $4$. We show that for two different graphs the degree $k$ must be even or of the form $j^2+j+1$, that for even $k$ the spectrum and the number of triangles are forced, and that for three graphs of odd degree $k$ must be $j^2+j+1$ or $j^2+j+3$. If the average number of triangles at a vertex is a whole number, then the two graphs are one Moore graph, or the degree is $993$. If the symmetries move any vertex to any other, then the two graphs are the pentagon, the Petersen graph or the Hoffman--Singleton graph. That proof uses the classification of finite simple groups. By computer, degree $5$ has no solution with any number of graphs, and degree $6$ has none with two. The degree $4$ solution sits inside the projective plane of order $4$, and we show that no solution of degree $7$ or more comes from a plane of similar order in this way. We also confirm a remark of the same authors on the possible numbers of vertices.
 \end{abstract}
 
 \section{Introduction}
@@ -91,11 +91,12 @@ Let $k$ be even and let $N,M$ be the two graphs of a solution with $m=2$. Then $
 Let $N,M$ be the two graphs of a solution with $m=2$, of any degree $k\ge2$, and suppose that the average number of triangles of $N$ at a vertex is a whole number $c$. Then either $N=M$ is a Moore graph and $k\in\{2,3,7,57\}$, or $k=993$ and $c=183$.
 \end{theorem}
 
-In particular, the conclusion holds if every vertex is in the same number of triangles, and so if $N$ is vertex-transitive. Here $N=M$ is allowed, so the theorem contains the degrees of Hoffman and Singleton as the case $c=0$. We do not know whether degree $993$ occurs.
+Here $N=M$ is allowed, so the theorem contains the degrees of Hoffman and Singleton as the case $c=0$. We do not know whether degree $993$ occurs. The next theorem says that it does not occur for graphs that look the same from every vertex.
 
 \begin{theorem}\label{thm:solv}
-Let $N,M$ be the two graphs of a solution with $m=2$ and $k=993$. Then no solvable group of automorphisms of $N$ is transitive on the vertices. In particular, $N$ is not a Cayley graph.
+Let $N,M$ be the two graphs of a solution with $m=2$, of any degree $k\ge2$. If the automorphism group of $N$ is transitive on the vertices, then $N=M$, and $N$ is the pentagon, the Petersen graph or the Hoffman--Singleton graph.
 \end{theorem}
+The proof uses the classification of finite simple groups, and the known theorem that a Moore graph of degree $57$ is not vertex-transitive. For solvable groups of automorphisms in degree $993$ we give a proof that uses neither.
 
 \begin{theorem}[computer-assisted]\label{thm:comp}
 For $k=5$, equation \eqref{eq:main} has no solution for any $m$. For $k=6$ it has none with $m=2$.
@@ -202,8 +203,12 @@ Let an integer matrix $A$ commute with a permutation $\sigma$ whose cycles all h
 Let $S$ and $T$ be the spaces of functions constant on the cycles of $\sigma^q$ and of $\sigma$, over $\mathbb Q$ or over $\mathbb F_q$. All cycles have the same length, so $\dim S=q\dim T$. Let $x_i$ and $z_i$ be the dimensions of $\ker P_i(A)$ on $S$ and on $T$. In both fields $x_0+x_1=\dim S$ and $z_0+z_1=\dim T$. Passing from $\mathbb Q$ to $\mathbb F_q$ cannot make the kernel of an integer matrix smaller, and the sums are the same, so the $x_i$ and $z_i$ are the same in both fields. Over $\mathbb F_q$ let $u=\sigma-1$. Then $u^q=\sigma^q-1$ is $0$ on $S$. So $x_i\le q z_i$, as each of the $q$ steps $\ker u^{j+1}/\ker u^j$ embeds in $\ker u$. As $x_0+x_1=q(z_0+z_1)$, both are equalities.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:solv}]
-Suppose that $G$ is a transitive group of automorphisms of $N$. Then every vertex is in $183$ triangles.
+In the rest of this section up to Proposition~\ref{prop:orbits}, $k=993$ and $G$ is a transitive group of automorphisms of $N$. It also acts on $M$, and every vertex is in $183$ triangles.
+
+\begin{proposition}\label{prop:solv}
+The group $G$ is not solvable. In particular, $N$ is not a Cayley graph.
+\end{proposition}
+\begin{proof}
 
 \emph{No automorphism $\sigma$ has all its cycles of length $37\cdot41$.} Modulo $37$ the eigenvalues $993$ and $31$ agree, and they differ from $-32$ and from the roots of $x^2-x=991$. Apply Lemma~\ref{lem:free} to $\sigma^{41}$ with $q=37$. The eigenvalues $993$ and $31$ together have multiplicity $406926$, so on functions constant on the cycles of $\sigma^{41}$ the eigenvalue $31$ has multiplicity $406926/37-1=10997$. Modulo $41$ the eigenvalue $31$ differs from all others. Apply the lemma to $\sigma$ with $q=41$. It shows that $41$ divides $10997$, which is false.
 
@@ -214,7 +219,44 @@ Suppose that $G$ is a transitive group of automorphisms of $N$. Then every verte
 If $N$ is a Cayley graph, then $G$ can be taken of order $n$, which is twice an odd number. An element of order $2$ acts on $G$ by multiplication as an odd permutation. So $G$ has a subgroup of index $2$ and odd order, which is solvable by the theorem of Feit and Thompson \cite{FT63}.
 \end{proof}
 
-We do not know whether a group that is not solvable can be transitive in degree $993$.
+The next lemma is the main step for other groups. It holds for every degree, and it finds a smaller solution inside a given one.
+
+\begin{lemma}\label{lem:block}
+Let $R$ be a normal subgroup of a transitive group $G$ of automorphisms of a solution $N,M$ with $m=2$. Let $v$ be a vertex and let $X$ be the set of vertices fixed by the stabiliser $R_v$. Then $|X|$ divides $n$. Either $|X|=3$, or the graphs induced by $N$ and $M$ on $X$ are both $d$-regular and form a solution of degree $d$ with $d^2+1=|X|$. For $k=993$, either $R_v=1$ or $|X|$ divides $50$.
+\end{lemma}
+\begin{proof}
+If $x\in X$, then $R_x$ contains $R_v$ and is conjugate to it in $G$, so $R_x=R_v$. So the sets $X$ for different $v$ are equal or disjoint, and $G$ permutes them. Hence $|X|$ divides $n$, and the subgroup of $G$ that preserves $X$ is transitive on $X$. So the induced graphs are regular, of degrees $d$ and $e$ say. Two vertices $x,y$ of $X$ that are not adjacent in $M$ have exactly one common neighbour in $N$. As $R_v$ fixes $x$ and $y$, it fixes this neighbour, which is then in $X$. The same holds with $N$ and $M$ exchanged. Counting pairs in $X$ gives $|X|=d^2-d+1+e=e^2-e+1+d$. So $d=e$ or $d+e=2$. In the first case we have a solution of degree $d$ with $d^2+1$ vertices. In the second, $d=e=1$ or $|X|=3$.
+
+Let $k=993$. Then $3$ does not divide $n$. By Theorem~\ref{thm:same} we have $d\in\{0,1,2,3,7,57,993\}$. Here $57$ is impossible, as $3250$ does not divide $n$. If $d=993$, then $R_v$ fixes every vertex and $R_v=1$. Otherwise $|X|\in\{1,2,5,10,50\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:simple}
+Let $T$ be a finite non-abelian simple group whose order is divisible by $13$, $37$ and $41$, with a proper subgroup $U$ whose index divides $986050$. Then either $T=A_t$ and $U=A_{t-1}$, where $t\ge41$ divides $986050$, or $T=\mathrm{PSL}_2(5329)$ and $U$ is in the stabiliser of a point of the projective line.
+\end{lemma}
+\begin{proof}
+No sporadic group has order divisible by $37$ and $41$, and neither has the Tits group. For $T=A_t$ we have $t\ge41$, so $|T:U|<\binom t6$. Then $U$ contains the alternating group on the complement of an $s$-set that it preserves, with $s\le5$ \cite[Theorem 5.2B]{DM96}. The other cases of that theorem have $t\le9$ or a larger index. So $\binom ts$ divides $n$. The program finds no case with $s\ge2$.
+
+Let $T$ be of Lie type in characteristic $p$. If $p\in\{2,5,13,37,41\}$, we use the published table of the smallest degrees of permutation representations \cite[Table 4]{GMPS15}. The program goes through the groups with such a degree at most $986050$ and finds none with order divisible by $13$, $37$ and $41$. For other $p$ the index of $U$ is prime to $p$. By a lemma of Tits \cite[(1.6)]{Seitz73}, $U$ is then in a maximal parabolic subgroup, and the index of that subgroup divides $986050$. The program computes these indices. The only groups left are $\mathrm{PSL}_2(q)$ for $q=9$, $49$, $73$, $81$, $409$, $961$, $1849$, $5329$ and $24049$, $\mathrm{PSL}_3(3)$, $\mathrm{PSL}_4(3)$ and the orthogonal group of minus type in dimension $8$ over the field of $3$ elements. Among them only $\mathrm{PSL}_2(5329)$ has order divisible by $13$, $37$ and $41$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:solv}]
+By Theorem~\ref{thm:same}, either $N=M$ is a Moore graph with $k\in\{2,3,7,57\}$, or $k=993$. In degrees $2$, $3$ and $7$ the Moore graph is unique \cite{HS60}. In degree $57$ it has at most $375$ automorphisms \cite{MS10}, so it is not vertex-transitive. Let $k=993$.
+
+\emph{There is a component.} A component is a subnormal quasisimple subgroup. If $G$ has none, then the Fitting subgroup of $G$ contains its centraliser. The proof of Proposition~\ref{prop:solv} used solvability only for this, so it applies to $G$ and gives a contradiction. So let $L_1,\dots,L_m$ be a conjugacy class of components of $G$, and let $R$ be their product. It is normal in $G$, the $L_i$ commute with each other, and all $L_i/Z(L_i)$ are isomorphic to one simple group $T$. An abelian normal subgroup of $G$ is faithful on each orbit, so its non-trivial elements fix no vertex. This applies to $Z(R)$. If $R_v=1$, then $|R|$ divides $n$, so $R$ is solvable as above, which is false. So by Lemma~\ref{lem:block} the set $X$ of vertices fixed by $R_v$ has $|X|$ dividing $50$.
+
+\emph{The orbits of $R$ as products.} Let $\ell$ be the length of the orbits of $R$. Let $K=L_1\cdots L_{j-1}$, which is normal in $R$, and let $f_j$ be the length of the orbits of $L_j$ on the $K$-orbits in an $R$-orbit. Then $\ell=f_1\cdots f_m$. Suppose that $f_j=1$. Then $L_j$ preserves each of these $K$-orbits and commutes with $K$, so it acts on each of them through a group in which only the identity has a fixed point. The order of that group divides $n$, so it is solvable. As $L_j$ is perfect, it acts trivially on the $R$-orbit, and then $L_j=1$, which is false. So each $f_j>1$ is the index of a proper subgroup of $L_j$. As $L_j$ is perfect, the image of this subgroup in $T$ is also proper, and its index divides $f_j$. Also $m\le6$, as $n$ has six prime factors.
+
+\emph{$13\cdot37\cdot41$ divides $\ell$.} The sets $X$ correspond to the conjugates of $R_v$ in $G$, so
+\[n/|X|=|G:RN_G(R_v)|\cdot|R:N_R(R_v)|,\]
+and the last factor divides $\ell$. Let $p\in\{13,37,41\}$ not divide $\ell$. Then $p$ divides the first factor. As $C_G(R)\le N_G(R_v)$, it divides the order of the group of outer automorphisms of $R$. This group embeds in that of $T^m$. As $m<13$, $p$ divides the order of the group of outer automorphisms of $T$. So $T$ is of Lie type over a field of $q$ elements. Either $T$ is a linear or unitary group of dimension at least $13$ with $q\ge12$, or $q$ is a $p$-th power. By \cite[Table 4]{GMPS15} its proper subgroups then have index more than $n$, except for $T=\mathrm{PSL}_2(2^{13})$. In that case a subgroup of index dividing $n$ has order divisible by $2^{12}$, so it is in the stabiliser of a point, and its index is a multiple of $8193$. But $8193$ does not divide $n$.
+
+\emph{The possible groups.} So each of $13,37,41$ divides some $f_j$, and hence $|L_j|$. They do not divide $|Z(L_j)|$, as the multiplier of $T$ could have such an order only for linear and unitary groups of dimension at least $13$ with $q\ge12$. So $T$ is as in Lemma~\ref{lem:simple}. If $m\ge2$, then some $f_j$ is less than $993$, so $T=A_t$. Then each $f_j$ is a multiple of a divisor $t\ge41$ of $n$, which is the same for all $j$. So $t^2$ divides $n$, which is false. So $m=1$ and $R=L_1$.
+
+\emph{$T=\mathrm{PSL}_2(5329)$.} If $Z(R)\ne1$, then $R=\mathrm{SL}_2(5329)$ has only one involution. It is in $Z(R)$ and fixes no vertex, so $|R_v|$ is odd and $8$ divides $\ell$, which is false. So $R=T$. Here $R_v$ has index $\ell/5330$ in the stabiliser $B$ of a point. This index is odd and divisible by $37$, as $5330=2\cdot5\cdot13\cdot41$. Now $R_v$ contains a Sylow $73$-subgroup of $B$, which is the derived subgroup of $B$. So $R_v$ is normal in $B$, and $37$ divides $|N_R(R_v):R_v|$. This quotient acts on $X$, and only the identity has a fixed point. So $37$ divides $|X|$, a contradiction.
+
+\emph{$T=A_t$.} The image of $R_v$ in $T$ is $A_{t-1}$. If $Z(R)\ne1$, then $R$ is the double cover of $A_t$. The group $R_vZ(R)$ is the double cover of $A_{t-1}$, which is perfect, so it is the derived subgroup of $R_v$. Then $Z(R)$ fixes $v$, which is false. So $R=A_t$ and $R_v=A_{t-1}$. Here $\ell=t$ is divisible by $13\cdot37\cdot41=19721$. All vertex stabilisers in $R$ are conjugate in $R$, as $t\ne6$. So an orbit of $R_v$ has length $1$ or $t-1>993$. So $R_v$ fixes every neighbour of $v$. These neighbours have the same stabiliser in $R$, and $N$ is connected, so $R_v$ fixes every vertex. This contradicts $|X|\le50$.
+\end{proof}
+
 
 For even $k$ there is a little more.
 
@@ -256,21 +298,25 @@ If $N$ has no centre, every vertex is in at least one triangle. Since $3$ divide
 All cases were given to a SAT solver and are unsatisfiable, which proves Theorem~\ref{thm:comp} up to the correctness of the programs. For $k=5$ two solvers, CaDiCaL and Glucose, agree, and so does a second program with a separately written encoding. For $k=6$ a second program, which shares no code with the first and has its own encoding, also finds every case unsatisfiable. Both programs used versions of CaDiCaL. We did not store certificates of unsatisfiability. The same programs, with the same case split, find the known solutions for $k=3$ and $k=4$.
 
 \begin{question}
-Is there a proper solution of \eqref{eq:main} with $k\ge6$? For two graphs, the first open degrees are $7$ and $8$. Is there one with two graphs, $k=993$ and a transitive group of automorphisms?
+Is there a proper solution of \eqref{eq:main} with $k\ge6$? For two graphs, the first open degrees are $7$ and $8$. Is there one with two graphs and $k=993$? By Theorem~\ref{thm:solv} it would not be vertex-transitive.
 \end{question}
 
 Theorem~\ref{thm:deg} allows $k=57$, so these results give no information about a Moore graph of that degree.
 
 \section*{Ancillary files}
-The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}, and the program \texttt{average\_triangles.py} for the list of degrees in Section 5. Every theorem, proposition and lemma here except Theorem~\ref{thm:comp} has also been checked in Lean, with the two descriptions of the solution of degree $4$. The folder \texttt{lean} has these proofs. For Cayley graphs in Theorem~\ref{thm:solv}, the theorem of Feit and Thompson is an assumption there, as it is not in Lean's library. The computations behind Theorem~\ref{thm:comp} are not formalised.
+The script \texttt{check\_alternating.py} checks the two known solutions, the grid description and Theorem~\ref{thm:even} for $k=4$, and the algebra in the proof of Theorem~\ref{thm:deg}. The folder \texttt{search} has the programs and logs for Theorem~\ref{thm:comp}, and the program \texttt{average\_triangles.py} for the list of degrees in Section 5. The program \texttt{simple\_groups\_993.py} there does the finite checks in the proofs of Lemma~\ref{lem:simple} and Theorem~\ref{thm:solv}. Every theorem, proposition and lemma here has also been checked in Lean, except for Theorem~\ref{thm:comp}, Lemma~\ref{lem:simple} and the step from Lemma~\ref{lem:block} to Theorem~\ref{thm:solv}, with the two descriptions of the solution of degree $4$. The folder \texttt{lean} has these proofs. For Cayley graphs in Proposition~\ref{prop:solv}, the theorem of Feit and Thompson is an assumption there, as it is not in Lean's library. The computations behind Theorem~\ref{thm:comp} are not formalised.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{AFLN08} M.~Abreu, M.~Funk, D.~Labbate and V.~Napolitano, Configuration graphs of neighbourhood geometries, \emph{Contrib. Discrete Math.} 3 (2008), no.~1, 109--122.
 \bibitem{AFLN12} M.~Abreu, M.~J. Funk, D.~Labbate and V.~Napolitano, \href{https://doi.org/10.1016/j.laa.2012.05.029}{Invariant adjacency matrices of configuration graphs}, \emph{Linear Algebra Appl.} (2012). Preprint: \href{https://arxiv.org/abs/1002.1032}{arXiv:1002.1032}, \emph{Adjacency matrices of configuration graphs}, 2010.
+\bibitem{DM96} J.~D. Dixon and B.~Mortimer, \emph{Permutation groups}, Graduate Texts in Mathematics 163, Springer, 1996.
 \bibitem{FT63} W.~Feit and J.~G. Thompson, \href{https://doi.org/10.2140/pjm.1963.13.775}{Solvability of groups of odd order}, \emph{Pacific J. Math.} 13 (1963), 775--1029.
+\bibitem{GMPS15} S.~Guest, J.~Morris, C.~E. Praeger and P.~Spiga, \href{https://doi.org/10.1090/S0002-9947-2015-06293-X}{On the maximum orders of elements of finite almost simple groups and primitive permutation groups}, \emph{Trans. Amer. Math. Soc.} 367 (2015), 7665--7694. \href{https://arxiv.org/abs/1301.5166}{arXiv:1301.5166}.
 \bibitem{vDO13} E.~R. van Dam and G.~R. Omidi, \href{https://doi.org/10.1016/j.jcta.2013.01.006}{Strongly walk-regular graphs}, \emph{J. Combin. Theory Ser. A} (2013). \href{https://arxiv.org/abs/1208.3067}{arXiv:1208.3067}.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{MS10} M.~Ma\v{c}aj and J.~\v{S}ir\'a\v{n}, \href{https://doi.org/10.1016/j.laa.2009.07.018}{Search for properties of the missing Moore graph}, \emph{Linear Algebra Appl.} 432 (2010), 2381--2398.
 \bibitem{Seib70} M.~Seib, \href{https://doi.org/10.1007/BF01220887}{Unit\"are Polarit\"aten endlicher projektiver Ebenen}, \emph{Arch. Math.} 21 (1970), 103--112.
+\bibitem{Seitz73} G.~M. Seitz, \href{https://doi.org/10.2307/1970876}{Flag-transitive subgroups of Chevalley groups}, \emph{Ann. of Math.} 97 (1973), 27--56.
 \end{thebibliography}
 
 \end{document}
