@@ -41,6 +41,7 @@ CHECKS = {
     "small": ("papers/small-graphs/check_cases.py",),
     "turns": ("papers/alternating-graphs/check_alternating.py",),
     "order-two": ("papers/order-two/check_order_two.py",),
+    "distance-regular": ("papers/distance-regular/check_arrays.py",),
     "apart": (
         "papers/telling-apart/check_apart.py",
         "papers/telling-apart/check_one_round.py",
