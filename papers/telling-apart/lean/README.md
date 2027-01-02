@@ -1,7 +1,7 @@
 # Lean proof of paper 18
 
 This directory proves most of the results in [Finding a vertex from its distances](../telling-apart.pdf). It includes the proofs that came with the former paper 22.
-It also proves Theorem 1.1 of paper 26, [Finding a moving target in a Latin square](../../latin-target/latin-target.pdf): `latin_lower` in `ProbeLatin.lean`. There `Mixing L a t` is the condition on boxes, and `I` is the set of the n rows, columns and symbols.
+It also proves Theorem 1.1 of paper 28, [Finding a moving target in a Latin square](../../latin-target/latin-target.pdf): `latin_lower` in `ProbeLatin.lean`. There `Mixing L a t` is the condition on boxes, and `I` is the set of the n rows, columns and symbols.
 
 Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames claims no credit for the mathematics. There is no `sorry` and no added axiom.
 One theorem, `polarity_dimension_of`, takes a published result as a hypothesis, as explained below. The theorems depend only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), which `Check.lean` prints.

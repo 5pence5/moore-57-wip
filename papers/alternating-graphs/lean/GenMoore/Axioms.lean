@@ -1,3 +1,9 @@
+import GenMoore.Block
+import GenMoore.Cayley993
+import GenMoore.Solvable993
+import GenMoore.Solv
+import GenMoore.NoFree
+import GenMoore.Free
 import GenMoore.Count
 import GenMoore.Degree
 import GenMoore.Main
@@ -36,3 +42,14 @@ import GenMoore.Same
 #print axioms GenMoore.not_transitive
 #print axioms GenMoore.same_triangles
 #print axioms GenMoore.transitive
+#print axioms GenMoore.average_triangles
+#print axioms GenMoore.average_bound
+#print axioms GenMoore.free_mult
+#print axioms GenMoore.no_free
+#print axioms GenMoore.exists_normal_qgroup
+#print axioms GenMoore.faithful_orbit
+#print axioms GenMoore.no_solvable
+#print axioms GenMoore.no_cayley
+#print axioms GenMoore.fixed_isBlock
+#print axioms GenMoore.fixed_pair
+#print axioms GenMoore.fixed_dvd

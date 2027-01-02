@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Restoring erased vertices of a Moore graph},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 27}
+\fancyhead[R]{\small\sffamily\color{ink}Erased vertices of a Moore graph}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Restoring erased vertices\\of a Moore graph\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Erase a set of $s$ vertices from a Moore graph of diameter two and degree $k\ge7$, together with all edges at them. We prove that there is only one way to restore the graph if $s\le 2k-3$. For $s=2k-2$ there is a second way exactly when the erased vertices are those adjacent to exactly one of two vertices $p$ and $q$, apart from $p$ and $q$ themselves. For a Moore graph of degree $57$, whose existence is open, any $111$ vertices can therefore be restored, and two nonisomorphic graphs of this kind cannot have isomorphic induced subgraphs on $3{,}139$ vertices. For projective planes the corresponding statement follows from a theorem of Gray and Ramsay on Steiner trades. The theorems for Moore graphs have been proved in the proof assistant Lean. They do not bear on whether a Moore graph of degree $57$ exists.
+\end{abstract}
+
+\section{Results}
+
+A \emph{Moore graph} of degree $k$ and diameter two is a $k$-regular graph on $k^2+1$ vertices in which adjacent vertices have no common neighbour and distinct nonadjacent vertices have exactly one. Hoffman and Singleton proved that $k\in\{2,3,7,57\}$ and that the graph is unique for $k=2,3,7$ \cite{HS60}. No graph of degree $57$ is known, and none has been ruled out \cite{Dal19}.
+
+Let $A$ and $B$ be Moore graphs of degree $k$ on the same vertex set $V$, and let $S\subseteq V$. We say that $B$ \emph{restores} $A$ on $S$ if $A$ and $B$ have the same edges outside $S$. It is the \emph{same} restoration as $A$ if some permutation of $V$ that fixes every vertex outside $S$ is an isomorphism from $A$ to $B$. Thus the vertices outside $S$ keep their names, and the erased ones are restored without names.
+
+For two vertices $p\ne q$ let
+\[
+P(p,q)=\{x\ne p,q:\ x\text{ is adjacent to exactly one of }p\text{ and }q\}.
+\]
+We call it a \emph{pair set}. It has $2k-2$ elements: if $p$ and $q$ are adjacent we leave out $q$ and $p$ from their neighbourhoods, and otherwise we leave out their common neighbour.
+
+\begin{theorem}\label{thm:main}
+Let $A$ be a Moore graph of degree $k\ge7$, and let $S$ be a set of vertices.
+\begin{enumerate}
+\item[\textup{(i)}] If $|S|\le 2k-3$, every restoration of $A$ on $S$ is the same as $A$.
+\item[\textup{(ii)}] If $|S|=2k-2$, there is a restoration different from $A$ if and only if $S$ is a pair set.
+\end{enumerate}
+\end{theorem}
+
+The bound in (i) is $11$ for the Hoffman--Singleton graph and $111$ for degree $57$. For the Petersen graph a computer check of all sets gives $3=2k-3$, and the sets of four vertices that fail are the five pair sets of adjacent vertices.
+
+\begin{corollary}\label{cor:ext}
+Let $A$ and $B$ be Moore graphs of degree $k\ge7$, and let $f$ be an isomorphism between induced subgraphs of $A$ and $B$ that miss at most $2k-3$ vertices each. Then $f$ extends to an isomorphism from $A$ to $B$. In particular, two nonisomorphic Moore graphs of degree $57$ have no common induced subgraph on $3{,}139$ vertices.
+\end{corollary}
+
+\begin{proof}
+Extend $f$ to a bijection between the vertex sets, and use it to carry $B$ to the vertex set of $A$. The result restores $A$ on the missing vertices, so part (i) applies. For the last statement, $3{,}250-111=3{,}139$.
+\end{proof}
+
+\subsection*{Related work}
+Designs have a well-developed theory of this kind. A \emph{defining set} is a set of blocks that lies in only one design with the given parameters, and a \emph{trade} is a pair of disjoint collections of blocks that cover the same pairs of points \cite{DMRS03}. A \emph{Steiner $(k,2)$ trade} has blocks of size $k$ and covers no pair twice. Gray and Ramsay proved that it has at least $2k-2$ blocks in each collection, and that there is only one structure with $2k-2$ blocks when $k\ne3,4$ \cite{GR00}; see also \cite{KH98}. Small defining sets of projective planes are studied in \cite{BST05}.
+
+If $S$ has no inside edges in either graph, the neighbourhoods of its vertices form two collections of $k$-subsets of $V\setminus S$ covering the same pairs of points. After common blocks are removed this is a Steiner trade, so the theorem of Gray and Ramsay gives part (i) in that case. A short proof of a more general statement is in \cite{EamS}. What remains is to control the edges inside $S$, which shorten the blocks. We found no earlier version of Theorem~\ref{thm:main}, but we make no claim of priority. Our search covered trades, defining sets and graph reconstruction, mostly through abstracts. We have not seen the full text of \cite{GR00}.
+
+In the usual reconstruction problem the remaining vertices lose their names and many subgraphs are given. West and Zhu proved that strongly regular graphs with at least six vertices are determined by their subgraphs with two vertices removed \cite{WZ22}. An earlier note in this series measures the distance between two Moore graphs by edges instead of vertices \cite{Eam6}.
+
+\section{Pair sets can be restored in two ways}
+
+Let $p\ne q$ and $S=P(p,q)$, and let $B$ be obtained from $A$ by exchanging the names $p$ and $q$. A vertex outside $S\cup\{p,q\}$ is adjacent to both of $p,q$ or to neither, so $B$ restores $A$ on $S$.
+
+Suppose that a permutation $\sigma$ fixing $V\setminus S$ is an isomorphism from $A$ to $B$. Choose $x\in S$ adjacent to $p$ and not to $q$. At most one neighbour of $x$ is adjacent to $q$. Since $k\ge4$, there are two neighbours $l,l'\neq p$ of $x$ that are not adjacent to $q$. They are not adjacent to $p$ either, so they lie outside $S\cup\{p,q\}$ and are fixed by $\sigma$. Hence $\sigma(x)$ is adjacent in $B$, and so in $A$, to $l$ and $l'$, which gives $\sigma(x)=x$. But $\sigma(x)$ is adjacent to $\sigma(p)=p$ in $B$, which means that $x$ is adjacent to $q$ in $A$, a contradiction. This proves the ``if'' part of Theorem~\ref{thm:main}(ii). \qed
+
+\section{Traces and two counts}\label{sec:counts}
+
+From now on $B$ restores $A$ on $S$, where $s=|S|\le2k-2$ and $k\ge7$. The vertices outside $S$ are called \emph{points}. For $x\in S$ let $A(x)$ and $B(x)$ be the sets of points adjacent to $x$ in $A$ and in $B$. We call these sets \emph{traces}. Let $a(x)$ and $b(x)$ be the numbers of neighbours of $x$ inside $S$, so that $|A(x)|=k-a(x)$ and $|B(x)|=k-b(x)$. For a point $p$ let $T_A(p)$ and $T_B(p)$ be the sets of its neighbours in $S$. Two facts are used throughout.
+
+\begin{enumerate}
+\item[(a)] $|T_A(p)|=|T_B(p)|$, because $p$ has the same adjacent points in both graphs. We write $t(p)$ for this number.
+\item[(b)] Two points have a common neighbour in $S$ in the graph $A$ if and only if they have one in $B$. Both say that the two points are not adjacent and have no point as a common neighbour. The common neighbour is unique.
+\end{enumerate}
+
+In both graphs, two vertices that share two neighbours are equal. We use this without mention.
+
+\begin{lemma}\label{lem:lin}
+Let $D$ be a set of $m\ge2$ points. Suppose that certain subsets of $D$, called lines, contain every two points of $D$ together exactly once, and that no line is $D$. Let $t(p)$ be the number of lines through $p$. Then $m\ge3$ and $\sum_{p\in D}t(p)\ge3(m-1)$. If
+\[
+\textstyle\sum t(p)\le3(m-1),\qquad\text{or}\qquad m\ge6\ \text{ and }\ \sum t(p)\le3(m-1)+1,
+\]
+then some line contains all points of $D$ but one. The remaining point $q$ has $t(q)\ge m-1$, and every other point has $t(p)\ge2$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be a longest line, $c\ge2$ its size and $o=m-c\ge1$. A point off $L$ is joined to the points of $L$ by $c$ different lines, so it has $t\ge c$. A point on $L$ has $t\ge2$. Every point satisfies $t(p)(c-1)\ge m-1$. If $c=2$, then $\sum t\ge m(m-1)\ge 3(m-1)$, and the extra hypotheses leave only $m=3$, where $o=1$. Let $c\ge3$. Then
+\begin{equation}\label{eq:lin}
+\textstyle\sum t(p)\ \ge\ oc+2c\ =\ 3(m-1)+(o-1)(c-3).
+\end{equation}
+Suppose that one of the extra hypotheses holds and that $o\ge2$. If $c=3$ and $m\ge6$, every point has $t\ge3$, so $\sum t\ge3m$, which is too much. In the other cases \eqref{eq:lin} shows that the points of $L$ have $\sum t\le 2c$ in total. So each of them is on exactly one line besides $L$, and that line contains all $o\ge2$ points off $L$. For two points of $L$ these lines share two points, so they coincide. Then this line shares two points with $L$, so it is $L$, a contradiction. Hence $o=1$.
+\end{proof}
+
+The same two counts settle projective planes, and show the idea without the inside edges.
+
+\begin{proposition}[a special case of Gray and Ramsay \cite{GR00}]\label{prop:plane}
+Erase $s$ lines of a projective plane of order $n$, and keep all points. If $s\le2n-1$, the erased lines can be restored in only one way. If $s=2n$, this fails when they are the lines through exactly one of two points.
+\end{proposition}
+
+\begin{proof}
+Suppose a second way contains a line $D$ that was not erased. The erased lines cut $D$ as in Lemma~\ref{lem:lin} with $m=n+1$. Both ways have the same number $t(p)$ of restored lines through each point $p$. In the second way, every other restored line meets $D$ once. So $3n\le\sum_{p\in D}t(p)=(n+1)+(s-1)$, and $s\ge2n$. For the last statement, exchange the two points.
+\end{proof}
+
+\section{A trace that is not a trace of the other graph}\label{sec:new}
+
+Call $x\in S$ \emph{new in $B$} if $B(x)$ has at least two points and is not a trace of $A$. Define \emph{new in $A$} in the same way.
+
+\begin{proposition}\label{prop:new}
+If some vertex is new in $A$ or in $B$, then $s=2k-2$ and $S$ is a pair set of $A$.
+\end{proposition}
+
+We shall find two points $p\ne q$ such that
+\begin{equation}\label{eq:pair}
+|T_A(p)|=|T_A(q)|=k-1\qquad\text{and}\qquad T_A(p)\cap T_A(q)=\varnothing .
+\end{equation}
+
+This is enough. Each of $p$ and $q$ then has exactly one adjacent point. If $p$ and $q$ are adjacent, these points are $q$ and $p$. If not, their common neighbour is outside $S$, so it is the adjacent point of both. In either case $P(p,q)\subseteq S$, and the sizes $2k-2$ and $s\le2k-2$ give equality. By (a) and (b), condition \eqref{eq:pair} holds for $A$ if and only if it holds for $B$. So we may exchange the two graphs in the proof.
+
+Choose a vertex with a largest trace among all vertices that are new in $A$ or in $B$. By symmetry let it be $x$, new in $B$. Put $D=B(x)$, $m=|D|$ and $d=b(x)=k-m$.
+
+\medskip\noindent\textbf{No $A(y)$ contains $D$.} Suppose $D\subseteq A(y)$. As $x$ is new, $D\ne A(y)$. So $A(y)$ is too large to be new, and $A(y)=B(u)$ for some $u\in S$. Then $u$ and $x$ share two points, so $u=x$ and $A(y)=D$, a contradiction.
+
+\medskip\noindent\textbf{Counts.} By (b), the sets $A(y)$ with $y\in S$ cut $D$ into lines as in Lemma~\ref{lem:lin}, and the numbers $t(p)$ agree. In $B$, a vertex $u\ne x$ of $S$ is adjacent to at most one point of $D$. It is adjacent to none if $u$ is adjacent to $x$ or has a common neighbour with $x$ in $S$. Let $w$ be the number of such $u$. Then
+\begin{equation}\label{eq:upper}
+3(m-1)\ \le\ \sum_{p\in D}t(p)\ \le\ m+s-1-w .
+\end{equation}
+
+\subsection{An isolated edge inside $S$}\label{sec:iso}
+
+Suppose first that, in $B$, some neighbour $z\in S$ of $x$ has no neighbour in $S$ except $x$.
+
+\medskip\noindent\textbf{Then $z$ is new.} Otherwise $B(z)=A(y)$ for some $y\in S$, because $|B(z)|=k-1$. Then $y$ has exactly one neighbour $u$ in $S$ in the graph $A$. Let $p\in D$. In $B$, the vertices $p$ and $z$ are not adjacent, and $x$ is their common neighbour. So $p\notin A(y)$, and $p$ is adjacent to no point of $A(y)$. The common neighbour of $p$ and $y$ in $A$ is therefore $u$. Hence $D\subseteq A(u)$, which was excluded.
+
+By the choice of $x$ we get $k-1\le m$, so $d=1$ and $m=k-1$. Thus $xz$ is an isolated edge inside $S$ in the graph $B$, and $z$ is also a new vertex with a largest trace. Here $w\geq1$, and \eqref{eq:upper} gives $\sum t\le 3k-5=3(m-1)+1$. Since $m\ge6$, Lemma~\ref{lem:lin} applies to $x$ and to $z$. So there are $y\in S$ and $q\in D$ with
+\[
+L=D\setminus\{q\}\subseteq A(y),\qquad q\notin A(y),\qquad t(q)\ge k-2,
+\]
+and a point $q_1\in B(z)$ with $t(q_1)\ge k-2$. All points of $D$ and $B(z)$ have $t\ge2$, so the bound $3k-5$ gives $t(q),t(q_1)\le k-1$ and shows that all points of $L$ but at most one have $t=2$. In $B$ there is the path $q,x,z,q_1$. So $q\ne q_1$, the points $q$ and $q_1$ are not adjacent, $x$ is not adjacent to $q_1$, and $q_1\notin D$.
+
+\medskip\noindent\textbf{If $y$ is adjacent to $q_1$ in $A$,} we show that $q$ and $q_1$ satisfy \eqref{eq:pair}. Each $p\in L$ shares $y$ with $q_1$ in $A$, so by (b) it shares some $b_p\in S$ with $q_1$ in $B$. Here $b_p\ne x$, so the $b_p$ are distinct. They differ from $z$, which has no point in common with $x$. So $t(q_1)=k-1$ and $T_B(q_1)=\{z\}\cup\{b_p:p\in L\}$. None of these vertices is adjacent to $q$ in $B$: for $z$ this is clear, and $b_p$ would share $p$ and $q$ with $x$. By (b) again, $T_A(q)\cap T_A(q_1)=\varnothing$.
+
+It remains to show that $t(q)=k-1$. Suppose $t(q)=k-2$. Each $p\in L$ shares some $e_p\in S$ with $q$ in $A$. The $e_p$ are distinct, because $e_p\ne y$, so $T_A(q)=\{e_p:p\in L\}$. Let $u$ be the common neighbour of $y$ and $q$ in $A$. If $u\in S$, then $u=e_p$ for some $p$, and $y,u,p$ is a triangle. So $u$ is a point of $A(y)$. It is not in $L$, since otherwise $x,u,q$ would be a triangle in $B$, and $u\ne q_1$. So $A(y)\supseteq L\cup\{u,q_1\}$ has $k$ points. But $y$ is new in $A$, as it shares two points with $x$ and $A(y)\ne D$. This contradicts the choice of $x$.
+
+\medskip\noindent\textbf{If $y$ is not adjacent to $q_1$ in $A$,} we reach a contradiction. Let $u\in T_B(q_1)\setminus\{z\}$. In $B$, $u$ is not adjacent to $x$, and their common neighbour is not $z$, so it is a point $r(u)\in D$. Different $u$ give different points, because $r(u)\ne q_1$. Of these at least $k-3$ points, leave out $q$ and the point of $L$ with $t\ge3$, if they occur. At least $k-5\ge2$ points $p$ remain, all in $L$, with $T_A(p)=\{y,e_p\}$, where $e_p$ is the common neighbour of $p$ and $q$. By (b), $p$ and $q_1$ have a common neighbour in $S$ in $A$. It is not $y$, so it is $e_p$. Thus $e_p$ is a common neighbour of $q$ and $q_1$, and it is the same vertex $e$ for two different points $p$. These two points are adjacent to both $y$ and $e$, so $e=y$. But $y$ is not adjacent to $q$.
+
+\subsection{No isolated edge}\label{sec:main}
+
+Now suppose that in $B$ every neighbour $z\in S$ of $x$ has another neighbour $z^*\neq x$ in $S$. The $z^*$ are distinct and are not adjacent to $x$. So $w\ge2d$, and \eqref{eq:upper} gives $\sum t\le m+2k-3-2d=3(m-1)$. By Lemma~\ref{lem:lin} there are $y\in S$ and $q\in D$ with $L=D\setminus\{q\}\subseteq A(y)$ and $q\notin A(y)$. Equality in the sum shows that $t(q)=m-1$. Also $|L|=m-1\ge2$. So $y$ is new in $A$, since it shares two points with $x$ and $A(y)\neq D$. Hence $|A(y)|\le m$.
+
+For $p\in L$ let $e_p\in S$ be the common neighbour of $p$ and $q$ in $A$. As before the $e_p$ are distinct, and now
+\begin{equation}\label{eq:Tq}
+T_A(q)=\{e_p:p\in L\}.
+\end{equation}
+
+\noindent\textbf{The trace $A(y)$ is $L\cup\{g\}$, where $g$ is a point adjacent to $q$.} Let $g$ be the common neighbour of $y$ and $q$ in $A$. If $g\in S$, then $g=e_p$ for some $p$, and $y,g,p$ is a triangle. So $g$ is a point, and $g\notin L$, since otherwise $x,g,q$ is a triangle in $B$. As $|A(y)|\le m$, the claim follows. In particular $|A(y)|=m$ and $a(y)=d$. So $y$ is also a largest new vertex.
+
+If, in $A$, some neighbour of $y$ in $S$ has no other neighbour in $S$, we are in the situation of Section~\ref{sec:iso} with the graphs exchanged, and we are done. Otherwise the bound just proved holds for $y$ as well: $\sum_{p\in A(y)}t(p)\le3(m-1)$.
+
+\medskip\noindent\textbf{We have $t(g)=m-1$.} In $A$, each $p\in L$ shares $y$ with $g$. So in $B$ it shares some vertex of $S$ with $g$. This vertex is not $x$, as $x,g,q$ would be a triangle. Hence these vertices are distinct for different $p$, and $t(g)\ge m-1$. The other $m-1$ points of $A(y)$ have $t\ge2$, so the bound gives equality.
+
+Since $q$ and $g$ are adjacent, $T_A(q)$ and $T_A(g)$ are disjoint. If $d=0$, then $m=k$, and $q,g$ satisfy \eqref{eq:pair}. This finishes the proof unless $d\ge1$, which we now exclude.
+
+\medskip\noindent\textbf{The rest of $S$.} Suppose $d\ge1$. Let $Y$ be the set of the $d$ neighbours of $y$ in $S$ in the graph $A$. By \eqref{eq:Tq}, a member of $Y$ adjacent to $q$ would give a triangle $y,e_p,p$. A member of $Y$ adjacent to $g$ would give a triangle too. So $Y$, $T_A(q)$ and $T_A(g)$ are disjoint. Let $R$ be the rest of $S$. Then
+\[
+|R|\le(2k-2)-2(m-1)-d=d .
+\]
+
+\noindent\textbf{Every $v\in Y$ is adjacent to a point $c\ne g$ that is adjacent to $q$.} The point $q$ has $k-t(q)=d+1$ adjacent points, namely $g$ and $d$ others. Let $c$ be one of the others. It is not adjacent to $y$: it is not $g$, and a point of $L$ is not adjacent to $q$. So $c$ and $y$ have a common neighbour $v$. It is not $g$, because $q,g,c$ would be a triangle. It is not a point $p\in L$, because $p$ and $q$ have the common neighbour $e_p\in S$ and no other. So $v\in Y$. Different $c$ give different $v$, because $v\ne q$. As there are $d$ points $c$ and $|Y|=d$, every member of $Y$ occurs.
+
+\medskip\noindent\textbf{Every $e_p$ is adjacent to all of $R$, and $R\ne\varnothing$.} First, $e_p$ is new in $A$. Otherwise $A(e_p)=B(u)$ for some $u\in S$. As $A(e_p)$ contains $p$ and $q$, we get $u=x$. So $A(e_p)=D\supseteq L$, and $e_p$ and $y$ share two points. This gives $e_p=y$, but $y$ is not adjacent to $q$. Hence $|A(e_p)|\le m$ and $e_p$ has at least $d$ neighbours in $S$. None of them is in $T_A(q)$, by a triangle. None is in $T_A(g)$, since $e_p$ and $g$ already have the common neighbour $q$. None is a member $v$ of $Y$: with the point $c$ just found, $v$ and $q$ would have the common neighbours $c$ and $e_p$. So all of them are in $R$, and $|R|\le d$ gives the claim.
+
+\medskip
+Since $|L|\ge2$, two different vertices $e_p,e_{p'}$ have a common neighbour $r\in R$, and also the common neighbour $q\ne r$. This contradiction finishes the proof of Proposition~\ref{prop:new}. \qed
+
+\section{Equal traces}\label{sec:equal}
+
+Suppose that $S$ is not a pair set of $A$. By Proposition~\ref{prop:new}, $A$ and $B$ have the same traces with at least two points, and each of them belongs to only one vertex of $S$. By (a), every point $p$ is the whole trace $\{p\}$ of the same number of vertices in $A$ and in $B$. Hence the numbers of empty traces agree too. So we can rename the vertices of $S$ in $B$ such that $A(x)=B(x)$ for every $x\in S$. We show that then $A=B$.
+
+For $x\in S$ let $f(x)$ be the number of neighbours that $x$ loses, that is, the number of $y\in S$ adjacent to $x$ in $A$ and not in $B$. Since $a(x)=b(x)$, the vertex $x$ also gains $f(x)$ neighbours.
+
+\begin{lemma}\label{lem:trade}
+If $x$ loses or gains $y$, then $a(y)\ge k-f(x)$. If $x$ loses $y$ and $p\in A(y)$, then $p$ is adjacent to a vertex that $x$ gains.
+\end{lemma}
+
+\begin{proof}
+Let $x$ lose $y$ and let $p\in A(y)$. Then $p\notin A(x)=B(x)$, by a triangle. Let $u$ be the common neighbour of $x$ and $p$ in $B$. If $u$ were a point, or a vertex of $S$ adjacent to $x$ in $A$, then $u$ and $y$ would be two common neighbours of $x$ and $p$ in $A$. So $u\in S$ is gained by $x$. Different $p$ give different $u$, since $u\neq y$ shares at most one point with $y$. Hence $k-a(y)=|A(y)|\le f(x)$. The case that $x$ gains $y$ follows by exchanging $A$ and $B$.
+\end{proof}
+
+Suppose that $f$ is not zero everywhere, and let $x$ have the smallest positive value $f=f(x)$.
+
+\emph{The case $f=1$.} Let $x$ lose $y$ and gain $z$. Both have at least $k-1$ neighbours in $S$ in the graph $A$. If they were not adjacent, they would share at most one neighbour, and with $y$ and $z$ themselves we would have $s\ge2(k-1)-1+2>2k-2$. So they are adjacent and share none. Then $a(y)+a(z)\le s\le2k-2$, so $a(y)=k-1$ and $y$ is adjacent to a point $p$. By Lemma~\ref{lem:trade}, $p$ is adjacent to $z$. So $y,z,p$ is a triangle, a contradiction.
+
+\emph{The case $f=2$.} The two lost and the two gained neighbours have at least $k-2$ neighbours each in $S$, and any two of them share at most one. So $s\ge4(k-2)-6=4k-14>2k-2$, a contradiction.
+
+\emph{The case $f\ge3$.} Let $M$ be the larger of $f$ and $k-f$. Each of the $f$ lost neighbours $y$ has $a(y)\ge k-f$ by Lemma~\ref{lem:trade}, and $a(y)\ge f(y)\ge f$. Their neighbours in $S$ other than $x$ are all different, and are not neighbours of $x$. So $s\ge1+f+f(M-1)=1+fM$. If $f\le k-3$, then $fM\ge f(k-f)\ge3(k-3)$. If $f\geq k-2$, then $fM\ge(k-2)^2\ge 3(k-3)$. In both cases $s\ge3k-8>2k-2$, a contradiction.
+
+So $f=0$ everywhere and $A=B$. This completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Other strongly regular graphs}
+
+No statement in terms of the degree alone holds for all strongly regular graphs. In the $4\times4$ rook graph, where two cells are adjacent if they share a row or a column, erase the four cells of the diagonal. Every other cell is adjacent to exactly two of them. Exchange these two with the other two for each of the twelve cells. The result is the Shrikhande graph, which has the same parameters $(16,6,2,2)$ and is not isomorphic to the rook graph. So four vertices can already be restored in two ways, with different graphs. Exchanging two vertices of the rook graph changes the neighbourhoods of at least $2(k-\lambda-1)=6$ others. Three erased vertices of a strongly regular graph can always be restored in only one way, and there is a lower bound in terms of $k$, $\lambda$ and $\mu$ \cite{EamS}.
+
+\begin{question}
+For which parameters is the smallest set that can be restored in two ways the set of vertices adjacent to exactly one of two given vertices?
+\end{question}
+
+Beyond $2k-2$ vertices there are other ways to fail. In the Hoffman--Singleton graph we found sets of $20$ vertices that contain no pair set and can be restored in two ways. We do not know the smallest such set.
+
+\section{Formal and computer checks}
+
+Theorem~\ref{thm:main} and Corollary~\ref{cor:ext} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The proof there follows Sections~\ref{sec:counts} to~\ref{sec:equal}. Part (i) is \texttt{restore\_unique}, part (ii) is \texttt{restore\_two\_iff}, and the corollary is \texttt{extend}. The number $3{,}139$, Proposition~\ref{prop:plane} and the examples are not in Lean.
+
+The programs supplied with this note checked all sets of at most five vertices of the Petersen graph, the example with the rook graph, and $1{,}600$ sampled sets of $11$ vertices of the Hoffman--Singleton graph. The results agree with the statements above.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{BST05} E.~Boros, T.~Sz\H{o}nyi and K.~Tichler, \href{https://doi.org/10.1016/j.disc.2004.12.015}{On defining sets for projective planes}, \emph{Discrete Math.} 303 (2005), 17--31.
+\bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{DMRS03} D.~M. Donovan, E.~S. Mahmoodian, C.~Ramsay and A.~P. Street, \href{https://doi.org/10.1017/CBO9781107359970.006}{Defining sets in combinatorics: a survey}, in \emph{Surveys in Combinatorics 2003}, Cambridge Univ. Press, 2003, 115--174.
+\bibitem{Eam6} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/rigidity}{Moore graphs of degree 57 that share most of their edges}, Working Paper No.~6, 2027.
+\bibitem{EamS} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/recovering-sets}{Sets determined by their pair counts}, Working Paper No.~26, 2027.
+\bibitem{GR00} B.~D. Gray and C.~Ramsay, \href{https://combinatorialpress.com/jcmcc-articles/volume-034/on-the-spectrum-of-steiner-vkt-trades-1/}{On the spectrum of Steiner $(v,k,t)$ trades (I)}, \emph{J. Combin. Math. Combin. Comput.} 34 (2000), 133--158.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{KH98} A.~Khodkar and D.~G. Hoffman, \href{https://ajc.maths.uq.edu.au/pdf/18/ocr-ajc-v18-p303.pdf}{On the non-existence of Steiner $(v,k,2)$ trades with certain volumes}, \emph{Australas. J. Combin.} 18 (1998), 303--311.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{WZ22} D.~B. West and X.~Zhu, \href{https://arxiv.org/abs/2210.11742}{2-Reconstructibility of weakly distance-regular graphs}, preprint, 2022.
+\end{thebibliography}
+\end{document}
