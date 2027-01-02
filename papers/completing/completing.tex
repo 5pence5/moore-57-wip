@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Completing a Moore graph that lacks a few vertices},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 71}
+\fancyhead[R]{\small\sffamily\color{ink}Completing a Moore graph}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Completing a Moore graph\\that lacks a few vertices\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Let $G$ be a graph on $k^2+1$ vertices, and let $Q$ be a set of its vertices. Suppose that the rule for a Moore graph of degree $k$ and diameter two holds outside $Q$: every vertex outside $Q$ has degree $k$, and any two of them are adjacent or have exactly one common neighbour, but not both. Nothing is assumed about the degrees and edges inside $Q$. We show that for $k\ge17$ and $|Q|\le(4k-1)/3$ the edges inside $Q$ can be replaced so that $G$ becomes a Moore graph. At degree $57$, where the existence of a Moore graph is open, this means that any $75$ of the $3{,}250$ vertices may be faulty. The proof puts the vertices of $Q$ back one at a time. As an application, suppose that in a $57$-regular graph on $3250$ vertices some $71$ vertices meet every pair that breaks the rule. Then the graph is a Moore graph, or comes from one by a single edge swap, or at least $224$ of its vertices do not reach all others in two steps. All theorems are proved in Lean. They do not decide whether a Moore graph of degree $57$ exists.
+\end{abstract}
+
+\section{Results}
+A \emph{Moore graph} of degree $k$ and diameter two is a $k$-regular graph on $k^2+1$ vertices in which any two distinct vertices are adjacent or have exactly one common neighbour, but not both. Hoffman and Singleton proved that $k\in\{2,3,7,57\}$, and that the graph is unique for $k=2,3,7$ \cite{HS60}. No graph of degree $57$ is known, and none has been ruled out \cite{Dal19}.
+
+Let $G$ be any graph on $k^2+1$ vertices and $Q$ a set of vertices. We say that $G$ is \emph{right outside $Q$} if
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item every vertex outside $Q$ has degree $k$, and
+\item any two distinct vertices outside $Q$ are adjacent or have exactly one common neighbour, but not both.
+\end{itemize}
+The common neighbour may lie in $Q$. Nothing is assumed about two vertices of $Q$, or about a vertex of $Q$ and one outside.
+
+\begin{theorem}\label{main}
+Let $k\ge17$, let $G$ be a graph on $k^2+1$ vertices, and let $Q$ be a set of at most $(4k-1)/3$ vertices such that $G$ is right outside $Q$. Then there is a Moore graph of degree $k$ on the same vertices that has the same edges as $G$ except between vertices of $Q$.
+\end{theorem}
+
+\begin{corollary}\label{75}
+A Moore graph of degree $57$ exists if and only if there is a graph on $3250$ vertices that is right outside some $75$ vertices.
+\end{corollary}
+
+So $3175$ vertices that satisfy the rule are enough. At other degrees $k\ge17$ there is no Moore graph, and the theorem says that a graph on $k^2+1$ vertices is never right outside $(4k-1)/3$ vertices. Some lower bound on $k$ is needed: at degree $4$ there are graphs on $17$ vertices that are right outside $6=k+2$ vertices, and no Moore graph. To get one, take a root with four neighbours that have three further neighbours $(b,i)$ each, $1\le b\le4$, $i\in\mathbb Z_3$. Join $(1,i)$ to $(2,i)$, $(3,i)$ and $(4,i)$, and join $(2,i)$ to $(3,i+1)$ and $(4,i+2)$. Then let $Q$ consist of the six vertices $(3,i)$ and $(4,i)$.
+
+The theorem is about existence. Uniqueness is a different and easier question. Any $2k-3$ vertices that are erased from a Moore graph, $111$ at degree $57$, can be restored in only one way \cite{Eam27a}, and some sets of $657$ vertices can too \cite{Eam27c}. But a graph that looks like a Moore graph with erased vertices need not come from one.
+
+\medskip
+The second result is about graphs that nearly satisfy the rule everywhere. Let $G$ be $k$-regular on $k^2+1$ vertices. Call a pair of distinct vertices \emph{wrong} if it breaks the rule, and a vertex \emph{central} if it is in no wrong pair. In a $k$-regular graph on $k^2+1$ vertices this means that it reaches every other vertex in at most two steps. Let $b$ be the number of vertices that are not central. It is known that $b=0$ or $b\ge181$ at degree $57$ \cite{Eam27b}. If a Moore graph of degree $57$ exists, replacing two of its edges $pq$, $rs$ with no edge between $\{p,q\}$ and $\{r,s\}$ by $pr$ and $qs$ gives $b=222$.
+
+\begin{theorem}\label{near}
+Let $G$ be a $57$-regular graph on $3250$ vertices, and let $Q$ be a set of at most $71$ vertices that meets every wrong pair. Then one of the following holds.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] $b=0$, and $G$ is a Moore graph.
+\item[(b)] $b=222$, and $G$ comes from a Moore graph by replacing two edges as above.
+\item[(c)] $b\ge224$.
+\end{enumerate}
+\end{theorem}
+
+An earlier version needed $|Q|\le29$ \cite{Eam27b}. We do not know whether $181\le b\le221$ can occur. By Theorem~\ref{near}, in such a graph no $71$ vertices meet all wrong pairs. So it has at least $36$ wrong pairs no two of which share a vertex, since the vertices of a largest family of this kind meet every wrong pair.
+
+\begin{theorem}\label{count}
+Let $H$ be a Moore graph of degree $k$ and $G$ a $k$-regular graph on the same vertices. If exactly $s$ vertices have different neighbourhoods in $G$ and $H$, then $b\ge ks-\frac34s^2$ for $G$.
+\end{theorem}
+
+\subsection*{Related work}
+For finite projective planes there are several theorems of this kind. Davies shows that arrays without rectangles that have enough marks complete uniquely to a projective plane \cite{Dav26}, and Kim gives a criterion one step above the size of a plane \cite{Kim26}. For graphs without $4$-cycles on $q^2+q+1$ vertices, $q$ even and large, He, Ma and Yang show that enough edges force a subgraph of a polarity graph \cite{HMY19}. Metsch gives completion theorems for linear spaces \cite{Met91}. For Moore graphs we found no completion theorem of this form in a search of arXiv and of several smaller archives. That search cannot show that the result is new. Two earlier notes of this series contain special cases \cite{Eam27b}, or the converse question \cite{Eam27a,Eam27c}.
+
+\section{Putting one vertex back}
+Let $G$ be right outside $Q$, with adjacency matrix $A$. For $z\in Q$ let $o(z)$ be the number of neighbours of $z$ outside $Q$, and $e(z)=k-o(z)$, its missing degree, which could be negative. Let $B$ be the symmetric matrix obtained from $A$ by deleting all edges inside $Q$ and putting $e(z)$ on the diagonal at each $z\in Q$. All row sums of $B$ are $k$. Put
+\[N=B^2+B-(k-1)I-J,\]
+where $J$ is the all-ones matrix. For a Moore graph we would have $A^2+A-(k-1)I-J=0$. Write $u_z$ for the unit vector of a vertex $z$, and $\mathbf 1$ for the all-ones vector. Three facts are immediate. First, $NB=BN$ and $N\mathbf 1=0$. Secondly, $N(x,y)=0$ for $x,y\notin Q$. Thirdly, two distinct vertices $g,h\in Q$ have at most one common neighbour outside $Q$, since two such neighbours would have both $g$ and $h$ in common.
+
+Call $z\in Q$ \emph{ready} if there is a rational vector $\ell$ with $\ell(y)=0$ for $y\in Q$, such that
+\[(B\ell)(y)=\begin{cases}1&y=z\\0&y\in Q,\ y\ne z\end{cases}\qquad\text{and}\qquad n:=Bu_z-N\ell\ \text{ has integer entries.}\]
+The first condition says that $z$ alone is a combination of the neighbourhoods in $Q$ of outside vertices. If $H$ is a Moore graph as in Theorem~\ref{main}, then the row of $z$ in $H$ is exactly $n$. This is why we use this vector. For the proof we only need the following.
+
+\begin{proposition}\label{back}
+Let $G$ be right outside $Q$, where $Q$ may have any size, and let $z\in Q$ be ready. Then the edges between $z$ and $Q$ can be replaced so that the new graph is right outside $Q\setminus\{z\}$.
+\end{proposition}
+\begin{proof}
+Write $B\ell=u_z+p$. Then $p$ and $\ell$ vanish on $Q$, so $p^{\mathsf T}N\ell=\ell^{\mathsf T}N\ell=p^{\mathsf T}Np=0$ and $N\ell$, $Np$ vanish outside $Q$. We show
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(i)] $n(x)=A(z,x)$ for $x\notin Q$,
+\item[(ii)] $(Bn)(x)+n(x)=1$ for $x\notin Q$,
+\item[(iii)] $\sum_yn(y)=k$,
+\item[(iv)] $\sum_yn(y)^2+n(z)=k$.
+\end{enumerate}
+(i) holds since $N\ell$ vanishes outside $Q$, and (iii) since $\mathbf 1^{\mathsf T}N=0$. For (ii), $B^2+B=N+(k-1)I+J$ gives
+\[Bn+n=(N+(k-1)I+J)u_z-N(B\ell+\ell)=(k-1)u_z+\mathbf 1-Np-N\ell ,\]
+and at $x\notin Q$ this is $1$. For (iv), put $\nu=N(z,z)$, $\alpha=p^{\mathsf T}Nu_z$ and $\beta=\ell^{\mathsf T}Nu_z$. Since $N$ and $B$ commute, we have
+\begin{align*}
+\ell^{\mathsf T}NBu_z&=(u_z+p)^{\mathsf T}Nu_z=\nu+\alpha,\qquad \ell^{\mathsf T}NB\ell=\ell^{\mathsf T}N(u_z+p)=\beta,\\
+\ell^{\mathsf T}NB^2\ell&=(u_z+p)^{\mathsf T}N(u_z+p)=\nu+2\alpha .
+\end{align*}
+As $N^2=N(B^2+B-(k-1)I)$, it follows that $\ell^{\mathsf T}N^2\ell=\nu+2\alpha+\beta$. Therefore
+\begin{align*}
+n^{\mathsf T}n+n(z)&=(B^2+B)(z,z)-2\ell^{\mathsf T}NBu_z-\beta+\ell^{\mathsf T}N^2\ell\\
+&=(k+\nu)-2(\nu+\alpha)-\beta+(\nu+2\alpha+\beta)=k .
+\end{align*}
+
+Subtracting (iii) from (iv) gives $\sum_{y}n(y)(n(y)-1)+n(z)=0$. The terms with $y\ne z$ are at least $0$ because $n(y)$ is an integer, and the term with $y=z$ together with $n(z)$ is $n(z)^2$. So $n(z)=0$ and every $n(y)$ is $0$ or $1$. Join $z$ to exactly those $y\in Q$ with $n(y)=1$. By (i) the row of $z$ is then $n$, by (iii) its degree is $k$, and by (ii) the rule holds for $z$ and every $x\notin Q$. Nothing has changed for two vertices outside $Q$.
+\end{proof}
+
+If some vertex outside $Q$ has exactly one neighbour $z$ in $Q$, then $z$ is ready, with $\ell$ the unit vector of that outside vertex. In \cite{Eam27c} vertices that are singled out in this way, possibly only after others have come back, were used to show that a Moore graph with erased vertices can be restored in only one way. Proposition~\ref{back} shows that the same steps also build. There is no limit on the size of $Q$ for them. So Theorem~\ref{main} holds for every $Q$ from which at most $(4k-1)/3$ vertices are left after such steps.
+
+\section{If no vertex is ready}
+Theorem~\ref{main} follows from Proposition~\ref{back} by induction on $|Q|$, once we have the next statement. When $Q$ is empty, $G$ is a Moore graph.
+
+\begin{proposition}\label{ready}
+Let $k\ge17$, let $G$ be right outside $Q$, and $0<|Q|\le(4k-1)/3$. Then some vertex of $Q$ is ready.
+\end{proposition}
+
+Suppose that no vertex is ready. Write $|Q|=q=k+1+j$, so $3j+4\le k$, where $j$ may be negative. For $x\notin Q$ let $r(x)$ be the number of its neighbours in $Q$. Then $r(x)\ne1$ for all $x\notin Q$.
+
+\subsection{Counting}
+For $h\in Q$ let $t(h)$ be the number of other vertices of $Q$ that have no common outside neighbour with $h$. For $g\ne h$ in $Q$ the entry $N(g,h)$ is $0$ if $g$ and $h$ have a common outside neighbour and $-1$ if not, and $N(h,h)=e(h)^2$. Since $N\mathbf1=0$ and $N(x,y)=0$ for $x,y\notin Q$, the sum of $N$ over pairs $(x,h)$ with $x\notin Q$, $h\in Q$ is $0$. So the sum over $Q\times Q$ is $0$ as well, and
+\begin{equation}\label{et}
+\sum_{h\in Q}e(h)^2=\sum_{h\in Q}t(h).
+\end{equation}
+Let $w(h)$ be the sum of $r(x)-2\ge0$ over the outside neighbours $x$ of $h$. Different outside neighbours of $h$ lead to different vertices of $Q$, so $q-1-t(h)=\sum_x(r(x)-1)=o(h)+w(h)$. This means $t(h)=e(h)+j-w(h)$, and (\ref{et}) becomes
+\begin{equation}\label{key}
+\sum_{h\in Q}\bigl(e(h)(e(h)-1)+w(h)\bigr)=jq .
+\end{equation}
+All terms on the left are at least $0$. So $j\ge0$, and this already settles $|Q|\le k$.
+
+Call $g,h\in Q$ \emph{paired} if they are the only neighbours in $Q$ of some outside vertex. At least $o(h)-w(h)$ of the outside neighbours of $h$ have $r(x)=2$. So the number $m(h)$ of other vertices of $Q$ that are not paired with $h$ is at most $q-1-o(h)+w(h)=j+e(h)+w(h)$. Since $e\le e(e-1)+1$, (\ref{key}) gives
+\begin{equation}\label{unpaired}
+\sum_{h\in Q}m(h)\le(2j+1)q .
+\end{equation}
+
+\subsection{One large class}
+Let $\Lambda\subseteq\mathbb Z^Q$ be the set of integer combinations of the vectors $(A(y,x))_{y\in Q}$, $x\notin Q$. If $g$ and $h$ are paired, then $u_g+u_h\in\Lambda$. Call $g$ and $h$ equivalent if $u_g-u_h$ or $u_g+u_h$ is in $\Lambda$. This is an equivalence relation, and paired vertices are equivalent. So each $h$ is not paired with any vertex outside its class. By (\ref{unpaired}) some class $C$ contains all but $c\le2j+1$ vertices of $Q$.
+
+We claim that $2u_h\in\Lambda$ for every $h\in C$. If this holds for one $h\in C$, it holds for all. Suppose that it holds for none. Then for $g,h\in C$ exactly one of $u_g-u_h$ and $u_g+u_h$ is in $\Lambda$. So $C$ splits into two parts, of sizes $a$ and $a'$, such that $u_g-u_h\in\Lambda$ for $g,h$ in the same part. Two vertices of the same part are then not paired. Counting the vertices that are not paired with each vertex of $Q$, we get from (\ref{unpaired})
+\[a(a-1+c)+a'(a'-1+c)+c(a+a')\le(2j+1)q .\]
+With $m=a+a'=q-c$ the left side is at least $\frac12m^2+2cm-m=\frac12(q-c)(q+3c-2)$. As a function of $c$ this is concave, so on $0\le c\le2j+1$ it is smallest at an end. At $c=0$ it is $\frac12q(q-2)$, which is more than $(2j+1)q$ because $q-2=k+j-1>4j+2$. At $c=2j+1$ it is $\frac12(k-j)(k+7j+2)$. Twice its difference from $(2j+1)q$ is
+\[k^2+2jk-11j^2-8j-2\ \ge\ 4j^2+24j+14>0,\]
+since the left side grows with $k$ and $k\ge3j+4$. This is a contradiction.
+
+\subsection{A row with integer entries}
+Let $E$ be a positive integer with
+\begin{equation}\label{E}
+jq<(k-j)E(E+1)\quad\text{and}\quad jq<y(k+1-y)(k-y)\ \text{ and }\ y\le k\ \text{ for }1\le y\le4E+2 .
+\end{equation}
+For $k=57$ one can take $E=6$ for all $j\le17$. We show below that such an $E$ always exists.
+
+Since $|C|\ge q-(2j+1)=k-j$, (\ref{key}) and the first part of (\ref{E}) give some $h\in C$ with $e(h)\le E$. By the last section $2u_h\in\Lambda$. So there is a vector $\ell$ that vanishes on $Q$, has entries in $\frac12\mathbb Z$, and satisfies $B\ell=u_h$ on $Q$. Let $n=Bu_h-N\ell$. Properties (i) to (iv) hold for it, and $2n$ has integer entries. Let $Y$ be the set of $y$ for which $n(y)$ is not an integer. By (i), $Y\subseteq Q$. As $h$ is not ready, $Y$ is not empty.
+
+By (i) the outside vertices contribute $o(h)$ to the sum in (iv), so $\sum_{y\in Q}n(y)^2+n(h)=e(h)$. Each $y\in Y$ with $y\ne h$ contributes at least $\frac14$, and $n(h)^2+n(h)\ge-\frac14$, with at least $0$ if $h\notin Y$. Hence $|Y|\le4e(h)+2\le4E+2$.
+
+By (ii) every $x\notin Q$ satisfies $\sum_{y\sim x}n(y)+n(x)=1$, and $n(x)$ is an integer. So $x$ cannot have exactly one neighbour in $Y$. Thus each outside neighbour of a vertex $y\in Y$ has another neighbour in $Y$, and these are different for different outside neighbours. This gives $o(y)\le|Y|-1$ and $e(y)\ge k+1-|Y|$ for all $y\in Y$. By (\ref{key})
+\[|Y|\,(k+1-|Y|)(k-|Y|)\le\sum_{y\in Y}e(y)(e(y)-1)\le jq ,\]
+which contradicts the second part of (\ref{E}).
+
+\subsection{The choice of \texorpdfstring{$E$}{E}}
+We have $q\le(4k-1)/3$ and $j\le(k-4)/3$, so $jq<\frac49k^2$ and
+\[\frac{jq}{k-j}\le\frac{(4k-1)(k-4)}{3(2k+4)}<\frac{2k}3 .\]
+For $k\ge80$ let $E$ be the least integer above $\sqrt{2k/3}$. Then the first part of (\ref{E}) holds, and $4E+2\le4\sqrt{2k/3}+6\le k/2$. For $y=1$ the bound in the second part is $k(k-1)>\frac49k^2$. For $2\le y\le k/2$ it is at least $2(k/2)^2=\frac12k^2$. For $17\le k<80$ a finite check finds an $E\le8$ in each case. This proves Proposition~\ref{ready} and Theorem~\ref{main}.\qed
+
+\section{Graphs that are almost right}
+\begin{proof}[Proof of Theorem~\ref{count}]
+Let $S$ be the set of the $s$ vertices whose neighbourhoods differ. All differences are inside $S$. For $x\notin S$ let $r(x)$ be the number of its neighbours in $S$, which is the same in $G$ and $H$. For $h\in S$ let $d(h)$ be its degree inside $S$ in $H$. Every pair in $S$ is adjacent in $H$ or has one common neighbour, which is in $S$ or not. So
+\[\sum_{x\notin S}r(x)=\sum_{h\in S}(k-d(h)),\qquad \sum_{x\notin S}\binom{r(x)}2=\binom s2-\frac12\sum_{h\in S}d(h)-\sum_{h\in S}\binom{d(h)}2 .\]
+Since $r-\binom r2$ is $1$ for $r=1,2$ and at most $0$ for other $r\ge0$, the number of $x\notin S$ with $r(x)\in\{1,2\}$ is at least
+\[ks-\binom s2+\frac12\sum_{h\in S}\bigl(d(h)^2-2d(h)\bigr)\ \ge\ ks-\frac{s^2}2 .\]
+For $h\in S$ let $\delta_h\ne0$ be the difference of its rows in the adjacency matrices of $G$ and $H$. If $x\notin S$ is central in $G$, then it reaches every vertex in the same number of ways in both graphs, so the sum of $\delta_h$ over its neighbours $h\in S$ is $0$. Hence no central $x$ has $r(x)=1$, and if $r(x)=2$, its two neighbours $h,h'$ in $S$ satisfy $\delta_h=-\delta_{h'}$. Different $x$ give different pairs $\{h,h'\}$. No three vertices of $S$ have all three pairs of this kind, so by Mantel's theorem there are at most $s^2/4$ of them. So at least $ks-\frac12s^2-\frac14s^2$ vertices outside $S$ are not central.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{near}]
+The set $Q$ meets every wrong pair, so $G$ is right outside $Q$. By Theorem~\ref{main} there is a Moore graph $H$ that differs from $G$ only inside $Q$. Let $S$ and $s\le71$ be as in Theorem~\ref{count}. If $s=0$, then $G=H$. Otherwise each vertex of $S$ has lost a neighbour and gained one, and it is easy to see that $s\ge4$, with equality only if $G$ comes from $H$ by replacing two disjoint edges $pq$, $rs$ by $pr$ and $qs$, where $pr$ and $qs$ are not edges of $H$ \cite{Eam27b}.
+
+If $s\ge5$, then $b\ge57s-\frac34s^2$. This is concave in $s$ and equals $266.25$ both at $s=5$ and at $s=71$. So $b\ge267$.
+
+Let $s=4$. If there is no edge of $H$ between $\{p,q\}$ and $\{r,s\}$, then $b=4\cdot57-6=222$ \cite{Eam27b}. Otherwise let $ps$ be an edge of $H$, without loss of generality. It is the only one, since $H$ has no $4$-cycle. Now $q,p,s,r$ is a path in $H$, and $p,q,r,s$ have $55$, $56$, $56$ and $55$ neighbours outside $S$. Only the pair $q,r$ has a common neighbour outside $S$. So $221$ outside vertices have a neighbour in $S$, and $220$ of them have exactly one. These are not central, by the proof of Theorem~\ref{count}. The four vertices of $S$ are not central either. In $H$ each of them reaches at least $55$ vertices outside $S$ only through the neighbour that it has lost, and at most one of these is adjacent to its new neighbour. So $b\ge224$.
+\end{proof}
+
+\section{What stops at 75}
+For $|Q|=76$ and $k=57$ the count in Section~3.2 is exactly balanced. What is left over are two parts of $38$ vertices each. In this case one could look for outside vertices with three neighbours in one part, which would lead to entries in $\frac13\mathbb Z$. We have not worked this out. The last step of Section~3.3, already for $|Y|=1$, needs $jq<k(k-1)$, which for $k=57$ means $|Q|\le92$. So this proof will not go further than that without a new idea.
+
+\begin{question}
+What is the largest $m$ such that every graph on $3250$ vertices that is right outside some $m$ vertices can be completed to a Moore graph of degree $57$ in the sense of Theorem~\ref{main}?
+\end{question}
+
+If no Moore graph of degree $57$ exists, then no such graph is right outside $75$ vertices. If one could construct a graph that is right outside $75$ vertices, one would have a Moore graph.
+
+\section{What has been checked}
+Theorems~\ref{main}, \ref{near} and~\ref{count} and Proposition~\ref{back} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. They are \texttt{fill\_third}, \texttt{covered57}, \texttt{changed\_count} and \texttt{put\_back}. The case of $75$ vertices is \texttt{fill75}. The files assume no unproved statement and use only the three standard axioms of Lean. The finite check for $17\le k<80$ is done in the kernel of Lean. The statement about $36$ wrong pairs, the remarks on uniqueness and Section~5 are not in Lean. The program \texttt{check\_completing.py} checks the example of degree $4$ and the numbers in the text.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Dal19} C.~Dalf\'o, \href{https://doi.org/10.1016/j.laa.2018.12.035}{A survey on the missing Moore graph}, \emph{Linear Algebra Appl.} 569 (2019), 1--14.
+\bibitem{Dav26} J.~Davies, \href{https://hexagonmath.org/2612.04037}{Completing rectangle-free arrays to projective planes}, hexagonmath.org/2612.04037, 2026.
+\bibitem{Eam27a} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/erased-vertices}{Restoring erased vertices of a Moore graph}, Working Paper No.~27, 2027.
+\bibitem{Eam27b} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/central-vertices}{Central vertices in radial Moore graphs of radius two}, Working Paper No.~58, 2027.
+\bibitem{Eam27c} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/one-at-a-time}{Restoring a Moore graph one vertex at a time}, Working Paper No.~67, 2027.
+\bibitem{HMY19} J.~He, J.~Ma and T.~Yang, \href{https://arxiv.org/abs/1912.00986}{Some exact results on 4-cycles: stability and supersaturation}, arXiv:1912.00986, 2019.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Kim26} Y.~Kim, \href{https://hexagonmath.org/2612.10905}{The Zarankiewicz problem and regular completion at side $q^2+q+2$}, hexagonmath.org/2612.10905, 2026.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Met91} K.~Metsch, \href{https://doi.org/10.1007/BFb0083245}{Linear Spaces with Few Lines}, Lecture Notes in Mathematics 1490, Springer, 1991.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+\end{document}
