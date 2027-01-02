@@ -1,0 +1,14 @@
+import DiameterTwo.Product
+import DiameterTwo.Rates
+#print axioms Copies.primePow_bound
+#print axioms Copies.general_bound
+#print axioms Copies.card_le
+#print axioms Copies.primePow_regular
+#print axioms Copies.general_regular
+#print axioms Copies.copying_limit
+#print axioms Copies.product_bound
+#print axioms Copies.diameter_two_of_jia
+#print axioms Flags.every_diameter
+#print axioms Flags.every_bipartite
+#print axioms Flags.full_two_le
+#print axioms Flags.product_limit

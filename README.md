@@ -38,7 +38,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23 and 27, and Jack Eames clai
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29 and 30, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30 and 31, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -57,6 +57,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 28. A moving target in a Latin square | A target moves among the cells of an n × n Latin square. How many distances must you learn each round to find it? About n for almost every square, but only about 2n/3 for some. | [PDF](papers/latin-target/latin-target.pdf) · [Source and notes](papers/latin-target/) · [Lean proof of both main theorems](papers/telling-apart/lean/) |
 | 29. A graph on 400 vertices | Could a strongly regular graph with 400 vertices, 21 neighbours each, have a symmetry of order two? No, if the graph exists at all. We have not settled whether this is already known. | [PDF](papers/graph-400/graph-400.pdf) · [Source](papers/graph-400/) · [Lean proof](papers/graph-400/lean/) |
 | 30. Graphs whose edges are alike | Does every large distance-regular graph have a cycle through all vertices? Yes for each fixed diameter, and above 10⁷⁹ vertices when the diameter is three. Also for many graphs built from groups, assuming one recent theorem. | [PDF](papers/alike-edges/alike-edges.pdf) · [Source and checks](papers/alike-edges/) · [Lean proof of the main steps](papers/alike-edges/lean/) |
+| 31. Large graphs of small diameter | How many vertices can a graph have if each has at most Δ neighbours and any two are at most two steps apart? For every large Δ, at least Δ² − Δ^1.513. Also covers every other fixed number of steps. | [PDF](papers/large-graphs/large-graphs.pdf) · [Source and checks](papers/large-graphs/) · [Lean proof of most of it](papers/large-graphs/lean/) |
 
 ## A question to work on
 
