@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Random walks on graphs and coin tosses},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 64}
+\fancyhead[R]{\small\sffamily\color{ink}Random walks and coin tosses}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{d}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Random walks on graphs\\ and coin tosses\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this paper.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Start a simple random walk at a vertex of a graph of diameter $d$ and look at the distance from the start after $n$ steps. For Johnson graphs, halved cubes, Grassmann graphs, and bilinear forms graphs over fields with at least three elements, we prove that for every $n$ this distance has the same distribution as the number of heads in $d$ independent tosses of biased coins. The Johnson case concerns the urn model of Bernoulli and Laplace. For the Hamming graph $H(d,N)$ with $d\ge2$ the same is true exactly when $N\ge4d-1$. All these graphs have classical parameters $(d,b,\alpha,\beta)$, and the distance after only two steps shows why the number $1$ is the natural bound for $\alpha$. The first result has been proved in the proof assistant Lean.
+\end{abstract}
+
+\section{Results}
+
+Let $\Gamma$ be a finite connected graph of diameter $d$ in which every vertex has $k$ neighbours. Start at a vertex $u$ and move in every step to a uniformly random neighbour. Let $D_n$ be the distance from $u$ after $n$ steps. We say that $\Gamma$ has the \emph{coin property} if for every $u$ and every $n\ge0$ there are numbers $p_1,\dots,p_d\in[0,1]$ with
+\begin{equation}\label{eq:coin}
+\mathbb E\,y^{D_n}=\prod_{i=1}^d(1-p_i+p_iy).
+\end{equation}
+Then $D_n$ is distributed as the number of heads in $d$ independent tosses of coins with biases $p_i$. The biases depend on $n$. A polynomial with nonnegative coefficients and value $1$ at $y=1$ has the form \eqref{eq:coin} if and only if its degree is at most $d$ and all its zeros are real. So the coin property says that the generating function of $D_n$ has only real zeros for every $n$.
+
+Fix a real number $b\ge1$ and put $[i]=1+b+\dots+b^{i-1}$. A distance-regular graph of diameter $d$ has \emph{classical parameters} $(d,b,\alpha,\beta)$ if, for two vertices $u,v$ at distance $i$, the number of neighbours of $v$ at distance $i+1$ and $i-1$ from $u$ is
+\begin{equation}\label{eq:classical}
+b_i=([d]-[i])(\beta-\alpha[i]),\qquad c_i=[i](1+\alpha[i-1]),
+\end{equation}
+see \cite[Chapter~6]{BCN}. In particular $k=[d]\beta$. We always assume $\beta>\alpha[d-1]$, which only says that $b_i>0$ for $i<d$.
+
+\begin{theorem}\label{thm:main}
+Let $\Gamma$ have classical parameters $(d,b,\alpha,\beta)$ with $b\ge1$ and $\beta>\alpha[d-1]$. Then $\Gamma$ has the coin property in each of these cases:
+\begin{enumerate}
+\item[(a)] $\alpha\ge b$;
+\item[(b)] $\alpha=b-1$, $b\ge3$ and $b^d\le(b-2)(\beta+1)$.
+\end{enumerate}
+\end{theorem}
+
+Case (a) contains the Johnson graphs $(b=\alpha=1)$, the halved cubes $(b=1,\alpha=2)$, the Grassmann graphs $(b=\alpha=q)$, the half dual polar graphs $(b=q^2,\alpha=q^2+q)$, the Gosset graph $(b=1,\alpha=4)$ and the exceptional graphs $E_{7,7}(q)$ $(b=q^4,\alpha=q+q^2+q^3+q^4)$. Case (b) contains the bilinear forms graphs over fields with $q\ge3$ elements $(b=q)$, the alternating and quadratic forms graphs $(b=q^2)$ and the affine $E_6(q)$ graphs $(b=q^4)$. The parameters are quoted from \cite[Table~6.1]{BCN}.
+
+\emph{Urns.} Put $d$ black balls in one urn and $n-d$ white balls in another, with $n\ge2d$. In every step pick a random ball from each urn and exchange the two. This is the walk on the Johnson graph $J(n,d)$, and the model goes back to Bernoulli and Laplace. So after every number of exchanges, the number of white balls in the first urn is a sum of $d$ independent coin tosses.
+
+\emph{Matrices.} For $q\ge3$ and $d\le e$ let $M_n$ be the sum of $n$ independent, uniformly random $d\times e$ matrices of rank one over the field with $q$ elements. Then the rank of $M_n$ is a sum of $d$ independent coin tosses.
+
+\begin{theorem}\label{thm:hamming}
+Let $d\ge2$ and $N\ge2$. The Hamming graph $H(d,N)$ has the coin property if and only if $N\ge4d-1$.
+\end{theorem}
+
+In $H(d,N)$ the vertices are the words of length $d$ over $N$ letters, and one step changes one random letter. The theorem is not obvious even for large $N$, since the letters of the word are not independent: the total number of changes is fixed. If the changes came at random times, each letter would evolve on its own and \eqref{eq:coin} would hold for every $N$.
+
+\subsection*{Why $\alpha=1$ matters}
+
+Let $a_1=k-b_1-1$. After two steps the walk is back at the start, at distance $1$ or at distance $2$, with weights $1:a_1:b_1$. So the coin property requires
+\begin{equation}\label{eq:two}
+a_1^2\ge4b_1 .
+\end{equation}
+
+\begin{proposition}\label{prop:two}
+Let $d\ge2$. For classical parameters,
+\[a_1^2-4b_1=\bigl(\beta-1-\alpha b[d-1]\bigr)^2+4b[d-1]\,(\alpha-1)\,\beta .\]
+So \eqref{eq:two} holds for all $\beta$ if $\alpha\ge1$. If $0\le\alpha<1$, it fails for $\beta=1+\alpha b[d-1]$.
+\end{proposition}
+
+\begin{proof}
+From \eqref{eq:classical}, $b_1=b[d-1](\beta-\alpha)$ and $a_1=\beta-1+\alpha b[d-1]$. Expand.
+\end{proof}
+
+So a condition on $\alpha$ and $b$ alone that forces the coin property must include $\alpha\ge1$. All graphs in Theorem~\ref{thm:main} satisfy it. Hamming graphs and dual polar graphs have $\alpha=0$, and for them the size of $\beta$ decides. For Hamming graphs, where $\beta=N-1$, condition \eqref{eq:two} is equivalent to $N\ge4d-1$, and Theorem~\ref{thm:hamming} says that it is also sufficient.
+
+\begin{corollary}\label{cor:polar}
+Dual polar graphs of diameter $d\ge3$ do not have the coin property.
+\end{corollary}
+
+\begin{proof}
+Here $\alpha=0$, $b=q$ and $\beta=q^e$ with $0\le e\le2$. Thus $(\beta-1)^2<\beta^2\le q^2\beta<4q(q+1)\beta\le4b[d-1]\beta$, and \eqref{eq:two} fails.
+\end{proof}
+
+\begin{question}\label{q:one}
+Do classical parameters with $b\ge1$ and $\alpha\ge1$ always give the coin property?
+\end{question}
+
+Among the known families with classical parameters, $b\ge1$ and $\alpha\ge1$, the only one not covered by Theorem~\ref{thm:main} is that of the bilinear forms graphs over the field with two elements $(b=2,\alpha=1)$. We tested Question~\ref{q:one} by exact computation for the first 16 steps, with 1,364 choices of parameters, $d\le6$ and $\alpha$ between $1$ and $b$, many of them close to equality in \eqref{eq:two}. All zeros were real. Our method of proof does not reach this range. It uses a gap between the zeros, and for square matrices over the field with two elements the polynomial after two steps has a double zero.
+
+For distance-regular graphs in general, \eqref{eq:two} is necessary but not sufficient. The generalised hexagon with parameters $(7,1)$ satisfies it, and \eqref{eq:coin} fails after three steps.
+
+\subsection*{What is known}
+
+The coin tosses in the Johnson case are known if the exchanges happen at the times of a Poisson process. This follows from the theorem of Borcea, Br\"and\'en and Liggett \cite{BBL} on the symmetric exclusion process. Passing from random times to a fixed number of steps is not automatic, as Hamming graphs with small $N$ show. Liggett and Vandenberg-Rodes \cite{LV} determine the birth and death chains on $\{0,1,2,\dots\}$ in continuous time that preserve real zeros. Their result concerns chains with infinitely many states and does not include the chains here. The speed of convergence of these walks has been studied in detail \cite{DS,Bel}. As $n\to\infty$ and if the walk converges, Theorem~\ref{thm:main} gives coin tosses for the distance to a random vertex. Working paper 55 proves this for all $b\ge1$ and $\alpha\ge0$ \cite{E55}. We searched several collections of papers and preprints for Theorems~\ref{thm:main} and~\ref{thm:hamming} and found neither. This does not show that they are new.
+
+\section{The step}
+
+Write a distribution on the distances, up to a factor, as a polynomial $f(y)=\sum_{i\le d}f_iy^i$. One step replaces $f$ by $Tf$, where
+\[T y^i=b_iy^{i+1}+(k-b_i-c_i)y^i+c_iy^{i-1},\]
+and $\mathbb E\,y^{D_n}=k^{-n}\,T^n1$. Let $(Nf)(y)=\sum[i]f_iy^i$. For $b>1$ we have $(b-1)Nf(y)=f(by)-f(y)$, and for $b=1$ we have $Nf=yf'$.
+
+\begin{definition}
+Let $\mathcal C$ be the set of nonzero polynomials of degree at most $d$ with nonnegative coefficients, whose zeros are all real and such that $|\xi'|\ge b|\xi|$ for any two nonzero zeros $\xi,\xi'$ with $|\xi'|\ge|\xi|$, counted with multiplicity.
+\end{definition}
+
+For $b=1$ this only says that the zeros are real. We show that $T$ maps $\mathcal C$ to itself under the conditions of Theorem~\ref{thm:main}. As $1\in\mathcal C$, the theorem follows. The set $\mathcal C$ together with $0$ is closed, and polynomials of degree $d$ whose zeros satisfy
+\[0>\xi_1>\xi_2>\dots>\xi_d,\qquad|\xi_{i+1}|>b|\xi_i|\]
+are dense in it. So let $f$ be of this kind, with $f(0)>0$. Put
+\[G(y)=[d]\,y\,f(y)+(1-y)\,(Nf)(y).\]
+At $\xi_i$ the first term vanishes and $(Nf)(\xi_i)$ has the sign $(-1)^i$. For $b>1$ this holds because $(b-1)Nf(\xi_i)=f(b\xi_i)$ and $b\xi_i$ lies between $\xi_{i+1}$ and $\xi_i$. So $G$ has a zero $\eta_i$ in each interval $(\xi_{i+1},\xi_i)$, for $1\le i<d$, and $f(\eta_i)$ has the sign $(-1)^i$.
+
+\begin{proposition}\label{prop:signs}
+Under the conditions of Theorem~\ref{thm:main}, both $Tf(\eta_i)$ and $Tf(\eta_i/b)$ have the same sign as $f(\eta_i)$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Proposition~\ref{prop:signs}]
+We have $Tf(0)=c_1f_1>0$, and the coefficient of $y^d$ in $Tf$ is $b_{d-1}f_{d-1}+(k-c_d)f_d>0$. So $Tf$ has the signs $+,-,+,\dots$ at $0,\eta_1,\dots,\eta_{d-1}$ and far to the left. This gives $d$ sign changes, hence $d$ real zeros $\rho_1>\dots>\rho_d$ with $\rho_1<0$, and $\eta_i$ separates $\rho_i$ from $\rho_{i+1}$.
+
+It remains to check the gaps for $b>1$. We show $|\rho_i|<|\eta_i|/b$ by induction on $i$. We know $|\eta_i|/b>|\eta_{i-1}|/b>|\rho_{i-1}|$, where for $i=1$ there is nothing to say. Also $|\eta_i|/b<|\rho_{i+1}|$. So the number of zeros between $\eta_i/b$ and $0$ is $i-1$ or $i$. As $Tf(\eta_i/b)$ has the sign $(-1)^i$, it is $i$. Hence $|\rho_{i+1}|>|\eta_i|>b|\rho_i|$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{prop:signs}}
+
+Let $\eta=\eta_m=-r$ with $r>0$.
+
+\subsection{The case $b=1$}
+
+Write $f=c\prod_i(1-t_i+t_iy)$ with $0<t_i<1$, and let $z_i=1-t_i+t_i\eta$. A direct calculation shows that $G(\eta)=0$ means $\sum_i1/z_i=0$, and that then
+\[Tf(\eta)=\Bigl(\alpha r\sum_i\frac1{z_i^2}-d\Bigr)f(\eta).\]
+Each $z_i$ lies strictly between $-r$ and $1$, so $(z_i-1)(z_i+r)<0$. After division by $z_i^2$ this reads $r/z_i^2>1+(r-1)/z_i$. The sum over $i$ gives $r\sum1/z_i^2>d$. As $\alpha\ge1$, the factor is positive.
+
+\subsection{Ratios for $b>1$}
+
+Let $x_i=|\xi_i|/r$, and let
+\[\rho_i=\frac{x_i-b}{x_i-1},\qquad \lambda=\frac{f(b\eta)}{f(\eta)}=\prod_i\rho_i .\]
+Here $x_1<\dots<x_m<1<x_{m+1}<\dots<x_d$. We call the first $m\ge1$ zeros \emph{near} and the others \emph{far}. Near zeros have $\rho_i>b$ and far ones have $\rho_i<1$. Let $X=b^d$. The equation $G(\eta)=0$ becomes
+\begin{equation}\label{eq:lambda}
+(1+r)(\lambda-1)=(X-1)\,r ,
+\end{equation}
+so $\lambda>1$. Since $x_{m+2}>bx_{m+1}>b$, the only ratio that could be $\le0$ is $\rho_{m+1}$. As the product is positive, all $\rho_i$ are positive and $x_{m+1}>b$. It follows that $x_{m+j}>b^j$ for $j\ge1$. Each factor of $f$ is linear in $y$, so
+\[\Pi:=\frac{f(b^2\eta)}{f(\eta)}=\prod_i\bigl((b+1)\rho_i-b\bigr),\qquad \nu:=\frac{f(\eta/b)}{f(\eta)}=\prod_i\frac{b+1-\rho_i}b .\]
+In each product at most one factor is $\le0$. In the first it can only be the one with $i=m+1$, in the second the one with $i=m$.
+
+\begin{lemma}\label{lem:prod}
+\begin{enumerate}
+\item[(i)] $\Pi\le\lambda^2$ and $\nu\lambda\le1$.
+\item[(ii)] If $b\ge3$ and $\lambda\le b^2/(2b-1)$, then $\Pi\le\lambda$.
+\item[(iii)] If $\lambda\le b$, then $\nu\le\dfrac{b^2+b-\lambda}{b(b^2-1)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $\Pi\le0$ or $\nu\le0$, the statements about it are clear. So we may assume that all factors are positive.
+
+(i) We have $(\rho_i-1)(\rho_i-b)>0$. This gives $(b+1)\rho_i-b<\rho_i^2$ and $(b+1-\rho_i)\rho_i<b$.
+
+(ii) Let $p$ be the product of the near $\rho_i$ and $q$ that of the far ones. Then $p\ge b$, $q\le1$ and $q\le\lambda/b$. The near factors of $\Pi$ have a product of at most $p^2$. For $0<\rho<1$ we have $((b+1)\rho-b)(\rho+b(1-\rho))\le\rho^2$, since the difference is $b^2(1-\rho)^2$. The product of the numbers $\rho_i+b(1-\rho_i)$ over the far zeros is at least $q+b(1-q)$, by induction. So $\Pi\le p^2q^2/(q+b(1-q))$. This is at most $\lambda=pq$ if $\lambda\le b-(b-1)q$. By $q\le\lambda/b$ the last condition follows from $\lambda(2b-1)\le b^2$.
+
+(iii) By (i) the near factors of $\nu$ have a product of at most $1/p$. The factor of a far zero is $(x_i-1/b)/(x_i-1)$, which decreases in $x_i$. For $j\ge2$ we have $x_{m+j}>b^j$, and the bounds telescope:
+\[\prod_{j=2}^n\frac{b^{j+1}-1}{b\,(b^j-1)}=\frac{b^{n+1}-1}{b^{n-1}(b^2-1)}<\frac{b^2}{b^2-1}.\]
+The factor of $x_{m+1}$ is at most $(b+1-q)/b$, since $\rho_{m+1}\ge q$. Hence
+\[\nu\le\frac{b\,(b+1-q)}{p\,(b^2-1)},\]
+also if there are no far zeros, when $q=1$. Finally
+\[p\,(b^2+b-pq)-b^2(b+1-q)=(p-b)(b^2+b-pq-bq)\ge0,\]
+because $pq=\lambda\le b$ and $q\le1$.
+\end{proof}
+
+\subsection{The sign at $\eta$}
+
+We write $N^2f$ and $Nf$ in terms of $f(y),f(by),f(b^2y)$, insert $y=\eta=-r$ and use \eqref{eq:lambda}. The result is
+\begin{equation}\label{eq:sign1}
+-\frac{b(b-1)^2r}{1+r}\cdot\frac{Tf(\eta)}{f(\eta)}=-b\alpha(1+r)(\lambda-1)^2-(\alpha-b)(b-1)(\lambda-1)+\alpha(1+br)(\Pi-2\lambda+1).
+\end{equation}
+We need that the right side is negative. The number $\beta$ has dropped out.
+
+Let $\alpha\ge b$. By $\Pi\le\lambda^2$ the last term is at most $\alpha(1+br)(\lambda-1)^2$. So the right side is at most $-\alpha(b-1)(\lambda-1)^2<0$.
+
+Let $\alpha=b-1\ge2$. Divide the right side by $b-1$. If $\lambda\le b^2/(2b-1)$, then $\Pi-2\lambda+1\le-(\lambda-1)$ by Lemma~\ref{lem:prod}(ii), and we get at most $-b(1+r)(\lambda-1)^2-br(\lambda-1)<0$. Otherwise $\Pi\le\lambda^2$ gives at most $(\lambda-1)\bigl(1-(b-1)(\lambda-1)\bigr)$. This is negative for $\lambda>b/(b-1)$, and $b^2/(2b-1)\ge b/(b-1)$ since $b^2-3b+1\ge0$.
+
+\subsection{The sign at $\eta/b$}
+
+In the same way, $Tf(\eta/b)/f(\eta)$ is of the form $A\nu+B$, where $A$ and $B$ do not depend on $\nu$.
+
+Let $\alpha\ge b$. Then $A<0$. By Lemma~\ref{lem:prod}(i) it is enough to prove $A+\lambda B>0$, and \eqref{eq:lambda} gives
+\[A+\lambda B=\frac{[d]\,\bigl(b(\alpha-b)+r(\alpha-b)+(b-1)\beta r\bigr)}{b\,(1+r)}>0.\]
+
+Let $\alpha=b-1\ge2$, and put $S=\beta+1$. Then
+\[b(b-1)\frac{Tf(\eta/b)}{f(\eta)}=S(b+r)-\nu\bigl(SXr+Sb+(X-1)b\bigr),\]
+and we assume $X\le(b-2)S$. Let $\kappa=(b-2)(1-1/X)$. Then $X-1\le\kappa S$, and it suffices to show
+\begin{equation}\label{eq:last}
+\nu\,(Xr+b+\kappa b)<b+r .
+\end{equation}
+By \eqref{eq:lambda} we have $Xr=\lambda(1+r)-1$.
+
+If $\lambda\ge b$, we use $\nu\le1/\lambda$. Then \eqref{eq:last} follows from $\lambda(1+r)-1+b+\kappa b<\lambda(b+r)$, that is, from $b+\kappa b-1<\lambda(b-1)$. This holds because $\kappa<b-2$ and $b^2-b-1<b(b-1)$.
+
+If $\lambda\le b$, we use Lemma~\ref{lem:prod}(iii). Let $L=b^2+b-\lambda$. Two elementary estimates hold for $1\le\lambda\le b$:
+\[L\,(\lambda-1+b^2-b)\le b^2(b^2-1),\qquad L\lambda\le b^3 .\]
+The differences are $(b-\lambda)(b+1-\lambda)$ and $(b-\lambda)(b^2-\lambda)$. Since $Xr+b+\kappa b=\lambda-1+b^2-b+\lambda r-(b-2)b/X$, we get
+\[L\,(Xr+b+\kappa b)\le b(b^2-1)(b+r)+br-\frac{L\,(b-2)\,b}X .\]
+It remains to see that $Xr<L(b-2)$. The sign changes of $f$ leave room for a zero $\eta$ only if $d\ge2$, so $X\ge b^2$. Then \eqref{eq:lambda} gives $r\le(b-1)/(X-b)\le1/b$, and $Xr=\lambda-1+\lambda r\le b$. On the other hand $L(b-2)\ge b^2$. This proves \eqref{eq:last} and with it Theorem~\ref{thm:main}.\qed
+
+\section{Hamming graphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hamming}]
+Here $b=1$, $\alpha=0$ and $\beta=N-1$. Condition \eqref{eq:two} is $(N-2)^2\ge4(d-1)(N-1)$, or $N^2-4dN+4d\ge0$. Since $2d-2<2\sqrt{d^2-d}<2d-1$, this means $N\ge4d-1$ or $N\le2d-2\sqrt{d^2-d}<2$. So $N\ge4d-1$ is necessary.
+
+Put $\beta=N-1$ and $\theta_j=d\beta-jN$. The polynomials $(1+\beta y)^{d-j}(1-y)^j$ are eigenvectors of $T$ with eigenvalues $\theta_j$. With $w=\beta(1-y)/(1+\beta y)$ we get
+\[T^n1=\frac{(1+\beta y)^d}{N^d}\,P_n(w),\qquad P_n(w)=\sum_{j=0}^d\binom dj\theta_j^n\,w^j ,\]
+since for $n=0$ the right side is $1$. The map $y\mapsto w$ is a M\"obius transformation with real coefficients. So $T^n1$ has only real zeros if and only if $P_n$ has, where both are regarded as polynomials of formal degree $d$ and $\infty$ counts as real.
+
+We use the composition theorem of Schur and Szeg\H{o} \cite[\S16]{Marden}: if $\sum\binom djA_jw^j$ has only real zeros and $\sum\binom djB_jw^j$ has only real zeros of the same sign, then $\sum\binom djA_jB_jw^j$ has only real zeros. Zeros at $0$ and $\infty$ are allowed, by continuity.
+
+Let $N\ge4d-1$. Then $T^21$ has only real zeros, so $P_2$ has. Its coefficients are nonnegative, so no zero is positive. Composing with $P_2$ again and again shows that all $P_{2m}$ have only real zeros, and none is positive. Finally $P_1(w)=d\,(1+w)^{d-1}(\beta-w)$ has only real zeros. Composing it with $P_{2m}$ gives $P_{2m+1}$.
+\end{proof}
+
+The same argument shows, for any $d\ge2$ and $N$, that real zeros after two steps imply real zeros after any number of steps.
+
+\begin{remark}
+We do not know how far this extends. For the 936 sets of parameters of strongly regular graphs with integral eigenvalues and fewer than 400 vertices that satisfy \eqref{eq:two} and the usual divisibility conditions, all zeros were real in the first 14 steps. The same held in the first 20 steps for the dual polar graphs of diameter $2$ with $e=2$ and $q=5,7,8,9,16,25,49$. For $q\le4$ these graphs fail \eqref{eq:two}.
+\end{remark}
+
+\section{How the results were checked}
+
+Theorem~\ref{thm:main} is proved in Lean~4 \cite{Lean} with the library mathlib \cite{Mathlib}, using only its standard axioms. The statements are called \texttt{walk\_coins} for $b=1$ and \texttt{walk\_coins\_q} for $b>1$. The Lean proof follows the text. It starts from the definition of the graph by the numbers \eqref{eq:classical} and counts walks with powers of the adjacency matrix. That the families named after the theorem have classical parameters is quoted and is not part of the Lean proof. Theorem~\ref{thm:hamming} and Proposition~\ref{prop:two} are proved by hand. We compared Theorem~\ref{thm:hamming} with exact computations for $d\le8$, $N\le4d+2$ and up to 10 steps, and the bounds of Lemma~\ref{lem:prod} with numerical values at 4,402 zeros of $G$. Only AI has read the proofs by hand.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{Bel} E.~D. Belsley, \href{https://doi.org/10.1007/s004400050198}{Rates of convergence of random walk on distance regular graphs}, \emph{Probab. Theory Related Fields} 112 (1998), 493--533.
+\bibitem{BBL} J.~Borcea, P.~Br\"and\'en and T.~M. Liggett, \href{https://arxiv.org/abs/0707.2340}{Negative dependence and the geometry of polynomials}, \emph{J. Amer. Math. Soc.} 22 (2009), 521--567.
+\bibitem{BCN} A.~E. Brouwer, A.~M. Cohen and A.~Neumaier, \emph{Distance-Regular Graphs}, Springer, Berlin, 1989.
+\bibitem{DS} P.~Diaconis and M.~Shahshahani, Time to reach stationarity in the Bernoulli--Laplace diffusion model, \emph{SIAM J. Math. Anal.} 18 (1987), 208--218.
+\bibitem{E55} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/distance-powers}{Powers of the distance in graphs with classical parameters}, working paper 55, 2027. AI-generated.
+\bibitem{LV} T.~M. Liggett and A.~Vandenberg-Rodes, \href{https://arxiv.org/abs/1009.4899}{Stability on $\{0,1,2,\dots\}^S$: birth-death chains and particle systems}, arXiv 1009.4899, 2011.
+\bibitem{Marden} M.~Marden, \emph{Geometry of Polynomials}, 2nd ed., American Mathematical Society, Providence, 1966.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+\end{document}
