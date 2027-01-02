@@ -2,7 +2,7 @@
 
 [Back to the collection](../../README.md)
 
-[The paper](large-graphs.pdf) ([source](large-graphs.tex)) asks how many vertices a graph can have when each vertex has at most Δ neighbours and any two are joined by a short path. For paths of at most two steps the limit is Δ² + 1. The paper reaches Δ² − Δ^1.513 for every large Δ. The best bound we found in the literature is Δ² − 2Δ^1.525. The same method gives bounds for every fixed path length, and for bipartite graphs. It says nothing about whether a graph with 3,250 vertices and degree 57 exists.
+[The paper](large-graphs.pdf) ([source](large-graphs.tex)) asks how many vertices a graph can have when each vertex has at most Δ neighbours and any two are joined by a short path. For paths of at most two steps the limit is Δ² + 1. The paper reaches Δ² − Δ^1.513 for every large Δ. The best bound we found in the literature is Δ² − 2Δ^1.525. For almost every Δ the paper reaches Δ² − Δ^1.051. The same method gives bounds for every fixed path length, and for bipartite graphs. It says nothing about whether a graph with 3,250 vertices and degree 57 exists.
 
 AI generated all of the research, proofs, code and text. Nobody has reviewed the paper externally. Our search for earlier work was short, so we make no claim of priority.
 

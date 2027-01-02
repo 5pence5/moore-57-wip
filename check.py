@@ -66,6 +66,7 @@ CHECKS = {
     ),
     "four-hundred": ("papers/graph-400/check_parameters.py",),
     "balance": ("papers/balanced-colourings/check_balance.py",),
+    "branches": ("papers/kept-branches/check_branches.py",),
 }
 
 

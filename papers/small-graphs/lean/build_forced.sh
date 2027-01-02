@@ -6,5 +6,5 @@ lake build PetersenParity.Forced.Seeds PetersenParity.Forced.Table13 PetersenPar
 files() { ls PetersenParity/Forced | sed -n "s/^\($1_[0-9]*\)\.lean\$/PetersenParity.Forced.\1/p"; }
 files 'Run1[36]' | xargs -P2 -n1 lake build
 files Steps14 | xargs -n1 lake build
-lake build PetersenParity.Forced.Final PetersenParity.Forced.Final14
+lake build PetersenParity.Forced.Final PetersenParity.Forced.Final14 PetersenParity.Forced.Large
 lake env lean CheckForced.lean

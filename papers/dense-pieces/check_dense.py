@@ -21,10 +21,10 @@ for name, es in graphs.items():
 good = [k for k in range(5, 200) if (k - 1) ** 2 * (k - 2) * (k - 5) > k**3]
 assert good == list(range(7, 200))
 print("the inequality for Moore graphs fails to hold exactly from degree 7 on")
-# Theorem 1.5: every proper part T of the eight inner places meets at least 2|T| edges of the pattern
+# Theorem 1.6: every proper part T of the eight inner places meets at least 2|T| edges of the pattern
 P = [(0, 2), (2, 3), (3, 1), (0, 4), (4, 5), (5, 1), (0, 6), (6, 7), (7, 1)] + [(i, i + 6) for i in range(2, 8)]
 assert all(sum((1 << a | 1 << b) & T > 0 for a, b in P) >= 2 * bin(T).count("1") for T in range(255))
-print("the pattern of Theorem 1.5 is balanced")
+print("the pattern of Theorem 1.6 is balanced")
 for h, m, c in ((6, 3, 1.76), (4, 2, 1.31)):
     assert c**h < factorial(h - 1) / (2 * (m - 1)) < (c + 0.02) ** h
 print("constants 1.76 and 1.31 agree with the formula")

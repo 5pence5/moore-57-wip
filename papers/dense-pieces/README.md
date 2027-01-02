@@ -1,6 +1,6 @@
 # Programs for paper 23
 
-[Small dense pieces in graphs near the Moore bound](dense-pieces.pdf). AI wrote all of the programs. [`lean/`](lean/) has formal proofs of all seven theorems.
+[Small dense pieces in graphs near the Moore bound](dense-pieces.pdf). AI wrote all of the programs. [`lean/`](lean/) has formal proofs of all eight theorems.
 
 | Program | What it does | Needs |
 |---|---|---|

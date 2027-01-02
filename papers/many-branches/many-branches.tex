@@ -87,6 +87,7 @@ Let $q=p^a$ be a prime power with $q\ge2p(p+1)$, let $e\ge6$ and $t\le q/(2p)$. 
 \begin{enumerate}
 \item[(a)] Let $q=p^a$ be a prime power with $a\ge2$ and $q\ne4$. Then for every $t\le q$ there is a $t$-branch partial graph of degree $q^8+1$.
 \item[(b)] Let $t\ge3$ and $k>2^{54t+105}$. Then there is a $t$-branch partial graph of degree $k$.
+\item[(c)] Let $t\ge3$ and $k>2^{51}\max(t+2,2^{512})^{1131}$. Then there is a $t$-branch partial graph of degree $k$.
 \end{enumerate}
 \end{theorem}
 
@@ -323,6 +324,8 @@ With Theorem \ref{thm:fifth} for $Q_1$ and the exponent $4.2665$ in the sieve, t
 \section{What has been checked}\label{sec:checks}
 
 Theorem \ref{thm:lean} has been proved in Lean 4 with Mathlib, as a statement about graphs, with no assumption beyond Lean's three standard axioms. The Lean definition of a partial graph is the one used for the formal proof of the three-branch theorem of \cite{E12}. The proof follows Sections \ref{sec:rows}--\ref{sec:tokens} and \ref{sec:join}, but takes explicit vectors of $K^6$ for the free vectors of the matchings and for the deleted classes, and chooses the others one at a time. Lemma \ref{lem:join} is also proved there. So is a version of Theorem \ref{thm:every} that assumes the sieve: if $z^b$ consecutive integers are enough in the sieve, then there are $t$-branch partial graphs of every degree $k>2^{51}(t+2)^{3b+48}$. Without that assumption the Chinese remainder theorem serves as the sieve, and this gives Theorem \ref{thm:lean}(b).
+
+For part (c), Lean also proves an elementary sieve with $b=361$: for $z\ge2^{512}$, among any $z^{361}$ consecutive integers one avoids two given classes modulo each prime below $z$ and one class modulo $2$. Split the primes below $z$ into ranges according to the value of $\lfloor\log_2\log_2p\rfloor$. By the bound $\prod_{p\le x}p\le4^x$, the sum of $2/p$ over each range is at most $8$. In each range, cut inclusion--exclusion after the sets of $2r$ primes, with $r$ larger for the ranges of small primes. Multiply over the ranges, and count each product in the interval by the Chinese remainder theorem. This is a form of Brun's pure sieve. So part (c) gives $t\ge ck^{1/1131}$ at every large degree with nothing assumed. The exponent $1/40$ of Theorem \ref{thm:every} uses the sharper sieve of \cite{DH08} and is proved by hand only.
 
 Theorems \ref{thm:every}, \ref{thm:fifth} and \ref{thm:main} themselves have been proved by hand only. A Python program carries out the constructions of Sections \ref{sec:tokens} and \ref{sec:fifth} for small $t$ and $q$, in characteristic $2$ and $3$, and compares the covered pairs in all changed classes with the target. A second program carries out Lemma \ref{lem:join} for $t=3$.
 
