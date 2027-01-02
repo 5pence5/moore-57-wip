@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Coverings with the smallest new eigenvalues},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 49}
+\fancyhead[R]{\small\sffamily\color{ink}Smallest new eigenvalues}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Coverings with the smallest new eigenvalues\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this paper.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+A covering of a finite graph keeps all eigenvalues of the graph and adds new ones. If the graph has no short cycles, the new eigenvalues cannot all be small. We study the coverings that reach the limit. For a regular graph of degree $k\ge3$ with no cycle shorter than $2m-1$, the limit can be reached only for $m\le4$, and for $m=4$ only if $k$ is one of the numbers $3,16,105,715,\dots$ given by a product of two Fibonacci numbers. For $m=3$ it is reached for every degree. For degree three there are exactly six such coverings, among them the dodecahedron over the Petersen graph and the Foster graph over Tutte's $8$-cage. All of these statements have been proved in the proof assistant Lean. We also treat bipartite graphs with two different degrees, and we describe all examples with $m=3$ and lines of three points by root systems. Finally, we correct a published list of the cubic signed graphs with three eigenvalues. It misses two graphs.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+
+Let $G$ be a finite simple graph. A \emph{covering} $H\to G$ with $r\ge2$ sheets is a map of graphs that sends the neighbours of each vertex $x$ of $H$ one to one onto the neighbours of its image, and under which every vertex of $G$ has $r$ preimages. The preimages of one vertex form a \emph{fibre}. Every eigenvector of $G$ lifts to $H$, so $H$ has all eigenvalues of $G$. The other eigenvalues of $H$ are the \emph{new} ones. They have eigenvectors whose sum over each fibre is zero, and there are $(r-1)|G|$ of them with multiplicity.
+
+A covering with two sheets is the same as a choice of a sign for each edge. The new eigenvalues are then the eigenvalues of the signed adjacency matrix. Changing all signs at a vertex, called \emph{switching}, gives the same covering.
+
+Let $G$ be regular of degree $k\ge3$ and put $q=k-1$. Define polynomials by
+\[F_0=1,\quad F_1=x,\quad F_2=x^2-k,\quad F_{j+1}=xF_j-qF_{j-1}\ (j\ge2),\]
+and let $\theta_m$ be the largest root of $F_m$. The first values are
+\[\theta_2^2=k,\qquad \theta_3^2=2k-1,\qquad \theta_4^2=\tfrac12\bigl(3k-2+\sqrt{5k^2-8k+4}\bigr),\]
+and $\theta_m$ increases to $2\sqrt q$.
+
+\begin{theorem}[the limit]\label{thm:floor}
+Let $G$ have no cycle shorter than $2m-1$. Then every covering of $G$ has a new eigenvalue $\lambda$ with $|\lambda|\ge\theta_m$. If no new eigenvalue exceeds $\theta_m$ in absolute value, then all of them are roots of $F_m$.
+\end{theorem}
+
+We say that a covering is \emph{extremal at level $m$} if $G$ has no cycle shorter than $2m-1$ and every new eigenvalue satisfies $|\lambda|\le\theta_m$.
+
+\begin{theorem}[levels]\label{thm:levels}
+Let $k\ge3$. An extremal covering has level at most $4$. If the level is $4$, then $5k^2-8k+4$ is a square, equivalently $k=f_{2i-1}f_{2i+2}$ for some $i\ge1$, where $f_1=f_2=1,f_3=2,\dots$ are the Fibonacci numbers.
+\end{theorem}
+
+The degrees allowed at level $4$ are $3,16,105,715,\dots$. Degree $3$ occurs. We do not know about the others.
+
+\begin{theorem}[level three]\label{thm:three}
+Every degree $k\ge3$ has an extremal covering of level $3$. There is one with two sheets over a bipartite graph with $\binom{2k-1}{k}$ vertices on each side. If $2k-1$ is a prime power, there is one with $(k-1)(2k-1)$ vertices on each side.
+\end{theorem}
+
+\begin{theorem}[degree three]\label{thm:six}
+Up to isomorphism there are exactly six extremal coverings of connected cubic graphs:
+\begin{center}\small
+\begin{tabular}{@{}cllcl@{}}
+\toprule
+level & graph & covering & sheets & new eigenvalues\\
+\midrule
+2 & cube (8) & M\"obius--Kantor graph (16) & 2 & $\pm\sqrt3$\\
+2 & $K_{3,3}$ (6) & Pappus graph (18) & 3 & $\pm\sqrt3$\\
+3 & Petersen graph (10) & dodecahedron (20) & 2 & $0,\pm\sqrt5$\\
+3 & Desargues graph (20) & F40A (40) & 2 & $0,\pm\sqrt5$\\
+4 & F40A (40) & F80A (80) & 2 & $\pm1,\pm\sqrt6$\\
+4 & Tutte's $8$-cage (30) & Foster graph (90) & 3 & $\pm1,\pm\sqrt6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numbers of vertices are in brackets. The names F40A and F80A are those of the Foster census.
+\end{theorem}
+
+The Desargues graph, F40A and F80A form a tower. The covering at level $3$ is the graph that is covered at level $4$.
+
+\begin{theorem}[cubic signed graphs with three eigenvalues]\label{thm:signed}
+Let $S$ be the adjacency matrix of a connected cubic signed graph with exactly three distinct eigenvalues. Then, up to switching, either all signs are equal and the graph is $K_{3,3}$ or the Petersen graph, or $S^3=5S$ and the graph is the Petersen graph or the Desargues graph. In the last two cases the signs are unique up to switching and isomorphism.
+\end{theorem}
+
+An\dj eli\'c, Koledin and Stani\'c \cite[Theorem~6]{AKS} state: ``Every connected cubic signed graph with 3 eigenvalues is switching equivalent to its underlying graph or to the negation of its underlying graph.'' The signed Petersen graph and the signed Desargues graph are counterexamples. Section~\ref{sec:signed} gives both explicitly.
+
+Sections~\ref{sec:sizes} and~\ref{sec:two} contain further results: bounds for the size of level $3$ examples, the link with root systems, and bipartite graphs with two different degrees. Section~\ref{sec:checked} says how each result has been checked.
+
+\section{The limit}\label{sec:floor}
+
+Let $S$ be the adjacency operator of $H$ on the functions whose sum over each fibre is zero, and let $N$ be the dimension of this space. The matrix $F_j(A_H)$ counts the walks of length $j$ in $H$ that never turn back, and $F_j(A_G)$ does the same in $G$. Put $h_0=1$ and $h_j=kq^{j-1}$, the number of such walks from one vertex.
+
+\begin{lemma}\label{lem:orth}
+If $G$ has no cycle shorter than $2m-1$, then for $i,j\le m-1$
+\[\tr F_i(S)F_j(S)=\begin{cases}N h_j&i=j,\\0&i\ne j.\end{cases}\]
+\end{lemma}
+\begin{proof}
+A cycle in $H$ maps to a closed walk in $G$ that never turns back, except perhaps at its start, so $H$ has no cycle shorter than $2m-1$ either. For $i\le m-1$ the matrix $F_i(A_H)$ therefore has entries $0$ and $1$, and the entry at $(x,y)$ is $1$ exactly when a path of length $i$ joins $x$ and $y$. Two paths with the same ends and total length at most $2m-2$ are equal. Hence $\tr F_i(A_H)F_j(A_H)$ is $|H|h_j$ or $0$. The same holds for $G$. The trace on the functions constant on fibres is the trace for $G$, so we subtract.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:floor}]
+Let $m\ge2$, since $\theta_1=0$. Write $F_m=xF_{m-1}-cF_{m-2}$ with $c=h_{m-1}/h_{m-2}$. Let $p$ be a polynomial of degree at most $m-2$, and let $\alpha$ be its coefficient at $x^{m-2}$. Then $p=\alpha F_{m-2}+\cdots$ and $xp=\alpha F_{m-1}+\cdots$, where the dots are combinations of $F_j$ with smaller $j$. So Lemma~\ref{lem:orth} gives
+\[\tr p(S)F_m(S)=\alpha Nh_{m-1}-c\,\alpha Nh_{m-2}=0.\]
+Put $\theta=\theta_m$. Since $F_m$ is even or odd, $p=F_m/(\theta^2-x^2)$ is a polynomial of degree $m-2$. Hence
+\[\sum_\lambda\frac{F_m(\lambda)^2}{\theta^2-\lambda^2}=0,\]
+where the sum is over the new eigenvalues and the quotient is read as a polynomial. If all $|\lambda|\le\theta$, then no term is negative. So each term is zero, and $F_m(\lambda)=0$ for each $\lambda$. If moreover all $|\lambda|<\theta$, then $p(\lambda)=0$ for each $\lambda$. But $\tr p(S)^2>0$ by Lemma~\ref{lem:orth}, a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:floor} has a useful form in terms of walks.
+
+\begin{corollary}\label{cor:even}
+Let $H\to G$ be extremal at level $m$. For $x$ in $H$ and a vertex $w$ of $G$, the walks of length $m$ from $x$ to the fibre of $w$ that never turn back end equally often at each vertex of the fibre.
+\end{corollary}
+\begin{proof}
+The matrix $F_m(A_H)$ vanishes on all functions with sum zero on each fibre.
+\end{proof}
+
+\section{Which levels occur}\label{sec:levels}
+
+\begin{proof}[Proof of Theorem~\ref{thm:levels}]
+\emph{Multiplicities.} Let $\lambda$ be a root of $F_m$ and put $t=\lambda^2$. The polynomial $\sum_{j<m}F_j(\lambda)F_j/h_j$ is a multiple of $F_m/(x-\lambda)$. By Lemma~\ref{lem:orth} its trace at $S$ is $N$, so the multiplicity of $\lambda$ is $Nw(t)$ with
+\[w(t)^{-1}=\sum_{j<m}\frac{F_j(\lambda)^2}{h_j},\qquad w(t)=\frac k2\cdot\frac{4q-t}{m(k^2-t)+k(k-2)} .\]
+As a fractional linear function of $t$, the function $w$ is injective, and $w(t)$ is rational. So $t$ is rational. It is also an algebraic integer. Hence \emph{the square of every root of $F_m$ is an integer.}
+
+\emph{Denominators.} Let $r=\lfloor m/2\rfloor$ and let $t_1,\dots,t_r$ be the squares of the positive roots. They are the roots of $\sum_j(-1)^je_jt^{r-j}$ with $e_0=1$ and
+\[e_j=q^{j-1}\Bigl(q\tbinom{m-j}{j}+\tbinom{m-j-1}{j-1}\Bigr).\]
+Let $p^v$ be the exact power of a prime $p$ in $q$. Modulo $p$ the polynomial is $t^{r-1}(t-1)$, so exactly one $t_i$ is prime to $p$. If another had $p$-adic valuation strictly between $0$ and $v$, then $e_1t^{r-1}$ would be the only term of least valuation, which is impossible. So $p^v$ divides all $t_i$ but one. Write $a_i=t_i/q=b_i/c_i$ in lowest terms. Then \emph{the $c_i$ are pairwise coprime and their product is $q$.}
+
+\emph{Angles.} Put $n=m+1$ and $\lambda=2\sqrt q\cos\varphi$. Then $F_m(\lambda)=0$ reads $q\sin n\varphi=\sin(n-2)\varphi$. Comparing signs at the two ends gives, for each $i$ with $1\le i<n/2$, a root with
+\[\frac{i\pi}n-\frac{\pi}{2nq}<\varphi_i<\frac{i\pi}n ,\]
+and these are all the positive roots. Moreover $a_i=2+2\cos2\varphi_i$.
+
+If $c_i=1$, then $a_i$ is $1$, $2$ or $3$, so $\varphi_i=\pi/g$ with $g=3,4,6$, and $0<gi-n<g/2q$. So $g=6$, $q=2$ and $6i=n+1$.
+
+\emph{The case $n=3i$ or $n=4i$, $n\ge7$.} Then $|a_i-1|$ or $|a_i-2|$ is at most $2\pi/nq<1/q$, so $c_i=1$, which was just excluded.
+
+\emph{All other $n\ge10$.} There are at least four indices. If $q=2$, then two of the first three have $c_i=1$ and the same index $i=(n+1)/6$, which is absurd. So $q\ge3$ and every $c_i\ge2$. Take $i$ with $c_i$ least, and let $j$ be $2i$ or $n-2i$, whichever is below $n/2$. Then $j\ne i$. Since $(a_i-2)^2=2+2\cos4\varphi_i$, the number $D=a_j-(a_i-2)^2$ has $|D|\le6\pi/nq<1.9/q$. The integer $c_i^2c_jD$ is not zero, since otherwise $c_j=c_i^2$. So $q<1.9\,c_i^2c_j$. Take two further indices $s$ and $u$. Then $c_ic_jc_sc_u\le q$, so $c_sc_u<1.9\,c_i$. But $c_s,c_u>c_i\ge2$, a contradiction.
+
+\emph{Small cases.} The values $n=8$ and $n=9$ are covered. For $m=5$ the equation is $t^2-(4q+1)t+3q^2+2q=0$ with discriminant $4q^2+1$, never a square. For $m=6$ the cubic has discriminant $q^2(49q^4+28q^3+18q^2+8q+5)$. The bracket lies strictly between the squares of $7q^2+2q+1$ and $7q^2+2q+2$, so the roots are not all integers.
+
+\emph{Level four.} Here $t^2-(3q+1)t+q(q+1)=0$ has integer roots exactly when $5q^2+2q+1=s^2$, that is, $(5q+1)^2+4=5s^2$. The solutions are the Lucas numbers $5q+1=L_{4i+1}$, which gives $q=f_{2i}f_{2i+1}$ and $k=q+1=f_{2i-1}f_{2i+2}$.
+\end{proof}
+
+\section{Level three}\label{sec:three}
+
+For a bipartite graph, a signing is a matrix $M$ with entries $0,\pm1$. We call the rows points and the columns lines. Suppose every point is on $k$ lines, every line has $l$ points, and two points share at most one line. We call $M$ a \emph{level three matrix} of type $(k,l)$ if
+\begin{equation}\label{eq:cubic}
+MM^{\mathsf T}M=(k+l-1)M .
+\end{equation}
+For $k=l$ this says that the covering of degree $k$ is extremal at level $3$. Conversely, the signed adjacency matrix of an extremal covering with two sheets at level $3$, read as a matrix of points and lines, is a level three matrix of type $(k,k)$.
+
+\begin{theorem}\label{thm:all}
+For all $k,l\ge1$ there is a level three matrix with $\binom{k+l-1}{l-1}$ points and $\binom{k+l-1}{l}$ lines.
+\end{theorem}
+\begin{proof}
+Put $N=k+l-1$. The points are the $(l-1)$-subsets of $\{1,\dots,N\}$ and the lines are the $l$-subsets. If $B=A\cup\{x\}$, the entry is $(-1)^e$ with $e$ the number of elements of $A$ below $x$. Other entries are zero. This matrix is one level of the boundary matrix $D$ on all subsets. Adding $x$ and then $y$ gives the opposite sign to adding $y$ and then $x$, so $D^2=0$. The same rule gives $DD^{\mathsf T}+D^{\mathsf T}D=NI$. Therefore $DD^{\mathsf T}D=ND$. Two $(l-1)$-subsets lie in at most one common $l$-subset, their union.
+\end{proof}
+
+The matrix is known. Fallat, Gupta, Herman and Parenteau \cite{FGHP} use it to sign the Johnson graphs. The new point is that it gives extremal coverings.
+
+\subsection{The conic}
+
+\begin{theorem}\label{thm:conic}
+Let $q$ be an odd prime power and let $k=(q+1)/2$. Take the $q(q-1)/2$ interior points and the $q(q-1)/2$ external lines of a conic in the projective plane of order $q$. Their incidences can be signed so that $MM^{\mathsf T}M=qM$.
+\end{theorem}
+
+Here $q=2k-1$. Since an external line has $k$ interior points, $M$ is a level three matrix of type $(k,k)$, and Theorem~\ref{thm:three} follows from Theorems~\ref{thm:all} and~\ref{thm:conic}.
+
+\begin{proof}
+Let $V$ be the space of $2\times2$ matrices of trace zero over $F=\F_q$, with the form $\langle I,J\rangle$ given by $\langle I,J\rangle1=-(IJ+JI)$, so $\langle I,I\rangle=2\det I$. Fix $c$ with $-c$ not a square, and let $X=\{I\in V:\det I=c\}$. Then $|X|=q(q-1)$ and $I^2=-c$, so $F[I]$ is a field with $q^2$ elements. The pairs $\pm I$ are the interior points, and polarity turns external lines into interior points. Incidence becomes $IJ=-JI$. Write $\chi$ for the quadratic character of $F$ and $n$ for the norm on $F[I]$, which is the determinant.
+
+\emph{The signs.} The group $GL_2(F)$ acts transitively by conjugation on the ordered pairs $(I,J)$ in $X$ with $IJ=-JI$, and the stabiliser consists of the scalars, by the Skolem--Noether theorem. Fix one pair $(I_0,J_0)$. For $(I,J)=g(I_0,J_0)g^{-1}$ put $e(I,J)=\chi(\det g)$, and put $e=0$ on all other pairs. For $0\ne z\in F[I]$ we have $zJz^{-1}=(z/\bar z)J$, so
+\begin{equation}\label{eq:twist}
+e\bigl(I,(z/\bar z)J\bigr)=\chi(n(z))\,e(I,J),
+\end{equation}
+and likewise in the first argument. Every $u$ of norm one is $z/\bar z$ for some $z$, and $\chi(n(z))=\chi(2+\tr u)$ unless $u=-1$. Taking $z=I$ gives $e(I,-J)=\chi(c)e(I,J)$. So $e$ on $X\times X$ comes from a matrix $M$ on interior points, and it is enough to show $\sum_{A,B}e(P,A)e(B,A)e(B,R)=4q\,e(P,R)$.
+
+\emph{Two factors.} For $A,R\in X$ let $h(A,R)=\sum_Be(B,A)e(B,R)$ and $x=\langle A,R\rangle/2c$. If $A$ and $R$ are independent, there are two elements $\pm B$ of $X$ perpendicular to both if $\chi(4(1-x^2))=\chi(c)$, and none otherwise. By \eqref{eq:twist} in $F[B]$ each contributes $\chi(2+2x)$. Since $(2+2x)(2-2x)=4(1-x^2)$, in both cases the sum is $\chi(2+2x)+\chi(c)\chi(2-2x)$. Including $A=\pm R$ we obtain
+\[h(A,R)=\chi(2+2x)+\chi(c)\chi(2-2x)+q\bigl([A=R]+\chi(c)[A=-R]\bigr).\]
+
+\emph{Three factors.} In $\sum_Ae(P,A)h(A,R)$ the last two terms give $2q\,e(P,R)$. The first two give equal sums, as the change from $A$ to $-A$ shows. So it remains to prove
+\[T:=\sum_{A\perp P}e(P,A)\chi(2+2x)=q\,e(P,R).\]
+Fix $A_0\in X$ perpendicular to $P$. By \eqref{eq:twist} every $A\perp P$ in $X$ is $zA_0z^{-1}$ with $z$ in $(F[P]\setminus0)/F^*$, and $e(P,A)=\chi(n(z))e(P,A_0)$. Since $n(z)\,zA_0z^{-1}=zA_0\bar z$,
+\[T=e(P,A_0)\sum_z\chi(f(z)),\qquad f(z)=2n(z)+\langle zA_0\bar z,R\rangle/c .\]
+This is a sum of $\chi$ of a binary quadratic form over the $q+1$ points of a projective line. Write $R=\rho P+wA_0$ with $w\in F[P]$. Then $f(z)=2n(z)+\tr(z^2\bar w)$ and $n(w)=1-\rho^2$, and $f$ is degenerate exactly when $\rho=0$. If $R$ is not perpendicular to $P$, then $f$ is nondegenerate and takes each nonzero value equally often, so $T=0=e(P,R)$. If $R$ is perpendicular to $P$, take $A_0=R$ and $w=1$. Then $f(z)=(\tr z)^2$ is a nonzero square at $q$ of the $q+1$ points and zero at one, so $T=q\,e(P,R)$.
+\end{proof}
+
+For $q=5$ the covered graph is the Desargues graph. The same signs on perpendicular pairs of interior points give the signed Petersen graph.
+
+\subsection{Sizes}\label{sec:sizes}
+
+\begin{theorem}\label{thm:size}
+Let $n$ be the number of points of a level three matrix of type $(k,k)$. Then $2k-1$ divides $n$. If $k\ge3$ is odd, then $n\ge k^2$. If $k\ge4$ is even, then $n\ge k^2+2$. The smallest sizes for $k=3,4,5$ are $10,21,27$.
+\end{theorem}
+\begin{proof}
+Put $G=MM^{\mathsf T}$. Then $G^2=(2k-1)G$, so $G/(2k-1)$ is a projection with trace $nk/(2k-1)$, and $k$ is prime to $2k-1$. Fix a point $p$ and let $E$ be the set of other points that share no line with $p$, so $n=1+k(k-1)+|E|$. If a line $b$ misses $p$, then $0=(GM)(p,b)$ is a sum of signs over the points of $b$ that share a line with $p$. So the number of these points is even.
+
+Let $k$ be odd. Each of the $n-k$ lines that miss $p$ has an odd number of points in $E$, so $n-k\le k|E|$, which gives $|E|\ge k-1$. Let $k$ be even. If $E$ is empty, then $2k-1$ divides $k^2-k+1$, and $4(k^2-k+1)=(2k-1)^2+3$ gives $k\le2$. Otherwise take $y\in E$. Each of the $k$ lines on $y$ has an even number of points in $E$, so it has another one. Hence $|E|\ge k+1$.
+
+For $k=3,4,5$ the bounds with divisibility give $10,21,27$. The first is Theorem~\ref{thm:all}, the second is the conic with $q=7$, and the third is an example found by computer on the group $\Z_3^3$.
+\end{proof}
+
+For $k=8$, where $2k-1=15$ is not a prime power, the bound gives $n\ge75$. The smallest example we know has $6435$ points. We do not know whether every degree has an example whose size is bounded by a fixed power of $k$. Small examples must have a point and a line joined by four or more paths of length three: if every such number is $0$ or $2$, then counting the $k(k-1)^2$ paths of length three from a point gives $n\ge k+k(k-1)^2/2$. In that case the examples of Theorem~\ref{thm:all} are in fact the largest.
+
+\begin{theorem}\label{thm:largest}
+Suppose that in a connected level three matrix of type $(k,l)$ each point and each line that misses it are joined by at most two paths of length three. Then there are at most $\binom{k+l-1}{l-1}$ points and $\binom{k+l-1}{l}$ lines. The condition holds if $k\le3$ or $l\le3$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:cubic} the number of such paths is even, so every path of length three lies in exactly one hexagon. Fix a vertex $p$. For $y$ at distance $d$ from $p$ let $c(y)$ be the number of neighbours of $y$ at distance $d-1$. We claim $c(y)\ge1+c(w)$ for some $w$ at distance $d-2$, if $d\ge3$. Take $z$ next to $y$ at distance $d-1$, and $w$ next to $z$ at distance $d-2$. For each $v$ next to $w$ at distance $d-3$, the path $vwzy$ lies in one hexagon $vwzyz'w'$, and $z'\neq z$ is next to $y$ at distance $d-1$. Given $z'$, the path $wzyz'$ lies in one hexagon, which determines $v$. So different $v$ give different $z'$. Hence $c\ge i$ at the distances $2i-1$ and $2i$. In the example of Theorem~\ref{thm:all} these are equalities. Counting edges between consecutive distances shows that every sphere around $p$ is at most as large as there.
+\end{proof}
+
+\subsection{Lines of three points}
+
+\begin{theorem}\label{thm:roots}
+Connected level three matrices of type $(k,3)$, up to signs of rows and columns, correspond to the irreducible root systems of type $A_n$ $(n\ge2)$, $D_n$ $(n\ge4)$, $E_6$, $E_7$ and $E_8$. The points are the roots up to sign, the lines are the triples of roots with sum zero up to sign, and $k=h-2$ with $h$ the Coxeter number.
+\end{theorem}
+\begin{proof}
+Put $h'=k+2$ and $R=h'I-MM^{\mathsf T}$. Then $R^2=h'R$ and $RM=0$. So $R$ is the matrix of inner products of some vectors. They have squared length $2$ and their other inner products are $0,\pm1$. By $RM=0$ the three vectors on each line, with the signs of $M$, have sum zero. If $x$ and $y$ have inner product $\pm1$, they are on a line, and $x\mp y$ is the third point up to sign. So the vectors and their negatives are closed under their own reflections, and they form a root system, irreducible because $M$ is connected. A root lies in $h-2$ zero-sum triples up to sign, and every such triple is a line, so $k=h-2$.
+
+Conversely, choose one root from each pair $\pm x$ and let the entry of $M$ be the sign with which a root enters a zero-sum triple. For $p\ne q$ the entry of $MM^{\mathsf T}$ is $-(p,q)$, and on the diagonal it is $h-2$. Take a zero-sum triple made of the chosen roots $a,b,d$ with signs, so $s_aa+s_bb+s_dd=0$. The entry of $MM^{\mathsf T}M$ at $p$ and this triple is $-(p,s_aa+s_bb+s_dd)=0$ if $p$ is not in the triple. If $p=a$, it is $(h-2)s_a-(a,s_bb+s_dd)=(h-2)s_a+2s_a=hs_a$.
+\end{proof}
+
+The degree pairs $(k,3)$ are $(n-1,3)$ for $A_n$, $(2n-4,3)$ for $D_n$, and $(10,3)$, $(16,3)$, $(28,3)$ for $E_6$, $E_7$, $E_8$. For $k=3$ only $A_4$ remains, and its graph is the Desargues graph. The method is that of Cameron, Goethals, Seidel and Shult \cite{CGSS}, and the geometries without signs are among the cotriangular spaces \cite{Shult}.
+
+\section{Degree three}\label{sec:six}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+Let $H\to G$ be extremal at level $m$, with $G$ connected and cubic. By Theorem~\ref{thm:levels}, $m\in\{2,3,4\}$. Level $1$ is impossible because the new part of $A_H$ would be zero.
+
+\emph{Two or three sheets.} Let $x$ be a vertex of $H$ and $w$ a vertex of $G$. By Corollary~\ref{cor:even} the walks of length $m$ from $x$ to the fibre of $w$ that never turn back are spread evenly. They leave $x$ along different edges. Indeed, two that start with the same edge have images in $G$ that are paths of length $m-1$ with the same ends, and these are equal since $G$ has no cycle of length at most $2m-2$. So there are at most three. If there is at least one, then there are at least $r$. Hence $r\in\{2,3\}$, and \emph{if $x$ and $y$ are joined by such a walk, then there is exactly one from $x$ to each vertex in the fibre of $y$.}
+
+\emph{A short search.} The statement in italics is strong enough for a complete search. Start from a vertex of $G$, all vertices at distance less than $m$ from it, and the whole fibres above them. At each step, take a known walk of length $m$ from $x$ to $y$ and another vertex $y'$ in the fibre of $y$. The walk from $x$ to $y'$ must exist. Follow it edge by edge. At a vertex of $G$ with an unknown edge, this edge goes to one of the known vertices, with some matching of the sheets, or to a new vertex. A branch ends if it has a cycle shorter than $2m-1$, if two such walks from one vertex meet at the end, if it contains a situation that has been settled before, or if all edges are known. The search starts from a tree with one fibre and settles $8,9,25,14,57,32$ situations for $(m,r)=(2,2),(2,3),(3,2),(3,3),(4,2),(4,3)$. It ends in $1,1,2,0,1,1$ complete coverings. These are the six in the table.
+
+\emph{They are extremal.} For each of the six, the walks of length $m$ that never turn back are spread evenly over the fibres. So $F_m(A_H)$ vanishes on the new part, and the new eigenvalues are roots of $F_m$. For degree three, $F_2=x^2-3$, $F_3=x(x^2-5)$ and $F_4=(x^2-1)(x^2-6)$.
+\end{proof}
+
+A program wrote down the search, and Lean checked it step by step. So the proof does not rely on the program.
+
+\begin{remark}
+There is another proof at level $4$ with two sheets. Let $S$ be the signed adjacency matrix and $B=S^2-I$. Then $B^2=5B$, the diagonal of $B$ is $2$ and the other entries are $0,\pm1$. So $B$ is the matrix of inner products of vectors of squared length $2$. On one side of $G$, or on one component of the graph of pairs at distance two, these $n\ge19$ vectors span an irreducible root lattice of rank $d$ with $2n=5d$. The type $A_d$ gives $n=10$, the type $D_d$ is impossible because each coordinate would be used an even number of times and not five times, $E_6$ gives $n=15$, $E_7$ gives no integer, and $E_8$ gives $n=20$. So $G$ has $40$ vertices.
+\end{remark}
+
+\subsection{Cubic signed graphs with three eigenvalues}\label{sec:signed}
+
+The matrix
+\[S=\left(\begin{smallmatrix}
+0&1&0&0&0&-&0&0&0&-\\
+1&0&1&0&0&0&0&0&1&0\\
+0&1&0&1&0&0&1&0&0&0\\
+0&0&1&0&1&0&0&0&0&-\\
+0&0&0&1&0&1&0&0&-&0\\
+-&0&0&0&1&0&1&0&0&0\\
+0&0&1&0&0&1&0&1&0&0\\
+0&0&0&0&0&0&1&0&1&1\\
+0&1&0&0&-&0&0&1&0&0\\
+-&0&0&-&0&0&0&1&0&0
+\end{smallmatrix}\right)\]
+satisfies $S^3=5S$, where $-$ stands for $-1$. Its eigenvalues are $0$ four times and $\pm\sqrt5$ three times each. Without signs it is the Petersen graph, which has eigenvalues $3,1,-2$. So $S$ is a connected cubic signed graph with three eigenvalues, and it cannot be switched to equal signs. This contradicts \cite[Theorem~6]{AKS}. The proof there reaches the eigenvalues $0,\pm\sqrt5$ as its critical case and excludes them by the statement $S^2=3I$. The statement fails here: $S^2$ has entries $\pm1$ at all pairs at distance two.
+
+The matrix $\left(\begin{smallmatrix}0&S\\S&0\end{smallmatrix}\right)$ is the second example. It also satisfies the equation $S^3=5S$. Without signs it is the Desargues graph, with eigenvalues $\pm3,\pm2,\pm1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:signed}]
+Let $x^3-ax^2-bx-c$ be the minimal polynomial of $S$, with roots $\lambda,\mu,\nu$ in $[-3,3]$. Its coefficients are integers. The projection onto the eigenspace of $\lambda$ is $(S-\mu)(S-\nu)/((\lambda-\mu)(\lambda-\nu))$, with constant diagonal $(3+\mu\nu)/((\lambda-\mu)(\lambda-\nu))$. So this number is positive, and it is equal for conjugate eigenvalues. The same holds for $\mu$ and $\nu$. Further, the diagonal entry of $S^3$ is $3a+c$. It is twice a sum of signs over the triangles at a vertex, so it is even and at most $6$ in absolute value. Finally, the sum of $(S^2)_{xy}^2$ over $y\ne x$ is $a(3a+c)+3b-9$. Six walks of length two leave $x$ without turning back, so this number is even and lies between $0$ and $18$. Going through all $(a,b,c)$ leaves the eigenvalues
+\[\{0,\pm\sqrt5\},\quad\{0,\pm\sqrt7\},\quad\{0,\pm3\},\quad\{-2,1,3\},\quad\{2,-1,-3\}.\]
+If $3$ or $-3$ is an eigenvalue of a connected cubic signed graph, then it can be switched to equal signs. It is then a cubic graph with three eigenvalues or its negative. Such a graph is strongly regular, so it is $K_{3,3}$ or the Petersen graph. For the first two sets we grew all signed cubic graphs from one vertex by computer, always adding an edge at the first vertex with fewer than three, and testing each row of $S^3=aS^2+bS+c$ as soon as it was known. The search ends by itself. It gives nothing for $\sqrt7$. For $\sqrt5$ it gives only the Petersen and Desargues graphs. These have no cycle shorter than $5$ and $6$, so Theorem~\ref{thm:six} applies and the signs are unique.
+\end{proof}
+
+\section{Two different degrees}\label{sec:two}
+
+Let $G$ be a finite bipartite graph in which every vertex on the side $X$ has degree $k$ and every vertex on the side $Y$ has degree $l$, with $3\le k\le l$. Let $H\to G$ be a covering and let $N$ be the part of its incidence matrix that acts on functions with sum zero on fibres, with rows for $X$ and columns for $Y$. The new eigenvalues are $\pm\sqrt t$ for $t$ in the spectrum of $N^{\mathsf T}N$, and zero. Put $a=k-1$, $b=l-1$, $c=ab$ and $t=y+a+b$. Let $U_0=1$, $U_1=y$, $U_{i+1}=yU_i-cU_{i-1}$ and $U_{-1}=0$. Define
+\[P_s=U_s+(a-1)U_{s-1}-aU_{s-2},\qquad Q_s=U_s-U_{s-1}.\]
+Let $\theta_m^2$ be the largest root in $t$ of $P_s$ if $m=2s$ and of $Q_s$ if $m=2s+1$. So $\theta_2^2=l$ and $\theta_3^2=k+l-1$.
+
+\begin{theorem}\label{thm:floor2}
+If $G$ has no cycle shorter than $2m$, then some new eigenvalue has $|\lambda|\ge\theta_m$. If none exceeds $\theta_m$, then the values $t$ are roots of $P_s$ if $m=2s$, and the nonzero values $t$ are roots of $Q_s$ if $m=2s+1$. In the first case $0$ is not among them.
+\end{theorem}
+\begin{proof}
+There are no closed walks of length $1$ to $2m-1$ that never turn back. So for $\deg p\le m-1$ the trace of $p(N^{\mathsf T}N)$ is the dimension of the new part for $Y$ times $\int p\,d\mu$, where $\mu$ is the spectral measure of the tree with degrees $k$ and $l$ at a vertex of degree $l$. The polynomial $P_s$ is orthogonal to lower degrees for $\mu$, and $Q_s$ is so for $t\,\mu$. Take $p=P_s^2/(\theta^2-t)$ or $p=tQ_s^2/(\theta^2-t)$ with $\theta=\theta_m$. The integral is zero, and no term of the trace is negative if all $t\le\theta^2$. So every term is zero. At $t=0$ we have $y=-(a+b)$ and $P_s(y)=(-1)^sb^{s-1}(b+1)\ne0$, so $t=0$ does not occur for $m=2s$.
+
+Suppose that all $t<\theta^2$. Let $g$ be $P_s/(\theta^2-t)$ or $Q_s/(\theta^2-t)$. Then $g$ is zero at all values $t$, or at all nonzero ones. So the trace of $g^2$, or of $tg^2$, is zero. The degree is $2s-2$ or $2s-1$, at most $m-1$, so the trace is also a positive multiple of an integral that is positive. This is a contradiction.
+\end{proof}
+
+We say again that the covering is \emph{extremal at level $m$} if no new eigenvalue exceeds $\theta_m$. By Theorem~\ref{thm:all} every pair $(k,l)$ occurs at level $3$.
+
+\begin{theorem}\label{thm:two}
+Let $3\le k\le l$ and suppose that there is an extremal covering of level $m$.
+\begin{enumerate}
+\item If $m=4$, then $k^2+4(k-1)(l-1)$ is a square. If $m=5$, then $(k-1)(l-1)=u(u+1)$ for an integer $u$, so $k\ne l$.
+\item If $m\ge7$, then $m$ is even.
+\item For each $k$ there are only finitely many pairs $(l,m)$ with $m\ge6$ even.
+\item $(k,l,m)\neq(3,4,5)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of (1)]
+Conjugate values $t$ have equal multiplicity. At level $4$ all values are roots of $P_2$, by Theorem~\ref{thm:floor2}. If the two roots at level $4$ are conjugate, then the mean of $t-l$ is zero and $a=1$. If the two roots at level $5$ are conjugate, then $\sum t^2/\sum t=a+b+1$ gives $2ab=a+b$ and $a=b=1$. So the discriminants $(a+1)^2+4ab$ and $1+4ab$ are squares.
+\end{proof}
+
+\begin{proof}[Proof of (2)]
+Let $m=2s+1$ with $s\ge3$, so $c\ge4$. The multiplicity of a root $y$ of $Q_s$ is a constant times
+\[\frac{4c-y^2}{(y+a+b)(2s(c+1-y)+2c-y)} .\]
+Setting this equal to a constant gives a nonzero quadratic equation in $y$. So each root has degree at most two, and $Q_s$ is a product of monic integer polynomials $g_i$ of degree $1$ or $2$, irreducible and with distinct roots.
+
+We have $Q_s(c+1)=c^s$. For a prime $p$ dividing $c$, $Q_s\equiv y^{s-1}(y-1)$ modulo $p$, so $p$ divides $g_i(c+1)$ for only one $i$. Hence $g_i(c+1)=A_i^s$ with pairwise coprime $A_i$ and product $c$. All roots lie in $(-2\sqrt c,2\sqrt c)$, so $A_i^s$ lies between $(\sqrt c-1)^{2d}$ and $(\sqrt c+1)^{2d}$ with $d=\deg g_i$. In particular $A_i\ge2$, and the $A_i$ are distinct. Two linear factors would give $|A^{s/2}-A'^{s/2}|<2$, but $(A+1)^{3/2}-A^{3/2}>2$ for $A\ge2$. For $s\ge6$ the same argument with $s/4$ excludes two quadratic factors. So $s\le5$.
+
+For $s=3$ there is an integer root $y$ with $c(2y-1)=y^2(y-1)$. Since $2y-1$ is prime to $y$, it divides $2(y-1)-(2y-1)=-1$, so $y\in\{0,1\}$ and $c=0$. For $s=4$ there are two quadratic factors with $|A-A'|<2$, so $A'=A+1$ and $c=A(A+1)$. Adding the two values at $c+1$ shows that the constant terms $f,f'$ satisfy $f+f'=c$, while $ff'=c^2$. This is impossible for real numbers. For $s=5$ there are a linear factor with value $D^5$ and two quadratic ones with $A<B$. The numbers $D^{5/2}$, $A^{5/4}$ and $B^{5/4}$ all lie between $\sqrt c-1$ and $\sqrt c+1$. So $B^{5/4}-A^{5/4}<2$, which gives $B=A+1$ and $A\le6$. Then $D^{5/2}<6^{5/4}+2<12$ gives $D=2$. But $A(A+1)$ is even, so $D$ is not prime to $AB$.
+\end{proof}
+
+\begin{proof}[Proof of (3)]
+Let $m=2s$ with $s\ge3$, fix $a$, and put $\rho=\sqrt{a/b}$. Constants below do not depend on $s$ and $b$.
+
+The multiplicity of a root $y$ of $P_s$ is a constant times $(4c-y^2)/E(y)$ with
+\[E(y)=(2(s-1)(c+1-y)+2c-y)(a+b+y)+(2b+y)(c+1-y).\]
+So again roots have degree at most two, and $E(y)=(2s+2)bc(1+O(\rho))$. With $y=2\sqrt c\cos\varphi$ the roots are given by $(s+1)\varphi+\psi(\varphi)=j\pi$ for $j=1,\dots,s$, where $\psi=\arg(1+\rho e^{-i\varphi})+\arg(1-e^{-i\varphi}/\sqrt c)$ and $|\psi|\le3\pi\rho/4$. Conjugate roots have values $4-y^2/c$ with quotient $1+O(\rho)$, and the numbers $4\cos^2(j\pi/(s+1))$ for different pairs $\{j,s+1-j\}$ differ by at least a constant over $s^2$. So if $\rho s^2$ is small, the conjugate of root $j$ is root $j$ or root $s+1-j$.
+
+\emph{Let $s$ be odd.} Then the middle root $y_0$ is an integer. It is not zero, since $P_s(0)=\pm(a-1)c^{(s-1)/2}$. But $|y_0|<4.8a/(s+1)$, so $s$ is bounded. For fixed $s$ and large $b$, $y_0$ tends to $-2(a-1)/(s+1)$, so it equals this number. Then $P_s(y_0)=0$ is a polynomial equation in $b$. It is not an identity, because at $b=0$ it reads $y_0^{s-2}(y_0-1)(y_0+a)=0$. So $b$ takes finitely many values.
+
+\emph{Let $s$ be even.} The sum of the two middle roots is an integer. It is not zero: if $y$ and $-y$ are both roots, then $U_{s-1}(y)=0$ and $U_s(y)=aU_{s-2}(y)$, while $U_s(y)=-cU_{s-2}(y)$. Its absolute value is at most $9.5a/(s+1)$, so $s$ is bounded. For fixed $s$ it tends to $-4(a-1)\sin^2(s\pi/(2s+2))/(s+1)$, which is irrational for $s\ge4$. So $b$ is bounded.
+
+\emph{$\rho s^2$ is small for large $s$.} The roots form at least $s/2$ classes of conjugates. For a class let $M>(\sqrt c-1)^2$ be the norm of $c+1-y$. The product of all $M$ is $P_s(c+1)=c^{s-1}a(b+1)$. If $M$ is prime to $c$, then it divides $b+1$, and for $c\ge16$ this happens for at most one class. A prime dividing $c$ divides $M$ for at most two classes, since modulo $p$ the polynomial $P_s$ is $y^{s-2}(y-1)(y+a)$ or $y^{s-1}(y-1)$. So $c$ has at least $s/4-1/2$ prime factors, and $b$ grows faster than every power of $s$.
+\end{proof}
+
+\begin{proof}[Proof of (4)]
+Let $k=3$, $l\ge3$ and $m=5$. Let $y\in Y$ and $x\in X$ be at distance $5$. Paths of length $5$ from $y$ to $x$ reach $x$ through different neighbours, so there are at most three. Their number is a multiple of $r$, as in Corollary~\ref{cor:even}. Suppose $r=3$. Then all neighbours of every such $x$ are at distance $4$ from $y$, so no distance exceeds $5$. Call two vertices of $Y$ adjacent if their distance is $2$. This graph has degree $2l$, and any two vertices have exactly one common neighbour. By the friendship theorem \cite{ERS} such a graph has a vertex joined to all others, and being regular it is a triangle. So $l=1$, a contradiction. Hence $r=2$, and two vertices at distance $5$ are joined by exactly two paths, of opposite sign.
+
+Put $T=N^{\mathsf T}N$ and $R=(T-t_1)(T-t_2)$, where $t_1+t_2=2l+3$ and $t_1t_2=l^2+l+4$. Then $R$ is $t_1t_2$ times a projection, and $NR=0$. So $R$ is the matrix of inner products of vectors, one for each $y\in Y$. Its diagonal is $4$, and the other entries are $\pm2$ at distance $2$, $\pm1$ at distance $4$ and $0$ at larger distance. By $NR=0$ each $x\in X$ gives a triple of vectors with sum zero, up to signs.
+
+Now let $l=4$ and fix $v\in Y$. Choose signs so that its triples are $v+u_i+u_i'=0$ for $i\le4$, and those of each $u$ are $u+w+w'=0$ over its $6$ further neighbours $w$. Since $(w,v)=1$, for each $j$ other than the index of $w$ exactly one of $(w,u_j)$ and $(w,u_j')$ is $-1$ and the other is $0$. So $w$ lies in one triple with exactly one neighbour of $u_j$ or $u_j'$. This determines how the $9$ vectors $v,u_i,u_i'$, the $48$ vectors $w$, and the $18$ third points of triples on neighbours of $u_1$ fit together, up to three cases for the signs. Every triple $a+b+d=0$ among these $75$ vectors and every other vector $e$ must satisfy $(e,a)+(e,b)+(e,d)=0$, with absolute values $0,0,0$ or $0,1,1$ or $1,1,2$. A solver for logical formulas finds that this is impossible in each case. Two programs, written separately, agree.
+\end{proof}
+
+By computer, for $3\le k\le3001$ and $l\le200001$ the multiplicities are rational at the even levels from $6$ to $20$ only for $(k,l)=(3,4)$ at level $8$. At level $6$ with all roots integers, and for all $k\le12000001$ and every $l$, the only pair is $(2739,937081)$. We do not know whether coverings with these parameters exist. We know no example with $3\le k<l$ at level $4$ or $5$.
+
+\section{What has been checked}\label{sec:checked}
+
+\begin{center}\small
+\begin{tabular}{@{}p{.43\linewidth}p{.51\linewidth}@{}}
+\toprule
+result & how it was checked\\
+\midrule
+Theorems~\ref{thm:floor}, \ref{thm:levels} & in Lean: if all new eigenvalues are at most $\theta_m$, they are roots of $F_m$ and $m$ and $k$ are as stated\\
+Theorems~\ref{thm:three}, \ref{thm:all}, \ref{thm:conic}, \ref{thm:size} & in Lean, as statements about signed matrices\\
+Theorem~\ref{thm:six} & in Lean, in both directions, with the search\\
+Theorem~\ref{thm:signed} & by hand, with one computer search\\
+Theorem~\ref{thm:largest} & by hand\\
+Theorem~\ref{thm:roots} & by hand. The closure under reflections is in Lean. Small cases were tested by computer in the converse direction\\
+Theorem~\ref{thm:floor2} & by hand. The step after the trace formula is in Lean\\
+Theorem~\ref{thm:two} (1), (3) & by hand\\
+Theorem~\ref{thm:two} (2) & by hand. All but the formula for the multiplicity is in Lean\\
+Theorem~\ref{thm:two} (4) & by hand, with a finite computer search by two programs\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The files are in the directory of this paper in the \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/extremal-coverings}{public collection}. The proofs in Lean \cite{Lean} use the library mathlib \cite{Mathlib} and only its standard axioms. In the Lean version of Theorem~\ref{thm:six} the graphs are given by lists of neighbours, in LCF notation except for the Petersen graph. The names of the graphs are not part of the Lean statement. We compared the smaller graphs with a graph library. F40A is the bipartite double of the dodecahedron, and the list for the Foster graph is the published one. The graph on $80$ vertices has girth $10$ and diameter $8$, and its symmetries act transitively on the directed edges. The Foster census lists one such graph on $80$ vertices, F80A. Only AI has read the proofs by hand.
+
+\section{Earlier work}\label{sec:earlier}
+
+Coverings with small new eigenvalues are studied mostly with the bound $2\sqrt q$, as in the work of Hall, Puder and Sawin on Ramanujan coverings \cite{HPS}. The polynomials $F_m$ and linear programming with them are standard. Nozaki \cite{Nozaki} uses them for graphs with a given second eigenvalue, and Lato \cite{Lato} for bipartite graphs with two degrees. Coverings with exactly two new eigenvalues are the subject of Godsil, Levit and Silina \cite{GLS}. Level $2$ is the case of two opposite ones, and symmetric weighing matrices give many examples. The Foster graph and the dodecahedron appear in the theory of antipodal coverings of distance-regular graphs \cite{Gardiner}. Signed graphs with few eigenvalues are studied in \cite{AKS,RRS,GS}.
+
+The argument for Theorem~\ref{thm:two} (2) and (3) has the same outline as earlier proofs for generalised Moore geometries by Damerell and Georgiacodis \cite{DG} and by Roos and van Zanten \cite{RZ}. We could read only the abstracts of these papers. Their polynomials belong to the same family as ours, with a different parameter.
+
+We found no source for Theorems~\ref{thm:floor}, \ref{thm:levels} and~\ref{thm:six}, nor for the statement that every degree occurs at level $3$. The search was limited, and we do not claim that the results are new.
+
+\section{Open questions}
+
+\begin{question}
+Is there an extremal covering of level $4$ with degree $16$? Its new eigenvalues would be $\pm\sqrt{40}$ and $\pm\sqrt6$, and $34$ would divide $(r-1)|G|$.
+\end{question}
+\begin{question}
+Are there finitely many extremal coverings of levels $3$ and $4$ for each degree $k\ge4$?
+\end{question}
+\begin{question}
+Is there a level three matrix of type $(8,8)$ with at most a few hundred points?
+\end{question}
+\begin{question}
+Is there any extremal covering with $3\le k<l$ and level at least $4$?
+\end{question}
+
+\begin{thebibliography}{99}\small
+\bibitem{AKS} M.~An\dj eli\'c, T.~Koledin and Z.~Stani\'c, \href{https://doi.org/10.7151/dmgt.2279}{On regular signed graphs with three eigenvalues}, \emph{Discuss. Math. Graph Theory} 40 (2020), 405--416.
+\bibitem{CGSS} P.~J. Cameron, J.~M. Goethals, J.~J. Seidel and E.~E. Shult, Line graphs, root systems, and elliptic geometry, \emph{J. Algebra} 43 (1976), 305--327.
+\bibitem{DG} R.~M. Damerell and M.~A. Georgiacodis, On Moore geometries I, \emph{J. London Math. Soc.} 23 (1981), 1--9.
+\bibitem{ERS} P.~Erd\H os, A.~R\'enyi and V.~T. S\'os, On a problem of graph theory, \emph{Studia Sci. Math. Hungar.} 1 (1966), 215--235.
+\bibitem{FGHP} S.~Fallat, H.~Gupta, A.~Herman and J.~Parenteau, \href{https://arxiv.org/abs/2411.00250}{Minimum number of distinct eigenvalues of distance-regular and signed Johnson graphs}, arXiv 2411.00250, 2024.
+\bibitem{Gardiner} A.~Gardiner, Antipodal covering graphs, \emph{J. Combin. Theory Ser. B} 16 (1974), 255--273.
+\bibitem{GLS} C.~Godsil, M.~Levit and O.~Silina, \href{https://arxiv.org/abs/2003.01221}{Graph covers with two new eigenvalues}, arXiv 2003.01221.
+\bibitem{GS} G.~Greaves and Z.~Stani\'c, \href{https://arxiv.org/abs/2107.11556}{Signed $(0,2)$-graphs with few eigenvalues and a symmetric spectrum}, arXiv 2107.11556.
+\bibitem{HPS} C.~Hall, D.~Puder and W.~F. Sawin, \href{https://arxiv.org/abs/1506.02335}{Ramanujan coverings of graphs}, \emph{Adv. Math.} 323 (2018), 367--410.
+\bibitem{Lato} S.~Lato, \href{https://arxiv.org/abs/2106.10367}{A spectral Moore bound for bipartite semiregular graphs}, arXiv 2106.10367.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{Nozaki} H.~Nozaki, Linear programming bounds for regular graphs, \emph{Graphs Combin.} 31 (2015), 1973--1984.
+\bibitem{RRS} F.~Ramezani, P.~Rowlinson and Z.~Stani\'c, Signed graphs with at most three eigenvalues, \emph{Czechoslovak Math. J.} 72 (2022), 59--77.
+\bibitem{RZ} C.~Roos and A.~J. van Zanten, On the existence of certain generalized Moore geometries I, \emph{Discrete Math.} 51 (1984), 179--190.
+\bibitem{Shult} E.~E. Shult, Groups, polar spaces and related structures, in \emph{Combinatorics}, NATO Advanced Study Institute, 1974.
+\end{thebibliography}
+\end{document}
