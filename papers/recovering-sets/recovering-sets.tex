@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Sets determined by their pair counts},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 26}
+\fancyhead[R]{\small\sffamily\color{ink}Sets determined by their pair counts}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Sets determined by\\their pair counts\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Take $m$ finite sets with at least $n$ points each, any two of which share at most $M$ points. We prove that the sets are determined, up to order, by the numbers of sets that contain each point and each pair of points, provided that $M(m+2)<2n$. The strict inequality cannot be weakened, for any $M\ge1$. For $M=1$ and sets of equal size this is a theorem of Gray and Ramsay on Steiner trades. The proof is short and elementary. It shows how many blocks of a design, or vertices of a strongly regular graph, can be erased and still be restored in only one way. The theorem and these consequences have been proved in the proof assistant Lean.
+\end{abstract}
+
+\section{The theorem}
+
+Let $N_1,\dots,N_m$ and $N'_1,\dots,N'_m$ be two lists of subsets of a finite set $X$. The elements of $X$ are called points. The lists have the \emph{same pair counts} if, for all $x,y\in X$ with $x=y$ allowed, the number of $i$ with $x,y\in N_i$ equals the number of $i$ with $x,y\in N'_i$.
+
+\begin{theorem}\label{thm:main}
+Suppose that the two lists have the same pair counts, that $|N_i|\ge n$ for all $i$, and that $|N_i\cap N_j|\le M$ for $i\ne j$. If
+\[
+M(m+2)<2n ,
+\]
+then the two lists are the same up to order.
+\end{theorem}
+
+Nothing is assumed about the sizes and intersections in the second list. In terms of matrices, let $C$ be the $0/1$ matrix whose columns are the sets $N_i$. The theorem says that $CC^{\mathsf T}$ determines $C$ among all $0/1$ matrices with $m$ columns, up to the order of the columns.
+
+\begin{proposition}\label{prop:sharp}
+For all $q\ge2$ and $M\ge1$ there are two different lists of $m=2q$ sets with the same pair counts, where every set has $n=(q+1)M$ points and any two sets in one list share at most $M$ points. Here $M(m+2)=2n$.
+\end{proposition}
+
+\begin{proof}
+Let $M=1$. The points are the cells of a $q\times q$ grid and two more points $a$ and $b$. The first list consists of the rows with $a$ added and the columns with $b$ added. The second list has $a$ and $b$ exchanged. Two cells in one row or column lie together in one set of each list. So do a cell and $a$, and a cell and $b$. The points $a$ and $b$ never do. For larger $M$ replace every point by $M$ copies.
+\end{proof}
+
+\subsection*{Related work}
+Two disjoint collections of blocks of size $k$ that cover the same pairs are called a \emph{trade}, and a \emph{Steiner trade} if no pair is covered twice \cite{DMRS03}. Gray and Ramsay proved that a Steiner $(k,2)$ trade has at least $2k-2$ blocks in each collection \cite{GR00}; see also \cite{KH98}. This is the case $M=1$ of Theorem~\ref{thm:main} for sets of equal size. We have seen their result in the abstract and in quotations, not in the full text. Kim and Kirkland study pairs of $0/1$ matrices $C\ne D$ with $CC^{\mathsf T}=DD^{\mathsf T}$ and $C^{\mathsf T}C=D^{\mathsf T}D$ \cite{KK23}. We found no earlier source for $M>1$, but our search was short and we make no claim of priority.
+
+\section{Proof}
+
+Equal sets can be removed in pairs, one from each list. This keeps the pair counts and lowers $m$. So it is enough to prove the following.
+
+\begin{proposition}\label{prop:core}
+If, in addition, $m\ge1$ and no set is in both lists, then $2n\le M(m+2)$.
+\end{proposition}
+
+For a point $x$ let $T(x)$ be the set of indices $i$ with $x\in N_i$, and let $T'(x)$ be the same for the second list. Then
+\begin{equation}\label{eq:iso}
+|T(x)\cap T(y)|=|T'(x)\cap T'(y)|\qquad(x,y\in X).
+\end{equation}
+In particular $|T(x)|=|T'(x)|$.
+
+\medskip\noindent\textbf{No point is on exactly one set.} If $T(x)=\{a\}$ and $T'(x)=\{c\}$, then by \eqref{eq:iso} a point $y$ is in $N_a$ if and only if it is in $N'_c$. So $N_a=N'_c$, which is excluded.
+
+\medskip\noindent\textbf{Weights.} Fix an index $a$. Give each index $j$ a weight $w_j\ge0$, with $w_a=0$. If $D\subseteq N_a$ and $\sum_{j\in T(x)}w_j\ge2$ for every $x\in D$, then
+\begin{equation}\label{eq:weight}
+2|D|\ \le\ \sum_{x\in D}\ \sum_{j\in T(x)}w_j\ \le\ \sum_{j\ne a}w_j\,|N_a\cap N_j|\ \le\ M\sum_jw_j .
+\end{equation}
+
+\medskip\noindent\textbf{Neighbours.} Call $b\neq a$ a \emph{neighbour} of $a$ if $T(x)=\{a,b\}$ for some point $x$. Suppose that some $a$ has at most three neighbours. Give weight $2$ to them, weight $0$ to $a$, and weight $1$ to all other indices. A point $x\in N_a$ with $|T(x)|\ge3$ has weight at least $2$, and so has one with $|T(x)|=2$. So \eqref{eq:weight} with $D=N_a$ gives $2n\le M(m-1+3)$, as claimed. From now on every index has at least four neighbours.
+
+\medskip\noindent\textbf{Partners.} \emph{For each $a$ there is an index $a'$ that lies in $T'(x)$ whenever $a\in T(x)$ and $|T(x)|=2$. If $a\neq b$ then $a'\ne b'$.} For the first statement take all $x$ with $a\in T(x)$ and $|T(x)|=2$. By \eqref{eq:iso} the sets $T'(x)$ are pairs, any two different ones share one element, and there are at least four of them. So they all contain a common element, since the only other way is a triangle with three pairs. For the second statement choose a neighbour $c\ne b$ of $a$, and then a neighbour $d\notin\{a,c\}$ of $b$. There are points $x,y$ with $T(x)=\{a,c\}$ and $T(y)=\{b,d\}$. These pairs are disjoint, so $T'(x)$ and $T'(y)$ are disjoint, and they contain $a'$ and $b'$.
+
+\medskip\noindent\textbf{Changes.} For an index $a$ and a point $x$ let
+\[
+\delta_a(x)=[a\in T(x)]-[a'\in T'(x)]\ \in\{-1,0,1\},
+\]
+where $[\,\cdot\,]$ is $1$ if the statement holds and $0$ otherwise. If $b$ is a neighbour of $a$, then $\delta_b=-\delta_a$. Indeed, let $T(y)=\{a,b\}$. Then $T'(y)=\{a',b'\}$, and \eqref{eq:iso} for $x$ and $y$ gives $\delta_a(x)+\delta_b(x)=0$. Also $\delta_a$ is not zero everywhere, since otherwise $N_a=N'_{a'}$.
+
+Fix $a$ and let
+\[
+P=\{j:\delta_j=\delta_a\},\qquad Q=\{j:\delta_j=-\delta_a\}.
+\]
+These sets are disjoint. All neighbours of $a$ are in $Q$, and all neighbours of those are in $P$. In particular $|P|\geq2$. We show
+\begin{equation}\label{eq:side}
+2|N_a|\ \le\ M\,(m-|P|+|Q|+2).
+\end{equation}
+This is enough. Let $b$ be a neighbour of $a$. For $b$ the sets $P$ and $Q$ change places, so $2|N_b|\le M(m+|P|-|Q|+2)$. The sum of the two gives $4n\le2M(m+2)$.
+
+\medskip\noindent\textbf{Points with $\delta_a(x)\neq0$.} If $x\in N_a$ then $\delta_a(x)\ne-1$. If $\delta_a(x)=1$ then $\delta_j(x)=1$ for all $j\in P$, so $x$ is in $N_j$ for every $j\in P$. As $|P|\ge2$, there are at most $M$ such points.
+
+\medskip\noindent\textbf{Points with $\delta_a(x)=0$.} Give weight $0$ to the indices in $P$, weight $2$ to those in $Q$, and weight $1$ to all others. The total is $m-|P|+|Q|$. We claim that $T(x)$ has weight at least $2$ for every $x\in N_a$ with $\delta_a(x)=0$. Then \eqref{eq:weight} and the last paragraph give \eqref{eq:side}.
+
+Suppose not. Then $T(x)$ has no index in $Q$ and at most one outside $P$. It is not a pair $\{a,b\}$, as $b$ would be in $Q$. So $|T(x)|\ge3$, and $K=T(x)\cap P$ has at least two elements. For $j\in K$ we have $\delta_j(x)=0$, so $j'\in T'(x)$. Let $K'=\{j':j\in K\}$. Then
+\[
+|K'|=|K|\ge2,\qquad |T(x)\setminus K|=|T'(x)\setminus K'|\le1 .
+\]
+Choose a point $y$ with $\delta_a(y)\ne0$. If $\delta_a(y)=1$, then $T(y)$ contains $K$ and $T'(y)$ misses $K'$. So $|T(x)\cap T(y)|\ge2$ and $|T'(x)\cap T'(y)|\le1$. If $\delta_a(y)=-1$, then $T(y)$ misses $K$ and $T'(y)$ contains $K'$, and the two inequalities hold with the lists exchanged. Both contradict \eqref{eq:iso}. This proves Proposition~\ref{prop:core} and Theorem~\ref{thm:main}. \qed
+
+\section{Designs}
+
+Suppose that all but $s$ sets of a list are known, and the pair counts of the whole list are known. Then the pair counts of the $s$ erased sets are known, and Theorem~\ref{thm:main} applies to them.
+
+\begin{corollary}\label{cor:design}
+Erase $s$ blocks of a $2$-design in which every block has $n$ points and any two blocks share at most $M$ points. If $M(s+2)<2n$, there is only one way to restore a design with the same parameters.
+\end{corollary}
+
+For a projective plane of order $q$ this gives $2q-1$ lines. That is best possible, since the $2q$ lines through exactly one of two points can be replaced by exchanging the two points. For a Steiner triple system it gives three blocks. Four can fail, by exchanging a Pasch configuration.
+
+\section{Strongly regular graphs}
+
+Let $A$ be a strongly regular graph of degree $k$ in which two vertices have $\lambda$ common neighbours if they are adjacent and $\mu$ if they are not. Erase a set $S$ of vertices with all edges at them. A strongly regular graph $B$ on the same vertices, with the same parameters, \emph{restores} $A$ if it has the same edges outside $S$. We do not distinguish two restorations if a permutation of $S$ carries one to the other.
+
+\begin{theorem}\label{thm:srg}
+Let $M=\max(\lambda,\mu)$, and suppose that every vertex of $S$ has at least $n$ neighbours outside $S$. If $M(|S|+2)<2n$, then $A$ can be restored in only one way.
+\end{theorem}
+
+\begin{proof}
+Let $x,y\notin S$. The number of common neighbours of $x$ and $y$ is the same in $A$ and $B$, and so is the number outside $S$. So it is the same inside $S$. This also holds for $x=y$, by counting neighbours. So the neighbourhoods of the vertices of $S$, restricted to the outside, have the same pair counts in $A$ and in $B$. By Theorem~\ref{thm:main} we can permute $S$ in $B$ such that these restricted neighbourhoods agree. We show that now $A=B$.
+
+Otherwise some $a\in S$ has a neighbour $s\in S$ in one of the graphs, say in $A$, and not in $B$. Let $x\notin S$ be adjacent to $s$. The number of common neighbours of $a$ and $x$ in $S$ is the same in both graphs. In $A$ one of them is $s$, which is not one in $B$. So some $t\in S$ is adjacent to $a$ in $B$ and not in $A$, and adjacent to $x$. Hence the outside neighbourhood of $s$ is covered by those of such vertices $t$, each of which contains at most $M$ of its points. So there are at least $n/M$ such $t$. With $A$ and $B$ exchanged, there are at least $n/M$ vertices adjacent to $a$ in $A$ and not in $B$. So $|S|\ge2n/M$, a contradiction.
+\end{proof}
+
+A Moore graph of diameter two has $\lambda=0$ and $\mu=1$. If $S$ has no edges inside, then $n=k$, and $|S|\le2k-3$ is enough. This is best possible in general \cite{EamE}. If $S$ has inside edges, Theorem~\ref{thm:srg} loses twice the largest number of neighbours inside $S$. The bound $2k-3$ still holds for $k\ge7$, but the proof in \cite{EamE} needs the structure of Moore graphs.
+
+\begin{proposition}\label{prop:three}
+Any three erased vertices of a strongly regular graph can be restored in only one way. For four this fails for infinitely many parameter sets, with $k$ unbounded.
+\end{proposition}
+
+\begin{proof}
+Let $|S|\le3$. By the proof above, the sets $T(x)=\{s\in S:s\sim x\}$ for $x\notin S$ keep their intersection sizes. A map between families of nonempty subsets of a set with three elements that keeps these sizes comes from a permutation of the three elements: sets with one element go to sets with one element, sets with two elements go to sets with two elements, and $\{i\}$ is disjoint from a pair exactly when it is its complement. For $|S|\leq2$ this is clear. So we may assume that $A$ and $B$ agree except inside $S$. All degrees are equal, so the difference of the adjacency matrices inside $S$ is a symmetric matrix of order at most $3$ with zero diagonal and zero row sums. Such a matrix is zero.
+
+For the second statement take the symplectic graph on the $2^{2d}-1$ nonzero vectors of $\mathbb F_2^{2d}$ with $d\ge3$, where $k=2^{2d-1}$ and $\lambda=\mu=2^{2d-2}$. Abiad and Haemers \cite{AH16} exchange, for suitable sets of four vertices, the two neighbours in the set with the two others, for every vertex outside that has exactly two. They obtain a strongly regular graph with the same parameters that is not isomorphic to the first. The program \texttt{check\_symplectic.py} confirms this for $d=3$ and $d=4$.
+\end{proof}
+
+So for strongly regular graphs the smallest number of vertices that can fail is not a function of $k$ alone, such as $2k-2$. Theorem~\ref{thm:srg} suggests that the ratio $k/\max(\lambda,\mu)$ matters.
+
+\begin{question}
+Can $n$ be replaced by $k$ in Theorem~\ref{thm:srg}?
+\end{question}
+
+\section{Formal and computer checks}
+
+Theorem~\ref{thm:main}, Proposition~\ref{prop:sharp}, Corollary~\ref{cor:design} and Theorem~\ref{thm:srg} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. The names are \texttt{unique}, \texttt{sharp}, \texttt{restore\_design} and \texttt{restore\_srg}. Proposition~\ref{prop:three} and the examples in the text are not in Lean.
+
+The program \texttt{check\_sets.py} lists all possible families of sets $T(x)$ and solves a linear programme for each. It is complete for $m=4$ and $m=5$ and covers about $3{,}000$ families for $m=6$. The largest value of $n/M$ was $3$ for $m=4$ and $4$ for $m=6$, as Theorem~\ref{thm:main} predicts.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{AH16} A.~Abiad and W.~H. Haemers, \href{https://doi.org/10.1007/s10623-015-0127-x}{Switched symplectic graphs and their 2-ranks}, \emph{Des. Codes Cryptogr.} 81 (2016), 35--41.
+\bibitem{DMRS03} D.~M. Donovan, E.~S. Mahmoodian, C.~Ramsay and A.~P. Street, \href{https://doi.org/10.1017/CBO9781107359970.006}{Defining sets in combinatorics: a survey}, in \emph{Surveys in Combinatorics 2003}, Cambridge Univ. Press, 2003, 115--174.
+\bibitem{EamE} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/erased-vertices}{Restoring erased vertices of a Moore graph}, Working Paper No.~27, 2027.
+\bibitem{GR00} B.~D. Gray and C.~Ramsay, \href{https://combinatorialpress.com/jcmcc-articles/volume-034/on-the-spectrum-of-steiner-vkt-trades-1/}{On the spectrum of Steiner $(v,k,t)$ trades (I)}, \emph{J. Combin. Math. Combin. Comput.} 34 (2000), 133--158.
+\bibitem{KH98} A.~Khodkar and D.~G. Hoffman, \href{https://ajc.maths.uq.edu.au/pdf/18/ocr-ajc-v18-p303.pdf}{On the non-existence of Steiner $(v,k,2)$ trades with certain volumes}, \emph{Australas. J. Combin.} 18 (1998), 303--311.
+\bibitem{KK23} S.~Kim and S.~Kirkland, \href{https://arxiv.org/abs/2304.07868}{Gram mates, sign changes in singular values, and isomorphism}, preprint, 2023.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+\end{document}
