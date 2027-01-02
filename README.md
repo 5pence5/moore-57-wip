@@ -39,7 +39,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36 and 37, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38 and 39, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -65,6 +65,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 36. Telling vertices apart by distance | How many distances do you need to tell all vertices of a distance-regular graph apart? Babai's bound from 1981 grows like the square root of the number of vertices. From diameter four on the cube root is enough, and the power keeps falling as the diameter grows. | [PDF](papers/metric-dimension/metric-dimension.pdf) · [Source and checks](papers/metric-dimension/) · [Lean proof](papers/metric-dimension/lean/) |
 | 37. Distances, cuts and matchings | Three published questions on distance-regular graphs, about telling vertices apart, cutting the graph and extending matchings. Settled for those of diameter three in which being equal or at distance three is an equivalence relation. | [PDF](papers/antipodal/antipodal.pdf) · [Source](papers/antipodal/) · [Lean proof](papers/antipodal/lean/) |
 | 38. Fewer cops on graphs of diameter two | In the game of cops and robbers, how many cops can always catch the robber on a graph with n vertices where any two are at most two steps apart? About 1.213√n are enough, where the bound from 2013 was 1.414√n. The same holds for bipartite graphs of diameter three. | [PDF](papers/fewer-cops/fewer-cops.pdf) · [Source](papers/fewer-cops/) · [Lean proof](papers/fewer-cops/lean/) |
+| 39. Vertex-transitive graphs in Conway's family | Conway asked for a graph on 99 vertices where adjacent vertices have one common neighbour and all others have two. Such graphs can only have 9, 99, 243, 6,273 or 494,019 vertices. Which of them can look the same from every vertex? Only those with 9 or 243. Also settles one open table entry and six sizes of mixed Moore graph. | [PDF](papers/vertex-transitive/vertex-transitive.pdf) · [Source and checks](papers/vertex-transitive/) · [Lean proof of the main steps](papers/vertex-transitive/lean/) |
 
 ## A question to work on
 
@@ -82,7 +83,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all forty-four scripts, the NumPy or SymPy dependency for seventeen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all forty-five scripts, the NumPy or SymPy dependency for seventeen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 

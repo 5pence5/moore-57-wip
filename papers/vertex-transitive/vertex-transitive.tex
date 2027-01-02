@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Vertex-transitive graphs in Conway's family},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 39}
+\fancyhead[R]{\small\sffamily\color{ink}Vertex-transitive graphs in Conway's family}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Vertex-transitive graphs\\in Conway's family\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. The existence of a Moore graph of degree 57 remains open, and this note gives no new information about it.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Conway asked whether there is a graph on $99$ vertices in which any two adjacent vertices have exactly one common neighbour and any other two vertices have exactly two. A regular graph with this property, other than a triangle, has $9$, $99$, $243$, $6273$ or $494019$ vertices. Examples are known only for $9$ and $243$. We show that no vertex-transitive example has $6273$ or $494019$ vertices. Wilbrink had settled $99$, so the vertex-transitive graphs in the family have $9$ or $243$ vertices. The main tool is a short rule about two primes: if $A$ has row sums $k$ and two other eigenvalues $s$ and $t$, and primes $p\mid k-s$ and $r\mid k-t$ do not divide $s-t$, then no symmetry has all its cycles of length $pr$. The same method excludes vertex-transitive strongly regular graphs with parameters $(1189,132,11,15)$, and vertex-transitive mixed Moore graphs of diameter two with $154$, $238$, $374$, $598$, $754$ or $1102$ vertices. The argument is checked in Lean up to the point where the classification of finite simple groups is needed. That last step is done by hand.
+\end{abstract}
+
+\section{Introduction}
+
+A graph is \emph{strongly regular} with parameters $(n,k,\lambda,\mu)$ if it has $n$ vertices, each of degree $k$, and two different vertices have $\lambda$ common neighbours if they are adjacent and $\mu$ if they are not. We leave out complete graphs and graphs without edges. \emph{Conway's family} is the case $\lambda=1$, $\mu=2$. Counting walks of length two gives $n=(k^2+2)/2$. The usual condition on multiplicities gives $k=u^2+u+2$, where $2u+1$ divides $63$. The other two eigenvalues are $u$ and $-(u+1)$. This leaves five cases.
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$u$&$n$&$k$&other eigenvalues&existence\\
+\midrule
+1&9&4&$1,\ -2$&the $3\times3$ grid\\
+3&99&14&$3,\ -4$&open; Conway's question \cite{Conway}\\
+4&243&22&$4,\ -5$&Berlekamp, van Lint and Seidel \cite{BLS73}\\
+10&6273&112&$10,\ -11$&open\\
+31&494019&994&$31,\ -32$&open\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both known examples are vertex-transitive. Wilbrink proved that a graph on $99$ vertices cannot be. We have not seen his report \cite{Wil84} and rely on the account of Cesarz and Woldar \cite{CW25}, who study the symmetries of that graph. Makhnev and Minakova \cite{MM04} studied the possible symmetries for the whole family. We have seen only the abstract of their paper.
+
+\begin{theorem}\label{thm:conway}
+No vertex-transitive strongly regular graph has parameters $(6273,112,1,2)$ or $(494019,994,1,2)$. Together with Wilbrink's theorem, this shows that a vertex-transitive graph in Conway's family has $9$ or $243$ vertices.
+\end{theorem}
+
+The proof has four steps. Two suitable primes cannot both divide the order of one symmetry without fixed vertices (Section~\ref{sec:two}). The vertices fixed by a symmetry of prime order form a smaller graph of the same kind, so few primes divide the order of a vertex stabiliser (Section~\ref{sec:fixed}). The two chosen primes then lie in the order of one simple group (Section~\ref{sec:link}). Finally, the classification of finite simple groups leaves no candidate (Section~\ref{sec:simple}). Section~\ref{sec:more} applies the method elsewhere.
+
+\begin{theorem}\label{thm:more}
+\textup{(a)} No vertex-transitive strongly regular graph has parameters $(329,40,3,5)$ or $(1189,132,11,15)$.
+
+\textup{(b)} No vertex-transitive mixed Moore graph of diameter two has $154$, $238$, $374$, $598$, $754$ or $1102$ vertices.
+\end{theorem}
+
+The case $(329,40,3,5)$ is due to Tsiovkina \cite{Tsi19}, of whose paper we have seen only the abstract. We include it because the method gives a short proof. Whether either graph exists is open according to Brouwer's tables \cite{Brouwer}. Both orders are products of two primes, and the vertex-transitive graphs of such orders have been studied in detail, for example in \cite{PX93}. So the case of $1189$ vertices may also follow from published lists. We have not checked this. In (b), Erskine \cite{Ers17} had excluded Cayley graphs of all open orders up to $485$.
+
+\section{A rule about two primes}\label{sec:two}
+
+Let $A$ be an $n\times n$ integer matrix with all row sums equal to $k$, and suppose that
+\begin{equation}\label{eq:two}
+(A-sI)(A-tI)=mJ
+\end{equation}
+for integers $s\ne t$, both different from $k$, and some integer $m$. Here $J$ is the all-ones matrix. The adjacency matrix of a strongly regular graph with integer eigenvalues has this form with $m=\mu$. The matrix need not be symmetric.
+
+\begin{theorem}\label{thm:free}
+Let $p$ and $r$ be primes with $p\mid k-s$ and $r\mid k-t$, neither of which divides $s-t$. Then no permutation commuting with $A$ has all its cycles of length $pr$.
+\end{theorem}
+
+\begin{proof}
+Let $g$ be such a permutation. For a power $h$ of $g$, let $z(h)$ be the multiplicity of the eigenvalue $s$ of $A$ on the functions that are constant on the cycles of $h$. By \eqref{eq:two}, $A$ is diagonalisable and the eigenvalue $k$ occurs only on constant functions, so its multiplicity there is $1$.
+
+Let $q\in\{p,r\}$ and let $h$ be a power of $g$ whose cycles all have length divisible by $q$. Let $M$ be the module of $\mathbb Z_q$-valued functions constant on the cycles of $h^q$, where $\mathbb Z_q$ is the ring of $q$-adic integers. The group $C=\langle h\rangle/\langle h^q\rangle$ has order $q$ and permutes those cycles freely, so $M$ is a free $\mathbb Z_q[C]$-module. Suppose that the eigenvalues $k,s,t$ are split into two parts with no value of one part congruent to a value of the other modulo $q$. By Hensel's lemma $M$ is the direct sum of the two corresponding submodules, both preserved by $C$. The ring $\mathbb Z_q[C]$ is local, so a direct summand of a free module is free. The rank of each part on $M$ is therefore $q$ times its rank on the functions constant on the cycles of $h$.
+
+Modulo $p$, the values $k$ and $s$ agree and $t$ differs from them. Modulo $r$, the value $s$ differs from $k$ and $t$, which agree. Taking $h=g$ and $h=g^r$ for $q=p$, and $h=g$ and $h=g^p$ for $q=r$, we get
+\begin{align*}
+1+z(g^p)&=p\,(1+z(g)),& 1+z(1)&=p\,(1+z(g^r)),\\
+z(g^r)&=r\,z(g),& z(1)&=r\,z(g^p).
+\end{align*}
+The second, third and fourth equations give $1+r\,z(g^p)=p+pr\,z(g)$. Substituting $z(g^p)=p-1+p\,z(g)$ from the first gives $1+r(p-1)=p$, that is, $(p-1)(r-1)=0$. This is impossible.
+\end{proof}
+
+\section{Fixed vertices}\label{sec:fixed}
+
+The next lemma is well known in special cases. We include the short proof.
+
+\begin{lemma}\label{lem:fixed}
+Let $\Gamma$ be strongly regular with parameters $(n,k,\lambda,\mu)$, where $\mu\ge2$. Let $g$ be a symmetry of prime order $q>\lambda,\mu$ that fixes a vertex. Then the graph $F$ on its fixed vertices is a single vertex, a complete graph or a strongly regular graph with the same $\lambda$ and $\mu$. If $F$ has $N$ vertices, each of degree $d$, then
+\[
+q\mid n-N,\qquad q\mid k-d,\qquad N(k-d)\le n-N .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x\ne y$ be fixed. Then $g$ permutes their common neighbours. There are fewer than $q$ of these, so all of them are fixed. Hence any two vertices of $F$ have $\lambda$ or $\mu$ common neighbours in $F$, as they should, and a vertex outside $F$ has at most one neighbour in $F$.
+
+Let $B$ be the adjacency matrix of $F$ and $d_x$ the degree of $x$ in $F$. Then $B^2=D+(\lambda-\mu)B+\mu J$, where $D$ is diagonal with entries $d_x-\mu$. Since $B$ commutes with $B^2$, we get $DB+\mu JB=BD+\mu BJ$. The entry at $(x,y)$ says $(d_x-d_y)(B_{xy}-\mu)=0$. As $\mu\ge2$, all degrees in $F$ are equal.
+
+The vertices outside $F$, and the neighbours outside $F$ of a given vertex of $F$, fall into cycles of length $q$. This gives the two divisibilities. Each vertex of $F$ has $k-d$ neighbours outside $F$, and no outside vertex is counted twice. This gives the inequality.
+\end{proof}
+
+\begin{proposition}\label{prop:stab}
+Let $G$ be a group of symmetries of a graph in Conway's family.
+
+\textup{(a)} If $k=112$, the only odd primes that can divide the order of a vertex stabiliser are $3,5,7,11$.
+
+\textup{(b)} If $k=994$, they are $3,5,7,11,31,71$.
+\end{proposition}
+
+\begin{proof}
+Let $q$ be an odd prime that divides the order of a stabiliser, and let $g$ be an element of order $q$ in it. Lemma~\ref{lem:fixed} applies, since $q>2$. The graph on the fixed vertices is a single vertex ($d=0$), a triangle ($d=2$) or a smaller graph in Conway's family, so $d$ is one of $0,2,4,14,22$, or $112$ in case (b). Moreover $q$ divides $k-d$. For $k=112$ the differences are
+\[
+112=2^4\cdot7,\quad 110=2\cdot5\cdot11,\quad 108=2^2\cdot3^3,\quad 98=2\cdot7^2,\quad 90=2\cdot3^2\cdot5 .
+\]
+For $k=994$ they are
+\begin{gather*}
+994=2\cdot7\cdot71,\quad 992=2^5\cdot31,\quad 990=2\cdot3^2\cdot5\cdot11,\\
+980=2^2\cdot5\cdot7^2,\quad 972=2^2\cdot3^5,\quad 882=2\cdot3^2\cdot7^2 .\qedhere
+\end{gather*}
+\end{proof}
+
+\section{One simple group contains both primes}\label{sec:link}
+
+\begin{lemma}\label{lem:link}
+Let $p$ and $r$ be different primes with $r\nmid p-1$ and $p\nmid r-1$. Let $G$ be a finite group whose order is divisible by $p$ and by $r$, but not by $p^2$ or $r^2$. If $G$ has no element of order $pr$, then a normal subgroup of $G$ has order divisible by $p$ exactly when it has order divisible by $r$. In that case $G$ has normal subgroups $L<M$ such that $|L|$ is prime to $pr$ and $M/L$ is a non-abelian simple group with order divisible by $pr$.
+\end{lemma}
+
+\begin{proof}
+Let $N$ be a normal subgroup with $p\mid|N|$, and suppose that $r\nmid|N|$. Let $P$ be a Sylow $p$-subgroup of $N$. It has order $p$. By Frattini's argument $G=N\,N_G(P)$, so $r$ divides $|N_G(P)|$. An element of order $r$ in $N_G(P)$ acts on $P$ trivially, because $r\nmid p-1$. Together with $P$ it gives an element of order $pr$, a contradiction. The same argument works with $p$ and $r$ exchanged.
+
+Now take a chief series of $G$ and let $M/L$ be its first factor with order divisible by $p$. Then $p\nmid|L|$, so $r\nmid|L|$, while $r$ divides $|M|$. So $pr$ divides $|M/L|$. A chief factor is a power of a simple group. Since $p$ divides $|M/L|$ only once, $M/L$ is itself simple, and it is not abelian.
+\end{proof}
+
+\begin{proposition}\label{prop:both}
+Let $G$ be a vertex-transitive group of symmetries of a graph in Conway's family. Put $\{p,r\}=\{17,41\}$ if $k=112$ and $\{p,r\}=\{107,19\}$ if $k=994$. Then $G$ satisfies the hypotheses of Lemma~\ref{lem:link}. In particular $G$ is not solvable.
+\end{proposition}
+
+\begin{proof}
+For $k=112$ take $s=10$, $t=-11$, $p=17$ and $r=41$. Then $k-s=102=6\cdot17$, $k-t=123=3\cdot41$ and $s-t=21$. For $k=994$ take $s=31$, $t=-32$, $p=107$ and $r=19$. Then $k-s=963=9\cdot107$, $k-t=1026=54\cdot19$ and $s-t=63$. The vertex counts are
+\[
+6273=3^2\cdot17\cdot41,\qquad 494019=3^5\cdot19\cdot107 .
+\]
+By Proposition~\ref{prop:stab}, neither $p$ nor $r$ divides the order of a vertex stabiliser. So $|G|$ is divisible by $p$ and $r$ exactly once. If $g\in G$ has order $pr$, then $g^p$ and $g^r$ have prime order and fix no vertex. So all cycles of $g$ have length $pr$, which contradicts Theorem~\ref{thm:free}. Finally, neither prime divides the other minus one.
+\end{proof}
+
+This is the point that the Lean proof reaches (Section~\ref{sec:lean}).
+
+\section{No simple group fits}\label{sec:simple}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conway}]
+Let $G$ be a vertex-transitive group of symmetries. By Proposition~\ref{prop:both} and Lemma~\ref{lem:link}, some simple group $T$ has order divisible by $pr$ and dividing $|G|$. Since $|G|$ is $n$ times the order of a stabiliser, Proposition~\ref{prop:stab} shows that the primes dividing $|T|$ lie in
+\[
+\Pi=\{2,3,5,7,11,17,41\}\quad\text{or}\quad \Pi=\{2,3,5,7,11,19,31,71,107\}.
+\]
+We use the classification of finite simple groups. Group orders are taken from \cite{Atlas}.
+
+\emph{Alternating and sporadic groups.} An alternating group with order divisible by $41$ or $107$ also has order divisible by $13$. The Monster is the only sporadic group with order divisible by $41$, and $13$ divides its order too. No sporadic group has order divisible by $107$.
+
+\emph{Groups of Lie type.} Let $T$ be of Lie type over the field of $q=\ell^a$ elements, with $\ell$ prime. Write $\Phi_e$ for the $e$-th cyclotomic polynomial. Up to a central factor, $|T|$ is a power of $q$ times a product of values $\Phi_j(q)$. Primes dividing the central factor still divide $|T|$, since a prime dividing the order of the Schur multiplier of a group divides the order of the group. So every prime dividing one of the factors $\Phi_j(q)$ divides $|T|$. Since $\Phi_{aj}(\ell)$ divides $\Phi_j(\ell^a)$, all primes dividing $\Phi_{aj}(\ell)$ lie in $\Pi$.
+
+Let $c\ne\ell$ be a prime dividing $|T|$, and let $e_c$ be the order of $\ell$ modulo $c$. Then $c$ divides some factor $\Phi_j(q)$, and $e_c$ divides $aj$. So there is an $e$ divisible by $e_c$ for which all primes dividing $\Phi_e(\ell)$ lie in $\Pi$. By Zsigmondy's theorem, such an $e$ is at most $2$, or equals $6$ with $\ell=2$, or is the order of $\ell$ modulo a prime in $\Pi$. So for each $\ell\in\Pi$ the list of possible $e$ is finite and short. A computation gives the following.
+\begin{itemize}
+\item For the second set $\Pi$, no $\ell\in\Pi$ allows both $19$ and $107$ to divide $|T|$.
+\item For the first set $\Pi$, only $\ell=2$ allows both $17$ and $41$. Then $aj=8$ for the factor divisible by $17$ and $aj=20$ for the factor divisible by $41$.
+\end{itemize}
+This proves the case of $494019$ vertices. In the other case, $a$ divides $4$.
+
+If $a=4$, the factor for $41$ is $\Phi_5(16)=5\cdot11\cdot31\cdot41$, and $31\notin\Pi$. If $a=2$, the factor for $41$ is $\Phi_{10}(4)$. The order formulas show that whenever $\Phi_{10}(q)$ occurs, so does $\Phi_6(q)$, and $\Phi_6(4)=13$. If $a=1$, the factor for $41$ is $\Phi_{20}(2)$. Whenever $\Phi_{20}(q)$ occurs, $T$ is a classical group or $E_8(q)$, and $\Phi_{12}(q)$ occurs as well. But $\Phi_{12}(2)=13$. As $13\notin\Pi$, no case is left.
+\end{proof}
+
+For the last paragraph it helps to list the relevant families. The factor $\Phi_{10}(q)$ occurs in $A_m$ for $m\ge9$, ${}^2\!A_m$ for $m\ge4$, $B_m$ and $C_m$ for $m\ge5$, $D_m$ for $m\ge6$, ${}^2\!D_m$ for $m\ge5$, ${}^2\!E_6$, $E_7$ and $E_8$. Each of these has a factor $q^3+1$, $q^6-1$ or $q^{12}-1$. The factor $\Phi_{20}(q)$ occurs in $A_m$ and ${}^2\!A_m$ for $m\ge19$, $B_m$ and $C_m$ for $m\ge10$, $D_m$ for $m\ge11$, ${}^2\!D_m$ for $m\ge10$, and $E_8$. Each of these has the factor $q^{12}-1$. The Suzuki and Ree groups of characteristic $2$ have $a$ odd, so $a=1$, and the only simple group this gives is the Tits group, whose order is not divisible by $41$.
+
+\section{Further cases}\label{sec:more}
+
+A \emph{mixed Moore graph} of diameter two has undirected and directed edges. Each vertex has $b$ undirected edges and $z$ outgoing and $z$ incoming directed edges, and from each vertex to each vertex there is exactly one path of length at most two. Here both $b$ and $z$ are positive, and we put $k=b+z$. Then $n=k^2+z+1$ and $A^2+A=J+(b-1)I$. Bos\'ak \cite{Bos79} showed that $b=u^2+u+1$ for an integer $u\ge 0$ and $2u+1$ divides $(4z-3)(4z+5)$. The other two eigenvalues are $u$ and $-(u+1)$.
+
+Theorem~\ref{thm:free} applies to these matrices. Lemma~\ref{lem:fixed} is replaced by the following.
+
+\begin{lemma}\label{lem:mixedfixed}
+Let $G$ be a vertex-transitive group of symmetries of a mixed Moore graph, and let $q$ be a prime dividing the order of a stabiliser $G_v$. Let $Q$ be a Sylow $q$-subgroup of $G_v$. Then the vertices fixed by $Q$ induce a graph with $b'$ undirected edges and $z'$ outgoing directed edges at each vertex, again with unique paths of length at most two. Its order $N=(b'+z')^2+z'+1$ and its degrees satisfy $N\equiv n$, $b'\equiv b$ and $z'\equiv z$ modulo $q$.
+\end{lemma}
+
+\begin{proof}
+The path of length at most two between two fixed vertices is unique, so it is fixed. Let $w=hv$ be another fixed vertex, with $h\in G$. Then $Q$ and $hQh^{-1}$ are Sylow subgroups of $G_w$, so $Q=xhQh^{-1}x^{-1}$ for some $x\in G_w$. The symmetry $xh$ normalises $Q$ and takes $v$ to $w$. So the normaliser of $Q$ is transitive on the fixed vertices, and their degrees are constant. All other vertices, and all other edges at a fixed vertex, lie in orbits of $Q$ with length divisible by $q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:more}]
+The cases are these. In each, $p\mid k-s$, $r\mid k-t$, neither prime divides $s-t$, and neither divides the other minus one.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+graph&$n$&$k$&$s,\ t$&$p,\ r$&simple groups left\\
+\midrule
+$(329,40,3,5)$&$7\cdot47$&40&$5,\ -7$&$7,\ 47$&none\\
+$(1189,132,11,15)$&$29\cdot41$&132&$9,\ -13$&$41,\ 29$&$A_{41}$\\
+mixed, $b=3$, $z=9$&$154=2\cdot7\cdot11$&12&$1,\ -2$&$11,\ 7$&$A_{11}$, $M_{22}$\\
+mixed, $b=3$, $z=12$&$238=2\cdot7\cdot17$&15&$1,\ -2$&$7,\ 17$&$\mathrm{O}^-_8(2)$\\
+mixed, $b=7$, $z=12$&$374=2\cdot11\cdot17$&19&$2,\ -3$&$17,\ 11$&$A_{17}$, $\mathrm{PSL}_2(373)$\\
+mixed, $b=3$, $z=21$&$598=2\cdot13\cdot23$&24&$1,\ -2$&$23,\ 13$&$A_{23}$\\
+mixed, $b=3$, $z=24$&$754=2\cdot13\cdot29$&27&$1,\ -2$&$13,\ 29$&none\\
+mixed, $b=21$, $z=12$&$1102=2\cdot19\cdot29$&33&$4,\ -5$&$29,\ 19$&$A_{29}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Stabilisers.} We claim that $p$ and $r$ do not divide the order of a stabiliser. For the mixed graphs, Lemma~\ref{lem:mixedfixed} leaves finitely many pairs $(b',z')$ to test, including the small cases $(0,0)$, $(0,1)$, $(1,0)$ and $(2,0)$, and a computation finds none. For the other two graphs, both primes exceed $\lambda$ and $\mu$, and Lemma~\ref{lem:fixed} gives $d\equiv k$ modulo the prime $q$ in question, with $d<k$.
+
+For $(329,40,3,5)$ we have $N=1+d+d(d-4)/5$. If $q=47$, no $d$ is possible. If $q=7$, then $d\equiv5$ modulo $7$. Since $5$ divides $d(d-4)$, this leaves $d=5$ with $N=7$, and $d=19$ with $N=77$. The first is impossible because $dN$ is odd. The second violates $N(40-d)\le329-N$.
+
+For $(1189,132,11,15)$ we have $N=1+d+d(d-12)/15$. If $q=41$, then $d\in\{9,50,91\}$. If $q=29$, then $d\in\{16,45,74,103\}$. For $d=9$ the value of $N$ is not a whole number, and the same holds for $50,91,16,74,103$. For $d=45$ we get $N=145$, which violates $N(132-d)\le1189-N$.
+
+\emph{The simple group.} As in Proposition~\ref{prop:both}, Lemma~\ref{lem:link} applies and gives $L<M$ and the simple group $T=M/L$. The orbits of $L$ have a common length $w$, which divides $n$ and is prime to $pr$. So $w=1$, or $w=2$ and $n=2pr$. The orbits of $M$ have a common length divisible by $pr$. So $T$ acts faithfully on the set $X$ of orbits of $L$, and its orbits on $X$ have length $pr$ or $2pr$. Let $H$ be the stabiliser in $T$ of a point of $X$. A maximal subgroup of $T$ containing $H$ gives a primitive action of $T$ whose degree divides $n$. The library of primitive groups \cite{PrimGrp} in GAP \cite{GAP} lists all primitive groups of these degrees. Those that are non-abelian simple, with order divisible by $p$ and $r$ exactly once, are the ones in the table. It remains to exclude them.
+
+\emph{Alternating groups.} $A_m$ occurs only in its action on $m$ points, where $m\in\{p,r\}$. Let $c$ be the other prime. Then $H$ would have index $c$ or $2c$ in $A_{m-1}$. But for $m-1\ge10$ a proper subgroup of $A_{m-1}$ has index $m-1$ or at least $\binom{m-1}{2}$ \cite[Section~5.2]{DM96}. The numbers $c$ and $2c$ are $29$ for $A_{40}$, $7$ and $14$ for $A_{10}$, $11$ and $22$ for $A_{16}$, $13$ and $26$ for $A_{22}$, and $19$ and $38$ for $A_{28}$. None is allowed.
+
+\emph{$\mathrm{PSL}_2(373)$, $n=374$.} This group has an element of order $(373+1)/2=187=11\cdot17$. Then $G$ has one too, which was excluded above.
+
+\emph{$M_{22}$, $n=154$.} A subgroup of index $77$ is the stabiliser $2^4{:}A_6$ of a block of the Steiner system $S(3,6,22)$. It is perfect, so it has no subgroup of index $2$. The stabiliser $\mathrm{PSL}_3(4)$ of a point has no subgroup of index $7$. So $H$ has index $77$, and its orbits on $T/H$ have lengths $1,16,60$. If $w=1$, there are two orbits of $T$ on the vertices, both of this kind, and the set of out-neighbours of a vertex $v$ is a union of orbits of its stabiliser. If $w=2$, the stabiliser of $v$ in $M$ maps onto $H$, and the set of $L$-orbits that contain an out-neighbour of $v$ is a union of orbits of $H$. Each $L$-orbit has two vertices. In both cases $v$ has at most $2$ out-neighbours or at least $16$. It has $12$.
+
+\emph{$\mathrm{O}^-_8(2)$, $n=238$.} The same argument applies. The action of degree $119$ is on the singular points. The stabiliser $2^6{:}\mathrm{U}_4(2)$ is perfect and has orbits of lengths $1,54,64$. A vertex has $15$ out-neighbours.
+\end{proof}
+
+In this proof an out-neighbour is the end of an undirected or outgoing directed edge.
+
+\section{What is checked in Lean}\label{sec:lean}
+
+The following statements are proved in Lean 4 with Mathlib. The proofs use only Lean's three standard axioms.
+\begin{itemize}
+\item Theorem~\ref{thm:free}, as \texttt{TwoValue.no\_free}.
+\item Lemma~\ref{lem:fixed}, apart from the two divisibilities, as \texttt{SRG.fixed}.
+\item The first part of Lemma~\ref{lem:link}, as \texttt{link}, and the fact that such a group is not solvable, as \texttt{not\_solvable\_of\_link}.
+\item For a vertex-transitive group on a graph with $k=112$ or $k=994$, the order of a normal subgroup is divisible by one of the two primes exactly when it is divisible by the other, and the group is not solvable. These are \texttt{graph\_6273} and \texttt{graph\_494019}.
+\end{itemize}
+So Lean proves without the classification that no solvable group is vertex-transitive on either graph. Section~\ref{sec:simple}, Proposition~\ref{prop:stab} for primes other than the chosen two, and the details of Section~\ref{sec:more} are proved by hand, with short programs for the finite checks.
+
+\section{Limits of the method}
+
+The method needs two primes that divide the number of vertices, one for each of the other eigenvalues, and it needs stabilisers whose orders avoid these primes. Among the feasible parameters of strongly regular graphs with at most $1300$ vertices whose existence is open, only the two in Theorem~\ref{thm:more} met our conditions. A Moore graph of degree $57$ is known not to be vertex-transitive \cite{MS10}. The method says nothing about graphs without symmetry. In particular, whether any graph exists with $99$, $6273$ or $494019$ vertices in Conway's family remains open.
+
+\begin{thebibliography}{99}
+\bibitem{BLS73} E.~R. Berlekamp, J.~H. van Lint and J.~J. Seidel, \href{https://doi.org/10.1016/B978-0-7204-2262-7.50008-9}{A strongly regular graph derived from the perfect ternary Golay code}, in \emph{A Survey of Combinatorial Theory}, North-Holland, 1973, 25--30.
+\bibitem{Bos79} J.~Bos\'ak, Partially directed Moore graphs, \emph{Math. Slovaca} 29 (1979), 181--196.
+\bibitem{Brouwer} A.~E. Brouwer, \href{https://www.win.tue.nl/~aeb/graphs/srg/srgtab.html}{Parameters of strongly regular graphs}, online tables.
+\bibitem{CW25} P.~Cesarz and A.~Woldar, \href{https://doi.org/10.5802/alco.418}{On the automorphism group of a putative Conway 99-graph}, \emph{Algebr. Comb.} 8 (2025), 379--398. \href{https://arxiv.org/abs/2308.02978}{arXiv:2308.02978}.
+\bibitem{Conway} J.~H. Conway, \href{https://oeis.org/A248380/a248380.pdf}{Five \$1,000 problems}, 2017.
+\bibitem{Atlas} J.~H. Conway, R.~T. Curtis, S.~P. Norton, R.~A. Parker and R.~A. Wilson, \emph{Atlas of finite groups}, Oxford University Press, 1985.
+\bibitem{DM96} J.~D. Dixon and B.~Mortimer, \emph{Permutation groups}, Graduate Texts in Mathematics 163, Springer, 1996.
+\bibitem{Ers17} G.~Erskine, \href{https://doi.org/10.1142/S0219265917410109}{Mixed Moore Cayley graphs}, \emph{J. Interconnect. Netw.} 17 (2017), 1741010. \href{https://arxiv.org/abs/1712.06308}{arXiv:1712.06308}.
+\bibitem{GAP} The GAP Group, \href{https://www.gap-system.org}{\emph{GAP -- Groups, Algorithms, and Programming}}.
+\bibitem{PrimGrp} A.~Hulpke, C.~M. Roney-Dougal and C.~Russell, \href{https://gap-packages.github.io/primgrp/}{\emph{PrimGrp, GAP primitive permutation groups library}}.
+\bibitem{MS10} M.~Ma\v{c}aj and J.~\v{S}ir\'a\v{n}, \href{https://doi.org/10.1016/j.laa.2009.07.018}{Search for properties of the missing Moore graph}, \emph{Linear Algebra Appl.} 432 (2010), 2381--2398.
+\bibitem{MM04} A.~A. Makhnev and I.~M. Minakova, \href{https://doi.org/10.1515/156939204872374}{On automorphisms of strongly regular graphs with parameters $\lambda=1$, $\mu=2$}, \emph{Discrete Math. Appl.} 14 (2004), 201--210.
+\bibitem{PX93} C.~E. Praeger and M.~Y. Xu, \href{https://doi.org/10.1006/jctb.1993.1068}{Vertex-primitive graphs of order a product of two distinct primes}, \emph{J. Combin. Theory Ser. B} 59 (1993), 245--266.
+\bibitem{Tsi19} L.~Yu. Tsiovkina, \href{https://doi.org/10.1134/S0001434619010115}{On the automorphism group of an antipodal tight graph of diameter $4$ with parameters $(5,7,r)$}, \emph{Math. Notes} 105 (2019), 104--114.
+\bibitem{Wil84} H.~A. Wilbrink, On the $(99,14,1,2)$ strongly regular graph, in \emph{Papers dedicated to J.~J. Seidel}, EUT Report 84-WSK-03, Eindhoven, 1984, 342--355.
+\end{thebibliography}
+
+\end{document}
