@@ -60,7 +60,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Suppose that a Moore graph of diameter two and degree $57$ exists. We prove that it has a cycle of every length from $5$ to its order $3250$, and at least $56!/3$ Hamilton cycles. It still has a Hamilton cycle after any $18$ vertices are deleted, and after any $20$ edges are deleted. No such result can hold for more than $55$ vertices or edges. In the Hoffman--Singleton graph, whose degree is $7$, a computer search finds that any $5=7-2$ vertices or edges can be deleted, which is best possible. The same happens with $k-2$ vertices in all $20$ small primitive strongly regular graphs of degree $k$ that we tried, including the Petersen graph, where deleting any one vertex \emph{creates} a Hamilton cycle. We conjecture that this is true of every primitive strongly regular graph. Lean has checked the result on cycle lengths and several of its companions. None of this decides whether the degree-$57$ graph exists.
+Suppose that a Moore graph of diameter two and degree $57$ exists. We prove that it has a cycle of every length from $5$ to its order $3250$, and at least $57!/2$ Hamilton cycles. It still has a Hamilton cycle after any $55$ edges are deleted, which is best possible, and after any $18$ vertices are deleted. No such result can hold for more than $55$ vertices. In the Hoffman--Singleton graph, whose degree is $7$, a computer search finds that any $5=7-2$ vertices or edges can be deleted, which is best possible. The same happens with $k-2$ vertices in all $20$ small primitive strongly regular graphs of degree $k$ that we tried, including the Petersen graph, where deleting any one vertex \emph{creates} a Hamilton cycle. We conjecture that this is true of every primitive strongly regular graph. Lean has checked all of these results about degree $57$. None of this decides whether the degree-$57$ graph exists.
 \end{abstract}
 
 \section{Introduction}
@@ -76,14 +76,14 @@ Let $S$ be a set of at most $18$ vertices of $G$. Then $G-S$ has a Hamilton cycl
 \end{theorem}
 
 \begin{theorem}\label{thm:edges}
-$G$ still has a Hamilton cycle after any $20$ edges are deleted.
+$G$ still has a Hamilton cycle after any $55$ edges are deleted.
 \end{theorem}
 
 \begin{theorem}\label{thm:count}
-$G$ has at least $56!/3$ Hamilton cycles.
+$G$ has at least $57!/2$ Hamilton cycles.
 \end{theorem}
 
-Deleting $56$ of the $57$ neighbours of a vertex, or $56$ of the edges at it, leaves a vertex of degree one. So $18$ and $20$ cannot be replaced by any number above $55$. Much larger sets can be deleted if they are chosen well. For example, $G$ has a Hamilton cycle after a vertex and all its $57$ neighbours are deleted (Proposition~\ref{prop:ball}).
+Deleting $56$ of the $57$ neighbours of a vertex, or $56$ of the edges at it, leaves a vertex of degree one. So Theorem~\ref{thm:edges} is best possible, and $18$ in Theorem~\ref{thm:delete} cannot be replaced by any number above $55$. Much larger sets can be deleted if they are chosen well. For example, $G$ has a Hamilton cycle after a vertex and all its $57$ neighbours are deleted (Proposition~\ref{prop:ball}).
 
 \subsection*{Background}
 Moore graphs of diameter two are strongly regular. Brouwer and Haemers \cite{BH08} conjectured that the Petersen graph is the only connected strongly regular graph with no Hamilton cycle, and proved this for fewer than $99$ vertices. Pyber \cite{Pyb14} proved that every sufficiently large connected strongly regular graph is Hamiltonian, by showing that most of these graphs satisfy a spectral condition of Krivelevich and Sudakov \cite{KS03}. He notes that the resulting bound on the order is astronomical, and that a proof for all graphs with at least $1000$ vertices seems to be a challenging task. He also observes that, outside three well-understood families, large strongly regular graphs stay Hamiltonian when up to about half of the edges at every vertex are deleted. This follows from a theorem of Sudakov and Vu \cite{SV08}. Dragani\'c, Montgomery, Munh\'a Correia, Pokrovskiy and Sudakov \cite{DMMPS} proved that graphs with sufficiently good expansion are Hamiltonian, with a constant that is not made explicit. None of these results gives information at degree $57$, where the other eigenvalues are $7$ and $-8$ and the ratio is only about $7.1$.
@@ -91,10 +91,10 @@ Moore graphs of diameter two are strongly regular. Brouwer and Haemers \cite{BH0
 A $k$-regular graph that stays Hamiltonian after any $k-2$ vertices or edges are deleted is called optimal fault-tolerant Hamiltonian in the literature on networks \cite{CHHT}. We found no work on this property for strongly regular graphs in general or for Moore graphs in particular. We make no claim of priority for any result here.
 
 \subsection*{What a computer has checked}
-Lean~4 has checked Theorem~\ref{thm:main}, the case of one deleted vertex in Theorem~\ref{thm:delete}, the case of two adjacent vertices, Proposition~\ref{prop:ball}, and the weaker bound $17\cdot56!/1000$ in place of Theorem~\ref{thm:count}. These proofs use only Lean's standard axioms. Most of them were written by the AI agent Astra, whose arguments for lengths from $687$ to $3248$ replace the longer ones in the first version of this note. Theorems~\ref{thm:delete}, \ref{thm:edges} and~\ref{thm:count} as stated have not been formalised. They rest on the written proofs below, and on exact calculations for the numbers in Lemma~\ref{lem:return}.
+Lean~4 has checked Theorems~\ref{thm:main}, \ref{thm:delete}, \ref{thm:edges} and~\ref{thm:count}, the fact that $55$ is best possible for edges, and Proposition~\ref{prop:ball}. The proofs use only Lean's standard axioms. For Theorems~\ref{thm:edges} and~\ref{thm:count} they follow the written proofs below. For Theorem~\ref{thm:delete} the Lean proof is a different one. It chooses the root in another way, runs $56$ disjoint paths through the branches that meet the deleted set, and closes them through the other branches. The written proof in Section~\ref{sec:delete} has not been formalised. It rests on exact calculations for the numbers in Lemma~\ref{lem:return}. Most of the Lean proof of Theorem~\ref{thm:main} was written by the AI agent Astra, whose arguments for lengths from $687$ to $3248$ replace the longer ones in the first version of this note. An earlier version had $20$ edges in Theorem~\ref{thm:edges} and $56!/3$ in Theorem~\ref{thm:count}.
 
 \subsection*{Outline}
-We fix a vertex and follow matchings round its branches. This covers almost everything by disjoint cycles, and a random order of the branches makes them few (Section~\ref{sec:laps}). Small changes then merge the cycles (Section~\ref{sec:tools}). The new tool is a change at three consecutive branches. It deletes a vertex and removes two cycles at once, so deletions help the merging.
+We fix a vertex and follow matchings round its branches. This covers almost everything by disjoint cycles (Section~\ref{sec:laps}), and small changes merge them (Section~\ref{sec:tools}). With all $57$ branches this works for every cyclic order (Section~\ref{sec:ham}). That freedom gives the results on edges and on the number of Hamilton cycles. When vertices are deleted, a random order of the branches makes the cycles few. The new tool there is a change at three consecutive branches. It deletes a vertex and removes two cycles at once, so deletions help the merging.
 
 \section{Lengths up to 1430}\label{sec:short}
 
@@ -173,7 +173,7 @@ D_1,\dots,D_8\le1,\ .5,\ .173,\ .048,\ .014,\ .006,\ .004,\ .003,\qquad E_8\le .
 and for $m=56$ it gives $E_8\le.0244$. In \eqref{eq:p} this yields $\frac1{56}+\frac{15}2\cdot\frac{.0244-1/56}{27}<\frac1{50}$. In case (ii) we take the best $k$ for each part and each $x$. The script evaluates the recursion in exact fractions. The bound on the expected number of returning leaves in branch $0$ increases from $1.090$ at $x=0$ to $1.489$ at $x=18$. Here we used $\mathbb E(\|\mu_0\|\|\nu_0\|)\le(\mathbb E\|\mu_0\|^2\,\mathbb E\|\nu_0\|^2)^{1/2}$.
 \end{proof}
 
-In particular, in both cases some order has $f\le3$ and so $c\le29$. In case (i) the expected value of $f$ is less than $1.12$. So, by Markov's inequality, $f\ge4$ has probability less than $.28$.
+In particular, in both cases some order has $f\le3$ and so $c\le29$.
 
 \section{Tools for merging}\label{sec:tools}
 
@@ -232,22 +232,61 @@ In (i) replace the edge $zz^+$ by the path $z,a_i,r,a_{i+1},z^+$. In (ii) let th
 \section{Hamilton cycles}\label{sec:ham}
 
 \begin{proposition}\label{prop:ham}
-Take all $57$ branches in an order with $f\le3$. Then $G$ has a Hamilton cycle that contains at least $54$ edges of every $M_i$ and no other edges between leaves.
+Take all $57$ branches in any cyclic order. Let $F$ be the union of the matchings $M_1,\dots,M_{57}$.
+\begin{enumerate}
+\item[(i)] For every edge $e$ of $M_1$, $G$ has a Hamilton cycle that does not contain $e$.
+\item[(ii)] For every leaf $y\in L_{57}$, $G$ has a Hamilton cycle that does not contain the edge $a_{57}y$.
+\end{enumerate}
+In both cases all edges of the Hamilton cycle between leaves belong to $F$.
 \end{proposition}
 \begin{proof}
-There are $c\le29$ $F$-cycles, and each has an edge of every $M_i$. We use the $27$ pairs of positions $(1,2),\dots,(53,54)$ in Lemma~\ref{lem:pairs} and the positions $55,56,57$ in Lemma~\ref{lem:root}(ii). These steps involve different matchings, so none of them affects the edges needed by another.
+Every $F$-cycle meets every branch, so $c\le56$. Number the $F$-cycles $C_1,\dots,C_c$ so that $C_1$ contains $e$ in (i) and $y$ in (ii). Let $xx^+$ be an edge of $M_1$ on $C_1$, equal to $e$ in (i). We first find one cycle that contains $r$, all leaves and the centres $a_1,\dots,a_t$, where $57-t$ is even. It will contain all edges of $M_i$ for $i>t$, and it will not contain $xx^+$.
 
-If $c\ge2$, use Lemma~\ref{lem:root}(ii) first, on two different cycles. At most $28$ cycles remain. Then the $27$ pairs merge these into one and add all their centres. Once there is a single cycle we continue with Lemma~\ref{lem:pairs}(ii).
+\emph{If $c$ is even}, choose an edge $z_iz_i^+$ of $M_i$ on $C_i$ for $1\le i\le c$, with $z_1=x$. Remove these edges. What is left of $C_i$ is a path from $z_i$ to $z_i^+$. Join these paths into the cycle
+\[
+r,a_1,\;z_1\cdots z_1^+,\;a_2,\;z_2\cdots z_2^+,\;a_3,\;\dots,\;a_c,\;z_c\cdots z_c^+,\;a_{c+1},\,r .
+\]
+Here $t=c+1$.
 
-If $c=1$, the $F$-cycle has $56$ laps. Use the pair $(1,2)$ first, with edges $xx^+$ and $yy^+$ that are one lap apart. This reverses the path from $x^+$ to $y$ relative to the rest. So the edge of $M_{55}$ on this path and an edge of $M_{56}$ elsewhere have opposite directions, and Lemma~\ref{lem:root}(ii) applies. Then use the other pairs.
+\emph{If $c\ge3$ is odd}, first merge $C_1$ and $C_2$ with $a_1$ and $a_2$ as in Lemma~\ref{lem:pairs}(i), where $xx^+$ is the edge removed from $C_1$. This leaves an even number $c-1$ of cycles. All their edges outside $M_1$ are still there. Treat them as before, starting with the merged cycle and with $a_3$ in place of $a_1$. This uses the centres up to $a_{c+2}$, so $t=c+2\le57$.
+
+\emph{If $c=1$}, let $p_2=x^+,p_3,p_4,p_5$ be consecutive on $C_1$, with $p_i\in L_i$. Let $q_2\ne p_2$ be another leaf in $L_2$, followed by $q_3,q_4,q_5$. Going forwards from $x^+$, the cycle $C_1$ reads
+\[
+p_2p_3p_4\,|\,p_5\cdots q_2\,|\,q_3q_4\,|\,q_5\cdots x\,|\,p_2 .
+\]
+Remove the edges at the four bars, and take the cycle
+\[
+r,a_1,\;x\cdots q_5,\;a_5,\;p_5\cdots q_2,\;a_2,\;p_2p_3p_4,\;a_4,\;q_4q_3,\;a_3,\,r .
+\]
+Here $t=5$.
+
+The remaining centres $a_{t+1},\dots,a_{57}$ form pairs of consecutive centres. Add each pair with Lemma~\ref{lem:pairs}(ii). This is possible since all $56$ edges of the matching between the two branches are present.
+
+It remains to check (ii). The edge $a_{57}y$ could be used in two ways. If $t=57$, then $c\ge55$, so $a_{57}$ is joined to a leaf of the last of at least two cycles, and $y$ is on the first. If $t<57$, then $a_{57}$ is added with $a_{56}$. We can leave out the edge of $M_{56}$ that ends at $y$, since three of the other $55$ edges are enough.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:count}]
-Fix the branch at position $57$. By Lemma~\ref{lem:return}, more than $.72\cdot56!$ of the $56!$ orders of the others have $f\le3$. In the Hamilton cycle of Proposition~\ref{prop:ham}, two branches are joined by an edge between leaves exactly when they are consecutive. So the cycle determines the cyclic order up to reversal, and arises from at most two of the orders. This gives at least $.36\cdot56!>56!/3$ Hamilton cycles.
+\begin{lemma}\label{lem:order}
+Let $B$ be a set of at most $54$ pairs from a set of $57$ objects. The objects can be put in a cyclic order in which no pair in $B$ is consecutive.
+\end{lemma}
+\begin{proof}
+Take a cyclic order $v_0,\dots,v_{56}$ with the fewest consecutive pairs in $B$, and suppose that $\{v_0,v_1\}\in B$. For $2\le k\le55$, reversing $v_1,\dots,v_k$ replaces the consecutive pairs $\{v_0,v_1\}$ and $\{v_k,v_{k+1}\}$ by $\{v_0,v_k\}$ and $\{v_1,v_{k+1}\}$. By the choice of the order, at least one of the two new pairs is in $B$. For different $k$ these pairs are different, and none of them is $\{v_0,v_1\}$. So $B$ has at least $54+1$ pairs, a contradiction.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:edges}]
-Let $E$ be a set of $20$ edges. They have at most $40$ ends, and each end is equal or adjacent to $58$ vertices. As $40\cdot58<3250$, we can choose the root $r$ so that no end of an edge in $E$ is $r$ or a centre. Then each edge in $E$ joins two leaves, and these lie in different branches. Take a random order of the branches. Two given branches are consecutive with probability $2/56$. So the probability that $f\ge4$ or some edge in $E$ lies in $F$ is less than $.28+20/28<1$. For some order neither happens. By Proposition~\ref{prop:ham} there is a Hamilton cycle whose edges between leaves all lie in $F$. It contains no edge of $E$.
+We may assume that exactly $55$ edges are deleted. For each deleted edge, give one point to every neighbour of each of its ends, and one further point to each of its ends. These are $116$ points, and a vertex that is an end of the edge gets two of them. As $55\cdot116<2\cdot3250$, some vertex $r$ gets at most one point. Take it as the root. Then no deleted edge contains $r$, and at most one deleted edge contains a centre. Centres are not adjacent, so such an edge joins a centre to a leaf. Every other deleted edge joins leaves of two different branches.
+
+Suppose that there is a deleted edge $a_jy$ with $y\in L_j$. By Lemma~\ref{lem:order} we can order the branches so that none of the other $54$ deleted edges joins consecutive branches. Then none of them is in $F$. Number the positions so that branch $j$ is at position $57$, and use Proposition~\ref{prop:ham}(ii).
+
+Otherwise all deleted edges join leaves. Choose one of them, $e$, and order the branches so that none of the other $54$ joins consecutive branches. Then $F$ contains no deleted edge except perhaps $e$. If it contains $e$, number the positions so that $e$ is in $M_1$, and use Proposition~\ref{prop:ham}(i). If not, any Hamilton cycle from Proposition~\ref{prop:ham} will do.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Fix the root. Take each of the $57!$ orders of the branches at the positions $1,\dots,57$, and each of the $57\cdot56=3192$ edges $e$ of the corresponding $F$. By Proposition~\ref{prop:ham}(i), with the positions shifted so that $e$ is in $M_1$, there is a Hamilton cycle that avoids $e$ and whose edges between leaves are all in $F$. We count how often the same Hamilton cycle $H$ can arise.
+
+A centre has only two neighbours on $H$. So every branch contains a leaf whose two neighbours on $H$ are both leaves. They lie in the branches just before and just after it. So $H$ determines the cyclic order up to reversal, which leaves at most $2\cdot57=114$ orders. Now fix one of these. Exactly $114$ edges of $H$ contain the root or a centre, since $H$ has two edges at each centre and the two edges at the root are among them. The other $3136$ edges of $H$ are in $F$. So $H$ avoids exactly $3192-3136=56$ edges of $F$. Hence $H$ arises at most $114\cdot56$ times, and the number of Hamilton cycles is at least
+\[
+\frac{57!\cdot3192}{114\cdot56}=\frac{57!}2 .\qedhere
+\]
 \end{proof}
 
 \section{Deleting vertices}\label{sec:delete}
@@ -376,7 +415,7 @@ Hoffman--Singleton graph & $50$ & $7$ (complement not tried)\\
 Can any $55$ vertices be deleted from a Moore graph of degree $57$ so that a Hamilton cycle remains?
 \end{question}
 
-The number $18$ comes from the construction, since each deleted vertex uses three of the $57$ centres. A way to delete a vertex with two centres, without creating new cycles, would lead to a larger number.
+The number $18$ comes from the construction in Section~\ref{sec:delete}, since each deleted vertex uses three of the $57$ centres. A way to delete a vertex with two centres, without creating new cycles, would lead to a larger number.
 
 \begin{question}
 Can the edges of a Moore graph of degree $57$ be coloured with $57$ colours, so that edges of the same colour never meet? This is a case of a conjecture of Cioab\u{a}, Guo and Haemers \cite{CGH21} on strongly regular graphs of even order.
