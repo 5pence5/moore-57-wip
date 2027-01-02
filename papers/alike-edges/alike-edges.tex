@@ -55,7 +55,7 @@
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
 \small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
-It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Lean has checked our own steps in Theorems~\ref{thm:fixed}, \ref{thm:edge}, \ref{thm:class}, \ref{thm:vt} and~\ref{thm:bip}, and Lemma~\ref{lem:rec}. The theorems on expanders are hypotheses there. Other AI sessions have read Sections~\ref{sec:dr} to~\ref{sec:vt} and~\ref{sec:num}, some in an earlier form, and found no gaps. Section~\ref{sec:bip} is newer and has been read only by its author and checked in Lean. Theorem~\ref{thm:class} and its general forms rest on a 2026 preprint whose proof we have not read.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Lean has checked our own steps in Theorems~\ref{thm:fixed}, \ref{thm:edge}, \ref{thm:class}, \ref{thm:vt} and~\ref{thm:bip}, and Lemma~\ref{lem:rec}. Nothing is assumed there except a theorem of Liebeck and Shalev from 2001, for Theorem~\ref{thm:class}. The exponents in Lean are larger. Other AI sessions have read Sections~\ref{sec:dr} to~\ref{sec:vt} and~\ref{sec:num}, some in an earlier form, and found no gaps. Sections~\ref{sec:bip} and~\ref{sec:few} are newer. They have been read only by their authors and checked in Lean.
 \end{minipage}\par
 \vspace{5pt}
 {\color{accent}\hrule height .7pt}
@@ -97,7 +97,7 @@ There is a constant $K$ with the following property. Let $\Gamma$ be a finite gr
 
 Nothing is assumed about the rest of $S$, or about Cayley graphs of $\Gamma/N$. The usual way to pass from a quotient to the whole group starts with a Hamilton cycle of the quotient. Here a spanning tree of the quotient is enough. \emph{Earlier work, added later.} A research draft of 25 September 2026 by Brada\v{c}, Buci\'c, Christoph, Hunter, Janzer and M\"uyesser \cite{BBCHJM} proves that every large connected Cayley graph on $n$ vertices with degree at least $C(\log n)^{13}/\log\log n$ has a Hamilton cycle. Others have checked its proof in Lean. It contains Theorem~\ref{thm:class} and its general form Theorem~\ref{thm:normal}, for a suitable constant $K$. So these two theorems are not new. We learned of the draft only after the first versions of this paper. Before it, the best result for Cayley graphs in general needed degree at least $n^{1-\eta}$ for a small constant $\eta$ \cite{BDMP}. For vertex-transitive graphs of polylogarithmic degree there is always a cycle through all but $o(n)$ vertices, by Christoph, Hunter and Sudakov \cite{CHS26}. They announce a Hamilton cycle when the graph has a short odd cycle or small diameter, which overlaps with Theorems~\ref{thm:edge} and~\ref{thm:vt}. Two results of December 2026 go much further. Buci\'c \cite{LaxVT}, with a proof in Lean, and Ma and Zhao \cite[Theorem~1.1]{MZVT} show that every connected vertex-transitive graph of degree at least an absolute constant has a Hamilton cycle. So the second part of Theorem~\ref{thm:edge} and Theorems~\ref{thm:class}, \ref{thm:normal}, \ref{thm:vt} and~\ref{thm:bip} are not new, for suitable constants, and neither is the first part of Theorem~\ref{thm:edge} for graphs that are also vertex-transitive, nor the statement on distance-transitive graphs in Theorem~\ref{thm:known}. We have read the statements of these two results, not the proofs. They do not give a value for the constant. Distance-regular graphs need not be vertex-transitive, so the rest of Theorems~\ref{thm:fixed} and~\ref{thm:known} is not affected. Theorems~\ref{thm:normal}, \ref{thm:vt} and~\ref{thm:bip} are more general forms of Theorem~\ref{thm:class}.
 
-Theorems~\ref{thm:fixed}, \ref{thm:known} and~\ref{thm:edge} rest on Theorem~\ref{thm:num}, which we prove in Section~\ref{sec:num}. The method there is M\"uyesser's \cite{Muy26}: the random layers, the router and the matchings are all from that paper. We add the numbers, the bipartite case and the details on divisibility. Theorem~\ref{thm:class} and its more general forms rest on a theorem of Brada\v{c} and Janzer \cite{BJ26}, quoted as Theorem~\ref{thm:paths}. This is a preprint of 2026. We have read its statement, not its proof. Searches on 2 January 2027 found no earlier proof of Theorem~\ref{thm:fixed}, of Theorem~\ref{thm:known} for graphs that are not vertex-transitive, or of Theorem~\ref{thm:edge} for edge-transitive graphs that are not vertex-transitive. A search can miss things, so we make no claim of priority. None of this bears on whether a Moore graph of degree $57$ exists.
+Theorems~\ref{thm:fixed}, \ref{thm:known} and~\ref{thm:edge} rest on Theorem~\ref{thm:num}, which we prove in Section~\ref{sec:num}. The method there is M\"uyesser's \cite{Muy26}: the random layers, the router and the matchings are all from that paper. We add the numbers, the bipartite case and the details on divisibility. Theorem~\ref{thm:class} and its more general forms use special cases of a theorem of Brada\v{c} and Janzer \cite{BJ26}, quoted as Theorem~\ref{thm:paths}. We have read its statement, not its proof. Section~\ref{sec:few} proves the cases that we need in another way, so nothing here rests on that preprint. Theorem~\ref{thm:class} also uses a theorem of Liebeck and Shalev \cite{LS01}. Searches on 2 January 2027 found no earlier proof of Theorem~\ref{thm:fixed}, of Theorem~\ref{thm:known} for graphs that are not vertex-transitive, or of Theorem~\ref{thm:edge} for edge-transitive graphs that are not vertex-transitive. A search can miss things, so we make no claim of priority. None of this bears on whether a Moore graph of degree $57$ exists.
 
 \section{Theorems on expanders}\label{sec:tools}
 
@@ -114,6 +114,8 @@ There is a constant $K_0$ with the following property. Let $B$ be a $\gamma$-exp
 \end{theorem}
 
 The theorems in \cite{BJ26} are stronger. They allow many pairs, if the pairs are spread evenly in the sense that every vertex has about the expected number of neighbours among them, with an error of at most $d^{1-c}$. We take $c=1/5$. For at most $2t$ vertices the condition holds, because $2t$ is far smaller than $d^{4/5}$. They also assume $\gamma<(\log m)^{-2}$, and we can make $\gamma$ smaller to get this. They are for large $m$, which the condition on $d$ ensures, since $m>d$.
+
+We use Theorem~\ref{thm:paths} only for $d$-regular graphs $B$ that are $\eps$-far from bipartite, and for bipartite $B$ with degrees between $d-q$ and $d$. Theorem~\ref{thm:few} in Section~\ref{sec:few} proves these cases.
 
 \section{Shortest paths and odd cycles}\label{sec:dr}
 
@@ -496,6 +498,39 @@ From now on we treat $P$ as one vertex of $V_1$, with the neighbours of $p_0$ in
 
 \emph{Step 6: matchings.} Let $L_i=C_i\cup X_i$. Apply Lemma~\ref{lem:match} to $(B_0,C_1)$ with $B_1$ and $X_1$ added, to $(C_i,C_{i+1})$ with $X_i$ and $X_{i+1}$ added for $1\le i<t$, and to $(C_t,A_0)$ with $X_t$ and $A_1$ added. This gives perfect matchings from $B$ to $L_1$, from $L_1$ to $L_2$, and so on to $A$. Together they form $\ell_0$ disjoint paths from $B$ to $A$ that contain every vertex outside $S$. Put $P$ back. The router joins these paths to a Hamilton cycle. \hfill$\qedsymbol$
 
+\section{A path theorem for a few pairs}\label{sec:few}
+
+This section proves the cases of Theorem~\ref{thm:paths} that we use, without \cite{BJ26}. The statement is weaker than the theorems there. The full proof is in Lean, and we describe its steps.
+
+\begin{theorem}\label{thm:few}
+Let $0<\gamma,\eps\le1$, and let $B$ be a graph on $m$ vertices in which at least $\gamma d|X|$ edges leave every set $X$ of at most $2m/3$ vertices. Let $(a_1,b_1),\dots,(a_q,b_q)$ be pairs of vertices, all $2q$ vertices distinct, $q\ge1$. Suppose that one of the following holds.
+\begin{enumerate}
+\item $B$ is $d$-regular and $\eps$-far from bipartite, and $d\ge2\cdot10^{69}\bigl(q\log m/(\gamma\eps)\bigr)^{24}$.
+\item $B$ is bipartite with two parts of equal size, all $a_i$ are in one part and all $b_i$ in the other, all degrees are between $d-q$ and $d$, and $d\ge2\cdot10^{69}\bigl(q\log m/\gamma\bigr)^{24}$.
+\end{enumerate}
+Then there are disjoint paths, from $a_i$ to $b_i$ for each $i$, that together contain every vertex.
+\end{theorem}
+
+With $q=1$, any two vertices of $B$ in case (1), and any two in different parts in case (2), are the ends of a path through all vertices. No symmetry is needed.
+
+The proof uses a version of Theorem~\ref{thm:num} for two sets $X$ and $Y$ of $\ell+1$ vertices in a graph. Suppose that for some $\beta>0$ and $0<\eta\le1$ every vertex of $X$ has between $(1-\eta/1024)\beta\ell+1$ and $(1+\eta/1024)\beta\ell$ neighbours in $Y$, the same holds with $X$ and $Y$ exchanged, and
+\[
+\Bigl|\sum_{x\in X,\,y\in Y}f(x)(a_{xy}-\beta)g(y)\Bigr|\le(1-\eta)\beta\ell\,\|f\|\,\|g\|
+\]
+for all $f$ and $g$, where $a_{xy}$ is $1$ for edges and $0$ otherwise. If $\beta\ell$ is larger than a constant times $\eta^{-12}(\log m)^8$, then any $x_0\in X$ and $y_0\in Y$ are the ends of a path through all vertices of $X\cup Y$. The method is again M\"uyesser's \cite{Muy26}, with larger numbers than in Section~\ref{sec:num}. To get a path and not a cycle, add a new vertex whose only neighbours are $x_0$ and $y_0$, and remove it from the Hamilton cycle.
+
+\begin{proof}[Steps of the proof of Theorem~\ref{thm:few}]
+\emph{Eigenvalues.} In case (1) put $\kappa=\gamma\eps$, and in case (2) put $\kappa=\gamma$. Let $A$ be the adjacency matrix and let $f$ have sum zero. In case (1), $|f^{T}Af|\le(1-\kappa^2/18)d\|f\|^2$. In case (2) the same holds without the absolute value, and changing the sign of $f$ on one part gives the other bound for functions with sum zero on each part. For the upper bound, choose a level $c$ such that $f>c$ on at most two thirds of the vertices and $f<c$ on at most two thirds. For the square of the positive part of $f-c$, and of the negative part, add the expansion of all level sets, and use the Cauchy--Schwarz inequality. For the lower bound in case (1), do the same with $|f(x)|f(x)+|f(y)|f(y)$ on the edges. The level sets are now pairs of disjoint sets, and the distance from bipartite is used for them.
+
+\emph{Short paths.} Join all pairs but one, one after another, by disjoint paths of length at most a constant times $\log m/\gamma$. The vertices used so far, and all $a_i$ and $b_i$, are at most a constant times $q\log m/\gamma$ in number. This is far smaller than $\gamma d$, so after they are removed, the vertices within reach of each end still grow to more than half of the graph.
+
+\emph{The last pair.} Let $(a,b)$ be the last pair. In case (2) let $X$ and $Y$ be what is left of the two parts. Each short path has equally many vertices in both parts, so $|X|=|Y|$. The degrees changed by little, and so did the bound on the sum above. Take $x_0=a$ and $y_0=b$.
+
+In case (1), if the number of vertices that are left, without $a$ and $b$, is odd, replace $b$ by an unused neighbour and add $b$ to the end of the path afterwards. Then divide these vertices into two halves $X$ and $Y$ such that every vertex has about half of its neighbours in each, and the norm of the matrix between them is about half of the old one. Such a division exists by the method of random signs. Choose a neighbour $x_0\in X$ of $a$ and a neighbour $y_0\in Y$ of $b$.
+
+In both cases the statement above gives a path that contains every remaining vertex.
+\end{proof}
+
 \section{What is left}
 
 \emph{Distance-regular graphs.} Apart from finitely many, a distance-regular graph without a Hamilton cycle has diameter larger than $k^{1/14}$, is not $Q$-polynomial, and has smallest eigenvalue below $-m$ for every fixed $m$. No infinite family like this is known, apart from the doubled Odd graphs, which have Hamilton cycles. Results on expanders cannot be enough here. The $k$-cube has $2^k$ vertices, and the theorems of Section~\ref{sec:tools} need $k$ to be larger than a power of the logarithm of the number of vertices.
@@ -505,7 +540,9 @@ From now on we treat $P$ as one vertex of $V_1$, with the neighbours of $p_0$ in
 The numbers in Theorem~\ref{thm:fixed} are far beyond the size of any list of graphs. So we have no list of the exceptions, even for diameter three. The constants in Theorems~\ref{thm:class}, \ref{thm:normal}, \ref{thm:vt} and~\ref{thm:bip} are not explicit.
 
 \section*{Lean}
-The folder \texttt{lean} beside this paper contains Lean proofs of Lemmas~\ref{lem:gap}, \ref{lem:odd} and~\ref{lem:rec}, of Theorems~\ref{thm:fixed} and~\ref{thm:edge}, of Theorem~\ref{thm:known} for graphs with $p\ne\pm2$ and integer eigenvalues, of Theorem~\ref{thm:normal} when $\Cay(N,S_1)$ is far from bipartite, of Theorem~\ref{thm:class}, of Lemma~\ref{lem:basis} and Theorem~\ref{thm:vt}, and of Theorem~\ref{thm:bip} with slightly different numbers. Theorems~\ref{thm:num} and~\ref{thm:paths} and the theorem of Liebeck and Shalev are hypotheses, in the special forms that are needed. Exponents are left as parameters, so the Lean version of Theorem~\ref{thm:fixed} does not give $1/14$ or the numbers.
+The folder \texttt{lean} beside this paper contains Lean proofs of Lemmas~\ref{lem:gap}, \ref{lem:odd} and~\ref{lem:rec}, of Theorems~\ref{thm:fixed} and~\ref{thm:edge}, of Theorem~\ref{thm:known} for graphs with $p\ne\pm2$ and integer eigenvalues, of Theorem~\ref{thm:normal} when $\Cay(N,S_1)$ is far from bipartite, of Theorem~\ref{thm:class}, of Lemma~\ref{lem:basis} and Theorem~\ref{thm:vt}, and of Theorem~\ref{thm:bip} with slightly different numbers. It also contains a proof of Theorem~\ref{thm:few}, and of Theorem~\ref{thm:num} with the weaker condition $k\ge10^{47}\delta^{-12}(\log n)^8$. So these results hold in Lean with nothing assumed, except that Theorem~\ref{thm:class} has the theorem of Liebeck and Shalev as a hypothesis.
+
+The exponents in Lean are larger than on paper. In Theorem~\ref{thm:edge} they are $24$ for $D$ and $8$ for $\log n$. The Lean version of Theorem~\ref{thm:fixed} does not give $1/14$ or the numbers $10^{79}$ and $10^{111}$. These rest on Section~\ref{sec:num}, which is not in Lean with its own numbers. Also not in Lean are Theorem~\ref{thm:cliques}, the bipartite case of Theorem~\ref{thm:normal}, and the facts about $Q$-polynomial graphs that Theorem~\ref{thm:known} takes from \cite{DKT16}.
 
 \begin{thebibliography}{99}
 \bibitem{AB06} R.~Aharoni and E.~Berger, The intersection of a matroid and a simplicial complex, \emph{Trans. Amer. Math. Soc.} 358 (2006), 4895--4917.
