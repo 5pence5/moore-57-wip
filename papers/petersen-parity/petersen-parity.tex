@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 01}
 \fancyhead[R]{\small\sffamily\color{ink}Petersen subgraphs and parity}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}1 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -376,77 +376,59 @@ Let $P$ be the number of Petersen subgraphs. Each has $15$ edges, so $\sum_e\del
 
 \section{The pentagon identity without involutions}\label{sec:universal}
 
-In this section $G$ is again any Moore graph of diameter two and odd degree $k\ge3$, and $m=k-1$. No claw is assumed to have an involutive return map. A bijection between two ordered sets of the same size has a sign; a bijection and its inverse have the same sign, and the sign of a permutation of one set does not depend on the order chosen.
+In this section $G$ is again any Moore graph of diameter two and odd degree $k\ge3$, and $m=k-1$, which is even. No claw is assumed to have an involutive return map. The idea is to let each vertex list all the vertices of $G$, and to compare the lists of two adjacent vertices.
 
-\begin{lemma}\label{lem:latinparity}
-Let $\Lambda$ be a Latin square of order $t$ whose rows, columns and symbols are indexed by three ordered sets. Each row gives a bijection from the columns to the symbols, each column a bijection from the rows to the symbols, and each symbol a bijection from the rows to the columns. The product of the signs of these $3t$ bijections is $(-1)^{\binom t2}$.
-\end{lemma}
+Fix an order of $V(G)$, and recall that every neighbourhood has a fixed order. For adjacent $v,w$ let $\pi(v,w)=(-1)^j$, where $j$ is the number of elements of $N(v)$ that come before $w$. So moving $w$ to the front of $N(v)$ has sign $\pi(v,w)$. If a bijection $f\colon N(p)\to N(q)$ fixes $w$, then its restriction $N(p)\setminus\{w\}\to N(q)\setminus\{w\}$ has sign $\sgn(f)\,\pi(p,w)\,\pi(q,w)$.
 
-\begin{proof}
-Identify the rows, the columns and the symbols with $\{1,\dots,t\}$ by their orders. Let $R$, $C$ and $S$ be the permutations of the set of pairs given by
+For a vertex $u$ let $o_u$ be the following list of $V(G)$: first $u$, then $N(u)$ in its order, then for each $x\in N(u)$ in turn the block $N(x)\setminus\{u\}$ in the order of $N(x)$. Let $\sgn(o_u)$ be its sign relative to the fixed order of $V(G)$, and put
 \[
-R(x,y)=(x,c),\qquad C(y,x)=(y,c),\qquad S(c,x)=(c,y),
+h_u=\sgn(o_u)\prod_{x\in N(u)}\pi(x,u).
 \]
-where $c$ is the symbol in row $x$ and column $y$. Their signs are the products of the row signs, of the column signs and of the symbol signs. Let $T$ exchange the two entries of a pair. Then $STR$ sends $(x,y)$ to $(x,c)$, $(c,x)$ and $(c,y)$ in turn, and $TCT$ sends it to $(y,x)$, $(y,c)$ and $(c,y)$. So $STR=TCT$, and $\sgn R\,\sgn C\,\sgn S=\sgn T=(-1)^{\binom t2}$.
-\end{proof}
-
-\begin{lemma}\label{lem:chord}
-Let $p,q$ be nonadjacent and $w=\cn(p,q)$. Then
-\[
-\prod_{x\in N(p)\setminus\{w\}}s(q,x)\,s(w,x)\;\prod_{y\in N(q)\setminus\{w\}}s(p,y)\,s(w,y)\;\eta_w(p,q)=\eps .
-\]
-\end{lemma}
-
-\begin{proof}
-Use the notation of Section~\ref{sec:claws} with root $w$, so that $L_p=N(p)\setminus\{w\}$ and $L_q=N(q)\setminus\{w\}$. Let $x\in L_p$ and $y\in L_q$. Put $\Lambda(x,y)=*$ if $x\sim y$. Otherwise $\cn(x,y)$ is not $w$, which is not adjacent to $x$; not $p$ or $q$, since $p\not\sim y$ and $q\not\sim x$; and not another neighbour of $w$, which would give a quadrangle through $x$, $p$ and $w$. So it is at distance two from $w$, and it lies in neither $L_p$ nor $L_q$, since it is adjacent to $x$ and to $y$. Hence it lies in $L_\ell$ for exactly one $\ell\in N(w)\setminus\{p,q\}$, and we put $\Lambda(x,y)=\ell$. For fixed $x$, the symbol $*$ occurs once, and $\ell$ occurs only at the neighbour in $L_q$ of the neighbour of $x$ in $L_\ell$. So $\Lambda$ is a Latin square of order $m$, with symbol set $\{*\}\cup N(w)\setminus\{p,q\}$.
-
-The bijection $\beta_{xw}\beta_{qx}\colon N(q)\to N(w)$ sends $w$ to $p$, the neighbour of $x$ in $L_q$ to $q$, and every other $y\in L_q$ to $\cn(\cn(x,y),w)=\Lambda(x,y)$. So if $*$ is identified with $q$, the row of $x$ is this bijection with $w\mapsto p$ deleted. The deletion changes the sign by a factor independent of $x$, and there are $m$ rows, an even number. Hence the product of the row signs is $\prod_{x\in L_p}s(q,x)s(x,w)$. In the same way the column of $y$ is $\beta_{yw}\beta_{py}$ with $w\mapsto q$ deleted and $*$ identified with $p$, and the product of the column signs is $\prod_{y\in L_q}s(p,y)s(y,w)$. The two identifications of $*$ order the symbols differently, but a change in the order of the symbols multiplies every row sign, or every column sign, by one fixed sign, which occurs an even number of times.
-
-The symbol $\ell$ gives the bijection $L_p\to L_q$ obtained from $\beta_{\ell q}\beta_{p\ell}$, which fixes $w$, by deleting $w$, and the symbol $*$ gives $\beta_{pq}$ with $w$ deleted. Again the deletions contribute an even number of equal factors. So the product of the symbol signs is
-\[
-s(p,q)\prod_{\ell\in N(w)\setminus\{p,q\}}s(p,\ell)\,s(\ell,q)=s(p,q)\,g_w(p)\,g_w(q)=\eta_w(p,q).
-\]
-Lemma~\ref{lem:latinparity} with $t=m$ gives the sign $(-1)^{\binom m2}=\eps$.
-\end{proof}
 
 \begin{theorem}\label{thm:pentagon}
-In every Moore graph of diameter two and odd degree $k\ge3$, the product of $c$ over the edges of any pentagon is $-\eps$. Consequently there are signs $h_v$ with $c(u,v)=-\eps\,h_uh_v$ for every edge $uv$.
+In every Moore graph of diameter two and odd degree $k\ge3$ we have $c(u,v)=-\eps\,h_uh_v$ for every edge $uv$. Consequently the product of $c$ over the edges of any pentagon is $-\eps$.
 \end{theorem}
 
 \begin{proof}
-Write the pentagon as $i,a,a',j,r$ in cyclic order. Then $i\not\sim j$, $r=\cn(i,j)$, and $a'$ is the neighbour of $a$ in $N(j)\setminus\{r\}$. For $x\in N(i)\setminus\{r\}$ let $x'=\beta_{ij}(x)$ be its neighbour in $N(j)\setminus\{r\}$. Put $\Omega=N(i)\setminus\{r,a\}$, a set of $k-2$ vertices.
+Put $X=N(u)\setminus\{v\}$ and $Y=N(v)\setminus\{u\}$, and let $Z$ be the set of the other $m^2$ vertices not equal to $u$ or $v$. A vertex $x\in X$ is not adjacent to a vertex $y\in Y$, which would give a quadrangle. The map $(x,y)\mapsto\cn(x,y)$ is a bijection $X\times Y\to Z$, with inverse $z\mapsto(\cn(z,u),\cn(z,v))$. So $Z$ is an $m\times m$ grid. Its row $x$ is $N(x)\setminus\{u\}$ and its column $y$ is $N(y)\setminus\{v\}$.
 
-For $z\in\Omega$ the vertices $a$ and $z'$ are distinct and nonadjacent; let $q_z=\cn(a,z')$. It is adjacent to neither $i$ nor $j$, since that would give a triangle $i,a,q_z$ or $j,z',q_z$. Different $z$ give different $q_z$, since $q_z$ has only one neighbour in $N(j)$. Each $q\in N(a)\setminus\{i,a'\}$ arises: $q\not\sim j$, and $\cn(q,j)$ is neither $r$ (quadrangle $q,a,i,r$) nor $a'$ (triangle $q,a,a'$). So $z\mapsto q_z$ is a bijection $\Omega\to N(a)\setminus\{i,a'\}$.
-
-\emph{Rows.} For $z\in\Omega$ let $\rho_z=\beta_{ji}\beta_{q_zj}\beta_{iq_z}$, a permutation of $N(i)$. It fixes $r$, $a$ and $z$: the successive images of $r$ are $\cn(r,q_z),r,r$; those of $a$ are $a,a',a$; and those of $z$ are $z',z',z$. For $z,b\in\Omega$ put $\Lambda(z,b)=\rho_z(b)$. The row of $z$ is $\rho_z$ restricted to $\Omega$, with sign $s(i,q_z)s(q_z,j)s(j,i)$.
-
-\emph{Columns.} For $b\in\Omega$ let $T_b=\beta_{bj}\beta_{ab}\beta_{ja}$, a permutation of $N(j)$. It fixes $r$ (images $i,i,r$) and $a'$ (images $a',\cn(a',b),a'$). For $z\in\Omega$, $\beta_{ja}(z')=q_z$ and $\beta_{ab}(q_z)=\cn(q_z,b)$, which is also $\beta_{iq_z}(b)$. If $b=z$ this vertex is $z'$, and both $\beta_{bj}$ and $\beta_{q_zj}$ fix it. Otherwise it is not $z'$, whose only neighbour in $N(i)$ is $z$, and not $b'$, which would give a quadrangle $q_z,z',j,b'$; so both maps send it to its common neighbour with $j$. So $T_b(z')=\Lambda(z,b)'$. Hence the column of $b$ is a permutation of $\Omega$, conjugate to $T_b$ restricted to $N(j)\setminus\{r,a'\}$, with sign $s(j,a)s(a,b)s(b,j)$. In particular $\Lambda$ is a Latin square on $\Omega$.
-
-\emph{Symbols.} For $c\in\Omega$ let $\psi_c(z)$ be the $b$ with $\Lambda(z,b)=c$, and let $F_c=\beta_{c'i}\beta_{ac'}\beta_{ja}\colon N(j)\to N(i)$. Then $F_c(r)=c$ (images $i,c,c$), $F_c(a')=r$ (images $a',j,r$) and $F_c(c')=a$ (images $q_c,q_c,a$). Let $z\in\Omega\setminus\{c\}$ and $q=q_z$. Then $q\ne q_c$, so $q\not\sim c'$. Let $u=\cn(q,c')$. It is not $c$, which would give a quadrangle $c,q,a,i$, so it is not adjacent to $i$, the only neighbour of $c'$ in $N(i)$ being $c$. Let $b=\cn(u,i)$. It is not $r$, $a$ or $c$, which would give a quadrangle $u,c',j,r$ or a triangle $u,q,a$ or $u,c',c$. Now $\beta_{iq}(b)=u$, $\beta_{qj}(u)=c'$ and $\beta_{ji}(c')=c$, so $\Lambda(z,b)=c$, while $F_c(z')=b$. So $F_c(z')=\psi_c(z)$. Let $\tau_c$ be the three-cycle $r\mapsto a\mapsto c\mapsto r$ of $N(i)$. Then $\beta_{ij}\tau_cF_c$ fixes $r$ and $a'$ and sends $z'$ to $\psi_c(z)'$ for every $z\in\Omega$, including $z=c$, where $\psi_c(c)=c$. As $\tau_c$ is even, $\psi_c$ has sign $s(i,j)s(j,a)s(a,c')s(c',i)$.
-
-Lemma~\ref{lem:latinparity} with $t=k-2$ gives the sign $(-1)^{\binom{k-2}2}=-\eps$. The signs $s(i,j)$ and $s(j,a)$ occur $2(k-2)$ times each. Writing $q$ for $q_z$, $b$ for the columns and $y$ for $c'$, we obtain
-\begin{equation}\label{eq:star}
-\prod_{q\in N(a)\setminus\{i,a'\}}s(i,q)\,s(q,j)\prod_{b\in N(i)\setminus\{r,a\}}s(a,b)\,s(b,j)\prod_{y\in N(j)\setminus\{r,a'\}}s(a,y)\,s(y,i)=-\eps .
+In $o_u$ the block of $v$ is $Y$, and the other blocks are the rows of the grid. All blocks have even size $m$, so they can be moved past one another without changing the sign. Hence $o_u$ differs by the sign $\pi(u,v)$ from the list
+\[
+u,\;v,\;X,\;Y,\;Z\text{ row by row, each row }x\text{ in the order of }N(x).
+\]
+In the same way $o_v$ differs by the sign $\pi(v,u)$ from the list
+\[
+v,\;u,\;Y,\;X,\;Z\text{ column by column, each column }y\text{ in the order of }N(y).
+\]
+Exchanging $u$ and $v$ has sign $-1$, and exchanging $X$ and $Y$ has sign $+1$. Let $\zeta$ be the sign of the change between the two lists of $Z$. Then
+\begin{equation}\label{eq:lists}
+\sgn(o_u)\sgn(o_v)=-\pi(u,v)\,\pi(v,u)\,\zeta .
 \end{equation}
-Multiply \eqref{eq:star} by Lemma~\ref{lem:chord} for the pair $a,j$, whose common neighbour is $a'$, and for the pair $i,j$, whose common neighbour is $r$. The right side remains $-\eps$. On the left, Lemma~\ref{lem:chord} for $a,j$ contributes
-\[
-s(j,i)\prod_{q}s(q,j)\cdot g_a(a')\cdot s(a,r)\prod_{y}s(a,y)\cdot g_j(a')\cdot s(a,j)\,g_{a'}(a)\,g_{a'}(j),
-\]
-and for $i,j$ it contributes
-\[
-s(j,a)\prod_{b}s(b,j)\cdot g_i(r)\cdot s(i,a')\prod_{y}s(i,y)\cdot g_j(r)\cdot s(i,j)\,g_r(i)\,g_r(j),
-\]
-with $q,b,y$ ranging as in \eqref{eq:star}. Every product over $q$, $b$ or $y$ in these two expressions also occurs in \eqref{eq:star}, and $s(i,j)$ and $s(a,j)$ occur twice. What remains is
-\[
-\Bigl(s(i,a')\prod_qs(i,q)\Bigr)\Bigl(s(a,r)\prod_bs(a,b)\Bigr)g_a(a')g_{a'}(a)\,g_j(a')g_{a'}(j)\,g_j(r)g_r(j)\,g_i(r)g_r(i).
-\]
-The two bracketed factors are $g_a(i)$ and $g_i(a)$, so this is $c(i,a)c(a,a')c(a',j)c(j,r)c(r,i)$. This proves the first statement.
 
-For the second, fix a vertex $r$ and take the breadth-first spanning tree rooted at $r$. An edge outside the tree joins two vertices at distance two from $r$ in different branches, so its fundamental cycle is a pentagon. The product of $-\eps c$ over it is $(-\eps)^5(-\eps)=1$. A $\pm1$-valued function on the edges with product $1$ around every fundamental cycle has the form $h_uh_v$.
+To find $\zeta$, go from the first list of $Z$ to the second in three steps.
+
+\emph{Rows.} Re-order each row $x$ by the order of $Y$. The transport $\beta_{vx}$ fixes $u$ and sends $y\in Y$ to $\cn(x,y)$. So the sign of this step at $x$ is $s(v,x)\,\pi(v,u)\,\pi(x,u)$. There are $m$ rows and $m$ is even, so the product over the rows is $g_u(v)\prod_{x\in X}\pi(x,u)$.
+
+\emph{Exchange.} Pass from reading the grid row by row to reading it column by column. This reverses the order of two cells exactly when one is in an earlier row and a later column than the other. There are $\binom m2^2$ such pairs, and $\binom m2\equiv m/2\pmod2$, so the sign is $\eps$.
+
+\emph{Columns.} Re-order each column $y$ from the order of $X$ to the order of $N(y)$. As for the rows, the product of the signs is $g_v(u)\prod_{y\in Y}\pi(y,v)$.
+
+Therefore
+\[
+\zeta=\eps\,c(u,v)\prod_{x\in X}\pi(x,u)\prod_{y\in Y}\pi(y,v).
+\]
+Multiply \eqref{eq:lists} by the two products in the definitions of $h_u$ and $h_v$, which are
+\[
+\prod_{x\in N(u)}\pi(x,u)=\pi(v,u)\prod_{x\in X}\pi(x,u),\qquad
+\prod_{y\in N(v)}\pi(y,v)=\pi(u,v)\prod_{y\in Y}\pi(y,v).
+\]
+Every sign $\pi$ then occurs twice, and $h_uh_v=-\eps\,c(u,v)$.
+
+For the second statement, each vertex of a pentagon lies on two of its edges, so the signs $h$ cancel and the product is $(-\eps)^5=-\eps$.
 \end{proof}
 
 \begin{remark}
-For involutional graphs Theorem~\ref{thm:pentagon} is Lemma~\ref{lem:pentagram}, so together with Proposition~\ref{prop:second} it gives a second proof of Theorem~\ref{thm:main}. The degree enters through the order $k-2$ of the Latin square in the proof, which is odd, through $(-1)^{\binom{k-2}2}=-\eps$.
+For involutional graphs the second statement is Lemma~\ref{lem:pentagram}, so together with Proposition~\ref{prop:second} it gives a second proof of Theorem~\ref{thm:main}. The same comparison of lists works in every strongly regular graph in which two nonadjacent vertices have exactly one common neighbour, when the grid has even order.
 \end{remark}
 
 \section{A two-colouring at degree 57}\label{sec:colouring}
@@ -733,11 +715,11 @@ Can a Moore graph of degree $57$ have a good vertex? Can it have $377$ good vert
 \appendix
 \section{Computer checks}\label{app:check}
 
-The ancillary script \texttt{check\_signs.py} uses only the Python standard library. For the Petersen graph and the Hoffman--Singleton graph, with random orders of all neighbourhoods, it checks that every claw return map is a fixed-point-free involution, and it checks Lemmas~\ref{lem:factor}, \ref{lem:transposition}, \ref{lem:pentagram}, \ref{lem:reciprocal} and~\ref{lem:tau} and Proposition~\ref{prop:second} at every vertex, edge and pentagon. It also checks Lemma~\ref{lem:pfaffian} for all one-factorisations on $4$, $6$ and $8$ points, where $\kappa_m=(-1)^{m/2+\binom m4}$. For $m=8$ both values of $\tau$ occur. It also repeats the arithmetic of Section~\ref{sec:local}, including the list of possible graphs $K$ in Lemma~\ref{lem:gap}. For Sections~\ref{sec:universal}--\ref{sec:negative} it checks Lemma~\ref{lem:chord} at every nonadjacent pair, builds the Latin square of order $k-2$ in the proof of Theorem~\ref{thm:pentagon} for every choice of $i,j,a$ and checks its row, column and symbol signs, and checks Lemma~\ref{lem:dart} at every edge. Since the claws of these two graphs are involutions, it also checks Lemma~\ref{lem:dart} and the row products of Corollary~\ref{cor:kappa} on randomly generated arrays of order $4$ and $6$ with the same row and column structure, in some of which $S=-1$. Finally it repeats the arithmetic of Sections~\ref{sec:377} and~\ref{sec:negative}, and the count of odd claws in Lemma~\ref{lem:pressure} on random sign graphs. These checks guard against sign errors and play no part in the proofs.
+The ancillary script \texttt{check\_signs.py} uses only the Python standard library. For the Petersen graph and the Hoffman--Singleton graph, with random orders of all neighbourhoods, it checks that every claw return map is a fixed-point-free involution, and it checks Lemmas~\ref{lem:factor}, \ref{lem:transposition}, \ref{lem:pentagram}, \ref{lem:reciprocal} and~\ref{lem:tau} and Proposition~\ref{prop:second} at every vertex, edge and pentagon. It also checks Lemma~\ref{lem:pfaffian} for all one-factorisations on $4$, $6$ and $8$ points, where $\kappa_m=(-1)^{m/2+\binom m4}$. For $m=8$ both values of $\tau$ occur. It also repeats the arithmetic of Section~\ref{sec:local}, including the list of possible graphs $K$ in Lemma~\ref{lem:gap}. For Sections~\ref{sec:universal}--\ref{sec:negative} it computes the signs $h_u$ from the lists $o_u$, checks Theorem~\ref{thm:pentagon} at every edge, and checks Lemma~\ref{lem:dart} at every edge. Since the claws of these two graphs are involutions, it also checks Lemma~\ref{lem:dart} and the row products of Corollary~\ref{cor:kappa} on randomly generated arrays of order $4$ and $6$ with the same row and column structure, in some of which $S=-1$. Finally it repeats the arithmetic of Sections~\ref{sec:377} and~\ref{sec:negative}, and the count of odd claws in Lemma~\ref{lem:pressure} on random sign graphs. These checks guard against sign errors and play no part in the proofs.
 
 \section{Proofs in Lean}\label{app:lean}
 
-The following have been proved in Lean~4 \cite{Lean} with its library Mathlib \cite{Mathlib}: Theorem~\ref{thm:main} and both parts of Corollary~\ref{cor:57}, starting from a $k$-regular graph on $k^2+1$ vertices of girth at least five; Theorem~\ref{thm:pentagon}; Theorem~\ref{thm:colouring}; the bound $52{,}681$ of Proposition~\ref{prop:satcount}; and the bound $377$ of Theorem~\ref{thm:377}. The files are in the directory \texttt{lean} supplied with this paper. They contain no unproved statement, and use only the three standard axioms of Lean. In them, an edge $uv$ is called saturated when the return map of every claw with centre $u$ containing $v$ is an involution. That this agrees with the count $43{,}120$ of Section~\ref{sec:local} is not proved there. The files do not cover the other results of Section~\ref{sec:local}, the case of equality in Theorem~\ref{thm:377}, or anything in Section~\ref{sec:negative}.
+The following have been proved in Lean~4 \cite{Lean} with its library Mathlib \cite{Mathlib}: Theorem~\ref{thm:main} and both parts of Corollary~\ref{cor:57}, starting from a $k$-regular graph on $k^2+1$ vertices of girth at least five; Theorem~\ref{thm:pentagon}; Theorem~\ref{thm:colouring}; the bound $52{,}681$ of Proposition~\ref{prop:satcount}; and the bound $377$ of Theorem~\ref{thm:377}. The files are in the directory \texttt{lean} supplied with this paper. They contain no unproved statement, and use only the three standard axioms of Lean. For Theorem~\ref{thm:pentagon} they follow a longer proof, from an earlier version of this paper, which counts signs in Latin squares. In them, an edge $uv$ is called saturated when the return map of every claw with centre $u$ containing $v$ is an involution. That this agrees with the count $43{,}120$ of Section~\ref{sec:local} is not proved there. The files do not cover the other results of Section~\ref{sec:local}, the case of equality in Theorem~\ref{thm:377}, or anything in Section~\ref{sec:negative}.
 
 \begin{thebibliography}{99}
 \bibitem{Dal19} C.~Dalf\'o, A survey on the missing Moore graph, \emph{Linear Algebra Appl.} 569 (2019), 1--14.

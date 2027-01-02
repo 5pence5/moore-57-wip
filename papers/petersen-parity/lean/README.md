@@ -1,6 +1,6 @@
 # Lean proof of the main theorem of paper 1
 
-This directory proves Theorem 1.1, Corollary 1.2, Theorem 1.4 (1), Theorem 7.3, Theorem 8.1,
+This directory proves Theorem 1.1, Corollary 1.2, Theorem 1.4 (1), Theorem 7.1, Theorem 8.1,
 Proposition 8.2 and the first statement of Theorem 9.2 of
 [The missing Moore graph is not built from Petersen graphs](../petersen-parity.pdf).
 
@@ -19,10 +19,10 @@ hypothesis. `Check.lean` prints the axioms used, which are Lean's three standard
 | Lemma 4.3, link to the graph | `Moore.Grid.sign_pair` | `Grid.lean` |
 | Proposition 4.4, c(u,v) = q_u q_v | `Moore.shared` | `Grid.lean` |
 | Regular, k² + 1 vertices, girth ≥ 5 gives the working definition | `Moore.of_girth` | `Main.lean` |
-| Lemma 7.1, Latin square parity | `latin_parity` | `Latin.lean` |
-| Lemma 7.2 | `Moore.chord` | `Pentagon.lean` |
-| Theorem 7.3, pentagon identity, no involution assumed | `Moore.pentagon` | `Pentagon.lean` |
-| Theorem 7.3, second statement | `Moore.exists_h` | `Colouring.lean` |
+| Latin square parity, used for Theorem 7.1 | `latin_parity` | `Latin.lean` |
+| An identity for two unjoined vertices, used for Theorem 7.1 | `Moore.chord` | `Pentagon.lean` |
+| Theorem 7.1, the product around a pentagon, no involution assumed | `Moore.pentagon` | `Pentagon.lean` |
+| Theorem 7.1, c(u,v) = −ε h_u h_v for some signs h | `Moore.exists_h` | `Colouring.lean` |
 | Theorem 8.1, the two-colouring, any k ≡ 1 (mod 4) | `theorem_8_1` (signs: `Moore.exists_phi`) | `Colouring.lean` |
 | Theorem 1.4 (1) and Proposition 8.2, at most 52,681 saturated edges | `saturated_le` | `Cut.lean` |
 | Theorem 9.2, first statement, at most 377 good vertices | `good_le` | `Good.lean` |
@@ -49,4 +49,5 @@ the same as lying in 43,120 Petersen subgraphs is not formalised.
 ## Where the Lean proof differs from the paper
 
 - Section 4 of the paper uses a constant κ_m for each size. In Lean two rows are compared directly, and no constant appears.
+- Theorem 7.1 is proved in Lean by the longer argument of an earlier version of the paper, with Latin squares. The one-page argument now in the paper is not in Lean.
 - Theorem 8.1 is proved for every k ≡ 1 (mod 4), and Proposition 8.2 for k = 57.

@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={No symmetry of order two in a strongly regular graph on 400 vertices},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 29}
+\fancyhead[R]{\small\sffamily\color{ink}A graph on 400 vertices}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont No symmetry of order two in a\\strongly regular graph on 400 vertices\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+It is not known whether there is a strongly regular graph with parameters $(400,21,2,1)$. We prove that such a graph has no automorphism of order two. So its automorphism group has odd order, and the graph is not vertex-transitive. The proof is a short count of fixed points, and it has been checked in the proof assistant Lean. We have not settled whether the result is already known.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G$ be a strongly regular graph with parameters $(400,21,2,1)$: it has $400$ vertices, each with $21$ neighbours, two adjacent vertices have two common neighbours, and two distinct nonadjacent vertices have exactly one. Brouwer's table \cite{Bro} lists the existence of $G$ as open. A Moore graph of diameter two also has exactly one common neighbour for each nonadjacent pair, but it has no triangles.
+
+\begin{theorem}\label{thm:main}
+A strongly regular graph with parameters $(400,21,2,1)$ has no automorphism of order two.
+\end{theorem}
+
+\begin{corollary}\label{cor:odd}
+Its automorphism group has odd order, and it is not vertex-transitive.
+\end{corollary}
+
+\begin{proof}
+A group of even order has an element of order two. If the group were transitive on the vertices, its order would be divisible by $400$.
+\end{proof}
+
+\emph{Earlier work.} Belousov and Makhnev \cite{BM06} study automorphisms of prime order of strongly regular graphs with $\mu=1$ and $\lambda=3$. They show that a graph with parameters $(3905,64,3,1)$ is not vertex-transitive. We know that paper only from its summary in zbMATH. We could not read its sequel \cite{Bel07}, which may treat $\lambda=2$. So we make no claim that Theorem~\ref{thm:main} is new. For Moore graphs of degree $57$ the corresponding result is due to Ishida \cite{Ish26}.
+
+\section{Lines and grids}
+
+Suppose $c$ and $d$ are the common neighbours of adjacent vertices $a$ and $b$. If $c$ and $d$ were not adjacent, they would have two common neighbours, $a$ and $b$. So $a,b,c,d$ are pairwise adjacent. We call such a set of four vertices a \emph{line}. Any two adjacent vertices lie on exactly one line, and each vertex lies on seven lines. A vertex off a line $\ell$ is adjacent to at most one vertex of $\ell$: if it were adjacent to two of them, it would be one of their two common neighbours, which are on $\ell$.
+
+For a vertex $a$ of a line $\ell$ let $L_a=N(a)\setminus\ell$, a set of $18$ vertices. Let $Z_\ell$ be the set of vertices that are not on $\ell$ and not adjacent to a vertex of $\ell$.
+
+\begin{lemma}\label{lem:grid}
+Let $a,b$ be distinct vertices of a line $\ell$. Sending $z$ to the common neighbour of $z$ and $a$ and the common neighbour of $z$ and $b$ gives a bijection $Z_\ell\to L_a\times L_b$. In particular $|Z_\ell|=324$.
+\end{lemma}
+
+\begin{proof}
+For $z\in Z_\ell$ the two common neighbours are not on $\ell$, so the map is defined. Let $x\in L_a$ and $y\in L_b$. Then $x\neq y$, and $x$ and $y$ are not adjacent: otherwise the nonadjacent vertices $x$ and $b$ would have two common neighbours, $a$ and $y$. Let $z$ be the common neighbour of $x$ and $y$. We show that $z\in Z_\ell$. If $z$ were adjacent to $a$, it would be different from $b$, because $b$ is not adjacent to $x$. If $z$ were also adjacent to $b$, then $z$ would be on $\ell$, and $y$ would be adjacent to two vertices of $\ell$. If not, the nonadjacent vertices $z$ and $b$ would have two common neighbours, $a$ and $y$. So $z$ is not adjacent to $a$, and in the same way not to $b$. Hence $z\notin\ell$. If $z$ were adjacent to another vertex $p$ of $\ell$, then $z$ and $a$ would have two common neighbours, $x$ and $p$. So $z\in Z_\ell$, and $(x,y)\mapsto z$ is the inverse map.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $\tau$ be an automorphism of order two, let $F$ be its set of fixed vertices and $f=|F|$. The other vertices form pairs, so $f$ is even. The common neighbour of two nonadjacent fixed vertices is fixed. For $v\in F$ let $d_v$ be the number of neighbours of $v$ in $F$.
+
+\begin{lemma}\label{lem:lines}
+Let $\ell$ be a line with $\tau(\ell)=\ell$.
+\begin{enumerate}
+\item If $\tau$ exchanges two vertices of $\ell$, then $|F\cap Z_\ell|=18$.
+\item If $a,b\in\ell$ are fixed and distinct, then $|F\cap Z_\ell|=|F\cap L_a|\cdot|F\cap L_b|$.
+\item If two vertices of $\ell$ are fixed, then all four are.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\tau$ exchange $u$ and $v$, and let $z\in Z_\ell$ correspond to $(x,y)\in L_u\times L_v$. Then $\tau(z)$ corresponds to $(\tau(y),\tau(x))$. So $z$ is fixed if and only if $y=\tau(x)$, and there are $18$ choices of $x$.
+
+(2) Here $\tau(z)$ corresponds to $(\tau(x),\tau(y))$.
+
+(3) Suppose that $a$ and $b$ are fixed and that the other two vertices of $\ell$ are exchanged. Put $A=|F\cap L_a|$ and $B=|F\cap L_b|$. By (1) and (2), $AB=18$. A fixed vertex off $\ell$ is not adjacent to an exchanged vertex $u$ of $\ell$, since it would also be adjacent to $\tau(u)$. So it is in $L_a$, $L_b$ or $Z_\ell$, and $f=2+A+B+18$. But $\{A,B\}$ is $\{1,18\}$, $\{2,9\}$ or $\{3,6\}$, so $A+B$ is odd, and $f$ is even, a contradiction.
+\end{proof}
+
+By Lemma~\ref{lem:lines}(3), the line through two adjacent fixed vertices consists of fixed vertices. So $3$ divides $d_v$ for every $v\in F$.
+
+\begin{lemma}\label{lem:shape}
+Suppose $F\ne\emptyset$. Either all $d_v$ are equal to one number $d$, and then $f=(d-1)^2$; or some $w\in F$ is adjacent to all other vertices of $F$.
+\end{lemma}
+
+\begin{proof}
+Let $p,q\in F$ be nonadjacent, with common neighbour $w$. Sending $x$ to the common neighbour of $x$ and $q$ is a bijection from the fixed neighbours of $p$ off the line $pw$ to those of $q$ off the line $qw$. Each of these lines contains three fixed neighbours of $p$ or of $q$, respectively. So $d_p=d_q$.
+
+Suppose all $d_v$ equal $d$, and let $p\in F$. Each fixed vertex not equal or adjacent to $p$ has exactly one common neighbour with $p$, which is fixed. Hence $f=1+d+d(d-3)=(d-1)^2$.
+
+Otherwise take $p,q\in F$ with $d_p\ne d_q$. They are adjacent. If the second case fails, there are $r,r'\in F$ such that $r$ is not equal or adjacent to $p$, and $r'$ is not equal or adjacent to $q$. Then $d_r=d_p$ and $d_{r'}=d_q$. Vertices with different numbers are adjacent, so $r$ is adjacent to $q$ and to $r'$, and $p$ is adjacent to $r'$. The nonadjacent vertices $p$ and $r$ have the two common neighbours $q$ and $r'$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:nonadj}
+No vertex is adjacent to its image.
+\end{lemma}
+
+\begin{proof}
+Suppose $u$ is adjacent to $\tau(u)$, and let $\ell$ be their line. By Lemma~\ref{lem:lines}(3) at most one of its other two vertices is fixed. As $\tau$ preserves this pair, neither is, so $\tau$ exchanges them. So a fixed vertex is not on $\ell$, and not adjacent to a vertex of $\ell$, since it would then be adjacent to two of them. Hence $F\subseteq Z_\ell$, and $f=18$ by Lemma~\ref{lem:lines}(1). This is not a square, so by Lemma~\ref{lem:shape} some $w\in F$ is adjacent to the other $17$ fixed vertices. But $3$ divides $d_w$.
+\end{proof}
+
+\begin{lemma}\label{lem:star}
+$F$ consists of a vertex $w$ and its $21$ neighbours.
+\end{lemma}
+
+\begin{proof}
+Let $u$ be a vertex that is not fixed. By Lemma~\ref{lem:nonadj}, $u$ and $\tau(u)$ are not adjacent. Their common neighbour is fixed, and every fixed neighbour of $u$ is also adjacent to $\tau(u)$. So $u$ has exactly one fixed neighbour. Counting the edges between $F$ and the other vertices gives
+\begin{equation}\label{eq:count}
+\sum_{v\in F}(21-d_v)=400-f .
+\end{equation}
+In particular $F\neq\emptyset$. If all $d_v$ equal $d$, then $f(22-d)=400$ and $f=(d-1)^2$. Among the multiples of $3$ up to $21$, only $d=6$ and $d=21$ satisfy $(d-1)^2(22-d)=400$. They give $f=25$, which is odd, and $f=400$, which is excluded since $\tau$ is not the identity. So some $w\in F$ is adjacent to all other vertices of $F$, and $d_w=f-1$. A fixed vertex $v\ne w$ has as fixed neighbours only the three other vertices of the line $vw$, because every fixed neighbour of $v$ other than $w$ is a common neighbour of $v$ and $w$. So \eqref{eq:count} becomes $(22-f)+18(f-1)=400-f$, and $f=22$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:main}]
+Let $w$ be as in Lemma~\ref{lem:star}, and let $\ell=\{w,a,b,c\}$ be a line through $w$. No vertex of $L_a$ is fixed, since it is not adjacent to $w$. The same holds for $L_b$ and $L_c$. Choose a sign $g(x)=\pm1$ for every vertex $x$ that is not fixed, so that $g(\tau(x))=-g(x)$. For $z\in Z_\ell$ let $\alpha(z)$, $\beta(z)$, $\gamma(z)$ be the values of $g$ at the common neighbours of $z$ with $a$, $b$ and $c$.
+
+Since $\tau$ acts on $L_a$ without fixed points, the sum of $g$ over $L_a$ is zero, and likewise for $L_b$ and $L_c$. By Lemma~\ref{lem:grid}, applied to two of the vertices $a,b,c$, each sum over $Z_\ell$ of one of $\alpha,\beta,\gamma$, or of a product of two of them, is zero. The sum of $\alpha\beta\gamma$ is zero because $\tau$ permutes $Z_\ell$ and changes the sign of each term. Therefore
+\[
+324=\sum_{z\in Z_\ell}\bigl(1+\alpha(z)\bigr)\bigl(1+\beta(z)\bigr)\bigl(1+\gamma(z)\bigr).
+\]
+Every term on the right is $0$ or $8$. But $8$ does not divide $324$.
+\end{proof}
+
+\begin{remark}
+The last step says that a Latin square of order $18$ has no symmetry of order two that moves every row, every column and every symbol. Here the rows, columns and symbols are $L_a$, $L_b$ and $L_c$. The same count works for every order that is $2$ modulo $4$.
+\end{remark}
+
+\section{Proof in Lean}
+
+Theorem~\ref{thm:main} and both parts of Corollary~\ref{cor:odd} have been proved in Lean~4 with its library Mathlib, for Mathlib's own definition of a strongly regular graph. The file is supplied with this paper. It contains no unproved statement and uses only Lean's three standard axioms. It follows the proof above.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Bel07} I.~N. Belousov, On strongly regular graphs with $\mu=1$ and their automorphisms. II (in Russian), \emph{Trudy Inst. Mat. i Mekh. UrO RAN} 13:4 (2007), 27--33.
+\bibitem{BM06} I.~N. Belousov and A.~A. Makhnev, \href{https://doi.org/10.1134/S1064562406050073}{On strongly regular graphs with $\mu=1$ and their automorphisms}, \emph{Dokl. Math.} 74 (2006), 644--647.
+\bibitem{Bro} A.~E. Brouwer, \href{https://aeb.win.tue.nl/graphs/srg/srgtab351-400.html}{Parameters of strongly regular graphs}, online table, consulted 2 January 2027.
+\bibitem{Ish26} Y.~Ishida, \href{https://arxiv.org/abs/2606.29183}{No involutions in the missing Moore graph}, preprint, 2026.
+\end{thebibliography}}
+
+\end{document}
