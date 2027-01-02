@@ -8,6 +8,7 @@ import MetricDimension.HalfField
 import MetricDimension.Space
 import MetricDimension.Furedi
 import MetricDimension.ProbeLatin
+import MetricDimension.TernaryGame
 
 #print axioms MetricDimension.resolving_bound
 #print axioms MetricDimension.metric_dimension
@@ -38,3 +39,5 @@ import MetricDimension.ProbeLatin
 #print axioms MetricDimension.furedi_probes
 #print axioms MetricDimension.furedi_resolving
 #print axioms MetricDimension.latin_lower
+#print axioms MetricDimension.latin_two_thirds
+#print axioms MetricDimension.Ternary.ternary_bounds
