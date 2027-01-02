@@ -1,4 +1,4 @@
-"""Runs the construction of section 7 on artificial systems: k = qt branches, t-1 cliques of size q in each branch,
+"""Runs the construction of section 8 on artificial systems: k = qt branches, t-1 cliques of size q in each branch,
 matchings that never join two cliques twice. Each result is checked to be a Hamilton cycle whose edges are all allowed."""
 import random
 from collections import Counter

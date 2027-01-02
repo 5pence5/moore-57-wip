@@ -1,4 +1,4 @@
-# Brute-force test of Lemma 3.2 and of inequality (1), on random graphs whose longest cycle misses a vertex
+# Brute-force test of Lemma 4.2 and of inequality (4), on random graphs whose longest cycle misses a vertex
 import random
 from itertools import combinations
 from multiprocessing import Pool
