@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Hamilton cycles in vertex-transitive graphs},pdfauthor={Jack Eames},
+  pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 47}
+\fancyhead[R]{\small\sffamily\color{ink}Hamilton cycles in vertex-transitive graphs}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+\newcommand{\eps}{\varepsilon}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Hamilton cycles in\\vertex-transitive graphs\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Lean has checked Theorem~\ref{thm:lean} completely. Theorem~\ref{thm:main} has a better bound and is proved here on paper, with several steps taken from a 2026 research draft by other authors. A second AI session has read an earlier text of that proof and found no gaps. It has not been checked in Lean. Both theorems are weaker than results of December 2026 by Buci\'c and by Ma and Zhao, which we learned of after writing the proofs.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+Lov\'asz asked in 1969 whether every connected vertex-transitive graph has a Hamilton path. We give an alternative proof of a weaker consequence of the December 2026 constant-degree results of Buci\'c and of Ma and Zhao. There is a constant $C$ such that every connected vertex-transitive graph on $n\ge3$ vertices with degree at least $C(\log n)^{13}/\log\log n$ has a Hamilton cycle. For Cayley graphs this is a theorem in a draft of September 2026 by Brada\v{c}, Buci\'c, Christoph, Hunter, Janzer and M\"uyesser, and most of the proof is theirs. Their proof chooses generators at random to connect large pieces of the graph. A vertex-transitive graph need not have generators. We use orbits of edges, and we connect the pieces with a flow on the double cover and Hall's theorem. A variant of the proof gives the theorem for degree at least $C(\log n)^{33}$, and that variant is checked in Lean from beginning to end.
+\end{abstract}
+
+\section{Introduction}
+
+A graph is \emph{vertex-transitive} if some automorphism takes any given vertex to any other. Lov\'asz \cite{Lov} asked whether every connected vertex-transitive graph has a Hamilton path. Only five are known that have no Hamilton cycle, and they have at most $84$ vertices.
+
+\begin{theorem}\label{thm:main}
+There is a constant $C$ such that every connected vertex-transitive graph on $n\ge3$ vertices with degree $d\ge C(\log n)^{13}/\log\log n$ has a Hamilton cycle.
+\end{theorem}
+
+\begin{theorem}[checked in Lean]\label{thm:lean}
+There is a constant $C$ such that every connected vertex-transitive graph on $n\ge3$ vertices with degree $d\ge C(\log n)^{33}$ has a Hamilton cycle.
+\end{theorem}
+
+Theorem~\ref{thm:main} contains Theorem~\ref{thm:lean}. We state both because the second does not depend on any unchecked step: its Lean proof assumes nothing beyond the usual axioms.
+
+\emph{Earlier work.} For degree at least a constant times $n$ the result is due to Christofides, Hladk\'y and M\'ath\'e \cite{CHM}. For Cayley graphs, Bedert, Dragani\'c, M\"uyesser and Pavez-Sign\'e \cite{BDMP} reached degree $n^{1-c}$. A research draft by Brada\v{c}, Buci\'c, Christoph, Hunter, Janzer and M\"uyesser \cite{BBCHJM} then proved the statement of Theorem~\ref{thm:main} for Cayley graphs. It comes with a Lean proof. For vertex-transitive graphs, Christoph, Hunter and Sudakov \cite{CHS26} found a cycle through all but $o(n)$ vertices when the degree is a little above $(\log n)^3$, and announced a Hamilton cycle if the graph also has a short odd cycle or small diameter. Ma and Zhao \cite{MZ} found a cycle of linear length in every connected vertex-transitive graph.
+
+\emph{Scope.} Buci\'c's research page \cite{VTann} announces the polylogarithmic extension with Sudakov as a seventh author. More strongly, Buci\'c \cite{LaxVT} and Ma and Zhao \cite[Theorem~1.1]{MZVT} give an absolute degree threshold independent of $n$. Ma and Zhao also prescribe the ends of a Hamilton path, subject only to the bipartition obstruction. Both bounds here follow on enlarging $C$: for $n\ge3$ both factors multiplying $C$ are positive and tend to infinity. That implication does not give the specific $C$ in our Lean proof. We claim no priority for the bounds or the method.
+
+\emph{Method.} The December proofs join cycles by switching pairings \cite{LaxVT,MZVT}. Here we balance the sides of bipartite pieces and join local path covers. The plan is that of \cite{BBCHJM}. One finds a subgraph $F$ that expands well, covers the graph with random copies of $F$, gives every vertex to one copy, and joins the resulting parts by a few edges. Two things change. Orbits of edges replace generators (Sections~\ref{sec:template} and~\ref{sec:cover}). The joining edges are chosen in another way (Sections~\ref{sec:nodes} to~\ref{sec:connect}). In a Cayley graph a generator gives every vertex at most two edges, so random generators give sparse joining edges. An orbit of edges can have large degree. We give the edges weights, and adapt an argument from our paper \cite{E30} on graphs with bipartite pieces.
+
+Results are quoted from \cite{BBCHJM} with the numbers of the draft of 25 September 2026. We use its Theorem~3.2, Lemma~3.8 and Lemmas~4.1 to~4.3, whose statements do not refer to groups.
+
+\subsection*{Notation}
+
+Let $G$ be the graph, $V$ its vertex set, $|V|=n$, and $\Gamma$ a group of automorphisms that is transitive on $V$. Put $L=\log n$ and $\lambda=A_0L$ for a large constant $A_0$. An \emph{orbit} is an orbit of $\Gamma$ on the edges. Every vertex is on the same number $v_O$ of edges of an orbit $O$. For a union $T$ of orbits, let $X_T$ be the graph on $V$ with the edges in $T$, and let $d(T)=\sum_{O\subseteq T}v_O$ be its degree. The letters $c,C$ stand for positive constants that may change from line to line. As $d<n$, we may assume that $n$ is large.
+
+We use a theorem of Watkins \cite{Wat} and Mader \cite{Mad}: a connected vertex-transitive graph of degree $k$ stays connected when fewer than $k/2$ vertices are deleted.
+
+\section{The template}\label{sec:template}
+
+Choose a union $T$ of orbits and disjoint sets $A^+,A^-\subseteq V$ such that
+\[
+\frac{d(F)-d(T)/8}{|V(F)|^{1/L}},\qquad F=X_T[A^+,A^-],
+\]
+is as large as possible. Here $F$ is the bipartite graph between $A^+$ and $A^-$, and $d(F)$ is its average degree. Put $R=d(F)$ and $m=|V(F)|$. For $O\subseteq T$ let $f_O$ be the average degree of $F$ in $O$, divided by $v_O$. So $0\le f_O\le1$ and $\sum_{O\subseteq T}f_Ov_O=R$.
+
+\begin{lemma}\label{lem:template}
+\begin{enumerate}
+\item[(a)] $R\ge cd$ and $d(T)\ge cd$.
+\item[(b)] Every vertex of $F$ has degree at least $R/2$ in $F$.
+\item[(c)] $f_O\ge1/8$ for every $O\subseteq T$.
+\item[(d)] At least $cd|B|/L$ edges of $F$ leave every $B\subseteq V(F)$ with $|B|\le m/2$. So $F$ is connected, and its normalised spectral gap is at least $cL^{-2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), take all edges for $T$ and a division of $V$ that at least half of the edges cross. The value is at least $(d/2-d/8)n^{-1/L}=3d/(8e)$. For (b), delete a vertex of smaller degree. For (c), remove $O$ from $T$. This lowers $d(F)$ by $f_Ov_O$ and $d(T)/8$ by $v_O/8$. For (d), compare $F$ with $F[B]$ and with $F[V(F)\setminus B]$ for the same $T$, as in Lemma~5.1 of \cite{BBCHJM}, and use Cheeger's inequality.
+\end{proof}
+
+The components of $X_T$ are called \emph{blocks}. They all have the same number $u\ge cd$ of vertices, and $\Gamma$ permutes them. Each image $gF$, $g\in\Gamma$, lies in one block.
+
+\section{Covering and allocation}\label{sec:cover}
+
+Choose $\lceil\lambda n/m\rceil$ elements $g\in\Gamma$ independently and uniformly, and let $F_1,\dots,F_t$ be the copies $gF$, each with its two sides. A random copy contains a given vertex with probability $m/n$. Let $e$ be an edge of an orbit $O\subseteq T$. As $\Gamma$ is transitive on $O$, a random copy has $e$ as an edge with probability
+\[
+\frac{|E(F)\cap O|}{|O|}=\frac{f_Ov_Om/2}{nv_O/2}=\frac{f_Om}n .
+\]
+Since $f_O\ge1/8$, with high probability every vertex is in at most $2\lambda$ copies, and the number $c_e$ of copies with the edge $e$ is between $\lambda f_O/2$ and $2\lambda f_O$ for every edge $e$ of $X_T$.
+
+Give $e$ the weight $w_{i,e}=f_O/c_e$ in $F_i$, and let $x_{v,i}=\frac1R\sum_{e\ni v,\,e\in E(F_i)}w_{i,e}$. Then
+\[
+\sum_ix_{v,i}=\frac1R\sum_{O\subseteq T}v_Of_O=1
+\]
+for every $v$, and for every $i$ the sums of $x_{v,i}$ over the two sides of $F_i$ are equal. All weights are between $1/(2\lambda)$ and $2/\lambda$, and $c/\lambda\le x_{v,i}\le C/\lambda$ for $v$ in $F_i$. These are the facts (5.4) and (5.5) of \cite{BBCHJM}. The rest of Section~5 there uses only the copies, the blocks (which are cosets there) and the connectivity of $X_T$ on a block. It gives the following.
+
+\begin{proposition}\label{prop:alloc}
+If $d/L^{12}$ is large enough, then with high probability there are a set $W$ and a partition $V\setminus W=V_1\cup\dots\cup V_t$, where $V_i=A_i\cup B_i$ lies in $F_i$ with $A_i$ and $B_i$ in its two sides, such that
+\begin{enumerate}
+\item[(a)] $|A_i|=|B_i|$, and $|V_i|$ is between $cm/\lambda$ and $Cm/\lambda$;
+\item[(b)] every edge of $X_T$ is an edge of some $F_i$;
+\item[(c)] each vertex of $F_i$ has between $cd/\lambda$ and $Cd/\lambda$ neighbours of $F_i$ in $V_i$;
+\item[(d)] the graph $H_i=F_i[V_i]$ has edge weights in $[\omega,1]$, for a constant $\omega>0$, for which all degrees are $(1\pm c_1\sigma)D$ and the normalised gap is at least $\sigma$, where $D=\Theta(d/L)$, $\sigma=cL^{-2}$ and $c_1$ is as small a constant as we need;
+\item[(e)] if $u$ is even, $W$ is empty. If $u$ is odd, $W$ has exactly one vertex $w_Q$ in each block $Q$. In the random experiment $w_Q$ is uniform in $Q$, and different blocks are independent.
+\end{enumerate}
+\end{proposition}
+
+If $u$ is odd, $X_T$ is regular of odd order on each block, so it is not bipartite there.
+
+\section{Nodes, arcs and weights}\label{sec:nodes}
+
+Let $\hat G$ be the double cover of $G$. It has vertices $(x,0)$ and $(x,1)$ for $x\in V$, and edges between $(x,0)$ and $(y,1)$ for $xy\in E(G)$. Let $\hat X_T$ be the double cover of $X_T$. An edge $xy$ with a direction from $x$ to $y$ is the edge between $(x,0)$ and $(y,1)$, and we call it an \emph{arc}. The group $\Gamma$ and the exchange of the two levels act transitively on the vertices of $\hat G$.
+
+Each $F_i$ has two lifts in $\hat G$: one side on level $0$ and the other on level $1$, or the reverse. Each lift is connected. Each part $V_i$ gives two \emph{nodes}, $A_i\times0\,\cup\,B_i\times1$ and $B_i\times0\,\cup\,A_i\times1$. Each lies in a lift of $F_i$ and has as many vertices on level $0$ as on level $1$. The nodes partition the vertices of $\hat G$ outside $W\times\{0,1\}$.
+
+If a set of arcs has as many arcs out of every node as into it, then for every $i$ it has as many ends in $A_i$ as in $B_i$ \cite[Section~8.1]{E30}. So the balance that we need becomes a condition on a flow.
+
+\emph{Weights.} Call the components of $\hat X_T$ \emph{lifted blocks}. Each has at least $u$ vertices. The stages and cuts in the proof of Theorem~7.1 of \cite{E30}, applied to $\hat G$ and the lifted blocks, give orbits $O_1,\dots,O_s$ of edges of $\hat G$, $s\le\log_2(2n)$, with degrees $v_1,\dots,v_s$, such that
+\begin{equation}\label{eq:stage}
+\parbox{.82\linewidth}{if $Z$ is a union of lifted blocks and some edge of $\hat G$ leaves $Z$, then for some $i$ at least $uv_i$ edges of $O_i$ leave $Z$.}
+\end{equation}
+Give an arc the \emph{stage weight} $\sum1/v_i$, over the $i$ with the arc in $O_i$. Give each arc in $\hat X_T$ in addition the weight $L^3/d$. Let $w$ be the sum of both. Every vertex of $\hat G$ has the same total weight $k\le2L^3$, and the two directions of an edge have the same weight.
+
+We use the following bound for sums over cuts \cite[Lemma~8.2]{E30}. Let a finite set of nodes be joined by weighted edges, and let $\phi(Y)$ be the weight that leaves a set $Y$ of nodes. Suppose that always $\phi(Y)=0$ or $\phi(Y)\ge\kappa$, with $\phi(Y)=0$ for at most four sets $Y$. If there are at most $j$ nodes, then for $a\ge0$
+\begin{equation}\label{eq:sum}
+\sum_{\phi(Y)>0}e^{-a\phi(Y)}\le8\bigl((1+e^{-a\kappa/2})^j-1\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:W}
+Let $u$ be odd. With high probability
+\begin{enumerate}
+\item[(a)] for every union $Z$ of lifted blocks, at most half of the stage weight of the edges that leave $Z$ is on edges that meet $W\times\{0,1\}$;
+\item[(b)] for every block $Q$, the total weight of the edges between $Q\setminus W$ and $W$ is at most $B=CkL=O(L^4)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $z>0$ be the stage weight that leaves $Z$. By~\eqref{eq:stage}, $z\ge u$. The part of it on edges that meet $W\times\{0,1\}$ is at most a sum of independent variables, one for each block, with values in $[0,2s]$ and total mean at most $2z/u$. So it is at least $z/2$ with probability at most $e^{-z/(16s)}$, for large $u$. By~\eqref{eq:sum} the sum of these bounds over all $Z$ is at most $8\bigl((1+e^{-u/(32s)})^{2n}-1\bigr)$, which tends to $0$ because $u/s\ge cd/L$. In (b), the weight is at most $\sum_{Q'}w(w_{Q'},Q)$. This is a sum of independent variables with values in $[0,k]$ and total mean $k$, and Chernoff's bound applies.
+\end{proof}
+
+Proposition~\ref{prop:alloc} and Lemma~\ref{lem:W} concern the same random experiment, and each fails with small probability. So some outcome has all the properties. We fix it.
+
+\section{Cuts}\label{sec:cuts}
+
+For a union $Y$ of nodes let $c^+(Y)$ and $c^-(Y)$ be the weights of the arcs out of $Y$ and into $Y$ that avoid $W$, and let $c(Y)=c^+(Y)+c^-(Y)$. If $u$ is odd, let $q(Y)$ be the number of blocks that contain a part with exactly one node in $Y$. If $u$ is even, let $q(Y)=0$.
+
+\begin{lemma}\label{lem:cuts}
+There is a constant $c_2>0$ such that the following hold with $\mu=c_2d$.
+\begin{enumerate}
+\item[(a)] $c(Y)=0$ or $c(Y)\ge\mu$. At most four sets $Y$ have $c(Y)=0$, and they are unions of components of $\hat G$, without $W\times\{0,1\}$.
+\item[(b)] $c(Y)\ge q(Y)\mu$.
+\item[(c)] If $c(Y)>0$, then $c^+(Y)\ge c(Y)/3$ and $c^-(Y)\ge c(Y)/3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Call a vertex of $\hat G$ outside $W\times\{0,1\}$ \emph{bad} if it lies in a lift of some $F_i$ such that exactly one of the vertex and the node in that lift is in $Y$. Let $b$ be the number of bad vertices. By Proposition~\ref{prop:alloc}(c), a bad vertex has at least $cd/\lambda$ neighbours in that node. The arcs to them cross the cut and have weight at least $L^3/d$. Each arc has two ends and is in at most $2\lambda$ lifts. So
+\[
+c(Y)\ \ge\ b\cdot\frac{cd}\lambda\cdot\frac{L^3}d\cdot\frac1{4\lambda}\ =\ \frac{c\,b\,L^3}{\lambda^2}.
+\]
+Let $c_0>0$ be a small constant, such that $c_0d/\lambda$ is less than a tenth of the size of every node. If $b\ge c_0d/\lambda$, then $c(Y)\ge cc_0dL^3/\lambda^3$, which is at least a constant times $d$.
+
+Let $b<c_0d/\lambda$. An edge of $\hat X_T$ without bad ends and outside $W\times\{0,1\}$ lies in a lift of some $F_i$ by Proposition~\ref{prop:alloc}(b). Both ends are on the side of the node of that lift, so the edge does not cross the cut. A lifted block is connected and vertex-transitive, and it stays connected when its bad vertices and its at most two vertices of $W\times\{0,1\}$ are deleted. So, apart from bad vertices and $W\times\{0,1\}$, the set $Y$ agrees with a union $Z$ of lifted blocks. Every node lies in a connected lift of some $F_i$, hence in one lifted block. It has a vertex that is not bad. So the whole node is on the side of its lifted block, and $Y=Z$ outside $W\times\{0,1\}$.
+
+If no edge of $\hat G$ leaves $Z$, then $Z$ is a union of components of $\hat G$, and $c(Y)=0$. There are at most two components. Otherwise, by~\eqref{eq:stage} and Lemma~\ref{lem:W}(a), stage weight at least $u/2$ leaves $Z$ and avoids $W\times\{0,1\}$. So $c(Y)\ge u/2\ge cd$. This proves (a).
+
+For (b), let $Q$ be one of the blocks counted by $q(Y)$. As $u$ is odd, the double cover of $Q$ is one lifted block. Consider only the edges inside it. There is a node in $Q\times\{0,1\}$ on each side of the cut. If $Q\times\{0,1\}$ contains at least $c_0d/\lambda$ bad vertices, the first argument gives weight at least $\mu$ inside it, because it used only edges of $\hat X_T$. Otherwise all its vertices that are not bad and not in $W\times\{0,1\}$ are on one side. Then a node on the other side has only bad vertices, which is impossible. Different blocks are disjoint, so (b) follows.
+
+For (c), recall that every vertex has total weight $k$, and that $Y$ has as many vertices on level $0$ as on level $1$. So $c^+(Y)-c^-(Y)$ is the weight between $W\times\{0,1\}$ and the level $1$ vertices of $Y$, minus the weight between $W\times\{0,1\}$ and the level $0$ vertices of $Y$. A part with both nodes in $Y$, or none, contributes $0$. So by Lemma~\ref{lem:W}(b) and (b), $|c^+(Y)-c^-(Y)|\le q(Y)B\le c(Y)B/\mu\le c(Y)/3$ for large $n$. If $u$ is even, the difference is $0$.
+\end{proof}
+
+\section{A random choice}\label{sec:random}
+
+Let $C_1$ be a large constant, $\ell=C_1L$, $\beta_1=C_1\ell/\mu$ and $\beta_2=C_1\ell\beta_1$. Choose the following independently. Choose sets $S_1$ and $S_2$ of arcs that avoid $W$, where an arc of weight $w$ is in $S_j$ with probability $\beta_jw$. Give every vertex of $G$ one of the roles $1,2,3,4$, all equally likely. Let $S_1'$ be the set of arcs in $S_1$ from role $1$ to role $2$ between different nodes, and $S_2'$ the set of arcs in $S_2$ from role $3$ to role $4$ between different nodes. Note that $k\beta_2=O(L^5/d)$.
+
+\begin{lemma}\label{lem:random}
+Let $a>0$ be a constant. If $C$ in Theorem~\ref{thm:main} is large enough, then with positive probability all of the following hold.
+\begin{enumerate}
+\item[(a)] Every vertex is on at most $\ell$ arcs of $S_1\cup S_2$.
+\item[(b)] For every $i$, $V_i$ contains at most $a\log L\cdot|V_i|/L^7$ ends of arcs of $S_1\cup S_2$. For every $v$ in $F_i$, at most $aD/L^6$ of the $F_i$-neighbours of $v$ in $V_i$ are such ends.
+\item[(c)] If $c(Y)>0$, more than $4\ell$ arcs of $S_1'$ leave $Y$.
+\item[(d)] If $c(Y)>0$ and $b$ arcs of $S_1'$ enter $Y$, at least $\ell(b+q(Y))$ arcs of $S_2'$ leave $Y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In (a) the mean is at most $2k(\beta_1+\beta_2)=o(1)$. In (b) the two means are $O(L^5/d)|V_i|$ and $O(L^5/d)\cdot Cd/\lambda=O(L^4)$. The two bounds are at least $cd\log L/L^8\ge cL^5$ and $cd/L^7\ge cL^6/\log L$, both much larger than $L$. The first bound is larger than its mean by a factor of order $d\log L/L^{12}\ge CL$, and the second by a factor of at least $cL^2/\log L$. So Chernoff's bound is enough for all $i$ and $v$ together.
+
+For $0<\theta\le1$, the number $N_j$ of arcs of $S_j'$ that leave $Y$ satisfies $\mathbb E\,e^{-\theta N_j}\le\exp(-c\theta\beta_jc^+(Y))$. This is (3) in \cite[Section~8]{E30}, and it uses only that $\beta_jk\le1$. By Lemma~\ref{lem:cuts}, $c^+(Y)\ge c(Y)/3\ge\mu/3$. So (c) fails for $Y$ with probability at most $\exp(4\ell-c\beta_1c(Y))\le\exp(-c_3\beta_1c(Y))$, if $C_1$ is large. Let $b'$ be the number of arcs of $S_1$ into $Y$. It is independent of $S_2$ and of the roles, and $\mathbb E\,e^{b'}\le\exp(2\beta_1c(Y))$. Moreover $q(Y)\le c(Y)/\mu\le\beta_1c(Y)$. So (d) fails for $Y$ with probability at most
+\[
+\exp\bigl(3\beta_1c(Y)-c\beta_2c(Y)/\ell\bigr)\le\exp(-\beta_1c(Y)),
+\]
+if $C_1$ is large. There are at most $2n$ nodes. By~\eqref{eq:sum} the sum of these probabilities over all $Y$ is at most $16\bigl((1+e^{-c_3\beta_1\mu/2})^{2n}-1\bigr)$, where we may take $c_3\le1$. As $\beta_1\mu=C_1\ell=C_1^2L$, this is small if $C_1$ is large.
+\end{proof}
+
+\section{Connecting and balancing}\label{sec:connect}
+
+Fix a choice as in Lemma~\ref{lem:random}.
+
+\emph{Connecting arcs.} Apply Lemma~7.2 of \cite{E30} to the arcs of $S_1'$, with the two end vertices of an arc as its labels, as in Section~8.4 there. It gives a set $S\subseteq S_1'$ that connects all parts, no two of its arcs with a common vertex. The condition of the lemma follows from (a) and (c), once we know that $c(Y)>0$ for the union $Y$ of all nodes of a set of parts, neither empty nor everything. If $c(Y)=0$, then $Y$ is a union of components of $\hat G$, and not empty. As $G$ is connected, every component of $\hat G$ contains a node of every part. So $Y$ contains a node of every part, and hence all nodes.
+
+\emph{Paths through $W$.} Let $u$ be odd. For each block $Q$ choose a copy $F_i$ that contains $w_Q$. The vertex $w_Q$ has at least $cd/\lambda$ neighbours of $F_i$ in $V_i$, all in $A_i$ or all in $B_i$. By (b) two of them, $a_Q$ and $b_Q$, are not ends of arcs of $S_1\cup S_2$. Let $P_Q$ be the path $a_Qw_Qb_Q$. Count it as an arc from $a_Q$ to $b_Q$. It goes from one node of $V_i$ to the other. So at most $q(Y)$ of these arcs enter a union $Y$ of nodes. Paths for different blocks are disjoint.
+
+\emph{Balancing arcs.} We look for a set $M\subseteq S_2'$, no two of its arcs with a common vertex, such that $S$, $M$ and the arcs $P_Q$ together have as many arcs out of each node as into it. For a node $z$ let $L_z$ be the set of vertices $x$ of role $3$ with $(x,0)\in z$, and $R_z$ the set of vertices $y$ of role $4$ with $(y,1)\in z$. Add new elements to these sets so that $|L_z|-|R_z|$ is the number of arcs of $S\cup\{P_Q\}$ into $z$ minus the number out of $z$. Join every element of $L_z$ to every element of $R_z$ for every $z$, and join $x$ to $y$ for every arc from $x$ to $y$ in $S_2'$. In a perfect matching of this graph, the arcs from $S_2'$ form a set $M$ as required.
+
+We check Hall's condition. Let $J\subseteq\bigcup_zL_z$, let $Y$ be the set of nodes $z$ with $J\cap L_z\neq\emptyset$, let $r$ be the number of elements of $\bigcup_{z\in Y}L_z$ outside $J$, and let $b$ be the number of arcs of $S\cup\{P_Q\}$ into $Y$. By (d), at least $\ell b$ arcs of $S_2'$ leave $Y$. If $c(Y)=0$ this holds because $b=0$. By (a), at most $\ell r$ of them have their tail outside $J$, and each vertex is the head of at most $\ell$. So $J$ has at least $b-r$ neighbours outside $\bigcup_{z\in Y}R_z$, and in total at least
+\[
+\sum_{z\in Y}|R_z|+b-r\ \ge\ \sum_{z\in Y}|L_z|-r\ =\ |J|.
+\]
+
+\emph{Result.} All ends of $S$, $M$ and the paths $P_Q$ are different, because $S$ and $M$ have different roles and $a_Q,b_Q$ are not ends of arcs of $S_1\cup S_2$. Let $E_i$ be the set of ends in $V_i$. Then $|E_i\cap A_i|=|E_i\cap B_i|$. There are at least two parts and they are connected, so no $E_i$ is empty. No edge of $S\cup M$ is an edge of an $H_i$: its arcs join different nodes, so an arc inside $V_i$ has both ends in $A_i$ or both in $B_i$. Each part lies in one block, so it contains at most two ends of paths $P_Q$. With (b) this gives
+\begin{equation}\label{eq:ends}
+|E_i|\le\frac{2a\log L}{L^7}|V_i|,\qquad |N_{H_i}(v)\cap E_i|\le\frac{2aD}{L^6}\quad(v\in V_i).
+\end{equation}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:main}]
+The bounds~\eqref{eq:ends} are the conditions (6.1) of \cite{BBCHJM}. As in Section~7 there, Theorem~3.2 of \cite{BBCHJM} applies to every pair $(H_i,E_i)$, since $d\ge CL^{13}/\log L$, $D=\Theta(d/L)$ and $\sigma=\Theta(L^{-2})$. It says that for every perfect matching $J$ on $E_i$, the graph $H_i+J$ has a Hamilton cycle through all edges of $J$. By Lemma~3.8 of \cite{BBCHJM}, $G$ has a Hamilton cycle.
+\end{proof}
+
+\section{The proof in Lean}\label{sec:lean}
+
+The statement in Lean uses the definitions of Mathlib:
+{\small
+\begin{verbatim}
+theorem vertex_transitive_hamiltonian :
+    ∃ C : ℝ, 0 < C ∧ ∀ (V : Type) [Fintype V] [DecidableEq V]
+      (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ),
+      G.Connected → (∀ x y, ∃ φ : G ≃g G, φ x = y) →
+      G.IsRegularOfDegree d →
+      C * Real.log (Fintype.card V) ^ 33 ≤ d → G.IsHamiltonian
+\end{verbatim}}
+\noindent The proof uses only the three standard axioms of Lean. It gives $C=2^{474}\cdot4^{33}$, so the theorem says nothing about graphs of moderate size. None of the Lean files of \cite{BBCHJM} are used.
+
+The Lean proof keeps the plan above but changes four steps. Each change makes the argument easier to check and costs powers of $\log n$.
+
+\emph{Allocation.} A vertex $v$ goes to part $i$ with probability $x_{v,i}$, independently of the other vertices. No set $W$ is needed, and the two sides of a part may have different sizes.
+
+\emph{Joining edges.} A node asks for as many extra arcs as its two levels differ in size. The joining edges of Sections~\ref{sec:random} and~\ref{sec:connect} repair these differences. For a set $Y$ of nodes, the total difference is small compared with the number of bad vertices, and that holds for all $Y$ at once by a sum over cuts as in~\eqref{eq:sum}.
+
+\emph{Parts.} The edge $uv$ of $F_i$ is kept inside part $i$ with probability proportional to $w_{i,uv}/(x_{u,i}x_{v,i})$. Then the part is nearly regular. Its adjacency matrix is close to a random piece of the matrix with entries $w_{i,uv}/\sqrt{x_{u,i}x_{v,i}}$, which has a spectral gap by Lemma~\ref{lem:template}(d).
+
+\emph{Inside the parts.} Theorem~3.2 of \cite{BBCHJM} is replaced by a theorem on nearly regular bipartite expanders. It says that the part has a spanning set of disjoint paths with prescribed ends. We proved it in Lean earlier, with the methods credited in \cite{E30}.
+
+All random choices are made with independent signs, in about $2\log_2n$ halvings.
+
+\section{Limits of this method}
+
+The exponent $13$ comes from the argument inside the parts, as in \cite{BBCHJM}. Connecting the parts needs less. The random choices here require about $\log n$ neighbours at every vertex. This limits our argument, not the known degree range. The results of \cite{LaxVT,MZVT} cover all sufficiently large degrees, even if fixed as $n$ grows. They do not settle the Hamilton-path question for every smaller degree.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{BBCHJM} D.~Brada\v{c}, M.~Buci\'c, M.~Christoph, Z.~Hunter, O.~Janzer and A.~M\"uyesser, Hamilton cycles in Cayley graphs of polylogarithmic degree, research draft, 25 September 2026. Draft and Lean proof directed by S.~Zhang: \href{https://github.com/PalomarArchive/ShengtongZhang-alt--lovasz-opus--32b678aa320e}{Palomar Archive}.
+\bibitem{VTann} D.~Brada\v{c}, M.~Buci\'c, M.~Christoph, Z.~Hunter, O.~Janzer, A.~M\"uyesser and B.~Sudakov, Hamilton cycles in vertex transitive graphs of polylogarithmic degree, in preparation. \href{https://sites.google.com/view/matija-bucic/research}{Announcement}.
+\bibitem{LaxVT} M.~Buci\'c, Hamilton cycles in vertex-transitive graphs of large degree, \href{https://laxarchive.org/lax-983985/index.html}{Lax Lean Archive, lax-983985}, 19 December 2026. \href{https://github.com/mbucic4/hamilton-cycles-lax/blob/4bf40357f5bed782fe7aba216fce86cff2e90601/proofs/Lax983985Proofs/Results.lean}{Lean source, theorem \texttt{direct}}.
+\bibitem{MZVT} J.~Ma and Z.~Zhao, Hamilton cycles in vertex-transitive graphs, \href{https://hexagonmath.org/2612.05935v2}{Hexagon 2612.05935v2}, December 2026.
+\bibitem{BDMP} B.~Bedert, N.~Dragani\'c, A.~M\"uyesser and M.~Pavez-Sign\'e, The Lov\'asz conjecture holds for moderately dense Cayley graphs, \href{https://arxiv.org/abs/2603.08675}{arXiv:2603.08675}, 2026.
+\bibitem{CHM} D.~Christofides, J.~Hladk\'y and A.~M\'ath\'e, Hamilton cycles in dense vertex-transitive graphs, \emph{J. Combin. Theory Ser. B} 109 (2014), 34--72, \href{https://arxiv.org/abs/1008.2193}{arXiv:1008.2193}.
+\bibitem{CHS26} M.~Christoph, Z.~Hunter and B.~Sudakov, Thinning and sprinkling: from robust sampling to almost Hamiltonicity, \href{https://arxiv.org/abs/2609.30165}{arXiv:2609.30165}, 2026.
+\bibitem{E30} J.~Eames, Hamilton cycles in graphs whose edges are alike, Moore 57 working paper 30, 2027.
+\bibitem{Lov} L.~Lov\'asz, Problem 11, in \emph{Combinatorial structures and their applications}, Gordon and Breach, 1970, p.~497.
+\bibitem{MZ} J.~Ma and Z.~Zhao, Linear circumference in vertex-transitive graphs, \href{https://arxiv.org/abs/2610.02053}{arXiv:2610.02053}, 2026.
+\bibitem{Mad} W.~Mader, \"Uber den Zusammenhang symmetrischer Graphen, \emph{Arch. Math. (Basel)} 21 (1970), 331--336.
+\bibitem{Wat} M.~E. Watkins, Connectivity of transitive graphs, \emph{J. Combin. Theory} 8 (1970), 23--29.
+\end{thebibliography}
+\end{document}
