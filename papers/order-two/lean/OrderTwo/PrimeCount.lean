@@ -130,28 +130,34 @@ theorem exists_reps (h0 : ∀ v, s 0 v = v) (ha : ∀ i j v, s (i + j) v = s i (
   · obtain ⟨i, hi⟩ := out v
     exact ⟨(i, ⟨_, mem_image_of_mem _ (mem_univ _)⟩), hi⟩
 
-/-- **The key lemma.** A finite abelian `p`-group acts freely; `M` is an invariant integer matrix with
-two integer eigenvalues that differ mod `p`. Then `M` has trace zero along every nonidentity element. -/
-theorem trace_zero {p : ℕ} [hp : Fact p.Prime] {c : ℕ} (hc : Fintype.card H = p ^ c)
+/-- **The key lemma.** A finite abelian group acts freely; `M` is an invariant integer matrix with
+two integer eigenvalues that differ mod `p`. Then `M` has trace zero along every element whose order
+is divisible by `p` (stated as `e • i ≠ 0`, where the group has `p ^ c * e` elements). -/
+theorem trace_zero_gen {p : ℕ} [hp : Fact p.Prime] {c e : ℕ} (hc : Fintype.card H = p ^ c * e)
     (h0 : ∀ v, s 0 v = v) (ha : ∀ i j v, s (i + j) v = s i (s j v))
     (hf : ∀ i v, s i v = v → i = 0) (M : Matrix V V ℤ) (hM : ∀ i x y, M (s i x) (s i y) = M x y)
     (a b : ℤ) (hab : ¬ (p : ℤ) ∣ a - b) (h : M * M + (a * b) • 1 = (a + b) • M)
-    (i : H) (hi : i ≠ 0) : ∑ v, M v (s i v) = 0 := by
+    (i : H) (hi : e • i ≠ 0) : ∑ v, M v (s i v) = 0 := by
   classical
   obtain ⟨R, hR⟩ := exists_reps h0 ha hf
   have hsum : ∀ g : V → ℂ, ∑ v, g v = ∑ x : R, ∑ j, g (s j x) := fun g => by
     rw [← Equiv.sum_comp (Equiv.ofBijective _ hR), Fintype.sum_prod_type, sum_comm]; rfl
   obtain ⟨F, _, _, ⟨f⟩⟩ := exists_reduction p
-  have hroot : ∀ (ψ : AddChar H ℂ) j, ψ j ^ (p ^ c) = 1 := fun ψ j => by
+  have hroot : ∀ (ψ : AddChar H ℂ) j, ψ j ^ (p ^ c * e) = 1 := fun ψ j => by
     rw [← AddChar.map_nsmul_eq_pow, ← hc, card_nsmul_eq_zero, AddChar.map_zero_eq_one]
   have hint : ∀ (ψ : AddChar H ℂ) j, IsIntegral ℤ (ψ j) := fun ψ j =>
-    IsIntegral.of_pow (pow_pos hp.1.pos c) (by rw [hroot]; exact isIntegral_one)
+    IsIntegral.of_pow (hc ▸ Fintype.card_pos) (by rw [hroot]; exact isIntegral_one)
   let w (ψ : AddChar H ℂ) (j : H) : S := ⟨ψ j, hint ψ j⟩
-  have hw : ∀ ψ j, f (w ψ j) = 1 := fun ψ j => by
-    have h1 : w ψ j ^ (p ^ c) = 1 := Subtype.ext (by simpa using hroot ψ j)
-    have h2 : (f (w ψ j) - 1) ^ (p ^ c) = 0 := by
+  have hw : ∀ ψ j, f (w (e • ψ) j) = 1 := fun ψ j => by
+    have h1 : w (e • ψ) j ^ (p ^ c) = 1 := Subtype.ext (by
+      have := hroot ψ j
+      rw [mul_comm, pow_mul] at this
+      simpa [w, AddChar.nsmul_apply] using this)
+    have h2 : (f (w (e • ψ) j) - 1) ^ (p ^ c) = 0 := by
       rw [sub_pow_char_pow, ← map_pow, h1]; simp
     exact sub_eq_zero.1 (pow_eq_zero_iff (pow_pos hp.1.pos c).ne' |>.1 h2)
+  have hww : ∀ φ ψ j, w (φ + ψ) j = w φ j * w ψ j := fun φ ψ j => Subtype.ext (by
+    simp [w, AddChar.add_apply])
   let N (ψ : AddChar H ℂ) : Matrix R R S := fun x y => ∑ j, w ψ j * (M x (s j y) : S)
   have hN : ∀ ψ x y, (N ψ).map (algebraMap S ℂ) x y = ∑ j, ψ j * (M x (s j y) : ℂ) := fun ψ x y => by
     change algebraMap S ℂ (∑ j, w ψ j * (M x (s j y) : S)) = _
@@ -194,25 +200,34 @@ theorem trace_zero {p : ℕ} [hp : Fact p.Prime] {c : ℕ} (hc : Fintype.card H 
     simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at this
     push_cast at this
     linear_combination ψ l * this
-  have red : ∀ ψ, (N ψ).map f = (N 0).map f := fun ψ => by
+  have red : ∀ φ ψ, (N (φ + e • ψ)).map f = (N φ).map f := fun φ ψ => by
     ext x y
-    change f (∑ j, w ψ j * (M x (s j y) : S)) = f (∑ j, w 0 j * (M x (s j y) : S))
-    simp only [map_sum, map_mul, hw]
+    change f (∑ j, w (φ + e • ψ) j * (M x (s j y) : S)) = f (∑ j, w φ j * (M x (s j y) : S))
+    simp only [map_sum, map_mul, hww, hw, mul_one]
   let T (j : H) : ℂ := ∑ x : R, (M x (s j x) : ℂ)
-  have tr : ∀ ψ : AddChar H ℂ, ∑ j, ψ j * T j = ∑ j, T j := fun ψ => by
-    have e : ∀ ψ : AddChar H ℂ, ((N ψ).map (algebraMap S ℂ)).trace = ∑ j, ψ j * T j := fun ψ => by
+  have tr : ∀ φ ψ : AddChar H ℂ, ∑ j, (φ + e • ψ) j * T j = ∑ j, φ j * T j := fun φ ψ => by
+    have e0 : ∀ ψ : AddChar H ℂ, ((N ψ).map (algebraMap S ℂ)).trace = ∑ j, ψ j * T j := fun ψ => by
       simp only [Matrix.trace, Matrix.diag, hN, T, mul_sum]; rw [sum_comm]
-    have := trace_eq f (N ψ) (N 0) a b hab (quad ψ) (quad 0) (red ψ)
-    rw [e, e] at this; simpa using this
+    have := trace_eq f (N (φ + e • ψ)) (N φ) a b hab (quad _) (quad _) (red φ ψ)
+    rwa [e0, e0] at this
   have hT : T i = 0 := by
-    have h1 : ∑ ψ : AddChar H ℂ, ψ (-i) * ∑ j, ψ j * T j = ∑ ψ : AddChar H ℂ, ψ (-i) * ∑ j, T j :=
-      sum_congr rfl fun ψ _ => by rw [tr]
-    rw [← sum_mul, AddChar.sum_apply_eq_ite, ite_eq_right (neg_ne_zero.2 hi), zero_mul] at h1
-    simp_rw [mul_sum, ← mul_assoc, ← AddChar.map_add_eq_mul] at h1
-    rw [sum_comm] at h1
-    simp_rw [← sum_mul, AddChar.sum_apply_eq_ite, neg_add_eq_zero, ite_mul, zero_mul] at h1
-    rw [sum_ite_eq] at h1
-    simpa using h1
+    have inv : ∑ φ : AddChar H ℂ, φ (-i) * ∑ j, φ j * T j = Fintype.card H * T i := by
+      simp_rw [mul_sum, ← mul_assoc, ← AddChar.map_add_eq_mul]
+      rw [sum_comm]
+      simp_rw [← sum_mul, AddChar.sum_apply_eq_ite, neg_add_eq_zero, ite_mul, zero_mul]
+      rw [sum_ite_eq]; simp
+    obtain ⟨ψ, hψ⟩ := AddChar.exists_apply_ne_zero.2 (neg_ne_zero.2 hi)
+    have h1 : ∑ φ : AddChar H ℂ, φ (-i) * ∑ j, φ j * T j =
+        ψ (-(e • i)) * ∑ φ : AddChar H ℂ, φ (-i) * ∑ j, φ j * T j := by
+      conv_lhs => rw [← Equiv.sum_comp (Equiv.addRight (e • ψ))]
+      rw [mul_sum]
+      refine sum_congr rfl fun φ _ => ?_
+      simp only [Equiv.coe_addRight]
+      rw [tr, AddChar.add_apply, AddChar.nsmul_apply, ← AddChar.map_nsmul_eq_pow, smul_neg]
+      ring
+    have h3 : (1 - ψ (-(e • i))) * (Fintype.card H * T i) = 0 := by rw [← inv]; linear_combination h1
+    have h4 : (Fintype.card H : ℂ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+    exact ((mul_eq_zero.1 ((mul_eq_zero.1 h3).resolve_left (sub_ne_zero.2 (Ne.symm hψ)))).resolve_left h4)
   have h2 : ((∑ v, M v (s i v) : ℤ) : ℂ) = Fintype.card H * T i := by
     push_cast
     rw [hsum, sum_comm]
@@ -222,16 +237,24 @@ theorem trace_zero {p : ℕ} [hp : Fact p.Prime] {c : ℕ} (hc : Fintype.card H 
   rw [hT, mul_zero] at h2
   exact_mod_cast h2
 
+/-- The same for a finite abelian `p`-group and every nonidentity element. -/
+theorem trace_zero {p : ℕ} [hp : Fact p.Prime] {c : ℕ} (hc : Fintype.card H = p ^ c)
+    (h0 : ∀ v, s 0 v = v) (ha : ∀ i j v, s (i + j) v = s i (s j v))
+    (hf : ∀ i v, s i v = v → i = 0) (M : Matrix V V ℤ) (hM : ∀ i x y, M (s i x) (s i y) = M x y)
+    (a b : ℤ) (hab : ¬ (p : ℤ) ∣ a - b) (h : M * M + (a * b) • 1 = (a + b) • M)
+    (i : H) (hi : i ≠ 0) : ∑ v, M v (s i v) = 0 :=
+  trace_zero_gen (e := 1) (by rw [hc, mul_one]) h0 ha hf M hM a b hab h i (by rwa [one_smul])
+
 /-- **Vertices adjacent to their image.** In a strongly regular graph with integer eigenvalues
-`r`, `t`, let a finite abelian `p`-group act with no fixed vertices, where `p` divides neither
-`r - t` nor `k - t`. Then each element other than the identity sends exactly `k - r` vertices to
+`r`, `t`, let a finite abelian group act with no fixed vertices, where the prime `p` divides neither
+`r - t` nor `k - t`. Then each element of order divisible by `p` sends exactly `k - r` vertices to
 neighbours. -/
 theorem count (G : SimpleGraph V) [DecidableRel G.Adj] {n k l m : ℕ} (h : G.IsSRGWith n k l m)
     (hn : 0 < n) {r t : ℤ} (hs : r + t = (l : ℤ) - m) (hpr : r * t = (m : ℤ) - k)
-    {p : ℕ} [hp : Fact p.Prime] {c : ℕ} (hc : Fintype.card H = p ^ c)
+    {p : ℕ} [hp : Fact p.Prime] {c e : ℕ} (hc : Fintype.card H = p ^ c * e)
     (h0 : ∀ v, s 0 v = v) (ha : ∀ i j v, s (i + j) v = s i (s j v))
     (hf : ∀ i v, s i v = v → i = 0) (hG : ∀ i x y, G.Adj (s i x) (s i y) ↔ G.Adj x y)
-    (h1 : ¬ (p : ℤ) ∣ r - t) (h2 : ¬ (p : ℤ) ∣ k - t) {i : H} (hi : i ≠ 0) :
+    (h1 : ¬ (p : ℤ) ∣ r - t) (h2 : ¬ (p : ℤ) ∣ k - t) {i : H} (hi : e • i ≠ 0) :
     ∑ v, ad G v (s i v) = k - r := by
   have row := srg_row h
   have col : ∀ y, ∑ z, ad G z y = k := fun y => by
@@ -256,16 +279,16 @@ theorem count (G : SimpleGraph V) [DecidableRel G.Adj] {n k l m : ℕ} (h : G.Is
     rw [e1, ← hs, show (k : ℤ) - m = -(r * t) by linarith]
     split_ifs <;> rw [hq] <;> ring
   have hpp : Prime (p : ℤ) := Nat.prime_iff_prime_int.1 hp.1
-  have key := trace_zero hc h0 ha hf M (fun i x y => by simp only [M, hinv]) (q * r) (q * t)
+  have key := trace_zero_gen hc h0 ha hf M (fun i x y => by simp only [M, hinv]) (q * r) (q * t)
     (fun hd => by
       rw [← mul_sub] at hd
       rcases hpp.dvd_or_dvd hd with e | e
       · exact h2 e
       · exact h1 e) hM i hi
-  have e : ∑ v, M v (s i v) = q * ∑ v, ad G v (s i v) - n * m := by
+  have e3 : ∑ v, M v (s i v) = q * ∑ v, ad G v (s i v) - n * m := by
     simp only [M]
     rw [Finset.sum_sub_distrib, Finset.mul_sum]; simp [h.card]
-  rw [e, hpar, ← mul_sub] at key
+  rw [e3, hpar, ← mul_sub] at key
   have hq0 : q ≠ 0 := fun e => h2 (by rw [e]; exact dvd_zero _)
   linarith [(mul_eq_zero.1 key).resolve_left hq0]
 
@@ -275,41 +298,59 @@ end action
 section pds
 variable {K : Type*} [Group K] [Fintype K] [DecidableEq K]
 
-/-- **Conjugates in the difference set.** If `h` has order `p`, and `p` divides neither `r - t` nor
+/-- **Conjugates in the difference set.** If the prime `p` divides the order of `h`, and `p` divides neither `r - t` nor
 `k - t`, then `x h x⁻¹ ∈ D` for exactly `k - r` elements `x`. -/
-theorem pds_count {D : Finset K} {k l m : ℕ} (hD : IsPDS D k l m) {r t : ℤ}
+theorem pds_count_gen {D : Finset K} {k l m : ℕ} (hD : IsPDS D k l m) {r t : ℤ}
     (hs : r + t = (l : ℤ) - m) (hpr : r * t = (m : ℤ) - k) {p : ℕ} [hp : Fact p.Prime]
-    (h1 : ¬ (p : ℤ) ∣ r - t) (h2 : ¬ (p : ℤ) ∣ k - t) {g : K} (hg : orderOf g = p) :
+    (h1 : ¬ (p : ℤ) ∣ r - t) (h2 : ¬ (p : ℤ) ∣ k - t) {g : K} (hg : p ∣ orderOf g) :
     (#{x : K | x * g * x⁻¹ ∈ D} : ℤ) = k - r := by
-  have : NeZero p := ⟨hp.1.ne_zero⟩
-  have hgp : ∀ j : ℕ, g ^ (j % p) = g ^ j := fun j => by rw [← hg, pow_mod_orderOf]
-  have hg1 : (1 : ZMod p) ≠ 0 := one_ne_zero
-  have := count (cayley D hD.one hD.inv) hD.srg Fintype.card_pos hs hpr (H := ZMod p) (c := 1)
-    (s := fun i x => x * g ^ (-i).val) (by rw [ZMod.card, pow_one]) (fun v => by simp)
+  have : NeZero (orderOf g) := ⟨(orderOf_pos g).ne'⟩
+  have hgp : ∀ j : ℕ, g ^ (j % orderOf g) = g ^ j := fun j => pow_mod_orderOf g j
+  obtain ⟨e, he⟩ := hg
+  have hg1 : e • (1 : ZMod (orderOf g)) ≠ 0 := fun h => by
+    rw [nsmul_one, ZMod.natCast_eq_zero_iff] at h
+    have h0 := orderOf_pos g
+    have h3 : 0 < e := Nat.pos_of_ne_zero fun h => by rw [he, h] at h0; simp at h0
+    have := Nat.le_of_dvd h3 h
+    have := hp.1.two_le
+    nlinarith
+  have : Fact (1 < orderOf g) := ⟨by
+    by_contra h
+    exact hg1 (by
+      have h1 : orderOf g = 1 := by have := orderOf_pos g; omega
+      have : Subsingleton (ZMod (orderOf g)) := by rw [h1]; infer_instance
+      exact Subsingleton.elim _ _)⟩
+  have := count (cayley D hD.one hD.inv) hD.srg Fintype.card_pos hs hpr (H := ZMod (orderOf g)) (c := 1) (e := e)
+    (s := fun i x => x * g ^ (-i).val) (by rw [ZMod.card, pow_one, ← he]) (fun v => by simp)
     (fun i j v => by
       rw [mul_assoc, ← pow_add, neg_add, ZMod.val_add, hgp, add_comm])
     (fun i v e => by
       have e1 : g ^ (-i).val = 1 := by simpa using e
       have := orderOf_dvd_of_pow_eq_one e1
-      rw [hg] at this
       have h3 := Nat.eq_zero_of_dvd_of_lt this (ZMod.val_lt _)
       rwa [ZMod.val_eq_zero, neg_eq_zero] at h3)
     (fun i x y => by
       change x * _ * (y * _)⁻¹ ∈ D ↔ x * y⁻¹ ∈ D
-      simp [mul_assoc]) h1 h2 (i := (1 : ZMod p)) hg1
+      simp [mul_assoc]) h1 h2 (i := (1 : ZMod (orderOf g))) hg1
   rw [← this, card_filter]
   push_cast
   refine sum_congr rfl fun x _ => ?_
   unfold ad
   refine if_congr ?_ rfl rfl
-  change _ ↔ x * (x * g ^ (-(1 : ZMod p)).val)⁻¹ ∈ D
-  have e : (g ^ (-(1 : ZMod p)).val)⁻¹ = g := by
+  change _ ↔ x * (x * g ^ (-(1 : ZMod (orderOf g))).val)⁻¹ ∈ D
+  have e : (g ^ (-(1 : ZMod (orderOf g))).val)⁻¹ = g := by
     rw [inv_eq_iff_mul_eq_one]
-    have e1 : ((-(1 : ZMod p)).val + 1) % p = 0 := by
-      have := ZMod.val_add (-(1 : ZMod p)) 1
+    have e1 : ((-(1 : ZMod (orderOf g))).val + 1) % orderOf g = 0 := by
+      have := ZMod.val_add (-(1 : ZMod (orderOf g))) 1
       rw [neg_add_cancel, ZMod.val_zero, ZMod.val_one] at this; exact this.symm
     rw [← pow_succ, ← hgp, e1, pow_zero]
   rw [_root_.mul_inv_rev, e, mul_assoc]
+
+/-- The case of order exactly `p`. -/
+theorem pds_count {D : Finset K} {k l m : ℕ} (hD : IsPDS D k l m) {r t : ℤ}
+    (hs : r + t = (l : ℤ) - m) (hpr : r * t = (m : ℤ) - k) {p : ℕ} [Fact p.Prime]
+    (h1 : ¬ (p : ℤ) ∣ r - t) (h2 : ¬ (p : ℤ) ∣ k - t) {g : K} (hg : orderOf g = p) :
+    (#{x : K | x * g * x⁻¹ ∈ D} : ℤ) = k - r := pds_count_gen hD hs hpr h1 h2 hg.symm.dvd
 
 /-- The centraliser of such an element has order dividing `k - r`. -/
 theorem centralizer_dvd {D : Finset K} {k l m : ℕ} (hD : IsPDS D k l m) {r t : ℤ}
