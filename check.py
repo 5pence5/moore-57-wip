@@ -26,7 +26,10 @@ CHECKS = {
     "obstacles": ("papers/ruling-out/check_obstacles.py",),
     "latin": ("papers/latin-square-parity/check_parity.py",),
     "cycles": ("papers/cycle-lengths/check_deletions.py",),
-    "planes": ("papers/projective-planes/check_planes.py",),
+    "planes": (
+        "papers/projective-planes/check_planes.py",
+        "papers/projective-planes/check_orders.py",
+    ),
     "planar": ("papers/planar-planes/check_planar.py",),
     "three": ("papers/three-branches/check_three.py",),
     "distance": ("papers/close-graphs/check_distance.py",),
