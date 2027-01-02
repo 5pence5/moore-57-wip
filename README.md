@@ -41,7 +41,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames 
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38 and 39, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39 and 40, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -68,6 +68,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 37. Distances, cuts and matchings | Three published questions on distance-regular graphs, about telling vertices apart, cutting the graph and extending matchings. Settled for those of diameter three in which being equal or at distance three is an equivalence relation. | [PDF](papers/antipodal/antipodal.pdf) · [Source](papers/antipodal/) · [Lean proof](papers/antipodal/lean/) |
 | 38. Fewer cops on graphs of diameter two | In the game of cops and robbers, how many cops can always catch the robber on a graph with n vertices where any two are at most two steps apart? About 1.213√n are enough, where the bound from 2013 was 1.414√n. The same holds for bipartite graphs of diameter three. | [PDF](papers/fewer-cops/fewer-cops.pdf) · [Source](papers/fewer-cops/) · [Lean proof](papers/fewer-cops/lean/) |
 | 39. Vertex-transitive graphs in Conway's family | Conway asked for a graph on 99 vertices where adjacent vertices have one common neighbour and all others have two. Such graphs can only have 9, 99, 243, 6,273 or 494,019 vertices. Which of them can look the same from every vertex? Only those with 9 or 243. Also settles one open table entry and six sizes of mixed Moore graph. | [PDF](papers/vertex-transitive/vertex-transitive.pdf) · [Source and checks](papers/vertex-transitive/) · [Lean proof of the main steps](papers/vertex-transitive/lean/) |
+| 40. Erased vertices of strongly regular graphs | How many erased vertices can always be restored in only one way, and which larger sets can? One inequality answers the first question for all strongly regular graphs and gives 111 at degree 57. Sets of any size can be restored if no vertex has many neighbours in them. | [PDF](papers/strongly-regular-erased/strongly-regular-erased.pdf) · [Source and checks](papers/strongly-regular-erased/) · [Lean proof](papers/strongly-regular-erased/lean/) |
 
 ## A question to work on
 
