@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 41}
 \fancyhead[R]{\small\sffamily\color{ink}Permutation codes of distance $n-1$}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 2\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -57,12 +57,18 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Let $M(n,n-1)$ be the largest number of permutations of $n$ symbols such that any two agree in at most one position. Bereg and Dukes proved $M(n,n-1)\ge n^{1.0797}$ for large $n$. We show $M(n,n-1)\ge n^{1.1-\varepsilon}$ for every $\varepsilon>0$ and all large $n$. We keep their recursive construction and change two choices: the long side of the design is a prime, and the remainder is sifted only up to the square root of the block size. The number theory needed is the Bombieri--Vinogradov theorem for short intervals of length $x^{\theta}$, $\theta>3/4$ (Huxley and Iwaniec), together with the linear sieve. Given one stated consequence of these two theorems, the whole deduction, with every design and code built explicitly, is checked in Lean.
+Let $M(n,n-1)$ be the largest number of permutations of $n$ symbols such that any two agree in at most one position. Bereg and Dukes proved $M(n,n-1)\ge n^{1.0797}$ for large $n$. We show $M(n,n-1)\ge n^{1.1-\varepsilon}$ for every $\varepsilon>0$ and all large $n$. We keep their recursive construction and change two choices: the long side of the design is a prime, and the remainder is sifted only up to the square root of the block size. The number theory needed is the Bombieri--Vinogradov theorem for short intervals of length $x^{\theta}$, $\theta>3/4$ (Huxley and Iwaniec), together with the linear sieve. Given one stated consequence of these two theorems, the whole deduction, with every design and code built explicitly, is checked in Lean. This is not the best bound: a result of Korsky on orthogonal Latin squares (December 2026), with the recent proof of the generalised Riemann hypothesis for Dirichlet $L$-functions, gives about $n^{1.2}$.
 \end{abstract}
 
 \section{Introduction}
 
-A \emph{permutation code} of length $n$ and distance $d$ is a set of permutations of $n$ symbols, any two of which differ in at least $d$ positions; $M(n,d)$ is the largest size of such a code. For $d=n$ the answer is $n$, and $M(n,n-1)\le n(n-1)$ with equality when $n$ is a prime power. For general $n$ only lower bounds of the form $n^{1+c}$ are known. Mutually orthogonal Latin squares give $M(n,n-1)\ge n\,N(n)$, where $N(n)$ is the number of mutually orthogonal Latin squares of order $n$, and Beth's bound $N(n)\ge n^{1/14.8}$ gives exponent $1.0675$. Bereg and Dukes \cite{BD} introduced idempotent regular codes, joined them along pairwise balanced designs and obtained exponent $1.0797$. We found no later improvement of the exponent.
+A \emph{permutation code} of length $n$ and distance $d$ is a set of permutations of $n$ symbols, any two of which differ in at least $d$ positions; $M(n,d)$ is the largest size of such a code. For $d=n$ the answer is $n$, and $M(n,n-1)\le n(n-1)$ with equality when $n$ is a prime power. For general $n$ only lower bounds of the form $n^{1+c}$ are known. Mutually orthogonal Latin squares give $M(n,n-1)\ge n\,N(n)$, where $N(n)$ is the number of mutually orthogonal Latin squares of order $n$, and Beth's bound $N(n)\ge n^{1/14.8}$ gives exponent $1.0675$. Bereg and Dukes \cite{BD} introduced idempotent regular codes, joined them along pairwise balanced designs and obtained exponent $1.0797$. 
+
+\medskip\noindent\textbf{An earlier, stronger result.} The first version of this note (2 January 2027) said that we had found no later improvement of the exponent. We had missed one. Korsky \cite{Ko} proved in December 2026 that $N(n)\gg n^{1/5}/(\log n)^4$ for all large $n$, assuming the generalised Riemann hypothesis for Dirichlet $L$-functions. Alp\"oge \cite{Al} had released a Lean proof of that hypothesis on 20 November 2026; a shorter version is \cite{Se}. Together with $M(n,n-1)\ge n\,N(n)$ they give
+\[
+M(n,n-1)\gg \frac{n^{6/5}}{(\log n)^4},
+\]
+which is more than Theorem~\ref{thm:main}. We have read the statements of these results, but have not checked Korsky's proof or run the Lean proofs of the hypothesis. What remains of this note is a different method, which does not use the hypothesis.
 
 \begin{theorem}\label{thm:main}
 For every $\varepsilon>0$ and all large $n$ there is a set of at least $n^{1.1-\varepsilon}$ permutations of $\{1,\dots,n\}$ any two of which agree in at most one position.
@@ -157,14 +163,17 @@ The Lean 4 proof in the folder \texttt{lean/} next to this paper (Mathlib, 1{,}3
 \end{remark}
 
 \begin{remark}[where the method stops]
-The exponent is $\delta/(2(1+\delta))$ with $\delta<1/4$. The limit $1/4$ comes from $s>2$, the parity barrier of the linear sieve, and the level $x^{\theta-1/2}$, which is also what the generalised Riemann hypothesis gives for a single modulus; so $1.1$ is the limit of this route even under that hypothesis. Going further needs either Elliott--Halberstam-type information for primes in short intervals, or an $r$-IPC on $m+1$ points with $r$ much larger than $\sqrt m$: with $r\approx m^{\alpha}$ the same argument gives exponent $\alpha\delta/(1+\delta)$ with $\delta<1/(2+4\alpha)$, so $1+1/7$ for $\alpha=1$.
+The exponent is $\delta/(2(1+\delta))$ with $\delta<1/4$. The limit $1/4$ comes from $s>2$, the parity barrier of the linear sieve, and the level $x^{\theta-1/2}$, which is also what the generalised Riemann hypothesis gives for a single modulus; so $1.1$ is the limit of this route even under that hypothesis. Going further on this route needs either Elliott--Halberstam-type information for primes in short intervals, or an $r$-IPC on $m+1$ points with $r$ much larger than $\sqrt m$: with $r\approx m^{\alpha}$ the same argument gives exponent $\alpha\delta/(1+\delta)$ with $\delta<1/(2+4\alpha)$, so $1+1/7$ for $\alpha=1$.
 \end{remark}
 
 \begin{thebibliography}{9}
+\bibitem{Al} L.~Alp\"oge, with Claude, \href{https://alpo.ge/remark.pdf}{Remark announcing a proof of the generalised Riemann hypothesis for Dirichlet $L$-functions}, with a Lean proof, 2026.
 \bibitem{BD} S.~Bereg and P.~Dukes, \href{https://arxiv.org/abs/1902.04153}{A lower bound on permutation codes of distance $n-1$}, \emph{Des. Codes Cryptogr.} 88 (2020), 63--72.
 \bibitem{FI} J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, AMS Colloquium Publications 57, 2010.
 \bibitem{HI} M.~N. Huxley and H.~Iwaniec, Bombieri's theorem in short intervals, \emph{Mathematika} 22 (1975), 188--194.
 \bibitem{Iw} H.~Iwaniec, Rosser's sieve, \emph{Acta Arith.} 36 (1980), 171--202.
+\bibitem{Ko} S.~Korsky, \href{https://hexagonmath.org/2612.00072}{Mutually orthogonal Latin squares under GRH}, preprint, 2026.
 \bibitem{PPS} A.~Perelli, J.~Pintz and S.~Salerno, \href{http://www.numdam.org/item?id=ASNSP_1984_4_11_4_529_0}{Bombieri's theorem in short intervals}, \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (4) 11 (1984), 529--539.
+\bibitem{Se} L.~Sernau and others, \href{https://github.com/lsernau/grh-lean}{GRH for Dirichlet $L$-functions, in Lean 4}, 2026.
 \end{thebibliography}
 \end{document}
