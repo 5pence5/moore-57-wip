@@ -57,7 +57,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-It is not known whether there is a strongly regular graph with parameters $(400,21,2,1)$. We prove that such a graph has no automorphism of order two. So its automorphism group has odd order, and the graph is not vertex-transitive. The proof is a short count of fixed points, and it has been checked in the proof assistant Lean. We have not settled whether the result is already known.
+It is not known whether there is a strongly regular graph with parameters $(400,21,2,1)$. We prove that such a graph has no automorphism of order two. So its automorphism group has odd order, and the graph is not vertex-transitive. More generally, let $\lambda\ge2$ be even. A strongly regular graph with parameters $(n,k,\lambda,1)$ has no automorphism of order two unless $k-\lambda-1$ is a perfect square. The proofs count fixed vertices, and they have been checked in the proof assistant Lean. We have not settled whether these results are already known.
 \end{abstract}
 
 \section{Introduction}
@@ -76,7 +76,32 @@ Its automorphism group has odd order, and it is not vertex-transitive.
 A group of even order has an element of order two. If the group were transitive on the vertices, its order would be divisible by $400$.
 \end{proof}
 
-\emph{Earlier work.} Belousov and Makhnev \cite{BM06} study automorphisms of prime order of strongly regular graphs with $\mu=1$ and $\lambda=3$. They show that a graph with parameters $(3905,64,3,1)$ is not vertex-transitive. We know that paper only from its summary in zbMATH. We could not read its sequel \cite{Bel07}, which may treat $\lambda=2$. So we make no claim that Theorem~\ref{thm:main} is new. For Moore graphs of degree $57$ the corresponding result is due to Ishida \cite{Ish26}.
+The second theorem covers other parameters. Its condition can be checked by hand: for $(400,21,2,1)$ the number is $21-2-1=18$.
+
+\begin{theorem}\label{thm:gen}
+Let $G$ be a strongly regular graph with parameters $(n,k,\lambda,1)$, where $\lambda\geq2$ is even. If $k-\lambda-1$ is not a perfect square, then $G$ has no automorphism of order two. Its automorphism group has odd order, $n$ is even, and $G$ is not vertex-transitive.
+\end{theorem}
+
+Table~\ref{tab:sets} lists all parameters $(n,k,\lambda,1)$ with $\lambda\ge2$ even and $n\leq 3\,000\,000$ that pass the following known conditions. The eigenvalues and their multiplicities are integers, the numbers of lines in Section~\ref{sec:gen} are integers, and $k\geq(\lambda+1)(\lambda+2)$, which Bagchi \cite{Bag06} proved to be necessary. We found the table with a short computer search, which is supplied with this paper. In no row is $k-\lambda-1$ a square. So none of these parameters belongs to a vertex-transitive graph. We do not know whether any of these graphs exists.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrr@{\qquad\qquad}rrrr}
+\toprule
+$n$ & $k$ & $\lambda$ & $k-\lambda-1$ & $n$ & $k$ & $\lambda$ & $k-\lambda-1$\\
+\midrule
+$400$ & $21$ & $2$ & $18$ & $535\,800$ & $737$ & $10$ & $726$\\
+$23\,406$ & $155$ & $4$ & $150$ & $567\,006$ & $755$ & $4$ & $750$\\
+$241\,066$ & $495$ & $8$ & $486$ & $2\,125\,740$ & $1463$ & $10$ & $1452$\\
+$350\,456$ & $595$ & $6$ & $588$ & $2\,640\,610$ & $1629$ & $8$ & $1620$\\
+\bottomrule
+\end{tabular}
+\caption{The parameters $(n,k,\lambda,1)$ with $\lambda\ge2$ even and $n\le3\,000\,000$ that pass the known conditions.}\label{tab:sets}
+\end{table}
+
+Theorem~\ref{thm:main} is a special case of Theorem~\ref{thm:gen}. We prove it first, because for $400$ vertices there is a shorter argument without eigenvalues.
+
+\emph{Earlier work.} Belousov and Makhnev \cite{BM06} study automorphisms of prime order of strongly regular graphs with $\mu=1$ and $\lambda=3$. They show that a graph with parameters $(3905,64,3,1)$ is not vertex-transitive. We know that paper only from its summary in zbMATH. We could not read its sequel \cite{Bel07}, which may treat $\lambda=2$. So we make no claim that Theorems~\ref{thm:main} and~\ref{thm:gen} are new. For Moore graphs of degree $57$ the corresponding result is due to Ishida \cite{Ish26}.
 
 \section{Lines and grids}
 
@@ -161,12 +186,114 @@ Every term on the right is $0$ or $8$. But $8$ does not divide $324$.
 The last step says that a Latin square of order $18$ has no symmetry of order two that moves every row, every column and every symbol. Here the rows, columns and symbols are $L_a$, $L_b$ and $L_c$. The same count works for every order that is $2$ modulo $4$.
 \end{remark}
 
+\section{Proof of Theorem~\ref{thm:gen}}\label{sec:gen}
+
+Let $G$ be as in Theorem~\ref{thm:gen}, and put $T=k-\lambda-1$. As in Section~2, the vertices $a$ and $b$ and the common neighbours of two adjacent vertices $a,b$ form a clique of $\lambda+2$ vertices, which we call a \emph{line}. Each vertex lies on $k/(\lambda+1)$ lines. So $\lambda+1$ divides $k$, and therefore $T$. With the same notation, $|L_a|=T$, and Lemma~\ref{lem:grid} holds with $|Z_\ell|=T^2$. Counting the vertices from one of them gives $n=1+k+kT$.
+
+\begin{lemma}\label{lem:int}
+There is an integer $b\geq1$ such that the eigenvalues of $G$ other than $k$ are $b+\lambda$ and $-(b+1)$, and $T=b(b+1+\lambda)$. Moreover $T$ and $n$ are even and $k$ is odd.
+\end{lemma}
+
+\begin{proof}
+The adjacency matrix satisfies $A^2=(\lambda-1)A+(k-1)I+J$, where $J$ is the all-ones matrix. So the eigenvalues other than $k$, which is simple, are the roots of $x^2-(\lambda-1)x-(k-1)$. If they were not rational, they would have the same multiplicity $(n-1)/2$, and the trace of $A$ would be $k+\frac{n-1}2(\lambda-1)>0$. So they are integers. Their sum is $\lambda-1$ and their product is $-(k-1)<0$. Write the negative one as $-(b+1)$. Then the other is $b+\lambda$, and $k-1=(b+1)(b+\lambda)$, so $T=b(b+1+\lambda)$. Since $T$ is not a square, $b\neq0$. As $\lambda$ is even, $T=b(b+1)+b\lambda$ is even. Then $k=T+\lambda+1$ is odd and $n=1+k+kT$ is even.
+\end{proof}
+
+Since $n$ is even, the statements about the group follow as in Corollary~\ref{cor:odd}, once we know that there is no automorphism of order two. Suppose $\tau$ is one, and let $F$, $f$ and $d_v$ be as before. For a fixed vertex $v$ on a line $\ell$ let $A_\ell(v)=|F\cap L_v|$ be its number of fixed neighbours off $\ell$. We use the following facts, which are proved as in Section~3.
+\begin{enumerate}
+\item[(a)] If $\tau$ exchanges two vertices of a line $\ell$, then $|F\cap Z_\ell|=T$.
+\item[(b)] If $a,b$ are distinct fixed vertices of a line $\ell$, then $|F\cap Z_\ell|=A_\ell(a)A_\ell(b)$.
+\item[(c)] If $p,q$ are nonadjacent fixed vertices with common neighbour $w$, then $w$ is fixed and $A_{pw}(p)=A_{qw}(q)$.
+\end{enumerate}
+Here $pw$ is the line through $p$ and $w$.
+
+\begin{lemma}\label{lem:full}
+If two vertices of a line are fixed, then all its vertices are.
+\end{lemma}
+
+\begin{proof}
+Let $a,b$ be distinct fixed vertices of a line $\ell$, and suppose that $\ell$ has a vertex that is not fixed. By (a) and (b), $A_\ell(a)A_\ell(b)=T$. If a third vertex $c$ of $\ell$ were fixed, the same would hold for the pairs $a,c$ and $b,c$. Then $A_\ell(a)=A_\ell(b)$, and $T$ would be a square. So $a$ and $b$ are the only fixed vertices of $\ell$.
+
+\emph{Every other line $m$ through $a$ contains at most one further fixed vertex.} Suppose it contains two, $z$ and $c$. By what we have just shown, all vertices of $m$ are fixed. Put $g=A_\ell(b)$, which is not zero. Neither $z$ nor $c$ is adjacent to $b$, so $A_m(z)=A_m(c)=g$ by (c). By (b), $|F\cap Z_m|=g^2=g\,A_m(a)$, so $A_m(a)=g$. We count the fixed neighbours of $a$ from $\ell$ and from $m$ and get $1+A_\ell(a)=(\lambda+1)+g$. Hence $T=A_\ell(a)A_\ell(b)=g(g+\lambda)$. But by Lemma~\ref{lem:int}
+\[
+b_0(b_0+\lambda)<T<(b_0+1)(b_0+1+\lambda),
+\]
+where $b_0$ is the integer called $b$ there. So no such $g$ exists.
+
+The same holds for $b$ in place of $a$. Since $T\ne0$, there are fixed vertices $z\in L_a$ and $y\in L_b$. As in the proof of Lemma~\ref{lem:grid} they are not adjacent. Let $w$ be their common neighbour, which is fixed. The line $az$ has exactly two fixed vertices, so what we proved for $\ell$ and $a$ also holds for $az$ and $z$, and the line $zw$ has exactly two fixed vertices. Counting the fixed neighbours of $z$ from both lines gives $A_{zw}(z)=A_{az}(z)$, and this is $A_\ell(b)$ by (c). In the same way $A_{yw}(y)=A_{by}(y)=A_\ell(a)$. By (c) for $z$ and $y$, $A_\ell(a)=A_\ell(b)$. So $T$ is a square, a contradiction.
+\end{proof}
+
+So $\lambda+1$ divides $d_v$ for every $v\in F$. Lemma~\ref{lem:shape} and its proof remain valid, with $f=1+d+d(d-\lambda-1)$ when all $d_v$ are equal to $d$.
+
+\begin{lemma}\label{lem:twoshapes}
+No vertex is adjacent to its image, and $F$ has one of the following forms.
+\begin{enumerate}
+\item[(i)] $F$ consists of a vertex $w$ and its $k$ neighbours.
+\item[(ii)] The graph induced on $F$ is strongly regular with parameters $(f,d,\lambda,1)$, where $d=\lambda+1+b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $u$ is adjacent to $\tau(u)$, and let $\ell$ be their line. By Lemma~\ref{lem:full} it has at most one fixed vertex. It has $\lambda+2$ vertices, an even number, and those not fixed come in pairs. So it has none. As in Lemma~\ref{lem:nonadj}, $F\subseteq Z_\ell$ and $f=T$ by (a), so $\lambda+1$ divides $f$. But in both cases of Lemma~\ref{lem:shape}, $f\equiv1\pmod{\lambda+1}$, a contradiction.
+
+As in Lemma~\ref{lem:star}, every vertex that is not fixed has exactly one fixed neighbour, so $\sum_{v\in F}(k-d_v)=n-f$, and $F\neq\emptyset$. If some $w\in F$ is adjacent to all other vertices of $F$, then $d_v=\lambda+1$ for the others. The equation becomes $k+1+(f-1)T=n=1+k+kT$, and $f=k+1$. This is (i).
+
+Otherwise all $d_v$ are equal to one number $d$. If $d=0$, then $f=1$ and $n=k+1$, which is false. So $d=\lambda+1+c$ with $c\geq0$, $f=1+d+dc$ and $f(k+1-d)=n$. Substituting $k=\lambda+1+T$ and $n=1+k+kT$ we get
+\[
+(T-c)\bigl(T-c(c+1+\lambda)\bigr)=0 .
+\]
+If $T=c$, then $d=k$ and $f=n$, and $\tau$ is the identity. So $c(c+1+\lambda)=T=b(b+1+\lambda)$, and $c=b$. Two adjacent vertices of $F$ have all their common neighbours in $F$ by Lemma~\ref{lem:full}, and two nonadjacent ones have their common neighbour in $F$. This is (ii).
+\end{proof}
+
+\begin{lemma}\label{lem:mod2}
+Let $H$ be a strongly regular graph of odd degree $k'$ whose other eigenvalues are an odd integer $o$ and an even integer $e$. Let $\sigma$ be an automorphism of $H$ with $\sigma^2=1$ that maps no vertex to a neighbour, and let $B$ be the adjacency matrix of the graph on its $f$ fixed vertices. Then there are $i,j\geq0$ with $i+j=f$ such that the characteristic polynomial of $B$ is $(x+1)^ix^j$ modulo~$2$, and
+\begin{equation}\label{eq:mod2}
+k'+o\,(i-1)+e\,j=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\chi^+$ and $\chi^-$ be the characteristic polynomials of the adjacency matrix on the vectors that $\sigma$ fixes and on those it negates. Take the fixed vertices and the sums $u+\sigma(u)$ as a basis of the first space, and the differences $u-\sigma(u)$ as a basis of the second. A fixed vertex is adjacent to both or neither of $u,\sigma(u)$. So modulo~$2$ the matrix on the first space is block triangular, with diagonal blocks $B$ and a matrix that is congruent to the one on the second space. Hence $\chi^+\equiv\chi_B\,\chi^-\pmod2$. The eigenvector for $k'$ is in the first space, so $\chi^+=(x-k')(x-o)^{p}(x-e)^{q}$ and $\chi^-=(x-o)^{p'}(x-e)^{q'}$. Therefore $\chi_B\equiv(x+1)^ix^j$ with $i=1+p-p'$ and $j=q-q'$. The trace of $\sigma$ times the adjacency matrix is the number of vertices adjacent to their image, which is $0$. It is also $k'+o(p-p')+e(q-q')$.
+\end{proof}
+
+Exactly one of $b+\lambda$ and $-(b+1)$ is odd. We apply Lemma~\ref{lem:mod2} to $G$ and $\tau$. Put $s=\lambda+1\ge3$.
+
+\emph{Case} (i). The graph on $F$ is $w$ joined to $k/s$ disjoint cliques of $s$ vertices. Its adjacency matrix has the eigenvalue $-1$ on the vectors that are $0$ at $w$ and have sum $0$ on each clique. It has the eigenvalue $\lambda$ on the vectors that are $0$ at $w$, constant on each clique and have sum $0$. The remaining two eigenvalues are the roots of $x^2-\lambda x-k\equiv(x+1)^2\pmod 2$. So $i=\lambda k/s+2$ and $j=k/s-1$. We multiply \eqref{eq:mod2} by $s$ and use $k=T+s$ to obtain
+\[
+s(T+s)+o\,(\lambda T+s^2)+e\,T=0 .
+\]
+If $b$ is odd, then $o=b+\lambda$ and $e=-(b+1)$. The left side is $T\bigl(s+\lambda^2+b(\lambda-1)-1\bigr)+s^2(1+b+\lambda)>0$, a contradiction. If $b$ is even, then $o=-(b+1)$ and $e=b+\lambda$. With $T=b(b+s)$ the left side is
+\[
+T\bigl(s-b(\lambda-1)\bigr)-bs^2=b^2\bigl(s-(\lambda-1)(b+s)\bigr)<0 ,
+\]
+again a contradiction.
+
+\emph{Case} (ii). By Lemma~\ref{lem:int} for the graph on $F$, where $d-\lambda-1=b$ takes the place of $T$ and $b\ne0$, there is an integer $c\geq1$ with $b=c(c+s)$, and the eigenvalues of this graph other than $d$ are $c+\lambda$ and $-(c+1)$. Moreover $b$ is even and $d$ is odd. We have $f=1+d+db=k+b+1$. For $G$ we have $o=-(b+1)$ and $e=b+\lambda$, and with $i=f-j$ equation \eqref{eq:mod2} becomes
+\begin{equation}\label{eq:one}
+(2b+s)\,j=b\,f .
+\end{equation}
+Lemma~\ref{lem:mod2} for the graph on $F$ and the identity has the same $i$ and $j$. If $c$ is even, it gives $(2c+s)\,j=(c+1)f-(d+c+1)$. We eliminate $j$ and obtain
+\[
+f\bigl(s(c+1)-b(s-2)\bigr)=(2b+s)(d+c+1)>0 .
+\]
+But $c\geq2$ and $s\geq3$ give $b(s-2)\geq c(c+s)=cs+c^2$ and, for $s\ge5$, $b(s-2)\geq3cs$. So $b(s-2)>s(c+1)$ in all cases, and the left side is negative.
+
+If $c$ is odd, it gives $(2c+s)\,j=(c+\lambda)f+(d-c-\lambda)$, and
+\[
+f\bigl(b(s-2)+s(c+\lambda)\bigr)+(2b+s)(d-c-\lambda)=0 .
+\]
+Here $d-c-\lambda=b-c+1>0$, so the left side is positive. Both cases are impossible, and Theorem~\ref{thm:gen} is proved.\qed
+
+\begin{remark}
+For odd $\lambda$ the two eigenvalues have the same parity and Lemma~\ref{lem:mod2} gives nothing, so we have no result there. The condition on $k-\lambda-1$ is not automatic: for the parameters $(1666,45,8,1)$, which Bagchi's bound excludes, the number is $36$. For automorphisms of order three we have no result, not even for $400$ vertices.
+\end{remark}
+
 \section{Proof in Lean}
 
-Theorem~\ref{thm:main} and both parts of Corollary~\ref{cor:odd} have been proved in Lean~4 with its library Mathlib, for Mathlib's own definition of a strongly regular graph. The file is supplied with this paper. It contains no unproved statement and uses only Lean's three standard axioms. It follows the proof above.
+Theorem~\ref{thm:main}, both parts of Corollary~\ref{cor:odd} and Theorem~\ref{thm:gen} have been proved in Lean~4 with its library Mathlib, for Mathlib's own definition of a strongly regular graph. The files are supplied with this paper. They contain no unproved statement and use only Lean's three standard axioms. They follow the proofs above, except that the last step for Theorem~\ref{thm:gen} is checked there by expanding polynomials. The computer search behind Table~\ref{tab:sets} is not in Lean.
 
 {\small
 \begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Bag06} B.~Bagchi, \href{https://doi.org/10.1016/j.disc.2005.05.007}{On strongly regular graphs with $\mu\le2$}, \emph{Discrete Math.} 306 (2006), 1502--1504.
 \bibitem{Bel07} I.~N. Belousov, On strongly regular graphs with $\mu=1$ and their automorphisms. II (in Russian), \emph{Trudy Inst. Mat. i Mekh. UrO RAN} 13:4 (2007), 27--33.
 \bibitem{BM06} I.~N. Belousov and A.~A. Makhnev, \href{https://doi.org/10.1134/S1064562406050073}{On strongly regular graphs with $\mu=1$ and their automorphisms}, \emph{Dokl. Math.} 74 (2006), 644--647.
 \bibitem{Bro} A.~E. Brouwer, \href{https://aeb.win.tue.nl/graphs/srg/srgtab351-400.html}{Parameters of strongly regular graphs}, online table, consulted 2 January 2027.
