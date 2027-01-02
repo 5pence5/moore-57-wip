@@ -184,9 +184,9 @@ theorem listed {a b c d e p q r s t p' q' r' s' t' : V} (h : Pat G a b c d e p q
       pick (fun x y => ¬ G.Adj x y) i j 9 10 h1 c1]
 
 /-- If the ends of the path are adjacent, the path and the pentagon form a Petersen graph. -/
-theorem pet_of_pat {a b c d e p q r s t : V} (h : Pat G a b c d e p q r s t) (hb : G.Adj b c)
+theorem pet_at {a b c d e p q r s t : V} (h : Pat G a b c d e p q r s t) (hb : G.Adj b c)
     (hac : a ≠ c) (hbd : b ≠ d) (hz : G.Adj a e) :
-    ∃ f : FiveGraphs.petersen ↪g G, f 0 = a ∧ f 1 = b := by
+    ∃ f : FiveGraphs.petersen ↪g G, ∀ i, f i = (![a, b, c, d, e, p, s, q, t, r] : Fin 10 → V) i := by
   obtain ⟨n1, n2, n3, n4, n5⟩ := hG.pat_ne h
   have nn1 := h.n1
   have nn2 := h.n2
@@ -210,8 +210,12 @@ theorem pet_of_pat {a b c d e p q r s t : V} (h : Pat G a b c d e p q r s t) (hb
     have h4 : ¬ FiveGraphs.petersen.Adj i j ∧ i ≠ j := ⟨fun h4 => by revert x i j; decide, h3⟩
     clear h1 h2 h3 x
     fin_cases i <;> fin_cases j <;> first | (exact absurd h4 (by decide)) | (simp; grind)
-  obtain ⟨f, hf⟩ := embed_at hG (H := FiveGraphs.petersen) (W := FiveGraphs.petersen) hH hi (l := []) (by decide +kernel) (by simp) id (by decide +kernel)
-  exact ⟨f, hf 0, hf 1⟩
+  exact embed_at hG (H := FiveGraphs.petersen) (W := FiveGraphs.petersen) hH hi (l := []) (by decide +kernel) (by simp) id (by decide +kernel)
+
+theorem pet_of_pat {a b c d e p q r s t : V} (h : Pat G a b c d e p q r s t) (hb : G.Adj b c)
+    (hac : a ≠ c) (hbd : b ≠ d) (hz : G.Adj a e) :
+    ∃ f : FiveGraphs.petersen ↪g G, f 0 = a ∧ f 1 = b :=
+  (pet_at hG h hb hac hbd hz).imp fun _ hf => ⟨hf 0, hf 1⟩
 end
 
 

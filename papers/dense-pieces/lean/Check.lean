@@ -8,6 +8,9 @@ open DensePieces
 #print axioms edge_petersen_or_U
 #print axioms petersen_or_U
 #print axioms petersen_or_U_57
+#print axioms edge_three
+#print axioms edge_count
+#print axioms petersen_overlap
 #print axioms dense_sixteen
 #print axioms HookedCycles.exists_small_core
 #print axioms HookedCycles.girth_five
@@ -19,6 +22,9 @@ open DensePieces
 #print axioms UniversalCores.thirty'
 #check @five_graphs_57
 #check @edge_petersen_or_U
+#check @edge_three
+#check @edge_count
+#check @petersen_overlap
 #check @dense_sixteen
 #check @HookedCycles.exists_small_core
 #check @UniversalCores.thirty
