@@ -11,6 +11,7 @@ import MetricDimension.ProbeLatin
 import MetricDimension.TernaryGame
 import MetricDimension.EmptyBox
 import MetricDimension.Colour
+import MetricDimension.LastRound
 
 #print axioms MetricDimension.resolving_bound
 #print axioms MetricDimension.metric_dimension
@@ -45,3 +46,6 @@ import MetricDimension.Colour
 #print axioms MetricDimension.Ternary.ternary_bounds
 #print axioms MetricDimension.empty_box_win
 #print axioms MetricDimension.colour_win
+#print axioms MetricDimension.cover
+#print axioms MetricDimension.last_round
+#print axioms MetricDimension.empty_box
