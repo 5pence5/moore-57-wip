@@ -21,14 +21,17 @@ and no unproved hypothesis. Every theorem below depends only on Lean's three sta
 | Theorem 1.3, last sentence: isomorphic to the graph of PG(2,q) | `five_counts`, from `seven_counts` | `Five.lean`, `Classical.lean` |
 | A finite Desarguesian plane is the plane over a finite field | `exists_iso`, `exists_field` | `Classical.lean`, using `Affine.lean` and `Maps.lean` |
 | Desargues' theorem holds in the plane over any field | `desarguesian_field` | `Field.lean` |
+| Theorem 1.6, first statement: a count that is not a polynomial, even for primes q only | `not_polynomial` | `NotPoly.lean` |
+| The graph in Theorem 1.6 counts Möbius–Kantor configurations, up to a polynomial | `mob_count` | `NotPoly.lean` |
+| A Möbius–Kantor configuration over a field gives a root of t² + t + 1 | `root_of_mk` | `NotPoly.lean` |
 | A plane and its dual have equally many failures | `failures_dual` | `Desargues.lean` |
 
-`code/make_tree.py` writes the list of 4,426 graphs in `Data.lean` and the `Verify` files. Lean checks the list, so the program need not be trusted.
+`code/make_tree.py` writes the list of 4,426 graphs in `Data.lean` and the files `Verify.lean` and `Verify0.lean` to `Verify3.lean`. With the argument `moebius` it writes the 5,597 graphs for Theorem 1.6 in `DataM.lean` and the files `VerifyM.lean` and `VerifyM0.lean` to `VerifyM3.lean`. Lean checks both lists, so the program need not be trusted.
 
 Not in Lean: the theorem of Mančinska and
-Roberson on quantum isomorphism; Theorem 1.5 on affine planes; Theorem 1.6 and the reductions behind it; the planarity of the test graphs; and the counts for planes of order 9 and 16. The conjectures in the paper are open.
+Roberson on quantum isomorphism; Theorem 1.5 on affine planes; the exact formula in Theorem 1.6 and the list of four graphs in Table 2; the planarity of the test graphs; and the counts for planes of order 9 and 16. The theorem of Section 6, on all projective planes, has its Lean proof with [paper 45](../../planes-and-spaces/lean/).
 
-To trust the result, read the statements of the theorems and the definitions of `Perspective`, `failures`, `inc`, `cubeG`, `homs`, `SameFive` and `oneG`.
+To trust the result, read the statements of the theorems and the definitions of `Perspective`, `failures`, `inc`, `cubeG`, `homs`, `SameFive`, `oneG`, `patG` and `mobP`.
 Lean checks the rest.
 
 To check it, install [elan](https://github.com/leanprover/elan) and run this from this directory. The first command downloads

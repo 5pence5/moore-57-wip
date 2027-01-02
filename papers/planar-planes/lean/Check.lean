@@ -29,3 +29,8 @@ open Planes
 #print axioms five_counts
 #print axioms recognise_one
 #print axioms single_count
+#check @mob_count
+#check @root_of_mk
+#check @not_polynomial
+#print axioms mob_count
+#print axioms not_polynomial

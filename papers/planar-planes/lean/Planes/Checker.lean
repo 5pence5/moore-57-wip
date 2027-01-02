@@ -3,8 +3,8 @@ import Planes.Count
 /-!
 # A checked certificate that a count depends only on the order
 
-`Blind E` says that the number of choices that satisfy the pattern `E` is the same in any two planes of the same
-order. A certificate is a search tree of patterns. Each pattern has a rule that reduces it to patterns with fewer
+`Blind E` says that the number of choices that satisfy the pattern `E` is a polynomial in the order of the plane,
+divided by a power of the number of points. So it is the same in any two planes of the same order (`Blind.eq`). A certificate is a search tree of patterns. Each pattern has a rule that reduces it to patterns with fewer
 pairs, which must also be in the tree. `Tree.sound` says that every pattern in a tree that passes the check is blind.
 -/
 
@@ -14,11 +14,21 @@ open scoped Classical
 namespace Planes
 universe u
 
-/-- The count is the same in all planes of one order. -/
+/-- The count is a polynomial in the order, up to a power of the number of points. -/
 def Blind (E : Pattern) : Prop :=
-  ∀ (P L P' L' : Type u) [Membership P L] [ProjectivePlane P L] [Fintype P] [Fintype L]
-    [Membership P' L'] [ProjectivePlane P' L'] [Fintype P'] [Fintype L'],
-    ProjectivePlane.order P L = ProjectivePlane.order P' L' → count P L E = count P' L' E
+  ∃ (k : ℕ) (p : Polynomial ℤ), ∀ (P L : Type u) [Membership P L] [ProjectivePlane P L] [Fintype P] [Fintype L],
+    (Fintype.card P : ℤ) ^ k * count P L E = p.eval (ProjectivePlane.order P L : ℤ)
+
+/-- The number of points as a polynomial in the order. -/
+noncomputable def ptsPoly : Polynomial ℤ := Polynomial.X ^ 2 + Polynomial.X + 1
+
+theorem eval_ptsPoly (P L : Type u) [Membership P L] [ProjectivePlane P L] [Fintype P] [Fintype L] :
+    ptsPoly.eval (ProjectivePlane.order P L : ℤ) = Fintype.card P := by
+  rw [card_P (P := P) (L := L)]; simp [ptsPoly]
+
+theorem card_eq (P L : Type u) [Membership P L] [ProjectivePlane P L] [Fintype P] [Fintype L] :
+    (Fintype.card L : ℤ) = Fintype.card P := by
+  rw [card_P (P := P) (L := L), card_L (P := P) (L := L)]
 
 def swap (E : Pattern) : Pattern := E.map fun e => (e.2, e.1)
 
@@ -37,10 +47,11 @@ theorem count_swap (P L : Type u) [Membership P L] [Fintype P] [Fintype L] (E : 
   · rw [ite_eq_right h', ite_eq_right fun h'' => h' (h.1 h'')]
 
 theorem Blind.of_swap {E : Pattern} (h : Blind.{u} (swap E)) : Blind.{u} E := by
-  intro P L P' L' _ _ _ _ _ _ _ _ ho
-  rw [← count_swap P L, ← count_swap P' L']
-  exact h (Dual L) (Dual P) (Dual L') (Dual P')
-    (by rw [ProjectivePlane.Dual.order, ProjectivePlane.Dual.order, ho])
+  obtain ⟨k, p, h⟩ := h
+  refine ⟨k, p, fun P L _ _ _ _ => ?_⟩
+  have := h (Dual L) (Dual P)
+  rw [count_swap, ProjectivePlane.Dual.order] at this
+  rw [← this, ← card_eq P L]; rfl
 
 theorem count_relabel (P L : Type u) [Membership P L] [Fintype P] [Fintype L] {E E' : Pattern}
     {f g : Fin 16 → Fin 16} (hf : Bijective f) (hg : Bijective g)
@@ -63,14 +74,11 @@ theorem count_relabel (P L : Type u) [Membership P L] [Fintype P] [Fintype L] {E
   simp only [h']
 
 theorem Blind.nil : Blind.{u} [] := by
-  intro P L P' L' _ _ _ _ _ _ _ _ ho
-  have h : ∀ (P L : Type u) [Membership P L] [ProjectivePlane P L] [Fintype P] [Fintype L],
-      count P L [] = (Fintype.card P : ℤ) ^ 16 * (Fintype.card L : ℤ) ^ 16 := by
-    intro P L _ _ _ _
+  refine ⟨0, ptsPoly ^ 32, fun P L _ _ _ _ => ?_⟩
+  have h : count P L [] = (Fintype.card P : ℤ) ^ 16 * (Fintype.card L : ℤ) ^ 16 := by
     unfold count cnt
     simp [Sat]
-  rw [h, h, card_P (P := P) (L := L), card_L (P := P) (L := L), card_P (P := P') (L := L'),
-    card_L (P := P') (L := L'), ho]
+  rw [h, Polynomial.eval_pow, eval_ptsPoly, card_eq P L]; ring
 
 theorem card_P_ne (P L : Type u) [Membership P L] [ProjectivePlane P L] [Fintype P] [Fintype L] :
     (Fintype.card P : ℤ) ≠ 0 := by
@@ -93,32 +101,49 @@ theorem card_L_eq (ho : ProjectivePlane.order P L = ProjectivePlane.order P' L')
   rw [card_L (P := P) (L := L), card_L (P := P') (L := L'), ho]
 end
 
+/-- The count is the same in all planes of one order. -/
+theorem Blind.eq {E : Pattern} (h : Blind.{u} E) (P L P' L' : Type u) [Membership P L] [ProjectivePlane P L]
+    [Fintype P] [Fintype L] [Membership P' L'] [ProjectivePlane P' L'] [Fintype P'] [Fintype L']
+    (ho : ProjectivePlane.order P L = ProjectivePlane.order P' L') : count P L E = count P' L' E := by
+  obtain ⟨k, p, h⟩ := h
+  have e := h P L
+  rw [ho, ← h P' L', ← card_P_eq ho] at e
+  exact mul_left_cancel₀ (pow_ne_zero k (card_P_ne P L)) e
+
 theorem Blind.l1 {E : Pattern} {v a : Fin 16} (h1 : ((a : ℕ), (v : ℕ)) ∈ E)
     (h2 : ∀ i : Fin 16, ((i : ℕ), (v : ℕ)) ∈ E → i = a) (hb : Blind.{u} (delL v E)) : Blind.{u} E := by
-  intro P L P' L' _ _ _ _ _ _ _ _ ho
+  obtain ⟨k, p, hb⟩ := hb
+  refine ⟨k + 1, (Polynomial.X + 1) * p, fun P L _ _ _ _ => ?_⟩
   have e := count_l1 (P := P) (L := L) h1 h2
-  have e' := count_l1 (P := P') (L := L') h1 h2
-  rw [← hb P L P' L' ho, ← ho, ← card_L_eq ho] at e'
-  exact mul_left_cancel₀ (card_L_ne P L) (e.trans e'.symm)
+  rw [card_eq P L] at e
+  rw [Polynomial.eval_mul, ← hb P L]
+  simp only [Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_one]
+  linear_combination (Fintype.card P : ℤ) ^ k * e
 
 theorem Blind.l2 {E : Pattern} {v a b : Fin 16} (hab : a ≠ b) (h1 : ((a : ℕ), (v : ℕ)) ∈ E)
     (h1' : ((b : ℕ), (v : ℕ)) ∈ E) (h2 : ∀ i : Fin 16, ((i : ℕ), (v : ℕ)) ∈ E → i = a ∨ i = b)
     (hb : Blind.{u} (delL v E)) (hb' : Blind.{u} (mergeP a b (delL v E))) : Blind.{u} E := by
-  intro P L P' L' _ _ _ _ _ _ _ _ ho
+  obtain ⟨k, p, hb⟩ := hb
+  obtain ⟨k', p', hb'⟩ := hb'
+  refine ⟨k + k' + 2, ptsPoly * ptsPoly ^ k' * p + Polynomial.X * ptsPoly ^ k * p', fun P L _ _ _ _ => ?_⟩
   have e := count_l2 (P := P) (L := L) hab h1 h1' h2
-  have e' := count_l2 (P := P') (L := L') hab h1 h1' h2
-  rw [← hb P L P' L' ho, ← hb' P L P' L' ho, ← ho, ← card_L_eq ho, ← card_P_eq ho] at e'
-  exact mul_left_cancel₀ (card_L_ne P L) (mul_left_cancel₀ (card_P_ne P L) (e.trans e'.symm))
+  rw [card_eq P L] at e
+  simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, eval_ptsPoly, ← hb P L, ← hb' P L]
+  linear_combination (Fintype.card P : ℤ) ^ (k + k') * e
 
 theorem Blind.c4 {E : Pattern} {x y l m : Fin 16} (hxy : x ≠ y) (hlm : l ≠ m)
     (h1 : ((x : ℕ), (l : ℕ)) ∈ E) (h2 : ((x : ℕ), (m : ℕ)) ∈ E) (h3 : ((y : ℕ), (l : ℕ)) ∈ E)
     (h4 : ((y : ℕ), (m : ℕ)) ∈ E) (hb1 : Blind.{u} (mergeP x y E)) (hb2 : Blind.{u} (mergeL l m E))
     (hb3 : Blind.{u} (mergeL l m (mergeP x y E))) : Blind.{u} E := by
-  intro P L P' L' _ _ _ _ _ _ _ _ ho
+  obtain ⟨k1, p1, hb1⟩ := hb1
+  obtain ⟨k2, p2, hb2⟩ := hb2
+  obtain ⟨k3, p3, hb3⟩ := hb3
+  refine ⟨k1 + k2 + k3 + 2, ptsPoly * ptsPoly ^ (k2 + k3) * p1 + ptsPoly * ptsPoly ^ (k1 + k3) * p2 - ptsPoly ^ (k1 + k2) * p3,
+    fun P L _ _ _ _ => ?_⟩
   have e := count_c4 (P := P) (L := L) hxy hlm h1 h2 h3 h4
-  have e' := count_c4 (P := P') (L := L') hxy hlm h1 h2 h3 h4
-  rw [← hb1 P L P' L' ho, ← hb2 P L P' L' ho, ← hb3 P L P' L' ho, ← card_L_eq ho, ← card_P_eq ho] at e'
-  exact mul_left_cancel₀ (card_L_ne P L) (mul_left_cancel₀ (card_P_ne P L) (e.trans e'.symm))
+  rw [card_eq P L] at e
+  simp only [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, eval_ptsPoly, ← hb1 P L, ← hb2 P L, ← hb3 P L]
+  linear_combination (Fintype.card P : ℤ) ^ (k1 + k2 + k3) * e
 
 /-! ### Bit masks -/
 
@@ -310,9 +335,10 @@ theorem Blind.relabel {E E' : Pattern} {f g : ℕ} (hE : small E = true) (hE' : 
       have e1 := hf'.1 (a₁ := ⟨a, ha'⟩) (a₂ := i) (Fin.ext ha)
       have e2 := hg'.1 (a₁ := ⟨b, hb'⟩) (a₂ := j) (Fin.ext hb)
       subst e1 e2; exact hab
-  intro P L P' L' _ _ _ _ _ _ _ _ ho
-  rw [count_relabel P L hf' hg' key, count_relabel P' L' hf' hg' key]
-  exact hb P L P' L' ho
+  obtain ⟨k, p, hb⟩ := hb
+  refine ⟨k, p, fun P L _ _ _ _ => ?_⟩
+  rw [count_relabel P L hf' hg' key]
+  exact hb P L
 
 /-- Every pattern in a tree that passes the check is blind. -/
 theorem Tree.sound {t : Tree} (ht : okAll t t = true) :

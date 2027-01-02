@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 39}
 \fancyhead[R]{\small\sffamily\color{ink}Vertex-transitive graphs in Conway's family}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 2\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027, version 3\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -58,7 +58,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Conway asked whether there is a graph on $99$ vertices in which any two adjacent vertices have exactly one common neighbour and any other two vertices have exactly two. A regular graph with this property, other than a triangle, has $9$, $99$, $243$, $6273$ or $494019$ vertices. Examples are known only for $9$ and $243$. We show that no vertex-transitive example has $6273$ or $494019$ vertices. Wilbrink had settled $99$, so the vertex-transitive graphs in the family have $9$ or $243$ vertices. The main tool is a short rule about two primes: if $A$ has row sums $k$ and two other eigenvalues $s$ and $t$, and primes $p\mid k-s$ and $r\mid k-t$ do not divide $s-t$, then no symmetry has all its cycles of length $pr$. It also works for an infinite family. A triangle-free graph in which non-adjacent vertices have exactly two common neighbours has degree $t^2+1$, and for infinitely many $t$ no solvable group can be vertex-transitive on such a graph. For $1276$ and $3404$ vertices no group can. The method excludes some further strongly regular graphs and mixed Moore graphs. Finally, the graph on $6273$ vertices has at most $995328$ symmetries, transitive or not. The main steps for vertex-transitive graphs are checked in Lean. The steps that use the classification of finite simple groups, the density statement and the last bound are done by hand.
+Conway asked whether there is a graph on $99$ vertices in which any two adjacent vertices have exactly one common neighbour and any other two vertices have exactly two. A regular graph with this property, other than a triangle, has $9$, $99$, $243$, $6273$ or $494019$ vertices. Examples are known only for $9$ and $243$. We show that no vertex-transitive example has $6273$ or $494019$ vertices. Wilbrink had settled $99$, so the vertex-transitive graphs in the family have $9$ or $243$ vertices. The main tool is a short rule about two primes: if $A$ has row sums $k$ and two other eigenvalues $s$ and $t$, and primes $p\mid k-s$ and $r\mid k-t$ do not divide $s-t$, then no symmetry has all its cycles of length $pr$. It also works for an infinite family. A triangle-free graph in which non-adjacent vertices have exactly two common neighbours has degree $t^2+1$, and for infinitely many $t$, even for a positive proportion, no such graph is vertex-transitive. The method excludes some further strongly regular graphs and mixed Moore graphs. Finally, the graph on $6273$ vertices has at most $995328$ symmetries, transitive or not. The main steps for vertex-transitive graphs are checked in Lean. The steps that use the classification of finite simple groups, the density statement and the last bound are done by hand.
 \end{abstract}
 
 \section{Introduction}
@@ -312,7 +312,75 @@ For $n=3404=2^2\cdot23\cdot37$ we have $t=9$, and Theorem~\ref{thm:family} appli
 Let $L<M$ and $T=M/L$ be as in Lemma~\ref{lem:link}. As in the proof of Theorem~\ref{thm:more}, $T$ acts transitively on the orbits of $L$ inside one orbit of $M$. Their number divides $n$ and is divisible by $pr$. So $T$ has a subgroup $H$ with such an index, and a maximal subgroup containing $H$ gives a primitive action of $T$ of degree dividing $n$. The library \cite{PrimGrp} has no simple group of such a degree whose order is divisible exactly once by $11$ and by $29$. For $3404$ it has only $A_{37}$ on $37$ points. Then $H$ has index $23$, $46$ or $92$ in $A_{36}$. A proper subgroup of $A_{36}$ has index at least $36$, and the only primitive groups of degree $46$ or $92$ are the alternating and symmetric groups of that degree. So this is impossible.
 \end{proof}
 
-We do not know whether Theorem~\ref{thm:family} holds for all groups and infinitely many $t$. The groups $\mathrm{PSL}_2(q)$ with $p\mid q-1$ and $r\mid q+1$ would need a further argument. For $352$ and $704$ vertices, $n$ has only one odd prime divisor and the method does not start.
+\subsection*{All groups}
+
+With the classification of finite simple groups we can drop the word solvable, except for few sizes.
+
+\begin{theorem}\label{thm:all}
+There are infinitely many $t$, and even a positive proportion of all $t$ with $4\nmid t$, for which no strongly regular graph with $k=t^2+1$, $\lambda=0$, $\mu=2$ is vertex-transitive. More precisely, of the $t\le X$ that satisfy the hypothesis of Theorem~\ref{thm:family}, all but $O(X/\log X)$ have this property. For $t\le100000$ there are $34019$ such $t$, and all of them have it.
+\end{theorem}
+
+We fix $t$, $p$, $r$ as in Theorem~\ref{thm:family} and a vertex-transitive group $G$. The first two lemmas are checked in Lean.
+
+\begin{lemma}\label{lem:once}
+Let $s>2t$ be a prime that divides $|G|$. Then $s^2\nmid|G|$, and $s$ divides $n$ or $t^2+1$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $s$ divides the order of a stabiliser $G_v$, and let $g\in G_v$ have order $s$. As in the proof of Theorem~\ref{thm:family}, the degree $d$ of the graph on its fixed vertices is at most $t$. By Lemma~\ref{lem:fixed}, $s$ divides $k-d$. If $d=1$, this is $t^2$, and if $d=a^2+1$ with $a\ge1$, it is $(t-a)(t+a)$ with both factors positive and less than $2t$. So $d=0$: the element $g$ fixes only $v$, and $s\mid t^2+1$. Then $s\nmid n$, because $t^2-t+2\equiv1-t$ and $t^2+t+2\equiv1+t$ modulo $s$. Let $w$ be a neighbour of $v$. No element of order $s$ fixes both $v$ and $w$. So the full power of $s$ in $|G_v|$ divides the length of the orbit of $w$ under $G_v$, which is at most $k=t^2+1<s^2$.
+
+If $s$ does not divide $|G_v|$, then its full power in $|G|$ is the one in $n$. Now $s^2>t^2+t+2$, and $s$ does not divide both $t^2-t+2$ and $t^2+t+2$. So $s^2\nmid n$.
+\end{proof}
+
+\begin{lemma}\label{lem:psl}
+Let $s>2t$ be a prime that divides $|G|$. Then $pr\nmid s(s^2-1)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $pr\mid s(s^2-1)$. By Lemma~\ref{lem:once} there are three cases.
+
+\emph{$s\mid t^2+1$.} Write $t^2+1=sx$. Then $0<x<t-1$. As $t^2+1\equiv t-1$ modulo $p$, we have $p\ne s$. If $s\equiv1$ modulo $p$, then $p$ divides $t-1-x$. If $s\equiv-1$, then $p$ divides $t-1+x$. Both numbers lie strictly between $0$ and $2t$.
+
+\emph{$s\mid t^2-t+2$.} Write $t^2-t+2=sw$. Then $0<w<t$, and $w$ is even. Here $r\ne s$. Modulo $r$ we have $t^2-t+2\equiv-2t$. If $s\equiv1$ modulo $r$, then $r$ divides $w+2t<2r$, so $r=w+2t$ is even. If $s\equiv-1$, then $r$ divides $2t-w$, which lies strictly between $0$ and $2t$.
+
+\emph{$s\mid t^2+t+2$.} Write $t^2+t+2=su$. Then $0<u<t$, and $u$ is even. Here $p\ne s$. Modulo $p$ we have $t^2+t+2\equiv2t$. If $s\equiv1$ modulo $p$, then $p$ divides $2t-u$. If $s\equiv-1$, then $p$ divides $u+2t<2p$, so $p=u+2t$ is even. All cases are impossible.
+\end{proof}
+
+By Lemma~\ref{lem:link}, $G$ has a chief factor $T=M/L$ that is a simple group with $pr\mid|T|$. As in the proof of Theorem~\ref{thm:more}, $T$ has a subgroup $H$ whose index divides $n$ and is divisible by $pr$.
+
+\begin{lemma}\label{lem:lie}
+Let $t\ge9$. Then $T$ is $J_4$ or a group of Lie type over a field whose characteristic $q_0$ is less than $2t$.
+\end{lemma}
+
+\begin{proof}
+\emph{Alternating groups.} Let $T=A_m$. Then $m\ge\max(p,r)>2t$. We have $\binom m5\ge\binom{2t+1}5>n$ for $t\ge9$. A subgroup of $A_m$ of index less than $\binom m5$ contains the pointwise stabiliser of a set of at most four points, or it is one of the exceptions in \cite[Theorem~5.2B]{DM96}, which have $m\le9$ or index $\frac12\binom m{m/2}>n$. So $H$ contains a copy of $A_{m-4}$, and its order is prime to $pr$. So $p$ and $r$ lie among $m-3,\dots,m$, and $r=p+2\varepsilon$ with $\varepsilon=\pm1$. Write $t^2-t+2=pw$ and $t^2+t+2=ru$, with $0<u<t$. Subtracting gives $p(u-w)=2(t-\varepsilon u)$. So $p$ divides $t-\varepsilon u$, which lies strictly between $0$ and $2t$, a contradiction.
+
+\emph{Sporadic groups.} Both primes are at least $19$ and at most $71$. So $t\le35$, and $\{p,r\}$ must be a pair from the values of $t$ in that range that satisfy the hypothesis. These are $9,19,23,30,31,34,35$, and only $t=9$ has both primes at most $71$, namely $23$ and $37$. Only $J_4$ has order divisible by both.
+
+\emph{Groups of Lie type.} Let $T$ have characteristic $q_0>2t$. By Lemma~\ref{lem:once}, $q_0^2\nmid|T|$. So a Sylow $q_0$-subgroup of $T$ has order $q_0$, and $T=\mathrm{PSL}_2(q_0)$. Its order divides $q_0(q_0^2-1)$, against Lemma~\ref{lem:psl}. Since $q_0=2t$ is not possible for a prime, $q_0<2t$.
+\end{proof}
+
+For $t=9$ we have Theorem~\ref{thm:small}. So let $T$ be of Lie type over the field of $q=q_0^f$ elements with $q_0<2t$.
+
+\begin{lemma}\label{lem:orders}
+The orders of $q_0$ modulo $p$ and modulo $r$ are both at most $2\log n/\log q_0$.
+\end{lemma}
+
+\begin{proof}
+Every prime divisor of $|T|$ other than $q_0$ divides $q^i-1$ for some $i$ in a finite set $I$ that depends only on the type of $T$. For each type there is a number $c$ such that every proper subgroup of $T$ has index at least $q^c$ and $\max I\le2c$. For example, one can take $c=m-1$ and $\max I=m$ for $\mathrm{PSL}_m(q)$, $c=3$ and $\max I=6$ for $\mathrm{PSU}_3(q)$, $c=2m-2$ and $\max I=2m$ for $\mathrm{PSp}_{2m}(q)$ with $m\ge2$, and $c=2$ and $\max I=4$ for the Suzuki groups. The smallest indices are known for all types, see \cite[Table~5.2.A]{KL90} for the classical groups and \cite{Vas96,Vas97,Vas98} for the exceptional ones. The few small exceptions, such as $\mathrm{PSL}_2(7)$, $\mathrm{PSL}_2(9)$, $\mathrm{PSL}_2(11)$ and $\mathrm{PSU}_3(5)$, have no two prime divisors above $18$. So $q_0^{fc}\le n$, and the order of $q_0$ modulo $p$ is at most $f\max I\le2fc\le2\log n/\log q_0$. The same holds for $r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Let $X$ be large, and count the $t$ with $X<t\le2X$ for which a group as above exists. Put $\Lambda=\Lambda(q_0)=\log(16X^4)/\log q_0$. Since $n\le16X^4$ for large $X$, both orders in Lemma~\ref{lem:orders} are at most $2\Lambda$. For fixed $q_0$ and $e\le2\Lambda$, the number $q_0^e-1$ is less than $(16X^4)^2$. So it has at most eight prime divisors above $2X$, for large $X$. This leaves at most $16\Lambda$ possible primes and at most $(16\Lambda)^2$ pairs $(p,r)$. For each pair, $t$ is a root of $x^2-x+2$ modulo $p$ and of $x^2+x+2$ modulo $r$. So $t$ lies in at most four classes modulo $pr>4X^2$, and there are at most four such $t$. In total the number of $t$ is at most
+\[
+4\cdot16^2\sum_{q_0\le4X}\Lambda(q_0)^2 ,
+\]
+where $q_0$ runs through primes. The primes up to $\sqrt X$ contribute $O(\sqrt X\log^2X)$. For the others $\Lambda$ is bounded, and there are $O(X/\log X)$ of them. Adding up over dyadic ranges proves the second statement, and Theorem~\ref{thm:density} gives the first.
+
+For the last statement, a program goes through the $34019$ values of $t\le100000$ and all primes $q_0<2t$. The condition of Lemma~\ref{lem:orders}, with a margin of two, holds only for $(t,q_0)=(19,7)$, $(30,2)$, $(31,2)$, $(42,2)$ and $(87,3)$. In these cases the orders of $q_0$ modulo $p$ and $r$ are $(6,10)$, $(36,29)$, $(29,35)$, $(43,28)$ and $(17,14)$. A group of Lie type would need $q_0^{fc}\le n$ and both orders would have to divide numbers $fi$ with $i\in I$. The bounds for $fc$ are $5$, $18$, $18$, $20$ and $15$. Going through the types shows that none fits.
+\end{proof}
+
+We expect no exception for larger $t$ either: for given $t$, the condition of Lemma~\ref{lem:orders} becomes very unlikely as $t$ grows. We cannot prove this. For $352$ and $704$ vertices, $n$ has only one odd prime divisor and the method does not start.
 
 \section{How many symmetries can the graph on 6273 vertices have?}\label{sec:order}
 
@@ -437,9 +505,9 @@ The following statements are proved in Lean 4 with Mathlib. The proofs use only 
 \item Lemma~\ref{lem:fixed}, apart from the two divisibilities, as \texttt{SRG.fixed}.
 \item The first part of Lemma~\ref{lem:link}, as \texttt{link}, and the fact that such a group is not solvable, as \texttt{not\_solvable\_of\_link}.
 \item For a vertex-transitive group on a graph with $k=112$ or $k=994$, the order of a normal subgroup is divisible by one of the two primes exactly when it is divisible by the other, and the group is not solvable. These are \texttt{graph\_6273} and \texttt{graph\_494019}.
-\item Theorem~\ref{thm:family}, as \texttt{SRG.rect}.
+\item Theorem~\ref{thm:family}, as \texttt{SRG.rect}, and Lemmas~\ref{lem:once} and~\ref{lem:psl}, as \texttt{SRG.prime\_once} and \texttt{SRG.no\_psl}.
 \end{itemize}
-So Lean proves without the classification that no solvable group is vertex-transitive on either graph. Section~\ref{sec:order}, Theorems~\ref{thm:density} and~\ref{thm:small}, Section~\ref{sec:simple}, Proposition~\ref{prop:stab} for primes other than the chosen two, and the details of Section~\ref{sec:more} are proved by hand, with short programs for the finite checks.
+So Lean proves without the classification that no solvable group is vertex-transitive on either graph. Section~\ref{sec:order}, Theorems~\ref{thm:density}, \ref{thm:small} and~\ref{thm:all}, Section~\ref{sec:simple}, Proposition~\ref{prop:stab} for primes other than the chosen two, and the details of Section~\ref{sec:more} are proved by hand, with short programs for the finite checks.
 
 \section{Limits of the method}
 
@@ -456,6 +524,7 @@ The method needs two primes that divide the number of vertices, one for each of 
 \bibitem{Ers17} G.~Erskine, \href{https://doi.org/10.1142/S0219265917410109}{Mixed Moore Cayley graphs}, \emph{J. Interconnect. Netw.} 17 (2017), 1741010. \href{https://arxiv.org/abs/1712.06308}{arXiv:1712.06308}.
 \bibitem{GAP} The GAP Group, \href{https://www.gap-system.org}{\emph{GAP -- Groups, Algorithms, and Programming}}.
 \bibitem{PrimGrp} A.~Hulpke, C.~M. Roney-Dougal and C.~Russell, \href{https://gap-packages.github.io/primgrp/}{\emph{PrimGrp, GAP primitive permutation groups library}}.
+\bibitem{KL90} P.~Kleidman and M.~Liebeck, \href{https://doi.org/10.1017/CBO9780511629235}{\emph{The subgroup structure of the finite classical groups}}, London Math. Soc. Lecture Note Ser. 129, Cambridge University Press, 1990.
 \bibitem{MS10} M.~Ma\v{c}aj and J.~\v{S}ir\'a\v{n}, \href{https://doi.org/10.1016/j.laa.2009.07.018}{Search for properties of the missing Moore graph}, \emph{Linear Algebra Appl.} 432 (2010), 2381--2398.
 \bibitem{MM04} A.~A. Makhnev and I.~M. Minakova, \href{https://doi.org/10.1515/156939204872374}{On automorphisms of strongly regular graphs with parameters $\lambda=1$, $\mu=2$}, \emph{Discrete Math. Appl.} 14 (2004), 201--210.
 \bibitem{MN04} A.~A. Makhnev and V.~V. Nosov, \href{https://doi.org/10.1070/SM2004v195n03ABEH000808}{On automorphisms of strongly regular graphs with $\lambda=0$, $\mu=2$}, \emph{Sb. Math.} 195 (2004), 347--367.
@@ -463,6 +532,9 @@ The method needs two primes that divide the number of vertices, one for each of 
 \bibitem{Nos16} V.~V. Nosov, \href{https://doi.org/10.22405/2226-8383-2016-17-3-178-185}{On automorphisms of strongly regular graph with the parameters $(1276,50,0,2)$}, \emph{Chebyshevskii Sb.} 17 (2016), no.~3, 178--185.
 \bibitem{PX93} C.~E. Praeger and M.~Y. Xu, \href{https://doi.org/10.1006/jctb.1993.1068}{Vertex-primitive graphs of order a product of two distinct primes}, \emph{J. Combin. Theory Ser. B} 59 (1993), 245--266.
 \bibitem{Tsi19} L.~Yu. Tsiovkina, \href{https://doi.org/10.1134/S0001434619010115}{On the automorphism group of an antipodal tight graph of diameter $4$ with parameters $(5,7,r)$}, \emph{Math. Notes} 105 (2019), 104--114.
+\bibitem{Vas96} A.~V. Vasil'ev, \href{https://doi.org/10.1007/BF02366397}{Minimal permutation representations of finite simple exceptional groups of types $G_2$ and $F_4$}, \emph{Algebra and Logic} 35 (1996), 371--383.
+\bibitem{Vas97} A.~V. Vasil'ev, \href{https://doi.org/10.1007/BF02671607}{Minimal permutation representations of finite simple exceptional groups of types $E_6$, $E_7$, and $E_8$}, \emph{Algebra and Logic} 36 (1997), 302--310.
+\bibitem{Vas98} A.~V. Vasil'ev, \href{https://doi.org/10.1007/BF02684081}{Minimal permutation representations of finite simple exceptional twisted groups}, \emph{Algebra and Logic} 37 (1998), 9--20.
 \bibitem{Wil84} H.~A. Wilbrink, On the $(99,14,1,2)$ strongly regular graph, in \emph{Papers dedicated to J.~J. Seidel}, EUT Report 84-WSK-03, Eindhoven, 1984, 342--355.
 \end{thebibliography}
 

@@ -1,4 +1,5 @@
-"""Writes Planes/Data*.lean, the certificate for Planes/Checker.lean. Standard library only.
+"""Writes Planes/Data*.lean, the certificate for Planes/Checker.lean. With the argument "moebius" it writes the
+certificate for the 32-vertex graph that counts Moebius-Kantor configurations. Standard library only.
 
 Patterns are sets of pairs (point, line) with labels 0..15. The search applies the reduction rules, puts every
 pattern in a canonical form and keeps one copy. Lean checks the result, so nothing here has to be trusted."""
@@ -82,8 +83,25 @@ def targets():
         X = mP(E, x, y); G += [X, mL(E, l, m)]; E = mL(X, l, m)
     return T + [("cubeQ", G)], E
 
+def moebius():
+    """the 32-vertex graph that counts Moebius-Kantor configurations. Labels: the eight square faces are
+    (i, i+8; j, j+8), and identifying both pairs at all of them gives the lines {i, i+1, i+3} mod 8"""
+    return frozenset(MOEBIUS), SQUARES
+MK = frozenset((p % 8, i) for i in range(8) for p in (i, i + 1, i + 3))
+MPAIRS = [(mL, 0, 7), (mL, 4, 5), (mP, 0, 1), (mP, 0, 2), (mP, 5, 6)]
+MOEBIUS = [(0, 0), (0, 8), (0, 13), (1, 6), (1, 9), (1, 14), (2, 1), (2, 9), (2, 10), (3, 3), (3, 8), (3, 11), (4, 4), (4, 11), (4, 12), (5, 2), (5, 5), (5, 10), (6, 3), (6, 5), (6, 13), (7, 7), (7, 14), (7, 15), (8, 0), (8, 7), (8, 8), (9, 0), (9, 6), (9, 14), (10, 1), (10, 9), (10, 15), (11, 2), (11, 3), (11, 11), (12, 1), (12, 4), (12, 12), (13, 2), (13, 4), (13, 10), (14, 5), (14, 6), (14, 13), (15, 7), (15, 12), (15, 15)]
+SQUARES = [(0, 8, 0, 8), (1, 9, 6, 14), (2, 10, 1, 9), (3, 11, 3, 11), (4, 12, 4, 12), (5, 13, 2, 10), (6, 14, 5, 13), (7, 15, 7, 15)]
+
+def moebius_targets():
+    E, sq = moebius(); G = []
+    for x, y, l, m in sq:
+        X = mP(E, x, y); G += [X, mL(E, l, m)]; E = mL(X, l, m)
+    assert E == MK
+    return [("mkQ", quotients(MK, MPAIRS)[1:]), ("graphQ", G)], E
+
 if __name__ == "__main__":
-    T, last = targets(); refs = {}
+    M = sys.argv[1:] == ["moebius"]; S_ = "M" if M else ""      # file and namespace suffix
+    T, last = moebius_targets() if M else targets(); refs = {}
     for name, G in T:
         for g in reversed(G): run(form(g)[0])
         refs[name] = [form(g)[1] for g in G]; print(name, len(G), len(nodes))
@@ -113,20 +131,20 @@ if __name__ == "__main__":
     out = [x if isinstance(x, str) else x[2] for x in reversed(out)]
     N = 4
     for q in range(N):
-        with open(os.path.join(HERE, "..", "Planes", "Verify%d.lean" % q), "w") as f:
-            f.write("import Planes.Data\n\n/-! The kernel checks part %d of the certificate. Written by `code/make_tree.py`. -/\n\nnamespace Planes.Data\n\n" % q)
+        with open(os.path.join(HERE, "..", "Planes", "Verify%s%d.lean" % (S_, q)), "w") as f:
+            f.write("import Planes.Data%s\n\n/-! The kernel checks part %d of the certificate. Written by `code/make_tree.py`. -/\n\nnamespace Planes.Data%s\n\n" % (S_, q, S_))
             for k in leaves[q::N]: f.write("theorem ok%d : okAll tree t%d = true := by decide +kernel\n" % (k, k))
-            f.write("\nend Planes.Data\n")
-    with open(os.path.join(HERE, "..", "Planes", "Verify.lean"), "w") as f:
-        f.write("".join("import Planes.Verify%d\n" % q for q in range(N)))
-        f.write("\n/-! The whole certificate is correct. Written by `code/make_tree.py`. -/\n\nnamespace Planes.Data\n\n")
+            f.write("\nend Planes.Data%s\n" % S_)
+    with open(os.path.join(HERE, "..", "Planes", "Verify%s.lean" % S_), "w") as f:
+        f.write("".join("import Planes.Verify%s%d\n" % (S_, q) for q in range(N)))
+        f.write("\n/-! The whole certificate is correct. Written by `code/make_tree.py`. -/\n\nnamespace Planes.Data%s\n\n" % S_)
         for k, l, r in upper: f.write("theorem ok%d : okAll tree t%d = true := okAll_mk (by decide +kernel) ok%d ok%d\n" % (k, k, l, r))
-        f.write("\ntheorem tree_ok : okAll tree tree = true := ok0\n\nend Planes.Data\n")
-    with open(os.path.join(HERE, "..", "Planes", "Data.lean"), "w") as f:
-        f.write("import Planes.Checker\n\n/-! The certificate, written by `code/make_tree.py`. -/\n\nnamespace Planes.Data\n\n")
+        f.write("\ntheorem tree_ok : okAll tree tree = true := ok0\n\nend Planes.Data%s\n" % S_)
+    with open(os.path.join(HERE, "..", "Planes", "Data%s.lean" % S_), "w") as f:
+        f.write("import Planes.Checker\n\n/-! The certificate, written by `code/make_tree.py`. -/\n\nnamespace Planes.Data%s\n\n" % S_)
         f.write("\n".join(out) + "\n\n/-- The whole tree, %d patterns. -/\ndef tree : Tree := %s\n\n" % (len(S), root))
         for name, R in refs.items():
             f.write("def %s : List Ref := [%s]\n\n" % (name, ",\n  ".join(map(ref, R))))
-        C, r = form(last); D, r2 = form(DES); assert C == D; f.write("-- last pattern of the cube and the Desargues pattern have the same form: %s, %s\n" % (ref(r), ref(r2)))
-        f.write("\nend Planes.Data\n")
+        if not M: C, r = form(last); D, r2 = form(DES); assert C == D; f.write("-- last pattern of the cube and the Desargues pattern have the same form: %s, %s\n" % (ref(r), ref(r2)))
+        f.write("\nend Planes.Data%s\n" % S_)
     print(len(S), "patterns,", len(out), "definitions")
