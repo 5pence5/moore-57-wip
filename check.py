@@ -75,7 +75,11 @@ CHECKS = {
         "papers/forced-structure/check_exchange.py",
         "papers/forced-structure/check_hyperovals.py",
     ),
-    "branches": ("papers/kept-branches/check_branches.py",),
+    "branches": (
+        "papers/kept-branches/check_branches.py",
+        "papers/kept-branches/check_forty_eight.py",
+        "papers/kept-branches/test_facts.py",
+    ),
 }
 
 

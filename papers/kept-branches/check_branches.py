@@ -1,9 +1,9 @@
-"""Checks for "How many branches determine a Moore graph".  Exact; standard library only; under a second.
+"""Checks for "How many branches determine a Moore graph".  Exact; standard library only; about a minute.
 
 1. Symmetries of the kept part of the 50-vertex graph that fix the root, and how many extend (5, 4, 3 kept branches).
 2. The two completions for 3 kept branches, and how their traces meet.
 3. The pairs of erased vertices revealed by integer vectors.
-4. The arithmetic of the proposition on 48 branches at degree 57.
+4. The arithmetic of the plane pattern for 48 branches at degree 57.
 """
 import itertools
 from collections import Counter
@@ -145,6 +145,6 @@ outside = t * (k - 2)
 covered = sum(t - a for a in plane)
 assert (outside, covered, outside - covered) == (2640, 2304, 336)
 misses = (k - 1) - t
-assert misses == 8 and 336 * 7 * 6 == 14112 > 3584 == (m - 1) * (m - 2) * misses ** 2
-print("degree 57: 14112 > 3584, so the plane pattern does not occur with 48 branches")
+assert misses == 8 and 336 * 7 * 6 == 14112 > 3080 == (m - 1) * (m - 2) * (misses ** 2 - m)
+print("degree 57: 14112 > 3080, so the plane pattern does not occur with 48 branches")
 print("all checks passed")

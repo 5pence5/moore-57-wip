@@ -39,7 +39,7 @@ A *branch* is a neighbour of a fixed vertex, together with its own other neighbo
 - **[19. Small graphs that must occur](papers/small-graphs/small-graphs.pdf).** Every sparse enough graph without 3- or 4-cycles on up to 31 vertices would occur. *In Lean. A separate list for 14 vertices rests partly on computer programs.*
 - **[21. Many branches](papers/many-branches/many-branches.pdf).** At every large degree k, at least k^(1/40) branches can be built at once. *By hand, using a published sieve theorem. Weaker bounds are in Lean.*
 - **[27. Erased vertices](papers/erased-vertices/erased-vertices.pdf).** Any 111 erased vertices could be restored in only one way. *In Lean.*
-- **[35. How many branches are enough](papers/kept-branches/kept-branches.pdf).** Any 49 of the 57 branches, with their root, would determine the whole graph. *In Lean. The result at degree 7 is by computer.*
+- **[35. How many branches are enough](papers/kept-branches/kept-branches.pdf).** Any 48 of the 57 branches, with their root, would determine the whole graph. *In Lean. The result at degree 7 is by computer.*
 
 ### Related combinatorics
 

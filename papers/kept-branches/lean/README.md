@@ -1,6 +1,6 @@
 # Lean proof of paper 35
 
-This directory proves the main theorem of [How many branches determine a Moore graph](../kept-branches.pdf), its consequence for symmetries, and the test with integer vectors.
+This directory proves both theorems of [How many branches determine a Moore graph](../kept-branches.pdf), their consequences for symmetries, and the test with integer vectors.
 
 Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames claims no credit for the mathematics. There is no `sorry`, no added axiom and no unproved hypothesis. The theorems depend only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), which `Check.lean` prints.
 
@@ -9,13 +9,16 @@ Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames 
 | Theorem 1.1, for k ≥ 5 | `extends_free` | `Free.lean` |
 | Theorem 1.1 for any k with t > m, when root goes to root | `extends_iso` | `Graph.lean` |
 | An isomorphism maps root to root | `root_root` | `Free.lean` |
-| Corollary 1.2 (i) | `extends_57` | `Graph.lean` |
-| Corollary 1.2 (ii), that symmetries extend | `extends_aut_57` | `Free.lean` |
+| Theorem 1.2 and Corollary 1.3 (i), 48 branches | `extends_free48` | `Free48.lean` |
+| Corollary 1.3 (ii), that symmetries extend | `extends_aut_48` | `Free48.lean` |
+| Theorem 1.2 when root goes to root | `extends_48`, `extends_57'` | `Main48.lean` |
+| Facts (1) to (7) of Section 3 | `Sys.pat`, `Sys.miss`, `Sys.spec`, `Sys.gram`, `Sys.meet8`, `Sys.eight8` | `Facts.lean`, `Facts2.lean`, `Main48.lean` |
+| The certificates | `Pat.absurd` | `Cases.lean`, `Data0.lean` to `Data7.lean` |
 | Lemma 2.1 | `Sys.overlap` | `Core.lean` |
 | Statement (1), overlaps 0 or m − 1 | `Sys.overlap_eq` | `Core.lean` |
-| Proposition 3.1 | `Sys.short`, `Sys.forced` | `Reveal.lean` |
+| Proposition 4.1 | `Sys.short`, `Sys.forced` | `Reveal.lean` |
 
-In the case of equality the Lean proof ends differently from the paper. The statements about degree 7 and Proposition 4.1 are not in Lean.
+In the case of equality the Lean proof ends differently from the paper. The statements about degree 7 are not in Lean.
 
 To trust the result, read the statements of the theorems and these definitions. Lean checks the rest.
 
