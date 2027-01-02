@@ -16,7 +16,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 02}
 \fancyhead[R]{\small\sffamily\color{ink}Potential subgraphs}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}31 December 2026\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
 \titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
@@ -58,7 +58,7 @@ These working papers have not been externally peer reviewed. The existence quest
 \vspace{9pt}
 
 \begin{abstract}
-Can a $t$-branch pattern meet the local requirements of a degree-$57$ Moore graph when $t\ge 21$? Under the definition of potential subgraphs given by Smith and Montemanni, a classical elliptic semiplane yields a $30$-branch example. This answers the local question and leaves open whether a full Moore graph exists. We compare two necessary tests for embedding these patterns as branches at a root. One uses eigenvalue interlacing and the other counts ways to attach an outside leaf. Both the semiplane example and an explicit $23$-branch example over $C_2^3\times C_7$ fail both tests. A $22$-branch example passes the numerical interlacing test, but exact enumeration gives just $224$ transversals where at least $1{,}960$ are required.
+Can a $t$-branch pattern meet the local requirements of a degree-$57$ Moore graph when $t\ge 21$? Under the definition of potential subgraphs given by Smith and Montemanni, a classical elliptic semiplane yields a $30$-branch example. This answers the local question and leaves open whether a full Moore graph exists. We compare three necessary tests for embedding these patterns as branches at a root. One uses eigenvalue interlacing, one counts the ways to attach an outside leaf, and one looks at a single pair of leaves. The semiplane example and an explicit $23$-branch example over $C_2^3\times C_7$ fail all three. A $22$-branch example passes the numerical interlacing test, but it has just $224$ transversals where at least $1{,}960$ are required. The third test is the simplest, and it excludes each example by one pair of leaves. That test and the three exclusions by it have been proved in Lean~4 with Mathlib.
 \end{abstract}
 
 
@@ -75,7 +75,7 @@ The edges between two leaf sets of a potential subgraph again form a perfect mat
 A potential subgraph is a combinatorial object that need not lie in a Moore graph. With that reading, Conjecture~2 is false, and the counterexample is classical (Section~\ref{sec:semiplane}). Conjecture~1 is not affected by anything here. In \cite[Section~3]{SM26} the centres are given degree $k$ rather than $k-1$, which counts an edge to the root $w$. Adding a root adjacent to all centres of a potential subgraph preserves girth five, so the examples below are counterexamples under that convention too.
 
 \subsection*{What is and is not new}
-The geometry in Section~\ref{sec:semiplane} is standard; we only add the centres. A similar $30$-branch example has been attributed to the GitHub project \texttt{LING71671/moore57}. We could not verify the contents or date of that report. We make no priority claim for the $30$-branch construction. The interlacing bounds in Section~\ref{sec:tests} extend a lemma in Dalf\'o's survey \cite[Lemma~2.1]{Dal19} from regular to potential subgraphs, by the same argument. The attachment condition follows from the clique partitions of Smith and Montemanni \cite[Section~6]{SM24}. We present the examples $X_{23}$ and $X_{22}$ and the comparison of the two conditions on them. Smith and Montemanni have also proved that no Moore graph of degree $57$ arises when all matchings lie in a group of derangements \cite{SM26,SM26b}. Both $X_{23}$ and $X_{22}$ are of that type, but their theorems concern the full graph and do not restrict potential subgraphs.
+The geometry in Section~\ref{sec:semiplane} is standard; we only add the centres. A similar $30$-branch example has been attributed to the GitHub project \texttt{LING71671/moore57}. We could not verify the contents or date of that report. We make no priority claim for the $30$-branch construction. The interlacing bounds in Section~\ref{sec:tests} extend a lemma in Dalf\'o's survey \cite[Lemma~2.1]{Dal19} from regular to potential subgraphs, by the same argument. The attachment condition follows from the clique partitions of Smith and Montemanni \cite[Section~6]{SM24}. The pair condition, Proposition~\ref{prop:pair}, comes from the same attachment argument. We present the examples $X_{23}$ and $X_{22}$ and the comparison of the conditions on them. The first version of this note, of 31 December 2026, had only the interlacing and counting conditions. The pair condition was found while the results were being formalised. Smith and Montemanni have also proved that no Moore graph of degree $57$ arises when all matchings lie in a group of derangements \cite{SM26,SM26b}. Both $X_{23}$ and $X_{22}$ are of that type, but their theorems concern the full graph and do not restrict potential subgraphs.
 
 \section{A classical potential \texorpdfstring{$30$}{30}-subgraph}\label{sec:semiplane}
 
@@ -91,7 +91,11 @@ A point $sd$ lies on $\ell_a$ exactly when $s(a\cdot d)=1$. So there are no edge
 The incidence graph is bipartite, and two points lie on at most one common line, so it has no triangle or quadrangle. A centre lies on no triangle, since its leaves are pairwise nonadjacent, and on no quadrangle, since a leaf has at most one neighbour in each leaf set. Finally let $x\in L_1$, $y\in L_2$, $z\in L_3$, $x'\in L_1$ be a path in the incidence graph through three branches. Then $x$ and $x'$ are of different types, so $x\ne x'$, and the centre of $L_1$ closes a pentagon.
 \end{proof}
 
-\section{Two necessary conditions}\label{sec:tests}
+\begin{remark}\label{rem:allq}
+The same construction works over any finite field $\F_q$. It gives $q+1$ branches with $2(q-1)$ leaves each, which is the shape of $q+1$ branches in a Moore graph of degree $2q-1$. The proof above uses only that $\F_q$ is a field. For $q=2$ it gives the Petersen graph without one vertex.
+\end{remark}
+
+\section{Three necessary conditions}\label{sec:tests}
 
 Let $M$ be the adjacency matrix of a Moore graph of degree $57$. Its eigenvalues are $57$, $7$ and $-8$, with multiplicities $1$, $1729$ and $1520$.
 
@@ -125,10 +129,20 @@ Let $X$ be a potential $t$-subgraph, $2\le t<57$, consisting of $t$ branches at 
 A leaf $c$ of one of the $57-t$ other branches has exactly one neighbour in each leaf set of $X$. These $t$ neighbours are pairwise nonadjacent, and their only common neighbour is $c$, so they form a transversal $T(c)$. If $T(c)=T(c')$ with $c\ne c'$, two of its elements would have two common neighbours. A leaf of $X$ has one neighbour in each of the $57-t$ other leaf sets, which gives the second statement.
 \end{proof}
 
-The same argument applies to one additional branch: if $X$ has no transversal, then it cannot be extended to a potential $(t+1)$-subgraph.
+The same argument applies to one additional branch: if $X$ has no transversal, then it cannot be extended to a potential $(t+1)$-subgraph. In an extension every leaf of $X$ would lie in a transversal.
+
+\begin{proposition}[the pair condition]\label{prop:pair}
+Let $X$ consist of $t$ branches at a vertex $w$ of a Moore graph of any degree. Let $x$ and $y$ be leaves of $X$ in different branches that are not adjacent and have no common neighbour in $X$. Then some transversal of $X$ contains both $x$ and $y$.
+\end{proposition}
+
+\begin{proof}
+In the full graph $x$ and $y$ have a common neighbour $z$, and $z$ is not in $X$. It is not $w$, which is adjacent to no leaf. It is not adjacent to $w$ either, since $w$ and $x$ have only one common neighbour, the centre of $x$. So $z$ is at distance two from every centre $w_i$. The common neighbour of $z$ and $w_i$ is not $w$, so it is a leaf of branch $i$. Thus $z$ has a neighbour in every leaf set of $X$, and in their own branches these neighbours are $x$ and $y$. They are pairwise nonadjacent, and the only common neighbour of two of them is $z$, which is outside $X$. So they form a transversal.
+\end{proof}
+
+So \emph{a single pair of leaves that lies in no transversal excludes $X$}, for every degree. To find such a pair by computer it is enough to search for transversals through two given leaves, and this search is much smaller than a count of all transversals.
 
 \begin{proposition}\label{prop:thirtyfails}
-$X_{30}$ has an eigenvector with eigenvalue $-29$, and it has no transversal. So it lies in no Moore graph of degree $57$, by either condition, and it cannot be extended to a potential $31$-subgraph.
+$X_{30}$ has an eigenvector with eigenvalue $-29$, and it has no transversal. So it lies in no Moore graph of degree $57$, by any of the three conditions, and it cannot be extended to a potential $31$-subgraph.
 \end{proposition}
 
 \begin{proof}
@@ -136,6 +150,8 @@ The vector equal to $1$ on points, $-1$ on lines and $0$ on centres is an eigenv
 \end{proof}
 
 The same vector shows that any $t\ge10$ branches of $X_{30}$ violate interlacing.
+
+The second half of this proof works over every $\F_q$. So the graph of Remark~\ref{rem:allq} has no transversal and cannot be extended by a further branch. For $q>2$ there is a point and a line in different branches that are not incident, and they have no common neighbour. By Proposition~\ref{prop:pair} the graph does not consist of branches at a vertex of any Moore graph.
 
 \section{Two examples over \texorpdfstring{$C_2^3\times C_7$}{C2 x C2 x C2 x C7}}\label{sec:examples}
 
@@ -171,10 +187,10 @@ let $f$ take the value $(-1)^{h}u_q$ on leaf $h$ of branch $q\le20$, and let $f=
 \[
 \textstyle\sum f=0,\qquad \|f\|^2=10304,\qquad f^{\mathsf T}Af=72576=7\|f\|^2+448,
 \]
-contrary to Proposition~\ref{prop:interlacing}. For the third, an exhaustive search finds no transversal.
+contrary to Proposition~\ref{prop:interlacing}. The pair condition gives a second proof. Leaf $0$ of branch $2$ and leaf $11$ of branch $15$ are not adjacent and have no common neighbour, and no transversal contains both. The search for one has $1592$ nodes. For the third statement, an exhaustive search finds no transversal.
 \end{proof}
 
-The certificate is supported on the first $21$ branches, so they already lie in no Moore graph. The example is of a different kind from the restrictions of $X_{30}$. In $X_{30}$ any three leaf sets induce fourteen disjoint $12$-cycles. In $X_{23}$ the return map around three leaf sets is a translation of $H$, of order $2$, $7$ or $14$, so the cycles have length $6$, $21$ or $42$.
+The vector $f$ is supported on the first $21$ branches, so they already lie in no Moore graph. The example is of a different kind from the restrictions of $X_{30}$. In $X_{30}$ any three leaf sets induce fourteen disjoint $12$-cycles. In $X_{23}$ the return map around three leaf sets is a translation of $H$, of order $2$, $7$ or $14$, so the cycles have length $6$, $21$ or $42$.
 
 \subsection{The graph \texorpdfstring{$X_{22}$}{X22}}
 The second example has $22$ branches. Its $231$ translations are listed in the ancillary file \texttt{x22.json}.
@@ -185,23 +201,24 @@ $X_{22}$ is a potential $22$-subgraph with $1254$ vertices and $14168$ edges. It
 
 \begin{proof}
 The structure of the graph and the number of transversals, four through each leaf, are exact finite checks. A Moore graph would require at least $56\cdot35=1960$ transversals by Proposition~\ref{prop:count}.
+
+The pair condition gives a shorter proof that $X_{22}$ lies in no Moore graph. Leaf $0$ of branch $2$ and leaf $20$ of branch $20$ are not adjacent and have no common neighbour, and no transversal contains both. The search for one has $4190$ nodes.
 \end{proof}
 
 \paragraph{Numerical comparison.}
-For $X_{22}$ the numerical spectrum gives $7$ and $-8$ with multiplicity $21$ each. Apart from these and the largest eigenvalue, the computed eigenvalues lie in $[-7.884,\,6.985]$. This suggests that the interlacing test alone misses the obstruction at $t=22$. The exact count of transversals suffices for the non-embedding conclusion, independently of this computation.
+For $X_{22}$ the numerical spectrum gives $7$ and $-8$ with multiplicity $21$ each. Apart from these and the largest eigenvalue, the computed eigenvalues lie in $[-7.884,\,6.985]$. This suggests that the interlacing test alone misses the obstruction at $t=22$. The exact count of transversals, or the single pair, suffices for the non-embedding conclusion, independently of this computation.
 
 \begin{question}
 What is the largest $t$ for which a potential $t$-subgraph exists for $k=57$? Proposition~\ref{prop:thirty} gives $t\ge30$.
 \end{question}
 
 \begin{question}
-What is the largest $t$ for which a potential $t$-subgraph satisfies both Proposition~\ref{prop:interlacing} and Proposition~\ref{prop:count}?
+What is the largest $t$ for which a potential $t$-subgraph satisfies Propositions~\ref{prop:interlacing}, \ref{prop:count} and~\ref{prop:pair}?
 \end{question}
 
-\clearpage
 \section*{Comparison of the three examples}
-To embed an example as branches of a Moore graph, both tests must hold.
-The final column counts how many transversals would be needed in total.
+To embed an example as branches of a Moore graph, all three tests must hold.
+The final column counts how many transversals would be needed in total. All three examples also fail the pair condition.
 \begin{center}
 \small
 \begin{tabular}{@{}lrrlrr@{}}
@@ -216,8 +233,11 @@ $X_{22}$ & $1{,}254$ & $14{,}168$ & Passes numerically & $224$ & $1{,}960$ \\
 \end{center}
 For $X_{22}$ the counts can also be compared at a single leaf. Fixing leaf zero leaves four choices, whereas each of the $35$ missing branches would require a distinct choice. Translation gives the same count at every leaf of that branch.
 
+\section*{Lean proofs}
+The directory \texttt{lean} has a proof in Lean~4 with Mathlib of Proposition~\ref{prop:pair}, of Remark~\ref{rem:allq} except its last sentence, of the statements about $\F_q$ after Proposition~\ref{prop:thirtyfails}, and of the following facts about $X_{23}$ and $X_{22}$: they are potential subgraphs, the pairs named above lie in no transversal, and the graphs lie in no Moore graph. Only Lean's three standard axioms are used. The interlacing bounds, the count of $224$ and the statement that $X_{23}$ cannot be extended are not in Lean.
+
 \section*{Ancillary files}
-The script \texttt{verify\_note.py} rebuilds the three graphs from the descriptions above. It checks degrees and girth, the two quadratic forms for $X_{30}$ and $X_{23}$, and the counts of transversals through a fixed leaf for $X_{23}$ and $X_{22}$ using integer arithmetic. It also computes the spectrum of $X_{22}$ in floating point.
+The script \texttt{verify\_note.py} rebuilds the three graphs from the descriptions above. It checks degrees and girth, the two quadratic forms for $X_{30}$ and $X_{23}$, and the counts of transversals through a fixed leaf and through the two named pairs for $X_{23}$ and $X_{22}$ using integer arithmetic. It also checks that the tables in the Lean files describe the same graphs. It also computes the spectrum of $X_{22}$ in floating point.
 
 Run \texttt{python3 verify\_note.py} in the directory with \texttt{x22.json}.
 The only dependency beyond the standard library is NumPy. The numerical
