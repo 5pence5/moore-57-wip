@@ -10,6 +10,8 @@ AI generated all the research, proofs, code and writing in this collection. The 
 
 ## Where to start
 
+[The reader's guide](GUIDE.md) picks five papers to read first. It then says in a line or two what each of the others shows and how it was checked.
+
 [The problem in ten vertices](notes/first-steps.md) explains the counting argument using the Petersen graph. It then shows why the same question at degree 57 leads to a matrix with just three eigenvalues.
 
 For a concrete result, start with [paper 2](papers/potential-subgraphs/potential-subgraphs.pdf). A 22-branch example passes a numerical test on its eigenvalues. Yet there are just **224** ways to attach an outside leaf to all 22 branches. A full graph would need **at least 1,960**. One badly placed pair of leaves is already enough to rule it out.
