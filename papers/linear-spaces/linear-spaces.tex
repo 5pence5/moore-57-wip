@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Planar graphs determine Steiner systems and Latin squares},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 66}
+\fancyhead[R]{\small\sffamily\color{ink}Planar counts and Steiner systems}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\hm}{\operatorname{hom}}
+\newcommand{\fail}{\operatorname{fail}}
+\newcommand{\CC}{C}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Planar graphs determine\\Steiner systems and Latin squares\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+A linear space is a set of points and lines in which any two points lie on exactly one line. We prove that two finite linear spaces with at least three points on every line are isomorphic if they are quantum isomorphic, and that such a space has no quantum symmetry, unless all points lie on one line. This covers all Steiner systems $S(2,k,v)$ with $v>k\ge3$. We prove the same for Latin squares and for sets of mutually orthogonal Latin squares. It follows that the numbers of homomorphisms from planar graphs determine the strongly regular graphs of these systems, apart from small cases. So planar graphs separate pairs of strongly regular graphs that the $k$-dimensional Weisfeiler--Leman test does not separate, for every $k$. For systems of triples in which some points are not joined, we find the exact degree at which quantum symmetry begins. The main theorems have been checked in Lean~4.
+\end{abstract}
+
+\section{Results}
+
+For graphs $F$ and $G$ let $\hm(F,G)$ be the number of maps from $F$ to $G$ that send edges to edges. The numbers $\hm(F,G)$ for all planar $F$ are the \emph{planar counts} of $G$. A \emph{magic unitary} is a matrix of projections $u(x,y)$ in a unital $C^*$-algebra $A\ne0$ in which every row and every column has sum $1$. Man\v{c}inska and Roberson \cite{MR20} proved that $G$ and $G'$ have the same planar counts if and only if they are \emph{quantum isomorphic}: there is a magic unitary $u$ with $A_Gu=uA_{G'}$, where $A_G$, $A_{G'}$ are the adjacency matrices.
+
+We use the same notion for systems of points and blocks. A \emph{quantum isomorphism} between two systems consists of a magic unitary $u$ on the points and a magic unitary $w$ on the blocks, over the same algebra, with
+\begin{equation}\label{eq:inc}
+u(p,x)\,w(B,C)=0\quad\text{unless}\quad (p\in B\iff x\in C).
+\end{equation}
+A system has \emph{no quantum symmetry} if all entries of every quantum isomorphism from the system to itself commute.
+
+A \emph{linear space} is a finite system in which any two points lie on exactly one block, here called a line, and in which not all points lie on one line. Lines may have different sizes.
+
+\begin{theorem}\label{thm:space}
+Let two linear spaces have at least three points on every line. If they are quantum isomorphic, they are isomorphic. Such a space has no quantum symmetry.
+\end{theorem}
+
+This includes all Steiner systems $S(2,k,v)$ with $v>k\ge3$, the points and lines of affine and projective spaces with at least three points on a line, and all projective planes. For planes it was proved in \cite{E45}, and the last part of the proof below comes from there. Both conditions are needed. Four points with all pairs as lines, and four points on a single line, have quantum symmetry.
+
+The incidence graph of a system has the points and blocks as vertices, and a point is joined to the blocks that contain it. A quantum isomorphism of graphs has entry $0$ at two vertices of different degree. So, among Steiner systems with the same $v$ and $k$, the planar counts of the incidence graph determine every $S(2,k,v)$ with $v>k\geq3$ that is not a projective plane, and a plane up to duality \cite{E45}.
+
+\begin{theorem}\label{thm:latin}
+Theorem~\ref{thm:space} also holds for Latin squares of order at least $2$, and for sets of mutually orthogonal Latin squares. Here the points are the rows, columns and symbols, and the blocks are the cells.
+\end{theorem}
+
+So two finite groups with quantum isomorphic multiplication tables are isomorphic, since groups with isotopic tables are isomorphic.
+
+\begin{theorem}\label{thm:graph}
+Join two blocks of a system when they have a common point. If the graphs of two systems of one of the following kinds, with equal parameters, have the same planar counts, then the systems are isomorphic.
+\begin{enumerate}
+\item Steiner systems $S(2,k,v)$ with $v>k\geq3$ and $r=\frac{v-1}{k-1}>2(k-1)^2+1$. For $k=3$ this means $v\ge21$.
+\item Latin squares of order $n\ge6$.
+\item Sets of $k-2$ mutually orthogonal Latin squares of order $n$ with $n-1>2(k-1)(k-2)$.
+\end{enumerate}
+\end{theorem}
+
+These graphs are strongly regular. A graph with the planar counts of a strongly regular graph is strongly regular with the same parameters, because $A^2$ is a combination of $A$, $I$ and $J$, and this passes through $u$. By a theorem of Bruck \cite{Br63}, every graph with the parameters of a Latin square graph of order $n>23$ is one. By a theorem of Bose \cite{Bo63}, for fixed $k$ and large $v$ every graph with the parameters of the block graph of an $S(2,k,v)$ is one. So in these ranges the planar counts determine the graph among \emph{all} graphs.
+
+Planar graphs of bounded treewidth would not be enough. Novotn\'y \cite{No26} shows that for every $k$ there are two Latin square graphs, of two groups of equal order, that are not isomorphic and that the $k$-dimensional Weisfeiler--Leman test does not separate. This test sees all counts $\hm(F,G)$ with $F$ of treewidth at most $k$ \cite{Dv10,DGR18}. His groups have order more than $23$, so some planar graph has different counts for the two. We have read the statement of his theorem but not checked its proof.
+
+Planar counts do not determine all symmetric designs \cite{CM24,E45}. There two blocks have more than one common point.
+
+\begin{theorem}\label{thm:triples}
+Consider systems of triples on $v$ points in which two points lie on at most one triple.
+\begin{enumerate}
+\item If every point lies on more than $(v-2)/3$ triples, the system has no quantum symmetry, and every such system that is quantum isomorphic to it is isomorphic to it.
+\item For every $m\ge1$ there is a system on $v=3\cdot2^m-1$ points, with every point on at least $(v-2)/3$ triples, that has quantum symmetry.
+\item For every $m\ge1$ there are two systems on $v=10\cdot2^m-1$ points, with every point on at least $(3v-7)/10$ triples, that are quantum isomorphic but not isomorphic.
+\end{enumerate}
+\end{theorem}
+
+\section{Basic facts}
+
+Different entries in a row or column of a magic unitary have product $0$. Let two points always lie on at most one common block. Suppose $a\ne b$ lie on $B$, and $x\ne y$ lie on $C$. We insert $1=\sum_Dw(B,D)$ and use \eqref{eq:inc}. This gives
+\begin{equation}\label{eq:ins}
+u(a,x)u(b,y)=u(a,x)w(B,C)u(b,y),
+\end{equation}
+and the left side is $0$ if $x\neq y$ lie on no common block. In the same way, if $B,D$ have the common point $a$, and $C\ne E$ have the common point $x$, then $w(B,C)w(D,E)=w(B,C)u(a,x)w(D,E)$. If exactly one of the pairs $B,D$ and $C,E$ has a common point, then $w(B,C)w(D,E)=0$.
+
+\emph{Entries of flags commute} (Schmidt \cite{Sch20}): if $a\in B$ and $x\in C$, then $u(a,x)$ and $w(B,C)$ commute. Indeed $u(a,x)w(B,C)u(a,y)=u(a,x)u(a,y)=0$ for $y\in C\setminus\{x\}$, and it is also $0$ for $y\notin C$. Summing over $y\neq x$ gives $u(a,x)w(B,C)=u(a,x)w(B,C)u(a,x)$, which is self-adjoint.
+
+\emph{If all entries of $u$ commute, the systems are isomorphic}, when every block has two points. By \eqref{eq:ins} each $w(B,C)$ is a sum of products of entries of $u$. So all entries of $u$ and $w$ generate a commutative $C^*$-algebra. It has a character, which turns $u$ and $w$ into permutation matrices that satisfy \eqref{eq:inc}.
+
+\section{Linear spaces}
+
+We prove Theorem~\ref{thm:space}. Fix two points $a\ne b$ and write $A_i=u(a,i)$, $B_j=u(b,j)$. These are two families of projections with sum $1$, and $A_iB_i=B_iA_i=0$. We show that $A_i$ and $B_j$ commute. For points $x\ne y$ we write $xy$ for the line through them.
+
+\subsection{What a product of three entries says about the space}
+
+\begin{lemma}\label{lem:key}
+Let $A_iB_jA_l\ne0$ with $i\ne l$. Then $i,j,l$ are different points of one line $C$. For every point $z\notin C$, every line that misses $z$ and meets $zi$ and $zj$ also meets $zl$.
+\end{lemma}
+\begin{proof}
+Clearly $j\ne i,l$. Let $C=ij$ and $e=w(ab,C)$. By \eqref{eq:ins} we may insert $e$ between $A_i$ and $B_j$, and $e$ commutes with $B_j$. Since $eA_l=0$ for $l\notin C$, we get $l\in C$, and $A_iB_jA_l=A_iB_jA_le$.
+
+Let $z\notin C$. Since $\sum_cu(c,z)=1$, there is a point $c$ with $A_iB_jA_l\,u(c,z)\ne0$. Then $c$ is not on $ab$, because otherwise $eu(c,z)=0$. For $i'\in C$ we have
+\[
+e\,u(c,z)\,w(ac,zi')=u(a,i')\,e\,u(c,z).
+\]
+To see this, note that $u(c,z)$ and $w(ac,zi')$ commute, insert $u(a,i')$ between $e$ and $w(ac,zi')$, and use \eqref{eq:ins} to remove $w(ac,zi')$. The same holds with $b$ for $a$. Applying this three times we get
+\[
+e\,V=A_iB_jA_l\,e\,u(c,z)\ne0,\qquad V=u(c,z)\,w(ac,zi)\,w(bc,zj)\,w(ac,zl).
+\]
+So $V\neq0$.
+
+Let $D$ be a line that misses $z$ and meets $zi$ in $x$ and $zj$ in $y$. Since $\sum_Ew(E,D)=1$, there is a line $E$ with $w(E,D)V\ne0$. Then $w(E,D)w(ac,zi)\ne0$, so $E$ meets $ac$ in a point $s$. As before, $w(E,D)u(c,z)w(ac,zi)=u(s,x)w(E,D)u(c,z)$. Hence $w(E,D)u(c,z)w(bc,zj)\,w(ac,zl)\neq0$. In the same way $E$ meets $bc$ in a point $t$, and $w(E,D)u(c,z)w(bc,zj)=u(t,y)w(E,D)u(c,z)$. Hence $w(E,D)u(c,z)w(ac,zl)\ne0$, and so $w(E,D)w(ac,zl)\neq0$. Since $E$ meets $ac$, the line $D$ meets $zl$.
+\end{proof}
+
+\subsection{Good triples}
+Let $i,j,l$ be different points of a line $C$. We write $G(i,j;l)$ for the property in Lemma~\ref{lem:key}: for every $z\notin C$, every line that misses $z$ and meets $zi$ and $zj$ also meets $zl$. We call $\{i,j,l\}$ \emph{good} if $G$ holds for all orders of $i,j,l$ and, for every $z\notin C$, the lines $zi$, $zj$, $zl$ have equally many points.
+
+\begin{lemma}\label{lem:good}
+\begin{enumerate}
+\item If $G(i,j;l)$, then $|zj|\le|zl|$ for all $z\notin C$. If equality holds for all $z$, then $G(i,l;j)$.
+\item If $A_iB_jA_l\ne0$ and $i\neq l$, then $\{i,j,l\}$ is good.
+\item If $\{i,j,l\}$ and $\{i,j,m\}$ are good and $l\ne m$, then $\{i,l,m\}$ and $\{j,l,m\}$ are good.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Fix a point $x\neq z$ on $zi$. For each $y\neq z$ on $zj$ the line $xy$ meets $zl$. Different $y$ give different lines through $x$, and so different points of $zl$. This gives the inequality. If the sizes are equal, every point of $zl$ other than $z$ is joined to $x$ by a line that meets $zj$. This holds for all $x$.
+
+(2) We have $G(i,j;l)$. The adjoint $A_lB_jA_i$ is not $0$, so $G(l,j;i)$. By (1), and since $G$ is symmetric in its first two places, $|zi|=|zl|\ge|zj|$. If $B_jA_lB_{j'}=0$ for all $j'\ne j$, then $B_jA_l=B_jA_lB_j$ is self-adjoint, so $B_j$ and $A_l$ commute and $A_iB_jA_l=A_iA_lB_j=0$. So there is $j'\ne j$ with $B_jA_lB_{j'}\ne0$. Lemma~\ref{lem:key} for the adjoint gives $G(j',l;j)$, and (1) gives $|zl|\le|zj|$. So all three sizes are equal, and (1) gives $G$ in all orders.
+
+(3) The sizes are equal. A line that meets $zi$ and $zl$ meets $zj$, and so it meets $zm$. This is $G(i,l;m)$, and (1) gives the other orders. The case of $j$ is the same.
+\end{proof}
+
+So the points of $C$ fall into classes such that any two points lie in exactly one class, and three points of one class form a good triple. By (2), $A_iB_jA_l=0$ for $i\ne l$ unless $i,j,l$ lie in one class.
+
+\subsection{Perspectivities}
+For points $y_1,\dots,y_4$ of a line $C$, and for lines $m_1,\dots,m_4$ through a point $o$, let
+\begin{align*}
+\Gamma(C;y_1,\dots,y_4)&=\sum_B\sum_{c,d\in B}w(B,C)\,u(c,y_1)u(d,y_2)u(c,y_3)u(d,y_4),\\
+\Gamma(o;m_1,\dots,m_4)&=\sum_p\sum_{D,E\ni p}u(p,o)\,w(D,m_1)w(E,m_2)w(D,m_3)w(E,m_4).
+\end{align*}
+
+\begin{lemma}\label{lem:inv}
+If $o\notin C$ and $m_i=oy_i$, then $\Gamma(C;y_1,\dots,y_4)=\Gamma(o;m_1,\dots,m_4)$.
+\end{lemma}
+\begin{proof}
+Multiply the left side by $\sum_pu(p,o)$ on the right, and the right side by $\sum_Bw(B,C)$ on the left. Compare the terms for fixed $B$ and $p$. If $p\in B$, then $w(B,C)u(p,o)=0$, and both terms are $0$. Let $p\notin B$. The map $c\mapsto pc$ is a bijection from the points of $B$ to the lines on $p$ that meet $B$, and by Section~2
+\[
+w(B,C)u(c,y_i)u(p,o)=w(B,C)w(pc,m_i)u(p,o)=w(B,C)u(p,o)w(pc,m_i).
+\]
+Since $w(B,C)$ commutes with $u(c,y_i)$ and $u(d,y_i)$, we can use this four times. So the term for $c,d$ on the left equals the term for $pc,pd$ on the right. Let $D$ be a line on $p$ that does not meet $B$. Then $w(B,C)w(D,m_i)=0$, because $C$ meets $m_i$. So the terms with $D$ in the first place are $0$. If $D$ is in the second place only, we first use the displayed formula for the first factor, and then the same argument applies.
+\end{proof}
+
+\begin{lemma}\label{lem:move}
+Let $\{i,m,j\}$ and $\{i,m,j'\}$ be good. Then $A_iB_jA_mB_i=A_iB_{j'}A_mB_i$ and $A_iB_jA_iB_m=A_iB_{j'}A_iB_m$.
+\end{lemma}
+\begin{proof}
+We may assume $j\ne j'$. Multiply $\Gamma(C;y_1,\dots,y_4)$ by $A_{y_1}$ on the left and $B_{y_4}$ on the right. Only the term with $c=a$, $d=b$, $B=ab$ is left. If $y_1\ne y_2$ the result is $A_{y_1}B_{y_2}A_{y_3}B_{y_4}$ by \eqref{eq:ins}. So it is enough to find perspectivities that take $i,m,j$ to $i,m,j'$.
+
+Take $o\notin C$ and a point $r\neq o,j$ on $oj$. Then $r\notin C$. Let $k=ir$. It misses $o$, since otherwise $k=oj$ would contain $i$ and $j$. It meets $oi$ and $oj$, so it meets $om$ in a point $n$, because $\{i,j,m\}$ is good. The line $rj'$ misses $o$ and meets $oj$ and $oj'$, so it meets $om$ in a point $o'$, because $\{j,j',m\}$ is good. The point $o'$ is not on $C$. Otherwise $o'=m$, and $rj'=C$ would contain $r$. It is not on $k$ either. If $o'=r$, then $om=oj$, which is false. If $o'\ne r$ were on $k$, then $k=rj'$ would contain $i$ and $j'$, and so it would be $C$. Projection from $o$ takes $i,m,j$ to the points $i,n,r$ of $k$. Projection from $o'$ takes these to $i,m,j'$. Use Lemma~\ref{lem:inv} four times.
+\end{proof}
+
+\subsection{End of the proof}
+Fix $s\ne m$. We show that $A_s$ and $B_m$ commute. If $s$ and $m$ are not on a common good triple, then $A_sB_mA_l=0$ for all $l\neq s$, so $A_sB_m=A_sB_mA_s$ is self-adjoint and we are done. Otherwise let $K$ be the class of $s$ and $m$ and $N=|K|\ge3$.
+
+\emph{Step 0.} Let $R=\sum_{j\in K\setminus\{s\}}B_j$. Then $A_sR=A_sRA_s$. Indeed let $l\ne s$. If $l\notin K$ then $A_sB_jA_l=0$ for all $j\in K\setminus\{s\}$. If $l\in K$, then $A_sB_jA_l=0$ for all $j\notin K$ and for $j=s$, so $A_sRA_l=A_s\bigl(\sum_jB_j\bigr)A_l=0$.
+
+\emph{Step 1.} For different $i,j,k\in K$ we have $A_iB_jA_kB_i=0$. Indeed $\sum_jA_iB_jA_kB_i=A_iA_kB_i=0$. By Lemma~\ref{lem:good} only the terms with $j\in K\setminus\{i,k\}$ can be different from $0$, and these $N-2$ terms are equal by Lemma~\ref{lem:move}.
+
+\emph{Step 2.} Let $S_j=A_sB_jA_s$. For $j\neq k$ in $K\setminus\{s\}$ we have
+\begin{equation}\label{eq:SS}
+(N-2)S_jS_k=S_k-S_k^2.
+\end{equation}
+Indeed $\sum_{j\in K\setminus\{s\}}A_sB_jA_sB_kA_s=A_sRA_sB_kA_s=A_sRB_kA_s=S_k$. The term with $j=k$ is $S_k^2$, and the others are equal by Lemma~\ref{lem:move}. The right side is self-adjoint, so $S_j$ and $S_k$ commute.
+
+\emph{Step 3.} For $i\neq j$ in $K\setminus\{s\}$ let $X=S_iS_j$. We show that $X=0$. By \eqref{eq:SS}, $X=S_kS_j$ for all $k\in K\setminus\{s,j\}$. So $A_kB_jX=(A_kB_jA_sB_k)A_sS_j=0$ for these $k$, by Step 1. For $k\notin K$ we have $A_kB_jX=A_kB_jA_sX=0$, and $A_jB_j=0$. Hence $B_jX=\sum_kA_kB_jX=A_sB_jX$. It follows that $S_jX=A_sB_jX$ and $S_j^2X=A_sB_jA_sB_jX=A_sB_jX=S_jX$. Multiply \eqref{eq:SS}, for $S_iS_j$, by $X$ on the right. This gives $(N-2)X^2=0$. Since $X$ is self-adjoint, $X=0$.
+
+\emph{Step 4.} By \eqref{eq:SS}, $S_m=S_m^2$. Let $T=A_sB_m-A_sB_mA_s$. Then $TT^*=S_m-S_m^2=0$. So $A_sB_m=A_sB_mA_s$ is self-adjoint, and $A_s$ and $B_m$ commute. \hfill\qedsymbol
+
+\section{Latin squares}
+
+We prove Theorem~\ref{thm:latin}. The points are divided into $k\ge3$ groups: rows, columns, and the symbols of each square. Each block has one point in each group, and two points of different groups lie on exactly one block. Two different points lie in the same group if and only if they lie on no common block, so $u(a,x)u(b,y)=0$ unless ($a,b$ in one group $\iff$ $x,y$ in one group).
+
+Let $g(a,j)=\sum_{y}u(a,y)$ over the points $y$ of group $j$. This depends only on the group of $a$: if $a,a'$ lie in one group, then $g(a,j)g(a',j')=0$ for $j\neq j'$, so $g(a,j)=g(a,j)g(a',j)=g(a',j)$. If $a\in B$, then $g(a,j)w(B,C)=u(a,x)w(B,C)$, where $x$ is the point of $C$ in group $j$. So $g(a,j)$ commutes with $w(B,C)$. Every block meets the group of $a$, so \emph{all $g(a,j)$ commute with all $w(B,C)$}.
+
+Take two different blocks $B,B'$ on $a$. If $w(B,C)w(B',C')\ne0$, then $C$ and $C'$ meet in one point, in group $i$ say, and
+\[
+w(B,C)w(B',C')=w(B,C)u(a,x)w(B',C')=g(a,i)\,w(B,C)w(B',C').
+\]
+Summing over all $C,C'$ we see that $g(a,j)$ is the sum of those $w(B,C)w(B',C')$ in which $C$ and $C'$ meet in group $j$. So \emph{all $g$ commute with each other}.
+
+Let $a,b$ lie in different groups, and let $x,y$ lie in different groups $i,j$. If $B=ab$ and $C=xy$, then $u(a,x)u(b,y)=u(a,x)w(B,C)u(b,y)=g(a,i)g(b,j)w(B,C)$. The three factors commute, so $u(a,x)$ and $u(b,y)$ commute. If $a,b$ lie in one group, write $u(a,x)=g(a,i)\sum_{C\ni x}w(B,C)$ for a block $B$ on $a$. By \eqref{eq:ins}, $w(B,C)$ is a sum of products of entries of two points of $B$ in two other groups, and these commute with $u(b,y)$. Also $g(a,i)=g(b,i)$ is a sum of entries of $b$, so it commutes with $u(b,y)$. So all entries commute. \hfill\qedsymbol
+
+\section{From graphs to systems}
+
+We prove Theorem~\ref{thm:graph}. Let $w$ be a magic unitary on the blocks with $A_Gw=wA_{G'}$. We construct $u$ such that \eqref{eq:inc} holds. Then Theorems~\ref{thm:space} and~\ref{thm:latin} apply.
+
+Every block has $k$ points and every point is on $r$ blocks. If $B,c$ are two blocks with a common point $p$ and $q\neq p$ is a point of $B$, then the number of blocks other than $B$ on $q$ that meet $c$ is a constant $\varepsilon$. It is $k-1$ for Steiner systems and $k-2$ for $k-2$ Latin squares. In all cases of the theorem $r-1>2(k-1)\varepsilon$. 
+
+Fix blocks $B$ and $D$ and let $f=w(B,D)$. Let $T(c,d)=f\,w(c,d)$, where $c$ runs over the blocks that meet $B$ and $d$ over those that meet $D$. Let $J(c,c')=1$ if $c$ and $c'$ meet $B$ in the same point, and $0$ otherwise. Let $R(c,c')=1$ if $c$ and $c'$ meet each other and meet $B$ in different points. Define $J',R'$ in the same way for $D$. We have $f\,w(c,d)=0$ if only one of ``$c$ meets $B$'' and ``$d$ meets $D$'' is true. So the relation $A_Gw=wA_{G'}$, multiplied by $f$, gives
+\[
+(J+R)T=T(J'+R').
+\]
+Let $m=r-1$. Then $J^2=mJ$, $J'^2=mJ'$. By the definition of $\varepsilon$ we have $JR=RJ$ and $J'R'=R'J'$, and the row sums of $R$, and the column sums of $R'$, are $\sigma=(k-1)\varepsilon$. Let $Y=mJT-JTJ'$. Then
+\[
+mY=YR'-RY .
+\]
+If $M$ is the largest norm of an entry of $Y$, then $mM\le2\sigma M$. So $Y=0$. In the same way $mTJ'=JTJ'$, and therefore $JT=TJ'$.
+
+Let $B,c$ be two blocks on $p$ and $D,d$ two blocks on $x$. Let $P(c,x)=\sum_{d'\ni x}w(c,d')$. The equation $JT=TJ'$ at $(c,d)$ says that $w(B,D)P(c,x)=w(B,D)\sum_{c'\ni p}w(c',d)$. The left side does not depend on $d$ and the right side does not depend on $c$. Summing over the blocks $D$ on $x$ we get
+\[
+P(a,x)P(b,x)=P(a,x)P(c,x)\quad\text{for three blocks }a,b,c\text{ on }p .
+\]
+Taking adjoints, $P(b,x)P(a,x)=P(c,x)P(a,x)$. Since $P(b,x)P(a,x)=P(b,x)P(c,x)$ and $P(c,x)P(a,x)=P(c,x)P(b,x)$, the projections $P(b,x)$ and $P(c,x)$ commute. So all $P(\cdot,x)$ for blocks on $p$ commute, and all products of two different ones are equal. Let $u(p,x)$ be this product. It is a projection. Two blocks that meet go to blocks with exactly one common point, so the rows of $u$ have sum $1$. The construction from the other side gives the same elements, so the columns have sum $1$ too. Finally $u(p,x)w(B,C)=0$ if exactly one of $p\in B$, $x\in C$ holds. \hfill\qedsymbol
+
+\section{Triples}
+
+We prove Theorem~\ref{thm:triples}.
+
+\emph{Part 1.} First let $a,b,c$ and $x,y,z$ be two triples and $e=w(\{a,b,c\},\{x,y,z\})$. The nine elements $e\,u(\cdot,\cdot)$ form a $3\times3$ matrix of projections with all row and column sums $e$. So $e\,u(a,x)u(b,y)=e\,u(a,x)u(c,z)$. Hence $u(a,x)u(b,y)u(a,z)=0$, and $u(a,x)u(b,y)=u(a,x)u(b,y)u(a,x)$ is self-adjoint. So the entries of two joined points commute.
+
+If $\{p,c,d\}$ is a triple, then $u(p,x)=\sum u(c,y)u(d,z)$ over the pairs $(y,z)$ for which $\{x,y,z\}$ is a triple. So if $c$ and $d$ are both joined to $q$, the entries of $p$ and $q$ commute. Let $p$ and $q$ not be joined, and let them lie on $r_p$ and $r_q$ triples. There are $v-1-2r_q$ points other than $q$ that are not joined to $q$, and $p$ is one of them. If every triple on $p$ contained another one, we would have $r_p\le v-2-2r_q$. This is false when $r_p,r_q>(v-2)/3$. So all entries commute.
+
+\emph{Part 2.} Let $V=\F_2^m$ and $F=V\setminus\{0\}$. The points are $F$ and two copies of $V$. The triples are $\{a,b,a+b\}$ in $F$, and $\{v,v',v+v'\}$ with $v\neq v'$ in one copy and $v+v'$ in $F$. Translation of one copy alone is an automorphism. So there are two automorphisms, not the identity, that move disjoint sets of points. This gives quantum symmetry \cite{Sch20b}. A point of a copy lies on $2^m-1=(v-2)/3$ triples, and a point of $F$ lies on more.
+
+\emph{Part 3.} Take $F$ as before and nine copies $O_s$ of $V$, one for each cell $s$ of a $3\times3$ square. Add the triples in $F$ and those of Part 2 in each $O_s$. Fix $c\in F$. For each of the six lines $\{s,t,r\}$ of the square add the triples
+\[
+\{(s,v),\ (t,v'),\ (r,v+v'+\epsilon c)\},
+\]
+where $\epsilon\in\{0,1\}$ depends on the line. In the first system all $\epsilon$ are $0$. In the second they are the signs of the Mermin--Peres square: there are real symmetric $4\times4$ matrices $M_s$ with $M_s^2=1$ that commute along each line and have product $(-1)^\epsilon$ on it, and an odd number of the $\epsilon$ is $1$. A point of $O_s$ lies on $2^m-1+2\cdot2^m=(3v-7)/10$ triples.
+
+Let $u(a,a)=1$ for $a\in F$, and
+\[
+u\bigl((s,v),(s,v)\bigr)=\tfrac12(1+M_s),\qquad u\bigl((s,v),(s,v+c)\bigr)=\tfrac12(1-M_s),
+\]
+with all other entries $0$. On each line the three matrices commute, and on a common eigenvector the numbers of eigenvalues $-1$ add up to $\epsilon$ modulo $2$. So triples go to triples, and this defines $w$.
+
+Suppose there is an isomorphism. The points of $F$ are those joined to all other points, so it maps $F$ to $F$, by a linear map $L$ of $V$. It permutes the copies by a symmetry of the square, and on $O_s$ it is $v\mapsto Lv+b_s$. The triples of a line $\{s,t,r\}$ give $b_s+b_t+b_r=\epsilon c$. Add these equations over the six lines. Each $b_s$ occurs twice, so $0=c$, a contradiction. \hfill\qedsymbol
+
+\section{Questions and checks}
+
+\begin{question}
+What replaces $(v-2)/3$ in Theorem~\ref{thm:triples} for blocks of size $k\geq4$? For triples, where between $3/10$ and $1/3$ does part 1 begin to hold for isomorphism alone?
+\end{question}
+
+Theorems~\ref{thm:space}, \ref{thm:latin}, \ref{thm:graph} and part 1 of Theorem~\ref{thm:triples} have been proved in Lean~4 with Mathlib, using only the three standard axioms. In Lean the graphs of Theorem~\ref{thm:graph} are assumed to be quantum isomorphic. The theorem of Man\v{c}inska and Roberson is not in Lean, and neither are the remarks that use \cite{Br63,Bo63,No26}. Parts 2 and 3 of Theorem~\ref{thm:triples} are proofs by hand. The program \texttt{examples.py} builds these systems for small $m$ and confirms the degrees and the quantum isomorphism in part 3. Searches on 2 January 2027 found no earlier source for Theorems~\ref{thm:space} and~\ref{thm:latin}. We make no claim of priority.
+
+\begin{thebibliography}{99}
+\bibitem{Bo63} R.~C. Bose, Strongly regular graphs, partial geometries and partially balanced designs, \emph{Pacific J. Math.} 13 (1963), 389--419.
+\bibitem{Br63} R.~H. Bruck, Finite nets II: uniqueness and imbedding, \emph{Pacific J. Math.} 13 (1963), 421--457.
+\bibitem{CM24} A.~Chan and W.~J. Martin, \href{https://arxiv.org/abs/2209.04581}{Quantum isomorphism of graphs from association schemes}, arXiv:2209.04581.
+\bibitem{DGR18} H.~Dell, M.~Grohe and G.~Rattan, \href{https://arxiv.org/abs/1802.08876}{Lov\'asz meets Weisfeiler and Leman}, arXiv:1802.08876.
+\bibitem{Dv10} Z.~Dvo\v{r}\'ak, On recognizing graphs by numbers of homomorphisms, \emph{J. Graph Theory} 64 (2010), 330--342.
+\bibitem{E45} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/planes-and-spaces}{Planar graphs tell projective planes apart, but not projective spaces}, Working Paper No.~45 in this series.
+\bibitem{MR20} L.~Man\v{c}inska and D.~E. Roberson, \href{https://arxiv.org/abs/1910.06958}{Quantum isomorphism is equivalent to equality of homomorphism counts from planar graphs}, arXiv:1910.06958.
+\bibitem{No26} T.~Novotn\'y, \href{https://arxiv.org/abs/2612.29404}{The Weisfeiler--Leman dimension of strongly regular graphs}, arXiv:2612.29404 (December 2026), Theorem 1.2.
+\bibitem{Sch20} S.~Schmidt, \href{https://arxiv.org/abs/1906.06537}{On the quantum symmetry of distance-transitive graphs}, \emph{Adv. Math.} 368 (2020), 107150.
+\bibitem{Sch20b} S.~Schmidt, Quantum automorphisms of folded cube graphs, \emph{Ann. Inst. Fourier} 70 (2020), 949--970.
+\end{thebibliography}
+\end{document}

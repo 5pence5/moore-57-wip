@@ -42,7 +42,7 @@ AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27, 35 and 58, and Jack Ea
 
 ## Related combinatorics
 
-Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 63, 64 and 65, and Jack Eames claims no credit for the mathematics.
+Work in this section is not about the degree-57 graph. AI generated all of papers 8, 10, 11, 13, 14, 15, 16, 17, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 63, 64, 65 and 66, and Jack Eames claims no credit for the mathematics.
 
 | Paper | Main question | Files |
 |---|---|---|
@@ -94,6 +94,7 @@ Work in this section is not about the degree-57 graph. AI generated all of paper
 | 61. Large groups do not help the cops | In cops and robbers, let n places be joined in groups of k, where a player can move anywhere within a group. How many cops are needed? Erde, Kang, Lehner, Mohar and Schmid [conjectured](https://arxiv.org/abs/2307.15512) at most about √(n/k). This is false when k is large: for every k ≥ 3 there are connected examples on which √n/20 cops do not win. For a fixed k, with a constant that may depend on k, the question stays open. | [PDF](papers/large-groups/large-groups.pdf) · [Source](papers/large-groups/) · [Lean proof](papers/large-groups/lean/) |
 | 64. Random walks and coin tosses | Start a random walk at a vertex of a graph. How far away is it after n steps? For Johnson, Grassmann and several other families of graphs, the distance behaves like the number of heads in a fixed number of independent coin tosses, for every n. For words of length d ≥ 2 over N letters, where one step changes one letter, this is true exactly when N ≥ 4d − 1. | [PDF](papers/random-walks/random-walks.pdf) · [Source](papers/random-walks/) · [Lean proof](papers/random-walks/lean/) |
 | 65. Graphs close to the bipartite Moore bound | How few vertices can a graph have if every vertex has at least d neighbours and the shortest cycle has length at least 2k? Counting from an edge gives a lower bound. For k = 5 and every k ≥ 7 the true number is above it by an amount that grows without limit with d. For k = 4 and 6 it is equal to the bound or far above it. The same holds for the largest bipartite graphs of diameter k. The method builds on work of Garbe, Henriksson, Ganz and others from November and December 2026 on odd girth. | [PDF](papers/near-polygons/near-polygons.pdf) · [Source](papers/near-polygons/) · [Lean proof of the main theorems](papers/near-polygons/lean/) |
+| 66. Planar graphs determine Steiner systems and Latin squares | Count the maps into a graph from every graph that can be drawn without crossings. Do these numbers determine the graph? Not in general, but they do for the strongly regular graphs of Steiner systems with blocks of any size from three up, and of Latin squares, apart from small cases. The reason is that these systems have no quantum symmetry, and two of them that are quantum isomorphic are isomorphic. | [PDF](papers/linear-spaces/linear-spaces.pdf) · [Source and check](papers/linear-spaces/) · [Lean proof of the main theorems](papers/linear-spaces/lean/) |
 
 ## A question to work on
 
@@ -111,7 +112,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all sixty-two scripts, the NumPy or SymPy dependency for nineteen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all sixty-three scripts, the NumPy or SymPy dependency for twenty of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 
