@@ -33,8 +33,9 @@ For a concrete result, start with [paper 2](papers/potential-subgraphs/potential
 | 22. Finding a moving robber | Now part of paper 18. | [Paper 18](papers/telling-apart/telling-apart.pdf) · [Earlier version](papers/moving-robber/moving-robber.pdf) |
 | 23. Small dense pieces | Must a degree-57 graph contain a small piece in which every vertex has three neighbours? Yes, one on at most 15 vertices, and one of five explicit graphs must occur. Every edge lies in a Petersen graph or in one particular graph on 15 vertices. Such a piece also occurs in every regular graph without 3- or 4-cycles that is close to the smallest possible size. With 30 vertices it is enough to be within any fixed factor of that size, if the degree is large. | [PDF](papers/dense-pieces/dense-pieces.pdf) · [Source and checks](papers/dense-pieces/) · [Lean proof](papers/dense-pieces/lean/) |
 | 27. Erased vertices | If some vertices of the graph are erased, can they be restored in only one way? Any 111 can. Some sets of 112 cannot, and the paper says which. | [PDF](papers/erased-vertices/erased-vertices.pdf) · [Source and checks](papers/erased-vertices/) · [Lean proof](papers/erased-vertices/lean/) |
+| 35. How many branches are enough | If whole branches around a vertex are erased, do the others determine the graph? At degree 57 any 49 branches do, so 456 erased vertices can be restored in at most one way. At degree 7 four branches are enough and three are not. | [PDF](papers/kept-branches/kept-branches.pdf) · [Source and checks](papers/kept-branches/) · [Lean proof](papers/kept-branches/lean/) |
 
-AI generated all of papers 9, 12, 18, 19, 21, 22, 23 and 27, and Jack Eames claims no credit for the mathematics.
+AI generated all of papers 9, 12, 18, 19, 21, 22, 23, 27 and 35, and Jack Eames claims no credit for the mathematics.
 
 ## Related combinatorics
 
@@ -78,7 +79,7 @@ With Python 3.10 or later, run this from the repository root to check the four e
 python3 check.py windows -v
 ```
 
-[Reproduction instructions](CHECKS.md) cover all forty-two scripts, the NumPy or SymPy dependency for seventeen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
+[Reproduction instructions](CHECKS.md) cover all forty-three scripts, the NumPy or SymPy dependency for seventeen of them, and how to rebuild the PDFs. The checks verify specific calculations. The mathematical arguments still need independent scrutiny.
 
 Corrections are welcome in [Issues](https://github.com/5pence5/moore-57-wip/issues). Please include the paper and theorem number, or the example and the smallest calculation that shows the problem.
 
