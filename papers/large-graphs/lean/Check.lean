@@ -1,5 +1,6 @@
 import DiameterTwo.Product
 import DiameterTwo.Rates
+import DiameterTwo.Almost
 #print axioms Copies.primePow_bound
 #print axioms Copies.general_bound
 #print axioms Copies.card_le
@@ -12,3 +13,4 @@ import DiameterTwo.Rates
 #print axioms Flags.every_bipartite
 #print axioms Flags.full_two_le
 #print axioms Flags.product_limit
+#print axioms Copies.almost_every_degree
