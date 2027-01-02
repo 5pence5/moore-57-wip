@@ -9,13 +9,13 @@
 \definecolor{accent}{HTML}{12615F}
 \definecolor{ink}{HTML}{152E40}
 \hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
-  pdftitle={The Petersen graph is the only connected strongly regular graph without a Hamilton cycle},pdfauthor={Jack Eames},
+  pdftitle={Hamilton cycles from few common neighbours},pdfauthor={Jack Eames},
   pdfsubject={Moore-57 working paper. Fully AI-generated research.}}
 \urlstyle{same}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MOORE 57\hspace{.75em}\textbar\hspace{.75em}WORKING PAPER NO. 20}
-\fancyhead[R]{\small\sffamily\color{ink}Hamilton cycles in strongly regular graphs}
+\fancyhead[R]{\small\sffamily\color{ink}Hamilton cycles from few common neighbours}
 \fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
 \fancyfoot[R]{\small\sffamily\color{ink}\thepage}
 \renewcommand{\headrulewidth}{.45pt}
@@ -33,6 +33,14 @@
 \widowpenalty=10000
 \displaywidowpenalty=10000
 \allowdisplaybreaks[1]
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{2243}{\ensuremath{\simeq}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -47,23 +55,35 @@
 
 
 \begin{document}
-\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Hamilton cycles in\\strongly regular graphs\par}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Hamilton cycles from\\few common neighbours\par}
 \vspace{6pt}
 \noindent{\sffamily\textbf{Jack Eames}}\par
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
 \small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
-It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Other AI sessions have read Sections~\ref{sec:restart} to~\ref{sec:two} and earlier write-ups of Sections~\ref{sec:chain} and~\ref{sec:one}, and found no mistakes. An earlier, longer proof for $\mu\ge3$ has also been checked in Lean, and is not included here.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics. Theorems~\ref{thm:few}, \ref{thm:conn} and~\ref{thm:main} are proved in Lean, including everything they use from the literature, and the files come with this paper (Section~\ref{sec:lean}). Some proofs in Lean differ from the text. Other AI sessions have read the text on strongly regular graphs, or an earlier version of it, and found no mistakes. The remarks in Section~\ref{sec:few} are not in Lean and have had no second reader.
 \end{minipage}\par
 \vspace{5pt}
 {\color{accent}\hrule height .7pt}
 \vspace{9pt}
 
 \begin{abstract}
-We prove that the Petersen graph is the only connected strongly regular graph without a Hamilton cycle. Brouwer and Haemers conjectured this in 2008, and Pyber proved it in 2014 for all sufficiently large graphs. When nonadjacent vertices have $\mu\ge2$ common neighbours, we take a longest cycle and follow how the neighbours of its vertices move along it. They move backwards, and one inequality shows that this leaves too little room for all common neighbours. Three parameter sets with $\mu=2$ need a sharper count, the largest being $(352,26,0,2)$. No step needs a computer. When $\mu=1$ we join cycles through perfect matchings between the branches at a vertex.
+Let $G$ be a graph on $n\ge3$ vertices in which every vertex has degree at least $d$ and any two vertices have at most $\mu$ common neighbours. We prove that $G$ has a Hamilton cycle if $(2\mu+3)(n-1)\le3d^2$. The graph need not be regular, and we do not assume that it is connected. The constant is explicit and there is no condition that $n$ is large. The same method, with more care, shows that the Petersen graph is the only connected strongly regular graph without a Hamilton cycle. Brouwer and Haemers conjectured this in 2008, and Pyber proved it in 2014 for all sufficiently large graphs. We take a longest cycle and follow how the neighbours of its vertices move along it. They move backwards, and this leaves too little room for all the edges. Both theorems are proved in Lean.
 \end{abstract}
 
 \section{Introduction}
+
+A Hamilton cycle is a cycle through all vertices. Dirac's theorem gives one when every degree is at least half the number of vertices. We show that much smaller degrees are enough when no two vertices have many common neighbours.
+
+\begin{theorem}\label{thm:few}
+Let $G$ be a graph on $n\ge3$ vertices in which every vertex has degree at least $d$ and any two vertices have at most $\mu$ common neighbours. If
+\begin{equation}\label{eq:few}
+(2\mu+3)(n-1)\le3d^2,
+\end{equation}
+then $G$ has a Hamilton cycle.
+\end{theorem}
+
+For a sense of scale, count the paths of length two from a vertex in a $d$-regular graph. There are $d(d-1)$, and they end at most $\mu$ times at each other vertex, so $n-1\ge d(d-1)/\mu$. When $\mu$ and $d/\mu$ are large, the theorem covers all graphs up to about one and a half times this least size. For $\mu\le2$ it says nothing about graphs of large degree.
 
 A strongly regular graph with parameters $(v,k,\lambda,\mu)$ is a $k$-regular graph on $v$ vertices, neither complete nor empty, in which two adjacent vertices have $\lambda$ common neighbours and two distinct nonadjacent vertices have $\mu$. It is connected exactly when $\mu\ge1$.
 
@@ -71,11 +91,13 @@ A strongly regular graph with parameters $(v,k,\lambda,\mu)$ is a $k$-regular gr
 Every connected strongly regular graph except the Petersen graph has a Hamilton cycle.
 \end{theorem}
 
-This is the conjecture of Brouwer and Haemers \cite{BH08}. They proved it for fewer than $99$ vertices, and, by a theorem of Chv\'atal and Erd\H{o}s \cite{CE72}, whenever $k$ is at least the independence number. Pyber \cite{Pyb14} proved it for all graphs beyond a very large order. Bigalke and Jung \cite{BJ79} are quoted in later papers as showing that a $1$-tough graph of connectivity $\kappa\ge3$ with $\alpha\le\kappa+1$ has a Hamilton cycle or is the Petersen graph. We have not seen their paper, and we do not use it. Searches on 2 January 2027 found no later work that settles one of the remaining cases. Recent results on expanders, such as \cite{DMMPS}, again need large graphs. A search can miss things, so we make no claim of priority.
+\paragraph{Earlier work on Theorem~\ref{thm:few}.} The nearest result that we know is due to Thomason \cite{Tho87}. We have not read his paper, and rely on the survey of Krivelevich and Sudakov \cite{KS06}. By Theorem~2.4 there, a graph with degrees at least $np$ and at most $np^2+\ell$ common neighbours has edges spread almost as in a random graph, with an error governed by $\sqrt{(p+\ell)n}$. By Section~4.7 such graphs have a Hamilton cycle once the error is small enough compared with the least degree. In this way one gets a Hamilton cycle when the excess of $\mu$ over the average $d^2/n$ is small compared with $d^4/n^3$, up to a constant that is not given. Theorem~\ref{thm:few} allows an excess of about half the average, and its numbers are explicit. For regular graphs of large order more is true by recent theorems on expanders (Remark~\ref{rem:large}). The theorem of Chv\'atal and Erd\H{o}s \cite{CE72} asks that the connectivity is at least the independence number, and we do not see how to derive that from \eqref{eq:few}. Our searches on 2 January 2027 found no earlier version of Theorem~\ref{thm:few}. A search can miss things, so we make no claim of priority.
+
+\paragraph{Earlier work on Theorem~\ref{thm:main}.} This is the conjecture of Brouwer and Haemers \cite{BH08}. They proved it for fewer than $99$ vertices, and, by a theorem of Chv\'atal and Erd\H{o}s \cite{CE72}, whenever $k$ is at least the independence number. Pyber \cite{Pyb14} proved it for all graphs beyond a very large order. Bigalke and Jung \cite{BJ79} are quoted in later papers as showing that a $1$-tough graph of connectivity $\kappa\ge3$ with $\alpha\le\kappa+1$ has a Hamilton cycle or is the Petersen graph. We have not seen their paper, and we do not use it. Searches on 2 January 2027 found no later work that settles one of the remaining cases. Recent results on expanders, such as \cite{DMMPS}, again need large graphs. We make no claim of priority here either.
 
 The statement covers graphs whose existence is unknown, such as a graph with parameters $(99,14,1,2)$ and a Moore graph of degree $57$. It does not help to decide whether they exist.
 
-Sections~\ref{sec:chain} and~\ref{sec:restart} describe a longest cycle that misses a vertex, and Section~\ref{sec:ineq} draws one inequality from this for every $\mu\ge2$. Sections~\ref{sec:three} and~\ref{sec:two} apply it to $\mu\ge3$ and $\mu=2$. Section~\ref{sec:one} treats $\mu=1$. Table~\ref{tab:dep} lists what each case uses.
+Section~\ref{sec:chain} describes a longest cycle that misses a vertex, in any graph. Section~\ref{sec:few} proves Theorem~\ref{thm:few} and a version with connectivity. The rest is about strongly regular graphs. Section~\ref{sec:restart} says more about the longest cycle, and Section~\ref{sec:ineq} draws one inequality from this for every $\mu\ge2$. Sections~\ref{sec:three} and~\ref{sec:two} apply it to $\mu\ge3$ and $\mu=2$. Section~\ref{sec:one} treats $\mu=1$. Table~\ref{tab:dep} lists what each case uses. Section~\ref{sec:lean} describes the Lean proofs.
 
 \begin{table}[h]
 \centering\small
@@ -90,19 +112,19 @@ $\mu=1$, $\lambda\ge1$ & Section \ref{sec:one} & \\
 $\mu=1$, $\lambda=0$ & \cite{P9} & Hoffman--Singleton \cite{HS60}\\
 \bottomrule
 \end{tabular}
-\caption{What each case depends on.}
+\caption{What each case of Theorem~\ref{thm:main} depends on.}
 \label{tab:dep}
 \end{table}
 
-We use standard facts. Let $\alpha$ be the independence number. If $G$ is connected and strongly regular, and not complete multipartite, its eigenvalues are $k$, $r\ge1$ and $-m$, with $k=\mu+rm$ and $\lambda=\mu+r-m$, or it is a conference graph. The Hoffman bound is $\alpha\le vm/(k+m)$. An independent set that attains it has exactly $m$ neighbours of every outside vertex. The connectivity of $G$ is $k$ \cite{BM85}.
+We use standard facts about strongly regular graphs. Let $\alpha$ be the independence number. If $G$ is connected and strongly regular, and not complete multipartite, its eigenvalues are $k$, $r\ge1$ and $-m$, with $k=\mu+rm$ and $\lambda=\mu+r-m$, or it is a conference graph. The Hoffman bound is $\alpha\le vm/(k+m)$. An independent set that attains it has exactly $m$ neighbours of every outside vertex. The connectivity of $G$ is $k$ \cite{BM85}.
 
 \section{A longest cycle}\label{sec:chain}
 
-Let $G$ be connected and strongly regular. Let $C$ be a longest cycle with a direction, and write $y^+$ and $y^-$ for the vertices after and before $y$. Suppose that $C$ misses a vertex. Let $H$ be a component of $G-C$, let $a_1,\dots,a_b$ be its neighbours on $C$ in order, and put $s_i=a_i^+$ and $S=\{s_1,\dots,s_b\}$. For a vertex $y\notin S$ let $A_y=\{i:s_i\sim y\}$ and $d_y=|A_y|$. \emph{Arc} $i$ is the part of $C$ strictly after $s_i$ up to $a_{i+1}$.
+Let $G$ be any graph with a cycle. Let $C$ be a longest cycle with a direction, and write $y^+$ and $y^-$ for the vertices after and before $y$. Suppose that $C$ misses a vertex. Let $H$ be a component of $G-C$, let $a_1,\dots,a_b$ be its neighbours on $C$ in order, and put $s_i=a_i^+$ and $S=\{s_1,\dots,s_b\}$. For a vertex $y\notin S$ let $A_y=\{i:s_i\sim y\}$ and $d_y=|A_y|$. \emph{Arc} $i$ is the part of $C$ strictly after $s_i$ up to $a_{i+1}$.
 
 \begin{lemma}\label{lem:chain}
 \begin{enumerate}
-\item[(a)] $b\ge k$, $S$ is independent, and no $s_i$ has a neighbour in $H$.
+\item[(a)] $S$ is independent, no $s_i$ is one of the $a_j$, and no $s_i$ has a neighbour in $H$. So the set $\{a_1,\dots,a_b\}$ separates $H$ from the rest of $G$, which is not empty.
 \item[(b)] A vertex outside $C$ has $d_y\le1$.
 \item[(c)] Let $y,y^+$ lie in one arc, $p\in A_{y^+}$, $q\in A_y$ and $p\ne q$. Then $p$ comes before $q$ in the cyclic order of indices that starts just after $y^+$.
 \end{enumerate}
@@ -110,14 +132,95 @@ Let $G$ be connected and strongly regular. Let $C$ be a longest cycle with a dir
 \begin{proof}
 For $i\ne j$ there is a path $Q$ from $a_i$ to $a_j$ whose inner vertices, at least one, lie in $H$. So following $C$ from $s_i$ to $a_j$, then $Q$ backwards to $a_i$, then $C$ backwards to $s_j$ gives a path $P$ through all of $C$ and part of $H$.
 
-(a) If $s_i=a_j$ or $s_i$ has a neighbour in $H$, we can insert vertices of $H$ between $a_i$ and $s_i$ and get a longer cycle. So the neighbours of $H$ separate $H$ from $S$, and $b\ge k$. If $s_i\sim s_j$, closing $P$ gives a longer cycle. (b) A vertex outside $C$ and $H$ that is adjacent to $s_i$ and $s_j$ closes $P$. (c) Suppose $q$ comes before $p$. Then the edge $yy^+$ lies on the part of $C$ from $s_p$ to $a_q$. In the path $P$ from $s_p$ to $s_q$, replace this edge by the edges $s_py^+$ and $ys_q$. This is a cycle through all of $P$, longer than $C$.
+(a) If $s_i=a_j$ or $s_i$ has a neighbour in $H$, we can insert vertices of $H$ between $a_i$ and $s_i$ and get a longer cycle. So $S$, or all of $C$ if $b=0$, lies outside $H$ and its neighbours. If $s_i\sim s_j$, closing $P$ gives a longer cycle. (b) A vertex outside $C$ and $H$ that is adjacent to $s_i$ and $s_j$ closes $P$. (c) Suppose $q$ comes before $p$. Then the edge $yy^+$ lies on the part of $C$ from $s_p$ to $a_q$. In the path $P$ from $s_p$ to $s_q$, replace this edge by the edges $s_py^+$ and $ys_q$. This is a cycle through all of $P$, longer than $C$.
 \end{proof}
+
+Since $s_i\ne a_{i+1}$, no arc is empty. The arcs and $S$ together make up $C$.
 
 All of this stays true if we keep only some of the indices $1,\dots,b$, at least two, and define $S$, the sets $A_y$ and the arcs from these. In each arc we order the indices as they are met from the arc: $i+1,i+2,\dots,i$ in arc $i$. The \emph{span} of a nonempty set $A_y$ on the arc is the last position in this order minus the first. By (c) the sets move backwards along the arc as long as they are nonempty, and consecutive ones share at most one index.
 
+\section{Few common neighbours}\label{sec:few}
+
+In this section $G$ is a graph on $n\ge3$ vertices, every vertex has degree at least $d$, and any two \emph{nonadjacent} vertices have at most $\mu$ common neighbours. We keep the notation of Section~\ref{sec:chain}, with all $b$ indices.
+
+\begin{proposition}\label{prop:few}
+If a longest cycle $C$ misses a vertex, then
+\begin{equation}\label{eq:miss}
+3d^2b^2\le(n-1)\bigl(3db+\mu(2b-1)(b-1)\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $b\ge1$ and $t=db/(n-1)$. If $t<\frac12$, then $3d^2b^2\le3db(n-1)$ and we are done. Let $t\ge\frac12$.
+
+\emph{Weights.} Divide the indices into a first half $1,\dots,\lfloor b/2\rfloor$ and a second half. For a set $A$ of $a$ indices, $a'$ of them in the first half and $a''$ in the second, let
+\[W(A)=\Bigl(\frac{3t}2-\frac34\Bigr)a-\frac34a(a-1)+a'a''=\frac{3t}2a-\frac34a^2+a'a''.\]
+We say that $A$ is \emph{cut} if $a',a''\ge1$. If $A$ is not cut, then $W(A)=\frac34t^2-\frac34(a-t)^2\le\frac34t^2$. If $A$ is cut, then $a'a''\le\frac14a^2$ gives $W(A)\le\frac{3t}2a-\frac12a^2\le\frac98t^2=\frac34t^2+\frac38t^2$.
+
+\emph{Few sets are cut.} Put $A_y=\varnothing$ for $y\in S$, which is right because $S$ is independent. A \emph{run} is a longest possible stretch of consecutive vertices $y$ of $C$ with $A_y\ne\varnothing$. The vertices of $S$ have empty sets, so a run lies in one arc, say arc $i$. In the order $i+1,i+2,\dots,i$ of this arc there are at most two places where one half ends and the other begins. By Lemma~\ref{lem:chain}(c) the sets move backwards along the run, and consecutive ones share at most one index. So at most one set of the run has indices on both sides of a given place. Hence at most two sets in each run are cut. Let $z\ge b$ be the number of vertices of $C$ with $A_y=\varnothing$. There are at most $z$ runs, so at most $2z$ vertices of $C$ have cut sets. Vertices outside $C$ have $|A_y|\le1$, by Lemma~\ref{lem:chain}(a) and~(b), and their sets are not cut.
+
+\emph{Upper bound.} At least $z+1$ vertices have $A_y=\varnothing$ and $W(A_y)=0$, because those of $H$ do too. So
+\[\sum_yW(A_y)\le\frac34t^2(n-1-z)+\frac38t^2\cdot2z=\frac34t^2(n-1)=\frac34tdb .\]
+
+\emph{Lower bound.} The sum of $|A_y|$ is the sum of the degrees of $S$, at least $db$, and its coefficient $\frac{3t}2-\frac34$ is not negative. Each pair of indices in $A_y$ adds $-\frac32$ to $W(A_y)$ if both lie in the same half, and $-\frac12$ if not. Both numbers are negative. Each pair lies in at most $\mu$ of the sets, since $S$ is independent. At least $(b^2-1)/4$ pairs have one index in each half. So
+\[\sum_yW(A_y)\ge\Bigl(\frac{3t}2-\frac34\Bigr)db-\mu\Bigl(\frac34b(b-1)-\frac{b^2-1}4\Bigr)=\Bigl(\frac{3t}2-\frac34\Bigr)db-\frac\mu4(2b-1)(b-1).\]
+Comparing the two bounds gives $3tdb\le3db+\mu(2b-1)(b-1)$, which is \eqref{eq:miss}.
+\end{proof}
+
+\begin{theorem}\label{thm:conn}
+Suppose that removing fewer than $\kappa$ vertices never disconnects $G$, where $\kappa\le d$ and $\mu\le d$. If
+\[(n-1)\bigl(3d\kappa+\mu(2\kappa-1)(\kappa-1)\bigr)<3d^2\kappa^2,\]
+then $G$ has a Hamilton cycle.
+\end{theorem}
+\begin{proof}
+The condition fails for $\kappa=0$ and for $d=1$. So $d\ge2$ and $G$ has a cycle. Suppose that a longest one misses a vertex. Then $b\ge\kappa\ge1$ by Lemma~\ref{lem:chain}(a). Dividing \eqref{eq:miss} by $b^2$ gives
+\[3d^2\le(n-1)\Bigl(2\mu+\frac{3(d-\mu)}b+\frac\mu{b^2}\Bigr).\]
+The right side does not increase with $b$, so the inequality also holds with $\kappa$ in place of $b$. This contradicts the condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:few}]
+Now adjacent vertices have at most $\mu$ common neighbours too. By \eqref{eq:few} we have $3d^2\ge3\cdot2$, so $d\ge2$. Hence $G$ has a cycle, and $\mu\ge1$. Suppose that a longest cycle $C$ misses a vertex, and write $e=d-\mu$.
+
+\emph{Size.} We claim that $n\ge2d+1$. A vertex of $H$ has all its neighbours in $H$ and among the $a_i$, so $|H|+b\ge d+1$. If $b\ge1$, then $s_1$ has at least $d$ neighbours, all outside $S\cup H$, so $n\ge d+b+|H|$. If $b=0$, then the rest of $G$ also has at least $d+1$ vertices. With \eqref{eq:few} we get $(2\mu+3)2d\le3d^2$, so $3d\ge4\mu+6$ and $e\ge\frac13\mu+2>2$.
+
+\emph{We have $b\ge e+1$.} Suppose that $b\le e$. The set $K=\{a_1,\dots,a_b\}$ separates $H$ from the rest. Let $X$ be the smaller of the two sides, $x=|X|$ and $p=x+b$. All neighbours of $X$ lie in $X\cup K$, so $p\ge d+1$. Also $2x+b\le n$. Count the edges from $X$ at their ends in $X\cup K$, and let $D\ge dx$ be the sum of the degrees in $X$. By the Cauchy--Schwarz inequality $D^2\le p(D+\mu x(x-1))$. This implies
+\begin{equation}\label{eq:side}
+d^2x\le p\bigl(d+\mu(x-1)\bigr),\qquad\text{that is,}\qquad x(d^2-\mu p)\le pe .
+\end{equation}
+Indeed, if $D+dx\ge p$, then $D^2-pD\ge d^2x^2-pdx$, and otherwise $dx<p$. Put $N=3d^2/(2\mu+3)$. Then $N\ge n-1\ge2d$, and $d+1\le p\le(N+1+e)/2$. Let
+\[g(p)=(p-e)(d^2-\mu p)-pe .\]
+This is a concave function of $p$, and we show that it is positive at both ends of this range. First,
+\[g(d+1)=(\mu+1)(de-\mu)-(d+1)e=e(\mu d-1)-\mu^2-\mu\ge2(\mu^2+2\mu-1)-\mu^2-\mu>0.\]
+At the other end, put $N=2d+w$ with $w\ge0$. Using $3d^2=(2\mu+3)N$ we find
+\[4g\Bigl(\frac{N+1+e}2\Bigr)=(2\mu+e+1+w)\Bigl(\frac{\mu^2+e^2}2+2\mu+3e+\frac{3w}2\Bigr)-2e(2\mu+3e+1+w).\]
+The terms with $w$ have a positive sum if $w>0$, because $\frac{e^2}2+3e+\frac32(e+1)>2e$. The others are at least
+\[4\mu e+\mu e^2+\frac{e^3}2-\frac{5e^2}2+e\ge e\Bigl(\frac{e^2}2-\frac{3e}2+5\Bigr)>0 .\]
+So $g(p)>0$ in the whole range. Hence $d^2-\mu p>0$, and with $x=p-b\ge p-e$ we get $x(d^2-\mu p)>pe$. This contradicts \eqref{eq:side}.
+
+\emph{End.} From \eqref{eq:few} and \eqref{eq:miss} we get $(2\mu+3)b^2\le3db+\mu(2b^2-3b+1)$, which is $3b^2\le3eb+\mu$. Since $b\ge e+1$, this gives $3b\le\mu$. But $3b\ge3e+3\ge\mu+9$.
+\end{proof}
+
+\subsection*{Which conditions are needed}
+
+\emph{Adjacent pairs.} Two complete graphs that share one vertex have no Hamilton cycle, and their nonadjacent pairs have only one common neighbour. So if we limit only nonadjacent pairs, as in Theorem~\ref{thm:conn}, something like connectivity is needed.
+
+\emph{The constant.} Condition \eqref{eq:few} says that $n-1\le\frac32\cdot\frac{d^2}{\mu+3/2}$. The number $\frac32$ in front cannot be replaced by a number larger than $2$. Two disjoint copies of a strongly regular graph with $\lambda\le\mu$ have $n-1=2v-1$, which is about $2k^2/\mu$ when $\mu$ and $k/\mu$ are large. For a connected example take a symmetric design with block size $K$ and index $\mu$, and delete one point from its incidence graph. The two sides have different sizes, so there is no Hamilton cycle. Here $d=K-1$, and $n$ is again about $2d^2/\mu$.
+
+\begin{remark}\label{rem:large}
+For \emph{regular} graphs of large order the right number is $2$. Let $G$ be $d$-regular with at most $\mu$ common neighbours and $\mu(n-1)\le(2-\varepsilon)d^2$. Its adjacency matrix $A$ satisfies $A^2=dI+\mu(J-I)-E$, where $E$ has entries at least $0$ and row sums $\mu(n-1)-d(d-1)$. So every eigenvalue $\theta$ of $A$ with an eigenvector orthogonal to the all-one vector has
+\[\theta^2\le d-\mu+\mu(n-1)-d(d-1)\le(1-\varepsilon)d^2+2d .\]
+This is at most $(1-\delta)^2d^2$ for large $d$, where $\delta$ depends only on $\varepsilon$, and $d\ge\sqrt{\mu(n-1)/2}$ is large compared with every power of $\log n$. By a theorem of M\"uyesser \cite{Mue26} (see also Brada\v{c} and Janzer \cite{BJ26}) such a graph has a Hamilton cycle when $n$ is large enough in terms of $\varepsilon$. We do not know whether $\frac32$ can be raised for graphs of every size, or for graphs that are not regular.
+\end{remark}
+
+\subsection*{An example on 729 vertices}
+
+The Games graph is the strongly regular graph with parameters $(729,112,1,20)$. Here $43\cdot728=31304$, and $3\cdot112^2=37632$. So it has a Hamilton cycle. Degree $103$ would be enough, as $3\cdot103^2=31827$. So every spanning subgraph with all degrees at least $103$ has a Hamilton cycle too. Removing Hamilton cycles one after another therefore gives five with no common edge. In fact all $40824$ edges split into $56$ Hamilton cycles. We found such cycles by computer, and \texttt{games729/check.py} verifies them.
+
+The same reasoning applies to any strongly regular graph with $\lambda\le\mu$ that satisfies \eqref{eq:few} with room to spare. It also applies to graphs that are not regular. For example, take a symmetric design with a polarity, block size $K$ and index $\mu\ge4$, and join two points when one lies on the block of the other. The degrees are $K$ and $K-1$, two points have at most $\mu$ common neighbours, and \eqref{eq:few} holds for large $K$.
+
+
 \section{Where a run can restart}\label{sec:restart}
 
-From now on we keep exactly $k$ of the $b$ indices, and number them $1,\dots,k$ in order. If $H$ is a single vertex $h$, we keep its $k$ neighbours. A \emph{zero} is a vertex outside $S$ and $H$ with $A_y=\varnothing$. The first vertex of arc $i$ is adjacent to $s_i$ and the last to $s_{i+1}$. So the zeros on $C$ form \emph{blocks} of consecutive vertices, each strictly inside an arc. For a block $B$, let $q$ be the first index in the set just before it and $p$ the last index in the set just after it. The \emph{jump} $J(B)$ is the position of $p$ minus the position of $q$, at most $k-1$. Adding along an arc with blocks $B_1,B_2,\dots$,
+From now on $G$ is a connected strongly regular graph without a Hamilton cycle. Its connectivity is $k$, so $b\ge k$. We keep exactly $k$ of the $b$ indices, and number them $1,\dots,k$ in order. If $H$ is a single vertex $h$, we keep its $k$ neighbours. A \emph{zero} is a vertex outside $S$ and $H$ with $A_y=\varnothing$. The first vertex of arc $i$ is adjacent to $s_i$ and the last to $s_{i+1}$. So the zeros on $C$ form \emph{blocks} of consecutive vertices, each strictly inside an arc. For a block $B$, let $q$ be the first index in the set just before it and $p$ the last index in the set just after it. The \emph{jump} $J(B)$ is the position of $p$ minus the position of $q$, at most $k-1$. Adding along an arc with blocks $B_1,B_2,\dots$,
 \begin{equation}\label{eq:arc}
 \sum\text{span}\le k-1+\sum_jJ(B_j).
 \end{equation}
@@ -343,17 +446,59 @@ Clique switches use matchings with even index, pairs use odd ones, and Root has 
 
 Theorem~\ref{thm:main} follows from Theorems~\ref{thm:three}, \ref{thm:two} and~\ref{thm:one} and the remarks on $\lambda=0$.
 
+\section{The Lean proofs}\label{sec:lean}
+
+The directory \texttt{lean} contains proofs of Theorems~\ref{thm:few}, \ref{thm:conn} and~\ref{thm:main} in Lean~4 with Mathlib. They use Mathlib's definitions of a strongly regular graph and of a Hamilton cycle, Lean's three standard axioms, and nothing else. The facts that we quote from the literature are proved there as well: $b\ge k$ for strongly regular graphs, the Hoffman bound and its case of equality, the uniqueness of the Petersen graph and of the Hoffman--Singleton graph, and a Hamilton cycle in every Moore graph of degree $57$. To trust the results one has to read only the statements. The main ones are as follows.
+
+\begin{small}
+\begin{verbatim}
+theorem isHamiltonian_of_common_le (hv : 3 ≤ Fintype.card V)
+    (hd : ∀ x, d ≤ G.degree x)
+    (hμ : ∀ x z, x ≠ z → #(G.neighborFinset x ∩ G.neighborFinset z) ≤ μ)
+    (h : (2 * μ + 3) * (Fintype.card V - 1) ≤ 3 * d ^ 2) :
+    G.IsHamiltonian
+
+theorem isHamiltonian_iff (hs : G.IsSRGWith v k l μ)
+    (hc : G.Connected) (hv : 3 ≤ v) :
+    G.IsHamiltonian ↔ ¬ Nonempty (Petersen ≃g G)
+\end{verbatim}
+\end{small}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Here & Lean name & File\\
+\midrule
+Theorem \ref{thm:few} & \texttt{isHamiltonian\_of\_common\_le} & \texttt{CommonNbrs.lean}\\
+Theorem \ref{thm:conn} & \texttt{isHamiltonian\_of\_common\_le\_of\_connected} & \texttt{CommonNbrs.lean}\\
+Proposition \ref{prop:few} & \texttt{Miss.few} & \texttt{CommonNbrs.lean}\\
+Theorem \ref{thm:main} & \texttt{isHamiltonian\_iff} & \texttt{TwoAll.lean}\\
+Theorem \ref{thm:three} & \texttt{isHamiltonian\_of\_three\_le} & \texttt{Main.lean}\\
+Theorem \ref{thm:two} & \texttt{isHamiltonian\_two} & \texttt{Two352.lean}\\
+Theorem \ref{thm:one} & \texttt{isHamiltonian\_one} & \texttt{OneMain.lean}\\
+\bottomrule
+\end{tabular}
+\caption{Where to find the theorems.}
+\end{table}
+
+The Lean proof of Theorem~\ref{thm:main} differs from the text in some places. For $\mu\ge3$ it does not use Proposition~\ref{prop:main}. Inequality \eqref{eq:miss} with $d=k$ and $b\ge k$ settles all parameters except $(28,9,0,4)$, $(64,21,0,10)$, $(77,16,0,4)$ and $(162,21,0,3)$, and these have short separate arguments. So for $\mu\ge3$ the conjecture of Brouwer and Haemers follows from a statement about all graphs, apart from four sets of parameters. For $\mu=1$ it uses a shorter construction, which the README of that directory describes.
+
 \section*{Ancillary files}
-The proofs do not need a computer. As a check, \texttt{check\_cycles.py} verifies both inequalities for $(352,26,0,2)$ over all sets of positions, finds Hamilton cycles in the graphs on $16$ and $56$ vertices, compares Proposition~\ref{prop:main} with all feasible parameters with $2\le\mu\le40$ and $k\le700$, and confirms Lemma~\ref{lem:indep} on all $219$ arrangements of $z,z',q,p,q',p'$. \texttt{test\_switch.py}, \texttt{test\_mu2.py} and \texttt{test\_mu1.py} test the lemmas on random graphs and the construction of Section~\ref{sec:one} on artificial systems of matchings.
+The proofs do not need a computer. As a check, \texttt{check\_cycles.py} verifies both inequalities for $(352,26,0,2)$ over all sets of positions, finds Hamilton cycles in the graphs on $16$ and $56$ vertices, compares Proposition~\ref{prop:main} with all feasible parameters with $2\le\mu\le40$ and $k\le700$, and confirms Lemma~\ref{lem:indep} on all $219$ arrangements of $z,z',q,p,q',p'$. \texttt{test\_switch.py}, \texttt{test\_mu2.py} and \texttt{test\_mu1.py} test the lemmas on random graphs and the construction of Section~\ref{sec:one} on artificial systems of matchings. \texttt{games729/check.py} checks the graph on $729$ vertices and its $56$ cycles.
 
 \begin{thebibliography}{99}
 \bibitem{BJ79} A.~Bigalke and H.~A. Jung, \"Uber Hamiltonsche Kreise und unabh\"angige Ecken in Graphen, \emph{Monatsh. Math.} 88 (1979), 195--210.
+\bibitem{BJ26} D.~Brada\v{c} and O.~Janzer, Hamiltonicity of regular sublinear expanders, \href{https://arxiv.org/abs/2605.15043}{arXiv:2605.15043}, 2026.
 \bibitem{BH08} A.~E. Brouwer and W.~H. Haemers, Hamiltonian strongly regular graphs, CentER Discussion Paper 2008--28, Tilburg University, 2008.
 \bibitem{BM85} A.~E. Brouwer and D.~M. Mesner, The connectivity of strongly regular graphs, \emph{European J. Combin.} 6 (1985), 215--216.
 \bibitem{CE72} V.~Chv\'atal and P.~Erd\H{o}s, A note on Hamiltonian circuits, \emph{Discrete Math.} 2 (1972), 111--113.
 \bibitem{DMMPS} N.~Dragani\'c, R.~Montgomery, D.~Munh\'a Correia, A.~Pokrovskiy and B.~Sudakov, Hamiltonicity of expanders: optimal bounds and applications, \href{https://arxiv.org/abs/2402.06603}{arXiv:2402.06603}, 2024.
 \bibitem{P9} J.~Eames, Cycles in a Moore graph of degree 57, before and after deleting vertices, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/cycle-lengths}{Moore 57 working paper 9}, 2027.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{KS06} M.~Krivelevich and B.~Sudakov, Pseudo-random graphs, in \emph{More Sets, Graphs and Numbers}, Bolyai Soc. Math. Stud. 15, Springer, 2006, 199--262, \href{https://arxiv.org/abs/math/0503745}{arXiv:math/0503745}.
+\bibitem{Mue26} A.~M\"uyesser, Hamiltonicity of mildly pseudorandom regular graphs, \href{https://arxiv.org/abs/2609.35766}{arXiv:2609.35766}, 2026.
 \bibitem{Pyb14} L.~Pyber, Large connected strongly regular graphs are Hamiltonian, \href{https://arxiv.org/abs/1409.3041}{arXiv:1409.3041}, 2014.
+\bibitem{Tho87} A.~Thomason, Pseudo-random graphs, in \emph{Random Graphs '85}, Ann. Discrete Math. 33, North-Holland, 1987, 307--331.
 \end{thebibliography}
 \end{document}
