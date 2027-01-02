@@ -90,6 +90,7 @@ CHECKS = {
         "papers/kept-branches/test_facts.py",
     ),
     "coverings": ("papers/extremal-coverings/check_coverings.py",),
+    "central": ("papers/central-vertices/check_central.py",),
 }
 
 
