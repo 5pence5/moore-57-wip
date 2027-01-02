@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{pcr}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Steiner triple systems close to Hall systems},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 73}
+\fancyhead[R]{\small\sffamily\color{ink}Steiner triple systems close to Hall systems}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\inv}{^{-1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Steiner triple systems close to Hall systems\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+The theorems are checked in Lean. The note has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+In a Hall triple system every triangle spans a plane of nine points. Such systems exist only if the number $v$ of points is a power of $3$. How many triangles must fail in any other Steiner triple system? We show that it is at least $v^2/180$. The reason is a repair theorem for Latin squares. If the law $x(yz)=(xy)(xz)$ fails for fewer than $n^2/30$ of the $n^3$ triples in a Latin square of order $n$, then changing fewer than $n/25$ cells gives a Latin square in which it always holds. We do not know whether a fixed share of all triangles must fail when $v$ is far from every power of $3$.
+\end{abstract}
+
+\section{Results}
+A \emph{Steiner triple system} is a set of $v$ points with blocks of three points, such that any two points are in exactly one block. A \emph{triangle} is a set of three points that is not a block. In a \emph{Hall triple system} every triangle generates a subsystem of nine points, the affine plane of order $3$. Hall \cite{Hall} introduced these systems, and they have $3^m$ points.
+
+For points $x\ne y$ let $xy$ be the third point of the block through $x$ and $y$, and let $xx=x$. This multiplication table is a Latin square. If a triangle generates a plane of nine points, then the law
+\begin{equation}\label{law}
+x(yz)=(xy)(xz)
+\end{equation}
+holds for its points in every order. The system is a Hall triple system exactly when \eqref{law} holds for all $x,y,z$; see \cite{DGMOS}.
+
+We study \eqref{law} for all Latin squares. A \emph{Latin square} on a set $Q$ of $n$ elements is a multiplication on $Q$ for which every equation $ax=b$ and every equation $xa=b$ has exactly one solution $x$. It is \emph{left distributive} if \eqref{law} always holds. Let $N$ be the number of triples $(x,y,z)\in Q^3$ for which \eqref{law} fails.
+
+\begin{theorem}\label{repair}
+If $N<n^2/30$, then there is a left distributive Latin square on $Q$ that differs from the given one in at most $6N/(5n)$ cells.
+\end{theorem}
+
+So fewer than $n/25$ of the $n^2$ cells change. In the other direction, few changes cause few failures.
+
+\begin{proposition}\label{converse}
+If a multiplication on $Q$ differs from a left distributive Latin square in $c$ cells, then $N\le5nc$.
+\end{proposition}
+
+Hence, below $n^2/30$, the number of failures is $n$ times the distance to the nearest left distributive Latin square, up to the constants $5/6$ and $5$.
+
+\begin{theorem}\label{steiner}
+If a Steiner triple system on $v$ points has $N<v^2/30$, then there is a Hall triple system on the same points whose multiplication differs from the given one in at most $6N/(5v)$ cells.
+\end{theorem}
+
+\begin{corollary}\label{count}
+If $v$ is not a power of $3$, then in every Steiner triple system on $v$ points at least $v^2/180$ triangles do not generate a plane of nine points.
+\end{corollary}
+\begin{proof}
+There is no Hall triple system on $v$ points, so $N\ge v^2/30$ by Theorem \ref{steiner}. If \eqref{law} fails for $(x,y,z)$, then $x,y,z$ are the points of a triangle, because \eqref{law} holds when two of them are equal and when they form a block. Each triangle has six orders.
+\end{proof}
+
+Stein \cite{Stein} proved that no left distributive Latin square has order $n\equiv2$ modulo $4$; see \cite[Theorem 6.5]{Guide}. So every Latin square of such an order has $N\ge n^2/30$.
+
+\section{Proof of the repair theorem}
+Let $L_x$ be the permutation $z\mapsto xz$, which is the row of $x$. For permutations $f$ and $g$ of $Q$ let $d(f,g)$ be the number of places where they differ. This is a metric. It does not change when both permutations are multiplied by a third one on the same side. So $d(f\inv,g\inv)=d(f,g)$, and the distance between two products is at most the sum of the distances between their factors. Two different rows differ in all $n$ places.
+
+Let $f(x,y)=d(L_xL_yL_x\inv,L_{xy})$. Comparing the two permutations at the place $xz$ shows that $f(x,y)$ is the number of $z$ for which \eqref{law} fails. So the sum of $f$ over all pairs is $N$. In particular, \emph{the sum of $f$ over any $n$ different pairs is at most $N$}. Let $\delta=5N/n$. We assume $N<n^2/30$, which means $6\delta<n$.
+
+\begin{lemma}\label{near}
+For all $x,y$ there is exactly one $u$ with $d(L_xL_yL_x\inv,L_u)\le\delta$.
+\end{lemma}
+\begin{proof}
+For each $a\in Q$ let $b$ be the element with $ab=y$. We compare the following permutations.
+\begin{align*}
+L_xL_yL_x\inv&\quad\text{and}\quad L_x(L_aL_bL_a\inv)L_x\inv &&\text{differ in } f(a,b)\text{ places},\\
+L_x(L_aL_bL_a\inv)L_x\inv&\quad\text{and}\quad L_{xa}L_{xb}L_{xa}\inv &&\text{differ in at most } 2f(x,a)+f(x,b)\text{ places},\\
+L_{xa}L_{xb}L_{xa}\inv&\quad\text{and}\quad L_{(xa)(xb)} &&\text{differ in } f(xa,xb)\text{ places}.
+\end{align*}
+The second line holds because the first permutation in it is a product of the conjugates of $L_a$, $L_b$ and $L_a\inv$ by $L_x$. When $a$ runs over $Q$, each of the pairs $(a,b)$, $(x,a)$, $(x,b)$ and $(xa,xb)$ takes $n$ different values. So the sum of all these numbers over $a$ is at most $5N$, and for some $a$ it is at most $5N/n$. Then $u=(xa)(xb)$ has the property. If $u$ and $u'$ have it, then $d(L_u,L_{u'})\le2\delta<n$, and so $u=u'$.
+\end{proof}
+
+We write $x*y$ for the element $u$ of Lemma \ref{near}.
+
+\begin{lemma}\label{exact}
+We have $x*(y*z)=(x*y)*(x*z)$ for all $x,y,z$. If $x*y=x*y'$, then $y=y'$.
+\end{lemma}
+\begin{proof}
+Let $P=L_xL_yL_zL_y\inv L_x\inv$. The row of $x*(y*z)$ is within $\delta$ of $L_xL_{y*z}L_x\inv$, which is within $\delta$ of $P$. The row of $(x*y)*(x*z)$ is within $\delta$ of $L_{x*y}L_{x*z}L_{x*y}\inv$, which is within $3\delta$ of $P$, since $P$ is the product of $L_xL_yL_x\inv$, $L_xL_zL_x\inv$ and the inverse of the first. So the two rows are within $6\delta<n$ of each other, and they are equal. If $x*y=x*y'$, then $L_xL_yL_x\inv$ and $L_xL_{y'}L_x\inv$ are within $2\delta$ of each other. So are $L_y$ and $L_{y'}$, and $y=y'$.
+\end{proof}
+
+\begin{lemma}\label{cells}
+Fewer than $n/25$ pairs, and at most $6N/(5n)$, have $x*y\ne xy$.
+\end{lemma}
+\begin{proof}
+For such a pair the rows of $x*y$ and $xy$ differ in $n$ places. So $f(x,y)\ge n-\delta>5n/6$. The sum of $f$ is $N$, so there are at most $6N/(5n)$ such pairs, and $6N/(5n)<n/25$.
+\end{proof}
+
+We call these pairs the \emph{changed cells}.
+
+\begin{proof}[Proof of Theorem \ref{repair}]
+By Lemmas \ref{exact} and \ref{cells} it remains to show that $x*z=y*z$ implies $x=y$. For every $h$ we have $(h*x)*(h*z)=h*(x*z)=h*(y*z)=(h*y)*(h*z)$. We choose $h$ such that none of the cells $(h,x)$, $(h,y)$, $(h,z)$, $(hx,hz)$, $(hy,hz)$ is changed. Each of the five conditions excludes fewer than $n/25$ elements $h$, because different $h$ give different cells. So such an $h$ exists. For it, $(hx)(hz)=(hy)(hz)$. Hence $hx=hy$ and $x=y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{steiner}]
+Now $xy=yx$, $xx=x$ and $x(xy)=y$. We show that $*$ has the same three properties. Then it is the multiplication of a Steiner triple system, and by Lemma \ref{exact} that system is a Hall triple system.
+
+Since $L_xL_xL_x\inv=L_x$, we have $x*x=x$. The row of $x*(x*y)$ is within $2\delta$ of $L_xL_xL_yL_x\inv L_x\inv$. This is $L_y$, because $L_xL_x$ is the identity. So $x*(x*y)=y$. To compare $x*y$ with $y*x$, choose $h$ such that none of the cells $(h,x)$, $(h,y)$, $(hx,hy)$, $(hy,hx)$ is changed. This is possible as before. Then
+\[
+h*(x*y)=(h*x)*(h*y)=(hx)(hy)=(hy)(hx)=(h*y)*(h*x)=h*(y*x),
+\]
+and $x*y=y*x$ by Lemma \ref{exact}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{converse}]
+Let $*$ be the left distributive Latin square. If \eqref{law} fails for $(x,y,z)$, then the multiplications differ in at least one of the cells $(y,z)$, $(x,y*z)$, $(x,y)$, $(x,z)$, $(x*y,x*z)$. In each of the five cases the cell and one more of the elements $x,y,z$ determine the triple. So there are at most $5cn$ failures.
+\end{proof}
+
+\section{What was checked, and what is open}
+Theorems \ref{repair} and \ref{steiner} and Proposition \ref{converse} are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. So is the bound $N\ge v^2/30$ for every $v$ without a Hall triple system. Two facts are quoted from the literature and are not in the Lean files: the number of points of a Hall triple system is a power of $3$, and there are no left distributive Latin squares of order $n\equiv2$ modulo $4$. The step from $v^2/30$ triples to $v^2/180$ triangles is also by hand. We did not try to find the best constants.
+
+A Steiner triple system has about $v^3/6$ triangles, so Corollary \ref{count} is far from a fixed share of them. We do not know the true order of the smallest number of failures when $v$ is not a power of $3$. In particular, suppose that all but a small fixed share of the triangles generate planes of nine points. Must $v$ be close to a power of $3$? For planes of seven points and powers of $2$ the answer to the same question is yes \cite{Near}.
+
+On 2 January 2027 we searched arXiv, Hexagon, Palomar, Lax, Zenodo and the web for earlier results that count failures of \eqref{law} from below or repair a nearly distributive Latin square, and found none. We make no claim of priority. Gowers and Long \cite{GLo} study operations that are associative for a positive share of all triples. Donovan, Griggs, McCourt, Opr\v{s}al and Stanovsk\'y \cite{DGMOS} construct systems that fail the distributive law as often as possible.
+
+\begin{thebibliography}{99}
+\bibitem{DGMOS} D.~M. Donovan, T.~S. Griggs, T.~A. McCourt, J.~Opr\v{s}al and D.~Stanovsk\'y, \href{https://arxiv.org/abs/1411.5194}{Distributive and anti-distributive Mendelsohn triple systems}, arXiv:1411.5194, 2015.
+\bibitem{Near} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/near-projective}{Steiner triple systems close to projective spaces}, Working paper no.~51, 2027.
+\bibitem{GLo} W.~T. Gowers and J.~Long, \href{https://doi.org/10.1007/s00039-020-00553-1}{Partial associativity and rough approximate groups}, \emph{Geom. Funct. Anal.} 30 (2020), 1583--1647.
+\bibitem{Hall} M.~Hall, Automorphisms of Steiner triple systems, \emph{IBM J. Res. Develop.} 4 (1960), 460--472.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\bibitem{Guide} D.~Stanovsk\'y, \href{https://arxiv.org/abs/1505.06609}{A guide to self-distributive quasigroups, or latin quandles}, arXiv:1505.06609, 2015.
+\bibitem{Stein} S.~K. Stein, On the foundations of quasigroups, \emph{Trans. Amer. Math. Soc.} 85 (1957), 228--256.
+\end{thebibliography}
+
+\end{document}
