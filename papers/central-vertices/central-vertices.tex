@@ -61,7 +61,7 @@ It has not been externally peer reviewed. Jack Eames claims no credit for the ma
 \vspace{9pt}
 
 \begin{abstract}
-Let $G$ be a $k$-regular graph on $k^2+1$ vertices. Call a vertex central if it reaches every other vertex in at most two steps. If all vertices are central, $G$ is a Moore graph. Ceresuela and L\'opez ask how many can be central otherwise. Their bound leaves at least $6$ vertices that are not central. We prove that at least $2k$ are not central for every $k\ge7$, so at most $(k-1)^2$ are. If $4k-3$ is not a square, at least about $0.63\,k^{5/3}$ are not central. In the other direction, one edge swap in a Moore graph of degree $k$ leaves exactly $4k-6$ vertices that are not central. For degree $57$, where the existence of a Moore graph is open, the two bounds are $114$ and $222$. So a proof that the number is always $0$ or at least $223$ would show that no Moore graph of degree $57$ exists. We also show that if all failures are covered by a set of vertices in a suitable way, then the graph comes from a Moore graph by changing edges inside that set. The theorems are proved in Lean, up to the constant in $0.63\,k^{5/3}$.
+Let $G$ be a $k$-regular graph on $k^2+1$ vertices. Call a vertex central if it reaches every other vertex in at most two steps. If all vertices are central, $G$ is a Moore graph. Ceresuela and L\'opez ask how many can be central otherwise. Their bound leaves at least $6$ vertices that are not central. We prove that at least $2k$ are not central for every $k\ge7$. In the other direction, one edge swap in a Moore graph of degree $k$ leaves exactly $4k-6$ vertices that are not central. For $k\ge9000$ we show that a graph with at most $4k-6$ such vertices is a Moore graph or comes from one by an edge swap. For degree $57$, where the existence of a Moore graph is open, we prove that at least $181$ vertices are not central, and one swap would give $222$. So a proof that the number is always $0$ or at least $223$ would show that no Moore graph of degree $57$ exists. If all vertices that are not central have the same number of neighbours among themselves, there are at least $226$ of them at degree $57$. We also show that if all failures are covered by a small set of vertices, then the graph comes from a Moore graph by changing edges inside that set. The theorems are proved in Lean, up to one constant in a bound for the degrees where $4k-3$ is not a square.
 \end{abstract}
 
 \section{Results}
@@ -91,7 +91,28 @@ For $k=7$ this gives $28$ central vertices, so $28\le C(7,2)\le36$. Ceresuela an
 Suppose that every $57$-regular graph on $3250$ vertices has $b=0$ or $b\ge223$. Then there is no Moore graph of degree $57$.
 \end{corollary}
 
-The hypothesis asks for more than nonexistence, and it may be false even if there is no such Moore graph. At $k=4$ there is no Moore graph, and $b=17-8=9$ occurs, which is less than $4k-6=10$. Theorem~\ref{twice} gives $b\ge114$ at $k=57$. Its proof is the same for every $k\ge7$. As $b=22=4k-6$ occurs at $k=7$, a proof of that kind cannot give more than $222$ at $k=57$. A proof of the hypothesis must use something that is false for $k=7$.
+The hypothesis asks for more than nonexistence, and it may be false even if there is no such Moore graph. At $k=4$ there is no Moore graph, and $b=17-8=9$ occurs, which is less than $4k-6=10$. Theorem~\ref{twice} gives $b\ge114$ at $k=57$. The next theorem improves this.
+
+\begin{theorem}\label{tight}
+Let $k$ be one of the degrees below. Then $b=0$ or $b$ is at least the number in the second row.
+\begin{center}\begin{tabular}{lcccc}
+\toprule
+$k$ & $21$ & $31$ & $43$ & $57$\\
+\midrule
+least $b>0$ is at least & $56$ & $90$ & $132$ & $181$\\
+$2k$ & $42$ & $62$ & $86$ & $114$\\
+$4k-6$ & $78$ & $118$ & $166$ & $222$\\
+\bottomrule
+\end{tabular}\end{center}
+\end{theorem}
+
+These are degrees for which $4k-3$ is a square, so Theorem~\ref{irr} says nothing there. We do not know whether $181\le b\le221$ can occur at $k=57$. In one case we can exclude it.
+
+\begin{theorem}\label{even}
+Let $k=57$. Suppose that all vertices that are not central have the same number of neighbours that are not central. Then $b=0$ or $b\ge226$.
+\end{theorem}
+
+The methods behind Theorems~\ref{twice} and~\ref{tight} work in the same way for every $k$. As $b=22=4k-6$ occurs at $k=7$, such a method cannot give more than $222$ at $k=57$. A proof of the hypothesis of Corollary~\ref{target} must use something that is false for $k=7$.
 
 The swap is the smallest case of a general fact. Call a pair $x\ne y$ \emph{wrong} if $x$ does not reach $y$ in two steps, or reaches it by more than one walk of length one or two.
 
@@ -99,7 +120,26 @@ The swap is the smallest case of a general fact. Call a pair $x\ne y$ \emph{wron
 Let $G$ be a $k$-regular graph on $k^2+1$ vertices, and let $Q$ be a set of vertices that meets every wrong pair. Suppose that each vertex of $Q$ has a neighbour outside $Q$ that has no other neighbour in $Q$. Then there is a Moore graph of degree $k$ on the same vertices that has the same edges as $G$ except inside $Q$.
 \end{theorem}
 
-So a Moore graph of degree $57$ exists if and only if there is a graph with $b>0$ whose wrong pairs are covered in this way. Other graphs with small $b$ can exist. For $k=4$ there is no Moore graph, but $b=9$ occurs.
+So a Moore graph of degree $57$ exists if and only if there is a graph with $b>0$ whose wrong pairs are covered in this way. If $Q$ is small, the condition on neighbours holds automatically, and $b$ cannot lie strictly between $0$ and $4k-6$.
+
+\begin{theorem}\label{covered}
+Let $k\ge10$, let $G$ be a $k$-regular graph on $k^2+1$ vertices, and let $Q$ be a set of vertices that meets every wrong pair, with $2|Q|\le k+1$. Then exactly one of the following holds.
+\begin{enumerate}
+\item[(a)] $b=0$.
+\item[(b)] $b=4k-6$, and $G$ arises from a Moore graph by one edge swap as in Theorem~\ref{swap}.
+\item[(c)] $b>4k-6$.
+\end{enumerate}
+\end{theorem}
+
+For large $k$ nothing else is possible when $b$ is at most $4k-6$.
+
+\begin{theorem}\label{large}
+Let $k\ge9000$ and $b\le4k-6$. Then $G$ is a Moore graph, or it arises from a Moore graph by one edge swap as in Theorem~\ref{swap}.
+\end{theorem}
+
+By the theorem of Hoffman and Singleton there is no Moore graph of such a degree. So $b\ge4k-5$ for every $k\ge9000$, that is, $C(k,2)\le k^2-4k+6$. This is of interest for the degrees with $4k-3$ a square, since Theorem~\ref{irr} gives more for the others. The proof of Theorem~\ref{large} does not come near $k=57$.
+
+Other graphs with small $b$ can exist. For $k=4$ there is no Moore graph, but $b=9$ occurs.
 
 \section{The matrix of a graph of Moore order}
 Let $A$ be the adjacency matrix, $J$ the all-ones matrix and
@@ -199,8 +239,175 @@ The diagonal of $N^2+N=(k-1)I+J$ gives $\sum_yN(x,y)^2=k-N(x,x)$, and $\sum_yN(x
 \[\sum_y\bigl(N(x,y)^2-N(x,y)\bigr)=-N(x,x).\]
 The entries are integers, so all terms are at least $0$. The term for $y=x$ alone gives $N(x,x)^2\le0$. So $N(x,x)=0$, and then every $N(x,y)$ is $0$ or $1$. So $N$ is the adjacency matrix of a $k$-regular graph with $N^2+N=(k-1)I+J$, which is a Moore graph. \qed
 
+\section{Proof of Theorem \ref{covered}}
+Let $q=|Q|$. We first show that each $h\in Q$ has a neighbour outside $Q$ with no other neighbour in $Q$. There are at least $k-(q-1)$ neighbours of $h$ outside $Q$. If each of them has another neighbour in $Q$, choose one for each. Two vertices $z,w\notin Q$ with the same choice $h'$ have the two common neighbours $h,h'$. So $zw$ is a wrong pair that $Q$ does not meet. Hence the choices are different, and $k-(q-1)\le q-1$. This contradicts $2q\le k+1$.
+
+By Theorem~\ref{repair} there is a Moore graph $H$ that agrees with $G$ except inside $Q$. Let $S$ be the set of vertices whose neighbourhoods in $G$ and $H$ differ, and $s=|S|$. Then $S\subseteq Q$. If $S$ is empty, $G=H$ and $b=0$. Otherwise each $h\in S$ has \emph{lost} a neighbour (adjacent in $H$ only) and \emph{gained} one (adjacent in $G$ only), as the degrees agree, and both are in $S$.
+
+\medskip\noindent\textbf{Private neighbours.}
+For $h\in S$ let $\Pi(h)$ be the set of neighbours $z\notin S$ of $h$ whose only neighbour in $S$ is $h$. For such $z$ the neighbourhoods in $G$ and $H$ agree. Each other $h'\in S$ excludes at most one neighbour of $h$ in $H$ from $\Pi(h)$: the vertex $h'$ itself if $h,h'$ are adjacent in $H$, and their only common neighbour if not. So $|\Pi(h)|\ge k+1-s>0$.
+
+Let $z\in\Pi(h)$, and let $w$ be a neighbour that $h$ has lost. Then $z$ does not reach $w$ in $G$. Indeed $z$ is not adjacent to $w\in S$. Suppose that $z,v,w$ is a walk in $G$. If $v\in S$ then $v=h$, but $h,w$ are not adjacent in $G$. If $v\notin S$, it is a walk in $H$, and $z,h,w$ is another one, which is impossible in a Moore graph. So neither $z$ nor $w$ is central in $G$. Every vertex of $S$ is a lost neighbour of some vertex of $S$. The sets $\Pi(h)$ and $S$ are disjoint, so
+\[b\ \ge\ s(k+1-s)+s=s(k+2-s).\]
+
+\medskip\noindent\textbf{The case $s\ge5$.}
+As $5\le s\le\frac{k+1}2$ and $s(k+2-s)$ is concave in $s$, it is at least $5(k-3)$ or at least $\frac14(k+1)(k+3)$. Both are larger than $4k-6$ for $k\ge10$.
+
+\medskip\noindent\textbf{The case $s\le4$.}
+At each vertex of $S$ the numbers of lost and gained neighbours are equal and positive, and their sum is at most $s-1\le3$. So they are $1$ and $1$. Then the lost edges form a perfect matching of $S$, and so do the gained ones. Hence $s=4$, and $G$ arises from $H$ by replacing edges $ab,cd$ by $ac,bd$. If neither $ad$ nor $bc$ is an edge of $H$, this is a swap as in Theorem~\ref{swap}, and $b=4k-6$. They are not both edges, since $H$ has no $4$-cycle. So let $ad$ be an edge and $bc$ not, which is the other case up to names. Let $m$ be the common neighbour of $b$ and $c$ in $H$. In the count of $\Pi$ only $b,d$ are excluded for $a$, only $a,m$ for $b$, only $d,m$ for $c$, and only $a,c$ for $d$. So $|\Pi(h)|\ge k-2$ for each $h\in S$, and $b\ge4(k-2)+4>4k-6$. \qed
+
+\section{The zeros of a row}\label{zeros}
+For $x\in B$ let $R_x$ be the row of $x$ in $M$. We keep $U$, $P$, $u$, $p$ from Section~2. We write (0) for the fact, shown there, that the entries of a row over the neighbours of a central vertex have sum $0$. For a central neighbour $g$ of $x$ let $T(g)$ be the set of the other neighbours of $g$ in $B$. By (0),
+\begin{equation}\label{T}
+\sum_{w\in T(g)}R_w=-R_x.
+\end{equation}
+Moreover $M(x,w)=0$ for $w\in T(g)$, since $g$ is central. The sets $T(g)$ are nonempty, as $R_x\ne0$, and disjoint, as $g$ lies on no $4$-cycle. Let $X$ and $Y$ be the sets of vertices with row $R_x$ and $-R_x$, and let $W$ be the set of the other $w\in B$ with $M(x,w)=0$. Since $M$ is symmetric with diagonal $0$, the row $R_x$ vanishes on $X$ and on $Y$. So $B$ is the disjoint union of $U,P,X,Y,W$.
+
+\begin{lemma}\label{few}
+Let $x\in B$.
+\begin{enumerate}
+\item[(a)] $u+p+2(k-d(x))\le b+|Y|$.
+\item[(b)] If $x'\in Y$, then $u+p+(k-d(x))+(k-d(x'))\le b$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We claim that each $T(g)$ contains a vertex of $Y$ or at least two vertices of $W$. Suppose not, and let $n=|T(g)\cap X|$. If $T(g)\cap W$ is empty, (\ref{T}) gives $(n+1)R_x=0$, which is false. Otherwise $T(g)\cap W=\{w\}$ and $R_w=-(n+1)R_x$. Take $v$ with $M(x,v)\ge1$. The entry of $R_w$ there is at most $-(n+1)$, and no entry of $M$ is below $-1$. So $n=0$ and $w\in Y$, a contradiction.
+
+Hence $k-d(x)=i+o$ with $i\le|Y|$ and $2o\le|W|$. This gives $2(k-d(x))\le2|Y|+|W|\le|Y|+b-u-p$, which is (a). For $x'\in Y$ the set of zeros is the same, and $X$ and $Y$ exchange their roles. So $k-d(x')=i'+o'$ with $i'\le|X|$ and $2o'\le|W|$. The sum of the two is at most $|X|+|Y|+|W|=b-u-p$.
+\end{proof}
+
+\begin{lemma}\label{two}
+$\displaystyle\sum_{v\in B}(d(v)-2)^2\ \le\ b^2-(4k+3)b+6(k^2+1)$.
+\end{lemma}
+\begin{proof}
+Let $t(g)$ be the number of neighbours of $g$ in $B$. In the proof of Lemma~\ref{facts}(c) we have seen that $\sum t=kb$ and $\sum t^2=(k-1)b+b^2-\sum_Bd$, over all vertices. For every integer $(t-2)(t-3)\ge0$, so $t^2\ge5t-6$. We use this for the $k^2+1-b$ central vertices:
+\[(k-1)b+b^2-\sum_Bd-\sum_Bd^2\ \ge\ 5\Bigl(kb-\sum_Bd\Bigr)-6(k^2+1-b).\]
+This is the claim after rearranging.
+\end{proof}
+
+\section{Proof of Theorem \ref{tight}}
+For $k=21,31,43,57$ put $b_0=55,89,131,180$ and $D=18,28,40,54$. Suppose that $0<b\le b_0$. By Theorem~\ref{twice}, $b\ge2k$. The right side of Lemma~\ref{two} is a convex function of $b$, and on $[2k,b_0]$ it is largest at $b_0$. So
+\[\sum_{v\in B}(d(v)-2)^2\le s_0,\qquad s_0=892,\ 2390,\ 5336,\ 10320 .\]
+Let $Q$ be the set of $v\in B$ with $d(v)\ge D$, and $q=|Q|$. In the four cases $4(D-2)^2>s_0$, so $q\le3$. Note also that $D+3\le k$.
+
+Let $L$ be the set of vertices outside $Q$ that form a wrong pair with another vertex outside $Q$. If $L$ is empty, $Q$ meets every wrong pair, and Theorem~\ref{covered} gives $b\ge4k-6>b_0$. So $L$ is not empty. Let $x\in L$ have the least $d(x)$, and put $e=d(x)$. There is $y\notin Q$ with $M(x,y)\ne0$. It is in $U$ or in $P$. By Lemma~\ref{facts}(a) the other of these sets has at least $k-d(y)\ge k-D+1>q$ elements. So neither $U$ nor $P$ is contained in $Q$. Let $m_1$ and $m_2$ be the least values of $d$ on $U\setminus Q$ and on $P\setminus Q$. These sets lie in $L$, so $e\le m_1,m_2<D$. By Lemma~\ref{facts}(a), $u\ge k-m_2$ and $p\ge k-m_1$.
+
+Consider $Y$. By Lemma~\ref{few}(a), $|Y|\ge4k-m_1-m_2-2e-b$. Let $w\in Y\setminus Q$. Then $M(w,y)=-M(x,y)\ne0$, so $w\in L$ and $d(w)\ge e$. By Lemma~\ref{few}(b), $d(w)\ge4k-m_1-m_2-e-b$.
+
+Each central neighbour $g$ of $x$ has, by (\ref{T}) at the entry $y$, a vertex $w\in T(g)$ with $M(w,y)\ne0$. This $w$ is a zero of row $x$, and it lies in $Q$ or in $L$. These $k-e$ vertices are different. So at least $k-e-q-|Y\setminus Q|$ of them lie outside $Q\cup Y$, and they have $d\ge e$.
+
+Thus we have five disjoint sets. Put $F(m)=(m-2)^2$ for $m\ge2$ and $F(m)=0$ for $m<2$, and $a^+=\max(a,0)$. Let
+\[N=(4k-m_1-m_2-2e-b_0-q)^+,\quad r=\max\bigl(e,\min(D,\,4k-m_1-m_2-e-b_0)\bigr).\]
+Then
+\begin{multline*}
+s_0\ \ge\ q\,F(D)+(k-m_2-q)F(m_1)+(k-m_1-q)F(m_2)\\
++N\,F(r)+(k-e-q-N)^+F(e).
+\end{multline*}
+For all integers $0\le q\le3$, $0\le m_1,m_2<D$ and $0\le e\le\min(m_1,m_2)$ this is false. This is a finite check, done in the kernel of Lean and also by \texttt{check\_central.py}. \qed
+
+\section{Proof of Theorem \ref{even}}
+We first prove an inequality for all $k$ and all graphs. For $x\in B$ let $Z$ be the set of $w\in B$, $w\ne x$, with $M(x,w)=0$ that have no central common neighbour with $x$, and let $r=|Z|$. We write $u_x$, $p_x$, $r_x$, $U_x$, and so on, when $x$ varies. Let $|R_x|^2$ be the sum of the squares of the entries of $R_x$. Note that $M^2(x,w)=R_x\cdot R_w$.
+
+\begin{proposition}\label{total}
+For every integer $t\ge0$,
+\[\sum_{x\in B}(k-1-d(x)-r_x)|R_x|^2\le\sum_{x\in B}\bigl(2u_x^2-2u_x-2t\,u_xd(x)+t(t+1)(b-1-d(x))\bigr).\]
+\end{proposition}
+\begin{proof}
+\emph{Rows.} By (\ref{T}), the sum of $M^2(x,w)$ over $w\in T(g)$ is $-|R_x|^2$ for each of the $k-d(x)$ central neighbours $g$ of $x$. Since $M$ has row sums $0$, so has $M^2$. The vertices of $B$ are $x$, those of $U$, $P$ and $Z$, and those in the disjoint sets $T(g)$. Hence
+\begin{equation}\label{row}
+\sum_{w\in P\cup U\cup Z}M^2(x,w)=(k-1-d(x))|R_x|^2.
+\end{equation}
+
+\emph{The set $Z$.} We have $2M^2(x,w)\le|R_x|^2+|R_w|^2$, and $w\in Z_x$ if and only if $x\in Z_w$. So the sum of $M^2(x,w)$ over all $x\in B$ and $w\in Z_x$ is at most $\sum_xr_x|R_x|^2$.
+
+\emph{The sets $P$ and $U$.} Let $f$ and $h$ be the indicator vectors of $P$ and $U$, and $c=R_x-f+h$. Then $c$ is $M(x,\cdot)-1$ on $P$ and $0$ elsewhere, so $c\ge0$. As $M$ is symmetric,
+\[\sum_{w\in P\cup U}M^2(x,w)=(f+h)^{\top}M(f-h+c)=f^{\top}Mf-h^{\top}Mh+c^{\top}M(f+h).\]
+The positive entries of row $w$ have sum $u_w$. So the sum of $M(w,y)$ over $y\in P\cup U$ is at most $u_w$. If $w\in P$, then $M(w,x)=M(x,w)$ is one of the positive entries of row $w$, and $x\notin P$. So the sum of $M(w,y)$ over $y\in P$ is at most $u_w-M(x,w)$. Since $\sum_PM(x,w)=u$,
+\[\sum_{w\in P\cup U}M^2(x,w)\le\sum_{w\in P}M(x,w)u_w-u-\sum_{w,y\in U}M(w,y).\]
+Summed over $x$, the first term on the right is $\sum_wu_w\sum_{x\in P_w}M(w,x)=\sum_wu_w^2$.
+
+\emph{Missed vertices.} For a vertex $z$ let $h(z)$ be its number of neighbours in $U$. Then $h=0$ at $x$ and at the neighbours of $x$. Counting walks of length two inside $U$ gives
+\[\sum_zh(z)^2=\sum_{w,y\in U}A^2(w,y)\le\sum_{w,y\in U}M(w,y)+u^2+(k-1)u .\]
+Also $\sum_zh(z)=ku$ and $\sum_{z\in B}h(z)=\sum_{w\in U}d(w)$. We use $h^2\ge h$ at central $z$, and $h^2\ge(2t+1)h-t(t+1)$ at the $b-1-d(x)$ vertices of $B$ that are neither $x$ nor adjacent to $x$. This gives
+\[-\sum_{w,y\in U}M(w,y)\le u^2-u-2t\sum_{w\in U}d(w)+t(t+1)(b-1-d(x)).\]
+Since $w\in U_x$ if and only if $x\in U_w$, the sum of $\sum_{w\in U_x}d(w)$ over $x$ is $\sum_wu_wd(w)$.
+
+Now add (\ref{row}) over all $x\in B$ and insert the three bounds.
+\end{proof}
+
+We also need
+\begin{equation}\label{walks}
+u+p+r\le\sum d(c),
+\end{equation}
+where $c$ runs over the neighbours of $x$ in $B$. This is proved as Lemma~\ref{facts}(b). There is exactly one walk of length one or two from $x$ to each $w\in Z$, and it does not pass through a central vertex. So these $r$ walks are counted on the right as well. Finally $|R_x|^2\ge2u_x$, because the squares over $U$ add up to $u$ and those over $P$ to at least $u$.
+
+\begin{proof}[Proof of Theorem \ref{even}]
+Let $k=57$, suppose $0<b\le225$ and $d(x)=c$ for all $x\in B$. By Theorem~\ref{tight}, $b\ge181$. By Lemma~\ref{facts}(a) and (\ref{walks}),
+\[2(57-c)\le u+p+r\le c^2,\]
+so $c\ge10$. By Lemma~\ref{two}, $(c-2)^2b\le b^2-231b+19500$. For $c\ge11$ this gives $b^2-312b+19500\ge0$, which is false for $181\le b\le225$. So $c=10$. Then $u,p\ge47$ and $u+p+r\le100$, so $r\le53-u$. In Proposition~\ref{total} with $t=2$, the term of $x$ on the left is at least $(46-r)\cdot2u\ge2u(u-7)$. The term on the right is $2u^2-42u+6(b-11)$. The difference of the two is at least $28u-6(b-11)\ge28\cdot47-6\cdot214=32>0$. This holds for each $x\in B$, which contradicts Proposition~\ref{total}.
+\end{proof}
+
+\section{Proof of Theorem \ref{large}}
+\begin{lemma}\label{quad}
+$v^{\top}Mv\ge-(k-\frac34)|v|^2$ for every real vector $v$.
+\end{lemma}
+\begin{proof}
+We have $(A+\frac12I)^2=M+J+(k-\frac34)I$. Let $\sigma$ be the sum of the entries of $v$. The entries of $(A+\frac12I)v$ have sum $(k+\frac12)\sigma$, so $|(A+\frac12I)v|^2\ge(k+\frac12)^2\sigma^2/(k^2+1)\ge\sigma^2=v^{\top}Jv$.
+\end{proof}
+
+\begin{lemma}\label{block}
+Let $x\in B$, let $i$ be the number of central neighbours $g$ of $x$ with $|T(g)|=1$, and let $\bar e$ be the mean of $d$ over $P$. Then
+\begin{align*}
+\sum_{z\in P}\sum_{w\in U}M(z,w)&\ge-p(u-k+\bar e),\\
+\sum_{w,y\in U}M(w,y)&\le u\bigl(b-u-p-3k+3d(x)+i\bigr)+p(u-k+\bar e).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Let $z\in P$. For each of the $k-d(z)$ central neighbours $g$ of $z$, the entries of row $x$ over the other neighbours of $g$ in $B$ have sum $-M(x,z)<0$. So one of these neighbours is in $U$, and $M$ is $0$ between it and $z$. These vertices are different. So at most $u-k+d(z)$ of the entries $M(z,w)$ with $w\in U$ are $-1$. This proves the first claim.
+
+Let $w\in U$. Row $w$ has sum $0$ over $B$, and $M(w,x)=-1$. By (\ref{T}) its sum over each $T(g)$ is $-M(w,x)=1$, so the sum over the union of the sets $T(g)$ is $k-d(x)$. This union has at least $2(k-d(x))-i$ elements. So apart from $x$, $U$, $P$ and the union, at most $b-1-u-p-2(k-d(x))+i$ vertices of $B$ are left, with entries at least $-1$. Hence
+\[\sum_{y\in U}M(w,y)\le1-(k-d(x))-\sum_{z\in P}M(w,z)+b-1-u-p-2(k-d(x))+i.\]
+Sum over $w\in U$ and use the first claim.
+\end{proof}
+
+Now let $k\ge9000$ and $0<b\le4k-6$. By Theorem~\ref{twice} and Lemma~\ref{two},
+\begin{equation}\label{six}
+\sum_{v\in B}(d(v)-2)^2\le-3b+6k^2+6\le6k^2.
+\end{equation}
+Let $Q$ be the set of $v\in B$ with $d(v)\ge k-7$, and $q=|Q|$. As $7(k-9)^2>6k^2$, we have $q\le6$. Define $L$ as in the proof of Theorem~\ref{tight}. If $L$ is empty, then $Q$ meets every wrong pair, and Theorem~\ref{covered} gives the claim. We suppose that $L$ is not empty and derive a contradiction. Let $x\in L$ have the least $d(x)=l$. As before, neither $U$ nor $P$ is contained in $Q$, because $k-d(y)\ge8>q$ for $y\notin Q$. Let $m_1,m_2\le k-8$ be the least values of $d$ on $U\setminus Q$ and $P\setminus Q$.
+
+\medskip\noindent\textbf{Step 1. $m_1,m_2\le k/10$.}
+Let $N_1=|U\setminus Q|$ and $N_2=|P\setminus Q|$. By Lemma~\ref{facts}(a), $N_1\ge k-m_2-q$, $N_2\ge k-m_1-q$ and $N_1+N_2+q\ge2k-m_1-m_2\ge16$. Suppose $m_1>k/10$. By (\ref{six}), $N_1(m_1-2)^2\le6k^2$, so $N_1\le607$ and $m_2\ge k-613$. Then $N_2(m_2-2)^2\le6k^2$ gives $N_2\le7$, so $m_1\ge k-13$. In the same way $N_1\le7$ and $m_2\ge k-13$. So at least $16$ vertices of $B$ have $d\ge k-13$, which contradicts (\ref{six}). The case $m_2>k/10$ is the same.
+
+\medskip\noindent\textbf{Step 2. Means.}
+By Step~1 and Lemma~\ref{facts}(a), $u,p\ge0.9k$. Let $a$ and $e$ be the means of $d$ over $U$ and over $P$. By (\ref{six}) and Cauchy's inequality $0.9k(a-2)^2\le6k^2$, so $a\le2+2.6\sqrt k\le0.0277k$, and the same holds for $e$. Averaging Lemma~\ref{facts}(a) gives $u\ge k-e$ and $p\ge k-a$. So $u,p\ge0.972k$. Also $l\le d(v)$ for all $v\in U\cup P$, since such $v$ is in $L$ or in $Q$. So $l\le a$ and $l\le e$. Since the positive entries of row $x$ have sum $u$, we have $p\le u$.
+
+\medskip\noindent\textbf{Step 3. $i\ge0.15k$.}
+Let $v$ be the indicator vector of $U$ minus $u/b$ times that of $B$. Then $v^{\top}Mv=\sum_{w,y\in U}M(w,y)$ and $|v|^2=u(1-u/b)$. By Lemma~\ref{quad} and Lemma~\ref{block}, with $p(u-k+e)\le u(u-k+e)$ and $b\le4k$,
+\[-k\Bigl(1-\frac ub\Bigr)\le b-4k-p+3l+e+i\le-k+3l+a+e+i.\]
+So $3l+a+e+i\ge ku/b\ge u/4\ge(k-e)/4$. With $3l\le\frac32(a+e)$ this gives
+\[\tfrac52a+\tfrac{11}4e+i\ge\tfrac k4.\]
+By (\ref{six}), $0.972\bigl((a-2)^2+(e-2)^2\bigr)\le6k$. By Cauchy's inequality $\frac52a+\frac{11}4e\le10.5+9.3\sqrt k<0.1k$. So $i>0.15k$.
+
+\medskip\noindent\textbf{Step 4. Opposite rows.}
+If $|T(g)|=1$, the vertex in $T(g)$ has row $-R_x$ by (\ref{T}). So $|Y|\ge i$. Let $x'\in Y$ have the least $d(x')=l'$. As no entry of $R_x$ or $-R_x$ is below $-1$, the entries of $R_x$ are $0,1,-1$, and $p=u$. For $x'$ the sets $U$ and $P$ are exchanged, and so are $X$ and $Y$. Let $i'$ be the number $i$ for $x'$. Then $|X|\ge i'$. Put $s=|X|+|Y|\ge i+i'$. Lemma~\ref{block} for $x$ and $x'$ gives
+\begin{align*}
+\sum_{w,y\in U}M(w,y)&\le u(-u+3l+i+e),\\
+\sum_{w,y\in P}M(w,y)&\le u(-u+3l'+i'+a),\\
+\sum_{z\in P,\,w\in U}M(z,w)&\ge-u(u-k+e).
+\end{align*}
+Let $v$ be $1$ on $U\cup X$, $-1$ on $P\cup Y$ and $0$ elsewhere. Then $|v|^2=2u+s$. The rows of the vertices of $X\cup Y$ are $\pm R_x$, and $R_x$ is $0$ on $X\cup Y$, $-1$ on $U$ and $1$ on $P$. So these rows contribute $-4us$ to $v^{\top}Mv$. By Lemma~\ref{quad},
+\[-k(2u+s)\le u\bigl(-2k+3l+3l'+a+3e+i+i'-4s\bigr)\le u\bigl(-2k+3l'+a+6e-3s\bigr).\]
+Hence $3l'+a+6e\ge s(3-k/u)\ge0.15k\cdot1.97>0.29k$.
+
+On the other hand, (\ref{six}) for the disjoint sets $Y,U,P$ gives, with $\lambda=\max(l',2)$,
+\[0.15(\lambda-2)^2+0.972\bigl((a-2)^2+(e-2)^2\bigr)\le6k.\]
+By Cauchy's inequality $3\lambda+a+6e\le20+\sqrt{(60+37/0.972)\cdot6k}\le20+24.3\sqrt k<0.26k$. This is a contradiction. \qed
+
 \section{What has been checked}
-Theorems~\ref{twice}, \ref{swap} and~\ref{repair}, Corollary~\ref{target} and Lemma~\ref{facts} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. Theorem~\ref{twice} is \texttt{twice}, Theorem~\ref{swap} is \texttt{exists\_apart}, \texttt{Apart.regular} and \texttt{Apart.card\_eq}, Theorem~\ref{repair} is \texttt{repair}, and the corollary is \texttt{target}. The finite check in Step~1 is done in the kernel of Lean. In Theorem~\ref{irr} the lower bounds for $b$ and $s$ are proved in Lean for general strongly regular parameters (\texttt{Nearly.main}), and the displayed inequality follows from Lemma~\ref{facts}(c) by Cauchy's inequality. The last statement is in Lean in the form $16b^3\ge k^5$ for $k\ge30$ (\texttt{Nearly.moore\_growth}). The constant $4^{-1/3}$ is proved only on paper. The program \texttt{check\_central.py} confirms the value $4k-6=22$ for $300$ swaps in the graph of degree $7$, finds the least value $6$ among cubic graphs met by random swaps, and finds a graph with $k=4$ and $b=9$.
+All theorems except Theorem~\ref{irr}, which is discussed below, have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. Theorem~\ref{twice} is \texttt{twice}, Theorem~\ref{swap} is \texttt{exists\_apart}, \texttt{Apart.regular} and \texttt{Apart.card\_eq}, Theorem~\ref{repair} is \texttt{repair}, and the corollary is \texttt{target}. Theorem~\ref{tight} is \texttt{tight21}, \texttt{tight31}, \texttt{tight43} and \texttt{tight57}, Theorem~\ref{even} is \texttt{even57}, Proposition~\ref{total} is \texttt{total}, Theorem~\ref{covered} is \texttt{covered\_exact}, and Theorem~\ref{large} is \texttt{large}. The finite checks are done in the kernel of Lean. In Theorem~\ref{irr} the lower bounds for $b$ and $s$ are proved in Lean for general strongly regular parameters (\texttt{Nearly.main}), and the displayed inequality follows from Lemma~\ref{facts}(c) by Cauchy's inequality. The last statement is in Lean in the form $16b^3\ge k^5$ for $k\ge30$ (\texttt{Nearly.moore\_growth}). The constant $4^{-1/3}$ is proved only on paper. The program \texttt{check\_central.py} confirms the value $4k-6=22$ for $300$ swaps in the graph of degree $7$, finds the least value $6$ among cubic graphs met by random swaps, and finds a graph with $k=4$ and $b=9$. It also repeats the finite check for Theorem~\ref{tight}.
+
+The first version of this note, also of 2 January 2027, had Theorems~\ref{twice} to~\ref{swap}, Corollary~\ref{target} and Theorem~\ref{repair}, and so the bound $114$ at degree $57$.
 
 We searched arXiv, Zenodo, several archives of recent automated work and the web on 2 January 2027. We found no bound on central vertices at radius two beyond the one in \cite{CL24}. A recent paper on a related class \cite{LMPT26} does not contain one. We could not read the paper \emph{Ranking measures for radially Moore graphs} by Capdevila, Conde, Exoo, Gimbert and L\'opez. So we make no claim of priority.
 
@@ -208,7 +415,7 @@ We searched arXiv, Zenodo, several archives of recent automated work and the web
 Is $b\ge4k-6$ whenever $b>0$ and a Moore graph of degree $k$ exists?
 \end{question}
 
-For $k=3$ the answer is yes, by a computer search through the cubic graphs on $10$ vertices. For $k=7$ a positive answer would give $C(7,2)=28$.
+By Theorem~\ref{large} the answer is yes for $k\ge9000$, where there is no Moore graph, in the stronger form that $b\ge4k-5$ for every graph. For $k=3$ the answer is yes, by a computer search through the cubic graphs on $10$ vertices. For $k=7$ a positive answer would give $C(7,2)=28$.
 
 \begin{thebibliography}{99}
 \small

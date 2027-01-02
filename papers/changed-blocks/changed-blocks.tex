@@ -148,6 +148,8 @@ The second graph is obtained by taking the planes of the space instead of its po
 Let $A$ be a Moore graph of degree $k$ and diameter two, and $S$ a set of pairwise nonadjacent vertices. Replace the neighbourhoods of the vertices of $S$ by any sets of $k$ vertices outside $S$, one for each vertex of $S$, such that the old and the new sets have the same pair counts. The result is again a Moore graph.
 \end{theorem}
 
+The theorem is close to a known method. In the \emph{design switching} of Ihringer and Simoens \cite{IS25} a part of a graph is changed by passing from one design to another with the same intersection numbers, and the exchange of points and planes is a case of it. The first two versions of this note did not say so. The idea of building a Moore graph of degree $57$ on the points and lines of $\mathrm{PG}(3,7)$ was suggested by Royle \cite{Roy09}. A later note shows that the second graph is never isomorphic to the first \cite{Eam68}.
+
 So for such sets $S$ the ways to restore the graph correspond exactly to the families of $|S|$ sets of size $k$ with the given pair counts. No further condition comes from the graph. In the Hoffman--Singleton graph, where $k=7$, there are sets of $15$ vertices that carry $\mathrm{PG}(3,2)$, a classical description \cite{Bro}. The exchange of points and planes then gives a second graph on the same $35$ other vertices. It is isomorphic to the first, since the graph of degree $7$ is unique \cite{HS60}, but not by a map that fixes those $35$ vertices. We do not know whether a Moore graph of degree $57$ could contain such a set. The degrees $3$, $7$ and $57$ are all of the form $q^2+q+1$, with $q=1,2,7$.
 
 \subsection*{Kept branches}
@@ -388,12 +390,15 @@ The following are proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib},
 \bibitem{Eam35} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/kept-branches}{How many branches determine a Moore graph}, Working Paper No.~35, 2027.
 \bibitem{Eam40} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/strongly-regular-erased}{Erased vertices of strongly regular graphs}, Working Paper No.~40, 2027.
 \bibitem{Eam44} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/forced-structure}{How much of a structure determines the rest}, Working Paper No.~44, 2027.
+\bibitem{Eam68} J.~Eames, \href{https://github.com/5pence5/moore-57-wip/tree/main/papers/second-graph}{Points, planes and a second Moore graph}, Working Paper No.~68, 2027.
 \bibitem{Fur81} Z.~F\"uredi, \href{https://doi.org/10.1007/BF02579271}{Maximum degree and fractional matchings in uniform hypergraphs}, \emph{Combinatorica} 1 (1981), 155--162.
 \bibitem{GR00} B.~D. Gray and C.~Ramsay, \href{https://combinatorialpress.com/jcmcc-articles/volume-034/on-the-spectrum-of-steiner-vkt-trades-1/}{On the spectrum of Steiner $(v,k,t)$ trades (I)}, \emph{J. Combin. Math. Combin. Comput.} 34 (2000), 133--158.
 \bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, \href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3}, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{IS25} F.~Ihringer and R.~Simoens, \href{https://arxiv.org/abs/2508.11523}{Design switching on graphs}, arXiv:2508.11523, 2025.
 \bibitem{KH98} A.~Khodkar and D.~G. Hoffman, \href{https://ajc.maths.uq.edu.au/pdf/18/ocr-ajc-v18-p303.pdf}{On the non-existence of Steiner $(v,k,2)$ trades with certain volumes}, \emph{Australas. J. Combin.} 18 (1998), 303--311.
 \bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
 \bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
 \bibitem{Ost64} T.~G. Ostrom, \href{https://doi.org/10.2140/pjm.1964.14.1381}{Nets with critical deficiency}, \emph{Pacific J. Math.} 14 (1964), 1381--1387.
+\bibitem{Roy09} G.~Royle, \href{https://symomega.wordpress.com/2009/09/11/i-want-more-moore-graphs/}{comment of 16 September 2009} on J.~Bamberg, I want more Moore graphs\dots, SymOmega blog.
 \end{thebibliography}
 \end{document}

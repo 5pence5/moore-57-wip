@@ -13,8 +13,17 @@ and no unproved hypothesis. The theorems depend only on Lean's three standard ax
 | Theorem 1.2, growth, as 16b³ ≥ k⁵ for k ≥ 30 | `Nearly.moore_growth` | `Nearly/Apply.lean` |
 | Theorem 1.3 | `Finished.exists_apart`, `Finished.Apart.regular`, `Finished.Apart.card_eq` | `Finished/Swap.lean` |
 | Corollary 1.4 | `Finished.target` | `Finished/Swap.lean` |
-| Theorem 1.5 | `Finished.repair` | `Finished/Cover.lean` |
+| Theorem 1.5 | `Finished.tight21`, `tight31`, `tight43`, `tight57` | `Finished/Tight.lean` |
+| Theorem 1.6 | `Finished.even57` | `Finished/Even.lean` |
+| Theorem 1.7 | `Finished.repair` | `Finished/Cover.lean` |
+| Theorem 1.8 | `Finished.covered_exact` | `Finished/Covered.lean` |
+| Theorem 1.9 | `Finished.large` | `Finished/Large.lean` |
 | Lemma 2.1 | `Finished.other_sign`, `Finished.signs_le`, `Finished.squares` | `Finished/Basic.lean`, `Finished/Main.lean` |
+| Lemma 8.1 | `Finished.zeros_few`, `Finished.zeros_opp` | `Finished/Spread.lean` |
+| Lemma 8.2 | `Finished.squares_two` | `Finished/Tight.lean` |
+| Proposition 10.1 | `Finished.total` | `Finished/Even.lean` |
+| Lemma 11.1 | `Finished.quad` | `Finished/Large.lean` |
+| Lemma 11.2 | `Finished.UP_low`, `Finished.UU_up` | `Finished/Large.lean` |
 
 Not in Lean: the constant 4^(−1/3) in Theorem 1.2.
 

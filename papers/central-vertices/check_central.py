@@ -4,6 +4,7 @@
    graph that are not central (300 random swaps).
 2. Among the cubic graphs on 10 vertices, met by random swaps, the least nonzero number is 6.
 3. A search by random swaps finds a graph of degree 4 on 17 vertices with 9 such vertices.
+4. The finite check in the proof of Theorem 1.5, for degrees 21, 31, 43 and 57.
 """
 import math
 import random
@@ -83,4 +84,30 @@ for _ in range(20):
         break
 assert best == 9
 print("degree 4: a graph with 9 vertices not central")
+
+def F(m):
+    return (m-2)**2 if m >= 2 else 0
+
+
+def possible(k, b0, D):
+    """Is there a case that the inequality at the end of the proof of Theorem 1.5 allows?"""
+    s0 = b0*b0 - (4*k+3)*b0 + 6*(k*k+1)
+    assert 4*F(D) > s0
+    for q in range(4):
+        for m1 in range(D):
+            for m2 in range(D):
+                base = q*F(D) + (k-m2-q)*F(m1) + (k-m1-q)*F(m2)
+                if base > s0:
+                    continue
+                for e in range(min(m1, m2)+1):
+                    N = max(4*k-m1-m2-2*e-b0-q, 0)
+                    r = max(e, min(D, 4*k-m1-m2-e-b0))
+                    if s0 >= base + N*F(r) + max(k-e-q-N, 0)*F(e):
+                        return True
+    return False
+
+
+for k, b0, D in (21, 55, 18), (31, 89, 28), (43, 131, 40), (57, 180, 54):
+    assert not possible(k, b0, D) and possible(k, b0+1, D)
+    print("degree", k, ": finite check gives at least", b0+1)
 print("all checks passed")

@@ -9,10 +9,10 @@ Lean 4 (v4.37.1) with Mathlib (v4.37.1). AI generated all of it, and Jack Eames 
 | Rules of the game | `Chase.Win`, `Chase.CopsWin`, `Chase.HMove` | `Rules.lean` |
 | Theorem 1.1 | `Chase.sqrt_needed` | `AllK.lean` |
 | Corollary 1.2 | `Chase.hypergraph_conjecture_false_all` | `AllK.lean` |
-| Theorem 1.3 | `Chase.HA.robber`, `Chase.HA.uniform`, `Chase.HA.connected`, `Chase.HA.card_vt` | `AllK.lean` |
-| Lemma 3.1 | `Chase.HA.codegree` | `AllK.lean` |
-| Lemmas 4.1 and 4.2 | `Chase.HA.near_one`, `Chase.HA.touch_few` | `AllK.lean` |
-| Proposition 4.3 | `Chase.HA.step` | `AllK.lean` |
+| Theorem 1.3 | `Chase.family`, with `Chase.HM.robber`, `Chase.HM.uniform`, `Chase.HM.connected`, `Chase.HM.card_vt` | `AllK.lean` |
+| Lemma 3.1 | `Chase.HM.codegree` | `AllK.lean` |
+| Lemmas 4.1 and 4.2 | `Chase.HM.near_one`, `Chase.HM.touch_few` | `AllK.lean` |
+| Proposition 4.3 | `Chase.HM.step` | `AllK.lean` |
 | Theorem 5.1 | `Chase.Hyper.robber`, `Chase.Hyper.uniform`, `Chase.Hyper.connected`, `Chase.Hyper.card_vert` | `Simple.lean` |
 
 `Chase.Hyper.card_vert` gives the number of vertices in Theorem 5.1 only as an upper bound.
