@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,booktabs,fancyhdr,titlesec,xcolor,xurl}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{12615F}
+\definecolor{ink}{HTML}{152E40}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Telling the vertices of a Moore graph apart},pdfauthor={Jack Eames},
+  pdfsubject={Working paper. Fully AI-generated research.}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{accent}WORKING PAPER NO. 18}
+\fancyhead[R]{\small\sffamily\color{ink}Resolving sets in graphs without 4-cycles}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}2 January 2027\quad\textperiodcentered\quad AI-generated draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{4pt}
+\renewenvironment{abstract}{\par\noindent\small\textbf{\textcolor{accent}{Abstract.}}\enspace}{\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus .5pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+
+
+
+
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Telling the vertices of\\a Moore graph apart\par}
+\vspace{6pt}
+\noindent{\sffamily\textbf{Jack Eames}}\par
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily\color{ink}AI generated all of the research, proofs, code and text for this note.
+It has not been externally peer reviewed. Jack Eames claims no credit for the mathematics.
+\end{minipage}\par
+\vspace{5pt}
+{\color{accent}\hrule height .7pt}
+\vspace{9pt}
+
+\begin{abstract}
+The metric dimension of a graph is the least number of vertices whose distances identify every vertex. We prove that a Moore graph of diameter two and degree $k\ge3$ has metric dimension exactly $2k-3$. A Moore graph of degree $57$, if one exists, therefore has metric dimension $111$; the published bounds were $107$ and $111$. If every vertex outside the chosen set must also have a neighbour in it, the least size at degree $57$ is $112$. Both results have been proved in the proof assistant Lean. We also note that known theorems on projective planes give the metric dimension of every polarity graph of a plane of order $q$: it is $2q-2$, except for one graph with $q=2$ and one with $q=4$. Together these results give the metric dimension of every graph of diameter two without $4$-cycles.
+\end{abstract}
+
+\section{Results}
+
+Let $G$ be a graph and $S$ a set of its vertices. The set $S$ is \emph{resolving} if the distances from a vertex to the members of $S$ determine the vertex. The size of a smallest resolving set is the \emph{metric dimension} of $G$. For a vertex $v$, call $N(v)\cap S$ the \emph{code} of $v$. If $G$ has diameter two, a vertex outside $S$ has distance $1$ to the members of its code and distance $2$ to the rest of $S$. So $S$ is resolving exactly when the vertices outside $S$ have different codes. The set $S$ is \emph{locating-dominating} if moreover no vertex outside $S$ has an empty code.
+
+A Moore graph of diameter two and degree $k$ has $k^2+1$ vertices. Adjacent vertices have no common neighbour and nonadjacent ones have exactly one. Hoffman and Singleton \cite{HS60} proved that $k\in\{2,3,7,57\}$. The first three cases are the pentagon, the Petersen graph and the Hoffman--Singleton graph. Whether the degree $57$ occurs is not known.
+
+\begin{theorem}\label{thm:moore}
+A Moore graph of diameter two and degree $k\ge3$ has metric dimension $2k-3$.
+\end{theorem}
+
+\begin{theorem}\label{thm:ld}
+In a Moore graph of diameter two and degree $57$, a smallest locating-dominating set has $112$ vertices.
+\end{theorem}
+
+Bonato, Huggan and Marbach \cite[Theorem~10]{BHM} proved that the metric dimension lies between $k$ and $2k-3$. Beke \cite[Theorem~5.3]{Bek26b} raised the lower bound to $2k^2/(k+4)$, which is $9$ for $k=7$ and $107$ for $k=57$. Bailey \cite{Bai} had found the value $11$ for $k=7$ by computer. In the two smaller graphs the least sizes of locating-dominating sets are $4$ and $12$. We found these by computer, and they also equal $2k-2$.
+
+Theorem~\ref{thm:moore} follows from a bound for all graphs of diameter two.
+
+\begin{theorem}\label{thm:general}
+Let $G$ be a graph of diameter two with $n$ vertices and maximum degree $k$. Every resolving set of $s$ vertices satisfies
+\[
+k(k+4)\,s-s^2\ \ge\ 2k(n-1).
+\]
+\end{theorem}
+
+This sharpens Beke's bound $s\ge2(n-1)/(k+4)$ \cite[Theorem~2.5]{Bek26b} by the term $s^2$, which is what makes it exact for Moore graphs.
+
+A \emph{polarity} of a finite projective plane is a map $\pi$ from points to lines such that $x\in\pi(y)$ exactly when $y\in\pi(x)$. The \emph{polarity graph} joins different points $x,y$ with $x\in\pi(y)$.
+
+\begin{theorem}\label{thm:polarity}
+Let $G$ be a polarity graph of a projective plane of order $q$. Its metric dimension is $2q-2$, with two exceptions: it is $3$ if $q=2$, and it is $5$ if $q=4$ and the polarity comes from a symmetric bilinear form.
+\end{theorem}
+
+The bounds in \cite[Theorem~13]{BHM} were $2q-5$ and $2q-1$. The lower bound here is an immediate consequence of the theorems of H\'eger, Szil\'ard and Tak\'ats \cite{HT12,HST20} on incidence graphs of planes. The set of $2q-2$ vertices is given in Section~\ref{sec:polarity}.
+
+By a theorem of Bondy, Erd\H os and Fajtlowicz \cite{BEF}, a graph of diameter two without $4$-cycles is a Moore graph, a polarity graph, or has a vertex adjacent to all others. In the last case it consists of $t$ triangles and $\ell$ edges sharing one vertex, and one sees directly that its metric dimension is $t+\max(\ell-1,0)$, except that it is $2$ when $t=\ell=1$. The pentagon has metric dimension $2$. So the metric dimension is now known for every graph of diameter two without $4$-cycles.
+
+\section{The count}
+
+Let $G$ have diameter two and maximum degree $k$, and let $S$ be a set of $s$ vertices. Write $c(v)=|N(v)\cap S|$, and let $e$ be the number of edges inside $S$. Then
+\begin{equation}\label{eq:totals}
+\sum_v c(v)\le ks,\qquad \sum_v\binom{c(v)}2\ge\binom s2-e,\qquad \sum_{v\in S}c(v)=2e .
+\end{equation}
+The second inequality holds because two nonadjacent members of $S$ have a common neighbour. In a Moore graph the first two are equalities.
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Let $S$ be resolving. Outside $S$ at most one vertex has $c=0$, and at most $s$ have $c=1$. For an integer $0\le c\le k$,
+\[
+2\binom c2\le(k+1)c-2k+\begin{cases}2k&c=0\\k-1&c=1\\0&c\ge2,\end{cases}
+\qquad\text{and}\qquad 2\binom c2\le(k-1)c .
+\]
+The first is an equality for $c\le1$, and for $c\ge2$ it says $(c-2)(c-k)\le0$. Use the first for the $n-s$ vertices outside $S$ and the second inside. With \eqref{eq:totals},
+\[
+s(s-1)-2e\le(k+1)(ks-2e)-2k(n-s)+2k+(k-1)s+2(k-1)e .
+\]
+Collecting terms gives $s^2+2k(n-1)+2e\le k(k+4)s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moore}]
+With $n=k^2+1$, Theorem~\ref{thm:general} says $f(s)=s^2-k(k+4)s+2k^3\le0$. But $f(2k-4)=16$, and $f$ is decreasing for $s\le k(k+4)/2$, so $f(s)>0$ whenever $s\le2k-4$. Hence $s\ge2k-3$.
+
+The following set of $2k-3$ vertices is the one in \cite{BHM}. Let $ab$ be an edge and $y\ne a$ a neighbour of $b$. Take all neighbours of $a$ and of $b$ except $a$, $b$ and $y$. Any vertex other than $a$, $b$ and their neighbours has exactly one neighbour $i\in N(a)\setminus\{b\}$ and one $j\in N(b)\setminus\{a\}$, and different vertices give different pairs $(i,j)$. Its code is $\{i,j\}$, or $\{i\}$ if $j=y$. The code of $a$ consists of $k-1\ge2$ neighbours of $a$, the code of $b$ of $k-2\ge1$ neighbours of $b$, and the code of $y$ is empty. All these codes differ.
+\end{proof}
+
+\section{When every vertex must be seen}
+
+We prove Theorem~\ref{thm:ld}. Keep the vertex $y$ in the set above: the $2k-2$ neighbours of $a$ or $b$, other than $a$ and $b$, form a locating-dominating set. Suppose that there is a locating-dominating set with fewer than $112$ vertices. Adding vertices keeps the property, so let $S$ be one with $s=2k-3=111$ vertices, where $k=57$. We show that two vertices would have to see almost all of $S$, and that this cannot happen.
+
+\begin{lemma}\label{lem:pair}
+Any two different vertices $a,b$ satisfy $c(a)+c(b)\le94$.
+\end{lemma}
+\begin{proof}
+Let $R=S\setminus\bigl((N(a)\setminus\{b\})\cup(N(b)\setminus\{a\})\bigr)$ and $r=|R|$. We show $r\ge k/3=19$. This suffices. If $a,b$ are adjacent they have no common neighbour, but each may count the other, so $c(a)+c(b)\le s-r+2$. If not, they have one common neighbour, and $c(a)+c(b)\le s-r+1$.
+
+\emph{Suppose that $a$ and $b$ are not adjacent.} Let $w$ be their common neighbour and let $u$ be one of the $k-2$ other neighbours of $w$. Then $u$ has no neighbour other than $w$ in $N(a)\cup N(b)$. So if $u$ is not in $R$ and has no neighbour in $R$, its code is $\{w\}$. This happens for at most one $u$. Each of the others lies in $R$ or has a neighbour in $R$. No member of $R$ serves two of them, since it would form a triangle or a $4$-cycle with $w$. So $r\ge k-3$.
+
+\emph{Suppose that $a$ and $b$ are adjacent.} Call the members of $N(a)\setminus\{b\}$ rows and those of $N(b)\setminus\{a\}$ columns; there are $k-1$ of each. Let $p$ rows and $p'$ columns be missing from $S$. Then
+\begin{equation}\label{eq:missing}
+p+p'=2(k-1)-(s-r)=r+1 .
+\end{equation}
+A row and a column are not adjacent. Their common neighbour is called their cell. It has no other neighbour among the rows and columns, and is not adjacent to $a$ or $b$.
+
+Suppose $p'\ge2$, and let $j_1,j_2$ be missing columns. For a row $i\in S$, consider the cells of $(i,j_1)$ and $(i,j_2)$. If neither were in $R$ or had a neighbour in $R$, both would have code $\{i\}$. So one of them does, and we assign to $i$ the corresponding column and member of $R$. A column $j_t$ and a member $\rho$ of $R$ are assigned to at most one row: two cells of column $j_t$ that are equal or adjacent to $\rho$ would form a triangle or a $4$-cycle with $j_t$. So $k-1-p\le2r$. As $p=r+1-p'\le r-1$, this gives $k\le3r$. The case $p\ge2$ is the same.
+
+Suppose $p,p'\le1$. Then $r\le1$ by \eqref{eq:missing}. A missing row has no neighbour among the rows or columns, so its code is a nonempty subset of $R$. The same holds for a missing column. So $r=1$ and $p=p'=1$, and the missing row and the missing column have the same code $R$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ld}]
+For a vertex $v$ outside $S$ with $c(v)\ge2$ let $l(v)=c(v)-2$ and $h(v)=\binom{c(v)}2-1$. For $v\in S$ let $l(v)=c(v)$ and $h(v)=\binom{c(v)}2+\frac12c(v)=\frac12c(v)^2$. Let $z$ be the number of members $x$ of $S$ such that $\{x\}$ is not the code of a vertex outside $S$. Outside $S$ there are $3250-111=3139$ vertices. Of these $111-z$ have $c=1$, none has $c=0$, and $3028+z$ have $c\ge2$. By \eqref{eq:totals}, with equality in the first two sums,
+\begin{equation}\label{eq:excess}
+z+\sum l(v)=57\cdot111-111-2\cdot3028=160,\qquad z+\sum h(v)=\binom{111}2-3028=3077 .
+\end{equation}
+Here the sums are over all vertices for which $l$ and $h$ are defined. Subtract ten times the first equation from the second. Since $z-10z\le0$, we get
+\[
+\sum\bigl(h(v)-10\,l(v)\bigr)\ge1477 .
+\]
+Each term is $\frac12(c-2)(c-19)$ with $c\ge2$, or $\frac12c(c-20)$. These are at most $0$ for $c\le19$. For $c\ge20$ they are at most
+\[
+g(c)=\tfrac12\max\bigl((c-2)(c-19),\,c(c-20)\bigr),
+\]
+which is convex and increasing, with $g(20)=9$, $g(37)=315$ and $g(57)=1054.5$.
+
+Let $c_1\ge\dots\ge c_m$ be the values $c(v)\ge20$. Two vertices have at most one common neighbour, so $c_1+\dots+c_j\le111+\binom j2$ for each $j$. In particular seven values would give $140\le132$, so $m\le6$. Also $c_1\le57$, and $c_1+c_2\le94$ by Lemma~\ref{lem:pair}. We use that a sum of values of a convex function, under a bound on each partial sum of the decreasing sequence, is largest when the first values are as large as possible.
+\begin{itemize}
+\item If $m\le2$, the sum of the $g(c_i)$ is at most $g(57)+g(37)=1369.5$.
+\item If $m=3$, then $c_1+c_2+c_3\le114$ and the sum is at most $g(57)+g(37)+g(20)=1378.5$.
+\item If $m=4,5,6$, the total of the $c_i$ is at most $117$, $121$, $126$ and each is at least $20$. The sum is at most $g(57)+3g(20)$, $g(41)+4g(20)$, $g(26)+5g(20)$, all below $1100$.
+\end{itemize}
+This contradicts the lower bound $1477$.
+\end{proof}
+
+\begin{remark}
+Theorems~\ref{thm:moore} and~\ref{thm:ld} give no information on whether a Moore graph of degree $57$ exists. The proofs use only the number of vertices, the degree, and the number of common neighbours.
+\end{remark}
+
+\section{Polarity graphs}\label{sec:polarity}
+
+Let $\pi$ be a polarity of a plane of order $q$, and $G$ its polarity graph. A point $x$ is \emph{absolute} if $x\in\pi(x)$. Every polarity has an absolute point \cite{Bae46}. Two lines meet in one point, so $G$ has diameter at most two, and $\pi(x)\cap\pi(y)$ is the only possible common neighbour of $x$ and $y$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:polarity}, upper bound]
+Let $q\ge3$ and let $a$ be an absolute point. Let $b\ne a$ be a point of $\pi(a)$. Then $a\in\pi(b)$, and $b$ is not absolute, since otherwise $\pi(a)$ and $\pi(b)$ would share the points $a$ and $b$. Let $j\neq a$ be a point of $\pi(b)$. We show that
+\[
+S=(\pi(a)\cup\pi(b))\setminus\{a,b,j\}
+\]
+is resolving. It has $2q+1-3=2q-2$ points. The points outside $S$ are $a$, $b$, $j$ and the points on neither line.
+
+The code of $a$ is $\pi(a)\setminus\{a,b\}$ and the code of $b$ is $\pi(b)\setminus\{a,j\}$. Each has $q-1\ge2$ points, all on one of the two lines. Let $x$ be a point not on $\pi(a)$. Then $a\notin\pi(x)$, so $\pi(x)$ meets $\pi(a)$ in a point $i\ne a$ and $\pi(b)$ in a point $m\ne a$. Since $x=\pi(i)\cap\pi(m)$, the pair $(i,m)$ determines $x$. If $x=j$, then $i=b$, so the code of $j$ is empty or consists of one point of $\pi(b)$. If $x$ is on neither line, then $i\ne b$. So its code is $\{i,m\}$ if $m\neq j$, and $\{i\}$ if $m=j$. These codes are all different. They differ from the codes of $a$ and $b$, which have at least two points on one line.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polarity}, lower bound]
+Let $S$ be a resolving set of $G$. In the incidence graph of the plane consider the set of all points in $S$ and all lines $\pi(x)$ with $x\in S$. Two points $u,v$ outside $S$ have different codes, so some line $\pi(x)$ with $x\in S$ contains one and not the other. Applying $\pi$, the lines $\pi(u)$ and $\pi(v)$ are distinguished by a point of $S$. Points and lines are distinguished by the parity of their distances. So this set of $2|S|$ elements is resolving, and $2|S|\ge\mu_q$, where $\mu_q$ is the metric dimension of the incidence graph.
+
+H\'eger and Tak\'ats \cite{HT12} proved $\mu_q=4q-4$ for $q\ge23$, and H\'eger, Szil\'ard and Tak\'ats \cite[Theorem~1.1]{HST20} found the remaining values: $\mu_2=5$, $\mu_3=8$, $\mu_4=10$, $\mu_5=15$, $\mu_7=23$, and $\mu_q=4q-4$ for $q\ge8$. So $|S|\ge2q-2$ for $q=3$ and $q\ge5$, $|S|\ge3$ for $q=2$, and $|S|\ge5$ for $q=4$.
+
+For $q=2$ and $q=4$ the plane is unique. Its polarities are given by nondegenerate symmetric bilinear forms, all equivalent to the standard one, and for $q=4$ also by nondegenerate Hermitian forms, again all equivalent. So there are three graphs to consider. A computer search gives the values $3$ for $q=2$, and $5$ and $6$ for the symmetric and the Hermitian form with $q=4$.
+\end{proof}
+
+\section{Formal and computer checks}
+
+Theorems~\ref{thm:moore}, \ref{thm:ld} and~\ref{thm:general} have been proved in Lean~4 with its library Mathlib \cite{Lean,Mathlib}. The files are in the directory \texttt{lean} supplied with this note. They assume no unproved statement and use only the three standard axioms of Lean. In Theorem~\ref{thm:ld} the formal proof replaces the convexity argument at the end by chords of $g$. Theorem~\ref{thm:polarity} and the theorem of Bondy, Erd\H os and Fajtlowicz are not in Lean.
+
+The supplied program \texttt{check\_apart.py} finds the values $3$, $5$ and $6$ for the three polarity graphs with $q=2$ and $q=4$, and the value $4$ for locating-dominating sets in the Petersen graph, by trying all smaller sets. It also tests the constructions, including the set of $2q-2$ points for $q=3,4,5,7,11,13$. The value $12$ for the Hoffman--Singleton graph was found with the constraint solver of Google OR-Tools by \texttt{solve\_hs.py}, and has not been checked by a second method.
+
+We searched for earlier work on metric dimension, resolving sets and locating-dominating sets in Moore graphs, strongly regular graphs and polarity graphs. We found the results cited above and no others that give these values. We may have missed some.
+
+\begin{thebibliography}{9}
+\bibitem{Bae46} R.~Baer, Polarities in finite projective planes, \emph{Bull. Amer. Math. Soc.} 52 (1946), 77--93.
+\bibitem{Bai} R.~F. Bailey, \href{https://arxiv.org/abs/1312.4973}{The metric dimension of small distance-regular and strongly regular graphs}, \emph{Australas. J. Combin.} 62 (2015), 18--34.
+\bibitem{Bek26b} \'A.~Beke, \href{https://arxiv.org/abs/2611.29819}{General bounds for metric dimension of diameter-two graphs with applications}, preprint, 2026.
+\bibitem{BHM} A.~Bonato, M.~A. Huggan and T.~G. Marbach, \href{https://arxiv.org/abs/2008.04896}{The localization number and metric dimension of graphs of diameter 2}, \emph{Contrib. Discrete Math.} 18 (2023), 29--52.
+\bibitem{BEF} J.~A. Bondy, P.~Erd\H os and S.~Fajtlowicz, Graphs of diameter two with no 4-circuits, \emph{Discrete Math.} 200 (1999), 21--25.
+\bibitem{HST20} T.~H\'eger, P.~Szil\'ard and M.~Tak\'ats, \href{https://ajc.maths.uq.edu.au/pdf/78/ajc_v78_p352.pdf}{The metric dimension of the incidence graphs of projective and affine planes of small order}, \emph{Australas. J. Combin.} 78 (2020), 352--375.
+\bibitem{HT12} T.~H\'eger and M.~Tak\'ats, \href{https://arxiv.org/abs/1207.5469}{Resolving sets and semi-resolving sets in finite projective planes}, \emph{Electron. J. Combin.} 19(4) (2012), \#P30.
+\bibitem{HS60} A.~J. Hoffman and R.~R. Singleton, On Moore graphs with diameters 2 and 3, \emph{IBM J. Res. Develop.} 4 (1960), 497--504.
+\bibitem{Mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs} (2020), 367--381.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}, \emph{Automated Deduction -- CADE 28} (2021), 625--635.
+\end{thebibliography}
+
+\end{document}

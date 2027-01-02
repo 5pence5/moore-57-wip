@@ -12,9 +12,9 @@ python3 check.py windows -v
 
 This checks the [four partial graphs](examples/windows/README.md) using the Python standard library. For the seven-fibre example, look for **65,856 cross pairs**, **504 inside pentagons** and **350 of 350 improving swaps**.
 
-## All twenty-six scripts
+## All twenty-seven scripts
 
-Seven of the scripts use NumPy. One of them needs NumPy 2 and SymPy, and another needs SymPy. An eighth script uses SymPy alone. To run everything in a fresh environment on macOS or Linux, use
+Eight of the scripts use NumPy. One of them needs NumPy 2 and SymPy, and another needs SymPy. A ninth script uses SymPy alone. To run everything in a fresh environment on macOS or Linux, use
 
 ```sh
 python3 -m venv .venv
@@ -46,6 +46,7 @@ On Windows use `py -m venv .venv` and replace `.venv/bin/python` with `.venv\Scr
 | `python3 check.py classes -v` | [Parallel classes](examples/parallel-classes/check.py) · Expanded row orbits and exact coverage by two weight systems | After 21 classes, each of the 34,104 remaining pairs has weight 1 in each system. |
 | `python3 check.py turns -v` | [Paper 16](papers/alternating-graphs/check_alternating.py) · The two known solutions, the grid description, the spectrum and triangle count at degree 4, and the algebra for three graphs. Needs NumPy and SymPy. | `all checks passed` |
 | `python3 check.py order-two -v` | [Paper 17](papers/order-two/check_order_two.py) · The counts at degree 57 and for 162 vertices, and the conditions on the parameters. Takes under a second. A separate [test on eleven graphs](papers/order-two/test_graphs.py) needs NumPy, NetworkX and igraph, and is not part of the full run. | `all checks pass` |
+| `python3 check.py apart -v` | [Paper 18](papers/telling-apart/check_apart.py) · The constructions, the counts on random sets, the arithmetic at degree 57, and the smallest sets in four small graphs. Uses NumPy. Takes a few seconds. The [search](papers/telling-apart/solve_hs.py) for the value 12 needs `ortools` and is not part of the full run. | Smallest sets of 3, 5, 6 and 4 vertices. |
 
 ## What remains to check by hand
 
@@ -60,7 +61,7 @@ The papers and code are fully AI-generated work in progress. Running the scripts
 
 ## Lean proofs
 
-Papers 1, 5, 6, 8, 10, 13, 15, 16, 17 and 19 come with formal proofs in Lean 4. The READMEs for [paper 1](papers/petersen-parity/lean/README.md), [paper 5](papers/planar-swap/lean/README.md), [paper 6](papers/rigidity/lean/README.md), [paper 8](papers/latin-square-parity/lean/README.md), [paper 10](papers/projective-planes/lean/README.md), [paper 13](papers/close-graphs/lean/README.md), [paper 15](papers/independent-sets/lean/README.md), [paper 16](papers/alternating-graphs/lean/README.md), [paper 17](papers/order-two/lean/README.md) and [paper 19](papers/small-graphs/lean/README.md) explain what is proved and how to check it. `check.py` does not run them.
+Papers 1, 5, 6, 8, 10, 13, 15, 16, 17, 18 and 19 come with formal proofs in Lean 4. The READMEs for [paper 1](papers/petersen-parity/lean/README.md), [paper 5](papers/planar-swap/lean/README.md), [paper 6](papers/rigidity/lean/README.md), [paper 8](papers/latin-square-parity/lean/README.md), [paper 10](papers/projective-planes/lean/README.md), [paper 13](papers/close-graphs/lean/README.md), [paper 15](papers/independent-sets/lean/README.md), [paper 16](papers/alternating-graphs/lean/README.md), [paper 17](papers/order-two/lean/README.md), [paper 18](papers/telling-apart/lean/README.md) and [paper 19](papers/small-graphs/lean/README.md) explain what is proved and how to check it. `check.py` does not run them.
 
 ## Rebuilding a PDF
 
@@ -71,4 +72,4 @@ cd papers/potential-subgraphs
 latexmk -pdf -interaction=nonstopmode -halt-on-error potential-subgraphs.tex
 ```
 
-Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex), [paper 6](papers/rigidity/rigidity.tex), [paper 7](papers/ruling-out/ruling-out.tex), [paper 8](papers/latin-square-parity/latin-square-parity.tex), [paper 9](papers/cycle-lengths/cycle-lengths.tex), [paper 10](papers/projective-planes/projective-planes.tex), [paper 11](papers/planar-planes/planar-planes.tex), [paper 12](papers/three-branches/three-branches.tex), [paper 13](papers/close-graphs/close-graphs.tex), [paper 14](papers/pentagon-systems/pentagon-systems.tex), [paper 15](papers/independent-sets/independent-sets.tex), [paper 16](papers/alternating-graphs/alternating-graphs.tex), [paper 17](papers/order-two/order-two.tex) or [paper 19](papers/small-graphs/small-graphs.tex).
+Use the corresponding directory and source name for [paper 1](papers/petersen-parity/petersen-parity.tex), [paper 3](papers/critical-group/critical-group.tex), [paper 4](papers/rank-bounds/rank-bounds.tex), [paper 5](papers/planar-swap/planar-swap.tex), [paper 6](papers/rigidity/rigidity.tex), [paper 7](papers/ruling-out/ruling-out.tex), [paper 8](papers/latin-square-parity/latin-square-parity.tex), [paper 9](papers/cycle-lengths/cycle-lengths.tex), [paper 10](papers/projective-planes/projective-planes.tex), [paper 11](papers/planar-planes/planar-planes.tex), [paper 12](papers/three-branches/three-branches.tex), [paper 13](papers/close-graphs/close-graphs.tex), [paper 14](papers/pentagon-systems/pentagon-systems.tex), [paper 15](papers/independent-sets/independent-sets.tex), [paper 16](papers/alternating-graphs/alternating-graphs.tex), [paper 17](papers/order-two/order-two.tex), [paper 18](papers/telling-apart/telling-apart.tex) or [paper 19](papers/small-graphs/small-graphs.tex).
